@@ -26,7 +26,30 @@ const NOT_ON_A_FAMILY_SITE = new RegExp(
     ')$',
 );
 
+/**
+ * The same bar for the other languages, blocked on every locale because any word opens at any address.
+ * Left out on purpose: words that are also everyday ones, like Hebrew כוס (a glass) and Spanish "concha" (a shell).
+ */
+const NOT_ON_A_FAMILY_SITE_OTHER_LANGUAGES = new Set([
+  // Hebrew
+  'זונה', 'זונות', 'שרמוטה', 'שרמוטות', 'זין', 'זיון', 'זיונים', 'לזיין', 'מזדיין', 'מזדיינת', 'מזוין', 'כוסאמק', 'כוסעמק', 'קוקסינל', 'חרא',
+  'סקס', 'פורנו', 'אונס', 'אנס', 'נאצי', 'נאצים',
+  // Spanish
+  'puta', 'putas', 'puto', 'putos', 'mierda', 'mierdas', 'joder', 'jodido', 'jodida', 'coño', 'coños', 'cabrón', 'cabron', 'cabrona', 'cabrones',
+  'pendejo', 'pendeja', 'pendejos', 'gilipollas', 'maricón', 'maricon', 'maricones', 'marica', 'maricas', 'follar', 'polla', 'pollas', 'verga', 'vergas',
+  'chingar', 'chingada', 'chingado', 'culero', 'hijueputa', 'hijoputa', 'sexo', 'sexos',
+  // Swedish
+  'fitta', 'fittan', 'fittor', 'kuk', 'kuken', 'kukar', 'knulla', 'knullar', 'knullade', 'horor', 'horunge', 'rövhål', 'porr', 'våldta', 'våldtäkt', 'nazist', 'nazister',
+  // Japanese
+  'まんこ', 'おまんこ', 'ちんこ', 'ちんぽ', 'マンコ', 'チンコ', 'チンポ', 'せっくす', 'セックス', 'レイプ', 'れいぷ', 'ポルノ', 'ぽるの', 'ファック', 'オナニー', '強姦',
+]);
+
+/** Crude in one language and ordinary in another: "hora" is an hour in Spanish. */
+const NOT_ON_A_FAMILY_SITE_IN: Record<string, readonly string[]> = { sv: ['hora', 'horan'] };
+
 /** True when a word can have its own public page or appear in a public word list. */
-export function isFamilySafeWord(word: string): boolean {
-  return !NOT_ON_A_FAMILY_SITE.test(word.trim().toLowerCase());
+export function isFamilySafeWord(word: string, locale?: string): boolean {
+  const w = word.trim().toLowerCase().normalize('NFC').replace(/[\u0591-\u05C7]/g, '');
+  if (NOT_ON_A_FAMILY_SITE.test(w) || NOT_ON_A_FAMILY_SITE_OTHER_LANGUAGES.has(w)) return false;
+  return !(locale && NOT_ON_A_FAMILY_SITE_IN[locale]?.includes(w));
 }

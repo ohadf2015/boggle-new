@@ -1035,7 +1035,6 @@ const es = {
     "lesson": {
       "create": "Crear una lista de palabras",
       "mixedWarning": "Estas listas están en idiomas distintos. El tablero usará letras de {language}.",
-      "classMismatch": "Esta clase está en {classLanguage}. El tablero usará letras de {language}.",
       "switched": "Cambiado a {language}. Cada juego usa un solo idioma, así que se quitaron las otras listas.",
       "pager": "Páginas de listas de palabras",
       "searchLabel": "Buscar listas de palabras",
@@ -1817,8 +1816,7 @@ const es = {
         "notYet": "Aún no ha jugado",
         "played": "Ya jugó"
       },
-      "openReport": "Abrir informe de la clase",
-      "moreInReport": "+{count} más en el informe de la clase"
+      "openReport": "Abrir informe de la clase"
     },
     "pack": {
       "noStudents": "Los enlaces para familias necesitan alumnos. Comparte el código de la clase; cuando se unan, sus enlaces se crean aquí."
@@ -2150,8 +2148,7 @@ const es = {
     "scrollNext": "Más juegos",
     "needsMeanings": "Esta lista no tiene significados para preguntar: añade definiciones o elige un juego de tablero.",
     "noQuizWords": "Esta lista no tiene palabras que sirvan como preguntas de test: elige otra lista o juega Clásico.",
-    "playClassicInstead": "Jugar Clásico",
-    "trySomethingNew": "Prueba algo nuevo: {{mode}}"
+    "playClassicInstead": "Jugar Clásico"
   },
   // @eg2Modes:end
   // @eduLibrary:start
@@ -2368,15 +2365,13 @@ const es = {
     "teacher": {
       "classesTitle": "Tus clases",
       "hqTitle": "Inicio del profe",
-      "classActions": "Acciones de la clase",
-      "orTypeCode": "o abre el enlace y escribe el código"
+      "classActions": "Acciones de la clase"
     },
     "hq": {
       "startTitle": "Empieza un juego",
       "pickGame": "Elige un juego",
       "getStudentsIn": "Suma a tus alumnos",
       "classCode": "Código de clase",
-      "showQr": "Mostrar código QR",
       "qr": "QR",
       "qrLabel": "Código QR para unirse",
       "scanToJoin": "Escanea y entra",
@@ -2401,15 +2396,12 @@ const es = {
         "wordcraftBlurb": "Forma las palabras y supera a la clase"
       },
       "noClassTitle": "Crea tu clase y ten un código en 5 segundos",
-      "createClassCta": "Crear mi clase",
       "codeReady": "Abierto para unirse",
       "firstAssignmentTitle": "Crea su primera tarea",
       "firstAssignmentBody": "Ya hay estudiantes en la lista. Asigna una práctica para que la clase tenga algo que hacer cuando no estés en directo.",
-      "firstAssignmentCta": "Crear primera tarea",
       "startLiveTitle": "Juega una clase en vivo",
       "startLiveBody": "La tarea ya está. Empieza un juego en vivo para que la clase juegue junta.",
       "copyJoinCode": "Copiar enlace",
-      "joinCodeCopied": "Enlace copiado",
       "endedCodeTries": "Alumnos que intentaron unirse después de que terminara tu juego: {count}.",
       "endedCodeTriesOne": "Un alumno intentó unirse después de que terminara tu juego.",
       "lateJoinProLine": "Con Teacher Pro, dales una tarea que puedan jugar a su ritmo.",
@@ -2576,7 +2568,6 @@ const es = {
     },
     "classes": {
       "pagerLabel": "Páginas de clases",
-      "prevPage": "Clases anteriores",
       "pageOf": "{{page}} de {{pages}}",
       "nextPage": "Más clases",
       "proUnlocks": "Pro suma análisis de clase e informes imprimibles",
@@ -2613,8 +2604,6 @@ const es = {
       "editAvatar": "Cambiar avatar",
       "forTeacher": "Esperando a que tu profe empiece",
       "inClass": "en clase",
-      "classmateHere": "de tu clase ya está aquí",
-      "classmatesHere": "de tu clase ya están aquí",
       "firstIn": "¡Llegaste antes que nadie! Tus compañeros aparecerán aquí."
     },
     "pages": {
@@ -2635,7 +2624,6 @@ const es = {
       "awardsEmptyTitle": "Aún no tienes premios",
       "awardsEmptyBody": "Termina tu primera lección y tu primer premio aparecerá aquí.",
       "awardsEmptyCta": "Jugar una lección",
-      "firstAward": "Termina una lección para ganar tu primer premio.",
       "awardsEarned": "Ganados: {earned}/{total}",
       "awardsWon": "Logros ganados",
       "awardsOfTotal": "de {total}",
@@ -2729,15 +2717,10 @@ const es = {
       "boardAll": "Ver los {n} jugadores",
       "profileAria": "Tu perfil"
     },
-    "chipDaily": "Reto diario",
-    "chipStreak": "Racha de {n} días",
-    "dailyNoStreak": "Empieza una racha hoy",
-    "friendsJoin": "Únete con un código",
     "crew": {
       "title": "Tu grupo",
       "eyebrow": "Amigos",
       "line": "Únete a su partida, invítalos o mándales un toque.",
-      "seeMore": "Ver {count} más",
       "inLobby": "En una sala",
       "playingNow": "Jugando ahora",
       "seen": "{when}",
@@ -2749,8 +2732,6 @@ const es = {
       "invite": "Invitar",
       "retry": "Reintentar",
       "error": "No pudimos cargar tu grupo.",
-      "wantsToBeFriends": "{name} quiere ser tu amigo",
-      "moreRequests": "+{count} solicitudes más",
       "empty": "Aún no tienes amigos. Juega una partida y agrega a quien conozcas.",
       "allFriends": "Todos los amigos"
     },
@@ -2888,7 +2869,6 @@ const es = {
         "copied": "Copiado",
         "startGame": "Empezar un juego en clase",
         "openClassroom": "Abrir la clase",
-        "simpleLine": "Tus clases, juegos e informes, todo en un mismo sitio.",
         "studentTitle": "Mi clase",
         "openMyClass": "Abrir mi clase"
       }
@@ -3112,13 +3092,11 @@ const es = {
       "newRule": "Nueva regla",
       "chapterTag": "Capítulo {world}",
       "chapterGo": "¡Adelante!",
-      "worldNewRule": "Nuevo en este mundo",
       "threat": "Peligro {threat} de 5",
       "goalScore": "Consigue al menos",
       "goalHunt": "Palabras por encontrar",
       "goalDamage": "Daño a causar",
       "secondsShort": "{seconds} s",
-      "eliteName": "Élite de {world}",
       "pathLabel": "Nivel {level} de {total}",
       "demoLetters": "GATOSOLAR",
       "huntTitle": "Palabras ocultas",
@@ -3135,7 +3113,6 @@ const es = {
       "bombDefused": "¡Desactivada!",
       "bombDefusedCount": "{count} desactivadas",
       "youAreHere": "Estás aquí",
-      "pathCleared": "Superado en esta partida",
       "rampTitle": "Dificultad",
       "worldRoute": "Niveles: {kinds}"
     },
@@ -3312,7 +3289,6 @@ const es = {
       "take": "Me la quedo",
       "currentRun": "Partida en curso",
       "runStep": "Nivel {step} de {total}",
-      "continueRun": "Continuar",
       "levelUp": "¡Subes de nivel!",
       "levelUpCleared": "Nivel {step} de {total} superado",
       "levelUpNext": "Nivel {next} desbloqueado",
@@ -3322,10 +3298,6 @@ const es = {
       "showMoreRelics": "Ver {n} reliquias más",
       "earnedThisRun": "Te dio {n} puntos en esta partida",
       "thisRun": "En esta partida",
-      "thisLevel": "Este nivel",
-      "stackAlone": "Sola",
-      "stackCombined": "Con tus reliquias",
-      "stackPerLevel": "pts por nivel, con las palabras de esta partida",
       "contribAria": "{name}: +{n} puntos en este nivel",
       "value": {
         "label": "En esta partida",
@@ -3383,9 +3355,7 @@ const es = {
     "incoming": "¡Ataque en camino!",
     "deflect": "¡Desvía!",
     "huntGoal": "Encuentra palabras ocultas: {count} · {found} encontradas",
-    "chainGoal": "La siguiente palabra empieza por {letter}",
     "eliteLevel": "Combate de élite",
-    "eliteGoal": "Haz {hp} de daño en {seconds} s. ¡Devuelve los golpes!",
     "runOver": "Se acabó la aventura: el mundo empieza de cero.",
     "offerHeal": "Cura {amount} PV",
     "offerGold": "+{amount} de oro",
@@ -3445,12 +3415,9 @@ const es = {
       "bullet1": "Combate contra enemigos cada vez más duros",
       "bullet2": "Desbloquea diseños de mundos raros y reliquias poderosas",
       "bullet3": "Pelea por tu puesto en la clasificación",
-      "playBattle": "Juega una batalla gratis",
       "signIn": "Inicia sesión para jugar",
       "back": "Atrás",
-      "backToGate": "Volver a la selección de batalla",
       "demoLabel": "Batalla gratis",
-      "demoResult": "Batalla completada",
       "demoWon": "¡Ganaste!",
       "demoLost": "¡Perdiste!",
       "demoScore": "Puntuación: {score}",
@@ -3461,7 +3428,6 @@ const es = {
     "start": "Empezar",
     "fight": "¡A pelear!",
     "goal": "Consigue {score} puntos en {seconds} s para tu primera estrella.",
-    "bossGoal": "Haz {hp} de daño en {seconds} s. Cada palabra golpea. Cuidado con las fichas congeladas.",
     "worldLevel": "Mundo {world} · Nivel {level}",
     "bossLevel": "Batalla contra el jefe",
     "saving": "Contando tus palabras…",
@@ -3513,7 +3479,6 @@ const es = {
       "streakRun": "¡{count} seguidas! Sigue así",
       "timeUp": "¡Se acabó el tiempo! Ya viene la respuesta",
       "speedTip": "Cuanto más rápido, más puntos",
-      "keepStreak": "Que no se corte la racha",
       "youPicked": "Elegiste {word}",
       "startStreak": "Empieza una racha"
     },
@@ -3654,8 +3619,6 @@ const es = {
     "pro_2": "Aulas ilimitadas",
     "pro_3": "Modos avanzados + palabras propias",
     "pro_4": "Informes de progreso y analíticas del alumnado",
-    "current_plan": "Plan actual",
-    "sign_up_free": "Regístrate gratis",
     "subscribe": "Suscríbete ya",
     "error": "Algo salió mal. Inténtalo de nuevo."
   },
@@ -3865,8 +3828,6 @@ const es = {
     "badge": "Alquimia de palabras",
     "title": "Alquimia de palabras",
     "instructions": "Transforma una palabra en la siguiente siguiendo cada pista (contenido en inglés).",
-    "puzzleProgress": "Puzle {n} de {total}",
-    "stepProgress": "Paso {n} de {total}",
     "inputPlaceholder": "Toca las letras de abajo",
     "backspace": "Borrar letra",
     "hintLabel": "Pista:",
@@ -3874,7 +3835,6 @@ const es = {
     "next": "Siguiente puzle",
     "restart": "Reiniciar",
     "wonTitle": "¡Puzle resuelto!",
-    "wonSubtitle": "¡Buena cadena! ¿Vamos con otra?",
     "adminOnly": "Alquimia de palabras es una vista previa solo para admins.",
     "streak": "{n} seguidos",
     "ops": {
@@ -3900,21 +3860,13 @@ const es = {
         "🏆 Completa toda la cadena para resolver el puzle"
       ]
     },
-    "wildcardFound": "¡La Piedra Filosofal!",
-    "wildcardSkip": "Un paso se transmutó solo: ¡magia!",
     "heat": {
       "label": "Calor",
-      "rush": "¡Fiebre exotérmica!",
-      "rushAria": "Medidor lleno: la siguiente palabra correcta da un bono"
+      "rush": "¡Fiebre exotérmica!"
     },
     "share": {
       "copy": "Copiar resultado",
-      "copied": "Copiado",
-      "emojiRowAria": "Resumen emoji de tu partida",
-      "captionPerfect": "¡Transmutación impecable! 🧪",
-      "captionWild": "¡El catalizador llegó justo a tiempo! 🔮",
-      "captionGood": "¡Buena alquimia! 🌡️",
-      "captionHard": "Los elementos se resistieron hoy 😅"
+      "copied": "Copiado"
     }
   },
   "gameFeedback": {"note":{"badPrompt": "¿Qué te estorbó?", "greatPrompt": "¿Qué es lo que más te gustó?", "placeholder": "Opcional. Una línea basta", "send": "Enviar", "skip": "Omitir", "sent": "¡Gracias! Leemos cada comentario.", "failed": "No se pudo enviar. Inténtalo más tarde."},"clarity":{"prompt": "¿Quedó claro cómo jugar?", "yes": "Sí", "no": "No mucho", "notePrompt": "¿Qué fue confuso?"},"teacher":{"prompt": "¿Cómo fue tu última clase?", "notePrompt": "¿Qué haría LexiClash mejor para tu clase?"},
@@ -5144,7 +5096,6 @@ const es = {
     "chat": "Chat",
     "showAll": "Mostrar todo",
     "claim": "Reclamar",
-    "looksGood": "Se ve bien",
     "verified": "Verificado",
     "home": "Inicio",
     "playAgain": "Jugar de nuevo",
@@ -5163,7 +5114,6 @@ const es = {
     "connected": "Conectado",
     "playerDisconnected": "Desconectado",
     "playerAFK": "Ausente",
-    "playerIdle": "Inactivo",
     "playerReconnecting": "Reconectando...",
     "left": "restante",
     "optional": "opcional",
@@ -5184,7 +5134,6 @@ const es = {
     "preparingGame": "Preparando el juego...",
     "joinedGame": "¡Estás dentro!",
     "newGameReady": "¡Empieza la ronda!",
-    "lightMode": "Modo claro",
     "darkMode": "Modo oscuro",
     "goToHome": "LexiClash - Ir al inicio",
     "pending": "Verificando...",
@@ -5199,7 +5148,6 @@ const es = {
     "words": "palabras",
     "wordsFound": "Palabras",
     "you": "Tú",
-    "quickRematch": "Revancha",
     "attempts": "Intentos",
     "share": "Compartir",
     "bot": "Bot",
@@ -5208,14 +5156,11 @@ const es = {
     "tryAgainLater": "Intentar más tarde",
     "advancedSettings": "Más opciones",
     "settings": "Configuración",
-    "tapToDismiss": "Toca para cerrar",
     "tapToClose": "Toca para continuar",
     "tapToContinue": "Toca para seguir",
     "copied": "¡Copiado!",
     "copy": "Copiar",
     "noData": "Nada aquí todavía",
-    "rotateLandscape": "¡Gira el teléfono!",
-    "dontShowAgain": "Entendido",
     "rank": "Puesto",
     "menu": "Menú",
     "showPreview": "Mostrar vista previa",
@@ -5238,7 +5183,6 @@ const es = {
     "and": "y",
     "closeMenu": "Cerrar",
     "openMenu": "Menú",
-    "swipeToClose": "Desliza para cerrar",
     "account": "Cuenta",
     "valid": "Válido",
     "invalid": "Inválido",
@@ -5260,12 +5204,10 @@ const es = {
     "hideAdvanced": "Ocultar opciones",
     "continue": "Continuar",
     "press": "Presiona",
-    "toResume": "para continuar",
     "delete": "Eliminar",
     "gold": "Oro",
     "aria": {
       "levelProgress": "Progreso del nivel",
-      "overallProgress": "Progreso total: {percent}%",
       "navigation": "Navegación"
     },
     "email": "Correo"
@@ -5408,10 +5350,6 @@ const es = {
     "retry": "Reintentar",
     "retryNow": "Reconectar",
     "scoreSafe": "Tu puntuación está segura en el servidor",
-    "qualityExcellent": "Conexión excelente",
-    "qualityGood": "Buena conexión",
-    "qualityPoor": "Conexión lenta",
-    "qualityCritical": "Conexión muy lenta",
     "wordQueued": "Palabra guardada. Se enviará al reconectar",
     "wordsReplayed": "Palabras en cola enviadas"
   },
@@ -5465,8 +5403,6 @@ const es = {
     "howToPlay": "Cómo jugar",
     "swipeLetters": "Desliza sobre letras conectadas para formar palabras",
     "diagonalWorks": "Las diagonales también valen",
-    "liftToSubmit": "Suelta para enviar",
-    "minThreeLetters": "Las palabras deben tener al menos 3 letras",
     "scoring": "Puntuación",
     "letters": "letras",
     "point": "punto",
@@ -5474,22 +5410,13 @@ const es = {
     "combos": "Combos",
     "comboExplanation": "Encadena palabras en 5s. Cada nivel suma puntos extra.",
     "keyboardShortcuts": "Atajos de teclado",
-    "arrowKeys": "Teclas de flecha",
     "navigate": "Navegar",
-    "spaceKey": "Espacio",
-    "selectLetter": "Seleccionar letra",
-    "enterKey": "Enter",
     "submitWord": "Enviar palabra",
     "backspaceKey": "Retroceso",
-    "undoLetter": "Deshacer letra",
-    "escKey": "Escape",
     "clearSelection": "Limpiar selección",
-    "swipeDownToClose": "Desliza hacia abajo para cerrar",
     "accessibility": "Accesibilidad",
     "disableFireRoundLights": "Desactivar luces de ronda de fuego",
-    "disableFireRoundLightsDescription": "Apaga las luces parpadeantes en las celdas de la cuadrícula durante la ronda de fuego",
-    "largeLetters": "Letras grandes",
-    "largeLettersDescription": "Usa letras más grandes en la cuadrícula del juego para una visualización más fácil"
+    "largeLetters": "Letras grandes"
   },
   "combo": {
     "shieldUsed": "¡El escudo salvó tu racha!",
@@ -5541,11 +5468,8 @@ const es = {
   "bots": {
     "title": "Oponentes IA",
     "removeError": "No se pudo quitar",
-    "currentBots": "Tus oponentes:",
     "emptyState": "Sin oponentes. ¡Añade bots para practicar!",
-    "autoFill": "Llenar Sala",
     "autoFillDesc": "Añadir oponentes IA automáticamente",
-    "orAddManually": "O elige tus oponentes:",
     "roomFull": "¡Sala llena!",
     "autoStart": "Inicio automático en 30s",
     "startingIn": "Comenzando en...",
@@ -5604,8 +5528,6 @@ const es = {
     "on": "Sí",
     "off": "No",
     "system": "Sistema",
-    "languageThemeSound": "Idioma, tema y sonido",
-    "lightMode": "Cambiar a modo claro",
     "darkMode": "Cambiar a modo oscuro",
     "theme": "Tema",
     "dark": "Oscuro",
@@ -5637,7 +5559,6 @@ const es = {
     "deleteAccountDeleting": "Eliminando...",
     "deleteAccountError": "No se pudo eliminar la cuenta. Inténtalo de nuevo.",
     "teacherDeleteImpactTitle": "Tu clase se elimina con esta cuenta",
-    "teacherDeleteImpactSummary": "{students} estudiantes en {classes} clases y {rounds} partidas jugadas perderán el acceso al progreso de la clase.",
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} y sus reportes se eliminarán permanentemente.",
     "teacherDeleteNoun": {
       "class": { "one": "clase", "other": "clases" },
@@ -5680,8 +5601,6 @@ const es = {
     },
     "teacherDeleteContinue": "Aun así quiero eliminar mi cuenta",
     "changeLanguage": "Cambiar idioma",
-    "firstGamePlayingIn": "Estás jugando en {language}",
-    "firstGameDismiss": "Entendido",
     "moreSettings": "Más ajustes",
     "mute": "Silenciar",
     "unmute": "Activar sonido",
@@ -5714,8 +5633,6 @@ const es = {
     "invalidTitle": "Enlace no disponible",
     "invalidBody": "Este enlace del informe ha caducado o ya no es válido. Pide al profesor un enlace nuevo.",
     "footerNote": "Compartido por el profesor de tu hijo/a a través de LexiClash. No necesitas una cuenta.",
-    "joinPrompt": "¿Tu hijo/a tiene un código de clase?",
-    "joinCta": "Unirse a la clase",
     "playPrompt": "Jueguen juntos a un juego de palabras",
     "playCta": "Jugar el reto de hoy",
     "language": "Ver en",
@@ -5877,15 +5794,12 @@ const es = {
     "description": "Este juego educativo guarda tu progreso para que profes y padres puedan ver cómo vas. Los menores de 14 necesitan permiso de un adulto.",
     "parentEmail": "Correo del padre/tutor",
     "parentEmailHint": "Enviaremos una confirmación a este correo",
-    "childAge": "Edad del niño",
     "childAgeHint": "Selecciona tu edad",
-    "agreeTerms": "Acepto la recopilación de datos para fines educativos",
     "agreeTermsHint": "Obligatorio para usar funciones educativas",
     "submit": "Enviar consentimiento",
     "submitting": "Enviando...",
     "privacyLink": "Lee nuestra política de privacidad",
     "termsLink": "Lee nuestros términos de servicio",
-    "minorNotice": "Los menores de 14 necesitan consentimiento de los padres para usar funciones educativas",
     "banner": {
       "title": "Consentimiento requerido",
       "message": "Para usar funciones educativas, necesitamos permiso de los padres para menores de 14.",
@@ -5932,16 +5846,13 @@ const es = {
       },
       "error": {
         "invalidEmail": "Ingresa un correo válido",
-        "selectAge": "Selecciona la edad del niño",
-        "acceptTerms": "Debes aceptar los términos para continuar",
         "submitFailed": "Error al enviar. Intenta de nuevo."
       }
     },
     "status": {
       "active": "Consentimiento activo",
       "pending": "Consentimiento pendiente",
-      "revoked": "Consentimiento revocado",
-      "notRequired": "Consentimiento no requerido"
+      "revoked": "Consentimiento revocado"
     },
     "revoke": {
       "title": "Revocar consentimiento",
@@ -5951,15 +5862,7 @@ const es = {
     }
   },
   "errors": {
-    "unstableConnection": "Conexión inestable. Te reconectamos...",
-    "classroomCreateFailed": "No se pudo crear la clase. Intenta de nuevo.",
-    "slowConnection": "Conexión lenta. Seguimos en ello",
-    "sessionExpired": "Tu sesión terminó. Vuelve a empezar.",
-    "roomNoLongerExists": "Sala cerrada. Todos se fueron",
-    "roomClosedJoinAnother": "Esta sala terminó. Únete a otra aquí abajo.",
-    "roomNotFoundJoinAnother": "Sala no encontrada, quizá ya terminó. Busca otra abajo.",
     "roomClosed": "Sala cerrada. Crea una nueva",
-    "gameCodeNotExist": "Código no encontrado. Revísalo.",
     "usernameTaken": "Alguien se te adelantó. Prueba otro nombre",
     "tooManyAttempts": "Frena un poco. Espera un segundo y vuelve a intentarlo",
     "roomCreateTooSoon": "Acabas de abrir una sala. Prueba de nuevo en unos segundos",
@@ -5979,7 +5882,6 @@ const es = {
     "goHome": "Ir al inicio",
     "failedToLoadLeaderboard": "Error al cargar la tabla de posiciones",
     "failedToLoadProfile": "Error al cargar el perfil",
-    "failedToLoadWordOfTheDay": "Error al cargar la Palabra del día",
     "signInFailedRetry": "No se pudo iniciar sesión. ¿Intentas de nuevo?",
     "appleSignInIosOnly": "Inicio con Apple solo en iPhone o iPad",
     "microsoftSignInUnavailable": "El inicio con Microsoft aún no está disponible aquí",
@@ -5992,36 +5894,18 @@ const es = {
     "notConnected": "No llegamos al servidor",
     "generic": "Algo salió mal. Intenta de nuevo.",
     "gameNotFound": "Juego no encontrado. Revisa el código.",
-    "gameCodeInUse": "Ese código ya está ocupado",
     "gameNotInProgress": "El juego aún no empezó",
-    "gameAlreadyStarted": "El juego ya está en marcha",
     "roomFull": "Sala llena. Prueba otra",
-    "invalidGameCode": "Formato de código inválido",
-    "gameClosed": "Esta sala ha sido cerrada",
     "notInGame": "No estás en este juego",
-    "hostOnly": "Solo el anfitrión puede hacer eso",
-    "alreadyInGame": "Ya estás en un juego",
     "kicked": "Te sacaron del juego",
-    "invalidUsername": "Formato de nombre inválido",
     "invalidWord": "No es una palabra válida",
     "wordTooShort": "Palabra muy corta. Necesitas más letras",
     "wordNotOnBoard": "No puedes formar esa palabra en el tablero",
     "wordAlreadyFound": "Ya encontraste esa palabra",
     "submissionFailed": "No pudimos enviar la palabra. Intenta de nuevo.",
-    "validationFailed": "Algo no está bien. Revisa lo que pusiste",
-    "invalidRequest": "Eso no funcionó",
-    "missingField": "Te faltó llenar algo",
-    "ipBlocked": "Demasiadas solicitudes. Tómate un respiro.",
-    "authRequired": "Inicia sesión para continuar",
-    "invalidToken": "Sesión inválida. Inicia sesión de nuevo",
     "forbidden": "No tienes permiso para eso",
-    "tournamentNotFound": "Torneo no encontrado",
-    "tournamentStarted": "El torneo ya empezó",
-    "tournamentInvalidState": "No puedes hacer eso ahora",
     "internal": "Error del servidor. Ya lo estamos revisando",
-    "serviceUnavailable": "Servicio temporalmente no disponible",
     "networkError": "Error de red. Tu progreso se guardó localmente.",
-    "leaderboardFailed": "No se pudo cargar la clasificación. Intenta actualizar.",
     "resultSubmissionFailed": "No se pudo guardar tu resultado. Tu progreso se guardó localmente.",
     "resetFailed": "Error al reiniciar el servidor. Inténtalo de nuevo.",
     "loadFailed": "No se pudo cargar. Intenta de nuevo."
@@ -6050,7 +5934,6 @@ const es = {
   "validation": {
     "gameCodeRequired": "Introduce un código para entrar.",
     "gameCodeInvalid": "El código debe tener entre 6 y 10 letras o números.",
-    "enterGameCode": "¿Tienes código? Ponlo aquí",
     "usernameRequired": "Escribe un nombre",
     "usernameTooShort": "Necesitas al menos 2 caracteres",
     "usernameTooLong": "Máximo 20 caracteres",
@@ -6107,7 +5990,6 @@ const es = {
       "randomize": "¡Sorpréndeme!",
       "save": "¡Listo!",
       "cancel": "Mejor no",
-      "buildCustom": "Crea el tuyo",
       "undo": "Deshacer",
       "none": "Saltar",
       "gender": "Tipo de cuerpo",
@@ -6150,12 +6032,8 @@ const es = {
       "locked": "Pieza VIP",
       "unlock": "Desbloquear esta pieza",
       "watchAd": "Ver anuncio para probar 24h",
-      "buyWithGold": "Desbloquear por {price} oro",
       "unlocked": "¡Desbloqueado!",
-      "tempUnlock": "Desbloqueado por 24h",
-      "vipBadge": "VIP",
-      "filterAll": "Todos",
-      "filterVip": "Solo VIP"
+      "filterAll": "Todos"
     },
     "expression": {
       "happy": "Feliz",
@@ -6180,9 +6058,7 @@ const es = {
     "expert": "Experto",
     "master": "Maestro",
     "hint": {
-      "length": "{length} letras. ¡Tú puedes!",
-      "lengthAndStart": "{length} letras, empieza con {letter}",
-      "fullReveal": "La respuesta: {word}"
+      "length": "{length} letras. ¡Tú puedes!"
     }
   },
   "joinView": {
@@ -6647,7 +6523,6 @@ const es = {
       "nowRank": "Ahora #",
       "toRank": "a #",
       "ptsApart": "pts de diferencia",
-      "bothFound": "Ambos encontraron",
       "secondsLeft": "¡segundos restantes!",
       "gridShuffle": "¡La cuadrícula se mezcla!",
       "nLetters": "¡{count} letras!",
@@ -6660,7 +6535,6 @@ const es = {
     "modeClassic": "CLÁSICO",
     "modeBlast": "BLAST",
     "modeWordHunt": "CAZA DE PALABRAS",
-    "moreNotifications": "+{count} más",
     "gap": "BRECHA",
     "closingFast": "ACERCÁNDOSE RÁPIDO",
     "ptsGap": "brecha de {gap} pts",
@@ -6683,9 +6557,7 @@ const es = {
     "activityPanel": "Actividad",
     "livesRemaining": "Vidas",
     "eliminated": "FUERA",
-    "eliminatedBadge": "Eliminado",
     "playersAlive": "Vivos",
-    "playersEliminated": "Eliminados",
     "targetLength": "Objetivo",
     "letters": "letras",
     "wave": "Oleada",
@@ -7034,11 +6906,7 @@ const es = {
     "editAvatar": "Cambiar avatar"
   },
   "waiting": {
-    "milestoneFirst": "¡Primer jugador!",
-    "milestoneParty": "¡La fiesta comienza!",
-    "milestoneFull": "¡Casa llena!",
     "waitingForPlayers": "Esperando jugadores...",
-    "oneMoreNeeded": "¡Invita amigos para empezar!",
     "readyToStart": "¡Listos para empezar! Más jugadores, más diversión",
     "fullHouse": "¡Casa llena! Que comience la batalla"
   },
@@ -7077,9 +6945,7 @@ const es = {
   },
   "lateJoiner": {
     "welcomeTitle": "¡Llegas tarde, pero llegas!",
-    "welcomeMessage": "Llegaste a mitad. Aquí va lo importante:",
     "timeRemaining": "Queda",
-    "currentLeaders": "Van ganando",
     "quickTip1": "Desliza letras para formar palabras",
     "quickTip2": "Suelta para enviar",
     "quickTip3": "Palabras largas = más puntos",
@@ -7474,7 +7340,6 @@ const es = {
     "letsGo": "¡Vamos!",
     "challengeBots": "Desafiar bots",
     "challengeBotsDesc": "¿Crees que les ganas a las máquinas?",
-    "challengeBotsAgain": "¡Revancha!",
     "challengeBotsAgainDesc": "Mismos bots, nuevo tablero, revancha fresca",
     "tryDailyChallenge": "Prueba el Desafío Diario",
     "tryDailyChallengeDesc": "El mismo puzzle para todos. ¿En qué puesto quedas?",
@@ -7517,7 +7382,6 @@ const es = {
   "practiceResults": {
     "playAgain": "Jugar de nuevo",
     "goHome": "Volver al inicio",
-    "orTrySomethingNew": "o prueba algo nuevo",
     "wordsFound": "{count} palabras encontradas",
     "tryDaily": "Desafío diario",
     "tryDailyDesc": "Mismo puzzle, todos compiten",
@@ -7553,18 +7417,11 @@ const es = {
     "skip": "Ver resultados"
   },
   "almostFound": {
-    "title": "Casi encontraste...",
-    "matchPercent": "{percent}% de coincidencia",
-    "wouldHaveScored": "+{score} pts"
+    "title": "Casi encontraste..."
   },
   "closeLoss": {
     "soClose": "¡Tan cerca!",
-    "justPoints": "¡Solo {points} puntos de diferencia!",
-    "rematch": "¡Revancha!",
-    "rematchQuestion": "¿Revancha?",
-    "almostHadIt": "¡Casi lo logras!",
-    "nailBiter": "¡Qué partida tan reñida!",
-    "challengeBot": "Desafiar a un bot"
+    "rematch": "¡Revancha!"
   },
   "player": {
     "new": "NUEVO"
@@ -7739,23 +7596,15 @@ const es = {
     "combo": {
       "currentCombo": "Combo actual",
       "multiplier": "multiplicador",
-      "noBonus": "Sin bonus",
       "tryIt": "Simular combo",
       "building": "Construyendo combo...",
       "tip": "Envía cada palabra a menos de 5 segundos de la anterior para mantener el combo"
     },
-    "xp": {
-      "howToEarn": "Cómo ganar XP",
-      "unlockTitles": "Desbloquea títulos al subir de nivel"
-    },
     "quickTip": {
-      "findWords": "Encuentra palabras en la cuadrícula",
-      "chainWords": "Encadena palabras para combos",
-      "beatOpponents": "Vence a tus oponentes"
+      "findWords": "Encuentra palabras en la cuadrícula"
     },
     "newPlayer": {
       "welcomeTitle": "¡Bienvenido a LexiClash!",
-      "dontShowAgain": "No mostrar esto de nuevo",
       "letsPlay": "¡A jugar!"
     }
   },
@@ -8307,7 +8156,6 @@ const es = {
     "invalidCredentials": "Esos datos no coinciden. Inténtalo de nuevo.",
     "continueAsGuest": "Jugar como invitado",
     "continueWithGoogle": "Continuar con Google",
-    "continueWithDiscord": "Continuar con Discord",
     "guestStatsTitle": "Tus estadísticas como invitado:",
     "termsPrefix": "Al continuar, aceptas nuestros",
     "termsLink": "Términos de servicio",
@@ -8362,24 +8210,12 @@ const es = {
         "subtitle": "Crea una cuenta para seguir tu progreso diario"
       },
       "dayStreak": "Días de racha",
-      "streak_flame_icon": "Llama de racha",
-      "atRiskWarning": "Sin una cuenta, podrías perder tu racha",
       "benefitsTitle": "Regístrate para:",
-      "benefits": {
-        "protectStreak": "Proteger tu racha",
-        "syncDevices": "Sincronizar entre dispositivos",
-        "trackStats": "Seguir tus estadísticas",
-        "allTimeLeaderboard": "Unirte a la clasificación de todos los tiempos"
-      },
-      "autoSaveNote": "Tu resultado se guardará automáticamente después de registrarte",
       "maybeLater": "Quizás después"
     },
     "wordHunt": {
       "loginTitle": "Inicia sesión para jugar",
-      "loginSubtitle": "Sincroniza tu progreso en todos los dispositivos",
-      "skipCta": "Omitir por ahora",
-      "gateTitle": "Únete para resolver el puzzle de hoy",
-      "gateSubtitle": "Inicia sesión para competir con jugadores de todo el mundo"
+      "gateTitle": "Únete para resolver el puzzle de hoy"
     },
     "winnerOnboarding": {
       "topPercentile": {
@@ -8407,7 +8243,6 @@ const es = {
     "inlineSignup": {
       "title": "¡Únete a los Guerreros de Palabras!",
       "subtitle": "¡Tu puntaje es demasiado bueno para perderlo!",
-      "orContinueWith": "o continúa con email",
       "emailPlaceholder": "Dirección de email",
       "passwordPlaceholder": "Contraseña (8+ caracteres)",
       "signUpButton": "Crear cuenta",
@@ -8422,16 +8257,7 @@ const es = {
       "weakPassword": "La contraseña necesita mayúsculas, minúsculas y un número",
       "passwordHint": "Usa 8 caracteres o más. Las contraseñas filtradas en internet no sirven, así que unas cuantas palabras al azar son buena opción.",
       "leakedPassword": "Esa contraseña apareció en una filtración en internet, así que es fácil de adivinar. Prueba una más larga, como tres palabras al azar, o entra con un enlace.",
-      "skipForNow": "Saltar por ahora",
-      "skipHover": "(Lexi estará triste, pero está bien...)",
-      "mascotTooltip": "¡Haz clic!",
-      "funnyMessages": {
-        "dontLeaveHanging": "Oye, no me dejes colgado. ¡Regístrate y subamos juntos en la tabla!",
-        "joinWordNerds": "¡Únete a los nerds de las palabras! Es más divertido si guardas tu progreso.",
-        "scoresTooGood": "¡Tus puntuaciones son demasiado buenas para desaparecer! Guárdalas para siempre.",
-        "streakProtector": "¡Protege tu racha! Regístrate antes de que desaparezca.",
-        "makeMomProud": "Haz que mamá presuma de ti: muestra tus habilidades con las palabras en la tabla"
-      }
+      "mascotTooltip": "¡Haz clic!"
     },
     "magicLink": {
       "sendLink": "Envíame un enlace de inicio de sesión",
@@ -8477,7 +8303,6 @@ const es = {
     "privacyPolicy": "Política de Privacidad",
     "backToGame": "Volver al Juego",
     "lastUpdated": "Última actualización",
-    "lastUpdatedDate": "26 de enero de 2026",
     "copyright": "© {{year}} LexiClash. Todos los derechos reservados.",
     "index": {
       "title": "Información Legal",
@@ -8584,16 +8409,13 @@ const es = {
         "supabase": "Supabase (autenticación y base de datos)",
         "google": "Google OAuth (autenticación)",
         "discord": "Discord OAuth (autenticación)",
-        "logrocket": "LogRocket (análisis y registro de errores)",
-        "noSale": "No vendemos tu información personal a terceros."
+        "logrocket": "LogRocket (análisis y registro de errores)"
       },
       "advertising": {
         "title": "Publicidad de Terceros",
         "intro": "Mostramos anuncios no personalizados a través de Google AdMob. Dado que LexiClash está diseñado para jugadores de todas las edades, incluidos niños, nuestra publicidad opera bajo el modo de tratamiento de contenido dirigido a niños (TFCD) de Google.",
-        "googleAdmob": "Google AdMob: Todos los anuncios mostrados en LexiClash son no personalizados. Hemos habilitado la etiqueta de tratamiento dirigido a niños (TFCD), que previene la personalización de anuncios, la publicidad basada en intereses y el remarketing.",
         "cookies": "Cookies publicitarias: En el modo TFCD, Google no establece cookies de publicidad personalizada. Se pueden utilizar cookies limitadas solo para limitar la frecuencia de anuncios e informes agregados.",
         "personalization": "Sin personalización de anuncios: Los anuncios no se personalizan según el historial de navegación, intereses o perfiles demográficos. Todos los usuarios ven los mismos anuncios contextuales no dirigidos.",
-        "thirdPartyAccess": "Acceso limitado a datos: Bajo el tratamiento dirigido a niños, los socios publicitarios solo reciben datos agregados y no identificables para informes de rendimiento publicitario.",
         "optOut": "Puedes optar por no recibir publicidad personalizada visitando la Configuración de anuncios de Google en https://www.google.com/settings/ads. También puedes optar por no recibir cookies publicitarias de proveedores externos visitando https://www.aboutads.info/choices.",
         "learnMore": "Para obtener más información sobre cómo Google maneja el contenido dirigido a niños, visita https://policies.google.com/technologies/partner-sites"
       },
@@ -8604,18 +8426,12 @@ const es = {
           "title": "Cómo funciona la publicidad",
           "cookies": "Los proveedores externos, incluido Google, utilizan cookies para publicar anuncios basados en tus visitas anteriores a este y otros sitios web",
           "control": "El tratamiento dirigido a niños (TFCD) está habilitado por defecto, asegurando que no haya personalización de anuncios",
-          "noSale": "Nunca vendemos tus datos personales a anunciantes",
-          "revenue": "Los ingresos publicitarios nos ayudan a mantener LexiClash gratuito",
-          "thirdParty": "Google puede recopilar información específica del dispositivo (como tipo de dispositivo, sistema operativo y navegador) y datos de ubicación basados en IP para la publicación de anuncios, limitación de frecuencia e informes agregados"
+          "revenue": "Los ingresos publicitarios nos ayudan a mantener LexiClash gratuito"
         },
         "yourChoices": {
           "title": "Tus opciones",
           "intro": "Tienes varias opciones para controlar la publicidad en LexiClash:",
-          "optOut": "Puedes optar por no recibir publicidad personalizada visitando la Configuración de anuncios de Google",
-          "googlePrivacy": "Revisar las prácticas de privacidad de Google",
-          "partnerPolicy": "Conocer las políticas de socios de AdMob",
-          "browserCookies": "Puedes gestionar o eliminar cookies a través de la configuración de tu navegador. Ten en cuenta que desactivar las cookies puede afectar la funcionalidad del sitio.",
-          "aboutAds": "También puedes optar por no recibir cookies publicitarias de proveedores externos visitando"
+          "optOut": "Puedes optar por no recibir publicidad personalizada visitando la Configuración de anuncios de Google"
         },
         "important": {
           "title": "Importante:",
@@ -8674,8 +8490,7 @@ const es = {
         },
         "advertising": {
           "title": "Cookies publicitarias",
-          "admob": "Google AdMob — muestra anuncios para apoyar el juego. En modo de contenido dirigido a niños (TFCD), no se establecen cookies publicitarias personalizadas",
-          "tfcd": "Se pueden usar cookies limitadas para limitar la frecuencia de anuncios e informes agregados — sin seguimiento entre sitios"
+          "admob": "Google AdMob — muestra anuncios para apoyar el juego. En modo de contenido dirigido a niños (TFCD), no se establecen cookies publicitarias personalizadas"
         }
       },
       "thirdPartyCookies": {
@@ -8689,8 +8504,7 @@ const es = {
         "intro": "Tienes varias opciones para controlar las cookies:",
         "browser": "Configuración del navegador — la mayoría de los navegadores te permiten bloquear o eliminar cookies a través de su menú de configuración",
         "banner": "Nuestro banner de consentimiento — cuando visitas por primera vez, nuestro banner de consentimiento de cookies te permite aceptar o rechazar cookies no esenciales",
-        "optOut": "Puedes optar por no recibir publicidad personalizada visitando la Configuración de anuncios de Google",
-        "googlePrivacy": "Más información sobre las prácticas de datos de Google"
+        "optOut": "Puedes optar por no recibir publicidad personalizada visitando la Configuración de anuncios de Google"
       },
       "consent": {
         "title": "5. Consentimiento de cookies",
@@ -8904,7 +8718,6 @@ const es = {
     },
     "coins": "Monedas",
     "viewProfile": "Ver perfil",
-    "viewCoins": "Ver tus monedas",
     "sections": {
       "overview": "Resumen",
       "stats": "Estadísticas",
@@ -8924,23 +8737,16 @@ const es = {
     "chooseAvatar": "Elige tu avatar",
     "selectAvatar": "Elegir",
     "you": "TÚ",
-    "uploadPhoto": "Subir foto",
-    "removePhoto": "Eliminar foto",
-    "imageTooLarge": "La imagen debe ser menor a 2MB",
-    "invalidImageType": "Usa una imagen JPG, PNG, WebP o GIF",
     "uploadSuccess": "Foto de perfil actualizada",
     "uploadError": "No se pudo subir la imagen",
-    "photoRemoved": "Foto de perfil eliminada",
     "removeError": "No se pudo eliminar la foto",
     "saved": "Perfil guardado",
     "saveError": "No se pudo guardar",
     "editName": "Editar nombre",
-    "chooseEmoji": "Cambiar emoji",
     "backToGame": "Volver al juego",
     "backToRoom": "Volver a la sala",
     "locked": "Bloqueado",
     "earnThisAchievement": "Sigue jugando para desbloquear este logro",
-    "connectedAccount": "Conectado con tu cuenta",
     "referralReward": "Invitar amigos",
     "referralDescription": "Gana recompensas cuando tus amigos se unan",
     "referralsCount": "Amigos",
@@ -8960,10 +8766,7 @@ const es = {
       "title": "Récords personales",
       "longestWord": "Palabra más larga",
       "highestCombo": "Combo más alto",
-      "fastestWord": "Palabra más rápida",
       "uniqueWords": "Palabras únicas",
-      "bestRanked": "Mejor clasificado",
-      "bestCasual": "Mejor casual",
       "share": "Compartir"
     },
     "level": "Nivel",
@@ -8976,7 +8779,6 @@ const es = {
     "addFriend": "Agregar amigo",
     "friends": "Amigos",
     "requestSent": "Solicitud enviada",
-    "viewPublicProfile": "Ver perfil público",
     "games": "Partidas"
   },
   "wordMastery": {
@@ -9084,8 +8886,7 @@ const es = {
     "streak": "Racha",
     "guestTeasing": "¡Inicia sesión para ganar {amount} monedas!",
     "signInShort": "Entrar",
-    "notEnough": "No hay suficientes monedas",
-    "signInToEarn": "Inicia sesión para ganar"
+    "notEnough": "No hay suficientes monedas"
   },
   "streak": {
     "protection": "Protección de racha",
@@ -9146,7 +8947,6 @@ const es = {
     "unlocked": "Desbloqueado",
     "equipped": "Equipado",
     "equip": "Equipar",
-    "unequip": "Desequipar",
     "category": {
       "avatar": "Avatares",
       "badge": "Insignias",
@@ -9230,10 +9030,8 @@ const es = {
     "equipped": "Equipado",
     "locked": "Bloqueado",
     "equip": "Equipar",
-    "unequip": "Desequipar",
     "purchase": "Comprar ({{cost}} oro)",
     "close": "Cerrar",
-    "unlockedToast": "✨ Nuevo cosmético desbloqueado: {{name}}",
     "unlockedLabel": "Nuevo cosmético desbloqueado",
     "equipCta": "Toca para equiparlo",
     "progress": {
@@ -9325,7 +9123,6 @@ const es = {
     "header": "Guía rápida",
     "loading": "Cargando...",
     "skip": "Omitir",
-    "skipTutorial": "Saltar tutorial",
     "letsPlay": "¡A jugar!",
     "timingHint": "¡La velocidad da combos!",
     "step1Title": "Desliza letras",
@@ -9343,7 +9140,6 @@ const es = {
       "playMultiplayer": "Multijugador",
       "demoCaption": "Cómo jugar",
       "freeBadge": "Gratis para siempre",
-      "demoAlt": "Cuadrícula de letras mostrando cómo trazar una palabra",
       "tutorial": {
         "tag": "Paso 1 · Cómo jugar",
         "heading": "Desliza",
@@ -9422,7 +9218,6 @@ const es = {
       "demoWord": "SOL",
       "demoHint": "Conecta letras adyacentes",
       "demoSuccess": "¡Genial!",
-      "demoComplete": "¡Lo tienes! Ahora sabes cómo jugar.",
       "startHere": "Empieza aquí",
       "watchMe": "¡Mira esto!",
       "demoAriaLabel": "Demostración: trazando la palabra {{word}}",
@@ -9440,15 +9235,12 @@ const es = {
       "label": "Tu nombre",
       "placeholder": "Ingresa tu nombre",
       "errorInvalid": "Solo letras, números y espacios",
-      "errorTooShort": "Muy corto: mínimo 2 caracteres",
-      "errorTooLong": "Muy largo: 20 como máximo",
       "characterCount": "caracteres"
     },
     "profile": {
       "title": "Crea tu perfil",
       "subtitle": "Elige avatar y nombre, y a jugar",
       "deferredTitle": "¿Guardar tu progreso?",
-      "deferredSubtitle": "Crea tu perfil y conserva tus stats.",
       "tapToCustomize": "Toca para personalizar"
     },
     "quickTips": {
@@ -9485,9 +9277,7 @@ const es = {
       "adventure": "Aventura"
     },
     "ftue": {
-      "swipeToConnect": "¡Desliza para conectar letras!",
       "playNow": "Saltar → Jugar ahora",
-      "findMultipleWords": "Encuentra 3 palabras. Desliza para formarlas.",
       "wordsFound": "{{count}}/3 palabras encontradas",
       "amazing": "¡BRUTAL!",
       "keepGoing": "¡COMBO!",
@@ -9510,15 +9300,11 @@ const es = {
       "joinFriendsGame": "Unirse al juego de un amigo",
       "joinFriendsGameDesc": "Únete a una partida en vivo con amigos",
       "friendIsWaiting": "¡Tu amigo te espera!",
-      "pickNameAndJoin": "Elige un nombre y únete al instante",
-      "homePage": "Explorar todos los modos",
       "homePageDesc": "Aventura, multijugador y más.",
-      "moreModesUnlock": "Se desbloquean más modos mientras juegas",
       "skip": "Omitir",
       "letsGo": "¡Empecemos!",
       "chooseLanguage": "Elige tu idioma",
       "letsPlay": "¡A jugar!",
-      "whereToStart": "¿Por dónde empezar?",
       "google": {
         "headline": "Hazlo tuyo para siempre",
         "subtext": "Regístrate para guardar tu avatar, tu nombre y tu racha en todos tus dispositivos.",
@@ -9526,16 +9312,10 @@ const es = {
         "reassure": "Dos segundos y cero spam."
       },
       "v2": {
-        "rewardsEarned": "RECOMPENSAS GANADAS",
         "goldReward": "+{{gold}} ORO",
         "goldEarned": "oro ganado",
         "streak": "racha",
-        "streakStarted": "DÍA 1 DE RACHA",
         "achievementUnlocked": "PRIMERAS PALABRAS",
-        "tomorrowBonus": "Vuelve mañana y llévate +50 extra",
-        "scoreFooter": "{{score}} pts",
-        "claimAndPlay": "RECLAMAR Y JUGAR",
-        "skipForNow": "Omitir por ahora",
         "titles": {
           "wordling": "PALABRINO",
           "wordHunter": "¡CAZAPALABRAS!",
@@ -9571,8 +9351,7 @@ const es = {
       "celebrate": "¡Bien! Uniéndote a {hostName}…"
     },
     "practice": {
-      "banner": "{hostName} te espera en {code}",
-      "dismissAria": "Descartar invitación"
+      "banner": "{hostName} te espera en {code}"
     },
     "toast": {
       "expired": "Esta invitación ha caducado",
@@ -9624,7 +9403,6 @@ const es = {
       "lifeSystem": {
         "title": "Sistema de vidas",
         "description": "Encuentra palabras bonus en el tablero y gana vidas extra",
-        "swipeToGain": "Desliza para ganar",
         "tryIt": "¡Entendido!",
         "lifeBarLabel": "Barra de vida",
         "clueTokensLabel": "Fichas de pista",
@@ -9633,25 +9411,16 @@ const es = {
       "triesRule": {
         "title": "¿Qué cuenta como intento?",
         "description": "Solo las palabras con la longitud exacta gastan tus 10 intentos",
-        "exampleTarget": "Ejemplo: Palabra objetivo de 5 letras",
-        "usesAttempt": "5 letras = gasta un intento",
-        "noAttempt": "3 letras = NO gasta intento, solo gana vida",
-        "keyInsight": "💡 Busca palabras cortas cuando quieras: ganas vida sin gastar intentos",
         "gotIt": "¡Entendido!",
-        "bonusTitle": "¡BONUS!",
-        "revealsClue": "Las palabras de 3+ letras también revelan pistas"
+        "bonusTitle": "¡BONUS!"
       },
       "letterFeedback": {
         "title": "Cómo leer las pistas",
         "example": "Ejemplo",
-        "gotIt": "¡Entendido!",
-        "legendGreen": "Lugar correcto",
-        "legendYellow": "Lugar incorrecto",
-        "legendGray": "No está"
+        "gotIt": "¡Entendido!"
       },
       "complete": {
         "title": "¡A cazar!",
-        "sameChallenge": "El mismo puzzle para todo el mundo: compara tu puntaje",
         "start": "Empezar"
       },
 "howto": { "boardTitle": "Encuentra una palabra",
@@ -9662,7 +9431,6 @@ const es = {
 "feedbackBody": "Cada letra se ilumina para mostrar cómo encaja en la palabra oculta.",
 "next": "Siguiente",
 "goalTitle": "Descubre la palabra oculta",
-"goalLife": "Adivínala antes de quedarte sin vida.",
 "goalClues": "Las palabras que encuentras en el tablero revelan letras pista.",
 "play": "¡A jugar!"
 },
@@ -9718,8 +9486,7 @@ const es = {
     "callout": {
       "title": "Desliza las letras",
       "tryWord": "Prueba:"
-    },
-    "multiDirection": "¡Desliza en cualquier dirección! Las palabras pueden zigzaguear por la grilla."
+    }
   },
   "leaderboard": {
     "gameModes": {
@@ -9812,7 +9579,6 @@ const es = {
   },
   "ugc": {
     "createBoard": "Crear tablero",
-    "myPacks": "Mis paquetes",
     "nav": {
       "community": "Comunidad",
       "create": "Crear"
@@ -9867,7 +9633,6 @@ const es = {
       "play": "Jugar",
       "improve": "Mejorar",
       "staffPick": "Selección del equipo",
-      "noRating": "Sin calificaciones aún",
       "personalBest": "Mejor marca",
       "createPack": "Crear paquete de palabras",
       "sortLabel": "Ordenar por",
@@ -9900,7 +9665,6 @@ const es = {
       "totalRatings": "Total de calificaciones",
       "avgRating": "Calificación promedio",
       "myBoards": "Mis tableros",
-      "makeYourOwn": "¿Quieres crear el tuyo?",
       "tier": {
         "apprentice": "Aprendiz",
         "puzzleMaker": "Creador de puzzles",
@@ -9954,20 +9718,16 @@ const es = {
     "rewards": {
       "boardPlayed": "¡Tu tablero fue jugado!",
       "boardRated": "¡Tu tablero fue calificado!",
-      "highScoreBeat": "¡Alguien superó el récord en tu tablero!",
       "milestone": "¡Alcanzaste un hito de creador!"
     },
     "community": {
       "hero": "Taller de la comunidad",
-      "heroSub": "Juega. Crea. Comparte. Repite.",
       "title": "Taller de la comunidad",
       "subtitle": "Juega, crea y comparte rompecabezas personalizados",
       "tabBoards": "Tableros",
       "tabPacks": "Paquetes",
       "tabCreators": "Creadores",
       "searchPlaceholder": "Buscar tableros y paquetes...",
-      "createNew": "Crear",
-      "featuredCreator": "Creador destacado",
       "statBoards": "tableros",
       "statCreators": "creadores",
       "statPlays": "partidas"
@@ -9987,12 +9747,10 @@ const es = {
     "unlockProgress": "{current}/{required} partidas para desbloquear",
     "toGo": "restantes",
     "leaderboard": "Clasificación",
-    "yourRating": "Tu puntuación",
     "ratingChange": "Cambio de puntuación",
     "gamesPlayed": "Partidas jugadas",
     "winRate": "Tasa de victorias",
     "peakRating": "Puntuación máxima",
-    "noRatingYet": "Sin puntuación aún",
     "tiers": {
       "unranked": "Sin clasificar",
       "bronze": "Bronce",
@@ -10139,11 +9897,9 @@ const es = {
   "growth": {
     "dayStreak": "racha de días",
     "daysAway": "días para",
-    "winsAway": "victorias más",
     "nextTier": "Siguiente nivel",
     "newBest": "¡NUEVA MEJOR MARCA!",
-    "newPersonalBest": "¡Nuevo récord personal!",
-    "streakUnlocked": "¡Racha iniciada!"
+    "newPersonalBest": "¡Nuevo récord personal!"
   },
   "wordFeedback": {
     "invalid": "Palabra no válida",
@@ -10172,12 +9928,9 @@ const es = {
     "witty6": "¿Es \"{word}\" genialidad o locura?",
     "witty7": "¡{player} jura que es una palabra real!",
     "witty8": "El comité del diccionario espera tu veredicto sobre \"{word}\"",
-    "helpBuildDictionary": "Ayúdanos a construir el diccionario",
-    "validateWordsDescription": "Vota palabras para mejorar el diccionario del juego.",
     "startVoting": "Votar ahora"
   },
   "footer": {
-    "aboutGame": "Sobre el juego",
     "leaderboard": "Clasificación",
     "contact": "Contacto",
     "interactiveTutorial": "Tutorial interactivo",
@@ -10197,9 +9950,6 @@ const es = {
     "aiInfo": "Info para IA",
     "forTeachers": "Para docentes",
     "educationHub": "Centro de educación",
-    "vocabularyGames": "Juegos de vocabulario",
-    "gamesForTeachers": "Juegos para docentes",
-    "eslWordGames": "Juegos de inglés",
     "forSchools": "Para escuelas",
     "androidApp": "App para Android"
   },
@@ -10279,7 +10029,6 @@ const es = {
         "vsBot": "Contra bot",
         "untimed": "Sin reloj"
       },
-      "todaysPuzzle": "Reto de hoy",
       "groupTogether": "Jugar juntos",
       "groupSolo": "Jugar solo",
       "groupThink": "Sin prisa",
@@ -10289,9 +10038,6 @@ const es = {
       "adventureContinueTitle": "Sigue con tu partida",
       "adventureContinueCta": "Continuar",
       "adventureRunProgress": "Mundo {world} · Nodo {step}/{total}",
-      "wheelWord": "PALABRA",
-      "puzzleNo": "Puzle #{n}",
-      "resetsIn": "se reinicia en {time}",
       "dayStreak": "racha de {n} días",
       "modes": "Modos",
       "languages": "Idiomas",
@@ -10306,20 +10052,12 @@ const es = {
     "teaser": {
       "signInToUnlock": "Inicia sesión para desbloquear",
       "rivalTitle": "Tu rival semanal",
-      "rivalSubtitle": "Vence rivales por la gloria semanal",
       "streakTitle": "Racha diaria",
-      "streakSubtitle": "Mantén la llama viva cada día",
-      "vaultTitle": "Bóveda de monedas",
-      "vaultSubtitle": "Acumula monedas, desbloquea recompensas"
+      "vaultTitle": "Bóveda de monedas"
     },
     "playingNow": "jugando",
-    "moreGameModes": "Más modos de juego",
     "singlePlayer": "Juego rápido",
     "singlePlayerDesc": "Entra y juega al instante",
-    "badgeBots": "Bots",
-    "badgeChallenges": "Desafíos",
-    "badgeRooms": "Salas",
-    "badgeHost": "Anfitrión",
     "badge": {
       "new": "Nuevo",
       "beta": "Beta",
@@ -10329,9 +10067,7 @@ const es = {
     "multiplayer": "Multijugador",
     "multiplayerDesc": "Compite con amigos en tiempo real",
     "sectionMultiplayerTitle": "Duelo",
-    "sectionMultiplayerSubtitle": "Jugadores reales, en vivo",
     "sectionSoloTitle": "En solitario",
-    "sectionSoloSubtitle": "Entrena. Sube. Supérate.",
     "arena": "Multijugador",
     "arenaDesc": "Juega solo o desafía a tus amigos",
     "offlineLocked": "Necesita internet",
@@ -10339,8 +10075,6 @@ const es = {
     "quickPlayDesc": "Entra ya — modo aleatorio vs bots",
     "practice": "Práctica",
     "practiceDesc": "Sin presión, solo palabras",
-    "practiceFirstToUnlock": "Termina la práctica para desbloquear",
-    "playGamesToUnlock": "Juega {count} partidas para desbloquear",
     "brainTraining": "Entrenamiento Cerebral",
     "brainTrainingDesc": "Sigue tu crecimiento cognitivo",
     "adventureMode": "Aventura",
@@ -10357,7 +10091,6 @@ const es = {
     "wordForgeModeBadge": "NUEVO",
     "wordVaultMode": "Bóveda de Palabras",
     "wordVaultModeDesc": "Campaña en solitario con narrativa",
-    "partyMode": "Juegos de Fiesta",
     "partyModeDesc": "Caption / Pixel / Shadow Clash en pantalla grande",
     "wordAlchemyMode": "Alquimia de Palabras",
     "wordAlchemyModeDesc": "Transforma una palabra en la siguiente",
@@ -10366,42 +10099,19 @@ const es = {
     "dailyChallenge": "Desafío diario",
     "education": "Educación",
     "educationDesc": "Para profesores y estudiantes",
-    "educationBadge": "PARA PROFESORES",
     "signInToUnlock": "Inicia sesión para desbloquear",
     "openRooms": "salas abiertas",
-    "playersLive": "jugando ahora",
     "tutorial": "Tutorial",
     "personalBest": "mejor marca personal",
     "shareModalTitle": "Invita amigos y gana XP",
-    "shareGuestNudge": "Inicia sesión para obtener tu enlace personal y ganar XP",
-    "shareXpReward": "¡Ganas +100 XP cuando se unan!",
     "shareTitle": "Invita amigos, gana XP",
-    "shareSubtitle": "100 XP por cada amigo que se une",
-    "shareSubtitleGuest": "Juega con amigos",
     "shareButton": "Compartir",
-    "shareTextAuth": "¡Únete a LexiClash! Usa mi código de referido: {code}",
-    "shareTextGuest": "Juguemos LexiClash juntos: a ver quién gana.",
     "shareNativeTitle": "Únete a LexiClash",
     "letsPlay": "¡A jugar!",
     "duration": "{time} min",
     "difficultyEasy": "Fácil",
     "difficultyMedium": "Medio",
     "difficultyHard": "Difícil",
-    "solvedPercent": "Solo el {percent}% lo resolvió hoy",
-    "liveActivity": "Actividad en vivo",
-    "tickerLive": "EN VIVO",
-    "tickerWon": "VICTORIA",
-    "tickerDaily": "DIARIO",
-    "tickerHunt": "CAZA",
-    "tickerBlast": "BLAST",
-    "tickerWord": "PALABRA",
-    "tickerStreak": "RACHA",
-    "tickerScored": "anotó {score} pts con {count} palabras",
-    "tickerFoundWord": "encontró \"{word}\" ({score} pts)",
-    "tickerScoredPts": "anotó {score} pts",
-    "tickerCracked": "descifró la palabra en {tries} intentos",
-    "tickerCleared": "despejó {tiles} fichas con combo x{combo}",
-    "tickerFoundLong": "encontró \"{word}\" ({length} letras!)",
     "tickerFun1": "está calentando el vocabulario",
     "tickerFun2": "descubrió una joya oculta",
     "tickerFun3": "está en racha ahora mismo",
@@ -10419,9 +10129,6 @@ const es = {
     "careerPoints": "Puntos de carrera",
     "wordHuntMode": "Caza de Palabras",
     "wordHuntModeDesc": "Encuentra la palabra objetivo lo más rápido que puedas. Un reto nuevo cada día.",
-    "communityBoards": "Tableros de la comunidad",
-    "viewAllBoards": "Ver todos →",
-    "createYourBoard": "Crea tu propio tablero",
     "createBoardDesc": "Diseña un rompecabezas y compártelo con el mundo",
     "seo": {
       "showcase3d": {
@@ -10443,29 +10150,15 @@ const es = {
       "feature4Desc": "Juega en inglés, hebreo, sueco, japonés, español o ruso. Cambia cuando quieras y desafía a amigos de otros idiomas.",
       "feature4TitleShort": "Modo Blast",
       "modeTagMultiplayer": "2-50 jugadores",
-      "modeTagDaily": "Nuevo puzzle cada día",
-      "modeTagAdventure": "70 niveles",
-      "modeTagBlast": "Reacciones en cadena",
       "feature5Title": "Tableros de la comunidad",
-      "modeTagCommunity": "Puzzles creados por jugadores",
-      "highlightMobile": "Cualquier dispositivo, cualquier navegador",
-      "highlightAges": "Desde 6 años",
-      "highlightEdu": "Usado en aulas",
-      "highlightNoSignup": "Sin registro",
       "howToPlayTitle": "Cómo jugar",
       "step1": "Crea o únete a una sala de juego",
       "step2": "Desliza letras adyacentes para formar palabras",
       "step3": "Construye combos para puntos extra",
       "step4": "Suma más puntos y gana",
       "blogTitle": "De nuestro blog",
-      "viewAllPosts": "Ver todos los posts →",
       "whoCanPlayTitle": "¿Quién puede jugar?",
-      "whoCanPlayContent": "LexiClash está pensado para todos, desde quien busca un rato de diversión hasta fans competitivos de los juegos de palabras que van por la gloria en la clasificación. Funciona en cualquier dispositivo con navegador: teléfonos, tabletas, laptops y computadoras. Sin descargas ni registro para empezar. Pueden jugar desde los 6 años, con funciones de seguridad infantil integradas. Seas estudiante que quiere ampliar su vocabulario, docente que organiza batallas de palabras en clase o grupo de amigos en busca de un juego para fiestas, LexiClash se adapta a tu ritmo.",
       "gameModesTitle": "Modos de juego explicados",
-      "gameModesMultiplayer": "Salas multijugador: crea una sala privada y comparte el código con hasta 50 amigos. Todos ven la misma cuadrícula y compiten por encontrar palabras antes de que se acabe el tiempo. Gana quien tenga más puntos. Ideal para fiestas, aulas y actividades de equipo a distancia.",
-      "gameModesSingle": "Un jugador contra bots: practica tu búsqueda de palabras contra rivales de IA de distintas dificultades. Marca récords personales, consigue logros y afina tu estrategia sin la presión de jugar en vivo.",
-      "gameModesDaily": "Desafío diario: un puzle nuevo cada día, igual para todos en el mundo. Complétalo para mantener tu racha y compara tu puntuación con la comunidad. Comparte tu resultado con tus amigos y rétalos a superarlo.",
-      "gameModesAdventure": "Modo aventura: recorre 10 mundos temáticos con 70 niveles de dificultad creciente. Cada mundo añade una regla nueva, como una niebla que oculta el tablero o bombas que hay que desactivar. Derrota jefes con el poder de las palabras y desbloquea mundos nuevos a medida que avanzas.",
       "educationTitle": "Diseñado para el aprendizaje",
       "educationContent": "Los juegos de palabras son una de las formas más efectivas de ampliar el vocabulario y mejorar la ortografía. Una investigación publicada en AIMS Neuroscience muestra que los puzles de palabras activan varias regiones del cerebro a la vez, incluidas las que se encargan del procesamiento del lenguaje, la memoria de trabajo y las funciones ejecutivas. LexiClash va más allá al ofrecer juego en seis idiomas, y eso lo vuelve una herramienta práctica para quienes aprenden idiomas. Docentes de tres continentes lo usan en el aula para que los ejercicios de vocabulario resulten más entretenidos. El formato multijugador crea una competencia sana que motiva a los estudiantes a ampliar su vocabulario de forma natural.",
       "faqTitle": "Preguntas frecuentes",
@@ -10485,8 +10178,6 @@ const es = {
       "communityContent": "Los jugadores de LexiClash abarcan más de 40 países y seis idiomas. Únete a la comunidad para competir en clasificaciones globales, compartir resultados del desafío diario y descubrir nuevas estrategias de palabras. Síguenos en Instagram @lexi.clash para consejos, actualizaciones y eventos de la comunidad."
     },
     "firstTimer": {
-      "exploreModes": "Explorar modos",
-      "playFirst": "Juega tu primera partida",
       "playFirstDesc": "¡Entra y encuentra todas las palabras que puedas!"
     }
   },
@@ -10878,36 +10569,22 @@ const es = {
   "practiceSwipe": {
     "back": "← Práctica",
     "instruction": "Desliza para formar {goal} palabras.",
-    "instructionWordHunt": "Encuentra {goal} palabras ocultas.",
     "done": "¡Bien! Las encontraste todas.",
     "continue": "Volver a práctica",
     "newBoard": "Tablero nuevo",
     "progress": "{found} de {goal} palabras",
     "greet": "¡Desliza por las letras!",
-    "greetWordHunt": "¡Caza las palabras!",
     "celebrate1": "¡Bien!",
     "celebrate2": "¡Genial!",
     "celebrate3": "¡Boom!",
     "celebrate4": "¡En llamas!",
-    "huntSlot": "{length} letras",
-    "wheelGreet": "¡Usa la letra lima!",
-    "wheelShuffle": "Mezclar",
-    "wheelClear": "Limpiar",
     "playAgain": "Jugar este modo de nuevo",
-    "tryAnother": "Probar otro modo",
     "complete": {
       "title": "¡Lo lograste!",
-      "subtitleClassic": "Eres un verdadero mago de las palabras.",
-      "subtitleWordHunt": "¡Ojo de águila! Encontraste cada palabra oculta.",
-      "subtitleWheelRush": "Movimientos suaves en la rueda.",
       "praise1": "¡Impresionante!",
       "praise2": "¡Leyenda de las palabras!",
       "praise3": "¡Pura genialidad!",
-      "praise4": "Lo haces ver fácil.",
-      "statsWords": "Palabras",
-      "statsLongest": "Más larga",
-      "statsLetters": "Letras",
-      "noLongest": "—"
+      "praise4": "Lo haces ver fácil."
     }
   },
   "practiceWelcome": {
@@ -10916,27 +10593,16 @@ const es = {
     "cta": "¡Vamos!"
   },
   "wizard": {
-    "selectMode": "Seleccionar modo de juego",
-    "chooseDifficulty": "Elegir dificultad",
-    "reviewSettings": "Revisar e iniciar",
-    "stepMode": "Modo",
-    "stepDifficulty": "Dificultad",
-    "stepSettings": "Configuración",
-    "stepStart": "Iniciar",
     "stepOf": "Paso {current} de {total}",
     "gameSettings": "Configuración del juego"
   },
   "challenge": {
-    "yourRecord": "Tu récord",
     "noRecord": "Sin récord aún",
     "newRecord": "¡Nuevo Récord!",
     "tied": "¡Empate!",
-    "recordToBeat": "Récord",
     "toGo": "pts para superar récord",
-    "settingFirst": "¡Estableciendo tu primer récord!",
     "allTimeRecord": "¡Récord Histórico!",
     "firstRecord": "¡Primer récord establecido!",
-    "shortOf": "{diff} puntos por debajo de tu récord",
     "settingRecord": "¡Estableciendo tu primer récord!",
     "aheadOfRecord": "¡+{diff} por delante del récord!",
     "behindRecord": "{diff} para superar tu récord",
@@ -10971,9 +10637,6 @@ const es = {
     "acceptShort": "Aceptar",
     "sendNewChallenge": "Envíale un nuevo reto",
     "addFriendToChallengeBack": "Añádelo como amigo para devolver el reto",
-    "challengeBack": "Devolver el reto",
-    "addFriendToChallenge": "Añadir amigo para devolver el reto",
-    "acceptFriendToChallenge": "Aceptar solicitud de amistad",
     "friendRequestSent": "Solicitud de amistad enviada",
     "challengeBackAfterFriends": "Cuando tú y {{name}} seáis amigos, podrás devolverle el reto.",
     "challengeBackFailed": "No se pudo hacer. Inténtalo de nuevo.",
@@ -11013,7 +10676,6 @@ const es = {
   },
   "social": {
     "playersOnline": "jugadores en línea",
-    "gamesNow": "partidas en curso",
     "games": "juegos",
     "newRecord": "¡Nuevo récord!",
     "online": "en línea"
@@ -12185,14 +11847,11 @@ const es = {
     "succeeded": {
       "title": "¡Bien!",
       "message": "¿Ya entraste en calor? Hora del modo serio.",
-      "ctaSinglePlayer": "Seguir jugando",
-      "ctaMultiplayer": "Reta amigos",
       "subtext": "Lleva ese flow al multijugador 🔥"
     },
     "struggled": {
       "title": "¡Dale!",
-      "message": "Cada partida te hace mejor. ¡Sigue practicando!",
-      "ctaSinglePlayer": "Practicar más"
+      "message": "Cada partida te hace mejor. ¡Sigue practicando!"
     },
     "dismiss": "Ahora no"
   },
@@ -12441,13 +12100,9 @@ const es = {
   "reveal": {
     "revealWord": "Revelar",
     "finding": "Buscando...",
-    "noWordsLeft": "No quedan palabras de 5+ letras para revelar",
-    "notEnoughCoins": "Necesitas {cost} monedas (tienes {balance})",
-    "gameNotActive": "El juego no está activo",
     "coins": "Monedas",
     "base": "Base",
     "usedForReveals": "Usa monedas para revelar palabras en juegos de un jugador",
-    "revealFree": "¡Revelar gratis!",
     "revealCost": "Revelar ({cost} monedas)"
   },
   "accessibility": {
@@ -12479,9 +12134,7 @@ const es = {
       "description": "Sin sacudidas ni efectos intensos: todo más suave"
     },
     "skipLinks": {
-      "skipToMain": "Saltar al contenido",
-      "skipToNav": "Saltar a navegación",
-      "skipToSearch": "Saltar a búsqueda"
+      "skipToMain": "Saltar al contenido"
     },
     "skipToMain": "Saltar al contenido principal"
   },
@@ -12491,11 +12144,7 @@ const es = {
     "valid": "Válida",
     "invalid": "Inválida",
     "voteRecorded": "¡Voto registrado!",
-    "yourWordRejected": "¡Tu palabra fue rechazada!",
     "wordRejected": "Palabra rechazada",
-    "communityRejected": "La comunidad votó esta palabra como inválida.",
-    "pointsLost": "Puntos perdidos",
-    "wasRejected": "fue rechazada",
     "invalidVotes": "Inválida",
     "validVotes": "Válida"
   },
@@ -12579,8 +12228,7 @@ const es = {
     "ariaLabel": "Escribe una palabra para enviar",
     "submit": "Enviar palabra",
     "hint": "Escribe letras para encontrar palabras · Enter para enviar · Esc para borrar",
-    "doubleClick": "2×clic",
-    "releaseToSubmit": "Suelta para enviar"
+    "doubleClick": "2×clic"
   },
   "emailPreferences": {
     "title": "Alertas del puzzle diario",
@@ -12603,11 +12251,8 @@ const es = {
       "enabledDesc": "Un toque mañanero para jugar tus desafíos diarios",
       "time": "Hora del recordatorio",
       "timeDesc": "¿Cuándo quieres que te despertemos con un puzzle fresco?",
-      "permissionRequired": "Se requiere permiso",
-      "permissionDenied": "Notificaciones bloqueadas",
       "permissionDeniedDesc": "Activa las notificaciones en los ajustes del dispositivo para recibir recordatorios",
       "openSettings": "Abrir ajustes",
-      "enableButton": "Activar recordatorios",
       "saved": "¡Recordatorio configurado!"
     },
     "daily": {
@@ -12673,7 +12318,6 @@ const es = {
     "browserInfo": "Navegador",
     "currentPage": "Página",
     "userId": "ID de jugador",
-    "sessionRecorded": "Grabación de sesión adjunta",
     "minLengthHint": "Un poco más de detalle ayuda: al menos 10 caracteres.",
     "rewardEarned": "¡Gracias! Ganaste +{xp} XP 🎉",
     "fabLabel": "Enviar comentarios",
@@ -12729,12 +12373,9 @@ const es = {
     "loading": "Calentando el cerebro...",
     "insights": {
       "title": "Tu memoria esta semana",
-      "memoryUp": "Tu memoria está un {pct}% más afilada que la semana pasada 🧠",
       "wordsUp": "Recuerdas {n} palabras más por ronda que la semana pasada",
-      "firstWeek": "¡Primera semana registrada! Vuelve la próxima semana para ver tu progreso.",
       "comeback": "Un poco por debajo de la semana pasada: una ronda rápida te recupera.",
-      "steady": "Te mantienes estable. ¡No rompas tu racha!",
-      "memoryScore": "Puntuación de memoria: {score}"
+      "steady": "Te mantienes estable. ¡No rompas tu racha!"
     },
     "nav": {
       "profile": "Perfil",
@@ -12770,15 +12411,9 @@ const es = {
     },
     "welcomeBack": {
       "title": "¡Volviste!",
-      "longTime": "¡Cuánto tiempo! Tu cerebro te extrañaba.",
-      "twoWeeks": "¡Qué bueno verte! Sigamos donde quedamos.",
-      "fewDays": "A seguir subiendo.",
       "currentScore": "Ahora",
       "personalBest": "Mejor",
       "bestStreak": "Mejor racha",
-      "rebuildStreak": "¡Hora de reconstruir la racha! 🔥",
-      "keepGrowing": "¡Sigamos fortaleciendo el cerebro! 💪",
-      "reachTier": "¿Puedes alcanzar el nivel {tier} otra vez?",
       "beatBest": "Tu mejor es {score}. ¿Puedes superarlo?",
       "daysAway": "{days} días desde tu última partida"
     },
@@ -12788,25 +12423,11 @@ const es = {
       "continue": "Seguir entrenando",
       "message": "¡Alcanzaste el nivel {tier}!"
     },
-    "unlock": {
-      "newDrillUnlocked": "¡Nuevo ejercicio desbloqueado!",
-      "nowAvailable": "ya está disponible",
-      "gameLeft": "juego restante",
-      "gamesLeft": "juegos restantes"
-    },
     "quickDrills": "Ejercicios rápidos",
-    "cognitiveProfile": "Perfil cognitivo",
-    "scientificTips": "¿Sabías que?",
     "learnMore": "Saber más",
-    "radarChart": "Radar cognitivo",
     "currentScores": "Puntuaciones actuales",
-    "activitiesAnalyzed": "Actividades",
     "toNextTier": "para",
-    "pointsToGo": "pts restantes",
-    "maxTierReached": "¡Nivel máximo!",
     "newBadge": "¡NUEVO!",
-    "firstGameComplete": "¡Base cognitiva establecida!",
-    "baselineEstablished": "Tu perfil cognitivo está listo. Juega más partidas para seguir tu progreso.",
     "overallScore": "Puntuación general",
     "playAgain": "Jugar de nuevo",
     "briefing": {
@@ -12987,9 +12608,7 @@ const es = {
       "brainScore": "Puntuación Cerebral",
       "tier": "Nivel",
       "gamesPlayed": "Partidas Jugadas",
-      "games": "partidas",
-      "trainYourBrain": "Entrena tu cerebro en",
-      "shareYourScore": "Comparte tu puntuación"
+      "games": "partidas"
     },
     "empty": {
       "title": "Empieza a entrenar",
@@ -13004,15 +12623,11 @@ const es = {
       "title": "Sigue tu progreso",
       "description": "Inicia sesión para ver cómo avanza tu cerebro y descubrir tus fortalezas."
     },
-    "progressHistory": "Historial de progreso",
     "startTracking": "Empezar a registrar",
     "historyEmptyDesc": "Juega partidas o completa ejercicios para rastrear tu puntuación cerebral",
-    "daysTracked": "Días",
     "currentScore": "Actual",
-    "peakScore": "Máximo",
     "gamesPlayed": "partidas",
     "drillsCompleted": "ejercicios",
-    "playMoreForTrends": "Juega {count} partidas más para ver tendencias",
     "tiers": {
       "novice": "Novato",
       "apprentice": "Aprendiz",
@@ -13033,7 +12648,6 @@ const es = {
       "source4": "Metaanálisis NIH",
       "source5": "National Geographic"
     },
-    "researchBacked": "Basado en investigación",
     "sourceLabel": "Fuente"
   },
   "levelUp": {
@@ -13482,17 +13096,7 @@ const es = {
       "title": "Información",
       "allTime": "1 año",
       "gamesToday": "Juegos hoy",
-      "vsYesterday": "vs ayer",
-      "vsYesterdayNew": "vs 0 ayer",
-      "bestDayEver": "Mejor día de todos",
-      "fastestGrowing": "Modo de más rápido crecimiento",
       "thisWeek": "esta semana",
-      "byDayOfWeek": "Día más ocupado",
-      "isPeakDay": "es tu día de mayor actividad",
-      "byHour": "Hora más ocupada (UTC)",
-      "isPeakHour": "es tu hora de mayor actividad",
-      "crossPlay": "Los jugadores que juegan X también juegan Y",
-      "noShowRate": "Jugadores que se unieron pero no anotaron",
       "noShowHint": "Porcentaje de juegos registrados con 0 puntos y 0 palabras — jugadores que se unieron pero no jugaron.",
       "wordQuality": "Calidad de palabras por idioma",
       "wordQualityHint": "Palabras rechazadas vs aceptadas (últimos 30 días). Una tasa alta de rechazo indica brechas en el diccionario para ese idioma.",
@@ -13502,13 +13106,11 @@ const es = {
         "mon": "Lunes",
         "tue": "Martes",
         "wed": "Miércoles",
-        "thu": "Jueves",
         "fri": "Viernes",
         "sat": "Sábado"
       }
     },
     "totalGames": "Total",
-    "landingCardOrder": "Orden de tarjetas",
     "noData": "Sin datos disponibles",
     "dashboard": "Panel de Administración",
     "accessRequired": "Acceso de Administrador Requerido",
@@ -14022,7 +13624,6 @@ const es = {
     "kpi": {
       "registered": "Usuarios registrados",
       "guests": "invitados",
-      "testExcluded": "cuentas de prueba excluidas",
       "totalGames": "Partidas totales",
       "growthTitle": "Usuarios registrados a lo largo del tiempo",
       "growthNote": "Solo registros reales: no se cuentan invitados ni cuentas de prueba.",
@@ -14200,18 +13801,13 @@ const es = {
     },
     "content": {
       "pendingWords": "Pendientes de revisión",
-      "approvedWords": "Aprobadas",
-      "topReported": "Palabras más reportadas (lagunas del diccionario)",
-      "noReports": "No hay palabras reportadas"
+      "approvedWords": "Aprobadas"
     },
     "milogWords": {
       "title": "Enriquecimiento del Diccionario Milog",
       "subtitle": "Palabras en hebreo verificadas contra milog.co.il"
     },
     "sendTitle": "Enviar Notificación",
-    "selectPlayers": "Seleccionar Destinatarios",
-    "chooseType": "Elegir Tipo",
-    "writeMessage": "Escribir Mensaje",
     "preview": "Previsualización",
     "send": "Enviar",
     "sending": "Enviando...",
@@ -14406,36 +14002,23 @@ const es = {
     "customLine": "Un mensaje solo para ti",
     "claimError": "No se pudo reclamar el regalo. Inténtalo de nuevo.",
     "badge": "Insignia",
-    "newTotal": "Nuevo total",
-    "currentBalance": "Actual"
+    "newTotal": "Nuevo total"
   },
   "adminGifts": {
     "title": "Regalos de jugadores",
     "sendGift": "Enviar regalo",
-    "selectPlayers": "Seleccionar jugadores",
-    "chooseTemplate": "Elegir plantilla",
-    "writeMessage": "Escribir mensaje",
-    "setRewards": "Establecer recompensas",
     "preview": "Vista previa y enviar",
     "send": "Enviar regalo",
     "sending": "Enviando...",
     "sent": "Regalo enviado",
     "history": "Historial de regalos",
     "searchPlayers": "Buscar jugadores...",
-    "noPlayersSelected": "No hay jugadores seleccionados",
-    "selectAtLeast": "Selecciona al menos un jugador",
-    "playerSelected": "jugador seleccionado",
-    "playersSelected": "jugadores seleccionados",
     "messageTitle": "Título del mensaje",
     "messageTitlePlaceholder": "Ingresa un título para tu mensaje",
     "messageBody": "Mensaje",
     "messageBodyPlaceholder": "Escribe tu mensaje personalizado...",
     "xpAmount": "Cantidad de XP",
     "coinAmount": "Cantidad de monedas",
-    "rewardPresets": "Presets rápidos",
-    "presetSmall": "Pequeño",
-    "presetMedium": "Mediano",
-    "presetLarge": "Grande",
     "template": {
       "topPlayer": "Reconocimiento de mejor jugador",
       "topPlayerDesc": "Reconoce el rendimiento excepcional de un jugador",
@@ -14447,9 +14030,6 @@ const es = {
       "customDesc": "Escribe tu propio mensaje personalizado"
     },
     "previewTitle": "Vista previa de tu regalo",
-    "previewRecipients": "Destinatarios",
-    "previewRewards": "Recompensas",
-    "confirmSend": "Confirmar y enviar",
     "sendSuccess": "Regalo enviado",
     "sendError": "No se pudo enviar el regalo. Inténtalo de nuevo.",
     "step": "Paso",
@@ -14544,7 +14124,6 @@ const es = {
     },
     "bossLabel": "Jefe",
     "loading": "Cargando aventura...",
-    "levelLocked": "Nivel {level}: bloqueado",
     "bossLevel": "Nivel jefe {level}",
     "playLevel": "Nivel {level}: {stars} de {maxStars} estrellas",
     "unlockRequirement": "Completa el nivel {level}",
@@ -14969,9 +14548,7 @@ const es = {
         "star1": "¡Nivel completado!",
         "star2": "¡Excelente trabajo!",
         "star3": "¡Puntuación perfecta!"
-      },
-      "tapToDismiss": "Toca para cerrar",
-      "tapToSpeedUp": "Toca para acelerar"
+      }
     },
     "collection": {
       "title": "Colección",
@@ -15071,7 +14648,6 @@ const es = {
         "w10": "Un mapa que muestra caminos entre las estrellas"
       }
     },
-    "chapterComplete": "¡Capítulo {{chapter}} completado!",
     "lvl": "NIV",
     "leaveGame": "Salir del juego"
   },
@@ -15905,10 +15481,6 @@ const es = {
       "tryAgain": "Reintentar",
       "myLessons": "Mis lecciones"
     },
-    "hub": {
-      "playZone": "Jugar",
-      "learnZone": "Aprender"
-    },
     "assignments": {
       "dueInHours": "Vence en {hours}h",
       "dueInMinutes": "Vence en {minutes}m",
@@ -15933,7 +15505,6 @@ const es = {
       "achievements": "Logros"
     },
     "joinClassroom": "Unirse a un aula",
-    "joinClassroomDescription": "Ingresa el código que te dio tu profe para entrar al aula",
     "profileStalled": {
       "title": "No pudimos cargar tu perfil",
       "body": "Algo falló de nuestro lado. Vuelve a intentarlo: tu clase y tu progreso están a salvo.",
@@ -15949,19 +15520,11 @@ const es = {
       "leaderboard": "Ranking del salón",
       "viewAll": "Ver todo",
       "achievements": "Logros",
-      "classroomActivity": "Actividad del salón",
-      "quickPractice": "Práctica rápida",
-      "randomLesson": "Lección al azar",
-      "quickDuel": "Duelo rápido",
       "challengeClassmate": "Reta a un compañero",
       "soloPractice": "Practica solo",
       "soloPracticeDesc": "Practica cuando y donde quieras",
-      "streakCalendar": "Tu racha",
       "activity": {
-        "wonDuel": "ganó un duelo",
-        "unlockedAchievement": "desbloqueó un logro",
-        "noActivity": "Sin actividad todavía",
-        "errorLoading": "No se pudo cargar la actividad"
+        "noActivity": "Sin actividad todavía"
       },
       "leaderboardOff": "Tu docente desactivó la clasificación de la clase. Tu XP, tu nivel y tus insignias siguen creciendo en cada partida."
     },
@@ -15974,7 +15537,6 @@ const es = {
       "continue": "Continuar",
       "practice": "Practicar",
       "review": "Repasar",
-      "playGame": "Jugar",
       "playGameHint": "Practica con un juego multijugador usando este vocabulario",
       "wordsAtYourLevel": "{{mine}} de tu nivel · {{total}} en la lección",
       "assignment": {
@@ -16012,14 +15574,12 @@ const es = {
     "playWithClass": {
       "title": "Jugar con la clase",
       "joinNow": "Unirse ahora",
-      "noActiveGame": "Inicia un juego con tus compañeros",
       "playerCount": "{{count}} jugadores en la partida",
       "teacherStarted": "{{teacher}} inició un juego"
     },
     "practice": {
       "title": "Modo práctica",
       "definition": "Definición",
-      "yourAnswer": "Tu respuesta",
       "submit": "Enviar",
       "next": "Siguiente",
       "correct": "¡Correcto!",
@@ -16027,21 +15587,15 @@ const es = {
       "hint": "Pista",
       "skip": "Saltar",
       "settings": "Configuración de práctica",
-      "settingsDescription": "Personaliza tu experiencia de práctica",
       "autoAdvance": "Avanzar automáticamente",
-      "correctTiming": "Tiempo para respuesta correcta",
-      "incorrectTiming": "Tiempo para respuesta incorrecta",
-      "requireTypeCorrect": "Escribir la respuesta correcta para continuar",
       "correctAnswer": "Respuesta correcta",
-      "typeCorrectAnswer": "Escribe la respuesta correcta para continuar",
       "tryAgain": "Casi, inténtalo de nuevo",
       "nextIn": "Siguiente en {{seconds}}s",
       "continue": "Continuar",
       "streakMilestone": "¡Estás en llamas! {{count}} seguidas",
       "complete": {
         "title": "¡Lección completa!",
-        "subtitle": "Dominaste todas las palabras",
-        "backToLessons": "Volver a las lecciones"
+        "subtitle": "Dominaste todas las palabras"
       },
       "progress": {
         "wordsLeft": "{{count}} palabras restantes",
@@ -16052,11 +15606,8 @@ const es = {
       "sessions": "Sesiones de práctica"
     },
     "profile": {
-      "duelRecord": "Récord de duelos",
       "noDuelsYet": "Sin duelos todavía",
-      "challengePrompt": "Reta a un compañero y empieza a competir",
       "recentDuels": "Duelos recientes",
-      "viewDuelHistory": "Ver historial completo",
       "winRate": "Tasa de victorias"
     },
     "today": {
@@ -16101,8 +15652,7 @@ const es = {
     },
     "emptyClassroom": {
       "title": "Aún no hay clase, y no hace falta",
-      "body": "Pulsa EN DIRECTO y creamos la clase mientras el código aparece en la pizarra.",
-      "getCode": "Conseguir mi código"
+      "body": "Pulsa EN DIRECTO y creamos la clase mientras el código aparece en la pizarra."
     },
     "shell": {
       "profileLabel": "Mi perfil de docente",
@@ -16132,9 +15682,6 @@ const es = {
       },
       "enrolled": "inscritos",
       "participation": "{{played}} de {{total}} jugaron · {{absent}} no participaron",
-      "lastPlayedToday": "Jugaron hoy · {{accuracy}} % de media",
-      "lastPlayedDays": "Jugaron hace {{days}} días · {{accuracy}} % de media",
-      "lastPlayedOneDay": "Jugaron ayer · {{accuracy}} % de media",
       "lastPlayedNoScoreToday": "Jugaron hoy",
       "lastPlayedNoScoreDays": "Jugaron hace {{days}} días",
       "lastPlayedNoScoreOneDay": "Jugaron ayer",
@@ -16150,8 +15697,7 @@ const es = {
       "copyLink": "Copiar enlace para unirse",
       "share": "Compartir",
       "firstAssignmentTitle": "Crea su primera tarea",
-      "firstAssignmentBody": "Ya hay estudiantes en la lista. Asigna una práctica para que la clase tenga algo que hacer cuando no estés en directo.",
-      "firstAssignmentCta": "Crear primera tarea"
+      "firstAssignmentBody": "Ya hay estudiantes en la lista. Asigna una práctica para que la clase tenga algo que hacer cuando no estés en directo."
     },
     "onboardingChecklist": {
       "title": "Activa tu clase",
@@ -16159,13 +15705,8 @@ const es = {
       "createClassroom": "Crea una clase",
       "createClassroomCta": "Crear clase",
       "createAssignment": "Crea la primera tarea",
-      "createAssignmentCta": "Crear tarea",
-      "shareJoin": "Comparte el enlace de acceso",
-      "shareJoinCta": "Copiar enlace de unión",
       "startLive": "Empezar una clase en vivo",
       "startLiveCta": "Empezar en vivo",
-      "viewReport": "Ver el primer informe de progreso",
-      "viewReportCta": "Abrir informe",
       "dismiss": "Cerrar",
       "completeTitle": "Tu clase está en vivo",
       "completeBody": "Prueba Teacher Pro 7 días gratis: clases ilimitadas, seguimiento de deberes e informes de clase.",
@@ -16175,28 +15716,14 @@ const es = {
       "recommended": "Recomendado",
       "title": "Jugar ya",
       "subtitle": "Un toque y el código está en pantalla.",
-      "sourceGroup": "Elige las palabras",
-      "sourceRecent": "Tus listas",
       "sourcePacks": "Packs listos",
       "sourcePaste": "Pegar palabras",
       "pasteLabel": "Pega aquí tus palabras",
       "pastePlaceholder": "fotosíntesis, mitosis, ósmosis…",
-      "pasteTooFew": "Añade al menos {{min}} palabras",
-      "pasteReady": "{{count}} palabras, listas para jugar",
-      "pastedRoundName": "Palabras de hoy",
       "goLive": "Empezar en vivo",
-      "armedWith": "{{title}} · {{count}} palabras",
-      "pickSomething": "Elige una lista y arrancamos",
-      "noSetupNeeded": "Sin crear clase ni escribir la lista: el alumnado entra con el código.",
       "changeWords": "¿Quieres otras palabras?",
       "shortcutsLabel": "Atajos del profesorado",
       "shortcutLastGame": "Última partida",
-      "shortcutSetup": "Configuración completa",
-      "shortcutReports": "Informes",
-      "goingLive": "Saliendo en directo",
-      "stageClassroom": "Preparando tu clase",
-      "stageLesson": "Cargando las palabras",
-      "stageRoom": "Abriendo la sala",
       "defaultClassName": "Mi clase",
       "failureHint": "Inténtalo otra vez o abre la configuración completa y elígelo tú.",
       "retry": "Reintentar",
@@ -16355,9 +15882,6 @@ const es = {
       "pro": "Pro",
       "free": "Plan gratuito",
       "upgrade": "Mejorar",
-      "giftedUntil": "Regalo · hasta el {date}",
-      "renewsOn": "Se renueva el {date}",
-      "giftEnded": "El regalo Pro terminó",
       "trialActive": "Prueba Pro",
       "trialDayLeft": "Queda 1 día",
       "trialDaysLeft": "Quedan {count} días",
@@ -16410,12 +15934,8 @@ const es = {
       "moodGreat": "{{count}} estudiantes calificaron la última ronda como genial.",
       "moodMixed": "{{count}} estudiantes calificaron la última ronda como mixta.",
       "moodRough": "{{count}} estudiantes calificaron la última ronda como dura.",
-      "weeklySubject": "Esta semana en tu clase",
       "weeklyTitle": "Esta semana",
       "weeklySubtitle": "Estudiantes, partidas, palabras y tareas frente a la semana pasada.",
-      "weeklyStudentsActive": "Estudiantes activos",
-      "weeklyGames": "Partidas completadas",
-      "weeklyWords": "Palabras encontradas",
       "weeklyAssignments": "Tareas completadas",
       "weeklyWow": "Semana a semana",
       "weeklyDay7Cta": "Sigue con Teacher Pro — {{price}}/mes",
@@ -16490,15 +16010,12 @@ const es = {
       "activeLine": "{{active}} de {{roster}} estudiantes jugaron"
     },
     "subscription": {
-      "giftedNoCard": "Sin tarjeta ni renovación: simplemente termina y tus clases quedan guardadas.",
-      "giftedUntil": "Pro de cortesía hasta",
       "giftedBadge": "Regalo",
       "upsellHeroAlt": "Un aula de dibujos de colores jugando a un juego de palabras con la mascota de LexiClash",
       "classLimitTitle": "Has alcanzado el límite de clases",
       "capTrialOffer": "Empieza tu prueba gratis de 7 días: $0 hoy, cancela cuando quieras. Tus clases: {{students}} estudiantes en {{classes}} clases.",
       "capTrialOfferShort": "Empieza tu prueba gratis de 7 días: $0 hoy, cancela cuando quieras.",
       "capTrialPrice": "$0 hoy, luego {{price}}/mes. Cancela cuando quieras.",
-      "classLimitReached": "Límite de clases alcanzado. Pásate a Teacher Pro para tener clases ilimitadas.",
       "classLimitMessage": "Has creado {{current}} de {{limit}} clases gratuitas. Con Pro puedes tener clases ilimitadas.",
       "studentLimitTitle": "Has alcanzado el límite de estudiantes",
       "studentLimitMessage": "Esta clase tiene {{current}} de {{limit}} estudiantes, el límite del plan gratis. Teacher Pro quita el límite de alumnos por clase. Una partida en vivo tiene el mismo tamaño en todos los planes.",
@@ -16521,7 +16038,6 @@ const es = {
       "startTrial": "Empieza 7 días gratis",
       "trialOfferTitle": "Prueba Teacher Pro 7 días gratis",
       "trialOfferBody": "Clases e informes ilimitados. Agrega una tarjeta para empezar: gratis 7 días y luego $9/mes si no cancelas.",
-      "trialCtaSubtext": "Agrega una tarjeta para empezar. Gratis 7 días y luego $9/mes si no cancelas.",
       "trialEndedTitle": "Tu prueba de Pro terminó. Tus clases siguen a salvo.",
       "trialEndedBody": "Tus clases, estudiantes e informes están guardados. Pro recupera las clases ilimitadas y los informes imprimibles por $9/mes. No es otra prueba gratis.",
       "trialEndedCta": "Seguir con Pro: 9 $/mes",
@@ -16533,16 +16049,10 @@ const es = {
       "canceledTrialTitle": "Teacher Pro sigue activo hasta el {date}",
       "canceledTrialBody": "Cancelaste, así que no se cobrará nada en tu tarjeta. ¿Cambiaste de idea? Quédate con Pro y seguirá después de esa fecha por $9/mes.",
       "canceledTrialPlanLesson": "Pro sigue hasta entonces: prepara la clase de esta semana",
-      "cancelReason_too_expensive": "Muy caro",
-      "cancelReason_school_pays": "Lo paga el colegio",
-      "cancelReason_just_testing": "Solo estaba probando",
-      "cancelReason_missing_feature": "Falta una función",
       "cancelReasonThanks": "Gracias, eso ayuda.",
       "resumeCta": "Quedarme con Pro",
       "resumeDone": "Listo. Teacher Pro sigue activo.",
       "resumeError": "No pudimos reactivar Pro. Inténtalo de nuevo o abre Planes.",
-      "trialExpiringLoss": "Sin Pro, perderás las clases ilimitadas y los informes de alumnos imprimibles.",
-      "trialLifecycleCta": "Seguir con Pro: 9 $/mes",
       "trialAutoRenewBody": "Cuando termine la prueba, se cobrarán 9 $/mes a la tarjeta que agregaste. Cancela antes cuando quieras y no pagarás.",
       "trialChargeSoonTitle": "Tu prueba gratis termina mañana",
       "trialChargeSoonBody": "El {date} se cobrarán 9 $ a la tarjeta que agregaste, y luego 9 $ cada mes. Cancela antes y no pagarás nada.",
@@ -16590,37 +16100,25 @@ const es = {
       "signInRequired": "Inicia sesión para mejorar a Teacher Pro.",
       "currentPlan": "Estás en este plan",
       "upgradePricingTitle": "Ve quién entendió, antes del timbre.",
-      "upgradePricingSubtitle": "Gestiona aulas y estudiantes ilimitados",
-      "upgradePricingReassure": "Cancela cuando quieras: tus aulas, lecciones y datos de estudiantes siempre están seguros.",
-      "pricePerDay": "Unos $0,30 al día",
-      "everythingInFree": "Todo lo del plan Free, y además:",
-      "freeStartNote": "Pruébalo con tus clases reales: 7 días gratis, con tarjeta, y después $9/mes. Tus estudiantes siempre juegan gratis.",
       "proCtaSubtext": "Listo en 30 segundos · Cancela cuando quieras",
       "trustCancel": "Cancela cuando quieras, sin permanencia",
       "trustDataSafe": "Tus datos están a salvo",
-      "trustReminder": "Correo de aviso antes de cada cobro",
       "freePlanName": "Gratis",
       "freeForever": "Plan gratuito, sin caducidad",
       "freeClasses": "Hasta {count} clases",
       "freeStudents": "Hasta {count} estudiantes en la lista de cada clase",
       "freeLiveGames": "Hasta {count} partidas en vivo con la clase al mes",
       "proPlanName": "Teacher Pro",
-      "unlimitedAccess": "Todo lo que necesitas para crecer",
       "popular": "Más popular",
       "faqTitle": "Preguntas frecuentes",
       "faqCancel": "¿Puedo cancelar cuando quiera?",
-      "faqCancelAnswer": "Sí. Cancela tu suscripción cuando quieras desde tu portal de facturación. Tu acceso Pro continúa hasta el final del mes actual.",
       "faqAutoRenew": "¿Se me cobrará automáticamente?",
       "faqAutoRenewAnswer": "Sí, tu suscripción se renueva cada mes. Recibirás un correo de recordatorio antes de cada renovación. Cancela cuando quieras para evitar cobros futuros.",
-      "faqDataLoss": "¿Perderé mis datos si cancelo?",
-      "faqDataLossAnswer": "No. Si cancelas, tus aulas, lecciones y datos de estudiantes quedan guardados. Cuando vuelvas a activar Teacher Pro, se abren tal como los dejaste.",
       "legalNote": "Al mejorar tu plan, aceptas nuestros Términos del servicio y entiendes nuestra Política de reembolsos.",
       "refundPolicy": "Política de reembolsos",
-      "renewsOn": "Próxima renovación",
       "canceledAt": "Cancelación pendiente al final del periodo actual",
       "manageSubscription": "Gestionar suscripción",
       "districtTitle": "¿Escuela o distrito?",
-      "districtSubtitle": "¿Gestionas varios profesores o clases? Ofrecemos precios flexibles para escuelas y distritos.",
       "districtCta": "Contáctanos para precios escolares",
       "checkoutUnavailable": "El pago está cerrado ahora mismo; no se ha cobrado nada. Inténtalo de nuevo en un rato.",
       "teacherOnly": "Teacher Pro es para cuentas de docente, y esta está configurada como estudiante o jugador. Inicia sesión con tu cuenta de docente para suscribirte.",
@@ -16667,24 +16165,16 @@ const es = {
       "manage": "GESTIONAR",
       "build": "CREAR",
       "createLesson": "Crear lección nueva",
-      "createLessonDescription": "Crea lecciones de vocabulario y asígnalas a tus aulas",
-      "quickTip": "Consejo rápido",
-      "quickTipDescription": "Inicia un juego de aula para practicar vocabulario en multijugador. Tus estudiantes entran con un código sencillo.",
       "quickStart": "Inicio rápido",
-      "repeatLastGame": "Repetir el último juego",
       "repeatLastGameDesc": "Misma clase, misma lista, un toque",
       "lastPlayed": "Última partida",
-      "noRecentGames": "Sin partidas recientes",
       "assignments": "Tareas",
       "track": "SEGUIR",
-      "duelActivity": "Actividad de duelos",
       "live": "EN VIVO",
       "selectClassroom": "Seleccionar clase",
-      "createClassroomFirst": "Crea primero una clase para seguir las tareas y los duelos",
       "reviewEmptyHint": "Crea tu primera clase para desbloquear analíticas, tareas e informes.",
       "analytics": "Analíticas",
       "insights": "DATOS",
-      "viewReports": "Ver informes",
       "viewReportsDesc": "Ver informes detallados y análisis de tus aulas",
       "tools": "Herramientas de clase",
       "studentsPresentTitle": "{count} alumnos están en {classroom} ahora mismo",
@@ -16700,9 +16190,6 @@ const es = {
     },
     "game": {
       "qrCode": "Mostrar código QR",
-      "hideQrCode": "Ocultar código QR",
-      "projectMode": "Proyectar en pantalla",
-      "exitProject": "Salir de la proyección",
       "copyLink": "Copiar enlace",
       "linkCopied": "Enlace del juego copiado",
       "scanToJoin": "Escanea para unirte"
@@ -16712,7 +16199,6 @@ const es = {
         "toggle": "Duelos de rivales",
         "hint": "Cada estudiante tiene un rival de nivel parecido durante la ronda."
       },
-      "studentCap": "{{count}} / {{limit}} alumnos",
       "studentCapActive": "{{count}} estudiantes activos",
       "capTrialCta": "Prueba Pro gratis 7 días",
       "studentCapHeadsUpFull": "Lista llena de estudiantes activos. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo.",
@@ -16814,7 +16300,6 @@ const es = {
         "large": "Grande (7×7)"
       },
       "create": "Crear aula",
-      "createAnother": "Crear otra aula",
       "newClassHint": "Cada clase tiene su propio código para unirse.",
       "creating": "Creando...",
       "defaultName": "Mi clase",
@@ -16830,7 +16315,6 @@ const es = {
       "linkCopied": "Enlace de invitación copiado",
       "members": "{{count}} estudiantes",
       "member": "1 estudiante",
-      "noMembers": "Sin estudiantes aún",
       "settingUp": "Preparando tu aula...",
       "namePlaceholder": "p. ej., Inglés avanzado",
       "validation": {
@@ -16853,11 +16337,8 @@ const es = {
       },
       "presenter": {
         "present": "Presentar",
-        "visitUrl": "Visita:",
         "orEnterCode": "O ingresa el código:",
         "scanQr": "Escanea el código QR:",
-        "shareTip": "Comparte este código con tus estudiantes por Google Classroom, correo o mensaje de texto",
-        "pressEscape": "Presiona ESC para salir",
         "exit": "Salir de la presentación"
       },
       "language": "Idioma",
@@ -16873,7 +16354,6 @@ const es = {
       "googleClassroomTitle": "Únete a {{name}} en LexiClash",
       "googleClassroomBody": "Toca el enlace para entrar a nuestra clase. No hace falta cuenta: solo elige un nombre.",
       "createdBannerBody": "Comparte este código con tus alumnos.",
-      "dismissBanner": "Listo",
       "card": {
         "assign": "Asignar",
         "report": "Informe"
@@ -16942,10 +16422,7 @@ const es = {
     },
     "lesson": {
       "sectionTitle": "Tus lecciones",
-      "pasteWords": "Pega tu lista de palabras",
       "pasteWordsPlaceholder": "Una palabra por línea o separadas por comas",
-      "pasteWordsParsed": "{count} palabras listas",
-      "pasteWordsAdd": "Añadir {count} palabras",
       "create": "Crear lección",
       "edit": "Editar lección",
       "delete": "Eliminar lección",
@@ -16965,10 +16442,7 @@ const es = {
       "singleWordsOnly": "En el tablero solo se pueden jugar palabras sueltas. Quita o separa: {{terms}}",
       "notSingleWord": "No es una palabra",
       "cannotIntegrate": "Solo seguimiento",
-      "assignToClassroom": "Asignar a una clase (opcional)",
-      "noClassroomSelected": "Sin aula (lección personal)",
       "isPublic": "Hacer pública",
-      "publicDescription": "Otros profesores pueden descubrir esta lección",
       "save": "Guardar lección",
       "saved": "Lección guardada",
       "noLessons": "Sin lecciones aún",
@@ -16993,7 +16467,6 @@ const es = {
       },
       "definitionPlaceholder": "Agregar definición (opcional)...",
       "definitionCoverage": "{{count}}/{{total}} definiciones",
-      "saveChanges": "Guardar cambios",
       "editLesson": "Editar palabras y definiciones",
       "moreWords": "+{{count}} palabras más",
       "bulkImport": "Importar en lote",
@@ -17014,7 +16487,6 @@ const es = {
       "resumeDraftButton": "Continuar",
       "discardDraftButton": "Descartar",
       "startFromTemplate": "Empezar desde una plantilla",
-      "templateLoaded": "Plantilla cargada: {{count}} palabras",
       "words_one": "{{count}} palabra",
       "words_other": "{{count}} palabras"
     },
@@ -17034,8 +16506,6 @@ const es = {
       }
     },
     "progress": {
-      "noProgressYet": "Aún no hay progreso",
-      "selectFilters": "Selecciona filtros",
       "title": "Progreso de estudiantes",
       "student": "Estudiante",
       "wordsAttempted": "Intentadas",
@@ -17043,21 +16513,10 @@ const es = {
       "accuracy": "Precisión %",
       "lastActive": "Última actividad",
       "noData": "Sin datos de progreso aún",
-      "assignLessons": "Asigna lecciones para empezar a seguir el progreso de los estudiantes",
       "chartTitle": "Progreso de la clase en el tiempo",
       "wordsLearned": "Palabras aprendidas",
-      "expandDetails": "Ver desglose de palabras",
-      "exportCSV": "Exportar CSV",
       "exportSuccess": "Progreso exportado",
-      "noDataToExport": "Sin datos para exportar",
-      "allClassrooms": "Todas las aulas",
-      "allLessons": "Todas las lecciones",
       "anonymousStudent": "Estudiante {{id}}",
-      "breakdownWord": "Palabra",
-      "breakdownAttempts": "Intentos",
-      "breakdownCorrect": "Correctas",
-      "statusMastered": "Dominada",
-      "statusLearning": "Aprendiendo",
       "noWordsYet": "Sin palabras intentadas aún"
     },
     "stats": {
@@ -17388,8 +16847,7 @@ const es = {
       "streakDays_other": "{{count}} días"
     },
     "teacher": {
-      "activeGames": "Partidas activas",
-      "noActiveGames": "No hay juegos activos"
+      "activeGames": "Partidas activas"
     },
     "curriculum": {
       "title": "Biblioteca",
@@ -17402,10 +16860,6 @@ const es = {
       "preview": "Vista previa",
       "wordCount": "{{count}} palabras",
       "noResults": "Sin resultados",
-      "selectGrade": "Seleccionar grado",
-      "selectSubject": "Seleccionar materia",
-      "allGrades": "Todos los grados",
-      "allSubjects": "Todas las materias",
       "filters": {
         "title": "Filtros",
         "grade": "Grado",
@@ -17492,7 +16946,6 @@ const es = {
       "words": "palabras",
       "dueDate": "Fecha de entrega",
       "selectDate": "Seleccionar fecha",
-      "quickSelect": "Selección rápida",
       "today": "Hoy",
       "tomorrow": "Mañana",
       "goals": {
@@ -17580,13 +17033,9 @@ const es = {
       "findNWords_other": "Encuentra {{count}} palabras"
     },
     "completion": {
-      "overallProgress": "Progreso general",
       "studentsCompleted": "estudiantes completaron",
       "student": "Estudiante",
-      "notCompleted": "No completada",
-      "strugglingAreas": "Áreas de dificultad",
       "studentsMissed": "estudiantes fallaron",
-      "noStrugglingAreas": "Aún no se identificaron áreas de dificultad",
       "playedCount": "{played}/{total} jugaron",
       "nobodyYet": "Nadie ha jugado todavía. Los resultados aparecen aquí cuando los alumnos terminan.",
       "needHelp": "Necesitan ayuda",
@@ -17594,11 +17043,8 @@ const es = {
       "mostMissed": "Palabras más falladas",
       "missedBy": "{count}/{played} fallaron",
       "notPlayedTitle": "Aún no han jugado ({count})",
-      "allPlayed": "Todos han jugado.",
       "noMisses": "Sin fallos",
-      "loadFailed": "No se pudo cargar quién jugó.",
-      "eachStudent": "Cada alumno ({count})",
-      "noScores": "Aún no hay puntuaciones: estas partidas no guardaron resultados por palabra."
+      "loadFailed": "No se pudo cargar quién jugó."
     },
     "tracking": {
       "all": "Todas",
@@ -17607,19 +17053,15 @@ const es = {
       "completed": "Completadas",
       "practice": "Práctica",
       "duel": "Duelo",
-      "statusActive": "Activa",
       "statusOverdue": "Atrasada",
       "statusCompleted": "Completada",
       "untitledLesson": "Lección sin título",
       "dueDate": "Entrega",
       "studentsCompleted": "estudiantes",
       "createAssignment": "Crear tarea",
-      "noAssignments": "Sin tareas todavía",
-      "noAssignmentsFilter": "Sin tareas en esta categoría",
       "createFirst": "Crear primera tarea"
     },
     "duels": {
-      "noDuels": "Sin actividad de duelos reciente",
       "points": "pts",
       "async": "Asíncrono",
       "realtime": "En vivo"
@@ -17750,9 +17192,6 @@ const es = {
       "title": "Novedades para docentes",
       "button": "Novedades"
     },
-    "subscription": {
-      "classLimitReached": "Has alcanzado el límite de clases gratuitas. Pásate a Pro para tener clases ilimitadas."
-    },
     "lobby": {
       "joinTitle": "Únete al juego"
     },
@@ -17820,12 +17259,9 @@ const es = {
       "sheetHint": "Toca otro póster y abrimos la sala con ese.",
       "close": "Me quedo con este",
       "settings": "Ajuste fino",
-      "settingsHide": "Ocultar ajuste fino",
       "needsLesson": "Elige primero una lista de palabras",
       "launch": "Empezar un juego: {{mode}}",
       "tapAgain": "Toca otra vez para empezar",
-      "moreModes": "Más juegos ({{count}})",
-      "fewerModes": "Menos juegos",
       "sameCode": "El mismo código: nadie tiene que volver a entrar.",
       "switched": "Ahora toca {{mode}}, con el mismo código.",
       "switchFailed": "No se cambió. Vuelve a tocarlo.",
@@ -17846,7 +17282,6 @@ const es = {
       "joinAt": "Entra en",
       "gameCode": "Código de clase",
       "scanToJoin": "O escanea",
-      "inTheRoom": "en la sala",
       "readyCount": "{{ready}} de {{total}} listos",
       "nobodyYet": "Todavía no hay nadie",
       "nobodyYetHint": "Escribe el código de arriba. Quien entre primero se lleva la gloria.",
@@ -17900,9 +17335,7 @@ const es = {
     "wordcraftLive": {
       "rival": "El Barón",
       "you": "Tú",
-      "vsRival": "Tú contra el Barón",
       "tapLetters": "Toca las letras para formar una palabra",
-      "tapStart": "Toca la casilla donde empieza",
       "place": "PONER",
       "recall": "Retirar",
       "switchDirection": "Cambiar dirección",
@@ -17933,7 +17366,6 @@ const es = {
       "readyCount": "{{ready}} de {{total}} listas para jugar",
       "questions": "{{count}} preguntas",
       "words": "{{count}} palabras",
-      "lockedBadge": "Bloqueado",
       "played": "jugada {{count}} veces",
       "nothingReady": "Esta lección todavía no tiene palabras. Pídeselas a tu profe y vuelve.",
       "nextMode": "Siguiente: {{mode}}",
@@ -18150,11 +17582,9 @@ const es = {
         "boardLabel": "Tablero de letras de muestra",
         "samplePath": "Resaltada: {word}",
         "minLength": "Las palabras necesitan al menos {count} letras.",
-        "hiddenWords": "Palabras escondidas en este tablero",
-        "noneHidden": "Ninguna de las palabras elegidas cabe en un tablero de este tamaño."
+        "hiddenWords": "Palabras escondidas en este tablero"
       },
       "shuffle": "Mezclar tablero de muestra",
-      "freshBoardNote": "Esto es una muestra. El tablero real se genera de nuevo al empezar la partida, con otra combinación de tus palabras.",
       "skipped": {
         "title": "Palabras que no estarán en el tablero",
         "subtitle": "Los alumnos siguen practicándolas en las lecciones; simplemente no se pueden trazar en una cuadrícula de letras.",
@@ -18249,9 +17679,6 @@ const es = {
       "coverageMeterLabel": "{{percent}} % de las palabras de la lección encontradas",
       "moreWaysToReteach": "Más formas de repasar estas palabras",
       "fullReport": "Informe completo",
-      "unlockReport": "Desbloquear informe completo por {{price}}/mes",
-      "unlockReportMissed": "Mira quién falló estas {{count}} palabras por {{price}}/mes",
-      "unlockReportTrial": "Prueba Pro gratis {{days}} días: mira quién falló qué",
       "neverPlaced": "Nunca aparecieron en el tablero",
       "neverPlacedHint": "No cabían en el tablero: la clase nunca las vio. Juega una revancha para darles otra oportunidad.",
       "needsHelp": {
@@ -18332,9 +17759,6 @@ const es = {
       "launchMissGapQuestionPackLive": "Empezar un juego en vivo con preguntas sobre las palabras falladas",
       "missGapQuestionPackTitle": "Preguntas sobre las palabras falladas: {{lesson}}",
       "unpluggedReteachHint": "Los alumnos responden en la hoja impresa, sin dispositivos",
-      "unpluggedReteachReveal": "Mostrar",
-      "unpluggedReteachNext": "Siguiente",
-      "unpluggedReteachPrev": "Anterior",
       "unpluggedReteachProgress": "Palabra {{current}} de {{total}}",
       "unpluggedGameScore": "Puntos de la clase",
       "unpluggedGameStreak": "Racha",
@@ -18367,13 +17791,11 @@ const es = {
       "shareMissGapPracticeText": "{{lesson}}: práctica en casa con las palabras falladas (imprimir o guardar PDF): {{missed}}",
       "missGapPracticeEyebrow": "Práctica para casa",
       "missGapPracticeSubtitle": "Una hoja de práctica imprimible con las palabras que la clase falló: ábrela, imprímela o guárdala en PDF. Sin dispositivos.",
-      "missGapPracticeFoil": "Kahoot Unplugged no tiene tarea para casa. LexiClash sí",
       "missGapPracticePrintPdf": "Imprimir / guardar PDF de práctica",
       "assignMissGapAsyncHomework": "Dejar tarea con las palabras falladas",
       "assignMissGapAsyncEyebrow": "Deberes asíncronos",
       "assignMissGapAsyncHeading": "Práctica miss-gap con fecha de entrega",
       "assignMissGapAsyncSubtitle": "Los estudiantes juegan dos minutos con las palabras que la clase falló. Ves quién terminó, y terminar a tiempo mantiene viva la racha de la clase.",
-      "assignMissGapAsyncFoil": "Kahootopia Assignments son deberes de juego en vivo. LexiClash asigna práctica miss-gap asíncrona que alimenta la racha de clase",
       "assignMissGapAsyncDueLabel": "Fecha de entrega",
       "assignMissGapAsyncDueBanner": "Entrega {{due}}: termina la práctica miss-gap para mantener la racha de clase",
       "assignMissGapAsyncGoogleClassroom": "Asignar miss-gap asíncrono en Google Classroom",
@@ -18383,15 +17805,10 @@ const es = {
       "assignMissGapAsyncShareCopied": "Enlace copiado: pégalo para familias o Classroom",
       "assignMissGapAsyncUntracked": "Inicia sesión como docente de esta clase para que el enlace registre quién terminó.",
       "assignMissGapAsyncShareText": "{{lesson}}: deberes miss-gap para {{due}}. Palabras: {{missed}}",
-      "assignMissGapAsyncComplete": "Marcar práctica como completada (suma a la racha)",
-      "assignMissGapAsyncCompleted": "Práctica completa: racha de clase actualizada",
-      "assignMissGapAsyncStreak": "Racha de clase: {{streak}} día(s)",
       "missGapGradePassbackEyebrow": "Devolución de notas a Google Classroom",
       "missGapGradePassbackHeading": "Entrega tu nota de miss-gap",
       "missGapGradePassbackSubtitle": "Práctica terminada: tu puntuación está lista para entregarla en el cuaderno de notas de la clase.",
-      "missGapGradePassbackFoil": "Kahoot Marketplace sincroniza notas en Classroom. LexiClash hace lo mismo para la tarea async miss-gap, sin OAuth de lista",
       "missGapGradePassbackScore": "Nota: {{points}} / {{max}}",
-      "missGapGradePassbackOnTime": "A tiempo: nota completa + racha de clase",
       "missGapGradePassbackLate": "Entrega tarde: nota borrador reducida (racha sin cambios)",
       "missGapGradePassbackDue": "Fecha límite {{due}}",
       "missGapGradePassbackPrivacy": "No se comparten nombres ni se importa la lista de la clase. Solo se entrega la puntuación de esta práctica.",
@@ -18404,7 +17821,6 @@ const es = {
       "unpluggedGradePassbackEyebrow": "Devolución de notas a Google Classroom",
       "unpluggedGradePassbackHeading": "Entregar nota de Unplugged reteach",
       "unpluggedGradePassbackSubtitle": "Sesión en vivo lista: las palabras superadas por la clase van al libro de calificaciones de Classroom.",
-      "unpluggedGradePassbackFoil": "El add-on de Kahoot Classroom sincroniza puntuaciones en vivo. LexiClash hace lo mismo para Unplugged reteach, sin OAuth de lista",
       "unpluggedGradePassbackScore": "Nota: {{points}} / {{max}}",
       "unpluggedGradePassbackCleared": "La clase acertó {{cleared}} / {{total}} ({{accuracy}}%)",
       "unpluggedGradePassbackOnTime": "A tiempo: puntos de precisión completos",
@@ -18421,7 +17837,6 @@ const es = {
       "missGapWhatsAppHeading": "Enviar la práctica miss-gap a casa por WhatsApp",
       "missGapWhatsAppSubtitle": "Envía la tarjeta de práctica al chat de las familias con un toque: solo palabras de la clase, sin nombres de estudiantes.",
       "missGapWhatsAppParentSubtitle": "Practica con tu hijo/a las palabras falladas de {{lesson}}: imprime o abre la tarjeta.",
-      "missGapWhatsAppFoil": "La sync de notas de Classroom se queda en el libro. LexiClash manda la tarjeta miss-gap a casa por WhatsApp",
       "missGapWhatsAppDue": "Tarea para el {{due}}",
       "missGapWhatsAppWordsLabel": "Palabras de clase para practicar",
       "missGapWhatsAppPrivacy": "Sin nombres de alumnos. Solo palabras de clase, seguro para pegar en un grupo de WhatsApp de padres.",
@@ -18483,7 +17898,6 @@ const es = {
       "forTeachers": "Para docentes",
       "myClassroom": "Mi clase"
     },
-    "reviewDue": "{{count}} palabras para repasar",
     "postGame": {
       "wordsYouLearned": "Palabras nuevas",
       "found": "Encontradas",
@@ -18673,18 +18087,7 @@ const es = {
       "pinInvite": "Fija hasta {{max}} insignias favoritas"
     },
     "mastery": {
-      "flashcardPerfect": "¡Perfecto! Dominaste {{count}} palabras.",
-      "flashcardProgress": "¡Excelente! Aprendiste {{count}} palabras.",
-      "newWordsDiscovered": "Descubriste {{count}} palabras nuevas.",
       "keepPracticing": "¡Bien! Sigue encontrando palabras.",
-      "matchingPerfect": "¡Emparejamiento sin fallos!",
-      "matchingProgress": "¡Bien! Emparejaste {{count}} pares.",
-      "spellingPerfect": "¡Ortografía perfecta!",
-      "spellingProgress": "¡Bien! Ortografía correcta en {{count}} palabras.",
-      "blitzResult": "¡Encontraste {{count}} palabras en 60 segundos!",
-      "dailyChallengeComplete": "¡Desafío diario completado!",
-      "lessonMastered": "¡Lección completada! Dominas estas palabras.",
-      "lessonProgress": "¡Buen progreso! Sigue practicando.",
       "duel": {
         "win": "¡Victoria! Bien jugado.",
         "loss": "Buena partida. Próxima vez ganas.",
@@ -18808,7 +18211,6 @@ const es = {
       },
       "pressureFailed": "No se pudieron guardar los ajustes. Inténtalo de nuevo.",
       "pressureNeedsPro": "Los ajustes de presión son una función de Teacher Pro.",
-      "defaultClassroomName": "Mi aula",
       "questions": "Preguntas",
       "perQuestion": "Por pregunta",
       "namePrompt": {
@@ -18829,7 +18231,6 @@ const es = {
       "deselectAll": "Deseleccionar todo",
       "gameCreated": "Juego creado. Comparte el código.",
       "gameSettings": "Configuración del juego",
-      "joinedStudents": "Estudiantes unidos",
       "lessonsSelected": "{{count}} lecciones elegidas",
       "lessonSelected": "1 lección elegida",
       "missingRequirements": "Faltan requisitos",
@@ -18842,23 +18243,18 @@ const es = {
       "noClassrooms": "Aún no has creado clases",
       "noLessonsAvailable": "Sin lecciones. Crea una primero.",
       "noStudentsYet": "Ningún estudiante se ha unido aún",
-      "reviewAndStart": "Revisar e iniciar",
       "scanToJoin": "Escanea para entrar",
       "selectAllLessons": "Seleccionar todas",
       "selectClassroom": "Elige una clase",
-      "selectClassroomAndLessons": "Configurar juego",
       "selectClassroomAndLessonsDesc": "Elige clase y lecciones",
       "selectLessons": "Elige lecciones",
       "shareCode": "Código de entrada",
-      "shareCodeWithStudents": "Comparte este código con tu clase",
       "startGame": "Iniciar juego",
       "createRoom": "Crear sala",
       "startGameDescription": "Lanza el juego en vivo",
       "studentCount": "{{count}} estudiantes unidos",
-      "studentsCanScan": "Los estudiantes pueden escanear el código QR para unirse",
       "title": "Juego en vivo",
       "waitingForPlayers": "Preparando tu juego de clase...",
-      "waitingForStudents": "Esperando a los estudiantes",
       "words": "{{count}} palabras",
       "words_one": "{{count}} palabra",
       "words_other": "{{count}} palabras"
@@ -18921,8 +18317,6 @@ const es = {
         "duels": "Duelos de palabras en vivo",
         "freeForever": "Los docentes nuevos tienen 7 días gratis con tarjeta y luego pagan $9/mes. Los estudiantes siempre juegan gratis.",
         "proTier": "Teacher Pro",
-        "everythingInFree": "Todo lo del plan Gratis",
-        "classLimitPro": "Clases ilimitadas",
         "studentLimitPro": "Sin límite de alumnos por clase",
         "analytics": "Analíticas de progreso por estudiante",
         "chooseNow": "Obtener Teacher Pro",
@@ -18933,17 +18327,11 @@ const es = {
         "headline": "Duelos de Palabras",
         "subtext": "Compite con amigos en tiempo real"
       },
-      "freeAccess": "7 días gratis",
       "resourcesAriaLabel": "Recursos educativos",
-      "goToDashboard": "Ir al panel",
       "premium": "Premium",
-      "roleGuest": "Invitado",
-      "roleStudent": "Estudiante",
-      "roleTeacher": "Docente",
       "socialProof": "Miles de docentes ya lo usan.",
       "student": "Estudiante",
       "studentCta": "Empezar a aprender",
-      "studentJoinCta": "Entrar con el código de clase",
       "studentDesc": "Aprende vocabulario jugando",
       "studentFeature1": "Ve tu progreso en tiempo real",
       "studentFeature2": "Gana XP, insignias y rachas",
@@ -18960,16 +18348,11 @@ const es = {
       "hero": {
         "eyebrow": "Para docentes de inglés, hebreo, sueco, japonés, español y ruso",
         "h1": "Juegos de vocabulario para tu aula, sin cuentas de estudiantes.",
-        "sub": "Juegos de palabras multijugador para toda la clase con tus propias listas de palabras. Sin cuentas, sin anuncios, sin descargas: juega en cualquier navegador. Diseñado de forma nativa para {count} idiomas. Los docentes tienen 7 días gratis con tarjeta; después, Teacher Pro cuesta $9/mes con clases y estudiantes ilimitados.",
-        "cta_primary": "Solicitar acceso como docente",
-        "cta_secondary": "Ver demo",
-        "cta_note": "7 días gratis, luego $9/mes • Acceso al instante",
-        "cta_schools": "¿Escuela o distrito? Ver planes →"
+        "sub": "Juegos de palabras multijugador para toda la clase con tus propias listas de palabras. Sin cuentas, sin anuncios, sin descargas: juega en cualquier navegador. Diseñado de forma nativa para {count} idiomas. Los docentes tienen 7 días gratis con tarjeta; después, Teacher Pro cuesta $9/mes con clases y estudiantes ilimitados."
       },
       "mock": {
         "tab": "Juego de clase",
         "live": "En vivo",
-        "join_label": "Código de acceso",
         "players": "28 jugando",
         "board_caption": "Toca las letras para formar palabras",
         "leaderboard_title": "Clasificación en vivo",
@@ -19048,11 +18431,7 @@ const es = {
         },
         "row": {
           "native_multilingual": "Nativo multiidioma (RTL, IME, diacríticos)",
-          "ad_free_students": "Cero anuncios para estudiantes",
-          "live_multiplayer": "Multijugador en vivo + asíncronos",
-          "brain_training": "Ejercicios mentales integrados",
-          "game_variety": "6 modos (no solo quizzes)",
-          "free_for_teachers": "Los estudiantes siempre juegan gratis"
+          "ad_free_students": "Cero anuncios para estudiantes"
         }
       },
       "trust": {
@@ -19112,11 +18491,9 @@ const es = {
         "button": "Contactar para precios por distrito"
       },
       "esl-word-games": {
-        "course_name": "Juegos de palabras ESL de LexiClash",
         "course_desc": "Vocabulario, ortografía y multijugador en vivo para aulas ESL, en 6 idiomas nativos."
       },
       "vocabulary-games-classroom": {
-        "course_name": "Juegos de vocabulario en clase",
         "course_desc": "Juegos en vivo y asíncronos con analíticas para docentes, sin anuncios."
       },
       "welcomeBack": "Hola de nuevo",
@@ -19156,11 +18533,9 @@ const es = {
       "level": "Nivel {{level}}",
       "reached": "¡Hito alcanzado!",
       "titleUnlocked": "¡Título desbloqueado!",
-      "xpBonus": "+{{xp}} XP",
-      "xpRemaining": "{{xp}} XP para el siguiente nivel"
+      "xpBonus": "+{{xp}} XP"
     },
     "onboarding": {
-      "getStarted": "Empezar",
       "of": "de",
       "step": "Paso {{current}}",
       "title": "Cómo funciona LexiClash en tu clase",
@@ -19685,13 +19060,11 @@ const es = {
       },
       "gameEnded": {
         "joinClassLine": "El juego de tu profe acaba de terminar. Únete a tu clase ahora y entrarás en el próximo.",
-        "nextGameToast": "Ese juego acaba de terminar. Ya estás en la clase, así que entrarás en el próximo.",
         "title": "Este juego terminó",
         "restart": "Reiniciar el juego",
         "retry": "Reintentar",
         "toClass": "Ir a mi clase",
         "newCode": "Poner otro código",
-        "practiceLine": "El juego de tu profe terminó. Juega la ronda de práctica de hoy.",
         "practiceCta": "Jugar la práctica de hoy"
       },
       "lessonsAssigned": "Lecciones asignadas",
@@ -19725,7 +19098,6 @@ const es = {
       "allowLateJoin": "Permitir entrada tardía",
       "lateJoin": "Entrada tardía",
       "allowLateJoinDesc": "Los jugadores pueden unirse después de empezar",
-      "setDefault": "Usar por defecto",
       "setDefaultDesc": "Usar esta config por defecto para esta lección",
       "save": "Guardar",
       "saving": "Guardando...",
@@ -19751,14 +19123,10 @@ const es = {
       "found": "Encontradas",
       "total": "Total",
       "completion": "Puntuación",
-      "foundList": "Palabras que Encontraste",
-      "missedList": "Palabras que Perdiste",
       "perfectScore": "¡Perfecto! Encontraste todas las palabras de la lección"
     },
     "badges": {
       "wordExplorer": "Explorador de Palabras",
-      "vocabMaster": "Maestro del Vocabulario",
-      "speedScholar": "Erudito Veloz",
       "locked": "Bloqueado"
     },
     "reports": {
@@ -19766,22 +19134,14 @@ const es = {
       "subtitle": "Descargas en PDF para padres y alumnos",
       "classReport": "Reporte de clase",
       "studentReport": "Reporte de alumno",
-      "exportPDF": "PDF",
-      "exportCSV": "CSV",
       "generateReport": "Generar",
       "generating": "Generando...",
       "dateRange": "Período",
       "allTime": "Todo",
       "lastWeek": "Últimos 7 días",
-      "lastMonth": "Últimos 30 días",
       "custom": "Personalizado",
       "from": "Desde",
       "to": "Hasta",
-      "selectStudent": "Elige alumno",
-      "allStudents": "Todos",
-      "noDataAvailable": "Sin datos",
-      "reportGenerated": "¡Listo!",
-      "downloadReady": "Descarga lista",
       "metrics": {
         "wordsLearned": "Palabras aprendidas",
         "totalWords": "Total",
@@ -19808,16 +19168,11 @@ const es = {
         "practiceHistory": "Historial",
         "recommendations": "Recomendaciones"
       },
-      "studentRanking": "Ranking",
       "rank": "Pos.",
       "student": "Alumno",
       "score": "Puntuación",
       "noStudents": "Sin alumnos",
-      "printReport": "Imprimir",
-      "emailReport": "Enviar por email",
       "error": {
-        "generateFailed": "Error al generar",
-        "exportFailed": "Error al descargar",
         "noData": "Sin datos"
       }
     },
@@ -19850,13 +19205,11 @@ const es = {
       "rate_limited": "Demasiados intentos. Vuelve a intentarlo en 24 horas.",
       "success_title": "¡Ya estás dentro! 🎉",
       "success_body": "Acceso de profesor concedido al instante.",
-      "success_next": "Llevándote a tu panel de profesor…",
       "approval_pending_title": "¡La tenemos! ⏳",
       "approval_pending_body": "Tu solicitud llegó, pero la aprobación aún se está completando de nuestro lado.",
       "approval_pending_retry": "Envíala de nuevo para reintentarlo al instante, o espera y te escribiremos en cuanto esté lista.",
       "approval_pending_back": "Volver al formulario",
       "pending_title": "Tu solicitud está en revisión",
-      "pending_body": "Recibida. Te avisaremos pronto.",
       "load_error_title": "No pudimos comprobar tu cuenta de docente",
       "load_error_body": "El fallo es nuestro, no tuyo. Inténtalo de nuevo y, si sigue pasando, recarga la página.",
       "load_error_retry": "Reintentar",
@@ -19875,13 +19228,7 @@ const es = {
       "submitted_on": "Enviada el",
       "already_approved_title": "Ya tienes acceso de profesor.",
       "go_to_teacher": "Ir al panel",
-      "class_ready_cta": "Tu clase está lista",
       "class_ready_title": "Tu clase está lista",
-      "class_ready_body": "Comparte este código. Los alumnos entran desde el móvil — sin cuenta.",
-      "class_ready_code": "Código de acceso",
-      "class_ready_qr": "Escanea para unirte",
-      "class_ready_test": "Entra desde tu móvil como alumno de prueba",
-      "class_ready_test_hint": "Una entrada de prueba no inicia la prueba de la clase.",
       "class_ready_hq": "Inicio del docente",
       "class_ready_creating": "Preparando tu clase…",
       "class_ready_error": "No pudimos abrir una clase. Inténtalo de nuevo o ve al inicio.",
@@ -19904,18 +19251,14 @@ const es = {
       "see_how": "¿Quieres verlo antes? Prueba la vista previa del juego",
       "nav_pricing": "Precios",
       "footer_note": "Sin cuentas de estudiantes. Los estudiantes entran con un código de clase y un nombre visible.",
-      "hero_alt": "La mascota de LexiClash da la bienvenida a un aula de cubos de letras",
       "verify_email_title": "Verifica tu correo primero",
       "verify_email_body": "Enviamos un enlace de confirmación a {email}. Confírmalo para desbloquear la solicitud de acceso docente.",
       "verify_email_resend": "Reenviar correo de confirmación",
       "verify_email_sending": "Enviando…",
       "verify_email_resent": "Enviado: revisa tu bandeja de entrada",
       "verify_email_refresh": "Ya lo verifiqué: actualizar",
-      "email_locked_hint": "Las solicitudes se vinculan al correo verificado de tu cuenta.",
       "greeting": "¡Hola, {name}! 👋",
       "greeting_noname": "¡Ya casi está! 👋",
-      "greeting_sub": "Ya tenemos tu nombre y correo de tu cuenta. Solo faltan dos cositas.",
-      "applying_as": "Solicitas como",
       "role_q": "Primero: ¿cuál eres tú?",
       "use_case_q": "Ahora lo divertido 🎯",
       "use_case_hint": "¿Cómo usarás LexiClash con tus estudiantes? Una o dos frases bastan.",
@@ -19926,8 +19269,6 @@ const es = {
       "use_case_ex3": "Juegos en equipo en vivo para repasar ortografía",
       "use_case_remaining": "faltan {count} caracteres",
       "use_case_ready": "¡Perfecto, con eso basta! ✨",
-      "school_q": "¿Dónde está tu aula? (opcional)",
-      "school_placeholder": "Escuela, centro de refuerzo o educación en casa",
       "next": {
         "step1_title": "Crea tu cuenta",
         "step1_body": "Con Google o con tu correo. Este paso no pide tarjeta.",
@@ -19939,11 +19280,7 @@ const es = {
       "pro_title": "¿Quieres Teacher Pro?",
       "pro_body": "{days} días gratis y luego {price} al mes",
       "pro_cta": "Ver Teacher Pro",
-      "regular_game_title": "¿No eres maestro/a? Sin problema.",
-      "regular_game_body": "LexiClash es gratis para todos. Juega primero, solicita acceso después.",
-      "try_mp": "Jugar multijugador",
-      "try_blast": "Probar Blast",
-      "try_daily": "Caza diaria"
+      "regular_game_title": "¿No eres maestro/a? Sin problema."
     },
     "trial": {
       "title": "Tu prueba de profesor está activa 🎉",
@@ -19959,9 +19296,7 @@ const es = {
       "expired_title": "Tu prueba de profesor ha terminado",
       "expired_kept": "Tus clases y listas de palabras siguen gratis. Los informes, el dominio de palabras y el modo calmado requieren Pro.",
       "recap": "En tu prueba — partidas jugadas: {{games}}, estudiantes en tu lista: {{students}}",
-      "recapGamesOnly": "En tu prueba — partidas jugadas: {{games}}",
-      "expired_body": "Tu periodo de prueba gratis ha terminado. Vuelve a solicitarlo o escríbenos para conservar el modo aula.",
-      "renew_cta": "Renovar acceso de profesor"
+      "recapGamesOnly": "En tu prueba — partidas jugadas: {{games}}"
     },
     "forSchools": {
       "form": {
@@ -20032,44 +19367,26 @@ const es = {
       }
     },
     "teacher": {
-      "welcome_banner_title": "¡Cuenta aprobada, bienvenido/a! 🎉",
-      "welcome_banner_body": "Tu cuenta está lista. Crea aulas, asigna juegos y monitorea el progreso en tiempo real.",
-      "welcome_banner_dismiss": "Perfecto"
+      "welcome_banner_title": "¡Cuenta aprobada, bienvenido/a! 🎉"
     },
     "tour": {
-      "watchButton": "Ver cómo funciona",
-      "goToStep": "Ir al paso {n}",
       "title": "Cómo funciona",
       "classroomNameLabel": "Nombre del aula",
       "languageFocusLabel": "Enfoque del idioma",
-      "englishLearnersOption": "Estudiantes de inglés",
-      "createClassroomButton": "Crear aula",
-      "shareCodeText": "Comparte este código con tus estudiantes",
-      "codeFormatLabel": "Código de 6 caracteres",
-      "enterCodeOnPhonesText": "Los estudiantes ingresan el código en sus teléfonos",
-      "studentsJoinOneByOneText": "Los estudiantes se unen uno a uno",
-      "studentJoinedBadge": "se unió",
-      "nStudentsJoinedText": "{count} de 3 estudiantes se unieron",
-      "roundResultsHeading": "Resultados de la ronda 1"
+      "codeFormatLabel": "Código de 6 caracteres"
     }
   },
   "crazygames": {
     "ads": {
-      "watchForReward": "Ver anuncio por {{reward}}",
-      "adPlaying": "Reproduciendo anuncio...",
-      "adError": "Anuncio no disponible",
-      "adblockDetected": "Adblock detectado: algunas funciones pueden estar limitadas",
-      "thanksForWatching": "¡Gracias por ver!"
+      "adError": "Anuncio no disponible"
     },
     "cloudSave": {
       "syncing": "Sincronizando progreso...",
       "syncSuccess": "Progreso sincronizado",
-      "syncError": "Falló la sincronización. Lo intentaremos de nuevo",
-      "conflictResolved": "Progreso actualizado desde la nube"
+      "syncError": "Falló la sincronización. Lo intentaremos de nuevo"
     },
     "retention": {
       "streakDay": "¡Día {{n}} de racha!",
-      "keepStreak": "Vuelve mañana para mantener tu racha",
       "firstDay": "¡Buena partida! Vuelve mañana para empezar una racha."
     }
   },
@@ -20135,7 +19452,6 @@ const es = {
   "notifications": {
     "title": "Notificaciones",
     "bell": "Notificaciones",
-    "bellUnread": "{count} notificaciones sin leer",
     "empty": "Sin notificaciones aún",
     "emptyDesc": "Cuando recibas notificaciones, aparecerán aquí",
     "markAllRead": "Marcar todo como leído",
@@ -20260,7 +19576,6 @@ const es = {
       "playClassic": "Clásico",
       "playWordCraft": "WordCraft",
       "playCrossword": "Crucigrama",
-      "playWordfall": "Wordfall",
       "playParty": "Fiesta",
       "playWordTower": "Torre de palabras"
     }
@@ -20380,9 +19695,6 @@ const es = {
       "cta": "Recompensas dobles +{amount}",
       "earning": "Doblando..."
     },
-    "reveal": {
-      "freeViaAd": "Revelar gratis (anuncio)"
-    },
     "timeLow": {
       "cta": "Añadir +{seconds}s",
       "earning": "Añadiendo tiempo..."
@@ -20392,10 +19704,7 @@ const es = {
     "badge": "Consejo",
     "title": "Ve en CUALQUIER dirección",
     "subtitle": "Las letras se conectan si se tocan, incluso en diagonal.",
-    "tryPrompt": "Te toca: traza la palabra en diagonal",
-    "donePrompt": "¡Bien! Las diagonales también cuentan 🎉",
-    "cta": "A jugar",
-    "ctaWait": "{{seconds}} s"
+    "cta": "A jugar"
   },
   "firstLesson": {
     "skipLabel": "Saltar lección",
@@ -20597,14 +19906,10 @@ const es = {
     "title": "Práctica",
     "subtitle": "Un lugar tranquilo para aprender cada modo",
     "greet": "Elige un modo y juega",
-    "quickStartCta": "Empezar práctica",
-    "skipAllCta": "Saltar práctica y jugar de verdad",
     "progress": "{done} de {total} modos completos",
     "progressLabel": "Tu progreso",
     "stepCount": "{done}/{total}",
-    "completedBadge": "Completado",
     "completedDesc": "Toca para jugar de nuevo",
-    "navAria": "Modos de práctica",
     "backToHub": "← Inicio",
     "playLabel": "Jugar",
     "playAgainLabel": "Jugar de nuevo",
@@ -20629,7 +19934,6 @@ const es = {
   "availableOpponents": "Oponentes disponibles",
   "backToLobby": "Volver a la sala",
   "cancel": "Cancelar",
-  "challengeAction": "Desafiar",
   "challengeFrom": "Desafío de {{name}}",
   "challengePlayer": "Desafiar a {{name}}",
   "challengeReceived": "¡Desafío recibido!",
@@ -20655,7 +19959,6 @@ const es = {
   "realTime": "Tiempo real",
   "turnBasedDesc": "Juega a tu ritmo",
   "realTimeDesc": "Compite en vivo",
-  "waitingForStart": "Esperando a que el oponente se una...",
   "timeRemaining": "Tiempo restante",
   "yourScore": "Tu puntaje",
   "opponentScore": "Puntaje del oponente",
@@ -20668,18 +19971,12 @@ const es = {
   "opponentDisconnected": "Oponente desconectado",
   "autoForfeitMessage": "Ganarás automáticamente si no se reconecta",
   "reconnecting": "Reconectando...",
-  "opponentReconnected": "Oponente reconectado",
-  "waitingReconnect": "Esperando reconexión",
   "secondsLeft": "segundos restantes",
   "forfeit": "Abandonar",
   "forfeitTitle": "¿Abandonar duelo?",
   "forfeitDescription": "Perderás este duelo y tu oponente ganará. No se puede deshacer.",
   "forfeitConfirm": "Sí, abandonar",
   "forfeitCancel": "Cancelar",
-  "wonByForfeit": "Ganado por abandono",
-  "lostByForfeit": "Perdido por abandono",
-  "realtimeDuel": "Duelo en tiempo real",
-  "duelComplete": "¡Duelo completado!",
   "leadChange": {
     "tookLead": "¡Vas a la cabeza!",
     "tookTheLeadVerb": "¡tomó la delantera!",
@@ -20886,9 +20183,7 @@ const es = {
       "xp": "+{{xp}} XP",
       "gold": "+{{gold}} Oro"
     },
-    "weeklyWordMastery": "Maestría Semanal de Palabras",
     "weeklyWordMasteryDesc": "Domina {target} palabras esta semana",
-    "questOptions": "Opciones de misión",
     "completion": {
       "title": "¡Misión Cumplida!",
       "grandSlam": "¡Grand Slam!",
@@ -20987,8 +20282,7 @@ const es = {
     "position": "Posición",
     "score": "Puntaje",
     "rewards": "Premios",
-    "you": "Tú",
-    "noParticipants": "Sin participantes todavía"
+    "you": "Tú"
   },
   "league": {
     "resetsIn": "Se reinicia en {time}",
@@ -21075,11 +20369,7 @@ const es = {
       "multipleLanguages": "¿Puedo jugar en varios idiomas?",
       "devices": "¿Qué dispositivos son compatibles?",
       "internet": "¿Necesito conexión a internet para jugar?",
-      "reportBug": "¿Cómo reporto un error o problema técnico?",
-      "changeProfile": "¿Cómo cambio mi nombre de usuario o perfil?",
-      "multipleDevices": "¿Puedo jugar en varios dispositivos?",
       "deleteAccount": "¿Cómo elimino mi cuenta?",
-      "dataSafe": "¿Están seguros mis datos?",
       "ads": "¿LexiClash muestra anuncios?",
       "optOut": "¿Puedo optar por no participar en la recopilación de datos?"
     },
@@ -21093,11 +20383,7 @@ const es = {
       "multipleLanguages": "Sí. LexiClash admite hebreo, inglés, sueco y japonés. Puedes cambiar de idioma en Configuración. Cada idioma tiene su propio diccionario y clasificaciones.",
       "devices": "LexiClash funciona en todos los dispositivos modernos, incluyendo computadoras de escritorio, tabletas y smartphones. Admitimos las últimas versiones de Chrome, Firefox, Safari y Edge.",
       "internet": "Sí, se requiere conexión a internet para el modo multijugador y los desafíos diarios. Sin embargo, puedes jugar en modo un jugador sin conexión si previamente cargaste el juego.",
-      "reportBug": "Si encuentras un error, contáctanos en lexiclash.game@gmail.com o en Instagram @lexi.clash. Incluye detalles sobre lo que sucedió y qué dispositivo/navegador estabas usando.",
-      "changeProfile": "Ve a Configuración (ícono de engranaje en el encabezado) y navega a la sección de Perfil. Allí puedes actualizar tu nombre de usuario, avatar y otros detalles del perfil.",
-      "multipleDevices": "Sí. Si creas una cuenta con Google, tu progreso, estadísticas y configuración se sincronizan automáticamente en todos tus dispositivos.",
       "deleteAccount": "Para eliminar tu cuenta, ve a Configuración > Cuenta > Eliminar cuenta. Esta acción es permanente y borrará todos tus datos, incluyendo estadísticas, logros e historial de juegos.",
-      "dataSafe": "Sí. Nos tomamos la privacidad en serio y solo recopilamos los datos necesarios para operar el juego. Usamos cifrado estándar de la industria y nunca vendemos tu información personal. Consulta nuestra Política de Privacidad para más detalles.",
       "ads": "Nos asociamos con Google AdMob para mostrar anuncios relevantes. Los anuncios nos ayudan a mantener el juego gratuito para todos. Puedes obtener más información sobre la personalización de anuncios y las opciones de exclusión en nuestra Política de Privacidad.",
       "optOut": "Si bien cierta recopilación de datos es necesaria para el funcionamiento del juego (como tu nombre de usuario y puntuaciones), puedes optar por no participar en análisis y anuncios personalizados en Configuración > Privacidad."
     }
@@ -21382,7 +20668,6 @@ const es = {
   "toast": {
     "found": "¡ENCONTRADA!",
     "nah": "NO.",
-    "seenIt": "YA LA VÍ.",
     "jackpot": "¡PREMIO!",
     "rejection": {
       "notInDictionary": "No está en el diccionario",
@@ -21410,16 +20695,12 @@ const es = {
     "level": "Nvl {{level}}"
   },
   "autoPlay": {
-    "nextGameIn": "Siguiente juego en {{seconds}}...",
     "playAgain": "JUGAR DE NUEVO",
     "exit": "Salir",
     "shuffling": "MEZCLANDO..."
   },
   "urgency": {
-    "streakAtRisk": "¡Tu racha de {{count}} días termina en {{hoursLeft}} horas!",
-    "streakAction": "Juega ahora para salvarla",
-    "dailyUnsolved": "Desafío diario #{{puzzleNumber}}: lo resolvió el {{solveRate}}%. ¿Puedes tú?",
-    "dailyAction": "Acepta el desafío"
+    "streakAtRisk": "¡Tu racha de {{count}} días termina en {{hoursLeft}} horas!"
   },
   "dailyMissions": {
     "title": "Misiones del día",
@@ -21445,14 +20726,9 @@ const es = {
   },
   "vocabulary": {
     "title": "Colección de palabras",
-    "dueForReview": "{{count}} palabras para repasar",
     "totalCollected": "{{count}} palabras recopiladas",
     "mastered": "{{count}} dominadas",
-    "reviewNow": "Revisar ahora",
-    "iKnowIt": "Lo sé",
-    "somewhat": "Algo",
     "forgot": "Olvidé",
-    "reviewComplete": "¡Revisión completa!",
     "empty": "Juega para descubrir palabras raras"
   },
   "powerHour": {
@@ -21464,9 +20740,6 @@ const es = {
   "vault": {
     "title": "LA BÓVEDA",
     "open": "¡La Bóveda está abierta!",
-    "closesIn": "Cierra en {{time}}",
-    "enterVault": "Entrar a la Bóveda",
-    "nextVault": "Próxima bóveda en {{time}}",
     "leaderboard": "Mejores puntuaciones",
     "yourRank": "Tu puesto: #{{rank}}",
     "completed": "¡Guardado!",
@@ -21897,10 +21170,8 @@ const es = {
       "notWord": "No está en el diccionario"
     },
     "dictLoading": "Cargando diccionario…",
-    "ironStreak": "Racha de hierro",
     "heat": {
       "label": "Calor de Forja",
-      "masterForge": "¡GRAN FORJA!",
       "aria": "{{heat}} de 3 creaciones perfectas"
     },
     "scoreTier": {
@@ -21915,9 +21186,6 @@ const es = {
     "roundOf": "Ronda {{round}} de {{max}}",
     "bestRound": "Mejor ronda",
     "runs": "Partidas",
-    "chooseRune": "Elige tu runa",
-    "yourRunes": "Tus runas",
-    "replaceWhich": "¿Qué runa reemplazar?",
     "cancel": "Cancelar",
     "skip": "Saltar",
     "bonusPoints": "pts extra en la próxima ronda",
@@ -21931,45 +21199,24 @@ const es = {
     "totalScore": "Puntuación total",
     "tryAgain": "Reintentar",
     "exit": "Salir",
-    "roundCleared": "Superado",
     "tapToContinue": "Toca para continuar",
-    "forgeXp": "XP de Forja",
     "rune": {
-      "vowelMiner": "+3 puntos por cada vocal en la palabra",
-      "rareFinder": "+5 puntos por letra rara (J,K,Q,X,Z)",
       "doubleDown": "+8 puntos si la palabra tiene letras dobles",
       "firstBlood": "+15 puntos en la primera palabra de cada ronda",
-      "longHaul": "+2 puntos por letra después de la 4ª",
       "wordSmith": "×1,5 para palabras de 5+ letras",
       "speedDemon": "×2 si encuentras la palabra en 3 segundos",
-      "comboFire": "×1,2 por palabra consecutiva (¡acumulable!)",
-      "criticalHit": "20% de probabilidad de ×3 en cualquier palabra",
-      "palindromePower": "×4 para palíndromos",
-      "alliteration": "×2 si empieza con la misma letra que la anterior",
-      "echo": "La última letra de cada palabra puntúa doble",
-      "chainLink": "×2 si empieza con la última letra de la anterior",
-      "timeWarp": "+10 segundos por ronda",
-      "hintWhisper": "Una palabra resaltada al inicio de la ronda",
-      "berserker": "Multiplicador ×3, pero el temporizador es de solo 40 segundos",
-      "tunnelVision": "×4 para 7+ letras, palabras de 3-4 letras puntúan 0",
-      "gambler": "50% de probabilidad de ×5 o ×0 en cada palabra",
-      "glassCannon": "×2 en todo, falla un objetivo = muerte instantánea"
+      "echo": "La última letra de cada palabra puntúa doble"
     },
     "boss": {
       "censor": "Todas las vocales valen 0 puntos",
-      "abbreviator": "Solo cuentan palabras de 3-4 letras",
       "purist": "Solo cuentan palabras de 6+ letras",
-      "banisher": "Una letra común se elimina del tablero",
       "fog": "La mitad de las fichas están boca abajo",
       "rot": "3 fichas se convierten en piedra cada 15 segundos",
       "shuffle": "El tablero se reorganiza cada 20 segundos",
       "shrink": "El tablero es 4×4 en lugar de 5×5",
       "wall": "La puntuación objetivo se duplica",
       "clock": "El temporizador es solo 30 segundos",
-      "thief": "Cada palabra cuesta 5 puntos",
-      "escalator": "El objetivo aumenta 5% por palabra",
-      "nullifier": "Tus 2 primeras ranuras de runas están desactivadas",
-      "inverter": "Runas de chip desactivadas, solo funcionan los multiplicadores"
+      "thief": "Cada palabra cuesta 5 puntos"
     }
   },
   "wheel": {
@@ -22063,16 +21310,13 @@ const es = {
   "globalRank": {
     "top": "Top {{percentile}}% global",
     "behind": "{{count}} jugadores detrás de ti",
-    "socialProof": "Hoy se unieron {{count}} jugadores",
-    "aboveYourNorm": "+{{delta}}% sobre tu promedio",
-    "belowYourNorm": "{{delta}}% bajo tu promedio"
+    "socialProof": "Hoy se unieron {{count}} jugadores"
   },
   "wordcraft": {
     "botPassed": "WordBot pasó su turno",
     "domination": "¡Dominación!",
     "combo": "COMBO",
     "title": "WordCraft",
-    "adminBadge": "Sandbox de admin · Tablero de palabras",
     "you": "Tú",
     "bot": "WordBot",
     "rival": "Rival",
@@ -22096,7 +21340,6 @@ const es = {
     "closeGame": "¡Muy reñido!",
     "playAgain": "Jugar de nuevo",
     "home": "Inicio",
-    "finalTiles": "¡Últimas fichas!",
     "difficulty": {
       "label": "Dificultad",
       "easy": "Fácil",
@@ -22205,16 +21448,11 @@ const es = {
     "cardsModeDesc": "Juega rondas cronometradas, elige una carta de poder entre ronda y ronda y busca un total enorme.",
     "passPlayModeTitle": "WordCraft: Por turnos",
     "passPlayModeDesc": "Dos jugadores, un dispositivo. Túrnense, oculten el atril al pasar y gana quien sume más.",
-    "betaLocked": "Requiere acceso beta",
     "heatLabel": "Calor",
     "overdrive": "¡SOBREMARCHA!",
     "burnout": "¡AGOTADO! Se salta el turno…",
     "heatStamp": {
-      "exitOverdrive": "¡COBRADO!",
       "recover": "RECUPERADO"
-    },
-    "scorePreview": {
-      "bingoReady": "¡BINGO!"
     },
     "encouragement": {
       "0": "¡Buena palabra!",
@@ -22282,13 +21520,11 @@ const es = {
     "legend": {
       "title": "Bonificaciones",
       "tw": "TW · ×3 palabra",
-      "dw": "DW · ×2 palabra",
       "tl": "TL · ×3 letra",
       "dl": "DL · ×2 letra"
     },
     "premiumLabel": {
       "tw": "3P",
-      "dw": "2P",
       "tl": "3L",
       "dl": "2L"
     },
@@ -22894,7 +22130,6 @@ const es = {
     "pcTitle": "Control parental",
     "pcIntro": "Elige qué funciones sociales están disponibles en esta cuenta. Confirma que eres adulto para hacer cambios.",
     "pcAdultGateLabel": "Año de nacimiento del adulto",
-    "pcUnlock": "Desbloquear ajustes",
     "pcAdultError": "Introduce el año de nacimiento de un adulto para continuar.",
     "pcChatLabel": "Chat en el juego con otros jugadores",
     "pcFriendMsgLabel": "Mensajes directos con amigos",
@@ -23405,7 +22640,6 @@ const es = {
       "next": "Siguiente",
       "practiceAgain": "Practicar otra vez",
       "readyLocked": "Aprende {count} palabras para poder marcar listo",
-      "quickRecall": "Repaso rápido",
       "finished": "¡Las recordaste todas!",
       "wrongComeback": "Esta palabra vuelve en un ratito, así que tendrás otra oportunidad.",
       "peeked": "{count} de {total} vistas",
@@ -23446,9 +22680,7 @@ const es = {
       "hintMore": "Una letra más. Las palabras necesitan al menos 2.",
       "hintAnchor": "Ahora toca una casilla junto a una ficha del tablero.",
       "hintReady": "¡Bien! Pulsa PONER.",
-      "targetsProgress": "{found}/{total} palabras de la lección",
-      "showTargets": "Ver palabras de la lección",
-      "hideTargets": "Ocultar palabras de la lección"
+      "targetsProgress": "{found}/{total} palabras de la lección"
     },
     "practice": {
       "answerIs": "Se escribe",
@@ -23499,23 +22731,16 @@ const es = {
     },
     "checklist": {
       "firstStudent": "Que se una tu primer estudiante",
-      "firstGame": "Juega tu primera partida en vivo",
-      "firstGameCta": "Ver tus informes"
+      "firstGame": "Juega tu primera partida en vivo"
     },
     "tools": {
       "students": "Estudiantes",
-      "studentsStat": "en esta clase",
       "progress": "Progreso",
-      "progressStat": "Últimos 7 y 30 días",
       "lastGame": "Última partida",
       "assignments": "Tareas",
-      "assignmentsStat": "asignadas",
-      "assignmentsUnknown": "Ver entregas",
       "analytics": "Analíticas",
-      "analyticsStat": "Tendencias por estudiante",
       "proBadge": "Pro",
       "classes": "Clases",
-      "classesStat": "Gestionar y renombrar",
       "back": "Todas las herramientas"
     },
     "auth": {
@@ -23527,9 +22752,6 @@ const es = {
     },
     "access": {
       "haveAccount": "¿Ya tienes cuenta? Inicia sesión"
-    },
-    "hq": {
-      "assignNudge": "Asignar tarea"
     },
     "modeTags": {
       "vocabQuiz": "Elige el sentido",
@@ -23611,7 +22833,6 @@ const es = {
       "googleClassroom": "Publicar en Google Classroom"
     },
     "lobby": {
-      "waitingForStudents": "Esperando a los alumnos",
       "lateJoins": "{{count}} estudiantes intentaron unirse después de que terminó el juego. Empieza uno nuevo.",
       "lateJoinsOne": "1 estudiante intentó unirse después de que terminó el juego. Empieza uno nuevo."
     },
@@ -23989,11 +23210,8 @@ const es = {
     "hq": {
       "accuracy": "precisión",
       "needHelp": "Necesitan ayuda: {count}",
-      "allOnTrack": "Todos van bien",
-      "whoNeedsHelp": "¿Quién necesita ayuda?",
       "hardest": "La más difícil:",
-      "openReport": "Abrir el informe de la clase",
-      "liveShort": "Clase en vivo"
+      "openReport": "Abrir el informe de la clase"
     },
     "assign": {
       "who": "Para quién",
@@ -24020,7 +23238,6 @@ const es = {
       "tutorialsTitle": "Tu primera clase en 5 minutos",
       "tutorialsLead": "Cuatro guías cortas con un reloj en cada paso. Elige una y pruébala hoy con tu clase.",
       "categoriesTitle": "Explora por tema",
-      "articlesCount": "{count} guías",
       "faqTitle": "Respuestas rápidas",
       "ctaTitle": "Tu clase está a un toque",
       "ctaBody": "Sin cuentas para el alumnado. 7 días gratis con tu clase y luego $9 al mes, con tarjeta. Abre tu Inicio del profe y pulsa Empezar en vivo.",
@@ -24148,9 +23365,7 @@ const es = {
   // @gameShell:end
   // @hqCalm:start
   "hqCalm": {
-    "playWithoutClass": "O juega sin crear una clase",
     "startAnyway": "Empezar un juego de todos modos",
-    "pulseUpsell": "Ver quién necesita ayuda · Pro",
     "change": "Cambiar",
     "done": "Listo",
     "pulseTitle": "Pulso de la clase",
@@ -24215,7 +23430,6 @@ const es = {
       "joined": "¡{name} ya está aquí!",
       "youreIn": "¡Ya estás dentro!",
       "watchBoard": "Mira la pantalla. Tu profe empieza el juego.",
-      "waitPractice": "Practica mientras tu profe prepara el juego.",
       "waitReady": "Pulsa el botón para avisar. Tu profe empieza el juego.",
       "skipPractice": "Saltar la práctica",
       "inClass": "{count} en clase",
@@ -24299,11 +23513,8 @@ const es = {
       "statLesson": "Palabras de la lección",
       "playAgain": "Jugar otra vez",
       "nextMode": "Siguiente modo",
-      "viewReport": "Ver informe",
       "endGame": "Terminar juego",
-      "noScores": "Nadie ha puntuado en esta ronda",
       "mostMissed": "Palabras más falladas",
-      "replayMissed": "Repetir palabras falladas ({count})",
       "replayFailed": "No se pudo preparar la repetición. Inténtalo de nuevo.",
       "replayUnconfirmed": "La sala aún no responde. La próxima ronda podría usar solo las palabras falladas.",
       "playAgainOffline": "No se puede conectar con la sala. Revisa la conexión e inténtalo de nuevo.",
@@ -24325,7 +23536,6 @@ const es = {
       "leave": "Salir",
       "calculating": "Contando las palabras…",
       "classGoal": "Botín de la clase: {found}/{total} palabras",
-      "waitNext": "Tu profe decide qué sigue. Calienta mientras esperas.",
       "moreFromRound": "Más de esta ronda",
       "backToResults": "Volver a los resultados",
       "saveTitle": "Guarda tu puesto para la próxima clase",
@@ -24468,9 +23678,6 @@ const es = {
       "startLive": "Empezar un juego",
       "yourClasses": "Tus clases",
       "newClass": "Nueva clase",
-      "colClass": "Clase",
-      "colStudents": "Alumnos",
-      "colLastPlayed": "Última partida",
       "students": "{count} alumnos",
       "studentsOne": "1 alumno",
       "classPage": "Página de la clase",
@@ -24580,7 +23787,6 @@ const es = {
     },
     "onboarding": {
       "title": "Tu primera partida en clase en 3 pasos",
-      "titleCompact": "Termina de preparar todo",
       "howItWorks": {
         "title": "Cómo funciona un juego en clase",
         "hint": "Cuatro palabras que verás en todas partes",
@@ -24797,7 +24003,6 @@ const es = {
       "lateJoin": "Unirse tarde",
       "lateJoinHint": "Los alumnos pueden entrar aunque la ronda ya haya empezado.",
       "options": "Opciones",
-      "optionsHide": "Ocultar opciones",
       "retry": "Reintentar",
       "gameOptions": "Opciones de juego",
       "gameOptionsChange": "Cambiar",

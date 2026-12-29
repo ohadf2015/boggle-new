@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { AuthClientLoadError, loadAuthClient } from '@/lib/auth/loadAuthClient';
 import { isMicrosoftSsoEnabled } from '@/components/auth/shared/authModalProviders';
 import { isNative } from '@/utils/platform';
@@ -9,6 +9,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { trackSignupFailed, trackSignupPromptClicked } from '@/utils/growthTracking';
 
 export type OAuthSignInProvider = 'google' | 'discord' | 'apple' | 'microsoft';
+
+/** A redirect that never happens gives the button back after this long. */
+const REDIRECT_GIVE_UP_MS = 10_000;
 
 // Runs after the error is on screen; a tracker failure must not replace it.
 function reportRedirectFailure(source: string | undefined, message: string): void {
@@ -74,6 +77,7 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [nativeOAuthAvailable, setNativeOAuthAvailable] = useState(false);
+  const giveUp = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Initialize native OAuth on mount (for mobile platforms)
   useEffect(() => {
@@ -90,13 +94,27 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
     }
   }, [forceBrowserOAuth]);
 
+  // Coming back with the browser's Back button can restore this page as it was left, still busy.
+  useEffect(() => {
+    const onReturn = (e: PageTransitionEvent) => {
+      if (e.persisted) setLoadingProvider(null);
+    };
+    window.addEventListener('pageshow', onReturn);
+    return () => {
+      window.removeEventListener('pageshow', onReturn);
+      clearTimeout(giveUp.current);
+    };
+  }, []);
+
   const clearError = useCallback(() => {
     setError(null);
   }, []);
 
   const signIn = useCallback(async (provider: OAuthSignInProvider) => {
+    clearTimeout(giveUp.current);
     setLoadingProvider(provider);
     setError(null);
+    let leavingPage = false;
 
     // Tap telemetry before any early-return path (native/cancel/apple-web all
     // return early — the click still happened and the funnel needs it).
@@ -206,6 +224,7 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
           break;
       }
 
+      leavingPage = !result?.error;
       if (result?.error) {
         const sentence = t('errors.signInFailedRetry');
         setError(sentence);
@@ -221,7 +240,9 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
       onError?.(errorMessage);
       reportRedirectFailure(analyticsSource, err instanceof Error ? err.message : String(err));
     } finally {
-      setLoadingProvider(null);
+      // The browser takes a second or two to leave. A button that looks idle until then gets pressed again.
+      if (leavingPage) giveUp.current = setTimeout(() => setLoadingProvider(null), REDIRECT_GIVE_UP_MS);
+      else setLoadingProvider(null);
     }
   }, [onBeforeRedirect, onError, onSuccess, forceBrowserOAuth, analyticsSource, t]);
 

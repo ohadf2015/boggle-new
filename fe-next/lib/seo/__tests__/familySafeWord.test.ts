@@ -15,6 +15,19 @@ describe('isFamilySafeWord', () => {
     for (const w of ['sex', 'SEXY', 'Sexual', 'anal', 'anus', 'nude', 'XXX', 'horny', 'erotic', 'fetish', 'piss', 'crap', 'damn', 'arse']) expect(isFamilySafeWord(w), w).toBe(false);
   });
 
+  it('Given a crude word in another language, Then it is not safe on any locale', () => {
+    for (const w of ['puta', 'MIERDA', 'coño', 'con\u0303o', 'זונה', 'זוֹנָה', 'fitta', 'våldtäkt', 'まんこ']) {
+      expect(isFamilySafeWord(w), w).toBe(false);
+      expect(isFamilySafeWord(w, 'en'), w).toBe(false);
+    }
+  });
+
+  it('Given a word that is crude in one language and ordinary in another, Then only the first locale drops it', () => {
+    expect(isFamilySafeWord('hora', 'sv')).toBe(false);
+    expect(isFamilySafeWord('hora', 'es')).toBe(true);
+    for (const w of ['כוס', 'תחת', 'concha', 'cono', 'timme', 'ねこ']) expect(isFamilySafeWord(w), w).toBe(true);
+  });
+
   it('Given the public seed word lists, Then every word is family safe', () => {
     const all = [...Object.values(seedWords.byLength), ...Object.values(seedWords.byLetter)].flat() as string[];
     expect(all.filter((w) => !isFamilySafeWord(w))).toEqual([]);

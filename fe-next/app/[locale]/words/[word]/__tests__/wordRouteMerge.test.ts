@@ -1,5 +1,11 @@
-import { describe, it, expect } from 'vitest';
-import { generateMetadata } from '../page';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+
+vi.mock('next/navigation', async (original) => ({
+  ...(await original<typeof import('next/navigation')>()),
+  notFound: () => { throw new Error('404'); },
+}));
+
+import WordExplorerPage, { generateMetadata } from '../page';
 
 /**
  * Route-merge fix (2026-06-17): /words/ had two conflicting sibling dynamic segments
@@ -52,5 +58,27 @@ describe('/words/[word] — regular word pages (noindex by design)', () => {
   it('an invalid word param is noindexed (not a leaking soft-404)', async () => {
     const m = await meta('en', 'x'); // length 1 → sanitizeWord null
     expect(m.robots).toMatchObject({ index: false });
+  });
+});
+
+describe('/words/[word] — only real words get a page', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const open = (locale: string, word: string) => WordExplorerPage({ params: Promise.resolve({ locale, word }) });
+
+  it('letters that are no word are a 404', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ isValid: false, source: 'unknown' }));
+    await expect(open('en', 'zzqx')).rejects.toThrow(/404/);
+  });
+
+  it('a real word opens, and still opens while the word check is down', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ isValid: true, source: 'dictionary' }));
+    await expect(open('en', 'rabbit')).resolves.toBeTruthy();
+    vi.stubGlobal('fetch', async () => { throw new TypeError('fetch failed'); });
+    await expect(open('en', 'rabbit')).resolves.toBeTruthy();
+  });
+
+  it('a crude word is a 404 in its own language', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ isValid: true, source: 'dictionary' }));
+    await expect(open('es', 'puta')).rejects.toThrow(/404/);
   });
 });
