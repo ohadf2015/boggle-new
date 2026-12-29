@@ -3,7 +3,7 @@
  * Shared interfaces for authentication context
  */
 
-import type { User, Session } from '@supabase/supabase-js';
+import type { User } from '@supabase/supabase-js';
 import type { Dispatch, SetStateAction } from 'react';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import type { HolidayKey } from '@/lib/holidays/calendar';
@@ -173,26 +173,4 @@ export interface AuthState {
   userIdRef: React.MutableRefObject<string | null>;
   lastVisibleTimeRef: React.MutableRefObject<number>;
   setters: AuthStateSetters;
-}
-
-/**
- * Profile management actions
- */
-export interface ProfileManagementActions {
-  fetchUserData: (userId: string, userMetadata?: Record<string, unknown>) => Promise<void>;
-  setupProfile: (
-    username: string
-  ) => Promise<{ data: ProfileData | null; error: { message: string } | null }>;
-  updateUserProfile: (
-    updates: Partial<ProfileData>
-  ) => Promise<{ data: ProfileData | null; error: { message: string } | null }>;
-  refreshProfile: () => Promise<void>;
-}
-
-/**
- * Session data with user for auth operations
- */
-export interface SessionWithUser {
-  session: Session | null;
-  user?: User;
 }

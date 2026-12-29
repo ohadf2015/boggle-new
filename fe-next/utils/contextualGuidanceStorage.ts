@@ -5,11 +5,7 @@
  * Used to show combo, earthquake, and fire round explanations only once.
  */
 
-import {
-  getJsonFromLocalStorage,
-  saveJsonToLocalStorage,
-  removeFromLocalStorage,
-} from '@/utils/storageHelpers';
+import { getJsonFromLocalStorage, saveJsonToLocalStorage } from '@/utils/storageHelpers';
 
 const STORAGE_KEY = 'lexiclash_contextual_guidance';
 
@@ -66,26 +62,4 @@ export function markGuidanceShown(key: keyof GuidanceState): void {
  */
 export function shouldShowGuidance(key: keyof GuidanceState): boolean {
   return !getGuidanceState()[key];
-}
-
-/**
- * Reset all guidance state (useful for testing or "show tutorial again")
- */
-export function resetGuidance(): void {
-  removeFromLocalStorage(STORAGE_KEY);
-}
-
-/**
- * Check if all guidance has been shown (user is fully onboarded)
- */
-export function hasCompletedAllGuidance(): boolean {
-  const state = getGuidanceState();
-  return (
-    state.comboShown &&
-    state.earthquakeShown &&
-    state.fireRoundShown &&
-    state.directionPatternShown &&
-    state.swipeTipShown &&
-    state.effectsPreferenceShown
-  );
 }

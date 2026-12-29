@@ -17,7 +17,7 @@
  * - If only needed on game pages → add to GameSpecificProviders below
  */
 
-import React, { useEffect, ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { AchievementQueueProvider } from '@/components/achievements';
 import { NativeAppProvider } from '@/components/native/NativeAppProvider';
 import { NetworkStatusHandler } from '@/components/native/NetworkStatusHandler';
@@ -25,16 +25,12 @@ import { SocketProvider } from '@/utils/SocketContext';
 import { SocketEventBusProvider } from '@/contexts/SocketEventBusContext';
 import { CrazyGamesSettingsBridge } from '@/components/CrazyGamesSettingsBridge';
 import { composeProviders } from '@/utils/composeProviders';
-import { initSessionTracking } from '@/utils/sessionTracking';
 import { initializeHowlerConfig } from '@/lib/audio/howlerConfig';
 import WinnerOnboardingWrapper from './components/WinnerOnboardingWrapper';
 import ProfileCustomizationWrapper from './components/ProfileCustomizationWrapper';
 import ComebackBonusWrapper from './components/ComebackBonusWrapper';
 import BoostAckListener from '@/components/boosts/BoostAckListener';
 import SocketPageReporter from '@/components/SocketPageReporter';
-import { EssentialProviders } from './essential-providers';
-
-import type { Language } from '@/shared/types/game';
 
 // Initialize React Scan for development performance monitoring
 let reactScanInitialized = false;
@@ -54,11 +50,6 @@ const initReactScan = async () => {
 
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_ENABLE_REACT_SCAN === 'true') {
     initReactScan();
-}
-
-interface ProvidersProps {
-  children: ReactNode;
-  lang: Language;
 }
 
 // Initialize Howler.js global configuration immediately
@@ -122,31 +113,5 @@ export function GameSpecificProviders({ children }: GameSpecificProvidersProps) 
                 </CrazyGamesSettingsBridge>
             </NativeAppProvider>
         </NetworkStatusHandler>
-    );
-}
-
-/**
- * Providers - Full provider stack for game pages (legacy export)
- *
- * NOTE: This is kept for backwards compatibility. New code should use
- * ConditionalProviders which properly handles the provider hierarchy.
- *
- * ARCHITECTURE: Wraps EssentialProviders to reuse base providers and adds
- * game-specific providers via GameSpecificProviders.
- */
-export function Providers({ children, lang }: ProvidersProps) {
-    // Initialize session tracking for analytics
-    // Note: This may run twice (once in EssentialProviders, once here) but
-    // initSessionTracking() is idempotent so that's fine
-    useEffect(() => {
-        initSessionTracking();
-    }, []);
-
-    return (
-        <EssentialProviders lang={lang}>
-            <GameSpecificProviders>
-                {children}
-            </GameSpecificProviders>
-        </EssentialProviders>
     );
 }

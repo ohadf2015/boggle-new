@@ -113,26 +113,6 @@ export function getAllTimeBest(): HighScoreEntry | null {
   return getHighScores().allTimeBest;
 }
 
-/**
- * Check if a score would be a new high score
- */
-export function isNewHighScore(
-  score: number,
-  difficulty: DifficultyLevel,
-  durationSeconds: number
-): boolean {
-  const currentBest = getHighScore(difficulty, durationSeconds);
-  return !currentBest || score > currentBest.score;
-}
-
-/**
- * Check if a score would be a new all-time best
- */
-export function isNewAllTimeBest(score: number): boolean {
-  const best = getAllTimeBest();
-  return !best || score > best.score;
-}
-
 export interface RecordGameOptions {
   score: number;
   wordCount: number;
@@ -199,65 +179,4 @@ export function recordGameResult(
     isNewAllTimeBest: isNewAllTime,
     previousBest,
   };
-}
-
-/**
- * Get progress statistics for display
- */
-export function getProgressStats(): {
-  totalGames: number;
-  highScoreBeats: number;
-  uniqueConfigurations: number;
-} {
-  const scores = getHighScores();
-  return {
-    totalGames: scores.totalGamesPlayed,
-    highScoreBeats: scores.totalHighScoreBeats,
-    uniqueConfigurations: Object.keys(scores.scores).length,
-  };
-}
-
-/**
- * Get high score for a specific preset
- * Uses the preset's difficulty and timer settings
- */
-export function getHighScoreForPreset(presetId: string, difficulty: DifficultyLevel, durationSeconds: number): HighScoreEntry | null {
-  // For presets with no timer (practice mode), we don't track high scores
-  if (durationSeconds === 0) return null;
-  return getHighScore(difficulty, durationSeconds);
-}
-
-/**
- * Get a motivational message based on current score vs high score
- */
-export function getProgressMessage(
-  currentScore: number,
-  highScore: number | null,
-  t: (key: string, fallback?: string) => string
-): { message: string; type: 'ahead' | 'behind' | 'tied' | 'first' } {
-  if (!highScore) {
-    return {
-      message: t('challenge.settingRecord', 'Setting your first record!'),
-      type: 'first',
-    };
-  }
-
-  const diff = currentScore - highScore;
-
-  if (diff > 0) {
-    return {
-      message: (t('challenge.aheadOfRecord', '+{diff} ahead of record!')).replace('{diff}', String(diff)),
-      type: 'ahead',
-    };
-  } else if (diff < 0) {
-    return {
-      message: (t('challenge.behindRecord', '{diff} to beat your record')).replace('{diff}', String(Math.abs(diff))),
-      type: 'behind',
-    };
-  } else {
-    return {
-      message: t('challenge.tiedWithRecord', 'Tied with your record!'),
-      type: 'tied',
-    };
-  }
 }

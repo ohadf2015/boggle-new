@@ -14,7 +14,6 @@ import {
   initCrossTabAuthSync,
   destroyCrossTabAuthSync,
   subscribeToAuthSync,
-  broadcastSessionRefreshed,
   type AuthSyncMessage,
 } from '@/utils/crossTabAuthSync';
 import logger from '@/utils/logger';
@@ -140,11 +139,4 @@ export function useCrossTabSync({
   }, []);
 
   return cleanup;
-}
-
-/**
- * Broadcast that token was refreshed to other tabs
- */
-export function notifySessionRefreshed(userId: string): void {
-  broadcastSessionRefreshed(userId);
 }

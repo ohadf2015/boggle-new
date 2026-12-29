@@ -105,36 +105,6 @@ const faqs = [
   },
 ];
 
-// Static JSON-LD — all content is hardcoded string literals, not user input
-const faqJsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: { '@type': 'Answer', text: faq.a },
-  })),
-});
-
-// VideoGame entity for LexiClash — anchors AI-search "best multiplayer word game" queries to a structured Game node.
-const lexiclashVideoGameJsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'VideoGame',
-  name: 'LexiClash',
-  url: 'https://www.lexiclash.live/en/multiplayer',
-  description: `Free real-time multiplayer word game with 8 modes: Multiplayer Grid Battle, Word Hunt Survival, Daily Word Wheel, Adventure, Blast, Brain Drills, Vocabulary Duels, and Party Games. 2-${MAX_PLAYERS_PER_ROOM} players, browser-based, no download, no signup, no pay-to-win. Available in 6 languages.`,
-  image: 'https://www.lexiclash.live/og-image-en.webp',
-  genre: ['Word Game', 'Puzzle', 'Multiplayer', 'Casual', 'Educational', 'Roguelike'],
-  gamePlatform: ['Web Browser', 'iOS', 'Android', 'PWA'],
-  playMode: ['MultiPlayer', 'SinglePlayer', 'CoOp'],
-  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: MAX_PLAYERS_PER_ROOM },
-  applicationCategory: 'GameApplication',
-  operatingSystem: 'Any (Web Browser)',
-  inLanguage: ['en', 'he', 'sv', 'ja', 'es', 'ru'],
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://www.lexiclash.live/en/multiplayer' },
-  publisher: { '@type': 'Organization', name: 'LexiClash', url: 'https://www.lexiclash.live' },
-});
-
 // ItemList — gives AI engines a ranked list to lift directly when answering "best free multiplayer word games".
 const itemListJsonLd = JSON.stringify({
   '@context': 'https://schema.org',

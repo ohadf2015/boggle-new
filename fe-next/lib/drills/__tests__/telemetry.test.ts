@@ -25,11 +25,7 @@ vi.mock('@/utils/growthTracking', () => ({
   trackGameEnd: (...args: unknown[]) => trackGameEndMock(...args),
 }));
 
-import {
-  trackDrillStart,
-  trackDrillAbandon,
-  trackDrillComplete,
-} from '../telemetry';
+import { trackDrillStart, trackDrillAbandon } from '../telemetry';
 
 describe('drill telemetry', () => {
   beforeEach(() => {
@@ -76,43 +72,6 @@ describe('drill telemetry', () => {
       words_found: 4,
       duration_seconds: 22,
     });
-  });
-
-  it('drill_completed event mirrors server payload for client-side funnels', () => {
-    trackDrillComplete({
-      drillType: 'lightning-round',
-      level: 4,
-      score: 320,
-      wordsFound: 18,
-      durationSeconds: 45,
-    });
-
-    expect(captureMock).toHaveBeenCalledWith('drill_completed', {
-      drill_type: 'lightning-round',
-      level: 4,
-      score: 320,
-      words_found: 18,
-      duration_seconds: 45,
-    });
-  });
-
-  it('trackDrillComplete fires game_completed via trackGameEnd so brain-drill appears in per-mode completion funnel', () => {
-    trackDrillComplete({
-      drillType: 'combo-master',
-      level: 2,
-      score: 150,
-      wordsFound: 10,
-      durationSeconds: 30,
-    });
-
-    expect(trackGameEndMock).toHaveBeenCalledWith(
-      'brain-drill',
-      150,
-      10,
-      true,
-      30,
-      { drillType: 'combo-master', level: 2 }
-    );
   });
 
   it('never throws if posthog.capture itself throws', () => {

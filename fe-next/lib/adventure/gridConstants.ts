@@ -10,14 +10,6 @@
 
 export const VOWELS = ['A', 'E', 'I', 'O', 'U'];
 
-export const COMMON_CONSONANTS = [
-  'R', 'S', 'T', 'L', 'N', 'D', 'C', 'M', 'P', 'B',
-];
-
-export const RARE_CONSONANTS = [
-  'F', 'G', 'H', 'K', 'V', 'W', 'Y', 'J', 'X', 'Q', 'Z',
-];
-
 /** Frequency-weighted English letter pool — rough match to written English. */
 export const ENGLISH_LETTER_WEIGHTS: Record<string, number> = {
   E: 12, T: 9, A: 8, O: 8, I: 7, N: 7, S: 6, H: 6, R: 6,
@@ -28,9 +20,6 @@ export const ENGLISH_LETTER_WEIGHTS: Record<string, number> = {
 // ==============================================
 // HEBREW
 // ==============================================
-
-/** Matres lectionis + common letters — the high-value cluster. */
-export const HEBREW_COMMON_LETTERS = ['א', 'ה', 'ו', 'י', 'ל', 'מ', 'נ', 'ר', 'ש', 'ת'];
 
 export const HEBREW_LETTER_WEIGHTS: Record<string, number> = {
   'י': 10, // yod
@@ -61,8 +50,6 @@ export const HEBREW_LETTER_WEIGHTS: Record<string, number> = {
 // SWEDISH
 // ==============================================
 
-export const SWEDISH_COMMON_LETTERS = ['A', 'E', 'I', 'O', 'R', 'S', 'T', 'N', 'L', 'D'];
-
 export const SWEDISH_LETTER_WEIGHTS: Record<string, number> = {
   E: 10, A: 9, N: 8, R: 7, T: 7, S: 6, I: 6, L: 5, O: 5,
   D: 4, K: 4, M: 4, G: 3, H: 3, V: 3, Ä: 3, Å: 2, Ö: 2,
@@ -71,9 +58,3 @@ export const SWEDISH_LETTER_WEIGHTS: Record<string, number> = {
 
 /** Swedish vowels including diacritics — used by generateSwedishGrid. */
 export const SWEDISH_VOWELS = ['A', 'E', 'I', 'O', 'U', 'Å', 'Ä', 'Ö'];
-
-// ==============================================
-// TYPES
-// ==============================================
-
-export type GridSize = 4 | 5 | 6 | 7;

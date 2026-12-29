@@ -142,8 +142,3 @@ export function getWorldGlow(colorPrimary: string): string {
   const colors = getWorldColors(colorPrimary);
   return colors.glowRgba;
 }
-
-/**
- * All available world color keys
- */
-export const WORLD_COLOR_KEYS = Object.keys(WORLD_COLOR_DEFINITIONS);

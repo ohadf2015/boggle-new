@@ -140,19 +140,6 @@ export function getStoredProfile(): GuestProfileData {
   };
 }
 
-/**
- * Save a complete guest profile to storage
- * Only saves non-null/non-empty values
- */
-export function saveStoredProfile(profile: Partial<GuestProfileData>): void {
-  if (profile.username) {
-    setStoredUsername(profile.username);
-  }
-  if (profile.customAvatar) {
-    setStoredCustomAvatar(profile.customAvatar);
-  }
-}
-
 function clearGuestStatsName(): void {
   const stats = getJsonFromStorage<Record<string, unknown> | null>(GUEST_STORAGE_KEYS.GUEST_STATS, null);
   if (stats?.guestName) saveJsonToStorage(GUEST_STORAGE_KEYS.GUEST_STATS, { ...stats, guestName: null });
@@ -166,15 +153,6 @@ export function clearStoredProfile(): void {
   removeFromLocalStorage(GUEST_STORAGE_KEYS.GUEST_NAME_CHOSEN);
   removeFromLocalStorage(GUEST_DAILY_PLAYER_KEY);
   clearGuestStatsName();
-}
-
-/**
- * Check if a guest profile exists in storage
- * @returns true if a username or an avatar is stored
- */
-export function hasStoredProfile(): boolean {
-  const profile = getStoredProfile();
-  return !!(profile.username || profile.customAvatar);
 }
 
 /**

@@ -2,7 +2,7 @@
  * Tests for language detection utility
  */
 
-import { detectInputLanguage, getLanguageName } from '../languageDetection';
+import { detectInputLanguage } from '../languageDetection';
 
 describe('detectInputLanguage', () => {
   describe('Hebrew detection', () => {
@@ -112,16 +112,3 @@ describe('detectInputLanguage', () => {
   });
 });
 
-describe('getLanguageName', () => {
-  it('should return localized language names', () => {
-    expect(getLanguageName('he')).toBe('Hebrew');
-    expect(getLanguageName('en')).toBe('English');
-    expect(getLanguageName('sv')).toBe('Swedish');
-    expect(getLanguageName('ja')).toBe('Japanese');
-    expect(getLanguageName('es')).toBe('Spanish');
-  });
-
-  it('should handle unknown languages', () => {
-    expect(getLanguageName('unknown' as any)).toBe('Unknown');
-  });
-});

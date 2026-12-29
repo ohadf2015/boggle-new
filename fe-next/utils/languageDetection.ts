@@ -76,36 +76,3 @@ export function detectInputLanguage(char: string): Language | null {
   // Not a recognized letter
   return null;
 }
-
-/**
- * Get human-readable language name
- *
- * @param language - The language code
- * @returns The language name in English
- */
-export function getLanguageName(language: Language | string): string {
-  const names: Record<string, string> = {
-    he: 'Hebrew',
-    en: 'English',
-    sv: 'Swedish',
-    ja: 'Japanese',
-    es: 'Spanish',
-    fr: 'French',
-    de: 'German',
-  };
-
-  return names[language] || 'Unknown';
-}
-
-/**
- * Get language-specific keyboard instructions
- *
- * @param language - The target language
- * @returns Instructions for switching keyboard on different OS platforms
- */
-export function getKeyboardSwitchInstructions(language: Language): string {
-  const languageName = getLanguageName(language);
-
-  // Generic cross-platform instruction
-  return `Please switch to ${languageName} keyboard to match the board language`;
-}

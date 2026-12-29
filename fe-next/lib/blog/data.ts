@@ -942,13 +942,6 @@ export function getSortedBlogPosts(): BlogPost[] {
 }
 
 /**
- * Returns the n most recent posts. Used by the homepage blog teaser.
- */
-export function getRecentBlogPosts(n: number): BlogPost[] {
-  return getSortedBlogPosts().slice(0, n);
-}
-
-/**
  * Returns the n most recent posts that have localized content for the given locale.
  * Locale-targeted posts (e.g. Spanish-only `alternativas-a-scrabble`) are skipped
  * for other locales so the homepage teaser never renders an empty card.

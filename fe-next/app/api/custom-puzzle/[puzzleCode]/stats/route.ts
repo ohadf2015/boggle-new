@@ -6,11 +6,6 @@ interface RouteParams {
   params: Promise<{ puzzleCode: string }>;
 }
 
-interface SearchParams {
-  playerId?: string;
-  guestFingerprint?: string;
-}
-
 /**
  * GET /api/custom-puzzle/[puzzleCode]/stats
  * Get aggregate statistics for a custom puzzle

@@ -16,19 +16,10 @@ export * from '../shared/types/socket';
 // User types (frontend auth context)
 export type {
   Session,
-  AuthUser,
-  GuestUser,
-  UserProfile,
-  UserStats,
-  Achievement,
-  Leaderboard,
-  // Note: LeaderboardEntry is now in shared/types/game.ts
 } from './user';
 
 // Component prop types
 export type {
-  JoinViewProps,
-  JoinMode,
   ResultsPageProps,
   PlayerResult,
   WordToVote,

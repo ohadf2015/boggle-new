@@ -67,17 +67,6 @@ export function trackWordCraftQuickResumeStart(params: {
 }
 
 /**
- * Fired when a player leaves word-craft mid-game (fewer than 3 player turns
- * completed). High rate = early abandonment / confusion signal.
- */
-export function trackWordCraftAbandoned(params: {
-  playerTurns: number;
-  playerScore: number;
-}): void {
-  safeCapture('word_craft_abandoned', { ...params });
-}
-
-/**
  * Fired when a player taps submit while the dictionary is still loading — the
  * board is disabled (`disabled={!canInteract || !dict}`) so this cannot come
  * from the submit button itself, only from a keyboard/enter shortcut racing

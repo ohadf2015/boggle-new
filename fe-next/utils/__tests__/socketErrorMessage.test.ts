@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { socketErrorMessage, isBotErrorCode } from '../socketErrorMessage';
+import { socketErrorMessage } from '../socketErrorMessage';
 
 type Dict = Record<string, string>;
 const makeT = (dict: Dict) => (key: string) => dict[key] ?? key;
@@ -34,16 +34,3 @@ describe('socketErrorMessage', () => {
   });
 });
 
-describe('isBotErrorCode', () => {
-  it('true for BOT_ prefixed code', () => {
-    expect(isBotErrorCode({ code: 'BOT_NOT_FOUND' })).toBe(true);
-  });
-
-  it('true for legacy message containing bot substring (back-compat)', () => {
-    expect(isBotErrorCode({ code: 'INTERNAL_ERROR', message: 'Cannot add bot right now' })).toBe(true);
-  });
-
-  it('false for unrelated code and message', () => {
-    expect(isBotErrorCode({ code: 'GAME_NOT_FOUND', message: 'Game not found' })).toBe(false);
-  });
-});

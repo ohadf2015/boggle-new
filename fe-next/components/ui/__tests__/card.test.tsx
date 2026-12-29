@@ -13,16 +13,7 @@
 
 import React from 'react';
 import { render } from '@testing-library/react';
-import {
-  Card,
-  CardDark,
-  CardVariant,
-  CardHeader,
-  CardContent,
-  CardFooter,
-  CardTitle,
-  CardDescription,
-} from '../card';
+import { Card, CardVariant, CardHeader, CardContent, CardFooter, CardTitle, CardDescription } from '../card';
 
 describe('Card Component', () => {
   describe('Backward Compatibility', () => {
@@ -50,13 +41,6 @@ describe('Card Component', () => {
       expect(card).toHaveClass('rotate-[2deg]');
     });
 
-    it('renders CardDark with dark background', () => {
-      const { container } = render(<CardDark>Test Card</CardDark>);
-      const card = container.firstChild as HTMLElement;
-
-      expect(card).toHaveClass('bg-neo-gray');
-      expect(card).toHaveClass('text-neo-white');
-    });
   });
 
   describe('CardVariant - Variant Prop', () => {

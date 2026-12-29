@@ -105,5 +105,3 @@ export function buildSchemas(locale: string, word: WordEntry, urlPath: string) {
     },
   ];
 }
-
-export const SITE_URL_CONST = SITE_URL;

@@ -45,10 +45,6 @@ export function readDaily(today: string, read: () => string | null = defaultRead
   }
 }
 
-export function hasPlayedDaily(today: string): boolean {
-  return readDaily(today).lastDate === today;
-}
-
 export function recordDaily(today: string): DailyState {
   const next = advanceDaily(readDaily(today), today);
   try {

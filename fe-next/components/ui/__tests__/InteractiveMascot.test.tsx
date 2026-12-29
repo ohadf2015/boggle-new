@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { InteractiveMascot, InteractiveMascotWithEntrance } from '../InteractiveMascot';
+import { InteractiveMascot } from '../InteractiveMascot';
 
 vi.mock('@/hooks/useDevicePerformance', () => ({
   useDevicePerformance: () => ({
@@ -351,26 +351,3 @@ describe('InteractiveMascot', () => {
   });
 });
 
-describe('InteractiveMascotWithEntrance', () => {
-  it('renders correctly', () => {
-    const { container } = render(<InteractiveMascotWithEntrance variant="happy" />);
-    expect(getMascotEl(container)).toBeInTheDocument();
-  });
-
-  it('passes props to InteractiveMascot', () => {
-    const { container } = render(
-      <InteractiveMascotWithEntrance
-        variant="thinking"
-        size="lg"
-        enableHover
-        enableClick
-      />
-    );
-    expect(container.querySelector('img')).toHaveAttribute('src', '/mascot/question.webp');
-  });
-
-  it('accepts delay prop', () => {
-    const { container } = render(<InteractiveMascotWithEntrance variant="happy" delay={0.5} />);
-    expect(getMascotEl(container)).toBeInTheDocument();
-  });
-});

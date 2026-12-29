@@ -197,35 +197,6 @@ declare global {
   }
 }
 
-/**
- * Initialize Google Consent Mode v2 with default denied state.
- * Must be called BEFORE any Google tags load.
- */
-export function initGoogleConsentMode(): void {
-  if (typeof window === 'undefined') return;
-
-  // Initialize dataLayer for Google tags
-  const dl = ((window as Record<string, unknown>).dataLayer ??= []) as unknown[];
-  function gtag(...args: unknown[]) {
-    dl.push(args);
-  }
-  window.gtag = gtag;
-
-  const state = getConsentState();
-
-  // Set default consent — denied until user opts in
-  gtag('consent', 'default', {
-    ad_storage: state.advertising ? 'granted' : 'denied',
-    ad_user_data: state.advertising ? 'granted' : 'denied',
-    ad_personalization: state.advertising ? 'granted' : 'denied',
-    analytics_storage: state.analytics ? 'granted' : 'denied',
-    functionality_storage: 'granted', // Essential cookies
-    personalization_storage: 'granted', // Essential (theme, language)
-    security_storage: 'granted', // Essential
-    wait_for_update: 500, // Wait 500ms for consent banner interaction
-  });
-}
-
 /** Update Google Consent Mode after user makes a choice */
 function updateGoogleConsent(state: ConsentState): void {
   if (typeof window === 'undefined' || !window.gtag) return;

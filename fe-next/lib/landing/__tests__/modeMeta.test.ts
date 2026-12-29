@@ -6,7 +6,7 @@
  * (route changed control-side, not mirrored here) forces a conscious update.
  */
 import { describe, it, expect } from 'vitest';
-import { MODE_META, modeRoute, CUBE_VARIANTS, isCalmMode, modeGroup, groupModes, MODE_GROUPS } from '../modeMeta';
+import { MODE_META, modeRoute, CUBE_VARIANTS, modeGroup, groupModes, MODE_GROUPS } from '../modeMeta';
 
 describe('MODE_META — parity with control renderCard', () => {
   // [key, route-suffix, variant] mirrored from LandingChallengeCards.renderCard
@@ -114,11 +114,6 @@ describe('MODE_META — parity with control renderCard', () => {
       expect(MODE_META[key].category === 'calm', `${key} not calm`).toBe(false);
     });
 
-    describe('isCalmMode', () => {
-      it('true for a calm mode', () => expect(isCalmMode('connections')).toBe(true));
-      it('false for a fast mode', () => expect(isCalmMode('arena')).toBe(false));
-      it('false for an unknown key (no throw)', () => expect(isCalmMode('nope')).toBe(false));
-    });
   });
 });
 

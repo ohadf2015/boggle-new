@@ -8,7 +8,3 @@ export interface SceneCtx {
   coords: BoardCoords;
   reducedMotion: boolean;
 }
-
-export interface Scene {
-  play(): Promise<void>;
-}

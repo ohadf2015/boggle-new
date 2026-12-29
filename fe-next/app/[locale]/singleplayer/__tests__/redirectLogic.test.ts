@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  shouldRedirectBareSingleplayer,
-  bareSingleplayerRedirectTarget,
-  searchParamsToRecord,
-} from '../redirectLogic';
+import { shouldRedirectBareSingleplayer, searchParamsToRecord } from '../redirectLogic';
 
 describe('shouldRedirectBareSingleplayer (bare → bots entry predicate)', () => {
   // Server no longer 308s; client treats bare as autoStart=bots. Predicate still
@@ -43,18 +39,6 @@ describe('shouldRedirectBareSingleplayer (bare → bots entry predicate)', () =>
 
   it('handles array values from Next.js searchParams shape', () => {
     expect(shouldRedirectBareSingleplayer({ autoStart: ['practice'] })).toBe(false);
-  });
-});
-
-describe('bareSingleplayerRedirectTarget', () => {
-  it('builds the soft-nav-safe bots URL for landing CTAs', () => {
-    // Prefer linking here directly (no server 308). Client also maps bare → bots.
-    expect(bareSingleplayerRedirectTarget('es')).toBe('/es/singleplayer?autoStart=bots');
-  });
-
-  it('preserves the locale segment', () => {
-    expect(bareSingleplayerRedirectTarget('he')).toBe('/he/singleplayer?autoStart=bots');
-    expect(bareSingleplayerRedirectTarget('en')).toBe('/en/singleplayer?autoStart=bots');
   });
 });
 

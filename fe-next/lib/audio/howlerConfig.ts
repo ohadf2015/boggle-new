@@ -24,20 +24,3 @@ export async function initializeHowlerConfig(): Promise<void> {
 
   logger.info('[Howler] Configured with html5PoolSize=30, autoUnlock=true');
 }
-
-/**
- * Get current Howler configuration (for debugging)
- */
-export async function getHowlerConfig() {
-  const { Howler } = await import('howler');
-  return {
-    html5PoolSize: Howler.html5PoolSize,
-    autoUnlock: Howler.autoUnlock,
-    usingWebAudio: Howler.usingWebAudio,
-    noAudio: Howler.noAudio,
-    audioContext: Howler.ctx ? {
-      state: Howler.ctx.state,
-      sampleRate: Howler.ctx.sampleRate,
-    } : null,
-  };
-}

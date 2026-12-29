@@ -57,26 +57,6 @@ export function gameModeLabel(mode: string | null | undefined, _t: T): string {
   return CANONICAL_MODE_LABELS[mode] ?? titleCase(mode);
 }
 
-export interface PlayersSummary {
-  humans: number;
-  bots: number;
-  botsKnown: boolean;
-  text: string;
-}
-
-export function playersSummary(game: UnifiedGame): PlayersSummary {
-  if (!game.is_multiplayer) {
-    return { humans: 1, bots: 0, botsKnown: false, text: 'Single player' };
-  }
-  const humans = game.player_count ?? 1;
-  const botsKnown = typeof game.bot_count === 'number';
-  const bots = botsKnown ? (game.bot_count as number) : 0;
-  const text = botsKnown
-    ? `${humans} players · ${bots} bots`
-    : `${humans} players`;
-  return { humans, bots, botsKnown, text };
-}
-
 export function deviceLabel(game: UnifiedGame): string {
   const parts = [
     game.device_type ? titleCase(game.device_type) : null,
