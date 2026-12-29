@@ -81,7 +81,8 @@ export async function POST(request: NextRequest) {
     // This list only gets campaign mail, so a typo domain or one that takes no
     // mail is refused here instead of bouncing later (GR row 346134).
     const deliverable = await checkEmailDeliverable(email, 'lifecycle');
-    if (!deliverable.ok) {
+    // 'bouncing' can pass (a full mailbox, a school filter), so it doesn't make the address invalid.
+    if (!deliverable.ok && deliverable.reason !== 'bouncing') {
       return NextResponse.json({ error: 'Invalid email address', reason: deliverable.reason }, { status: 400 });
     }
 

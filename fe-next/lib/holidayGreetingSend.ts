@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { generateUnsubscribeToken } from '@/lib/email';
 import type { BulkSendOutcome } from '@/lib/email/bulkGuard';
+import { checkEmailDeliverable } from '@/lib/email/deliverability';
 import type { HolidayEmailLanguage } from '@/lib/email/templates/holidayGreeting.copy';
 import { ensureUnsubscribeToken, type CampaignRecipient } from '@/lib/campaignRecipients';
 import { sendHolidayGreetingToRecipient } from '@/lib/holidayGreetingEmail';
@@ -22,6 +23,9 @@ export async function greetOnce(
   campaign: HolidayCampaign,
   { recipient, language }: { recipient: CampaignRecipient; language: HolidayEmailLanguage }
 ): Promise<BulkSendOutcome & { alreadySent?: boolean }> {
+  const deliverable = await checkEmailDeliverable(recipient.email, 'lifecycle');
+  if (!deliverable.ok) return { success: false, error: `undeliverable address (${deliverable.reason})` };
+
   const { data: claimed, error: claimError } = await supabase
     .from(LEDGER)
     .upsert({ user_id: recipient.id, campaign: campaign.id }, { onConflict: 'user_id,campaign', ignoreDuplicates: true })
