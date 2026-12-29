@@ -11,7 +11,7 @@ import { useUpsellImpression } from '@/lib/education/useUpsellImpression';
  * The school choice of the "two ways to keep your classes and lists" offer:
  * "Get a school quote" + the Schools price note, linking to the existing
  * /education/for-schools quote page (no new checkout, nothing is sent from here).
- * Tracked like ResultsSchoolQuoteLink: education_upsell_impression
+ * Tracked like the other school links: education_upsell_impression
  * {cta: 'district_upsell', placement} when seen, landing_cta_clicked
  * {cta: 'district_upsell', source: placement} on tap. Opens a new tab so the
  * teacher's current screen (or the cancel dialog) stays put.

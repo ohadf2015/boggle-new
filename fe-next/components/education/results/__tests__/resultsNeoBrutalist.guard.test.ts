@@ -14,6 +14,8 @@ const RESULTS_FILES = [
     .filter((f) => f.endsWith('.tsx'))
     .map((f) => `components/education/economy/${f}`),
   'components/education/live/EduHostResults.tsx',
+  'components/education/live/HostResultsActions.tsx',
+  'components/education/live/HostResultsStage.tsx',
   'components/education/live/EduStudentResults.tsx',
   'components/education/live/EduStudentProgress.tsx',
   'components/education/live/EduStudentShareButton.tsx',
