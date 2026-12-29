@@ -9,8 +9,8 @@
  */
 
 import { useEffect, type ReactNode } from 'react';
-import { m, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useReducedEffects } from '@/hooks/useReducedEffects';
@@ -120,30 +120,6 @@ export function AcademyModeFrame({
         </main>
       </AcademyScene>
     </div>
-  );
-}
-
-/** XP line: pending (still recording) vs the server's number. */
-export function XpChip({ xp, className }: { xp: number | null; className?: string }) {
-  const { t } = useLanguage();
-  if (xp === null) {
-    return (
-      <span data-testid="academy-xp-pending" className={cn('inline-flex items-center gap-1 rounded-neo border-[3px] border-edu-line bg-edu-surface px-3 py-1 font-neo-display text-sm font-bold text-edu-ink/80', className)}>
-        {t('academy.modes.savingXp', 'Saving XP…')}
-      </span>
-    );
-  }
-  return (
-    <m.span
-      data-testid="academy-xp"
-      initial={{ scale: 0.6, rotate: -6 }}
-      animate={{ scale: 1, rotate: -2 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 14 }}
-      className={cn('inline-flex items-center gap-1 rounded-neo border-[3px] border-neo-black bg-neo-lime px-3 py-1 font-neo-display text-lg font-black text-neo-black shadow-hard lg:px-4 lg:text-3xl', className)}
-    >
-      <Sparkles className="h-4 w-4" aria-hidden />
-      {t('academy.modes.xpEarned', '+{xp} XP', { xp })}
-    </m.span>
   );
 }
 

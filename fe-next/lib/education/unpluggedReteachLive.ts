@@ -14,8 +14,6 @@ import {
   type ClassGapSharePayload,
 } from './classGapShare';
 
-export type UnpluggedReteachPayload = ClassGapSharePayload;
-
 function applyParams(url: URL, payload: ClassGapSharePayload): void {
   if (payload.lesson) url.searchParams.set('lesson', payload.lesson);
   if (payload.teacher) url.searchParams.set('teacher', payload.teacher);

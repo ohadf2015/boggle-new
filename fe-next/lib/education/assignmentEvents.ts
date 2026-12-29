@@ -82,14 +82,3 @@ export function trackAssignmentCreated(args: AssignmentCreatedProps): void {
     }
   }
 }
-
-/** Browser. Never throws. */
-export function trackAssignmentCompleted(args: AssignmentCompletedProps): void {
-  try {
-    posthog.capture(ASSIGNMENT_COMPLETED, assignmentCompletedProperties(args));
-  } catch (err) {
-    if (process.env.NODE_ENV === 'development') {
-      logger.debug('[assignmentEvents] completed capture failed', { err });
-    }
-  }
-}

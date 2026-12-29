@@ -14,8 +14,6 @@ import { TeacherStudentViewPreview } from './StudentHomePreviews';
 import { PracticePickerPreview } from './PracticePickerPreview';
 import { PracticeRunPreview } from './PracticeRunPreview';
 
-export const EDU_PREVIEW_STATES = ['edu-dock', 'edu-results', 'edu-hud', 'edu-join', 'edu-projector', 'edu-home', 'edu-analytics', 'edu-host-results', 'edu-setup', 'edu-settings', 'edu-explainer', 'edu-lobby', 'edu-live-controls', 'edu-invite', 'edu-class-page', 'edu-classes', 'edu-library', 'edu-reports', 'edu-upgrade'] as const;
-
 /** Dev-only fixtures for the education audit surfaces: real components, a fake socket, no writes. */
 export function EduPreview({ state, v }: { state: string; v?: string }) {
   switch (state) {

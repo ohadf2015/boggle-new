@@ -88,11 +88,3 @@ export function encodeMissGapDefinitions(
   }
   return pairs.join(PAIR_SEPARATOR);
 }
-
-/** True when there are enough definitions for a 4-choice meaning round. */
-export function canBuildMeaningRounds(
-  definitions: Record<string, string> | null | undefined,
-): boolean {
-  if (!definitions) return false;
-  return new Set(Object.values(definitions).filter(Boolean)).size >= 4;
-}

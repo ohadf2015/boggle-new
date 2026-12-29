@@ -185,6 +185,3 @@ export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed
   });
   return { subject: c.subject(n, m), html, replyTo: TEACHER_EMAIL_REPLY_TO };
 }
-
-export const TEACHER_DAY2_REPORT_PATH = '/teacher/reports';
-export const TEACHER_DAY2_UPGRADE_PATH = '/teacher/upgrade';

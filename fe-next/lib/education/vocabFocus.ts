@@ -43,7 +43,6 @@ export const VOCAB_FOCUSES: readonly VocabFocus[] = [
   'multiple_meaning',
   'roots_affixes',
 ];
-export const PRACTICE_FOCUS_SETTINGS: readonly PracticeFocusSetting[] = ['any', ...VOCAB_FOCUSES];
 
 /**
  * A focus needs this many usable words before it can build 4-choice questions.

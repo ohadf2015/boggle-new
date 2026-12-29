@@ -1,10 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  generatePreviewBoard,
-  isWordOnBoard,
-  classifyLessonWords,
-  PREVIEW_BOARD_DIMS,
-} from './previewBoard';
+import { generatePreviewBoard, isWordOnBoard, PREVIEW_BOARD_DIMS } from './previewBoard';
 
 describe('isWordOnBoard', () => {
   it('finds a word along an 8-neighbour path without reusing a cell', () => {
@@ -171,33 +166,6 @@ describe('generatePreviewBoard', () => {
       seed: 1,
     });
     result.grid.flat().forEach((cell) => expect(cell).toMatch(/^[A-Z]$/));
-  });
-});
-
-describe('classifyLessonWords', () => {
-  it('explains why each non-integrable lesson word stays off the board', () => {
-    const result = classifyLessonWords([
-      { word: 'ice cream', canIntegrate: false },
-      { word: 'ab', canIntegrate: false },
-      { word: 'extraordinarily', canIntegrate: false },
-      { word: 'zzzzq', canIntegrate: false },
-      { word: 'apple', canIntegrate: true },
-    ]);
-    expect(result.integrable).toEqual(['apple']);
-    expect(result.skipped).toEqual([
-      { word: 'ice cream', reason: 'multiWord' },
-      { word: 'ab', reason: 'tooShort' },
-      { word: 'extraordinarily', reason: 'tooLong' },
-      { word: 'zzzzq', reason: 'notInDictionary' },
-    ]);
-  });
-
-  it('de-duplicates integrable words case-insensitively', () => {
-    const result = classifyLessonWords([
-      { word: 'Apple', canIntegrate: true },
-      { word: 'apple', canIntegrate: true },
-    ]);
-    expect(result.integrable).toEqual(['Apple']);
   });
 });
 

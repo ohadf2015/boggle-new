@@ -68,7 +68,6 @@ const ROWS: readonly Row[] = [
   { id: 'wheel-rush', category: 'board', complexity: 'simple', style: 'ffa', teamsCapable: true, bestFor: ['warmup', 'review'], preview: 'wheel', delivery: 'both' },
 ];
 
-export const BOSS_POSTER = '/images/bosses/boss-lexicon-dragon.png';
 const BOSS_CARD_POSTER = '/mascot/teacher/modes/boss-battle.webp';
 
 /** Modes whose steps live in their own namespace. */

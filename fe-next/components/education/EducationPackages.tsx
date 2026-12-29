@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
@@ -12,7 +12,6 @@ import {
   type EducationPackageId,
 } from '@/lib/education/educationPackages';
 import { trackTeacherProUpgradeClick } from '@/lib/education/proFunnelTelemetry';
-import { SchoolLeadForm } from '@/components/education/SchoolLeadForm';
 import { TeacherProYearNote } from '@/components/education/TeacherProYearNote';
 
 const I18N: Record<EducationPackageId, string> = {
@@ -162,34 +161,5 @@ function PackageCard({
         </button>
       )}
     </article>
-  );
-}
-
-/** Packages grid + lead form with shared plan tag (server page cannot hold this state). */
-export function ForSchoolsPackages({
-  locale,
-  leadTitle,
-  leadIntro,
-}: {
-  locale: string;
-  leadTitle: string;
-  leadIntro: string;
-}) {
-  const [plan, setPlan] = useState<EducationLeadPlan>('school');
-  return (
-    <>
-      <EducationPackages locale={locale} onPlanChange={setPlan} />
-      <section id="lead" className="mt-16 scroll-mt-20 grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-neo-display text-3xl font-black sm:text-4xl">{leadTitle}</h2>
-          <p className="mt-3 text-neo-gray-200 edu-sky:text-edu-ink/80">{leadIntro}</p>
-        </div>
-        <div className="lg:col-span-7">
-          <div className="rounded-neo border-4 border-neo-cream/40 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface p-6 shadow-hard-xl">
-            <SchoolLeadForm plan={plan} page={`/${locale}/education/for-schools`} />
-          </div>
-        </div>
-      </section>
-    </>
   );
 }

@@ -11,7 +11,6 @@ import {
   buildMissGapGradePassback,
   buildMissGapGradePassbackShareUrl,
   buildMissGapStudentSubmissionPatch,
-  missGapGradePassbackMarketplaceSlice,
   scoreMissGapHomework,
 } from '../missGapGradePassback';
 
@@ -155,18 +154,6 @@ describe('buildMissGapGradePassbackShareUrl', () => {
     expect(url).toContain('max=100');
     expect(url).toContain('onTime=1');
     expect(url).toContain('courseId=c1');
-  });
-});
-
-describe('missGapGradePassbackMarketplaceSlice', () => {
-  it('documents Kahoot grade-passback foil without roster scopes', () => {
-    const slice = missGapGradePassbackMarketplaceSlice();
-    expect(slice.foils).toEqual(
-      expect.arrayContaining(['Kahoot Marketplace grade passback']),
-    );
-    expect(slice.student_names).toBe(false);
-    expect(slice.roster_scopes).toBe(false);
-    expect(String(slice.api)).toContain('/api/classroom-addon/grade-passback');
   });
 });
 

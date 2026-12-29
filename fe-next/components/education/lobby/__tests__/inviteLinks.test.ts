@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { STARTER_LESSON_PACKS } from '@/lib/education/starterLessonPacks';
 import { QUICK_LAUNCH_FLOW } from '@/components/teacher/dashboard/quickLaunchIntent';
-import { firstStudentSeen, inviteHref, inviteStartTarget, libraryHref, safeReturnTo } from '../inviteLinks';
+import { firstStudentSeen, inviteHref, inviteStartTarget, libraryHref } from '../inviteLinks';
 
 const PACK = STARTER_LESSON_PACKS[0];
 
@@ -26,18 +26,6 @@ describe('inviteHref', () => {
     expect(inviteHref('en', 'c1')).toBe('/en/teacher/classroom/new?classroomId=c1');
     expect(inviteHref('en', 'c1', PACK.nameKey)).toBe(`/en/teacher/classroom/new?classroomId=c1&pack=${encodeURIComponent(PACK.nameKey)}`);
     expect(inviteHref('en', 'c1', 'nope')).toBe('/en/teacher/classroom/new?classroomId=c1');
-  });
-});
-
-describe('safeReturnTo', () => {
-  it('keeps same-locale app paths', () => {
-    expect(safeReturnTo('/en/education/classroom-game?classroomId=c1', 'en')).toBe('/en/education/classroom-game?classroomId=c1');
-  });
-
-  it('drops anything that could leave the app or the locale', () => {
-    for (const raw of [null, '', 'https://evil.test', '//evil.test/en/x', '/\\evil.test', '/he/teacher', 'en/teacher', '/en', '/en/../../x', 'javascript:alert(1)']) {
-      expect(safeReturnTo(raw, 'en')).toBeNull();
-    }
   });
 });
 

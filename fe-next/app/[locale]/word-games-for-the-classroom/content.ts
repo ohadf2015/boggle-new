@@ -651,8 +651,6 @@ const ru: LocaleContent = {
   finalCta: 'Попробовать игру для класса'
 };
 
-export const CLASSROOM_LOCALES = ['en', 'sv', 'ja', 'es', 'he', 'ru'];
-
 export const contentMap: Record<string, LocaleContent> = {
   en,
   sv,

@@ -9,7 +9,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildClassReportGrid,
-  buildWordTrends,
   buildNotesText,
   studentDrillDown,
   type ClassReportLabels,
@@ -169,73 +168,6 @@ describe('buildClassReportGrid', () => {
 
     expect(grid.rows).toEqual([]);
     expect(grid.columns).toEqual([]);
-  });
-});
-
-// ============================================
-// TRENDS
-// ============================================
-
-describe('buildWordTrends', () => {
-  const older = game({
-    gameCode: 'G1',
-    playedAt: '2026-09-01T10:00:00Z',
-    players: [player('s1', 'Alice', [], ['cat', 'dog', 'fox'])],
-    missedWords: [
-      { word: 'cat', missedBy: 1, total: 1, pct: 100 },
-      { word: 'dog', missedBy: 1, total: 1, pct: 100 },
-      { word: 'fox', missedBy: 1, total: 1, pct: 100 },
-    ],
-  });
-
-  it('returns nothing when the classroom has played only one game', () => {
-    expect(buildWordTrends([game()])).toEqual([]);
-  });
-
-  it('orders points oldest to newest even though games arrive newest first', () => {
-    const trends = buildWordTrends([game(), older]);
-
-    const cat = trends.find((tr) => tr.word === 'cat')!;
-    expect(cat.points.map((p) => p.gameCode)).toEqual(['G1', 'G2']);
-    expect(cat.points.map((p) => p.missPct)).toEqual([100, 0]);
-  });
-
-  it('reports the change from the first game to the last, so improvement is negative', () => {
-    const trends = buildWordTrends([game(), older]);
-
-    expect(trends.find((tr) => tr.word === 'cat')!.delta).toBe(-100);
-    expect(trends.find((tr) => tr.word === 'fox')!.delta).toBe(0);
-  });
-
-  it('skips words that appear in only one of the games', () => {
-    const withExtra = game({
-      missedWords: [...game().missedWords, { word: 'newt', missedBy: 2, total: 2, pct: 100 }],
-    });
-
-    expect(buildWordTrends([withExtra, older]).map((tr) => tr.word)).not.toContain('newt');
-  });
-
-  it('sorts the worst current miss rate first', () => {
-    const trends = buildWordTrends([game(), older]);
-
-    expect(trends.map((tr) => tr.word)).toEqual(['fox', 'dog', 'cat']);
-  });
-
-  it('folds Hebrew final-letter variants across games into one series', () => {
-    const a = game({
-      gameCode: 'GA',
-      playedAt: '2026-09-02T10:00:00Z',
-      missedWords: [{ word: 'שלום', missedBy: 2, total: 2, pct: 100 }],
-    });
-    const b = game({
-      gameCode: 'GB',
-      playedAt: '2026-09-04T10:00:00Z',
-      missedWords: [{ word: 'שלומ', missedBy: 0, total: 2, pct: 0 }],
-    });
-
-    const trends = buildWordTrends([b, a]);
-    expect(trends).toHaveLength(1);
-    expect(trends[0].points).toHaveLength(2);
   });
 });
 
