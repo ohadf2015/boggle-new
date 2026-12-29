@@ -47,19 +47,19 @@ describe('addressesToHold', () => {
 });
 
 describe('refreshBouncingAddresses', () => {
-  const OLD = process.env.RESEND_API_KEY;
+  const OLD = process.env.RESEND_READ_API_KEY;
 
   beforeEach(() => {
     vi.useFakeTimers({ now: NOW });
     clearBouncingAddresses();
     mockList.mockReset();
-    process.env.RESEND_API_KEY = 'test_key';
+    process.env.RESEND_READ_API_KEY = 'test_key';
   });
   afterEach(() => {
     vi.useRealTimers();
     clearBouncingAddresses();
-    if (OLD === undefined) delete process.env.RESEND_API_KEY;
-    else process.env.RESEND_API_KEY = OLD;
+    if (OLD === undefined) delete process.env.RESEND_READ_API_KEY;
+    else process.env.RESEND_READ_API_KEY = OLD;
   });
 
   it('reads every page inside 28 days and stops at the first older email', async () => {
@@ -81,6 +81,13 @@ describe('refreshBouncingAddresses', () => {
     await refreshBouncingAddresses();
     expect(await checkEmailDeliverable('t@gmail.com', 'lifecycle')).toEqual({ ok: false, reason: 'bouncing' });
     expect(await checkEmailDeliverable('t@gmail.com', 'transactional')).not.toMatchObject({ reason: 'bouncing' });
+  });
+
+  it('makes no request without a key that can read', async () => {
+    delete process.env.RESEND_READ_API_KEY;
+    await refreshBouncingAddresses();
+    expect(mockList).not.toHaveBeenCalled();
+    expect(isBouncingAddress('t@school.org')).toBe(false);
   });
 
   it('holds nobody and asks again only after six hours when the key may only send', async () => {
