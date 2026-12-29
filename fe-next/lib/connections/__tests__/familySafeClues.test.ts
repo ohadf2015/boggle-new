@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { EN_PUZZLES } from '../puzzles/generated/en.generated';
+import { ES_PUZZLES } from '../puzzles/generated/es.generated';
+import { HE_PUZZLES } from '../puzzles/generated/he.generated';
+import { JA_PUZZLES } from '../puzzles/generated/ja.generated';
+import { RU_PUZZLES } from '../puzzles/generated/ru.generated';
+import { SV_PUZZLES } from '../puzzles/generated/sv.generated';
+
+/**
+ * Children play Word Bridge at home and in class, so a clue never leans on
+ * killing, terror or mass violence. Everyday idioms ("deadline") stay.
+ */
+const VIOLENT = [
+  /\b(murder|violent death|genocide|massacre|terroris|suicide|nazi|hiroshima)/i,
+  /(atentado|ejecuci[oó]n|asesin|masacre|suicid|misil|bomba at[oó]mica|cámara de gas|coche bomba)/i,
+  /(פיגוע|רצח|נאצי|התאבד)/,
+  /(テロ|殺人|虐殺|原爆|自殺)/,
+  /(убийств|террор|ядерн|массового поражения|нацист|самоубий)/i,
+  /(självmord|\bmord|massaker|nazis|terror)/i,
+];
+
+describe('Word Bridge clues are fit for children', () => {
+  it.each([
+    ['en', EN_PUZZLES],
+    ['es', ES_PUZZLES],
+    ['he', HE_PUZZLES],
+    ['ja', JA_PUZZLES],
+    ['ru', RU_PUZZLES],
+    ['sv', SV_PUZZLES],
+  ])('%s', (_locale, puzzles) => {
+    const bad = puzzles
+      .map((p) => `${p.id}: ${p.word1} ${p.bridge} ${p.word2} | ${p.hint ?? ''}`)
+      .filter((text) => VIOLENT.some((rule) => rule.test(text)));
+    expect(bad).toEqual([]);
+  });
+});
