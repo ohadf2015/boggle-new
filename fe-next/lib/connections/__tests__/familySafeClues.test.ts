@@ -8,9 +8,10 @@ import { SV_PUZZLES } from '../puzzles/generated/sv.generated';
 
 /**
  * Children play Word Bridge at home and in class, so a clue never leans on
- * killing, terror, mass violence or weapons. Everyday idioms ("deadline") stay.
+ * killing, terror, mass violence, weapons, sex or slurs. Everyday idioms
+ * ("deadline") stay.
  */
-const VIOLENT = [
+const UNFIT = [
   /\b(murder|violent death|genocide|massacre|terroris|suicide|nazi|hiroshima)/i,
   /(atentado|ejecuci[oó]n|asesin|masacre|suicid|misil|bomba at[oó]mica|cámara de gas|coche bomba)/i,
   /(פיגוע|רצח|נאצי|התאבד)/,
@@ -20,6 +21,12 @@ const VIOLENT = [
   /(tiroteo|fuego cruzado|tiro de gracia|cargas de profundidad|bombas antisubmarinas|antipersona|bala perdida)/i,
   /(כלי נשק|נשק גרעיני|רובה|אקדח)/,
   /(мина замедленного|рванёт)/i,
+  /(agent orange|fire arm|mine field)/i,
+  /(francotirador|munición|arma blanca|mal trato|mar adentro|naranja mecánica)/i,
+  /(חיסול ממוקד|מטען חבלה|שדה מוקשים|רימון יד|קרב יריות|שוק עבדים|איבר מין)/,
+  /(ライフル|肌の色)/,
+  /(молотова|пояс верности|эдипов|татарин)/i,
+  /(\bkrut|explosiv)/i,
   /(självmord|\bmord|massaker|nazis|terror)/i,
 ];
 
@@ -34,7 +41,7 @@ describe('Word Bridge clues are fit for children', () => {
   ])('%s', (_locale, puzzles) => {
     const bad = puzzles
       .map((p) => `${p.id}: ${p.word1} ${p.bridge} ${p.word2} | ${p.hint ?? ''}`)
-      .filter((text) => VIOLENT.some((rule) => rule.test(text)));
+      .filter((text) => UNFIT.some((rule) => rule.test(text)));
     expect(bad).toEqual([]);
   });
 });
