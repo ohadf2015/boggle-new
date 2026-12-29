@@ -365,7 +365,6 @@ export type TeacherProUpgradePlacement =
   | 'certificates_full_class'
   | 'education_landing'
   | 'trial_ending_card'
-  | 'teacher_desk'
   | 'other';
 
 /**

@@ -24,6 +24,7 @@ const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 
 const SCREENS: readonly [string, string][] = [
   ['/teacher', 'components/teacher/TeacherDashboard.tsx'],
+  ['/teacher (desk)', 'components/teacher/home/HomeClassDesk.tsx'],
   ['/teacher (hero)', 'components/teacher/home/HomeHero.tsx'],
   ['/teacher (onboarding)', 'components/teacher/home/HomeOnboardingCard.tsx'],
   ['/teacher (classes)', 'components/teacher/home/HomeClassList.tsx'],

@@ -4,7 +4,6 @@ import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { AuthContext, useAuth, type AuthContextValue } from '@/contexts/AuthContext';
 import { summarizeTeacherWeek, type TeacherActivityRow } from '@/lib/education/teacherWeekStats';
-import { homeOnboarding } from '@/lib/education/homeOnboarding';
 import { isPackLanguage } from '@/lib/education/themedPacks';
 import { FREE_TIER_LIMITS } from '@/lib/education/freeTierLimits';
 import { TeacherHomeView } from './TeacherHomeView';
@@ -74,9 +73,7 @@ export function TeacherHomePreview({ state, banner, insight = false, pro = !insi
   const lastPlayedIso = selected ? summary.lastPlayedAt[selected.id] : undefined;
   const lastPlayedMs = lastPlayedIso ? Date.parse(lastPlayedIso) : null;
   const railLanguage = isPackLanguage(language) ? language : 'en';
-  const onboarding = homeOnboarding({ classroomCount: 0, studentCount: 0, inviteCopied: false, liveStarted: false, roomOpened: false, gamesPlayed: 0, dismissed: false });
   const newClassHref = `/${language}/teacher/classroom/new`;
-  const hrefs = { createClass: newClassHref, shareCode: newClassHref, tryDemo: newClassHref };
 
   return (
     <PreviewTeacherAuth>
@@ -88,7 +85,7 @@ export function TeacherHomePreview({ state, banner, insight = false, pro = !insi
       error={false}
       onRetry={() => undefined}
       hasClasses={hasClasses}
-      onboarding={<div className="flex min-w-0 flex-col gap-4"><HomeOnboardingCard onboarding={onboarding} hrefs={hrefs} variant="full" t={t} /><HomeHowItWorks t={t} /></div>}
+      onboarding={<div className="flex min-w-0 flex-col gap-4"><HomeOnboardingCard href={newClassHref} t={t} /><HomeHowItWorks t={t} /></div>}
       desk={selected ? (
         <>
         <div data-tm>
