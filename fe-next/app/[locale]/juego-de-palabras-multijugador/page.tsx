@@ -252,7 +252,11 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
               <Link href={`/${locale}/anagram`}>
               resolvedor de anagramas
               </Link>{' '}
-              encuentra al instante todas las palabras que puedes formar. ¿Buscas{' '}
+              encuentra al instante todas las palabras que puedes formar. Si también juegas en inglés, el{' '}
+              <Link href={`/${locale}/tools/word-solver`}>
+              buscador de palabras con letras en desorden
+              </Link>{' '}
+              te deja elegir el diccionario. ¿Buscas{' '}
               <Link href={`/${locale}/education/esl-word-games`}>
               juegos de vocabulario en inglés
               </Link>{' '}

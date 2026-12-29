@@ -4,9 +4,9 @@ import { loadTranslation, type TranslationData } from '@/translations/loadTransl
 import WordSolverPageClient from './PageClient';
 import { getContent, type Locale } from './content';
 import { GuidesCalloutLink } from '@/components/seo/GuidesCalloutLink';
-import { SOLVER_EXAMPLES } from './examples';
+import { SAME_LETTERS, SOLVER_EXAMPLES } from './examples';
 import { SolverExamplesSection } from './SolverExamplesSection';
-import { Prose } from '@/components/landing/kit';
+import { Prose, Section } from '@/components/landing/kit';
 
 export const dynamic = 'force-dynamic';
 
@@ -152,6 +152,24 @@ export default async function WordSolverPage({ params }: PageParams) {
       ))}
       <WordSolverPageClient>
         <SolverExamplesSection examples={examples} />
+        {locale === 'es' && (
+          <Section title="Buscar palabras con letras en desorden en español y en inglés">
+            <Prose paper>
+              <p>
+                Las mismas letras dan palabras distintas según el diccionario. Prueba con «{SAME_LETTERS.letters}»: en
+                español salen {SAME_LETTERS.es.total} palabras, como {SAME_LETTERS.es.picks.join(' y ')}. En inglés
+                salen {SAME_LETTERS.en.total}, entre ellas {SAME_LETTERS.en.picks.join(' y ')}.
+              </p>
+              <p>
+                El idioma se elige encima de las letras, en «{content.languageLabel}». Esta página empieza en Español.
+                Si juegas en inglés, pulsa English antes de buscar. También hay hebreo, sueco, japonés y ruso.
+              </p>
+              <p>
+                El orden en que escribas las letras da igual. Si tienes una ficha en blanco, pon un ? en su lugar.
+              </p>
+            </Prose>
+          </Section>
+        )}
         <div className="flex flex-col gap-2">
           {locale === 'en' && (
             <Prose>

@@ -123,3 +123,10 @@ export const SOLVER_EXAMPLES: Record<Locale, SolverExamples> = {
     outro: 'Upp till 500 ord visas per sökning, de längsta först. Vill du träna på att hitta dem själv under tidspress? Spela en omgång LexiClash.',
   },
 };
+
+/** One set of letters in two dictionaries, for the Spanish page. */
+export const SAME_LETTERS = {
+  letters: 'remo',
+  es: { total: 13, picks: ['mero', 'reo'] },
+  en: { total: 20, picks: ['more', 'ore'] },
+};

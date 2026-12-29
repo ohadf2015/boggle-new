@@ -377,7 +377,7 @@ const content: Record<Locale, ToolContent> = {
     ctaTitle: 'Practica encontrar palabras más rápido',
     ctaButton: 'Juega LexiClash gratis',
     ctaDescription: '¡Desafía a amigos en batallas de palabras en tiempo real. Entrena tu cerebro!',
-    fullDictionaryNote: 'Se muestran hasta 500 palabras, primero las más largas. Todas se comprueban con el mismo diccionario de español que usa LexiClash en las partidas.',
+    fullDictionaryNote: 'Se muestran hasta 500 palabras, primero las más largas. Todas salen del diccionario del idioma que hayas elegido, el mismo que usa LexiClash en las partidas.',
     howToTitle: 'Cómo usar el buscador de palabras',
     howToSteps: [
       'Escribe o pega tus letras disponibles en el campo de entrada.',
@@ -392,7 +392,7 @@ const content: Record<Locale, ToolContent> = {
       { question: '¿Cuántas palabras se pueden formar con estas letras?', answer: 'Depende mucho de las letras. Con «cartas» salen 66 palabras (castra, tascar, carta, casar…) y con «palabra», 45. Si pones un ? como comodín, el número se dispara: «cart?s» da 434.' },
       { question: '¿Qué es un solucionador de anagramas?', answer: 'Un solucionador de anagramas toma un conjunto de letras y encuentra todas las palabras válidas que se pueden formar con ellas.' },
       { question: '¿Puedo usarlo para Scrabble?', answer: '¡Sí! Este buscador de palabras funciona para todos los juegos de palabras incluyendo Scrabble, Boggle y LexiClash.' },
-      { question: '¿Por qué faltan algunas palabras?', answer: 'El buscador solo muestra palabras que están en nuestro diccionario de español, y como mucho 500 por búsqueda, empezando por las más largas. Si en una partida te rechaza una palabra que existe, puedes reclamarla y la revisamos.' },
+      { question: '¿Por qué faltan algunas palabras?', answer: 'El buscador solo muestra palabras del diccionario que tengas elegido (español, si no lo cambias), y como mucho 500 por búsqueda, empezando por las más largas. Si en una partida te rechaza una palabra que existe, puedes reclamarla y la revisamos.' },
       { question: '¿Puedo usar comodines?', answer: 'Sí. Escribe un signo de interrogación (?) por cada ficha en blanco, hasta tres. Con «form?r» verás palabras como formar, forma y forro.' },
       { question: '¿Cómo mejorar en encontrar palabras?', answer: 'Practica regularmente con juegos de palabras cronometrados como LexiClash. Busca prefijos y sufijos comunes.' },
     ],

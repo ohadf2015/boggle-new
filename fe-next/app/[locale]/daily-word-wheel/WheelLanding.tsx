@@ -63,6 +63,10 @@ export function WheelLanding({ locale, hero, steps, stepsHeading, faqHeading, fa
                 <Link href="/es/juego-de-palabras-multijugador" className="font-bold underline decoration-2 underline-offset-4">
                   Scrabble online en español
                 </Link>
+                . Y si una rueda se te resiste, puedes{' '}
+                <Link href="/es/tools/word-solver" className="font-bold underline decoration-2 underline-offset-4">
+                  buscar palabras con esas letras
+                </Link>
                 .
               </p>
             )}
