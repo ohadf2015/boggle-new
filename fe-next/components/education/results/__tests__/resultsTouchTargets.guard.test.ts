@@ -5,8 +5,9 @@ import { describe, it, expect } from 'vitest';
 const ROOT = resolve(__dirname, '../../../..');
 const FILES = [
   'components/education/live/EduHostResults.tsx',
+  'components/education/live/HostResultsActions.tsx',
   'components/education/live/EduStudentResults.tsx',
-  'components/education/results/ClassReportButton.tsx',
+  'components/education/results/FreeRoundReport.tsx',
   'components/education/results/StrugglePreview.tsx',
   'components/education/results/ProOfferCompactLink.tsx',
   'components/education/results/ResultsPrimaryActions.tsx',
@@ -44,7 +45,7 @@ describe('round-end and reports controls meet the motion and focus rules', () =>
     const tags = Array.from(src.matchAll(/<(button|Link)\b[\s\S]*?>/g), (m) => m[0]).filter((tag) => /className=/.test(tag));
     for (const tag of tags) {
       // Shared class constants are checked once, below, rather than at every use.
-      const usesSharedStyle = /className=\{(cn\()?(TERTIARY|PRIMARY_CLASS|ROW_BUTTON|LINK|REPORT_TAB|QUIET_LINK|LOUD_LINK|CLASS|ROW|ACTION)\b/.test(tag) || /\b(PRESS|QUIET_LINK|LOUD_LINK)\b/.test(tag) || /\{\.\.\.common\}/.test(tag);
+      const usesSharedStyle = /className=\{(cn\()?(QUIET_BUTTON|PRIMARY_BUTTON|PRIMARY_SIZE|ROW_BUTTON|LINK|REPORT_TAB|QUIET_LINK|LOUD_LINK|CLASS|ROW|ACTION)\b/.test(tag) || /\b(PRESS|QUIET_LINK|LOUD_LINK)\b/.test(tag) || /\{\.\.\.common\}/.test(tag);
       if (usesSharedStyle) continue;
       expect(tag, `${f}: ${tag.slice(0, 120)}`).toMatch(/focus-visible:(ring|outline)/);
     }
@@ -63,7 +64,6 @@ describe('round-end and reports controls meet the motion and focus rules', () =>
     const live = read('components/education/live/eduLiveStyles.ts');
     expect(live).toMatch(/export const PRESS =\s*'[^']*focus-visible:ring-4/);
     expect(read('components/education/results/ProOfferCompactLink.tsx')).toMatch(/const CLASS =\s*'[^']*focus-visible:ring-4/);
-    expect(read('components/education/results/ClassReportButton.tsx')).toMatch(/const LINK =\s*'[^']*focus-visible:ring-4/);
     expect(read('app/[locale]/teacher/reports/ReportsClassView.tsx')).toMatch(/const REPORT_TAB =\s*'[^']*focus-visible:ring/);
     const reteach = read('components/education/results/ReteachActions.tsx');
     expect(reteach).toMatch(/const ACTION =[^;]*min-h-11[^;]*focus-visible:ring-4/);

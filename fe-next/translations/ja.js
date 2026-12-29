@@ -23783,7 +23783,6 @@ const ja = {
         "wordList": { "title": "単語リスト", "body": "クラスで練習する単語。最初の1つは選んであり、いつでも変えられます。" }
       },
       "progress": "{total}つ中{done}つ完了",
-      "dismiss": "準備ステップを隠す",
       "steps": {
         "createClass": {
           "title": "クラスを作る",
@@ -23791,17 +23790,10 @@ const ja = {
           "cta": "最初のクラスを作る"
         },
         "shareCode": {
-          "title": "参加コードを共有する",
-          "body": "生徒はどの端末からでも参加できます。アカウントは不要です。",
-          "cta": "参加コードを表示する"
+          "title": "参加コードを共有する"
         },
         "tryDemo": {
-          "title": "2分のゲームを試す",
-          "body": "短いラウンドを1回。まだ誰も参加していなければ、ロビーで練習用ボットを追加できます。",
-          "cta": "2分のゲームを始める",
-          "bodyAwaitingPlayers": "ルームの準備ができました。あとは生徒を入れるだけです。参加コードかQRコードを黒板に映しましょう。",
-          "ctaAwaitingPlayers": "クラスコードを表示",
-          "titleAwaitingPlayers": "生徒をルームに入れよう"
+          "title": "2分のゲームを試す"
         }
       }
     },
@@ -24162,9 +24154,6 @@ const ja = {
     "gridTitle": "このラウンドで誰がどの単語を逃したか",
     "namesNote": "生徒の名前が表示されます。画面を投影する前に閉じてください。",
     "close": "閉じる",
-    "proDepthTitle": "Teacher Pro でできること",
-    "proDepth": "週ごとの伸び · 全クラスの書き出し · 保護者向けレポート",
-    "schoolQuote": "学校でまとめて導入しますか？見積もりを依頼",
     "noWords": "このラウンドには確認するレッスンの単語がありませんでした。"
   },
   // @eduProResults:end
