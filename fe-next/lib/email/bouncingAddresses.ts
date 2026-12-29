@@ -9,8 +9,11 @@
  *
  * The answer is kept in memory and read in the background, so a send never
  * waits for it. The teacher-repeat-class job runs every 15 minutes and starts
- * the first reading after a deploy. Fails open: with no reading (a send-only API key, a Resend
- * outage), nobody is held back.
+ * the first reading after a deploy.
+ *
+ * Needs RESEND_READ_API_KEY, a Resend key with full access: the key that sends
+ * (RESEND_API_KEY) may only send. Fails open: with no such key, or while Resend
+ * is down, nobody is held back.
  */
 import { Resend } from 'resend';
 import logger from '@/backend/utils/logger';
@@ -86,7 +89,7 @@ async function readSentEmails(resend: Resend, now: number): Promise<SentEmail[]>
 /** Reads the last 28 days again when the answer is over six hours old. Never throws. */
 export function refreshBouncingAddresses(now = Date.now()): Promise<void> {
   if (state.reading) return state.reading;
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_READ_API_KEY;
   if (!key || now - state.readAt < FRESH_MS) return Promise.resolve();
   state.reading = (async () => {
     try {
