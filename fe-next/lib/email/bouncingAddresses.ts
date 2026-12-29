@@ -8,7 +8,8 @@
  * address comes back by itself once the bounces are more than 28 days old.
  *
  * The answer is kept in memory and read in the background, so a send never
- * waits for it. Fails open: with no reading (a send-only API key, a Resend
+ * waits for it. The teacher-repeat-class job runs every 15 minutes and starts
+ * the first reading after a deploy. Fails open: with no reading (a send-only API key, a Resend
  * outage), nobody is held back.
  */
 import { Resend } from 'resend';
@@ -31,9 +32,11 @@ export interface SentEmail {
   last_event?: string | null;
 }
 
-let held = new Set<string>();
-let readAt = 0;
-let reading: Promise<void> | null = null;
+// On globalThis, because separately bundled routes can each get their own copy of this module.
+interface BounceState { held: Set<string>; readAt: number; reading: Promise<void> | null }
+const STATE_KEY = Symbol.for('lexiclash.email.bouncing');
+const shared = globalThis as unknown as Record<symbol, BounceState | undefined>;
+const state: BounceState = (shared[STATE_KEY] ??= { held: new Set(), readAt: 0, reading: null });
 
 const keyOf = (email: string) => email.trim().toLowerCase();
 
@@ -82,33 +85,33 @@ async function readSentEmails(resend: Resend, now: number): Promise<SentEmail[]>
 
 /** Reads the last 28 days again when the answer is over six hours old. Never throws. */
 export function refreshBouncingAddresses(now = Date.now()): Promise<void> {
-  if (reading) return reading;
+  if (state.reading) return state.reading;
   const key = process.env.RESEND_API_KEY;
-  if (!key || now - readAt < FRESH_MS) return Promise.resolve();
-  reading = (async () => {
+  if (!key || now - state.readAt < FRESH_MS) return Promise.resolve();
+  state.reading = (async () => {
     try {
       const emails = await readSentEmails(new Resend(key), now);
-      held = addressesToHold(emails);
-      logger.info('EMAIL', `Bounces: ${held.size} addresses held back from nudges and digests, from ${emails.length} emails in 28 days`);
+      state.held = addressesToHold(emails);
+      logger.info('EMAIL', `Bounces: ${state.held.size} addresses held back from nudges and digests, from ${emails.length} emails in 28 days`);
     } catch (err) {
       logger.warn('EMAIL', `Bounces: could not read sent emails, holding nobody new: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
       // Also after a failure, so a send-only key is asked every six hours and not on every send.
-      readAt = now;
-      reading = null;
+      state.readAt = now;
+      state.reading = null;
     }
   })();
-  return reading;
+  return state.reading;
 }
 
 export function isBouncingAddress(email: string): boolean {
   void refreshBouncingAddresses();
-  return held.has(keyOf(email));
+  return state.held.has(keyOf(email));
 }
 
 /** Test hook. */
 export function clearBouncingAddresses(): void {
-  held = new Set();
-  readAt = 0;
-  reading = null;
+  state.held = new Set();
+  state.readAt = 0;
+  state.reading = null;
 }
