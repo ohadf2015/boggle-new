@@ -74,7 +74,6 @@ describe('EduHostResults: fits the wall with the Teacher Pro card', () => {
     const more = screen.getByTestId('edu-results-more');
     expect(more).not.toContainElement(screen.getByTestId('edu-results-end'));
     expect(more).not.toContainElement(screen.getByTestId('edu-results-next-mode'));
-    expect(screen.queryByTestId('report-pdf-offer')).toBeNull();
     expect(screen.getByTestId('class-report-teaser')).toBeInTheDocument();
   });
 

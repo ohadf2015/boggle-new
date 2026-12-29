@@ -86,7 +86,7 @@ export function StrugglePreview({ masteryByPlayer, teacherName, language, t, max
         ) : null}
       </div>
       {gridOpen && round ? (
-        <RoundWordGridDialog language={language} round={round} offer={null} upsell={false} onClose={closeGrid} />
+        <RoundWordGridDialog round={round} onClose={closeGrid} />
       ) : null}
     </section>
   );

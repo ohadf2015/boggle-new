@@ -23783,7 +23783,6 @@ const sv = {
         "wordList": { "title": "Ordlista", "body": "Orden klassen övar på. Vi väljer en att börja med, och du kan byta när du vill." }
       },
       "progress": "{done} av {total} klara",
-      "dismiss": "Dölj startstegen",
       "steps": {
         "createClass": {
           "title": "Skapa en klass",
@@ -23791,17 +23790,10 @@ const sv = {
           "cta": "Skapa din första klass"
         },
         "shareCode": {
-          "title": "Dela anslutningskoden",
-          "body": "Eleverna ansluter från vilken enhet som helst, utan konto.",
-          "cta": "Visa anslutningskoden"
+          "title": "Dela anslutningskoden"
         },
         "tryDemo": {
-          "title": "Testa ett 2-minutersspel",
-          "body": "Kör en kort runda. Lägg till övningsbottar i lobbyn om ingen har anslutit än.",
-          "cta": "Starta ett 2-minutersspel",
-          "bodyAwaitingPlayers": "Ditt rum är klart — nu ska eleverna in. Visa anslutningskoden eller QR-koden på tavlan.",
-          "ctaAwaitingPlayers": "Visa klasskoden",
-          "titleAwaitingPlayers": "Få in dina elever"
+          "title": "Testa ett 2-minutersspel"
         }
       }
     },
@@ -24162,9 +24154,6 @@ const sv = {
     "gridTitle": "Vem missade vilket ord den här rundan",
     "namesNote": "Visar elevernas namn. Stäng innan du visar skärmen på tavlan.",
     "close": "Stäng",
-    "proDepthTitle": "Mer med Teacher Pro",
-    "proDepth": "Utveckling vecka för vecka · Exportera alla klasser · Rapporter till vårdnadshavare",
-    "schoolQuote": "Köper du till hela skolan? Begär en offert",
     "noWords": "Den här rundan hade inga lektionsord att kontrollera."
   },
   // @eduProResults:end

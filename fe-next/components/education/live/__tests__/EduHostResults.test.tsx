@@ -106,7 +106,7 @@ describe('EduHostResults', () => {
     // More dropdown has the free insight without duplicating the modal depth
     fireEvent.click(screen.getByTestId('edu-results-more-toggle'));
     expect(screen.getByTestId('class-report-teaser')).toBeInTheDocument();
-    expect(screen.queryByTestId('report-pdf-locked')).toBeNull();
+    expect(screen.queryByTestId('report-pdf-export')).toBeNull();
     expect(screen.queryByTestId('edu-results-parent-share')).toBeNull();
   });
 
@@ -123,7 +123,7 @@ describe('EduHostResults', () => {
     finishReveal();
     expect(screen.queryByTestId('post-game-pro-offer')).toBeNull();
     fireEvent.click(screen.getByTestId('edu-results-more-toggle'));
-    expect(screen.getByTestId('report-pdf-export')).toHaveAttribute('data-locked', 'false');
+    expect(screen.getByTestId('report-pdf-export')).toBeEnabled();
     expect(screen.getByTestId('edu-results-parent-share')).toBeInTheDocument();
   });
 
