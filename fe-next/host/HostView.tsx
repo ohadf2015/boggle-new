@@ -19,7 +19,7 @@ import {
 import HostPreGameView from './components/HostPreGameView';
 import HostInGameView from './components/HostInGameView';
 import TvBroadcastView from './components/TvBroadcastView';
-import { projectorShowsQuiz, useRecapShownLatch } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
+import { projectorShowsQuiz, showBoardWaitingScreen, useRecapShownLatch } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
 import TvLobbyView from './components/tv-broadcast/TvLobbyView';
 import { TvResultsView } from './components/tv-results';
 import {
@@ -31,6 +31,7 @@ import {
 } from './components/HostDialogs';
 import { HostLobbyScreen } from '@/components/multiplayer/lobby/HostLobbyScreen';
 import { MpRoundScreen } from '@/components/multiplayer/round/MpRoundScreen';
+import { ResultsPendingPanel } from '@/components/multiplayer/round/ResultsPendingPanel';
 import { MpCountdown } from '@/components/multiplayer/round/MpCountdown';
 import { useHostPhase } from './hooks/useHostPhase';
 import { classroomExitPhase, emptyLobbyEndConfirm, hostSeatHandsOver } from './components/exitConfirmModel';
@@ -263,6 +264,14 @@ const HostView: React.FC<HostViewProps> = memo((props) => {
           wordCount={lessonData?.vocabularyWords?.length}
           classroomTemplateSettings={lessonData?.templateSettings ?? null}
           lessonWordsBlock={boardWords.blocksStart ? { status: boardWords.lessonWordsStatus === 'error' ? 'error' : 'loading', onRetry: boardWords.retryLessonWords } : undefined}
+        />
+      )}
+
+      {showBoardWaitingScreen({ isQuizRoom: isVocabQuizRoom, waitingForResults: runtime.waitingForResults }) && !tournament.finalScores && (
+        <ResultsPendingPanel
+          score={settings.hostPlaying ? players.playerScores[username] ?? 0 : undefined}
+          words={settings.hostPlaying ? players.playerWordCounts[username] ?? 0 : undefined}
+          t={t}
         />
       )}
 
