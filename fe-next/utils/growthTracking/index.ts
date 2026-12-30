@@ -35,6 +35,7 @@ export {
   SIGNUP_COUNTED_KEY,
   SIGNUP_RECENT_WINDOW_MS,
   isRecentAccount,
+  isSignupCounted,
   maybeTrackSignupCompleted,
 } from './signup';
 export {

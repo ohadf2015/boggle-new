@@ -204,7 +204,7 @@ export const consumePendingSignupCompletion = (): void => {
  * t_b6131f7d: the Growth Radar copy of signup_completed is SERVER-canonical —
  * /api/auth/attribution emits growth:signup_completed exactly once per account
  * (first writer of profiles.signup_surface wins), and persistProfileAttribution
- * mirrors that one answer through window.gr. This emitter must feed neither
+ * sends the visitor's own copy through window.gr. This emitter must feed neither
  * GR pipe: no window.gr mirror (mirror:false — the per-device localStorage
  * dedupe double-counts one account across two browsers) and no growth: copy in
  * PostHog (posthogGrowth:false — GR's PostHog ingest imports every growth:*
@@ -227,6 +227,15 @@ export const trackSignupCompleted = (source: string = 'unknown'): void => {
 /** localStorage key holding the JSON array of userIds already counted as a
  *  completed signup on this device (dedup set). */
 export const SIGNUP_COUNTED_KEY = 'lexiclash_signup_counted';
+/** False when storage is blocked: nothing then stops a reload from counting the signup again. */
+export const isSignupCounted = (userId: string): boolean => {
+  try {
+    const counted: unknown = JSON.parse(localStorage.getItem(SIGNUP_COUNTED_KEY) ?? '[]');
+    return Array.isArray(counted) && counted.includes(userId);
+  } catch {
+    return false;
+  }
+};
 /** An account older than this when first seen authed is a returning user, not
  *  a fresh signup. Generous (1h) so OAuth + email-confirm + magic-link flows
  *  all comfortably fit, while days-old accounts are excluded. */

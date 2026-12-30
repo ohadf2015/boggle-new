@@ -30,6 +30,8 @@ export interface AttributionExtras {
   metadata?: Record<string, unknown> | null;
   language?: string | null;
   countryCode?: string | null;
+  /** Set only when this browser has just counted the signup for the first time. */
+  newSignup?: { method: 'email' | 'google' } | null;
 }
 
 function metaStr(meta: Record<string, unknown> | null | undefined, key: string): string | null {
@@ -37,14 +39,31 @@ function metaStr(meta: Record<string, unknown> | null | undefined, key: string):
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
+type SignupProps = { source?: unknown; surface?: unknown; method?: unknown };
+
+function mirrorSignup({ source, surface, method }: SignupProps): void {
+  mirrorGrowthEvent('signup_completed', { source, surface, method, page: window.location.pathname });
+}
+
 /**
- * Growth Radar's own record of the signup, sent from the visitor's session so it opens their recording.
- * Only on the server's once-per-account answer, and only in the browser it is keyed to: another browser's id would be a second person.
+ * Growth Radar's own record of the signup, under the id this visit's page views carry.
+ * Sent before the POST: an in-page sign-in reloads the page before the answer arrives, and where
+ * the visitor has not agreed to analytics the reload also ends the in-memory id. No account id goes with it.
  */
+function mirrorSignupNow(surface: string | null, extras?: AttributionExtras): boolean {
+  if (!extras?.newSignup) return false;
+  // Signed up in another browser: that visit owns the signup, this one would be a second person.
+  const signupId = metaStr(extras.metadata, 'gr_distinct_id');
+  if (signupId && signupId !== grDistinctId()) return false;
+  mirrorSignup({ source: surface, surface, method: extras.newSignup.method });
+  return true;
+}
+
+/** The late path (an email confirmed after the client's window): only on the server's once-per-account answer. */
 async function mirrorConfirmedSignup(res: Response): Promise<void> {
-  const signup = ((await res.json().catch(() => null)) as { signup?: Record<string, unknown> } | null)?.signup;
+  const signup = ((await res.json().catch(() => null)) as { signup?: SignupProps & { gr_distinct_id?: string | null } } | null)?.signup;
   if (!signup?.gr_distinct_id || signup.gr_distinct_id !== grDistinctId()) return;
-  mirrorGrowthEvent('signup_completed', { source: signup.source, surface: signup.surface, method: signup.method, page: window.location.pathname });
+  mirrorSignup(signup);
 }
 
 /**
@@ -60,6 +79,7 @@ export async function persistProfileAttribution(
   const firstTouch = getFirstTouchAttribution();
   const meta = extras?.metadata ?? null;
   const surface = signupSurface || metaStr(meta, 'signup_surface');
+  const mirrored = mirrorSignupNow(surface, extras);
   const payload: ProfileAttributionPayload = {
     referrer_domain: firstTouch?.referrer_domain ?? metaStr(meta, 'referrer_domain'),
     landing_path: firstTouch?.landing_path ?? metaStr(meta, 'landing_path'),
@@ -107,7 +127,7 @@ export async function persistProfileAttribution(
         if (res.status !== 401) logger.warn('[attribution] profile persist failed with status', res.status);
         return false;
       }
-      await mirrorConfirmedSignup(res).catch(() => {});
+      if (!mirrored) await mirrorConfirmedSignup(res).catch(() => {});
       return true;
     }
     return false;
