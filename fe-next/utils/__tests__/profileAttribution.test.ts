@@ -138,6 +138,14 @@ describe('persistProfileAttribution', () => {
       expect(capture).toHaveBeenCalledWith('growth:signup_completed', { source: 'header_or_menu', surface: 'header_or_menu', method: 'google', page: '/es/friends' });
     });
 
+    it.each([['/join/ABC123', '/join/:token'], ['/he/report/TOKEN', '/he/report/:token']])('hides the secret in %s from both records', async (pathname, page) => {
+      vi.stubGlobal('location', { pathname, hostname: 'www.lexiclash.live', search: '' });
+      fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
+      await persistProfileAttribution('header_or_menu', { newSignup });
+      expect(capture.mock.calls[0][1].page).toBe(page);
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body).page).toBe(page);
+    });
+
     it('tells our server no visitor id when none is stored', async () => {
       fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
       await persistProfileAttribution('header_or_menu', { newSignup });

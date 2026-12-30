@@ -132,7 +132,7 @@ function sendToSupabase(
     metric_value: metric.value,
     metric_rating: metric.rating || 'poor',
     page_url: hideUrlSecrets(window.location.href),
-    page_path: window.location.pathname,
+    page_path: hideUrlSecrets(window.location.pathname),
     device_type: getDeviceType(),
     connection_type: getConnectionType(),
     navigation_type: metric.navigationType,

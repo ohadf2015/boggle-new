@@ -12,6 +12,7 @@
 //  - never throws, never blocks: gr is lazyOnload and may be absent
 //    (ad-blockers, failed CDN fetch) — the mirror is best-effort telemetry
 //  - no PII: email/name/phone/userId keys are stripped from mirrored props
+//  - no report links or join codes: they are hidden in every address
 //
 // Ordering race (the reason the queue below exists): gr.js loads with
 // strategy="lazyOnload" — after the page's own scripts. A first_game_played
@@ -22,6 +23,7 @@
 // ---------------------------------------------------------------------------
 
 import { mayStoreVisitorId } from './cookieConsent';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { normalizeGrDistinctId } from '@/lib/auth/emailSignupMeta';
 import { SPECIFIC_GAME_EVENT } from '@/utils/eventContext';
 
@@ -75,7 +77,7 @@ function sanitizeProps(
     if (SENSITIVE_KEY.test(key)) continue;
     clean[key] = value;
   }
-  return clean;
+  return hideUrlSecretsDeep(clean);
 }
 
 function grCapture(event: string, properties?: Record<string, unknown>): void {

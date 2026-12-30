@@ -1,8 +1,20 @@
 // Also matches a bare query string, and inside an encoded address, such as ?next=%2Fen%3Fcode%3Dabc.
 const SECRET_PARAM = String.raw`((?:^|[?&#]|%3F|%26|%23)(?:token_hash|code|access_token|refresh_token)(?:=|%3D))(?:(?!%26|%23)[^&#\s"'<>])+`;
 
-/** The same rule for the inline scripts that run before any module does. */
-export const HIDE_URL_SECRETS_JS = `.replace(new RegExp(${JSON.stringify(SECRET_PARAM)},'gi'),'$1hidden')`;
+// A report link opens a child's report and a join code opens a class, so the part after these is a secret.
+const PRIVATE_SECTIONS = ['report', 'join'];
+const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
+
+/** The same sections in the form gr.js takes in data-private-paths. */
+export const PRIVATE_PATHS = ['', ...LOCALES.map((l) => `${l}/`)].flatMap((l) => PRIVATE_SECTIONS.map((s) => `/${l}${s}/`)).join(',');
+
+// Only at the start of an address, plain or encoded: a source file such as app/[locale]/join/[code]/page.js keeps its name.
+const SLASH = '(?:/|%(?:25)?2F)';
+const PRIVATE_SEGMENT = String.raw`((?:^|[^\w.~%/()[\]-]|${SLASH}{2}[\w.:-]+|\.[a-z]{2,})(?:${SLASH}(?:${LOCALES.join('|')}))?${SLASH}(?:${PRIVATE_SECTIONS.join('|')})${SLASH})`
+  + String.raw`(?:[^\s"'\x60<>()[\]\\/?#&%,]|%(?!(?:25)?(?:2F|3F|23|26)))+`;
+
+/** The same rules for the inline scripts that run before any module does. */
+export const HIDE_URL_SECRETS_JS = `.replace(new RegExp(${JSON.stringify(SECRET_PARAM)},'gi'),'$1hidden').replace(new RegExp(${JSON.stringify(PRIVATE_SEGMENT)},'gi'),'$1:token')`;
 
 /** An address that can still sign someone in. A class or room code is far shorter than a sign-in code, so its links do not count. */
 export const SIGN_IN_ADDRESS = /[?&#](?:code=[^&#]{20,}|(?:token_hash|access_token|refresh_token)=(?!hidden))/i;
@@ -10,9 +22,18 @@ export const SIGN_IN_ADDRESS = /[?&#](?:code=[^&#]{20,}|(?:token_hash|access_tok
 // `code` is left out here: as a field name it is an error code far more often than a sign-in one.
 const SECRET_FIELD = /^(token_hash|access_token|refresh_token)$/;
 
-export function hideUrlSecrets(text: string): string {
+/** For the address bar: the page still needs its own path. */
+export function hideSignInParams(text: string): string {
   return text.replace(new RegExp(SECRET_PARAM, 'gi'), '$1hidden');
 }
+
+/** For any address that leaves the page. */
+export function hideUrlSecrets(text: string): string {
+  return hideSignInParams(text).replace(new RegExp(PRIVATE_SEGMENT, 'gi'), '$1:token');
+}
+
+/** Google's tag reads the address itself and cannot be told to hide part of it, so it stays off these pages. */
+export const holdsPrivatePath = (pathname: string | null): boolean => !!pathname && hideUrlSecrets(pathname) !== pathname;
 
 export function hideUrlSecretsDeep<T>(value: T, skip?: string): T {
   if (typeof value === 'string') return hideUrlSecrets(value) as T;

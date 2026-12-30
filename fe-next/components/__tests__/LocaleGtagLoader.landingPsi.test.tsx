@@ -56,6 +56,19 @@ describe('LocaleGtagLoader landing PSI gate', () => {
     expect(scriptsFor()[0].async).toBe(true);
   });
 
+  it.each(['/join/ABC123', '/he/report/TOKEN'])('stays off %s, also when the tag came with an earlier page', (path) => {
+    const off = () => (window as unknown as Record<string, unknown>)['ga-disable-G-7VLG16BJQH'];
+    pathnameRef.current = path;
+    const { rerender } = render(<LocaleGtagLoader />);
+    act(() => { window.dispatchEvent(new Event('pointerdown')); vi.advanceTimersByTime(10_000); });
+    settle();
+    expect(scriptsFor()).toHaveLength(0);
+    expect(off()).toBe(true);
+    pathnameRef.current = '/en/play';
+    rerender(<LocaleGtagLoader />);
+    expect(off()).toBe(false);
+  });
+
   it('waits for the next page while a sign-in returns, whose address holds a sign-in value', () => {
     pathnameRef.current = '/en/auth/callback';
     const { rerender } = render(<LocaleGtagLoader />);

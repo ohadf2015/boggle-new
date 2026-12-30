@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
 import { getRumBeaconScript } from '../rumBeaconScript';
-import { hideUrlSecrets, hideUrlSecretsDeep } from '../hideUrlSecrets';
+import { hideSignInParams, hideUrlSecrets, hideUrlSecretsDeep, PRIVATE_PATHS } from '../hideUrlSecrets';
 
 describe('hideUrlSecrets', () => {
   it('hides sign-in values wherever they sit in an address and keeps the rest', () => {
@@ -23,6 +23,51 @@ describe('hideUrlSecrets', () => {
   });
 });
 
+describe('report links and join codes', () => {
+  it.each([
+    ['/join/ABC123', '/join/:token'],
+    ['/he/report/eyJhbGciOi.J9-x_y', '/he/report/:token'],
+    ...['en', 'sv', 'ja', 'es', 'ru'].map((l) => [`/${l}/join/ABC123`, `/${l}/join/:token`]),
+    ['https://www.lexiclash.live/en/join/ABC123?utm_source=x#a', 'https://www.lexiclash.live/en/join/:token?utm_source=x#a'],
+    ['www.lexiclash.live/he/report/TOKEN/print', 'www.lexiclash.live/he/report/:token/print'],
+    ['https://x.test/en?next=%2Fen%2Fjoin%2FABC123%3Fa%3D1&b=1', 'https://x.test/en?next=%2Fen%2Fjoin%2F:token%3Fa%3D1&b=1'],
+    ['a:attr__href="/es/join/ABC123"nth-child="1"', 'a:attr__href="/es/join/:token"nth-child="1"'],
+    ['/he/report/:token', '/he/report/:token'],
+  ])('%s', (raw, hidden) => {
+    expect(hideUrlSecrets(raw)).toBe(hidden);
+  });
+
+  it.each([
+    '/en/join', '/en/join/', '/teacher/report/week', '/en/blog/join/us', '/en/joined/ABC123',
+    'app:///_next/static/chunks/app/[locale]/join/[code]/page.js',
+    'https://www.lexiclash.live/_next/static/chunks/app/%5Blocale%5D/report/%5Btoken%5D/page-1a2b.js',
+  ])('leaves %s alone', (path) => {
+    expect(hideUrlSecrets(path)).toBe(path);
+  });
+
+  it('never rewrites the path the page itself runs on', () => {
+    expect(hideSignInParams('https://x.test/en/join/ABC123?code=SECRET')).toBe('https://x.test/en/join/ABC123?code=hidden');
+  });
+
+  it('gives gr.js both sections in every language', () => {
+    expect(PRIVATE_PATHS.split(',')).toHaveLength(14);
+    expect(PRIVATE_PATHS).toContain('/join/,');
+    expect(PRIVATE_PATHS).toContain('/he/report/');
+  });
+
+  it('the beacon in the head hides them', () => {
+    const sent: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (_: unknown, init?: { body?: unknown }) => { sent.push(String(init?.body)); return new Response('{}'); }));
+    vi.stubGlobal('navigator', { ...window.navigator, sendBeacon: undefined });
+    window.history.replaceState(null, '', '/he/report/SECRET');
+    new Function(getRumBeaconScript('IL', 'phc_test'))();
+    expect(sent.join()).toContain('/he/report/:token');
+    expect(sent.join()).not.toContain('SECRET');
+    window.history.replaceState(null, '', '/');
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('what leaves the browser', () => {
   const SECRETS = '?token_hash=SECRETA&type=email&code=SECRETB#access_token=SECRETC&refresh_token=SECRETD';
   let sent: string[];
@@ -31,7 +76,7 @@ describe('what leaves the browser', () => {
     sent = [];
     localStorage.clear();
     sessionStorage.clear();
-    window.history.replaceState(null, '', `/en/auth/callback${SECRETS}`);
+    window.history.replaceState(null, '', `/en/join/SECRETE${SECRETS}`);
     vi.stubGlobal('fetch', vi.fn(async (url: unknown, init?: { body?: unknown }) => {
       sent.push(String(url), String(init?.body ?? ''));
       return new Response('{}', { status: 200 });

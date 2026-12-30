@@ -7,6 +7,7 @@
  * page_cold_start: no consent gate, no cookie, no person profile. The
  * distinct_id is a throwaway per open.
  */
+import { hideUrlSecrets } from './hideUrlSecrets';
 import { posthogApiHost } from './posthogApiHost';
 
 export const CHALLENGE_OPENED_EVENT = 'challenge_opened';
@@ -71,7 +72,7 @@ export function sendChallengeOpened(input: SendChallengeOpenedInput): void {
     scorePct: input.scorePct ?? null,
     source: input.source,
     host: window.location.hostname,
-    currentUrl: window.location.href,
+    currentUrl: hideUrlSecrets(window.location.href),
   });
   const url = `${posthogApiHost(window.location.hostname, process.env.NEXT_PUBLIC_POSTHOG_HOST)}/capture/`;
   try {

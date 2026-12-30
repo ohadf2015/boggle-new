@@ -3,6 +3,7 @@
  * Captures UTM parameters and referrer data for analytics tracking
  */
 
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import logger from '@/utils/logger';
 
 const UTM_STORAGE_KEY = 'lexiclash_utm_data';
@@ -113,7 +114,8 @@ export function sanitizeLandingPath(pathname: string, search: string): string {
     if (value) kept.set(key, value);
   }
   const qs = kept.toString();
-  return qs ? `${pathname}?${qs}` : pathname;
+  const path = hideUrlSecrets(pathname);
+  return qs ? `${path}?${qs}` : path;
 }
 
 function readFirstTouch(now: number): FirstTouchAttribution | null {

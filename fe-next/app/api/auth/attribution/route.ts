@@ -44,7 +44,7 @@ import { canonicalSignupSurface } from '@/lib/auth/signupSurface';
 function signupPages(page: string | null | undefined, landing: string | null, referrer: string | null): Record<string, string> {
   const out: Record<string, string> = {};
   const here = page ? sanitizeLandingPath(page)?.split('?')[0] : null;
-  const first = landing ? landing.split('?')[0] : null;
+  const first = landing ? sanitizeLandingPath(landing)?.split('?')[0] : null;
   if (here) out.page = here;
   if (first || here) out.landing_page = (first || here) as string;
   if (referrer) out.landing_referrer_host = referrer;

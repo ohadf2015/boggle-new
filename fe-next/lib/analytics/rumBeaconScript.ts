@@ -98,7 +98,7 @@ export function getRumBeaconScript(countryCode: string, postHogKey: string): str
       event: 'page_cold_start',
       properties: {
         ttfb_ms: ttfb,
-        path: typeof location !== 'undefined' ? location.pathname : '',
+        path: typeof location !== 'undefined' ? location.pathname${HIDE_URL_SECRETS_JS} : '',
         country: ${JSON.stringify(countryCode)},
         $host: typeof location !== 'undefined' ? location.hostname : '',
         $current_url: typeof location !== 'undefined' ? location.href${HIDE_URL_SECRETS_JS} : '',

@@ -27,7 +27,7 @@ import {
   detectPlatform,
 } from '@/utils/posthogEngagement';
 import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
-import { hideUrlSecrets, SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
+import { hideSignInParams, hideUrlSecrets, SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
 import { installAbandonOnPagehide } from '@/utils/abandonOnPagehide';
 import { installInpAttributionTracker } from '@/utils/inpAttribution';
 import { recordingStopped } from '@/lib/analytics/studentScreens';
@@ -182,7 +182,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       if (SIGN_IN_ADDRESS.test(window.location.href)) {
         if (Date.now() < waitUntil) { bootTimer = setTimeout(boot, 500); return; }
         // The prototype's own method: Next patches window.history and would re-run the page on a new query.
-        History.prototype.replaceState.call(window.history, window.history.state, '', hideUrlSecrets(window.location.href));
+        History.prototype.replaceState.call(window.history, window.history.state, '', hideSignInParams(window.location.href));
       }
       initPostHog();
     };
