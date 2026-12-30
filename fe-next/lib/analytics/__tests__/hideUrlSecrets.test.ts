@@ -29,6 +29,8 @@ describe('report links and join codes', () => {
     expect(hideUrlSecrets('/en/join?pin=ABCD&x=1')).toBe('/en/join?pin=hidden&x=1');
     expect(hideUrlSecrets('/multiplayer?join=ABC123')).toBe('/multiplayer?join=hidden');
     expect(hideUrlSecrets('/en/education/classroom-game?join=1')).toBe('/en/education/classroom-game?join=1');
+    expect(hideUrlSecrets('?next=%2Fen%2Fx%3Fjoin%3D1%26room%3DABCD&join=AB')).toBe('?next=%2Fen%2Fx%3Fjoin%3D1%26room%3Dhidden&join=hidden');
+    expect(hideUrlSecrets('/en/multiplayer?room=ABCD&utm_source=mail&ref=x')).toBe('/en/multiplayer?room=hidden&utm_source=mail&ref=x');
     expect(hideSignInParams('/en/multiplayer?room=ABCD')).toBe('/en/multiplayer?room=ABCD');
   });
 
@@ -57,8 +59,9 @@ describe('report links and join codes', () => {
     expect(hideSignInParams('https://x.test/en/join/ABC123?code=SECRET')).toBe('https://x.test/en/join/ABC123?code=hidden');
   });
 
-  it('gives gr.js both sections in every language', () => {
-    expect(PRIVATE_PATHS.split(',')).toHaveLength(14);
+  it('gives gr.js both sections in every language, and the fields that open a room', () => {
+    expect(PRIVATE_PATHS.split(',')).toHaveLength(17);
+    expect(PRIVATE_PATHS.split(',').slice(-3)).toEqual(['?room', '?pin', '?join']);
     expect(PRIVATE_PATHS).toContain('/join/,');
     expect(PRIVATE_PATHS).toContain('/he/report/');
   });
