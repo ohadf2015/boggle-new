@@ -19,7 +19,7 @@ vi.mock('../../utils/educationTelemetry', () => ({
 }));
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } }));
 
-import { announceClassroomMove, findNewerClassroomGame } from '../classroomGameMove';
+import { announceClassroomMove, captureClassroomGameMoved, findNewerClassroomGame } from '../classroomGameMove';
 
 function game(code: string, over: Record<string, unknown> = {}) {
   games[code] = { gameCode: code, classroomId: 'cls-1', teacherId: 't-1', status: 'waiting', createdAt: '2026-11-03T17:30:00Z', ...over };
@@ -105,5 +105,26 @@ describe('announceClassroomMove', () => {
     game('SAME11');
     const { io } = fakeIo();
     expect(await announceClassroomMove(io, { fromCode: 'SAME11', toCode: 'SAME11', toClassroomId: 'cls-1', students: 1 })).toBe(false);
+  });
+});
+
+describe('captureClassroomGameMoved', () => {
+  const sent = () => captureEduServerEvents.mock.calls.map(([events]) => events[0]);
+  const move = { fromCode: 'OLD111', toCode: 'NEW222', reason: 'host_new_game' as const, students: 1 };
+  beforeEach(() => captureEduServerEvents.mockClear());
+
+  it('gives a guest a new random id each time and makes no person', () => {
+    captureClassroomGameMoved(move);
+    captureClassroomGameMoved(move);
+    const [first, second] = sent();
+    expect(first.distinctId).toMatch(/^anonymous-[\da-f-]{36}$/);
+    expect(second.distinctId).not.toBe(first.distinctId);
+    expect(first.properties.$process_person_profile).toBe(false);
+  });
+
+  it('keeps the id of someone signed in', () => {
+    captureClassroomGameMoved({ ...move, teacherId: 't-1' });
+    expect(sent()[0].distinctId).toBe('t-1');
+    expect(sent()[0].properties).not.toHaveProperty('$process_person_profile');
   });
 });

@@ -28,6 +28,7 @@
  * never break a live classroom.
  */
 
+import { randomUUID } from 'node:crypto';
 import { getPostHogServer } from '@/lib/posthog';
 import { shouldSkipQaMoneyCapture } from '@/lib/education/qaMoneyCapture';
 // Extensionless relative specifiers on purpose. Anything under `backend/` that
@@ -222,7 +223,7 @@ const GROWTH_TWIN_EVENTS: ReadonlySet<string> = new Set([
  * people and "filter out test users" filtered nothing. Flag the person here.
  */
 function testPersonFlag(props: Record<string, unknown> | undefined): Record<string, unknown> {
-  if (props?.is_test_account !== true) return {};
+  if (props?.is_test_account !== true || props.$process_person_profile === false) return {};
   const prior = props.$set && typeof props.$set === 'object' ? (props.$set as Record<string, unknown>) : {};
   return { $set: { ...prior, $internal_or_test_user: true } };
 }
@@ -301,7 +302,7 @@ export interface ClassroomJoinRefusal {
  * codes learns nothing. That ambiguity is correct for the student and useless
  * for a teacher, and this is how both can be true at once.
  *
- * A guest has no auth id, so the refusal is keyed to the room instead of being
+ * A guest has no auth id, so the refusal gets a random id instead of being
  * dropped: an un-attributed refusal still answers "how many children did not
  * get in, and which gate stopped them", which is the question that had no
  * answer at all.
@@ -312,7 +313,7 @@ export function buildClassroomJoinRefusedEvent(
   if (!refusal?.gameCode) return null;
 
   return {
-    distinctId: refusal.actorId ?? `anonymous-${refusal.gameCode}`,
+    distinctId: refusal.actorId ?? `anonymous-${randomUUID()}`,
     event: 'edu_classroom_join_refused',
     properties: {
       game_code: refusal.gameCode,
@@ -322,6 +323,7 @@ export function buildClassroomJoinRefusedEvent(
       is_guest: !refusal.actorId,
       is_test_account: refusal.isTestAccount,
       seconds_since_end: refusal.secondsSinceEnd ?? null,
+      ...(refusal.actorId ? {} : { $process_person_profile: false }),
     },
   };
 }

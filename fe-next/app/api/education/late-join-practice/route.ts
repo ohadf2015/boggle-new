@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureEduServerEvents } from '@/backend/utils/educationTelemetry';
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
 
     captureEduServerEvents([
       {
-        distinctId: user?.id ?? `anonymous-${gameCode}`,
+        distinctId: user?.id ?? `anonymous-${randomUUID()}`,
         event: EDU_EVENTS.latePracticeStarted,
         properties: {
           game_code: gameCode,
@@ -74,6 +75,7 @@ export async function POST(request: NextRequest) {
           practice: 'daily_word_hunt',
           is_guest: !user,
           is_test_account: isTestAccount,
+          ...(user ? {} : { $process_person_profile: false }),
         },
       },
     ]);

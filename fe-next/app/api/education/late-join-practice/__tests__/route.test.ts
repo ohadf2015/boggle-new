@@ -42,10 +42,12 @@ describe('POST /api/education/late-join-practice', () => {
     expect(res.status).toBe(204);
     expect(captured.events).toHaveLength(1);
     expect(captured.events[0]).toMatchObject({
-      distinctId: 'anonymous-ABC123',
+      distinctId: expect.stringMatching(/^anonymous-[\da-f-]{36}$/),
       event: 'edu_late_join_practice_started',
-      properties: { game_code: 'ABC123', classroom_id: 'c1', reason: 'SESSION_ENDED', session_verified: true, door: 'join_flow', is_guest: true, is_test_account: false },
+      properties: { game_code: 'ABC123', classroom_id: 'c1', reason: 'SESSION_ENDED', session_verified: true, door: 'join_flow', is_guest: true, is_test_account: false, $process_person_profile: false },
     });
+    await post({ gameCode: 'abc123' });
+    expect(captured.events[1].distinctId).not.toBe(captured.events[0].distinctId);
   });
 
   it('Given a QA teacher class and a signed-in student, Then the event is tagged test traffic and keyed to the student', async () => {
@@ -54,6 +56,7 @@ describe('POST /api/education/late-join-practice', () => {
     state.flagged = true;
     await post({ gameCode: 'ABC123' });
     expect(captured.events[0]).toMatchObject({ distinctId: 'u1', properties: { is_test_account: true, is_guest: false } });
+    expect(captured.events[0].properties).not.toHaveProperty('$process_person_profile');
   });
 
   it('Given the ended record already expired, Then the start still records with a null class and unverified flag', async () => {

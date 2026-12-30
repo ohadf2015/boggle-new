@@ -15,8 +15,9 @@
  * Teacher Pro return step invisible (brain P0 38ac1a51).
  */
 
-import { PostHog } from 'posthog-node';
-import { dropCodeFields } from '@/lib/analytics/hideUrlSecrets';
+import { randomUUID } from 'node:crypto';
+import { PostHog, type EventMessage } from 'posthog-node';
+import { codesIn, dropCodeFields } from '@/lib/analytics/hideUrlSecrets';
 
 let posthogInstance: PostHog | null = null;
 let missingKeyLogged = false;
@@ -28,6 +29,20 @@ function resolveServerKey(): string | undefined {
     process.env.POSTHOG_API_KEY ||
     undefined
   );
+}
+
+const UUID = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+
+function hideCodes(event: EventMessage | null): EventMessage | null {
+  if (!event) return null;
+  const clean = dropCodeFields(event);
+  const codes = codesIn(event.properties).map((code) => code.toLowerCase());
+  const id = event.distinctId ?? '';
+  const parts = id.split(/[^a-z\d]+/i);
+  const holdsCode = /^anonymous-[A-Z\d]{4,8}$/.test(id) || parts.some((part) => codes.includes(part.toLowerCase()));
+  // An account id can hold four characters that match a room code by chance.
+  if (!holdsCode || UUID.test(id)) return clean;
+  return { ...clean, distinctId: `anonymous-${randomUUID()}`, properties: { ...clean.properties, $process_person_profile: false } };
 }
 
 export function getPostHogServer(): PostHog | null {
@@ -50,7 +65,7 @@ export function getPostHogServer(): PostHog | null {
       host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com',
       flushAt: 1,
       flushInterval: 0,
-      before_send: (event) => dropCodeFields(event),
+      before_send: hideCodes,
     });
   }
 
