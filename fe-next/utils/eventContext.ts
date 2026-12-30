@@ -1,10 +1,12 @@
+import { hideUrlSecrets, hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
+
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 const LANDING_KEY = 'lexiclash_landing_ctx';
 
 function currentPage(): Record<string, string> {
   const ctx: Record<string, string> = {};
   const loc = window.location;
-  if (loc?.pathname) ctx.page = loc.pathname;
+  if (loc?.pathname) ctx.page = hideUrlSecrets(loc.pathname);
   const qs = new URLSearchParams(loc?.search || '');
   for (const key of UTM_KEYS) {
     const v = qs.get(key);
@@ -25,7 +27,8 @@ function currentPage(): Record<string, string> {
 function landing(current: Record<string, string>): Record<string, string> {
   try {
     const stored = globalThis.sessionStorage?.getItem(LANDING_KEY);
-    if (stored) return JSON.parse(stored) as Record<string, string>;
+    // A tab opened before addresses were hidden still holds a raw one.
+    if (stored) return hideUrlSecretsDeep(JSON.parse(stored)) as Record<string, string>;
   } catch {
     /* storage blocked or corrupt: fall back to this page */
   }
@@ -73,7 +76,7 @@ export function cleanAttribution(input: unknown): Record<string, string> {
     const v = src[key];
     if (typeof v !== 'string' || !v || v.length > 120) continue;
     if ((key === 'page' || key === 'landing_page') && !v.startsWith('/')) continue;
-    out[key] = v;
+    out[key] = hideUrlSecrets(v);
   }
   return out;
 }

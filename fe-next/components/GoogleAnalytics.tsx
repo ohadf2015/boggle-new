@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { googleTagMayLoad } from '@/lib/analytics/googleTagGuard';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { GoogleAnalytics as NextGoogleAnalytics } from '@next/third-parties/google';
 import { hasConsent, onConsentChange } from '@/utils/cookieConsent';
 
@@ -52,7 +53,7 @@ export function trackEvent(
     window.location.hostname !== 'localhost' &&
     hasConsent('analytics')
   ) {
-    const params = eventParams && Object.fromEntries(Object.entries(eventParams).filter(([key]) => !CODE_FIELD.test(key)));
+    const params = eventParams && hideUrlSecretsDeep(Object.fromEntries(Object.entries(eventParams).filter(([key]) => !CODE_FIELD.test(key))));
     (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag('event', eventName, params);
   }
 }
