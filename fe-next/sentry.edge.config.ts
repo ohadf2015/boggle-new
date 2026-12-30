@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sentryRelease } from "./lib/sentry/release";
-import { cleanSentryEvent } from "./lib/sentry/cleanEvent";
+import { cleanServerSentryEvent } from "./lib/sentry/cleanEvent";
 
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -29,9 +29,9 @@ Sentry.init({
       }
     }
 
-    return cleanSentryEvent(event);
+    return cleanServerSentryEvent(event);
   },
-  beforeSendTransaction: (event) => cleanSentryEvent(event),
+  beforeSendTransaction: (event) => cleanServerSentryEvent(event),
 
   ignoreErrors: [
     "AbortError",
