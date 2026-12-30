@@ -3,6 +3,8 @@
  * Manages guest session tracking and device/browser information
  */
 
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
+
 const GUEST_SESSION_KEY = 'boggle_guest_session_id';
 const SESSION_CREATED_KEY = 'boggle_session_created';
 
@@ -92,7 +94,7 @@ export function getUTMParams(): {
     source: urlParams.get('utm_source'),
     medium: urlParams.get('utm_medium'),
     campaign: urlParams.get('utm_campaign'),
-    referrer: document.referrer || null,
+    referrer: hideUrlSecrets(document.referrer) || null,
   };
 }
 

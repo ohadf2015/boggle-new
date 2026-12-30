@@ -43,6 +43,26 @@ beforeEach(() => {
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-key';
 });
 
+describe('a room code in the address a visitor came from', () => {
+  const raw = 'https://www.lexiclash.live/en/multiplayer?room=ABCD12&utm_source=mail';
+  const hidden = 'https://www.lexiclash.live/en/multiplayer?room=hidden&utm_source=mail';
+
+  it('is not stored with a new session', async () => {
+    setupChain({ fetchResult: { data: null, error: { message: 'not found' } }, insertResult: { data: { id: '1' }, error: null } });
+    const { getOrCreateGuestSession } = await import('../guestTracker');
+    await getOrCreateGuestSession({ sessionId: 'abc', referrer: raw, utmSource: 'mail' });
+    expect(insertMock).toHaveBeenCalledWith(expect.objectContaining({ referrer: hidden, utm_source: 'mail' }));
+  });
+
+  it('is not stored by an update', async () => {
+    const update = vi.fn(() => ({ eq: () => ({ abortSignal: async () => ({ error: null }) }) }));
+    fromMock.mockReturnValue({ update });
+    const { updateGuestSession } = await import('../guestTracker');
+    await updateGuestSession('abc', { referrer: raw });
+    expect(update).toHaveBeenCalledWith({ referrer: hidden });
+  });
+});
+
 describe('getOrCreateGuestSession', () => {
   it('returns the existing row instead of null when insert races on a duplicate session_id', async () => {
     const existing = { id: '1', session_id: 'abc', created_at: 'now' };

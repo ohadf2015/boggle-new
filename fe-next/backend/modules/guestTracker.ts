@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import logger from '../utils/logger';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { createAdminClient } from '@/utils/supabase/admin';
 
 function getSupabaseClient(): SupabaseClient | null {
@@ -116,7 +117,7 @@ export async function getOrCreateGuestSession(
           utm_source: sessionData.utmSource || null,
           utm_medium: sessionData.utmMedium || null,
           utm_campaign: sessionData.utmCampaign || null,
-          referrer: sessionData.referrer || null,
+          referrer: sessionData.referrer ? hideUrlSecrets(String(sessionData.referrer)) : null,
           country: sessionData.country || null,
           first_visit_at: new Date().toISOString(),
           last_visit_at: new Date().toISOString(),
@@ -175,7 +176,7 @@ export async function updateGuestSession(
     if (updates.utmSource !== undefined) updateData.utm_source = updates.utmSource;
     if (updates.utmMedium !== undefined) updateData.utm_medium = updates.utmMedium;
     if (updates.utmCampaign !== undefined) updateData.utm_campaign = updates.utmCampaign;
-    if (updates.referrer !== undefined) updateData.referrer = updates.referrer;
+    if (updates.referrer !== undefined) updateData.referrer = updates.referrer && hideUrlSecrets(String(updates.referrer));
     if (updates.country !== undefined) updateData.country = updates.country;
     if (updates.lastVisitAt !== undefined) {
       updateData.last_visit_at = updates.lastVisitAt.toISOString();

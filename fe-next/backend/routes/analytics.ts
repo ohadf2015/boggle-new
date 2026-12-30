@@ -10,6 +10,7 @@ import { getSupabase, isSupabaseConfigured } from '../modules/supabaseServer';
 import logger from '../utils/logger';
 import { isBlocked } from '../modules/blockListManager';
 import { isAutomatedUserAgent } from '../../lib/seo/botUa';
+import { hideUrlSecretsDeep } from '../../lib/analytics/hideUrlSecrets';
 import { clientIpFromExpress } from '../../lib/clientIp';
 import { isMetaNetworkIp } from '../utils/metaNetwork';
 
@@ -172,7 +173,7 @@ router.post('/track', async (req: TrackRequest, res: Response): Promise<void> =>
 
     const { data, error } = await supabase
       .from('analytics_events')
-      .insert(insertData)
+      .insert(hideUrlSecretsDeep(insertData))
       .select()
       .single();
 
