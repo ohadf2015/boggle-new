@@ -32,7 +32,6 @@ const SHARED_LIFECYCLE_EVENTS = [
   'disconnect',
   'connect_error',
   'reconnect',
-  'reconnect_failed',
   'error',
 ];
 

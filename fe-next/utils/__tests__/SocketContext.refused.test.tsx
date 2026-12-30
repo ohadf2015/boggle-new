@@ -15,6 +15,7 @@ const { listeners, socket } = vi.hoisted(() => {
     on: (event: string, fn: Listener) => { listeners.set(event, (listeners.get(event) ?? new Set()).add(fn)); },
     off: (event: string, fn: Listener) => { listeners.get(event)?.delete(fn); },
     removeAllListeners: () => listeners.clear(),
+    io: { on: () => {}, off: () => {} },
   };
   return { listeners, socket };
 });
