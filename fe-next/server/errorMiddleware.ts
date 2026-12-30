@@ -4,6 +4,7 @@
  */
 
 import { hideUrlSecrets } from '../lib/analytics/hideUrlSecrets';
+import { safeRequest } from '../lib/sentry/cleanEvent';
 import type { Request, Response, NextFunction } from 'express';
 import * as Sentry from '@sentry/nextjs';
 import { AppError } from '../backend/utils/errorHandler';
@@ -65,18 +66,13 @@ export function errorHandler(
   if (process.env.NODE_ENV === 'production') {
     Sentry.withScope((scope) => {
       // Add request context
-      scope.setContext('request', {
-        url,
-        method: req.method,
-        headers: req.headers,
-        query: req.query,
-        body: req.body,
-      });
+      const request = safeRequest(req);
+      scope.setContext('request', request);
 
       // Add error type tag
       scope.setTag('error.type', 'express_error');
       scope.setTag('http.method', req.method);
-      scope.setTag('http.url', url);
+      scope.setTag('http.url', request.url);
 
       // If it's an AppError, add custom context
       if (error instanceof AppError) {

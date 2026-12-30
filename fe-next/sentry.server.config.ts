@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sentryRelease } from "./lib/sentry/release";
-import { cleanSentryEvent } from "./lib/sentry/cleanEvent";
+import { cleanServerSentryEvent } from "./lib/sentry/cleanEvent";
 
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -19,8 +19,8 @@ Sentry.init({
   // Release tracking (Railway SHA at runtime; Vercel/explicit env as fallback)
   release: sentryRelease(),
 
-  beforeSend: (event) => cleanSentryEvent(event),
-  beforeSendTransaction: (event) => cleanSentryEvent(event),
+  beforeSend: (event) => cleanServerSentryEvent(event),
+  beforeSendTransaction: (event) => cleanServerSentryEvent(event),
 
   // Ignore expected/handled errors
   ignoreErrors: [

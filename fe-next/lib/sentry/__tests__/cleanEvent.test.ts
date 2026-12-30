@@ -28,9 +28,10 @@ it.each(['../clientInit', '../../../sentry.server.config', '../../../sentry.edge
   expect(JSON.stringify(sent)).not.toContain('SECRET');
   expect(sent).toMatchObject({
     message: 'boom',
-    request: { data: '{"word":"cat"}' },
     tags: { 'socket.event': 'join' },
     contexts: { socket_event: { event: 'join', isHost: true }, request: { query: { page: '2' }, body: { word: 'cat' } } },
     breadcrumbs: [{ data: { remainingTime: 9 } }, { category: 'navigation' }],
   });
+  if (config === '../clientInit') expect(sent.request.data).toBe('{"word":"cat"}');
+  else expect(sent.request).toEqual({ method: undefined, url: 'https://www.lexiclash.live/en/multiplayer', headers: {} });
 });
