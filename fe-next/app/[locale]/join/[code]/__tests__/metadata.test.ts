@@ -31,16 +31,22 @@ describe('/join/[code] metadata', () => {
     expect(String((await meta('ru')).title)).toContain('Присоединиться');
   });
 
-  it('always shows the code — it is the one thing a student checks', async () => {
-    for (const locale of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
-      expect(String((await meta(locale)).title)).toContain('AB3K9Z');
-    }
+  it.each(['en', 'he', 'sv', 'ja', 'es', 'ru'])('%s: the shared titles show the code a student checks, the tab title does not', async (locale) => {
+    const m = await meta(locale);
+    expect(String(m.openGraph?.title)).toContain('AB3K9Z');
+    expect(String(m.twitter?.title)).toContain('AB3K9Z');
+    expect(String(m.title)).toMatch(/\S \| LexiClash$/);
+    expect(String(m.title)).not.toContain('AB3K9Z');
+  });
+
+  it('does not hand its address to the next page', async () => {
+    expect((await meta('en')).referrer).toBe('no-referrer');
   });
 
   it('falls back to English for a locale we do not ship', async () => {
     const m = await meta('pt');
     expect(String(m.title)).toContain('Join');
-    expect(String(m.title)).toContain('AB3K9Z');
+    expect(String(m.openGraph?.title)).toContain('AB3K9Z');
   });
 
   it('keeps the og image and the noindex — a join link is not a landing page', async () => {

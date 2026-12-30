@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { HIDE_URL_SECRETS_JS } from '@/lib/analytics/hideUrlSecrets';
 
 /**
  * Initializes Google Consent Mode v2 defaults via an inline script.
@@ -37,6 +38,8 @@ gtag('consent', 'default', {
   security_storage: 'granted',
   wait_for_update: 500
 });
+var from = document.referrer${HIDE_URL_SECRETS_JS};
+if (from !== document.referrer) gtag('set', { page_referrer: from });
 `;
 
 export function GoogleConsentMode() {

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const m = META[locale] || META.en;
   // A code-entry form carries no content value for the crawl sample, same call
   // as /education/access.
-  return { title: m.title, description: m.description, robots: { index: false, follow: true } };
+  return { title: m.title, description: m.description, robots: { index: false, follow: true }, referrer: 'no-referrer' };
 }
 
 export const dynamic = 'force-dynamic';

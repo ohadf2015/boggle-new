@@ -24,6 +24,14 @@ describe('hideUrlSecrets', () => {
 });
 
 describe('report links and join codes', () => {
+  it('hides a room or class code in the query, but not in the address bar', () => {
+    expect(hideUrlSecrets('https://x.test/en/multiplayer?room=ABCD&classroom=true')).toBe('https://x.test/en/multiplayer?room=hidden&classroom=true');
+    expect(hideUrlSecrets('/en/join?pin=ABCD&x=1')).toBe('/en/join?pin=hidden&x=1');
+    expect(hideUrlSecrets('/multiplayer?join=ABC123')).toBe('/multiplayer?join=hidden');
+    expect(hideUrlSecrets('/en/education/classroom-game?join=1')).toBe('/en/education/classroom-game?join=1');
+    expect(hideSignInParams('/en/multiplayer?room=ABCD')).toBe('/en/multiplayer?room=ABCD');
+  });
+
   it.each([
     ['/join/ABC123', '/join/:token'],
     ['/he/report/eyJhbGciOi.J9-x_y', '/he/report/:token'],
@@ -105,9 +113,8 @@ describe('what leaves the browser', () => {
     expect(all).not.toMatch(/SECRET/);
   });
 
-  it('its flag requests hide the first address, and a join page sends no title', async () => {
+  it('its flag requests hide the first address', async () => {
     vi.resetModules();
-    document.title = 'Join Word Battle SECRETE';
     const { default: posthog } = await import('posthog-js');
     const ph = posthog.init('phc_flags', {
       api_host: 'https://ph.test', api_transport: 'fetch', disable_compression: true, request_batching: false,

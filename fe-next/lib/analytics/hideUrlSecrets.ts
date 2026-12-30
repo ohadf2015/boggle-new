@@ -1,5 +1,8 @@
 // Also matches a bare query string, and inside an encoded address, such as ?next=%2Fen%3Fcode%3Dabc.
-const SECRET_PARAM = String.raw`((?:^|[?&#]|%3F|%26|%23)(?:token_hash|code|access_token|refresh_token)(?:=|%3D))(?:(?!%26|%23)[^&#\s"'<>])+`;
+const param = (names: string) => String.raw`((?:^|[?&#]|%3F|%26|%23)(?:${names})(?:=|%3D))(?:(?!%26|%23)[^&#\s"'<>])+`;
+const SIGN_IN_PARAM = param('token_hash|code|access_token|refresh_token');
+// Room and class codes too. `?join=1` is a plain flag, so `join` counts only with a code behind it.
+const SECRET_PARAM = param(String.raw`token_hash|code|access_token|refresh_token|room|pin|join(?=(?:=|%3D)\w{4})`);
 
 // A report link opens a child's report and a join code opens a class, so the part after these is a secret.
 const PRIVATE_SECTIONS = ['report', 'join'];
@@ -24,16 +27,13 @@ const SECRET_FIELD = /^(token_hash|access_token|refresh_token)$/;
 
 /** For the address bar: the page still needs its own path. */
 export function hideSignInParams(text: string): string {
-  return text.replace(new RegExp(SECRET_PARAM, 'gi'), '$1hidden');
+  return text.replace(new RegExp(SIGN_IN_PARAM, 'gi'), '$1hidden');
 }
 
 /** For any address that leaves the page. */
 export function hideUrlSecrets(text: string): string {
-  return hideSignInParams(text).replace(new RegExp(PRIVATE_SEGMENT, 'gi'), '$1:token');
+  return text.replace(new RegExp(SECRET_PARAM, 'gi'), '$1hidden').replace(new RegExp(PRIVATE_SEGMENT, 'gi'), '$1:token');
 }
-
-/** Google's tag reads the address itself and cannot be told to hide part of it, so it stays off these pages. */
-export const holdsPrivatePath = (pathname: string | null): boolean => !!pathname && hideUrlSecrets(pathname) !== pathname;
 
 export function hideUrlSecretsDeep<T>(value: T, skip?: string): T {
   if (typeof value === 'string') return hideUrlSecrets(value) as T;

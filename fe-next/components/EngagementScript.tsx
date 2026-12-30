@@ -20,6 +20,8 @@ interface EngagementScriptProps {
   src: string;
   fallbackMs?: number | null;
   events?: readonly string[];
+  /** Asked right before loading; a "no" waits for the next engagement. Pass a stable function. */
+  mayLoad?: () => boolean;
 }
 
 /**
@@ -36,6 +38,7 @@ export function EngagementScript({
   src,
   fallbackMs = ENGAGEMENT_FALLBACK_MS,
   events = ENGAGEMENT_EVENTS,
+  mayLoad,
 }: EngagementScriptProps) {
   useEffect(() => {
     const opts = { capture: true, passive: true } as const;
@@ -46,10 +49,13 @@ export function EngagementScript({
       for (const type of events) window.removeEventListener(type, onEngage, opts);
     };
     function onEngage() {
+      if (mayLoad && !mayLoad()) return;
       detach();
       cancelPending ??= runWhenScrollSettles(inject);
     }
     function inject() {
+      cancelPending = undefined;
+      if (mayLoad && !mayLoad()) return listen();
       detach();
       if (document.querySelector(`script[src="${src}"]`)) return;
       const script = document.createElement('script');
@@ -57,15 +63,20 @@ export function EngagementScript({
       script.async = true;
       document.head.appendChild(script);
     }
-    for (const type of events) window.addEventListener(type, onEngage, opts);
-    if (fallbackMs != null) {
-      timer = setTimeout(onEngage, fallbackMs);
+    function listen() {
+      for (const type of events) window.addEventListener(type, onEngage, opts);
+      if (fallbackMs != null) timer = setTimeout(onFallback, fallbackMs);
     }
+    function onFallback() {
+      if (mayLoad && !mayLoad()) timer = setTimeout(onFallback, fallbackMs!);
+      else onEngage();
+    }
+    listen();
     return () => {
       detach();
       cancelPending?.();
     };
-  }, [src, fallbackMs, events]);
+  }, [src, fallbackMs, events, mayLoad]);
 
   return null;
 }

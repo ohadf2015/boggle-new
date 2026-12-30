@@ -22,32 +22,33 @@ const OG_IMAGES: Record<string, string> = {
  * a Hebrew class. It is `noindex`, so none of this is for a crawler: it is the
  * line thirty students read on the unfurl before they decide to tap.
  *
- * `{code}` is interpolated into every title because the code is the one thing
- * a student cross-checks against the board before tapping.
+ * The code is in every shared title because it is the one thing a student
+ * cross-checks against the board before tapping. The tab title leaves it out:
+ * analytics tools send that one along.
  */
-const META: Record<string, { title: (code: string) => string; description: string }> = {
+const META: Record<string, { title: (code?: string) => string; description: string }> = {
   en: {
-    title: (code) => `Join Word Battle ${code} | LexiClash`,
+    title: (code) => `Join Word Battle${code ? ` ${code}` : ''} | LexiClash`,
     description: "You've been invited to a real-time word battle! Tap to join and play with your class.",
   },
   he: {
-    title: (code) => `הצטרפות לקרב מילים ${code} | LexiClash`,
+    title: (code) => `הצטרפות לקרב מילים${code ? ` ${code}` : ''} | LexiClash`,
     description: 'הוזמנתם לקרב מילים בזמן אמת! לחצו כדי להצטרף ולשחק עם הכיתה.',
   },
   sv: {
-    title: (code) => `Gå med i ordkampen ${code} | LexiClash`,
+    title: (code) => `Gå med i ordkampen${code ? ` ${code}` : ''} | LexiClash`,
     description: 'Du är inbjuden till en ordkamp i realtid! Tryck för att gå med och spela med klassen.',
   },
   ja: {
-    title: (code) => `ワードバトル ${code} に参加 | LexiClash`,
+    title: (code) => `ワードバトル${code ? ` ${code}` : ''} に参加 | LexiClash`,
     description: 'リアルタイムのワードバトルへの招待です。タップして参加し、クラスのみんなと対戦しましょう。',
   },
   es: {
-    title: (code) => `Unirse a la batalla de palabras ${code} | LexiClash`,
+    title: (code) => `Unirse a la batalla de palabras${code ? ` ${code}` : ''} | LexiClash`,
     description: '¡Te han invitado a una batalla de palabras en tiempo real! Toca para entrar y jugar con tu clase.',
   },
   ru: {
-    title: (code) => `Присоединиться к битве слов ${code} | LexiClash`,
+    title: (code) => `Присоединиться к битве слов${code ? ` ${code}` : ''} | LexiClash`,
     description: 'Вас пригласили в битву слов в реальном времени! Нажмите, чтобы войти и сыграть со своим классом.',
   },
 };
@@ -63,7 +64,8 @@ export async function generateMetadata({
   const title = m.title(code);
 
   return {
-    title,
+    title: m.title(),
+    referrer: 'no-referrer',
     description: m.description,
     openGraph: {
       type: 'website',
