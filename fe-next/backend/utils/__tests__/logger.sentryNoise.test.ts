@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const captureMessage = vi.fn();
+const setContext = vi.fn();
 vi.mock('@sentry/nextjs', () => ({
-  withScope: (cb: (s: unknown) => void) => cb({ setLevel: vi.fn(), setTag: vi.fn(), setContext: vi.fn(), setFingerprint: vi.fn(), setTransactionName: vi.fn() }),
+  withScope: (cb: (s: unknown) => void) => cb({ setLevel: vi.fn(), setTag: vi.fn(), setContext: (...a: unknown[]) => setContext(...a), setFingerprint: vi.fn(), setTransactionName: vi.fn() }),
   captureMessage: (...a: unknown[]) => captureMessage(...a),
   captureException: vi.fn(),
 }));
@@ -43,5 +44,11 @@ describe('logger warn -> Sentry', () => {
     const logger = await loadProdLogger();
     logger.warn('CLASSROOM_GAME', 'Failed to release the persistence lock for GHYRVS: boom');
     expect(captureMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends Sentry no room code field', async () => {
+    const logger = await loadProdLogger();
+    logger.error('SOCKET', 'boom', { gameCode: 'SECRET', attempt: 2 });
+    expect(setContext).toHaveBeenLastCalledWith('logger', expect.objectContaining({ data: '{"attempt":2}' }));
   });
 });

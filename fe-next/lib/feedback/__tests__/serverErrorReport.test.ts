@@ -177,3 +177,10 @@ describe('feedbackAppVersion', () => {
         expect(feedbackAppVersion('  ')).toBe('web');
     });
 });
+
+it('hides a private address in the page, the message and the stack', () => {
+    const err = new Error('fetch https://www.lexiclash.live/en/multiplayer?room=SECRET failed');
+    const report = buildServerErrorReport(err, { path: '/en/join/SECRET', method: 'GET' }, { ...ctx, routePath: '' }, prod);
+    expect(report.pageContext.url).toBe('https://lexiclash.live/en/join/:token');
+    expect(JSON.stringify(report)).not.toContain('SECRET');
+});

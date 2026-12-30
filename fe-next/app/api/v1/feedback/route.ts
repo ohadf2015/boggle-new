@@ -16,6 +16,7 @@
 // ---------------------------------------------------------------------------
 
 import { NextResponse } from 'next/server';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -27,6 +28,11 @@ const UPSTREAM_URL =
 // Matches the upstream ingest cap (8 MiB). The widget auto-retries without its
 // screenshot attachment on 413, so oversized payloads degrade gracefully.
 const MAX_BODY_BYTES = 8 * 1024 * 1024;
+
+/** Everything the widget collected by itself; the person's own words and picture stay as sent. */
+function maskAddresses({ whatToChange, expectedBehavior, screenshotDataUrl, ...collected }: Record<string, unknown>) {
+    return { ...hideUrlSecretsDeep(collected), whatToChange, expectedBehavior, screenshotDataUrl };
+}
 
 export async function POST(req: Request): Promise<Response> {
     const url = new URL(req.url);
@@ -76,7 +82,7 @@ export async function POST(req: Request): Promise<Response> {
         const upstream = await fetch(upstreamUrl, {
             method: 'POST',
             headers,
-            body: JSON.stringify(payload),
+            body: JSON.stringify(maskAddresses(payload as Record<string, unknown>)),
         });
         const text = await upstream.text();
         return new Response(text, {

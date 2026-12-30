@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import logger from '@/utils/logger';
 import { captureApiError } from '@/utils/sentry';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { checkApiRateLimit, rateLimitResponse, addRateLimitHeaders } from '@/lib/apiRateLimit';
 
 /**
@@ -106,7 +107,7 @@ function validatePayload(body: unknown): { payload?: WidgetPayload; error?: stri
     return { error: 'pageContext.url is required' };
   }
 
-  const pageContext: WidgetPayload['pageContext'] = { url };
+  const pageContext: WidgetPayload['pageContext'] = { url: hideUrlSecrets(url) };
   if (typeof rawCtx.title === 'string') pageContext.title = rawCtx.title.slice(0, 300);
   if (typeof rawCtx.userAgent === 'string') pageContext.userAgent = rawCtx.userAgent.slice(0, 500);
   if (typeof rawCtx.locale === 'string') pageContext.locale = rawCtx.locale.slice(0, 10);

@@ -16,6 +16,7 @@
  */
 
 import { PostHog } from 'posthog-node';
+import { dropCodeFields } from '@/lib/analytics/hideUrlSecrets';
 
 let posthogInstance: PostHog | null = null;
 let missingKeyLogged = false;
@@ -49,6 +50,7 @@ export function getPostHogServer(): PostHog | null {
       host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com',
       flushAt: 1,
       flushInterval: 0,
+      before_send: (event) => dropCodeFields(event),
     });
   }
 

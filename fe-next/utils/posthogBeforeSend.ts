@@ -19,7 +19,7 @@
  * surfaces opt in by setting the value once their experiment has concluded.
  */
 
-import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
+import { dropCodeFields, hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { filterEmptyException } from './posthogExceptionFilter';
 
 const MARKER_ATTR = 'attr__data-feedback-ignore-rage';
@@ -68,7 +68,7 @@ export function posthogBeforeSend<T extends PostHogEventLike | null>(event: T): 
     (kept as PostHogEventLike).event = 'rageclick_by_design';
   }
   // Recorded pages are large and already masked by the recorder's own hook.
-  return hideUrlSecretsDeep(kept, '$snapshot_data');
+  return hideUrlSecretsDeep(dropCodeFields(kept, '$snapshot_data'), '$snapshot_data');
 }
 
 /** Flag requests carry the visitor's first address and never pass before_send. */
