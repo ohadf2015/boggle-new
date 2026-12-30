@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
+import { hideFirstAddress, posthogBeforeSend } from '@/utils/posthogBeforeSend';
 import { getRumBeaconScript } from '../rumBeaconScript';
 import { hideSignInParams, hideUrlSecrets, hideUrlSecretsDeep, PRIVATE_PATHS } from '../hideUrlSecrets';
 
@@ -103,6 +103,22 @@ describe('what leaves the browser', () => {
     expect(all).toContain('auth_email_link_opened');
     expect(all).toContain('code=hidden');
     expect(all).not.toMatch(/SECRET/);
+  });
+
+  it('its flag requests hide the first address, and a join page sends no title', async () => {
+    vi.resetModules();
+    document.title = 'Join Word Battle SECRETE';
+    const { default: posthog } = await import('posthog-js');
+    const ph = posthog.init('phc_flags', {
+      api_host: 'https://ph.test', api_transport: 'fetch', disable_compression: true, request_batching: false,
+      disable_external_dependency_loading: true, capture_pageview: false,
+      opt_out_useragent_filter: true, before_send: posthogBeforeSend, loaded: hideFirstAddress,
+    }, 'flags')!;
+    ph.capture('$pageview');
+    ph.reloadFeatureFlags();
+    await vi.waitFor(() => expect(sent.join()).toContain('$initial_pathname'), { timeout: 5000 });
+    expect(sent.join()).toContain('$pageview');
+    expect(decodeURIComponent(sent.join('\n'))).not.toMatch(/SECRET/);
   });
 
   it('the beacon in the head sends none either', () => {
