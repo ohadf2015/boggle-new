@@ -3,6 +3,7 @@
  * the env names prod has actually carried, and go LOUD when none is set —
  * a silent null is what made the Teacher Pro return step invisible.
  */
+import { gunzipSync } from 'node:zlib';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 import { getPostHogServer, _resetPostHogServer } from '../posthog';
@@ -57,5 +58,27 @@ describe('getPostHogServer key resolution', () => {
   it('is a singleton per process', () => {
     process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_primary';
     expect(getPostHogServer()).toBe(getPostHogServer());
+  });
+
+  it('sends no room or class code, on events and on errors', async () => {
+    process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_primary';
+    // Error reports quote nearby source lines, so the value is built, not written out.
+    const code = ['SEC', 'RET'].join('');
+    const bodies: string[] = [];
+    const client = getPostHogServer()!;
+    vi.spyOn(client, 'fetch').mockImplementation(async (_url, options) => {
+      const body = options.body as string | Blob;
+      const bytes = Buffer.from(await new Response(body).arrayBuffer());
+      bodies.push((bytes[0] === 0x1f ? gunzipSync(bytes) : bytes).toString());
+      return { status: 200, text: async () => '{}', json: async () => ({}) } as never;
+    });
+    client.capture({ distinctId: 'u1', event: 'mp_player_dropped', properties: { gameCode: code, reason: 'timeout' } });
+    client.captureException(new Error('boom'), { distinctId: 'u1', properties: { 'socket.game_code': code, 'socket.event': 'join' } });
+    await vi.waitFor(() => expect(bodies.join()).toContain('boom'));
+    await client.flush();
+    const sent = bodies.join();
+    expect(sent).toContain('"reason":"timeout"');
+    expect(sent).toContain('"socket.event":"join"');
+    expect(sent).not.toContain(code);
   });
 });
