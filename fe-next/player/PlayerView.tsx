@@ -14,12 +14,12 @@ import PlayerWaitingView from './components/PlayerWaitingView';
 import PlayerInGameView from './components/PlayerInGameView';
 import FirstTimeAchievement from '../components/game/FirstTimeAchievement';
 import ModeRevealOverlay from '@/components/game/ModeRevealOverlay';
-import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { Loader2 } from 'lucide-react';
 import { sendCountdownComplete, consumeStashedMessageId } from '@/shared/utils/gameEventUtils';
 import { useBoardWaitingScreen } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
 import { PlayerLobbyScreen } from '@/components/multiplayer/lobby/PlayerLobbyScreen';
 import { MpRoundScreen } from '@/components/multiplayer/round/MpRoundScreen';
+import { ResultsPendingPanel } from '@/components/multiplayer/round/ResultsPendingPanel';
 import { MpCountdown } from '@/components/multiplayer/round/MpCountdown';
 import { usePlayerPhase } from './hooks/usePlayerPhase';
 import { PlayerRoundClock } from './components/PlayerRoundClock';
@@ -122,32 +122,7 @@ const PlayerView: React.FC<PlayerViewProps> = memo((props) => {
     const playerScore = playerEntry?.score ?? 0;
     const validWords = foundWords.filter(w => w.validated !== false);
 
-    return withClock(
-      <div className="flex-1 w-full bg-neo-navy edu-sky:bg-edu-page flex items-center justify-center">
-        <AdaptiveMotion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className="flex flex-col items-center gap-4 text-center px-6"
-        >
-          <div className="border-3 border-neo-black rounded-neo shadow-hard px-6 py-4 bg-linear-to-br from-neo-yellow to-neo-orange">
-            <div className="font-black text-neo-black text-3xl tabular-nums">
-              {playerScore.toLocaleString()}
-            </div>
-            <div className="font-bold uppercase tracking-wider text-neo-black/60 text-xs">
-              {t('common.score')}
-            </div>
-          </div>
-          <div className="text-white/60 edu-sky:text-edu-ink/60 font-bold text-sm">
-            {validWords.length} {t('common.words')}
-          </div>
-          <div className="flex items-center gap-2 text-white/60 edu-sky:text-edu-ink/60 text-sm">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>{t('game.calculatingResults')}</span>
-          </div>
-        </AdaptiveMotion.div>
-      </div>
-    );
+    return withClock(<ResultsPendingPanel score={playerScore} words={validWords.length} t={t} />);
   }
 
   return withClock(

@@ -48,7 +48,7 @@ describe('PlayerView — a quiz room never shows the board waiting card', () => 
   });
 
   it('gates the "tallying the scores" branch on the predicate, not on waitingForResults', () => {
-    const idx = source.indexOf("t('game.calculatingResults')");
+    const idx = source.indexOf('<ResultsPendingPanel');
     expect(idx).toBeGreaterThan(0);
     const before = source.slice(Math.max(0, idx - 2000), idx);
     // The nearest guard above the card must be the derived one.
