@@ -18,6 +18,7 @@
  * missing flag, or FEEDBACK_SERVER_ERRORS=1 outside that check does nothing.
  */
 
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { sentryRelease } from '@/lib/sentry/release';
 import {
     FEEDBACK_SERVER_ORIGIN,
@@ -103,7 +104,7 @@ export function buildServerErrorReport(
     const route = context.routePath || request.path.split('?')[0] || '/';
     const where = `${context.routeType} ${request.method} ${route}`;
     const release = sentryRelease(env)?.slice(0, 7);
-    return {
+    return hideUrlSecretsDeep({
         changeType: 'fix_bug' as const,
         priority: 'high' as const,
         source: 'auto_detected' as const,
@@ -124,7 +125,7 @@ export function buildServerErrorReport(
                 renderSource: context.renderSource,
             },
         ],
-    };
+    });
 }
 
 export async function reportServerError(

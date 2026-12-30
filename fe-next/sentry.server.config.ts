@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sentryRelease } from "./lib/sentry/release";
-import { hideUrlSecretsDeep } from "./lib/analytics/hideUrlSecrets";
+import { cleanSentryEvent } from "./lib/sentry/cleanEvent";
 
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -19,8 +19,8 @@ Sentry.init({
   // Release tracking (Railway SHA at runtime; Vercel/explicit env as fallback)
   release: sentryRelease(),
 
-  beforeSend: (event) => hideUrlSecretsDeep(event, "sdkProcessingMetadata"),
-  beforeSendTransaction: (event) => hideUrlSecretsDeep(event, "sdkProcessingMetadata"),
+  beforeSend: (event) => cleanSentryEvent(event),
+  beforeSendTransaction: (event) => cleanSentryEvent(event),
 
   // Ignore expected/handled errors
   ignoreErrors: [

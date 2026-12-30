@@ -83,6 +83,7 @@ import { initConsoleOverride, initCapacitorLogFilter } from '@/utils/consoleOver
 import { initSessionTracking } from '@/utils/sessionTracking';
 import { initCrashlytics } from '@/utils/crashlytics';
 import { linkLogRocketSession } from '@/utils/sentry';
+import { LOGROCKET_OPTIONS } from '@/lib/analytics/logRocketOptions';
 import { isPrivateScreen } from '@/components/analytics/RecordingMask';
 import { recordingStopped } from '@/lib/analytics/studentScreens';
 import { hasConsent } from '@/utils/cookieConsent';
@@ -180,7 +181,7 @@ const initLogRocket = () => {
 
     logRocketInitialized = true;
     void importOptional(() => import('logrocket')).then(({ default: LogRocket }) => {
-        LogRocket.init('ioiov9/lexiclash');
+        LogRocket.init('ioiov9/lexiclash', LOGROCKET_OPTIONS);
         // Link LogRocket session to Sentry for error replay correlation
         linkLogRocketSession();
         // Notify identify hook that LogRocket is ready
