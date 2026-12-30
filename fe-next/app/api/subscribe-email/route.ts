@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import logger from '@/utils/logger';
 import { captureApiError } from '@/utils/sentry';
@@ -183,13 +184,14 @@ export async function POST(request: NextRequest) {
     }
 
     getPostHogServer()?.capture({
-      distinctId: email,
+      distinctId: `anonymous-${randomUUID()}`,
       event: 'email_subscribed',
       properties: {
         source: source || 'unknown',
         utm_source: body.utm_source || null,
         utm_medium: body.utm_medium || null,
         utm_campaign: body.utm_campaign || null,
+        $process_person_profile: false,
       },
     });
 
