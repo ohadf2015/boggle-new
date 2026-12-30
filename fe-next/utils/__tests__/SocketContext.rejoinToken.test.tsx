@@ -10,6 +10,7 @@ const { listeners, socket, options, said } = vi.hoisted(() => {
     id: 's1', connected: true, active: true, auth: (() => {}) as Auth,
     connect: vi.fn(), disconnect: vi.fn(), emit: vi.fn(),
     on: (event: string, fn: Listener) => { listeners.set(event, (listeners.get(event) ?? new Set()).add(fn)); },
+    io: { on: () => {}, off: () => {} },
     off: (event: string, fn: Listener) => { listeners.get(event)?.delete(fn); },
     removeAllListeners: () => listeners.clear(),
   };

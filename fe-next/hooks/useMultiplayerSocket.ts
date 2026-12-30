@@ -260,21 +260,10 @@ export function useMultiplayerSocket(
       setIsConnected(true);
     };
 
-    const onReconnectFailed = () => {
-      logger.error('[SOCKET.IO] Reconnection failed');
-      captureSocketError(new Error('Reconnection exhausted after max attempts'), {
-        event: 'reconnect_failed',
-        gameCode: optionsRef.current.gameCode || undefined,
-        socketId: socketInstance.id || undefined,
-        username: optionsRef.current.username || undefined,
-      });
-    };
-
     socketInstance.on('connect', onConnect);
     socketInstance.on('disconnect', onDisconnect);
     socketInstance.on('connect_error', onConnectError);
     socketInstance.on('reconnect', onReconnect);
-    socketInstance.on('reconnect_failed', onReconnectFailed);
 
     // Game events
     listen('joined', (data) => {
@@ -731,7 +720,6 @@ export function useMultiplayerSocket(
       socketInstance.off('disconnect', onDisconnect);
       socketInstance.off('connect_error', onConnectError);
       socketInstance.off('reconnect', onReconnect);
-      socketInstance.off('reconnect_failed', onReconnectFailed);
       socketInstance.off('error', onError);
       if (!isReusingSocket) {
         releaseSharedSocket();

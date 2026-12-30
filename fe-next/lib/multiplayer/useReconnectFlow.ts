@@ -31,26 +31,36 @@ export interface ReconnectFlowApi {
 export function useReconnectFlow(_options: ReconnectFlowOptions): ReconnectFlowApi {
   const { socket, isReconnecting, getReconnectAttempt, maxReconnectAttempts, isServerUpdating } =
     useSocket();
-  const [showAbortModal, setShowAbortModal] = useState(false);
+  const [gaveUp, setGaveUp] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!socket) return;
-    const handleReconnectFailed = () => setShowAbortModal(true);
-    socket.on('reconnect_failed', handleReconnectFailed);
+    const handleReconnectFailed = () => setFailed(true);
+    // The network coming back redials after the last try, and the game goes on.
+    const handleConnect = () => setFailed(false);
+    // Only the manager emits this one, never the socket.
+    const manager = socket.io;
+    manager.on('reconnect_failed', handleReconnectFailed);
+    socket.on('connect', handleConnect);
     return () => {
-      socket.off('reconnect_failed', handleReconnectFailed);
+      manager.off('reconnect_failed', handleReconnectFailed);
+      socket.off('connect', handleConnect);
     };
   }, [socket]);
 
-  const triggerAbort = () => setShowAbortModal(true);
-  const dismissAbortModal = () => setShowAbortModal(false);
+  const triggerAbort = () => setGaveUp(true);
+  const dismissAbortModal = () => {
+    setGaveUp(false);
+    setFailed(false);
+  };
 
   return {
     isReconnecting,
     reconnectAttempt: getReconnectAttempt(),
     maxReconnectAttempts,
     isServerUpdating: isServerUpdating ?? false,
-    showAbortModal,
+    showAbortModal: gaveUp || failed,
     triggerAbort,
     dismissAbortModal,
   };

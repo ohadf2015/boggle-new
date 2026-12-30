@@ -8,6 +8,8 @@
  *   restores state via the `join` re-emit in useMultiplayerSocket.onConnect.
  */
 
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import React from 'react';
@@ -20,6 +22,7 @@ const mockSocket = {
   on: vi.fn(),
   off: vi.fn(),
   emit: vi.fn(),
+  io: { on: vi.fn(), off: vi.fn() },
 };
 
 vi.mock('@/utils/SocketContext', () => ({
@@ -92,23 +95,40 @@ describe('useReconnectFlow', () => {
     expect(result.current.isReconnecting).toBe(true);
   });
 
-  it('sets showAbortModal to true when reconnect_failed fires on socket', () => {
-    const handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
-    mockSocket.on.mockImplementation((event: string, handler: (...args: unknown[]) => void) => {
-      handlers[event] = handlers[event] || [];
-      handlers[event].push(handler);
-    });
+  it('says so when the real client runs out of tries, and stops when the connection returns', async () => {
+    // The shared vitest setup replaces the client with a fake; only the real one shows who emits the event.
+    const { io } = await vi.importActual<typeof import('socket.io-client')>('socket.io-client');
+    const server = createServer().listen(0, '127.0.0.1');
+    await new Promise((done) => server.once('listening', done));
+    const { port } = server.address() as AddressInfo;
+    await new Promise((done) => server.close(done));
+    const socket = io(`http://127.0.0.1:${port}`, { autoConnect: false, reconnectionAttempts: 2, reconnectionDelay: 5, reconnectionDelayMax: 5 });
+    const onSocket = vi.fn();
+    socket.on('reconnect_failed' as never, onSocket as never);
+    vi.mocked(useSocket).mockReturnValue({ ...vi.mocked(useSocket)(), socket: socket as never });
 
+    const { result, unmount } = renderHook(() =>
+      useReconnectFlow({ gameCode: 'G1', username: 'alice', gameActive: true })
+    );
+    await act(async () => { await new Promise<void>((done) => { socket.io.on('reconnect_failed', done); socket.connect(); }); });
+    expect(result.current.showAbortModal).toBe(true);
+    expect(onSocket).not.toHaveBeenCalled();
+
+    act(() => { socket.listeners('connect').forEach((fn) => fn()); });
+    expect(result.current.showAbortModal).toBe(false);
+    unmount();
+    expect(socket.listeners('connect')).toHaveLength(0);
+    socket.close();
+  });
+
+  it('stays up after the player gave up, even if the connection returns', () => {
+    const handlers = captureHandlers(mockSocket);
+    vi.mocked(useSocket).mockReturnValue({ ...vi.mocked(useSocket)(), socket: mockSocket as never });
     const { result } = renderHook(() =>
       useReconnectFlow({ gameCode: 'G1', username: 'alice', gameActive: true })
     );
-
-    expect(result.current.showAbortModal).toBe(false);
-
-    act(() => {
-      handlers['reconnect_failed']?.forEach(h => h());
-    });
-
+    act(() => result.current.triggerAbort());
+    act(() => handlers['connect']?.forEach((h) => h()));
     expect(result.current.showAbortModal).toBe(true);
   });
 
@@ -203,17 +223,11 @@ describe('useReconnectFlow', () => {
   });
 
   it('dismissAbortModal clears showAbortModal', () => {
-    const handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
-    mockSocket.on.mockImplementation((event: string, handler: (...args: unknown[]) => void) => {
-      handlers[event] = handlers[event] || [];
-      handlers[event].push(handler);
-    });
-
     const { result } = renderHook(() =>
       useReconnectFlow({ gameCode: 'G1', username: 'alice', gameActive: true })
     );
 
-    act(() => { handlers['reconnect_failed']?.forEach(h => h()); });
+    act(() => { result.current.triggerAbort(); });
     expect(result.current.showAbortModal).toBe(true);
 
     act(() => { result.current.dismissAbortModal(); });

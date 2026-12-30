@@ -352,8 +352,8 @@ export function SocketProvider({ children }: SocketProviderProps) {
     };
 
     const handleReconnectFailed = () => {
-      // This is a fatal error - user needs to know reconnection completely failed
-      logger.error('[SOCKET.IO] Reconnection failed after all attempts');
+      // Not an error report: watchSocketOutage already sent one for this outage.
+      logger.log('[SOCKET.IO] Reconnection failed after all attempts');
       setIsReconnecting(false);
       // A deploy that never came back: stop showing the calm "updating" copy so
       // the real error (with its retry/leave affordances) surfaces.
@@ -418,7 +418,7 @@ export function SocketProvider({ children }: SocketProviderProps) {
     socketInstance.on('reconnect', handleReconnect);
     socketInstance.on('reconnect_attempt', handleReconnectAttempt);
     socketInstance.on('reconnect_error', handleReconnectError);
-    socketInstance.on('reconnect_failed', handleReconnectFailed);
+    socketInstance.io.on('reconnect_failed', handleReconnectFailed);
     socketInstance.on('serverShutdown', handleServerShutdown);
     socketInstance.on('error', handleError);
 
@@ -495,7 +495,7 @@ export function SocketProvider({ children }: SocketProviderProps) {
       socketInstance.off('reconnect', handleReconnect);
       socketInstance.off('reconnect_attempt', handleReconnectAttempt);
       socketInstance.off('reconnect_error', handleReconnectError);
-      socketInstance.off('reconnect_failed', handleReconnectFailed);
+      socketInstance.io.off('reconnect_failed', handleReconnectFailed);
       socketInstance.off('serverShutdown', handleServerShutdown);
       socketInstance.off('error', handleError);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
