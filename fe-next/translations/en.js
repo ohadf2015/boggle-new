@@ -20003,10 +20003,10 @@ const en = {
       }
     },
     "abort": {
-      "body": "The host ended the match.",
+      "body": "We could not get you back into the game. Words you found:",
       "continueSolo": "Continue solo",
       "returnToLobby": "Return to lobby",
-      "title": "Game ended"
+      "title": "Connection lost"
     },
     "quality": {
       "degraded": "Connection unstable",

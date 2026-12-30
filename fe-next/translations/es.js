@@ -22000,8 +22000,8 @@ const es = {
       "giveUp": "Salir de la partida"
     },
     "abort": {
-      "title": "Partida terminada",
-      "body": "El anfitrión terminó la partida.",
+      "title": "Conexión perdida",
+      "body": "No pudimos devolverte a la partida. Palabras que encontraste:",
       "continueSolo": "Continuar en solitario",
       "returnToLobby": "Volver al lobby"
     },
