@@ -36,7 +36,7 @@ function looksLikeWordSlug(seg: string): boolean {
  * must never apply there: `/u/somelongusername` has to stay `/u/:id` so no
  * username reaches an admin label.
  */
-const IDENTITY_PARENTS = new Set(['u', 'player', 'players', 'guests', 'teacher']);
+const IDENTITY_PARENTS = new Set(['u', 'player', 'players', 'guests', 'teacher', 'join', 'report']);
 
 /** A segment looks like an opaque id if it's long and/or mixes digits. */
 function isIdSegment(seg: string, parent?: string): boolean {

@@ -1,4 +1,5 @@
 import { trackEvent as trackGA4Event } from '@/components/GoogleAnalytics';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { getJsonFromLocalStorage } from '@/utils/storageHelpers';
 import { getStoredUtmData } from '../utmCapture';
 import { getGuestName, getGuestSessionId } from '../guestManager';
@@ -155,7 +156,7 @@ export const trackAnalyticsEvent = async (
     fetch('/api/analytics/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...authHeaders },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(hideUrlSecretsDeep(payload)),
     }).catch((err) => {
       logger.warn('[ANALYTICS] Failed to track event:', err);
     });

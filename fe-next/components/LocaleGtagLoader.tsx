@@ -1,6 +1,8 @@
 'use client';
 
+import { useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { holdsPrivatePath } from '@/lib/analytics/hideUrlSecrets';
 import {
   EngagementScript,
   ENGAGEMENT_EVENTS,
@@ -9,7 +11,9 @@ import {
 import { isHeavyGamePath } from '@/lib/perf/heavyGamePath';
 import { isLandingPath } from '@/lib/i18n/isLandingPath';
 
-const GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-7VLG16BJQH';
+const GA4_ID = 'G-7VLG16BJQH';
+const GA4_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+const TAG_IDS = [GA4_ID, process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID].filter(Boolean);
 
 /** Pointer-only: PSI/Lighthouse scroll must not pull gtag into the LCP window. */
 const GAME_ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const;
@@ -24,8 +28,13 @@ const GAME_ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const
  */
 export function LocaleGtagLoader() {
   const pathname = usePathname();
-  // The address holds a sign-in value here; the tag loads on the next page.
-  if (/\/auth\/callback\/?$/.test(pathname ?? '')) return null;
+  const isPrivate = holdsPrivatePath(pathname);
+  // A tag that is already loaded sends a page view on every in-app move; this is Google's own off switch.
+  useLayoutEffect(() => {
+    for (const id of TAG_IDS) (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = isPrivate;
+  }, [isPrivate]);
+  // The address holds a secret here; the tag loads on the next page.
+  if (isPrivate || /\/auth\/callback\/?$/.test(pathname ?? '')) return null;
   const deferForPsi = isHeavyGamePath(pathname) || isLandingPath(pathname);
   return (
     <EngagementScript

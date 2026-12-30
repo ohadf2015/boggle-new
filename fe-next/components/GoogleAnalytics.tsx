@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { holdsPrivatePath } from '@/lib/analytics/hideUrlSecrets';
 import { GoogleAnalytics as NextGoogleAnalytics } from '@next/third-parties/google';
 import { hasConsent, onConsentChange } from '@/utils/cookieConsent';
 
@@ -16,6 +18,8 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
 export function GoogleAnalytics() {
   const [allowed, setAllowed] = useState(() => hasConsent('analytics'));
 
+  const isPrivate = holdsPrivatePath(usePathname());
+
   useEffect(() => {
     return onConsentChange((state) => {
       setAllowed(state.analytics);
@@ -24,7 +28,7 @@ export function GoogleAnalytics() {
 
   if (!GA_MEASUREMENT_ID) return null;
   if (typeof window !== 'undefined' && window.location.hostname === 'localhost') return null;
-  if (!allowed) return null;
+  if (!allowed || isPrivate) return null;
 
   return <NextGoogleAnalytics gaId={GA_MEASUREMENT_ID} />;
 }

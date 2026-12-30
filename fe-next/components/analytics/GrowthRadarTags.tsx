@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
+import { PRIVATE_PATHS } from '@/lib/analytics/hideUrlSecrets';
 import { hasConsentDecision, mayStoreVisitorId, onConsentChange } from '@/utils/cookieConsent';
 
 function forgetVisitor(): void {
@@ -15,9 +16,6 @@ function forgetVisitor(): void {
     // blocked storage holds nothing to forget
   }
 }
-
-// Report links and join codes are secrets in the address; gr.js and the recorder star the part after these.
-const PRIVATE_PATHS = ['', 'en/', 'he/', 'sv/', 'ja/', 'es/', 'ru/'].flatMap((l) => [`/${l}report/`, `/${l}join/`]).join(',');
 
 const persist = (): void => (window.gr as { persist?: () => void } | undefined)?.persist?.();
 

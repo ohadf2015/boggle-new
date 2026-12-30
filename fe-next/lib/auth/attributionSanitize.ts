@@ -11,6 +11,8 @@
  * other query params.
  */
 
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
+
 const UTM_PARAM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 /** Reduce any referrer input to a bare hostname (client sends a domain already). */
@@ -38,7 +40,8 @@ export function sanitizeLandingPath(input: string): string | null {
       if (value) kept.set(key, value);
     }
     const qs = kept.toString();
-    return qs ? `${url.pathname}?${qs}` : url.pathname;
+    const path = hideUrlSecrets(url.pathname);
+    return qs ? `${path}?${qs}` : path;
   } catch {
     return null;
   }

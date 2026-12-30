@@ -244,6 +244,13 @@ describe('POST /api/auth/attribution — server-canonical GR signup (t_b6131f7d)
     });
   });
 
+  it('hides a join code and a report link, whatever the browser sent', async () => {
+    getUser.mockResolvedValue(AUTHED);
+    await POST(req({ signup_surface: 'header_or_menu', landing_path: '/join/ABC123?utm_source=mail', page: '/he/report/TOKEN' }));
+    const [events] = captureEduServerEvents.mock.calls[0];
+    expect(events[0].properties).toMatchObject({ page: '/he/report/:token', landing_page: '/join/:token' });
+  });
+
   it('tells the browser about the signup once, with the tracker id it was keyed on', async () => {
     getUser.mockResolvedValue(AUTHED);
     const first = await POST(req({ signup_surface: 'header_or_menu', gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1' }));

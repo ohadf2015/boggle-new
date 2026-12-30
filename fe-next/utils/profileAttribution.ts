@@ -9,6 +9,7 @@
  */
 import { supabase } from '@/lib/supabase';
 import { getFirstTouchAttribution } from '@/utils/utmCapture';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import logger from '@/utils/logger';
 import { grDistinctId, mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 
@@ -42,7 +43,7 @@ function metaStr(meta: Record<string, unknown> | null | undefined, key: string):
 type SignupProps = { source?: unknown; surface?: unknown; method?: unknown };
 
 function mirrorSignup({ source, surface, method }: SignupProps): void {
-  mirrorGrowthEvent('signup_completed', { source, surface, method, page: window.location.pathname });
+  mirrorGrowthEvent('signup_completed', { source, surface, method, page: hideUrlSecrets(window.location.pathname) });
 }
 
 /**
@@ -91,7 +92,7 @@ export async function persistProfileAttribution(
     country_code: extras?.countryCode ?? metaStr(meta, 'country_code'),
     // The id stashed at signUp matches the pre-signup pageviews; the confirm tab may have a different one.
     gr_distinct_id: metaStr(meta, 'gr_distinct_id') ?? grDistinctId(),
-    page: typeof window !== 'undefined' ? window.location.pathname : null,
+    page: typeof window !== 'undefined' ? hideUrlSecrets(window.location.pathname) : null,
   };
 
   // Nothing to persist — skip the round-trip. Metadata from a cross-browser
