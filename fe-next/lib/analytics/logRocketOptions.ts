@@ -11,6 +11,8 @@ interface NetworkEvent {
 
 /** Built from scratch, so headers, bodies and any field a later SDK adds stay out: they hold sign-in tokens. */
 export const LOGROCKET_OPTIONS = {
+  console: { isEnabled: false },
+  dom: { inputSanitizer: true },
   browser: { urlSanitizer: (url: string) => hideUrlSecrets(String(url)) },
   network: {
     // Null drops the call and its answer.

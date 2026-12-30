@@ -44,6 +44,11 @@ describe('LogRocket addresses', () => {
   });
 });
 
+it('records no console lines and no typed text', () => {
+  expect(LOGROCKET_OPTIONS.console.isEnabled).toBe(false);
+  expect(LOGROCKET_OPTIONS.dom.inputSanitizer).toBe(true);
+});
+
 it('LogRocket starts with these options', () => {
   expect(readFileSync('app/essential-providers.tsx', 'utf8')).toMatch(/LogRocket\.init\([^)]*, LOGROCKET_OPTIONS\)/);
 });
