@@ -21618,8 +21618,8 @@ const ja = {
       "giveUp": "ゲームを退出"
     },
     "abort": {
-      "title": "ゲーム終了",
-      "body": "ホストがマッチを終了しました。",
+      "title": "接続が切れました",
+      "body": "ゲームに戻れませんでした。見つけた単語:",
       "continueSolo": "ソロで続ける",
       "returnToLobby": "ロビーに戻る"
     },

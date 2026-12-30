@@ -21973,8 +21973,8 @@ const sv = {
       "giveUp": "Lämna spelet"
     },
     "abort": {
-      "title": "Matchen avslutades",
-      "body": "Värden avslutade matchen.",
+      "title": "Anslutningen bröts",
+      "body": "Vi kunde inte få tillbaka dig till spelet. Ord du hittade:",
       "continueSolo": "Fortsätt själv",
       "returnToLobby": "Tillbaka till lobbyn"
     },
