@@ -26,7 +26,7 @@ import {
   installTabVisibilityTracker,
   detectPlatform,
 } from '@/utils/posthogEngagement';
-import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
+import { hideFirstAddress, posthogBeforeSend } from '@/utils/posthogBeforeSend';
 import { hideSignInParams, hideUrlSecrets, SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
 import { installAbandonOnPagehide } from '@/utils/abandonOnPagehide';
 import { installInpAttributionTracker } from '@/utils/inpAttribution';
@@ -125,6 +125,7 @@ function initPostHog() {
     session_recording: { maskTextSelector: '.rr-mask', blockSelector: '[data-gr-block]', maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {
+      hideFirstAddress(ph);
       // If the user has already granted analytics consent in a prior session,
       // opt in immediately so this session is tracked.
       if (hasConsent('analytics')) {
