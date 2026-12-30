@@ -63,6 +63,8 @@ const DISABLED_HINTS: HintsState = {
 };
 
 const SUB_MODE = 'challenge';
+/** Quick play is bot-free by design. One shared list: the engine sets the round up again whenever this changes. */
+const NO_BOTS: never[] = [];
 
 export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardProps) {
   const { t, dir } = useLanguage();
@@ -138,7 +140,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
       // Coached first game is shorter. The clock runs (coachHoldCapSec: 0);
       // it used to wait for the first word and never started if they didn't find one.
       timerSeconds: coach ? Math.min(COACH_ROUND_SECONDS, config.durationSec) : config.durationSec,
-      bots: [], // quick play is bot-free by design
+      bots: NO_BOTS,
       minWordLength: 3,
       coach,
       // Quick Play's first game must not sit on a frozen 0:45. Single-player
