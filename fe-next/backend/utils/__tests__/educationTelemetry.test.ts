@@ -294,8 +294,19 @@ describe('buildClassroomJoinRefusedEvent', () => {
       door: 'classroomBanner',
       actorId: null,
     })!;
-    expect(event.distinctId).toBe('anonymous-ABC123');
+    expect(event.distinctId).toMatch(/^anonymous-[\da-f-]{36}$/);
+    expect(event.properties.$process_person_profile).toBe(false);
     expect(event.properties.classroom_id).toBeNull();
+  });
+
+  it('makes no person for a guest, on a test class too', () => {
+    mockCapture.mockClear();
+    captureEduServerEvents([
+      buildClassroomJoinRefusedEvent({ gameCode: 'ABC123', classroomId: 'class-1', reason: 'SESSION_ENDED', door: 'join', actorId: null, isTestAccount: true })!,
+    ]);
+    const { properties } = mockCapture.mock.calls[0][0];
+    expect(properties).toMatchObject({ is_test_account: true, $process_person_profile: false });
+    expect(properties).not.toHaveProperty('$set');
   });
 
   it('carries a host so the event is visible to every dashboard', () => {

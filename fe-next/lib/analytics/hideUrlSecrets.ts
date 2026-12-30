@@ -64,3 +64,9 @@ export function dropCodeFields<T>(value: T, skip?: string): T {
       .map(([k, v]) => [k, k === skip ? v : dropCodeFields(v, skip)]),
   ) as T;
 }
+
+/** The codes an event carries, wherever `dropCodeFields` would drop them. */
+export function codesIn(value: unknown): string[] {
+  if (!value || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([k, v]) => (typeof v === 'string' && CODE_FIELD.test(k) ? [v] : codesIn(v)));
+}

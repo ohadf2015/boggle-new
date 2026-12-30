@@ -24,6 +24,7 @@
  * Never throws: a failed lookup falls back to exactly the old answer.
  */
 
+import { randomUUID } from 'node:crypto';
 import type { Server, Socket } from 'socket.io';
 
 import { getRedisClient } from '../redisClient';
@@ -95,10 +96,11 @@ export function captureClassroomGameMoved(args: {
   /** Students told at once (host_new_game). 1 for a single re-join. */
   students: number;
 }): void {
+  const userId = args.actorId || args.teacherId;
   try {
     captureEduServerEvents([
       {
-        distinctId: args.actorId || args.teacherId || `anonymous-${args.fromCode}`,
+        distinctId: userId || `anonymous-${randomUUID()}`,
         event: 'edu_classroom_game_moved',
         properties: {
           from_code: args.fromCode,
@@ -106,6 +108,7 @@ export function captureClassroomGameMoved(args: {
           reason: args.reason,
           classroom_id: args.classroomId ?? null,
           students: args.students,
+          ...(userId ? {} : { $process_person_profile: false }),
         },
       },
     ]);

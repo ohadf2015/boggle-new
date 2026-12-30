@@ -10,6 +10,18 @@ import { getPostHogServer, _resetPostHogServer } from '../posthog';
 
 const KEYS = ['NEXT_PUBLIC_POSTHOG_KEY', 'POSTHOG_PROJECT_KEY', 'POSTHOG_API_KEY'] as const;
 
+function recordingClient() {
+  const bodies: string[] = [];
+  const client = getPostHogServer()!;
+  vi.spyOn(client, 'fetch').mockImplementation(async (_url, options) => {
+    const body = options.body as string | Blob;
+    const bytes = Buffer.from(await new Response(body).arrayBuffer());
+    bodies.push((bytes[0] === 0x1f ? gunzipSync(bytes) : bytes).toString());
+    return { status: 200, text: async () => '{}', json: async () => ({}) } as never;
+  });
+  return { client, bodies };
+}
+
 describe('getPostHogServer key resolution', () => {
   const saved: Record<string, string | undefined> = {};
   beforeEach(() => {
@@ -64,14 +76,7 @@ describe('getPostHogServer key resolution', () => {
     process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_primary';
     // Error reports quote nearby source lines, so the value is built, not written out.
     const code = ['SEC', 'RET'].join('');
-    const bodies: string[] = [];
-    const client = getPostHogServer()!;
-    vi.spyOn(client, 'fetch').mockImplementation(async (_url, options) => {
-      const body = options.body as string | Blob;
-      const bytes = Buffer.from(await new Response(body).arrayBuffer());
-      bodies.push((bytes[0] === 0x1f ? gunzipSync(bytes) : bytes).toString());
-      return { status: 200, text: async () => '{}', json: async () => ({}) } as never;
-    });
+    const { client, bodies } = recordingClient();
     client.capture({ distinctId: 'u1', event: 'mp_player_dropped', properties: { gameCode: code, reason: 'timeout' } });
     client.captureException(new Error('boom'), { distinctId: 'u1', properties: { 'socket.game_code': code, 'socket.event': 'join' } });
     await vi.waitFor(() => expect(bodies.join()).toContain('boom'));
@@ -80,5 +85,28 @@ describe('getPostHogServer key resolution', () => {
     expect(sent).toContain('"reason":"timeout"');
     expect(sent).toContain('"socket.event":"join"');
     expect(sent).not.toContain(code);
+  });
+
+  it.each([
+    ['anonymous-ABC123', {}],
+    ['ABC123', { gameCode: 'ABC123' }],
+    ['guest:abc123', { game: { room_code: 'ABC123' } }],
+  ])('replaces the id %s, which holds a code', async (distinctId, properties) => {
+    process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_primary';
+    const { client, bodies } = recordingClient();
+    client.capture({ distinctId, event: 'e', properties });
+    await vi.waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).not.toMatch(/abc123/i);
+    expect(bodies[0]).toMatch(/"distinct_id":"anonymous-[\da-f-]{36}"/);
+    expect(bodies[0]).toMatch(/"\$?process_person_profile":false/);
+  });
+
+  it.each(['3f2b8c1e-abcd-4e5f-8a9b-0c1d2e3f4a5b', 'anonymous-teacher', 'anonymous-beacon', 'parent_report:0123456789abcdef01234567'])('keeps the id %s', async (distinctId) => {
+    process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_primary';
+    const { client, bodies } = recordingClient();
+    client.capture({ distinctId, event: 'e', properties: { gameCode: 'ABCD' } });
+    await vi.waitFor(() => expect(bodies).toHaveLength(1));
+    expect(bodies[0]).toContain(`"distinct_id":"${distinctId}"`);
+    expect(bodies[0]).not.toContain('process_person_profile');
   });
 });
