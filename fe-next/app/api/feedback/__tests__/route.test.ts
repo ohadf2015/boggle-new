@@ -326,4 +326,20 @@ describe('POST /api/feedback — a note answering an in-app question', () => {
     expect((await res.json()).success).toBe(true);
     expect(mockInsert.mock.calls[0][0].metadata).not.toHaveProperty('context');
   });
+
+  it('masks the page address in the stored row, Telegram and the email, and leaves the message alone', async () => {
+    const message = 'My link /en/join/WORDS7 does not open the room';
+    // The email client is made when the route loads, before beforeAll sets its key.
+    vi.resetModules();
+    const { POST: post } = await import('../route');
+    await post(makeRequest({ ...validBody, message, page: '/en/join/SECRET', url: 'https://www.lexiclash.live/en/multiplayer?room=SECRET&utm_source=mail' }));
+    const row = mockInsert.mock.calls[0][0];
+    expect(row.page).toBe('/en/join/:token');
+    expect(row.metadata.url).toBe('https://www.lexiclash.live/en/multiplayer?room=hidden&utm_source=mail');
+    expect(row.message).toBe(message);
+    const sent = JSON.stringify([mockInsert.mock.calls, mockSendTelegram.mock.calls, mockEmailSend.mock.calls]);
+    expect(mockSendTelegram).toHaveBeenCalled();
+    expect(mockEmailSend).toHaveBeenCalled();
+    expect(sent).not.toContain('SECRET');
+  });
 });

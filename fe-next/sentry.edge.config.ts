@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sentryRelease } from "./lib/sentry/release";
-import { hideUrlSecretsDeep } from "./lib/analytics/hideUrlSecrets";
+import { cleanSentryEvent } from "./lib/sentry/cleanEvent";
 
 const SENTRY_DSN = process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -29,9 +29,9 @@ Sentry.init({
       }
     }
 
-    return hideUrlSecretsDeep(event, "sdkProcessingMetadata");
+    return cleanSentryEvent(event);
   },
-  beforeSendTransaction: (event) => hideUrlSecretsDeep(event, "sdkProcessingMetadata"),
+  beforeSendTransaction: (event) => cleanSentryEvent(event),
 
   ignoreErrors: [
     "AbortError",

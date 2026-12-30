@@ -10,6 +10,7 @@
 
 import pino from 'pino';
 import * as Sentry from '@sentry/nextjs';
+import { dropCodeFields } from '@/lib/analytics/hideUrlSecrets';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -112,7 +113,7 @@ class Logger {
       scope.setContext('logger', {
         category,
         message,
-        ...(data != null && !(data instanceof Error) ? { data: typeof data === 'object' ? JSON.stringify(data).slice(0, 2048) : String(data) } : {}),
+        ...(data != null && !(data instanceof Error) ? { data: typeof data === 'object' ? JSON.stringify(dropCodeFields(data)).slice(0, 2048) : String(data) } : {}),
       });
       if (data instanceof Error) {
         // Preserve the category/message as fingerprint context so errors

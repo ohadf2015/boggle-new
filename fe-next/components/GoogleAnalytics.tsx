@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { googleTagMayLoad } from '@/lib/analytics/googleTagGuard';
-import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
+import { dropCodeFields, hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { GoogleAnalytics as NextGoogleAnalytics } from '@next/third-parties/google';
 import { hasConsent, onConsentChange } from '@/utils/cookieConsent';
 
@@ -35,9 +35,6 @@ export function GoogleAnalytics() {
   return <NextGoogleAnalytics gaId={GA_MEASUREMENT_ID} />;
 }
 
-/** A code opens a room or a class; `room_id` holds the same code. */
-const CODE_FIELD = /^((game|room|class|join|from|to)_?code|room_?id)$/i;
-
 /**
  * Track custom events in GA4 — respects consent.
  * Events are silently dropped when analytics consent is denied.
@@ -53,7 +50,7 @@ export function trackEvent(
     window.location.hostname !== 'localhost' &&
     hasConsent('analytics')
   ) {
-    const params = eventParams && hideUrlSecretsDeep(Object.fromEntries(Object.entries(eventParams).filter(([key]) => !CODE_FIELD.test(key))));
+    const params = hideUrlSecretsDeep(dropCodeFields(eventParams));
     (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag('event', eventName, params);
   }
 }

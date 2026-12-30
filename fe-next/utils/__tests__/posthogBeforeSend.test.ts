@@ -80,3 +80,17 @@ describe('posthogBeforeSend — person-only events without a person profile', ()
     expect(posthogBeforeSend({ event: 'word_found', properties: { $process_person_profile: false } })?.event).toBe('word_found');
   });
 });
+
+describe('posthogBeforeSend — room and class codes', () => {
+  it('drops every code field, nested ones included, and keeps the rest', () => {
+    const codes = { gameCode: 'SECRET', game_code: 'SECRET', roomCode: 'SECRET', room_id: 'SECRET', roomId: 'SECRET', classCode: 'SECRET', join_code: 'SECRET', from_code: 'SECRET', toCode: 'SECRET', 'socket.game_code': 'SECRET' };
+    const kept = { classroom_id: 'c1', code: 'E42', code_length: 6, $geoip_country_code: 'IL', hasRoomLink: true };
+    const out = posthogBeforeSend({ event: 'invite_landed', properties: { ...codes, ...kept, $set: { ...codes, plan: 'pro' } }, $set_once: { ...codes, first: 1 } } as Ev);
+    expect(out).toEqual({ event: 'invite_landed', properties: { ...kept, $set: { plan: 'pro' } }, $set_once: { first: 1 } });
+  });
+
+  it('leaves a recorded page alone', () => {
+    const event = { event: '$snapshot', properties: { $snapshot_data: [{ data: { gameCode: 'x' } }] } };
+    expect(posthogBeforeSend(event)).toEqual(event);
+  });
+});

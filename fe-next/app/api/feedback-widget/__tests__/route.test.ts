@@ -183,4 +183,12 @@ describe('POST /api/feedback-widget', () => {
     const res = await POST(makeRequest(validBody));
     expect(res.status).toBe(502);
   });
+
+  it('forwards a masked page address and the message as written', async () => {
+    const { requests } = captureUpstream();
+    const whatToChange = 'The link /en/join/WORDS7 is broken';
+    await POST(makeRequest({ ...validBody, whatToChange, pageContext: { url: 'https://www.lexiclash.live/en/multiplayer?pin=SECRET&utm_source=mail' } }));
+    expect((requests[0].body.pageContext as { url: string }).url).toBe('https://www.lexiclash.live/en/multiplayer?pin=hidden&utm_source=mail');
+    expect(requests[0].body.whatToChange).toBe(whatToChange);
+  });
 });

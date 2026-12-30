@@ -5,6 +5,7 @@ import { captureApiError } from '@/utils/sentry';
 import { checkApiRateLimit, rateLimitResponse, addRateLimitHeaders } from '@/lib/apiRateLimit';
 import { withTimeout, EMAIL_COLORS } from '@/lib/email';
 import { sendTelegramMessage, sendTelegramPhoto, escapeTelegramMarkdownV2, isTelegramConfigured } from '@/lib/telegram';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { awardCoinsServer } from '@/backend/services/economy/awardCoins';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
@@ -182,8 +183,8 @@ export async function POST(request: NextRequest) {
       message,
       context,
       type: rawType === 'feature' || rawType === 'general' ? rawType : 'bug',
-      page: str(body.page, 300),
-      url: str(body.url, 500),
+      page: hideUrlSecrets(str(body.page, 300)),
+      url: hideUrlSecrets(str(body.url, 500)),
       userAgent: str(body.userAgent, 500),
       userId: typeof body.userId === 'string' && body.userId.trim() ? body.userId.trim().slice(0, 64) : null,
       username: null,

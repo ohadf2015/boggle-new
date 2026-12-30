@@ -50,3 +50,17 @@ export function hideUrlSecretsDeep<T>(value: T, skip?: string): T {
     ]),
   ) as T;
 }
+
+/** Fields that hold the code of a room or a class; `room_id` holds the same code. Error events prefix theirs, as in `socket.game_code`. */
+const CODE_FIELD = /(?:^|\.)(?:(?:game|room|class|join|from|to)_?code|room_?id)$/i;
+
+/** For Google and PostHog. Our own events keep these fields. */
+export function dropCodeFields<T>(value: T, skip?: string): T {
+  if (Array.isArray(value)) return value.map((v) => dropCodeFields(v, skip)) as T;
+  if (!value || Object.getPrototypeOf(value) !== Object.prototype) return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([k]) => !CODE_FIELD.test(k))
+      .map(([k, v]) => [k, k === skip ? v : dropCodeFields(v, skip)]),
+  ) as T;
+}
