@@ -35,7 +35,7 @@ export function HolidayArcadeCard({ lang, t }: { lang: string; t: T }) {
         <img src={look.prop} alt="" width={44} height={44} loading="lazy" decoding="async" className={`size-11 shrink-0 -rotate-6 object-contain ${open ? '' : 'grayscale'}`} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-neo-display text-xl font-bold leading-none text-white">{look.arcade}</h2>
-          <p className="mt-1 truncate text-xs font-bold text-white/80">{open ? t('holiday.arcade.tileSubtitle') : t('holiday.arcade.tileLocked', { date: look.opensOn ? formatHolidayDay(look.opensOn, lang) : '' })}</p>
+          <p className="mt-1 truncate text-xs font-bold text-white">{open ? t('holiday.arcade.tileSubtitle') : t('holiday.arcade.tileLocked', { date: look.opensOn ? formatHolidayDay(look.opensOn, lang) : '' })}</p>
         </div>
       </div>
       <ul className="grid grid-cols-3 gap-2.5 px-4 pt-3">
