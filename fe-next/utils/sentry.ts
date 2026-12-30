@@ -26,6 +26,8 @@ interface SocketErrorContext {
   socketId?: string;
   username?: string;
   isHost?: boolean;
+  /** The transport's own words for the last failed try. */
+  lastError?: string;
 }
 
 interface AIServiceErrorContext {
@@ -207,6 +209,7 @@ const EXPECTED_ERROR_PATTERNS = [
   /websocket error/i,
   /connect_error/i,
   /polling error/i,
+  /xhr (poll|post) error/i,
   /socket not connected/i,
   /Cannot join/i,
   /cannot emit/i,
@@ -465,6 +468,7 @@ export function captureSocketError(
         socketId: context.socketId,
         username: context.username,
         isHost: context.isHost,
+        lastError: context.lastError,
       });
 
       Sentry.captureException(error);

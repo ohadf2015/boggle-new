@@ -3,11 +3,12 @@
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
 import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { retryRefusedSocket, type RefusedRetry } from '@/lib/multiplayer/refusedRetry';
+import { isLostConnection, watchSocketOutage } from '@/lib/multiplayer/socketOutage';
 import { createContext, useContext, useEffect, useState, useCallback, useRef, ReactNode, useMemo } from 'react';
 import { io, Socket } from 'socket.io-client';
 import logger from '@/utils/logger';
 import { computeReconnectDelay } from '@/utils/reconnectDelay';
-import { isExpectedSocketErrorCode } from '@/utils/sentry';
+import { captureSocketError, isExpectedSocketErrorCode } from '@/utils/sentry';
 import { getRejoinIntent, planReconnectRejoin, setHandshake } from '@/utils/socketRejoin';
 import { shouldArmBackgroundDisconnect } from '@/utils/socketBackgroundDisconnect';
 import { isClassroomLivePathname } from '@/lib/education/classroomLivePath';
@@ -83,6 +84,7 @@ let sharedSocketRefCount: number =
 let handshakeUserId: string | null = null;
 let stopAuthUpgrade: (() => void) | null = null;
 let refusedRetry: RefusedRetry | null = null;
+let stopOutageWatch: (() => void) | null = null;
 
 function syncHMR() {
   if (process.env.NODE_ENV === 'development' && typeof globalThis !== 'undefined') {
@@ -190,6 +192,8 @@ export function getSharedSocket(): Socket {
 
     // Before the first dial, so its connect_error listener runs ahead of the provider's.
     refusedRetry = retryRefusedSocket(sharedSocketInstance);
+    stopOutageWatch = watchSocketOutage(sharedSocketInstance, (lastError) =>
+      captureSocketError(new Error('Game server unreachable'), { event: 'server_unreachable', lastError }));
     redialSocket(sharedSocketInstance);
     stopAuthUpgrade = watchSocketAuthUpgrade(sharedSocketInstance, () => handshakeUserId);
   }
@@ -210,6 +214,8 @@ export function releaseSharedSocket(): void {
     stopAuthUpgrade = null;
     refusedRetry?.stop();
     refusedRetry = null;
+    stopOutageWatch?.();
+    stopOutageWatch = null;
     setHandshake(null);
     sharedSocketInstance.removeAllListeners();
     sharedSocketInstance.disconnect();
@@ -309,8 +315,7 @@ export function SocketProvider({ children }: SocketProviderProps) {
       // Use log for transient WebSocket errors (they auto-recover via polling fallback)
       // These are common during mobile connections or network hiccups
       // Fixes JAVASCRIPT-NEXTJS-1B and JAVASCRIPT-NEXTJS-1R (transient errors shouldn't spam Sentry)
-      const isTransient = error.message === 'websocket error' || error.message === 'timeout';
-      if (isTransient) {
+      if (isLostConnection(error)) {
         // Use log (not warn) to avoid sending to Sentry - these are expected behaviors
         logger.log('[SOCKET.IO] Connection error (will retry):', error.message);
       } else {
