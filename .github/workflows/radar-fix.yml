@@ -263,7 +263,7 @@ jobs:
           git diff --name-only --no-renames -z "$GITHUB_SHA" HEAD > "$RUNNER_TEMP/changed.txt"
           test -s "$RUNNER_TEMP/changed.txt"
           # Mirrors FORBIDDEN in growth-radar's src/lib/ship-guard.ts: money, identity, CI, config, secrets.
-          python3 - "$RUNNER_TEMP/changed.txt" <<'EOF'
+          python3 -I - "$RUNNER_TEMP/changed.txt" <<'EOF'
           import re, sys
           bad = [r"(^|/)(auth|authentication|login|signup|session|oauth)([./_-]|/|$)",
                  r"(^|/)(billing|payment|payments|checkout|subscription|stripe|lemon|paddle)([./_-]|/|$)",
