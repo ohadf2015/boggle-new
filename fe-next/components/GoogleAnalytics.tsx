@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { holdsPrivatePath } from '@/lib/analytics/hideUrlSecrets';
+import { googleTagMayLoad } from '@/lib/analytics/googleTagGuard';
 import { GoogleAnalytics as NextGoogleAnalytics } from '@next/third-parties/google';
 import { hasConsent, onConsentChange } from '@/utils/cookieConsent';
 
@@ -18,7 +18,8 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
 export function GoogleAnalytics() {
   const [allowed, setAllowed] = useState(() => hasConsent('analytics'));
 
-  const isPrivate = holdsPrivatePath(usePathname());
+  // Asks again on the next page when this address holds a secret.
+  usePathname();
 
   useEffect(() => {
     return onConsentChange((state) => {
@@ -28,7 +29,7 @@ export function GoogleAnalytics() {
 
   if (!GA_MEASUREMENT_ID) return null;
   if (typeof window !== 'undefined' && window.location.hostname === 'localhost') return null;
-  if (!allowed || isPrivate) return null;
+  if (!allowed || (typeof window !== 'undefined' && !googleTagMayLoad())) return null;
 
   return <NextGoogleAnalytics gaId={GA_MEASUREMENT_ID} />;
 }

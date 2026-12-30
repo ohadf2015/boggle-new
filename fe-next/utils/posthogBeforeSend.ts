@@ -19,7 +19,7 @@
  * surfaces opt in by setting the value once their experiment has concluded.
  */
 
-import { holdsPrivatePath, hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { filterEmptyException } from './posthogExceptionFilter';
 
 const MARKER_ATTR = 'attr__data-feedback-ignore-rage';
@@ -67,8 +67,6 @@ export function posthogBeforeSend<T extends PostHogEventLike | null>(event: T): 
   if (kept?.event === '$rageclick' && isByDesignTap(kept.properties)) {
     (kept as PostHogEventLike).event = 'rageclick_by_design';
   }
-  // The tab title of a join page shows the code.
-  if (typeof window !== 'undefined' && holdsPrivatePath(window.location.pathname)) delete kept?.properties?.title;
   // Recorded pages are large and already masked by the recorder's own hook.
   return hideUrlSecretsDeep(kept, '$snapshot_data');
 }

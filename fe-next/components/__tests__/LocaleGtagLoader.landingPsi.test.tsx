@@ -56,17 +56,55 @@ describe('LocaleGtagLoader landing PSI gate', () => {
     expect(scriptsFor()[0].async).toBe(true);
   });
 
-  it.each(['/join/ABC123', '/he/report/TOKEN'])('stays off %s, also when the tag came with an earlier page', (path) => {
+  describe('an address that holds a code', () => {
     const off = () => (window as unknown as Record<string, unknown>)['ga-disable-G-7VLG16BJQH'];
-    pathnameRef.current = path;
-    const { rerender } = render(<LocaleGtagLoader />);
-    act(() => { window.dispatchEvent(new Event('pointerdown')); vi.advanceTimersByTime(10_000); });
-    settle();
-    expect(scriptsFor()).toHaveLength(0);
-    expect(off()).toBe(true);
-    pathnameRef.current = '/en/play';
-    rerender(<LocaleGtagLoader />);
-    expect(off()).toBe(false);
+    const goTo = (path: string) => window.history.pushState({}, '', path);
+    afterEach(() => {
+      goTo('/');
+      delete (window as unknown as Record<string, unknown>)['ga-disable-G-7VLG16BJQH'];
+    });
+    const SECRET = ['/join/ABC123', '/he/report/TOKEN', '/join?code=ABCD', '/en/multiplayer?room=ABCD'];
+
+    it.each(SECRET)('the tag does not load on %s, and does on the next page', (path) => {
+      pathnameRef.current = '/en/blog';
+      goTo(path);
+      render(<LocaleGtagLoader />);
+      act(() => { window.dispatchEvent(new Event('pointerdown')); vi.advanceTimersByTime(10_000); });
+      settle();
+      expect(scriptsFor()).toHaveLength(0);
+      goTo('/en/blog');
+      act(() => { vi.advanceTimersByTime(3_000); });
+      settle();
+      expect(scriptsFor()).toHaveLength(1);
+      expect(off()).toBeUndefined();
+    });
+
+    it.each(SECRET)('a loaded tag is off before the move to %s, and stays off after it', (path) => {
+      pathnameRef.current = '/en/blog';
+      let atMove: unknown;
+      const native = window.history.pushState;
+      window.history.pushState = function (...args) { atMove = off(); return native.apply(window.history, args); };
+      const { unmount } = render(<LocaleGtagLoader />);
+      act(() => { window.dispatchEvent(new Event('pointerdown')); });
+      settle();
+      goTo('/en/play');
+      expect(atMove).toBeUndefined();
+      goTo(path);
+      expect(atMove).toBe(true);
+      goTo('/en/daily');
+      expect(off()).toBe(true);
+      unmount();
+      window.history.pushState = native;
+    });
+
+    it('a plain ?join=1 flag is not a code', () => {
+      pathnameRef.current = '/en/education/classroom-game';
+      goTo('/en/education/classroom-game?join=1');
+      render(<LocaleGtagLoader />);
+      act(() => { vi.advanceTimersByTime(3_000); });
+      settle();
+      expect(scriptsFor()).toHaveLength(1);
+    });
   });
 
   it('waits for the next page while a sign-in returns, whose address holds a sign-in value', () => {
