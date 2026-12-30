@@ -36,8 +36,7 @@ export function cleanSentryEvent<T extends object>(event: T): T {
 
 const SAFE_HEADERS = ['user-agent', 'accept-language', 'content-type', 'content-length'];
 const HEADER_FIELD = /^http\.(?:request|response)\.header\.([^.]+)/;
-const ADDRESS_FIELD = /^(?:http\.(?:url|target)|url\.full)$/;
-const QUERY_FIELD = /^(?:http|url)\.query$/;
+const QUERY_FIELD = /^(?:http|url)\.(?:query|fragment)$/;
 
 const withoutQuery = (url: string) => hideUrlSecrets(url.split(/[?#]/)[0]);
 
@@ -60,27 +59,28 @@ export function safeRequest({ method, url, headers = {} }: IncomingRequest) {
   };
 }
 
-function safeSpanData(data: Record<string, unknown>): Record<string, unknown> {
+/** Error text is free text, so any word that looks like an address or a bare query is cut at its `?` or `#`. */
+const cutQueries = (text: string) =>
+  text.replace(/[^\s"'`<>\\]+/g, (word) => (word.includes('/') || /^[?#][^=]+=/.test(word) ? word.replace(/[?#].*/, '') : word));
+
+const isUnsafeField = (field: string) => {
+  const header = HEADER_FIELD.exec(field)?.[1].replace(/_/g, '-');
+  return QUERY_FIELD.test(field) || (header !== undefined && !SAFE_HEADERS.includes(header));
+};
+
+function withoutQueries<T>(value: T): T {
+  if (typeof value === 'string') return cutQueries(value) as T;
+  if (Array.isArray(value)) return value.map(withoutQueries) as T;
+  if (!value || Object.getPrototypeOf(value) !== Object.prototype) return value;
   return Object.fromEntries(
-    Object.entries(data)
-      .filter(([k]) => !QUERY_FIELD.test(k) && SAFE_HEADERS.includes(HEADER_FIELD.exec(k)?.[1].replace(/_/g, '-') ?? SAFE_HEADERS[0]))
-      .map(([k, v]) => [k, ADDRESS_FIELD.test(k) && typeof v === 'string' ? withoutQuery(v) : v]),
-  );
+    Object.entries(value)
+      .filter(([k]) => !isUnsafeField(k))
+      .map(([k, v]) => [k, k === SKIP || k === 'stacktrace' ? v : withoutQueries(v)]),
+  ) as T;
 }
 
-interface ServerEventParts {
-  request?: IncomingRequest;
-  contexts?: { trace?: { data?: Record<string, unknown> } };
-  spans?: { data?: Record<string, unknown> }[];
-}
-
-/** The server SDK adds the whole incoming request to every error and trace by itself. */
-export function cleanServerSentryEvent<T extends object>(event: T): T {
-  const clean = cleanSentryEvent(event);
-  const parts = clean as ServerEventParts;
-  if (parts.request) parts.request = safeRequest(parts.request);
-  for (const span of [parts.contexts?.trace, ...(parts.spans ?? [])]) {
-    if (span?.data) span.data = safeSpanData(span.data);
-  }
-  return clean;
+/** The server SDK adds the whole incoming request, and the address of every outgoing one, by itself. */
+export function cleanServerSentryEvent<T extends { request?: object }>(event: T): T {
+  const clean = withoutQueries(cleanSentryEvent(event));
+  return clean.request ? { ...clean, request: safeRequest(clean.request) } : clean;
 }

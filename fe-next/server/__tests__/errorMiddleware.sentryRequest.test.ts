@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import express from 'express';
 import request from 'supertest';
@@ -55,5 +57,27 @@ it('sends Sentry no cookie, sign-in header, query value or body', async () => {
   expect(all).toContain('"type":"transaction"');
   expect(all).toContain('"request":{"method":"POST","url":"/x/boom","headers":{"user-agent":"test-agent"');
   expect(all).toContain('"http.request.header.user_agent":"test-agent"');
+  expect(all).not.toContain(secret);
+});
+
+it('sends Sentry no query from an outgoing call or a failed page', async () => {
+  sent.length = 0;
+  const target = createServer((_req, res) => { res.end('ok'); }).listen(0);
+  const address = `http://localhost:${(target.address() as AddressInfo).port}/rest/v1/profiles`;
+  await Sentry.withIsolationScope(async () => {
+    await fetch(`${address}?email=eq.${secret}`).then((res) => res.text());
+    Sentry.captureRequestError(
+      new Error('page failed'),
+      { path: `/en/page?token=${secret}`, method: 'GET', headers: { cookie: `session=${secret}` } },
+      { routerKind: 'App Router', routePath: '/[locale]/page', routeType: 'render' },
+    );
+  });
+  await Sentry.flush(2000);
+  target.close();
+
+  const all = sent.join('\n');
+  expect(all).toContain('page failed');
+  expect(all).toContain(`"url":"${address}"`);
+  expect(all).toContain('"request_path":"/en/page"');
   expect(all).not.toContain(secret);
 });
