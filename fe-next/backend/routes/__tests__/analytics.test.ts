@@ -251,3 +251,18 @@ describe('POST /api/analytics/track — automated traffic is tagged, not dropped
     expect(insertedMeta().is_automated).toBeUndefined();
   });
 });
+
+describe('POST /api/analytics/track — addresses', () => {
+  it('stores no room or class code from an address, and keeps utm_source and gameCode', async () => {
+    await callTrack({
+      body: {
+        event_type: 'x', utm_source: 'mail', referrer: 'https://www.lexiclash.live/en/join/ABCD12',
+        metadata: { path: '/en/join/ABCD12', search: '?room=ABCD12&utm_source=mail', gameCode: 'ABCD12' },
+      },
+    });
+    expect(lastInsert).toMatchObject({
+      utm_source: 'mail', referrer: 'https://www.lexiclash.live/en/join/:token',
+      metadata: { path: '/en/join/:token', search: '?room=hidden&utm_source=mail', gameCode: 'ABCD12' },
+    });
+  });
+});

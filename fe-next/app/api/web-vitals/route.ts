@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient, getSessionUser } from '@/utils/supabase/server';
 import { isAutomatedUserAgent } from '@/lib/seo/botUa';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -58,7 +59,7 @@ export async function POST(request: NextRequest) {
     // Insert web vital record
     const { error } = await supabase
       .from('web_vitals')
-      .insert({
+      .insert(hideUrlSecretsDeep({
         metric_name: data.metric_name,
         metric_value: data.metric_value,
         metric_rating: data.metric_rating,
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
         navigation_type: data.navigation_type,
         user_agent: data.user_agent,
         metadata: data.metadata
-      });
+      }));
 
     if (error) {
       const errorMessage = error.message || 'Unknown error';

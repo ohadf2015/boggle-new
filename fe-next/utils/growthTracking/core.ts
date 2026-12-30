@@ -4,6 +4,7 @@ import logger from '@/utils/logger';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 import { trackEvent as trackGA4Event } from '@/components/GoogleAnalytics';
+import { hideUrlSecretsDeep } from '@/lib/analytics/hideUrlSecrets';
 import { shouldDeferLandingGotrue } from '@/lib/auth/landingGotrueDefer';
 import { isAuthProviderMounted } from '@/lib/auth/authProviderMounted';
 import { getAnalyticsSessionToken } from '@/utils/analyticsAuthToken';
@@ -314,7 +315,7 @@ const persistToSupabase = (event: GrowthEvent, data: GrowthEventData): void => {
       const p = fetch('/api/analytics/track', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
-        body: JSON.stringify({
+        body: JSON.stringify(hideUrlSecretsDeep({
           event_type: event,
           session_id: guestSessionId || data.sessionId || null,
           player_id: identity?.userId ?? null,
@@ -323,7 +324,7 @@ const persistToSupabase = (event: GrowthEvent, data: GrowthEventData): void => {
           utm_campaign: utmData?.utm_campaign || null,
           referrer: utmData?.referrer || null,
           metadata: enrichedMetadata,
-        }),
+        })),
       });
       if (p && typeof p.catch === 'function') {
         p.catch(() => {});
