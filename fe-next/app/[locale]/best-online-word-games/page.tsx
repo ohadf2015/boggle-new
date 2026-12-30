@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${BASE_URL}/en/best-online-word-games`;
 
   return {
-    title: 'Best Online Word Games 2026 — Free, No Download',
-    description: 'Best online word games 2026, ranked: Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
+    title: 'Best Online Word Games 2026 — Like Scrabble & Wordle, Free',
+    description: 'Best online word games 2026, ranked: games like Scrabble and Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
     keywords: 'best free browser word games 2026, best word games 2026, best online word games 2025 2026, most popular online word games 2025 2026, free word games online, nyt connections, nyt strands, spelling bee game, semantle, wordle alternatives, multiplayer word games, word games with friends, word puzzle games online, word games no download, connections game',
     openGraph: {
-      title: 'Best Online Word Games 2026 — Free, No Download',
-      description: 'Best online word games 2026, ranked: Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
+      title: 'Best Online Word Games 2026 — Like Scrabble & Wordle, Free',
+      description: 'Best online word games 2026, ranked: games like Scrabble and Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Best Online Word Games 2026 — Free, No Download',
-      description: 'Best online word games 2026, ranked: Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
+      title: 'Best Online Word Games 2026 — Like Scrabble & Wordle, Free',
+      description: 'Best online word games 2026, ranked: games like Scrabble and Wordle, Connections, LexiClash & more. Free in the browser — no download or signup.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -217,6 +217,8 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
               So we spent weeks playing every major word game out there in 2026 — the classics, the newcomers,
               the ones your aunt won&apos;t stop recommending. Here&apos;s what&apos;s actually worth your time,
               and what&apos;s coasting on name recognition.
+              Looking for word games like Scrabble?{' '}
+              <a className="underline" href="#like-scrabble">Jump to our picks</a>.
             </p>
             <p className="text-xs font-bold uppercase tracking-wide text-neo-white/60">
               9 GAMES RANKED · HONEST PROS &amp; CONS · NO AFFILIATE FLUFF · UPDATED 2026 · FREE PICKS ONLY · PARTY · DAILY · CHILL
@@ -329,7 +331,7 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
         </div>
       </Section>
 
-      <Section title="Word games like Scrabble">
+      <Section id="like-scrabble" title="Word games like Scrabble">
         <div className="space-y-3">
           <p>
             For tiles on a board, pick Scrabble GO for the official rules or Words With Friends for a slow game with
