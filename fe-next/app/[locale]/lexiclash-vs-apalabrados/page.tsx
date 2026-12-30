@@ -228,6 +228,13 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
             { href: `/${locale}/lexiclash-vs-cabanagrams`, title: 'LexiClash vs Cabanagrams', body: 'Cuadrícula compartida vs personal' },
           ]}
         />
+        <p className="mt-5 text-lg">
+          ¿Te has quedado con siete fichas y ninguna idea? Aquí puedes{' '}
+          <Link href={`/${locale}/tools/word-solver`} className="font-bold underline decoration-2 underline-offset-4">
+            buscar palabras con tus letras en desorden
+          </Link>
+          .
+        </p>
       </Section>
 
       <CtaBand

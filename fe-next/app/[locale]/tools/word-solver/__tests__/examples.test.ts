@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/word-solver/route';
-import { SOLVER_EXAMPLES } from '../examples';
+import { SAME_LETTERS, SOLVER_EXAMPLES } from '../examples';
 
 let ipSeq = 0;
 async function solve(letters: string, language: string) {
@@ -26,6 +26,12 @@ describe('word-solver worked examples match the real solver', () => {
     const data = await solve(row.letters, locale);
     expect(data.total).toBe(row.total);
     expect(data.words).toEqual(expect.arrayContaining(row.picks));
+  }, 60_000);
+
+  it.each(['es', 'en'] as const)('the Spanish page quotes the real %s count for the same letters', async (language) => {
+    const data = await solve(SAME_LETTERS.letters, language);
+    expect(data.total).toBe(SAME_LETTERS[language].total);
+    expect(data.words).toEqual(expect.arrayContaining(SAME_LETTERS[language].picks));
   }, 60_000);
 
   it('ja: katakana input gives the same words as hiragana', async () => {
