@@ -1,15 +1,19 @@
 // Also matches a bare query string, and inside an encoded address, such as ?next=%2Fen%3Fcode%3Dabc.
 const param = (names: string) => String.raw`((?:^|[?&#]|%3F|%26|%23)(?:${names})(?:=|%3D))(?:(?!%26|%23)[^&#\s"'<>])+`;
 const SIGN_IN_PARAM = param('token_hash|code|access_token|refresh_token');
-// Room and class codes too. `?join=1` is a plain flag, so `join` counts only with a code behind it.
-const SECRET_PARAM = param(String.raw`token_hash|code|access_token|refresh_token|room|pin|join(?=(?:=|%3D)\w{4})`);
+// Fields that open a room or class. `?join=1` is a plain flag.
+const ROOM_PARAMS = ['room', 'pin', 'join'];
+const SECRET_PARAM = param(String.raw`token_hash|code|access_token|refresh_token|(?!join(?:=|%3D)1\b)(?:${ROOM_PARAMS.join('|')})`);
 
 // A report link opens a child's report and a join code opens a class, so the part after these is a secret.
 const PRIVATE_SECTIONS = ['report', 'join'];
 const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
 
-/** The same sections in the form gr.js takes in data-private-paths. */
-export const PRIVATE_PATHS = ['', ...LOCALES.map((l) => `${l}/`)].flatMap((l) => PRIVATE_SECTIONS.map((s) => `/${l}${s}/`)).join(',');
+/** The same sections and fields in the form gr.js takes in data-private-paths. It hides `code` by itself. */
+export const PRIVATE_PATHS = [
+  ...['', ...LOCALES.map((l) => `${l}/`)].flatMap((l) => PRIVATE_SECTIONS.map((s) => `/${l}${s}/`)),
+  ...ROOM_PARAMS.map((p) => `?${p}`),
+].join(',');
 
 // Only at the start of an address, plain or encoded: a source file such as app/[locale]/join/[code]/page.js keeps its name.
 const SLASH = '(?:/|%(?:25)?2F)';
