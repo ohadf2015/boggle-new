@@ -32,7 +32,7 @@ export async function buildWrappedImage(opts: {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   const navy = token('--neo-navy', '#1a1a2e');
-  const accent = opts.holiday === 'hanukkah' ? token('--neo-holiday-blue', '#3d7bff') : token('--neo-holiday-red', '#e8283c');
+  const accent = opts.holiday === 'hanukkah' ? token('--neo-holiday-blue', '#2f6bf2') : token('--neo-holiday-red', '#e0243a');
   const cream = token('--neo-cream', '#fff8e7');
   const black = token('--neo-black', '#000000');
 

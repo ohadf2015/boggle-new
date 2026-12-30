@@ -11,6 +11,7 @@
 
 import type { Request, Response, NextFunction } from 'express';
 import { getRedisClient } from '../redisClient';
+import { failFast } from '../cache/redisCache';
 import logger from './logger';
 import { clientIpFromExpress } from '@/lib/clientIp';
 
@@ -115,23 +116,24 @@ export function isPrivateIP(ip: string | null): boolean {
  * Get cached geolocation data
  */
 async function getCachedGeodata(ip: string): Promise<GeoData | null> {
-  // Try Redis first
-  const redis = getRedisClient();
-  if (redis) {
-    try {
-      const cached = await redis.get(`geo:${ip}`);
-      if (cached) {
-        return JSON.parse(cached) as GeoData;
-      }
-    } catch (error) {
-      logger.warn('GEOLOCATION', 'Redis cache read error', { error: (error as Error).message });
-    }
-  }
-
-  // Fallback to memory cache
   const memoryCached = memoryCache.get(ip);
   if (memoryCached && memoryCached.expires > Date.now()) {
     return memoryCached.data;
+  }
+
+  const redis = getRedisClient();
+  if (redis) {
+    try {
+      const cached = await failFast(redis.get(`geo:${ip}`));
+      if (cached) {
+        const data = JSON.parse(cached) as GeoData;
+        rememberGeodata(ip, data);
+        return data;
+      }
+    } catch (error) {
+      // debug: the lookup goes on without the cache, and Redis's own health check reports an outage.
+      logger.debug('GEOLOCATION', 'Redis cache read error', { error: (error as Error).message });
+    }
   }
 
   return null;
@@ -141,19 +143,21 @@ async function getCachedGeodata(ip: string): Promise<GeoData | null> {
  * Cache geolocation data
  */
 async function cacheGeodata(ip: string, data: GeoData): Promise<void> {
-  // Try Redis first
+  rememberGeodata(ip, data);
+
   const redis = getRedisClient();
   if (redis) {
     try {
-      await redis.setex(`geo:${ip}`, GEOLOCATION_CACHE_TTL, JSON.stringify(data));
+      await failFast(redis.setex(`geo:${ip}`, GEOLOCATION_CACHE_TTL, JSON.stringify(data)));
     } catch (error) {
       // debug, not warn: the lookup already succeeded and the caller degrades to
       // an uncached read. Warn shipped it to Sentry as an actionable error.
       logger.debug('GEOLOCATION', 'Redis cache write error', { error: (error as Error).message });
     }
   }
+}
 
-  // Also cache in memory as fallback
+function rememberGeodata(ip: string, data: GeoData): void {
   if (memoryCache.size >= MAX_MEMORY_CACHE_SIZE) {
     // Remove oldest entries
     const keysToDelete = Array.from(memoryCache.keys()).slice(0, 100);
