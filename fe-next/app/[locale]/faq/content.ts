@@ -78,7 +78,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: 'How does the Daily Challenge work?',
-        answer: 'Every day at midnight UTC, a new puzzle is generated that all players worldwide can attempt. You get one chance per day to find as many words as possible. Your score is recorded on the daily leaderboard.',
+        answer: 'Every day at midnight UTC, a new set of word puzzles becomes available, the same for everyone. Finish the first two puzzles to clear the day. There are also optional games that you don\'t need to finish. Scores appear on the daily leaderboard.',
       },
       {
         category: 'gameplay',
@@ -180,7 +180,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: 'איך עובד האתגר היומי?',
-        answer: 'כל יום בחצות UTC נוצרת חידה חדשה שכל השחקנים בעולם יכולים לנסות. יש לכם הזדמנות אחת ביום למצוא כמה שיותר מילים. הציון שלכם נרשם בטבלת המובילים היומית.',
+        answer: 'בכל יום בחצות UTC נוסף סט חדש של חידות מילים, זהה לכולם. כדי להשלים את היום צריך לסיים את שתי החידות הראשונות. יש גם משחקים נוספים שאפשר לבחור לשחק בהם, ולא חובה לסיים אותם. התוצאות מופיעות בטבלת המובילים היומית.',
       },
       {
         category: 'gameplay',
@@ -282,7 +282,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: 'Hur fungerar den dagliga utmaningen?',
-        answer: 'Varje dag vid midnatt UTC genereras ett nytt pussel som alla spelare kan försöka lösa. Du har en chans per dag att hitta så många ord som möjligt. Din poäng registreras på den dagliga topplistan.',
+        answer: 'Varje dag vid midnatt UTC kommer en ny uppsättning ordpussel, samma för alla. Avsluta de två första pusslen för att klara dagen. Det finns också valfria spel som du inte behöver avsluta. Poängen visas på den dagliga topplistan.',
       },
       {
         category: 'gameplay',
@@ -384,7 +384,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: 'デイリーチャレンジの仕組みは？',
-        answer: '毎日UTC午前0時に新しいパズルが生成され、世界中のプレイヤーが挑戦できます。1日1回のチャンスでできるだけ多くの単語を見つけてください。スコアはデイリーリーダーボードに記録されます。',
+        answer: '毎日UTC午前0時に、世界中のプレイヤーに共通の新しいワードパズルが追加されます。最初の2つのパズルを終えると、その日のチャレンジは完了です。ほかにも任意のゲームがありますが、完了させるために遊ぶ必要はありません。スコアはデイリーリーダーボードに表示されます。',
       },
       {
         category: 'gameplay',
@@ -486,7 +486,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: '¿Cómo funciona el desafío diario?',
-        answer: 'Cada día a medianoche UTC se genera un nuevo rompecabezas que todos los jugadores del mundo pueden intentar. Tienes una oportunidad por día para encontrar tantas palabras como sea posible. Tu puntuación se registra en la tabla de clasificación diaria.',
+        answer: 'Cada día a medianoche UTC hay un nuevo conjunto de puzzles de palabras, el mismo para todos. Termina los dos primeros puzzles para completar el día. También hay juegos opcionales que no necesitas terminar. Las puntuaciones aparecen en la clasificación diaria.',
       },
       {
         category: 'gameplay',
@@ -588,7 +588,7 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'gameplay',
         question: 'Как работает ежедневное испытание?',
-        answer: 'Каждый день в полночь по UTC создается новая головоломка, в которой все игроки мира могут попытаться участвовать. У вас есть один шанс в день найти как можно больше слов. Ваш результат записывается в ежедневную таблицу лидеров.',
+        answer: 'Каждый день в полночь по UTC появляется новый набор словесных головоломок, одинаковый для всех. Завершите первые две головоломки, чтобы пройти день. Есть и дополнительные игры: проходить их не обязательно. Результаты отображаются в ежедневной таблице лидеров.',
       },
       {
         category: 'gameplay',

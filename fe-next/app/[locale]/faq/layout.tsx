@@ -4,12 +4,6 @@ import { jsonLdGraph } from '@/lib/seo/jsonLdGraph';
 
 type Locale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
 
-// FAQ keys used in the schema — maps to faq.q.* and faq.a.* translation keys
-const FAQ_KEYS = [
-  'whatIs', 'createAccount', 'isFree', 'scoring', 'gameModes',
-  'dailyChallenge', 'multipleLanguages', 'devices', 'internet',
-] as const;
-
 // Safe: all JSON-LD content is from translation files, not user input
 function buildFAQSchemas(localePath: string, faqT: Record<string, any>): string {
   const breadcrumbSchema = {
@@ -31,20 +25,6 @@ function buildFAQSchemas(localePath: string, faqT: Record<string, any>): string 
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `https://www.lexiclash.live${localePath}/faq#faqpage`,
-    mainEntity: FAQ_KEYS.map((key) => ({
-      '@type': 'Question',
-      name: faqT?.q?.[key] || key,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faqT?.a?.[key] || '',
-      },
-    })).filter((q) => q.name && q.acceptedAnswer.text),
-  };
-
   const webPageSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -61,7 +41,7 @@ function buildFAQSchemas(localePath: string, faqT: Record<string, any>): string 
     },
   };
 
-  return JSON.stringify(jsonLdGraph([breadcrumbSchema, faqSchema, webPageSchema]));
+  return JSON.stringify(jsonLdGraph([breadcrumbSchema, webPageSchema]));
 }
 
 interface FAQLayoutProps {

@@ -19,7 +19,7 @@ function buildFaqJsonLd(locale: string): string {
     '@id': `${url}#faq`,
     inLanguage: locale,
     url,
-    mainEntity: data.items.map((item) => ({
+    mainEntity: [...data.items, ...(faqSeoContent[locale] ?? faqSeoContent.en).faq].map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -122,19 +122,9 @@ const faqSeoContent: Record<string, {
     ],
     faq: [
       {
-        question: 'What is LexiClash?',
-        answer:
-          'LexiClash is a free, real-time multiplayer word game. Find words on a letter grid, compete against friends or strangers, and climb the leaderboard. Available in 6 languages with multiple game modes.',
-      },
-      {
         question: 'How do I start a multiplayer game?',
         answer:
           'Click "Create Room" from the main menu, choose your game mode and settings, then share the room code with friends. They enter the code to join. You can also join random public rooms.',
-      },
-      {
-        question: 'Is LexiClash free to play?',
-        answer:
-          'Yes — LexiClash is completely free. All game modes, daily challenges, and multiplayer features are available without payment or ads blocking gameplay.',
       },
     ],
   },
@@ -148,10 +138,6 @@ const faqSeoContent: Record<string, {
       'יצירת חדרי מרובי משתתפים והצטרפות אליהם',
     ],
     faq: [
-      {
-        question: 'מה זה LexiClash?',
-        answer: 'LexiClash הוא משחק מילים מרובה משתתפים חינמי בזמן אמת. מצאו מילים על לוח אותיות, התחרו מול חברים וטפסו בטבלת המובילים.',
-      },
     ],
   },
   sv: {
@@ -164,10 +150,6 @@ const faqSeoContent: Record<string, {
       'Multiplayer-rumsskapande och värdkontroller',
     ],
     faq: [
-      {
-        question: 'Vad är LexiClash?',
-        answer: 'LexiClash är ett gratis multiplayer-ordspel i realtid. Hitta ord på ett bokstavsrutnät, tävla mot vänner och klättra på topplistan.',
-      },
     ],
   },
   ja: {
@@ -180,10 +162,6 @@ const faqSeoContent: Record<string, {
       'マルチプレイヤールームの作成と参加方法',
     ],
     faq: [
-      {
-        question: 'LexiClashとは？',
-        answer: 'LexiClashは無料のリアルタイムマルチプレイヤーワードゲームです。レターグリッドで単語を見つけ、友達と競い、リーダーボードを上がりましょう。',
-      },
     ],
   },
   es: {
@@ -197,14 +175,6 @@ const faqSeoContent: Record<string, {
       'Desglose del sistema de puntuación — longitud de palabras, combos y multiplicadores',
     ],
     faq: [
-      {
-        question: '¿Qué es LexiClash?',
-        answer: 'LexiClash es un juego de palabras multijugador gratuito en tiempo real. Encuentra palabras en una cuadrícula de letras, compite contra amigos y sube en la tabla de clasificación.',
-      },
-      {
-        question: '¿Es LexiClash gratis?',
-        answer: 'Sí — LexiClash es completamente gratis. Todos los modos de juego, desafíos diarios y funciones multijugador están disponibles sin pago.',
-      },
     ],
   },
   ru: {
@@ -220,19 +190,9 @@ const faqSeoContent: Record<string, {
     ],
     faq: [
       {
-        question: 'Что такое LexiClash?',
-        answer:
-          'LexiClash — это бесплатная многопользовательская игра в слова в реальном времени. Составляйте слова из букв на поле, соревнуйтесь с друзьями или соперниками и поднимайтесь в таблице лидеров. Доступна на 6 языках с несколькими режимами.',
-      },
-      {
         question: 'Как начать игру с другими?',
         answer:
           'Нажмите «Создать комнату» в главном меню, выберите режим и настройки, затем поделитесь кодом комнаты с друзьями — они вводят код, чтобы присоединиться. Можно также зайти в случайную открытую комнату.',
-      },
-      {
-        question: 'LexiClash бесплатный?',
-        answer:
-          'Да — LexiClash полностью бесплатный. Все режимы, ежедневные испытания и многопользовательские функции доступны без оплаты и без рекламы, мешающей игре.',
       },
     ],
   },
