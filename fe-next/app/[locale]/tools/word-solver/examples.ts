@@ -114,8 +114,8 @@ export const SOLVER_EXAMPLES: Record<Locale, SolverExamples> = {
     countSuffix: ' ord',
     listSeparator: ', ',
     rows: [
-      { letters: 'bokstäver', total: 297, picks: ['beskärt', 'osäkert', 'vätskor'], note: 'Nio bokstäver ger många långa ord.' },
-      { letters: 'stjärna', total: 114, picks: ['tjänar', 'tränas', 'nästa'], note: 'Sju bokstäver räcker till över hundra ord.' },
+      { letters: 'bokstäver', total: 297, picks: ['beskärt', 'osäkert', 'vätskor'], note: 'De nio bokstäverna i ”bokstäver” ger många långa ord.' },
+      { letters: 'stjärna', total: 114, picks: ['tjänar', 'tränas', 'nästa'], note: 'De sju bokstäverna i ”stjärna” räcker till över hundra ord.' },
       { letters: 'sommar', total: 39, picks: ['morsa', 'arom', 'mars'], note: 'Dubbla bokstäver räknas var för sig.' },
       { letters: 'kärlek', total: 27, picks: ['läker', 'kälke', 'relä'], note: 'Å, ä och ö är egna bokstäver, inte a och o.' },
       { letters: 'kärl?k', total: 172, picks: ['kälkar', 'lärka', 'kläck'], note: 'Frågetecknet är en blank bricka som kan bli vilken bokstav som helst.' },

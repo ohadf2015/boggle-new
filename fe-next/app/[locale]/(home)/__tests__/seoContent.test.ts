@@ -46,3 +46,7 @@ describe('homepage seoContent.faq', () => {
     }
   });
 });
+
+it('the Hebrew homepage answers the search "משחקי מילים למבוגרים"', () => {
+  expect(seoContent.he.faq.some((item) => item.question.includes('משחקי מילים למבוגרים'))).toBe(true);
+});
