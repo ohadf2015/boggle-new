@@ -53,7 +53,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'Is LexiClash free to play?',
         answer:
-          'Yes — LexiClash is completely free with no download or account required. Open it in your browser and start playing immediately. Every game mode is free to play. Ads are optional: you watch one only when you want a bonus, like extra moves to keep a Blast run going.',
+          'Yes — LexiClash is completely free with no download or account required. Open it in your browser and start playing immediately. Every game mode is free to play. Outside of class, you may see an ad between games, a banner in the mobile app, or a video you choose to watch for a reward. Teacher, student and classroom pages have no ads, and neither do games played with a class.',
       },
       {
         question: 'How is LexiClash different from Boggle, Scrabble, or Wordle?',
@@ -81,9 +81,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'Word Hunt is a daily word-search puzzle: you have 10 attempts to find the hidden word on the board. All players worldwide get the same board at midnight UTC. Share your result with friends. Play free on LexiClash — no download, no signup.',
       },
       {
-        question: 'What are the best free online word games in 2026?',
+        question: 'Which word games can I play on LexiClash?',
         answer:
-          'LexiClash has five free word games playable in any browser with no download or signup: Classic (real-time Boggle for 2–50 players), Daily Word Wheel (a shared daily puzzle), Word Hunt (a daily word-search challenge), Word Forge (a speed word-building mode), and Blast (a tile-clearing sprint). Six languages, no account required.',
+          'LexiClash has free word games you can play in your browser without downloading anything or signing up. They include Classic (real-time word battles for 2–50 players), Word Wheel, Word Hunt, Word Bridge, Blast Mode, and Adventure. The All games section on this page lists every current game.',
       },
     ],
   },
@@ -112,7 +112,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'LexiClash бесплатный?',
         answer:
-          'Да — LexiClash полностью бесплатный, без скачивания и без регистрации. Откройте его в браузере и сразу начинайте играть. Все режимы бесплатны. Реклама по желанию: её смотрят, только если хотят бонус, например лишние ходы, чтобы продолжить забег в Blast.',
+          'Да — LexiClash полностью бесплатный, без скачивания и без регистрации. Откройте его в браузере и сразу начинайте играть. Все режимы бесплатны. Вне уроков реклама может появиться между играми, баннером в мобильном приложении или в виде ролика, который вы сами решаете посмотреть за награду. На страницах для учителей, учеников и классов рекламы нет, в играх с классом тоже.',
       },
       {
         question: 'Чем LexiClash отличается от «Балды», «Эрудита» или Wordle?',
@@ -140,9 +140,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'Word Hunt — ежедневный паззл поиска слов: у тебя есть 10 попыток найти скрытое слово на доске. Все игроки мира получают одну и ту же доску в полночь UTC. Делись результатом с друзьями. Играй бесплатно в LexiClash — без скачивания и регистрации.',
       },
       {
-        question: 'Какие лучшие бесплатные словесные игры онлайн в 2026?',
+        question: 'В какие словесные игры можно играть в LexiClash?',
         answer:
-          'LexiClash предлагает пять бесплатных словесных игр, которые можно играть в любом браузере без скачивания: Classic (Boggle в реальном времени для 2–50 игроков), Daily Word Wheel (ежедневный общий паззл), Word Hunt (ежедневный поиск слов), Word Forge (быстрое составление слов) и Blast (спринт по очистке плиток). Без регистрации, на шести языках включая русский.',
+          'В LexiClash есть бесплатные словесные игры в браузере, без скачивания и регистрации. Среди них Классика (словесные битвы в реальном времени для 2–50 игроков), Словесное колесо, Охота за словами, Цепь слов, Режим взрыва и Приключение. Полный список текущих игр находится в разделе «Все игры» на этой странице.',
       },
     ],
   },
@@ -171,7 +171,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'האם LexiClash חינמי לשחק?',
         answer:
-          'כן — LexiClash חינמי לגמרי, בלי הורדה ובלי צורך בחשבון. פותחים בדפדפן ומתחילים לשחק מיד. כל מצבי המשחק חינמיים. פרסומות הן לבחירתכם: צופים בהן רק כשרוצים בונוס, למשל עוד מהלכים כדי להמשיך ריצה ב-Blast.',
+          'כן — LexiClash חינמי לגמרי, בלי הורדה ובלי צורך בחשבון. פותחים בדפדפן ומתחילים לשחק מיד. כל מצבי המשחק חינמיים. מחוץ לכיתה אפשר להיתקל בפרסומת בין משחקים, בבאנר באפליקציה לנייד או בסרטון שבוחרים לראות כדי לקבל פרס. בדפים של מורים, תלמידים וכיתות אין פרסומות, וגם לא במשחקים עם הכיתה.',
       },
       {
         question: 'במה LexiClash שונה מבוגל, סקרבל או וורדל?',
@@ -199,9 +199,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'Word Hunt הוא פאזל חיפוש מילים יומי: יש לכם 10 ניסיונות למצוא את המילה המוסתרת בלוח. כל העולם מקבל את אותו הלוח בחצות UTC. שתפו את התוצאה עם חברים. שחקו חינם בלקסיקלאש — ללא הורדה, ללא הרשמה.',
       },
       {
-        question: 'מה הם משחקי המילים הטובים ביותר אונליין ב-2026?',
+        question: 'אילו משחקי מילים אפשר לשחק ב-LexiClash?',
         answer:
-          'לקסיקלאש מציע חמישה משחקי מילים חינמיים שניתן לשחק בכל דפדפן ללא הורדה: קלאסיק (בוגל בזמן אמת ל-2–50 שחקנים), גלגל המילה היומית (פאזל יומי משותף), Word Hunt (חיפוש מילים יומי), Word Forge (בניית מילים בלחץ זמן), ו-Blast (ספרינט ניקוי קוביות). ללא הרשמה, בשש שפות כולל עברית.',
+          'ב-LexiClash יש משחקי מילים חינמיים שאפשר לשחק בהם בדפדפן, בלי הורדה ובלי הרשמה. בין השאר יש משחק קלאסי (קרבות מילים בזמן אמת ל-2–50 שחקנים), גלגל מילים, ציד מילים, ראש זנב, מצב פיצוץ והרפתקה. הרשימה המלאה נמצאת בחלק "כל המשחקים" בדף הזה.',
       },
     ],
   },
@@ -226,7 +226,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'Är LexiClash gratis?',
         answer:
-          'Ja — LexiClash är helt gratis utan nedladdning eller konto. Öppna i webbläsaren och börja spela direkt.',
+          'Ja — LexiClash är helt gratis utan nedladdning eller konto. Öppna i webbläsaren och börja spela direkt. Utanför klassrummet kan du få se en annons mellan spel, en banner i mobilappen eller en video som du själv väljer att titta på för att få en belöning. Sidorna för lärare, elever och klasser är helt reklamfria, och det är även spel med klassen.',
       },
       {
         question: 'Vad är Dagligt Ordhjul?',
@@ -239,9 +239,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'Ordjakt är ett dagligt ordpussel: du har 10 försök att hitta det dolda ordet på brädet. Alla spelare världen över får samma bräde vid midnatt UTC. Dela ditt resultat med vänner. Spela gratis på LexiClash — ingen nedladdning, ingen registrering.',
       },
       {
-        question: 'Vilka är de bästa gratis ordspelen online 2026?',
+        question: 'Vilka ordspel kan jag spela på LexiClash?',
         answer:
-          'LexiClash erbjuder fem gratis ordspel som spelas direkt i webbläsaren utan nedladdning: Klassisk (som Boggle, fast i realtid för 2–50 spelare), Dagligt Ordhjul (ett dagligt delat ordpussel), Ordjakt (gissa dagens dolda ord), Ordsmedjan (snabbt ordbyggarläge) och Blast-läge (sprint där brickorna rensas). Inget konto krävs, tillgängligt på sex språk inklusive svenska.',
+          'LexiClash har gratis ordspel som du spelar i webbläsaren utan att ladda ner något eller registrera dig. Bland dem finns Klassiskt (ordstrider i realtid för 2–50 spelare), Ordhjulet, Ordjakt, Ordkedja, Blast-läge och Äventyr. Avsnittet Alla spel på den här sidan visar alla aktuella spel.',
       },
     ],
   },
@@ -266,7 +266,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'LexiClashは無料ですか？',
         answer:
-          'はい — LexiClashはダウンロード不要、アカウント不要で完全無料です。ブラウザを開いてすぐにプレイを開始できます。',
+          'はい — LexiClashはダウンロード不要、アカウント不要で完全無料です。ブラウザを開いてすぐにプレイを開始できます。授業以外では、ゲームとゲームの間の広告やモバイルアプリのバナーが表示されることがあります。報酬をもらうために、自分で選んで動画広告を見ることもできます。先生・生徒・クラス用のページと、クラスで遊ぶゲームには広告が出ません。',
       },
       {
         question: 'デイリーワードホイールとは？',
@@ -279,9 +279,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'ワードハントは毎日のワードサーチパズルです。10回の試行で隠された単語を見つけます。全プレイヤーが世界中でUTC午前0時に同じボードを受け取ります。結果を友達とシェアできます。LexiClashで無料でプレイ — ダウンロード・登録不要。',
       },
       {
-        question: '2026年のおすすめ無料オンラインワードゲームは？',
+        question: 'LexiClashではどんなワードゲームで遊べますか？',
         answer:
-          'LexiClashはダウンロード・登録不要でブラウザから無料プレイできる5つのワードゲームを提供しています。Classic（2〜50人リアルタイムBoggle）、デイリーワードホイール（毎日更新の共有パズル）、ワードハント（毎日の単語探し）、ワードフォージ（制限時間内の単語構築）、Blast（タイルクリアスプリント）。日本語を含む6言語対応。',
+          'LexiClashには、ダウンロードや登録なしでブラウザから遊べる無料のワードゲームがあります。クラシック（2〜50人で遊べるリアルタイムの単語バトル）、ワードホイール、ワードハント、ワードチェーン、ブラストモード、アドベンチャーなどがあります。現在遊べるすべてのゲームは、このページの「すべてのゲーム」に載っています。',
       },
     ],
   },
@@ -311,7 +311,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: '¿Es gratis LexiClash?',
         answer:
-          'Sí — LexiClash es completamente gratis sin descarga ni cuenta. Abre el navegador y empieza a jugar al instante.',
+          'Sí — LexiClash es completamente gratis sin descarga ni cuenta. Abre el navegador y empieza a jugar al instante. Fuera de clase, puede salirte un anuncio entre partidas, un banner en la app móvil o un vídeo que tú eliges ver a cambio de una recompensa. Las páginas de profesores, alumnos y clases no llevan anuncios, y las partidas con la clase tampoco.',
       },
       {
         question: '¿Qué es la Rueda de Palabras diaria?',
@@ -324,9 +324,9 @@ export const seoContent: Record<string, HomepageSeoContent> = {
           'Caza de palabras es un puzzle diario: tienes 10 intentos para encontrar la palabra oculta en el tablero. Todos los jugadores del mundo reciben el mismo tablero a medianoche UTC. Comparte tu resultado con amigos. Juega gratis en LexiClash — sin descargas, sin registro.',
       },
       {
-        question: '¿Cuáles son los mejores juegos de palabras gratuitos en línea en 2026?',
+        question: '¿A qué juegos de palabras puedo jugar en LexiClash?',
         answer:
-          'LexiClash ofrece cinco juegos de palabras gratuitos que se juegan en el navegador sin descargas: Clásico (como el Boggle, pero en tiempo real y para 2 a 50 jugadores), la Rueda de Palabras diaria (un puzzle compartido), Caza de palabras (adivina la palabra oculta del día), Forja de Palabras (construcción rápida de palabras) y Blast (sprint de limpieza de fichas). Sin registro, en seis idiomas incluyendo español.',
+          'LexiClash tiene juegos de palabras gratis a los que puedes jugar en el navegador, sin descargas ni registro. Entre ellos están Clásico (batallas de palabras en tiempo real para 2 a 50 jugadores), Rueda de palabras, Caza de palabras, Cadena de Palabras, Modo Blast y Aventura. La sección «Todos los juegos» de esta página muestra todos los juegos actuales.',
       },
     ],
   },

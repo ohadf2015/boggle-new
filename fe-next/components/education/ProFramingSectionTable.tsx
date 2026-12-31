@@ -35,7 +35,7 @@ export function ProFramingSectionTable({ rows }: { rows: readonly PlanTableRow[]
   return (
     <div className="w-full overflow-x-auto">
       <table data-testid="plan-table" className="w-full min-w-[18rem] table-fixed border-collapse text-sm">
-        <caption className="sr-only">{t('teacher.subscription.matrix.title', 'Compare plans')}</caption>
+        <caption className="pb-3 text-start font-neo-display text-lg font-black text-edu-ink">{t('education.landing.pro.tableTitle', 'Teacher Pro features')}</caption>
         <colgroup>
           <col />
           <col className="w-28 sm:w-36" />

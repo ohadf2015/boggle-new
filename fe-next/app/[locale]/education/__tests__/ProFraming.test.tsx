@@ -61,6 +61,8 @@ describe('ProFramingSection', () => {
       expect(cells[0].textContent).not.toBe(String(oldCap));
     }
     expect(within(screen.getByTestId('plan-table')).queryByText('$0')).toBeNull();
+    const table = screen.getByRole('table', { name: en.education.landing.pro.tableTitle });
+    expect(table.querySelector('caption')?.textContent).toBe('Teacher Pro features');
   });
 
   it('Pro lifts the class roster cap, while the live game cap note stays on the page', () => {
