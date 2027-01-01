@@ -166,6 +166,8 @@ export async function endGame(io: Server, gameCode: string): Promise<void> {
           if (wordsForPlayer.length > 0) {
             const playerSocket = getSocketById(io, socketId);
             if (playerSocket) {
+              // Kept on the socket: the room may be dealing its next round when the vote comes in.
+              if (playerSocket.data) playerSocket.data.feedbackWords = wordsForPlayer.map((w) => w.word);
               safeEmit(playerSocket, 'showWordFeedback', {
                 word: wordsForPlayer[0].word,
                 submittedBy: wordsForPlayer[0].submittedBy,
