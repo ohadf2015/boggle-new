@@ -180,7 +180,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     const { practiceSeat } = identity;
 
     // Block kicked players from re-joining
-    if (isKicked(game, { username, authUserId: verifiedUserId, guestTokenHash })) {
+    if (isKicked(game, { username, authUserId: verifiedUserId, guestTokenHash, seatKeyHash })) {
       emitError(socket, ErrorCodes.PLAYER_KICKED, { message: 'You have been kicked from this room' });
       return;
     }

@@ -331,23 +331,13 @@ export function updateUserSocketId(
   restartAwayClock(game.users[username]);
   game.users[username].joinedAt ??= Date.now(); // ownsSeat: a bare name reclaims an older seat only once
 
-  // Update auth context if provided (for reconnection with new auth state)
-  // IMPORTANT: Only overwrite if the new value is truthy (not null/undefined)
-  // This preserves the existing auth context when reconnecting without auth data
+  const seat = game.users[username];
   if (authContext) {
-    // Only update authUserId if the new value is truthy (a real user ID)
-    // This prevents clearing an existing authUserId when reconnecting without auth data
-    if (authContext.authUserId) {
-      game.users[username].authUserId = authContext.authUserId;
-    }
-    // Only update guestTokenHash if the new value is truthy
-    if (authContext.guestTokenHash) {
-      game.users[username].guestTokenHash = authContext.guestTokenHash;
-    }
+    // Coming back only fills in what is missing: votes, kicks and results follow these two.
+    if (!seat.authUserId && authContext.authUserId) seat.authUserId = authContext.authUserId;
+    if (!seat.guestTokenHash && authContext.guestTokenHash) seat.guestTokenHash = authContext.guestTokenHash;
     // A seat taken without a key never gets one: whoever came back for its hash could otherwise keep the owner out.
-    if (authContext.seatKeyHash && game.users[username].seatKeyHash === undefined) {
-      game.users[username].seatKeyHash = authContext.seatKeyHash;
-    }
+    if (authContext.seatKeyHash && seat.seatKeyHash === undefined) seat.seatKeyHash = authContext.seatKeyHash;
   }
 
   // Set up new mappings
@@ -356,13 +346,12 @@ export function updateUserSocketId(
   usernameToSocket.set(`${gameCode}:${username}`, newSocketId);
 
   // Update auth user connection tracking
-  const authUserId = authContext?.authUserId || game.users[username]?.authUserId;
-  if (authUserId) {
-    setAuthUserConnection(authUserId, {
+  if (seat.authUserId) {
+    setAuthUserConnection(seat.authUserId, {
       gameCode,
       socketId: newSocketId,
       username,
-      isHost: game.users[username]?.isHost || false
+      isHost: seat.isHost || false
     });
   }
 

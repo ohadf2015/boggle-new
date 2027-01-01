@@ -4,13 +4,14 @@ import { lockSeatsOf } from './classroomLobbyLock.js';
 interface SeatIdentity {
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
 }
 
 interface KickIdentity extends SeatIdentity {
   username: string;
 }
 
-const seatKeys = (who: SeatIdentity) => lockSeatsOf([{ authUserId: who.authUserId }, { guestTokenHash: who.guestTokenHash }]);
+const seatKeys = (who: SeatIdentity) => lockSeatsOf([{ authUserId: who.authUserId }, { guestTokenHash: who.guestTokenHash }, { seatKeyHash: who.seatKeyHash }]);
 
 /** The account and guest seat sit in the same persisted set as the name; older rooms hold names only. */
 export function rememberKick(game: GameState, who: KickIdentity): void {

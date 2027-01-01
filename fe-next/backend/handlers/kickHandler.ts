@@ -81,7 +81,7 @@ function executeKick(
 
   // An AFK kick is housekeeping, not a ban: a backgrounded phone must be able to rejoin.
   if (reason === 'host') {
-    rememberKick(game, { username: targetUsername, authUserId: targetAuthUserId, guestTokenHash: target?.guestTokenHash });
+    rememberKick(game, { username: targetUsername, authUserId: targetAuthUserId, guestTokenHash: target?.guestTokenHash, seatKeyHash: target?.seatKeyHash });
   }
 
   // A host kick un-joins the student. The classroom roster outlives socket

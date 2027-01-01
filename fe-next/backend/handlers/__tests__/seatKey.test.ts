@@ -152,6 +152,70 @@ describe('a guest seat and its key', () => {
     await expect(open('again').join(ROOM, 'Ben', { ...ana, seatKey: 'c3'.repeat(32) })).rejects.toThrow(/KICKED/);
   });
 
+  describe('who a seat belongs to', () => {
+    const renewed = { ...ana, guestTokenHash: sha('ana-renewed') };
+
+    it('stays the same when its own page joins again with another guest id', async () => {
+      const owner = open('host');
+      await owner.join(ROOM, 'Host', host);
+      const tab = open('ana');
+      await tab.join(ROOM, 'Ana', ana);
+      await tab.join(ROOM, 'Ana', renewed);
+      expect(room().users.Ana).toMatchObject({ socketId: 'ana', guestTokenHash: ana.guestTokenHash });
+      await owner.send('kickPlayer', { targetUsername: 'Ana' });
+      await expect(open('again').join(ROOM, 'Ben', ana)).rejects.toThrow(/KICKED/);
+    });
+
+    it('stays the same when a guest with a renewed id comes back with the key, every time', async () => {
+      await play();
+      for (const id of ['back-1', 'back-2']) {
+        const tab = open(id);
+        await tab.join(ROOM, 'Ana', renewed);
+        expect(seatOf(id)).toBe('Ana');
+        expect(room().users.Ana.guestTokenHash).toBe(ana.guestTokenHash);
+        tab.close();
+      }
+      expect(room().playerScores.Ana).toBe(42);
+    });
+
+    it('a removed guest with a renewed id stays out', async () => {
+      const owner = open('host');
+      await owner.join(ROOM, 'Host', host);
+      const tab = open('ana');
+      await tab.join(ROOM, 'Ana', ana);
+      await tab.join(ROOM, 'Ana', renewed);
+      await owner.send('kickPlayer', { targetUsername: 'Ana' });
+      await expect(open('again').join(ROOM, 'Ben', renewed)).rejects.toThrow(/KICKED/);
+    });
+
+    it.each(['ana', 'back'])('becomes the account of a guest who signs in during the game (page %s)', async (id) => {
+      const tab = open('ana');
+      await tab.join(ROOM, 'Ana', ana);
+      if (id !== 'ana') tab.close();
+      await (id === 'ana' ? tab : open(id)).join(ROOM, 'Ana', { ...ana, account: 'account-1' });
+      expect(room().users.Ana).toMatchObject({ socketId: id, authUserId: 'account-1', guestTokenHash: ana.guestTokenHash });
+      expect(gsm.getAuthUserConnection('account-1')).toMatchObject({ username: 'Ana', socketId: id });
+    });
+
+    it('stays with its account when somebody else signs in on the same page', async () => {
+      const tab = open('ana');
+      await tab.join(ROOM, 'Ana', { ...ana, account: 'account-1' });
+      await tab.join(ROOM, 'Ana', { ...ana, account: 'account-2' });
+      expect(room().users.Ana.authUserId).toBe('account-1');
+      expect(gsm.getAuthUserConnection('account-1')).toMatchObject({ username: 'Ana' });
+      expect(gsm.getAuthUserConnection('account-2')).toBeFalsy();
+    });
+
+    it('stays with its account when another account brings the key from another page', async () => {
+      const tab = open('ana');
+      await tab.join(ROOM, 'Ana', { ...ana, account: 'account-1' });
+      tab.close();
+      await open('other').join(ROOM, 'Ana', { ...ana, account: 'account-2' });
+      expect(room().users.Ana).toMatchObject({ socketId: 'ana', authUserId: 'account-1' });
+      expect(seatOf('other')).toBe('Ana 2');
+    });
+  });
+
   it("a teacher's practice seat goes back to them from another device, and a guest's only for its key", async () => {
     await play();
     const practise = (verifiedUserId: string | undefined, proof: typeof ana) => resolveJoinIdentity(
