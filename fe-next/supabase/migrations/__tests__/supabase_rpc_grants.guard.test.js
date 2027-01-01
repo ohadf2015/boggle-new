@@ -112,7 +112,7 @@ describe('every public table gets RLS', () => {
     const missing = [];
     for (const f of files) {
       const body = fs.readFileSync(path.join(dir, f), 'utf8');
-      for (const m of body.matchAll(/create table (?:if not exists )?(?:public\.)?"?(\w+)"?/gi)) {
+      for (const m of body.matchAll(/create table (?:if not exists )?(?:public\.)?"?((?:\w+\.)?\w+)"?/gi)) {
         const rls = new RegExp(`alter table (?:if exists )?(?:public\\.)?"?${m[1]}"? enable row level security`, 'i');
         if (!rls.test(body)) missing.push(`${f}: ${m[1]}`);
       }
