@@ -24,6 +24,7 @@ import {
   isComboMilestone,
   COIN_COSTS,
   COIN_REWARDS,
+  DAILY_AD_LIMIT_ERROR,
   DAILY_COIN_LIMIT_ERROR,
 } from '@/utils/coinManager';
 import { emitCoinEarned, emitCoinSpent } from '@/utils/coinEarnedFx';
@@ -54,6 +55,8 @@ export interface CoinRewardResult {
   newBalance: number;
   /** The day's coins are used up, so `awarded` is 0. */
   limitReached?: boolean;
+  /** False when doubling these coins with an ad would no longer pay today. */
+  canDouble?: boolean;
 }
 
 /** What a claim really added to the balance. */
@@ -61,6 +64,7 @@ export interface CoinCredit {
   granted: number;
   limitReached: boolean;
   newBalance: number;
+  canDouble?: boolean;
 }
 
 interface CoinContextValue {
@@ -236,7 +240,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
         await refreshProfile();
         const { data: freshProfile } = await getProfile(user.id);
         fireCoinEarnedFx();
-        return { granted: amount, limitReached: false, newBalance: freshProfile?.total_coins ?? result.newBalance ?? (coins + amount) };
+        return { granted: amount, limitReached: false, newBalance: freshProfile?.total_coins ?? result.newBalance ?? (coins + amount), canDouble: result.canDouble };
       } else if (result.error === DAILY_COIN_LIMIT_ERROR) {
         return { granted: 0, limitReached: true, newBalance: coins };
       } else {
@@ -442,6 +446,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
         breakdown: reward.breakdown,
         newBalance: credit.newBalance,
         limitReached: credit.limitReached,
+        canDouble: credit.canDouble,
       };
     } catch (error) {
       console.error('[CoinContext] Failed to award game coins:', error);
@@ -503,11 +508,12 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     if (isAuthenticated && user) {
       const { syncCoinsToDatabase, getProfile } = await loadCoinSupabase();
       const result = await syncCoinsToDatabase(user.id, amount, 'Watched Ad', metadata);
+      if (result.error === DAILY_AD_LIMIT_ERROR) {
+        return { awarded: 0, breakdown: { base: 0 }, newBalance: coins, limitReached: true };
+      }
       if (!result.success) {
         console.error('[CoinContext] Failed to award ad coins:', result.error);
-        toast.error(result.error === 'Daily ad limit reached'
-          ? 'Daily ad limit reached'
-          : 'Failed to grant ad reward');
+        toast.error('Failed to grant ad reward');
         return null;
       }
       await refreshProfile();

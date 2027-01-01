@@ -10,7 +10,7 @@ import { isNative } from '@/utils/platform';
 import { nativeOAuthNext, rememberAuthOrigin } from '@/lib/navigation/authReturnPath';
 import { latchOAuthProvider } from '@/lib/auth/oauthProviderLatch';
 import { rememberSignInEmail } from '@/lib/auth/emailLinkMemory';
-import { DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
+import { DAILY_AD_LIMIT_ERROR, DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -437,6 +437,8 @@ export interface CoinSyncResult {
   success: boolean;
   newBalance?: number;
   error?: string;
+  /** False when doubling these coins with an ad would no longer pay today. */
+  canDouble?: boolean;
 }
 
 /**
@@ -462,7 +464,7 @@ export async function syncCoinsToDatabase(
     const data = await res.json();
     if (!res.ok || !data.success) {
       // Limits are policy-driven, not bugs — don't ship them to Sentry.
-      if (data.error === 'TOO_MANY_REQUESTS' || res.status === 429 || data.error === DAILY_COIN_LIMIT_ERROR) {
+      if (data.error === 'TOO_MANY_REQUESTS' || res.status === 429 || data.error === DAILY_COIN_LIMIT_ERROR || data.error === DAILY_AD_LIMIT_ERROR) {
         logger.debug('Coin sync limited:', data.error);
       } else {
         logger.error('Coin sync API error:', data.error);
@@ -470,7 +472,7 @@ export async function syncCoinsToDatabase(
       return { success: false, error: data.error || 'Failed to sync coins' };
     }
 
-    return { success: true, newBalance: data.newBalance };
+    return { success: true, newBalance: data.newBalance, canDouble: data.canDouble };
   } catch (err) {
     const error = err instanceof Error ? err.message : 'Unknown error';
     logger.error('Coin sync error:', error);

@@ -390,7 +390,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
               <div className="space-y-4">
                 {ctaBlock}
                 {/* Endowment/anchoring: double the exact amount they just earned */}
-                {isAuthenticated && coinReward?.awarded ? (
+                {isAuthenticated && coinReward?.awarded && coinReward.canDouble !== false ? (
                   <DoubleGoldAdButton earnedAmount={coinReward.awarded} surface="sp_results_double" />
                 ) : null}
                 {/* R7 — Rewarded gold top-up */}
@@ -419,7 +419,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
             <RevealIn delay={0.3}>{progressBlock}</RevealIn>
             {/* Streak Ignition (t_89663cfc) — the return hook, right after the next-game choice */}
             <RevealIn delay={0.34}>{retentionBlock}</RevealIn>
-            {isAuthenticated && coinReward?.awarded ? (
+            {isAuthenticated && coinReward?.awarded && coinReward.canDouble !== false ? (
               <RevealIn delay={0.38}>
                 <DoubleGoldAdButton earnedAmount={coinReward.awarded} surface="sp_results_double" />
               </RevealIn>

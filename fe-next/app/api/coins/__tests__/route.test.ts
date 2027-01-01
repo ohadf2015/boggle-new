@@ -29,7 +29,7 @@ vi.mock('@/lib/posthog', () => ({
   getPostHogServer: vi.fn(() => null),
 }));
 
-const redis = vi.hoisted(() => ({ incrby: vi.fn(), expire: vi.fn() }));
+const redis = vi.hoisted(() => ({ incrby: vi.fn(), expire: vi.fn(), get: vi.fn() }));
 vi.mock('@/backend/redis/connection', () => ({ getSharedRedisClient: () => redis }));
 
 import { GET, POST } from '../route';
@@ -52,6 +52,7 @@ const req = (body?: unknown) =>
 beforeEach(() => {
   vi.clearAllMocks();
   redis.incrby.mockImplementation(async (_key: string, n: number) => n);
+  redis.get.mockResolvedValue(null);
 });
 
 afterEach(() => {
@@ -222,7 +223,7 @@ describe('POST /api/coins', () => {
   );
 
   it('stops paying past the daily ceiling, and pays when the counter is down', async () => {
-    redis.incrby.mockResolvedValueOnce(100).mockResolvedValueOnce(15_001);
+    redis.incrby.mockResolvedValueOnce(100).mockResolvedValueOnce(40_001);
     const over = await post({ amount: 100, reason: 'Daily Challenge' });
     expect(over.res.status).toBe(400);
     expect(over.rpc).not.toHaveBeenCalled();
@@ -241,6 +242,35 @@ describe('POST /api/coins', () => {
     for (let i = 0; i < 30; i++) expect(await claim('Brain Drill')).toBe(200);
     expect(await claim('Brain Drill')).toBe(400);
     expect(await claim('Daily Challenge')).toBe(200);
+  });
+
+  it.each([
+    ['Single Player Game', 500, 25_000],
+    ['Multiplayer Game', 500, 25_000],
+    ['blast_legacy_earn', 500, 25_000],
+    ['Double Gold Ad', 500, 15_000],
+  ])('pays %s up to its own day total', async (reason, amount, perDay) => {
+    redis.incrby.mockResolvedValueOnce(perDay);
+    expect((await post({ amount, reason })).res.status).toBe(200);
+    redis.incrby.mockResolvedValueOnce(perDay + 1);
+    expect((await post({ amount, reason })).res.status).toBe(400);
+  });
+
+  it.each([
+    ['there is room', null, '300', true],
+    ['it fills the day exactly', '14700', '39700', true],
+    ['the doubling total is used up', '14701', '20000', false],
+    ['the day total is used up', '0', '39701', false],
+  ])('says whether doubling a game still pays when %s', async (_name, doubled, total, canDouble) => {
+    redis.get.mockImplementation(async (key: string) => (key.endsWith(':Double Gold Ad') ? doubled : total));
+    const { res } = await post({ amount: 300, reason: 'Single Player Game' });
+    expect((await res.json()).canDouble).toBe(canDouble);
+  });
+
+  it('offers the double when the counter cannot be read', async () => {
+    redis.get.mockRejectedValue(new Error('down'));
+    const { res } = await post({ amount: 300, reason: 'Single Player Game' });
+    expect((await res.json()).canDouble).toBe(true);
   });
 
   it('spends are not limited to known reasons', async () => {

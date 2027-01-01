@@ -20314,6 +20314,7 @@ const sv = {
       "earning": "Tittar...",
       "earned": "+{amount} guld tjänat!",
       "cooldown": "Tillgänglig snart",
+      "dailyLimit": "Inga fler guldannonser i dag. Kom tillbaka i morgon!",
       "blocked": "Annonsblockerare hindrar belöningar. Inaktivera den för lexiclash.live för att tjäna guld."
     },
     "doubleGold": {

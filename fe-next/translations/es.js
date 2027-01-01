@@ -19677,6 +19677,7 @@ const es = {
       "earning": "Viendo...",
       "earned": "+{amount} oro ganado",
       "cooldown": "Disponible pronto",
+      "dailyLimit": "No quedan más anuncios con oro por hoy. ¡Vuelve mañana!",
       "blocked": "Tu bloqueador de anuncios impide las recompensas. Desactívalo en lexiclash.live para ganar oro."
     },
     "doubleGold": {

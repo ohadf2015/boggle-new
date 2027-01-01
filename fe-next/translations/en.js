@@ -18135,6 +18135,7 @@ const en = {
       "earning": "Watching...",
       "earned": "+{amount} gold earned!",
       "cooldown": "Available soon",
+      "dailyLimit": "That's all the gold ads for today. Come back tomorrow!",
       "blocked": "Your ad blocker is blocking rewards. Turn it off for lexiclash.live to earn gold."
     },
     "doubleGold": {

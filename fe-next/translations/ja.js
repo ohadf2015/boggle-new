@@ -19958,6 +19958,7 @@ const ja = {
       "earning": "視聴中...",
       "earned": "+{amount}ゴールド獲得！",
       "cooldown": "まもなく利用可能",
+      "dailyLimit": "今日のゴールド広告はここまでです。また明日どうぞ！",
       "blocked": "広告ブロッカーが報酬を妨げています。lexiclash.liveで無効にしてゴールドを獲得してください。"
     },
     "doubleGold": {

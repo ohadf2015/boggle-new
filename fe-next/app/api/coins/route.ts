@@ -5,7 +5,7 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
 import { DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
-import { claimAllowed, withinDailyCeiling } from '@/lib/economy/clientCoinClaims';
+import { canDoubleToday, claimAllowed, withinDailyCeiling } from '@/lib/economy/clientCoinClaims';
 
 const MAX_COIN_SPEND = 10000;
 
@@ -125,6 +125,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       newBalance: result.new_balance,
+      ...(reason === 'Single Player Game' && { canDouble: await canDoubleToday(user.id, amount) }),
     });
   } catch (err) {
     captureApiError(

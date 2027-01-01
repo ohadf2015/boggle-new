@@ -18,7 +18,7 @@ vi.mock('@/utils/coinEarnedFx', () => ({ emitCoinEarned: earnedFx, emitCoinSpent
 vi.mock('react-hot-toast', () => ({ default: { error: toastError } }));
 
 import { CoinProvider, useCoinContext } from '../CoinContext';
-import { DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
+import { DAILY_AD_LIMIT_ERROR, DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
 
 const wrapper = ({ children }: { children: ReactNode }) => <CoinProvider>{children}</CoinProvider>;
 const game = (sessionId: string) => ({ sessionId, mode: 'singleplayer' as const, score: 300 });
@@ -41,6 +41,20 @@ describe('coins shown after a game', () => {
     const reward = await finish('s1');
     expect(reward).toMatchObject({ awarded: sync.mock.calls[0][1], limitReached: false, newBalance: 540 });
     expect(earnedFx).toHaveBeenCalledTimes(1);
+  });
+
+  it('carry whether doubling them still pays', async () => {
+    sync.mockResolvedValue({ success: true, newBalance: 540, canDouble: false });
+    expect(await finish('s4')).toMatchObject({ canDouble: false });
+  });
+
+  it('are none, without an English error, once the day\'s ads are used up', async () => {
+    sync.mockResolvedValue({ success: false, error: DAILY_AD_LIMIT_ERROR });
+    const { result } = renderHook(() => useCoinContext(), { wrapper });
+    await act(async () => {
+      expect(await result.current.awardWatchedAd('admob')).toMatchObject({ awarded: 0, limitReached: true });
+    });
+    expect(toastError).not.toHaveBeenCalled();
   });
 
   it('are none, without an error, once the day\'s coins are used up', async () => {

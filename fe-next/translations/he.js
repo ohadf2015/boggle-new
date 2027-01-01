@@ -19891,6 +19891,7 @@ const he = {
       "earning": "צופים...",
       "earned": "הרווחתם +{amount} זהב!",
       "cooldown": "זמין בקרוב",
+      "dailyLimit": "נגמרו הפרסומות עם זהב להיום. חזרו מחר!",
       "blocked": "חוסם הפרסומות מונע תגמולים. כבו אותו עבור lexiclash.live כדי להרוויח זהב."
     },
     "doubleGold": {
