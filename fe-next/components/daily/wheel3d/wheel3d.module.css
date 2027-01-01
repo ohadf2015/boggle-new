@@ -1,0 +1,216 @@
+/* The daily Word Wheel as a 3D turntable: a skin over WheelDisc and WordWheelWordLine. Same nodes, same touch areas.
+   Letter sides are stacked hard shadows painted once; everything that moves is translate, scale or opacity.
+   The wheel itself never turns. Units: 1cqw = 1% of the disc inside .orbit, 1cqi = 1% of the wheel column above it. */
+
+.stage { display: contents; --rim0: #a48bff; --rim1: #6242e0; --side0: #5a3fe0; --well: #34307e; }
+.stage[data-heat='2'] { --rim0: #d289e8; --rim1: #9a35c0; --side0: #8a2fb8; --well: #50298a; }
+.stage[data-heat='3'] { --rim0: #ff86cb; --rim1: #d81f8d; --side0: #c4148a; --well: #6a2388; }
+
+/* ---------- the disc: a little smaller than today where height is short, to leave room for the plate's side ---------- */
+
+.orbit.orbit {
+  --cap: 21rem;
+  --ws: min(var(--cap), 100cqi, max(min(100cqb, 176px), calc((100cqb - 176px) / 1.1)));
+  width: var(--ws);
+  height: var(--ws);
+  max-width: none;
+  max-height: none;
+  margin-bottom: calc(var(--ws) * 0.1);
+}
+@media (min-width: 640px) { .orbit.orbit { --cap: 24rem; } }
+@media (min-width: 1024px) { .orbit.orbit { --cap: 31rem; } }
+.orbit.orbit[data-size='large'] { --ws: min(640px, 100cqi, calc((100cqb - 184px) / 1.1)); }
+@media (max-height: 600px) {
+  .orbit.orbit:not([data-size='large']) { --ws: min(var(--cap), 100cqi, max(min(100cqb, 132px), min(calc((100cqb - 124px) / 1.1), 46svh))); }
+}
+
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sideTop { stop-color: var(--side0); }
+.sideDeep { stop-color: #160b48; }
+.rimTop { stop-color: var(--rim0); }
+.rimDeep { stop-color: var(--rim1); }
+.wellTop { stop-color: var(--well); }
+.plate[data-bad] { --rim0: #ff8a98; --rim1: #e0213f; --side0: #a3132c; }
+
+.halo { opacity: 0; fill: var(--lamp); }
+.bulb { opacity: 0; fill: var(--lamp); }
+.lamp { --lamp: #eaff8a; transform-box: fill-box; transform-origin: center; }
+.lamp[data-lamp='2'] { --lamp: #ff8fd0; }
+.lamp[data-lamp='3'] { --lamp: #7df6ff; }
+.lamp:not([data-lamp='0']) .halo { opacity: 0.3; }
+.lamp:not([data-lamp='0']) .bulb { opacity: 1; }
+.lamp[data-fresh] { animation: lampPop 420ms cubic-bezier(0.3, 1.5, 0.5, 1) 860ms backwards; }
+.lamp[data-fresh] .halo,
+.lamp[data-fresh] .bulb { animation: lampLight 160ms linear 860ms backwards; }
+
+/* ---------- a letter: a round button standing on the plate ---------- */
+
+.orbit [data-wheel-letter] {
+  --h: 4.5cqw;
+  --s0: #e0a93f;
+  --s1: #7a4a14;
+  --glow: 0 0 0 0 transparent;
+  --stack:
+    inset 0 0.9cqw 0 rgb(255 255 255 / 0.95),
+    0 calc(var(--h) * 0.25) 0 -2px var(--s0),
+    0 calc(var(--h) * 0.5) 0 -2px color-mix(in srgb, var(--s0) 75%, var(--s1)),
+    0 calc(var(--h) * 0.75) 0 -2px color-mix(in srgb, var(--s0) 45%, var(--s1)),
+    0 var(--h) 0 -2px color-mix(in srgb, var(--s0) 15%, var(--s1)),
+    0 calc(var(--h) * 0.5) 0 0 #0b0b1e,
+    0 var(--h) 0 0 #0b0b1e,
+    var(--glow),
+    0.6cqw calc(var(--h) + 2.4cqw) 1.6cqw 0 rgb(0 0 0 / 0.5);
+  border-color: #0b0b1e;
+  background: linear-gradient(180deg, #fffdf4 0%, #efe2bd 100%);
+  color: #14132b;
+  box-shadow: var(--stack);
+  transition: translate 180ms cubic-bezier(0.22, 1.6, 0.4, 1);
+}
+.orbit [data-wheel-letter][data-wheel-index='-1'] {
+  --h: 6cqw;
+  --s0: #bfff00;
+  --s1: #4a7a00;
+  background: radial-gradient(circle at 50% 30%, #1c2a5e 0%, #0b1530 75%);
+  color: #bfff00;
+  box-shadow: inset 0 0 0 1.5cqw #bfff00, var(--stack);
+}
+.orbit [data-wheel-letter][data-wheel-gold] {
+  --s0: #ff6b35;
+  --s1: #8a1f00;
+  --glow: 0 0 4cqw 0.8cqw rgb(255 159 28 / 0.6);
+  background: linear-gradient(180deg, #fff6b8 0%, #ff9f1c 100%);
+}
+.orbit [data-wheel-letter][data-tile-skin] { --s0: #5a5296; --s1: #221c4e; }
+
+/* In the word, or under the finger: it rises pink and stays up while the word is checked. */
+.orbit.orbit.orbit [data-wheel-letter]:is([data-wheel-used='true'], [data-wheel-pressed='true']) {
+  --h: 8cqw;
+  --s0: #d0107a;
+  --s1: #5c0036;
+  --glow: 0 0 5cqw 0.6cqw rgb(255 20 147 / 0.55);
+  background: linear-gradient(180deg, #ff8fd0 0%, #ff1493 100%);
+  color: #fff;
+  -webkit-text-stroke: 0.11em #0b0b1e;
+  paint-order: stroke fill;
+  box-shadow: var(--stack);
+  translate: 0 -2cqw;
+  animation: none;
+}
+.orbit.orbit.orbit [data-wheel-letter][data-wheel-index='-1']:is([data-wheel-used='true'], [data-wheel-pressed='true']) { --h: 9cqw; }
+
+/* Accepted: each letter of the word jumps lime, one after another, and lands back as it was. */
+.orbit.orbit.orbit [data-wheel-letter][data-wheel-celebrate='true']:not([data-wheel-used='true'], [data-wheel-pressed='true']) {
+  --h: 7cqw;
+  --s0: #7fc400;
+  --s1: #2f5a00;
+  --glow: 0 0 5cqw 0.6cqw rgb(191 255 0 / 0.5);
+  background: linear-gradient(180deg, #eaff9a 0%, #bfff00 100%);
+  color: #14132b;
+  box-shadow: var(--stack);
+  animation: pegJump 520ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  animation-delay: calc(var(--ww-order, 0) * 45ms);
+}
+
+.orbit[data-enter] [data-wheel-letter] { animation: pegRise 420ms cubic-bezier(0.22, 1.5, 0.4, 1) backwards; }
+.orbit[data-enter] [data-wheel-index='0'] { animation-delay: 60ms; }
+.orbit[data-enter] [data-wheel-index='1'] { animation-delay: 110ms; }
+.orbit[data-enter] [data-wheel-index='2'] { animation-delay: 160ms; }
+.orbit[data-enter] [data-wheel-index='3'] { animation-delay: 210ms; }
+.orbit[data-enter] [data-wheel-index='4'] { animation-delay: 260ms; }
+.orbit[data-enter] [data-wheel-index='5'] { animation-delay: 310ms; }
+
+@keyframes pegRise { from { translate: 0 5cqw; scale: 0.8; opacity: 0; } to { translate: 0 0; scale: 1; opacity: 1; } }
+@keyframes pegJump { 0% { translate: 0 -2cqw; } 42% { translate: 0 -11cqw; } 100% { translate: 0 0; } }
+@keyframes lampPop { from { scale: 2.4; } to { scale: 1; } }
+@keyframes lampLight { from { opacity: 0; } }
+
+/* ---------- the word as standing blocks ---------- */
+
+.word { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.block {
+  --size: 2.75rem;
+  --w: min(var(--size), calc((100cqi - 1rem) / max(var(--n, 5), 5) - 3px));
+  --s0: #d0107a;
+  --s1: #5c0036;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--w);
+  height: calc(var(--w) * 1.04);
+  margin-bottom: calc(var(--w) * 0.2);
+  border: 2px solid #0b0b1e;
+  border-radius: 24%;
+  background: linear-gradient(180deg, #ff8fd0 0%, #ff1493 100%);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.8),
+    0 calc(var(--w) * 0.07) 0 -1px var(--s0),
+    0 calc(var(--w) * 0.14) 0 -1px color-mix(in srgb, var(--s0) 45%, var(--s1)),
+    0 calc(var(--w) * 0.21) 0 -1px var(--s1),
+    0 calc(var(--w) * 0.1) 0 1px #0b0b1e,
+    0 calc(var(--w) * 0.21) 0 1px #0b0b1e;
+  color: #fff;
+  font-size: calc(var(--w) * 0.68);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.1em #0b0b1e;
+  paint-order: stroke fill;
+}
+@media (min-width: 640px) { .block { --size: 3.3rem; } }
+@media (min-width: 1024px) and (min-height: 800px) { .block { --size: 3.9rem; } }
+@media (max-height: 600px) { .block { --size: 1.9rem; } }
+.block[data-block='wait'] { opacity: 0.8; }
+.block[data-block='found'] { opacity: 0.5; }
+.block[data-block='bad'] { --s0: #c21a33; --s1: #5a0614; background: linear-gradient(180deg, #ff9aa6 0%, #ff3b4e 100%); }
+.block[data-block='ok'] {
+  --s0: #7fc400;
+  --s1: #2f5a00;
+  background: linear-gradient(180deg, #eaff9a 0%, #bfff00 100%);
+  color: #14132b;
+  -webkit-text-stroke: 0;
+  animation: blockHop 380ms cubic-bezier(0.2, 0.8, 0.4, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+/* The preview rides on the last block's corner, so a long word keeps the whole row. */
+.preview { position: absolute; z-index: 2; inset-block-start: -0.9rem; inset-inline-end: -0.7rem; }
+
+@keyframes blockHop { 0%, 100% { translate: 0 0; } 42% { translate: 0 -40%; } }
+
+.points {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  transform: rotate(-4deg);
+  color: #eaff9a;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 0 #6fae00, 0 4px 0 #5f9a00, 0 6px 0 #3c6300;
+}
+.points[data-gold] { color: #fff3a0; text-shadow: 0 2px 0 #ffb21e, 0 4px 0 #e07a00, 0 6px 0 #8a3a00; }
+.points::before {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #0b0b1e;
+  -webkit-text-stroke: 9px #0b0b1e;
+  text-shadow: 0 3px 0 #0b0b1e, 0 6px 0 #0b0b1e;
+}
+@media (max-height: 600px) { .points { font-size: 1.7rem; } }
+
+/* ---------- raised pieces round the wheel ---------- */
+
+.stage [data-testid='rank-bubble'] { box-shadow: 0 3px 0 0 #5f9a00, 0 3px 0 3px #0b0b1e, 0 6px 0 2px #0b0b1e; background: linear-gradient(180deg, #dcff66 0%, #bfff00 100%); border-color: #0b0b1e; }
+.stage [data-testid='combo-chip'] { box-shadow: 0 3px 0 #8a0a50, 0 5px 0 #0b0b1e; }
+.stage button > div > [data-testid='found-word'] { padding: 2px 12px; border-radius: 8px; background: rgb(11 11 30 / 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp,
+  .lamp .halo,
+  .lamp .bulb,
+  .block,
+  .orbit [data-wheel-letter] { animation: none !important; transition: none !important; }
+}

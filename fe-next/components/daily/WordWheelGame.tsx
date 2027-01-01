@@ -14,6 +14,7 @@ import { fireConfetti } from '@/utils/confettiUtils';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import type { WordWheelEffect } from './WordWheelEffectsCanvas';
 import WheelDisc from './wheel/WheelDisc';
+import { useWheelHeat } from './wheel3d/wheel3dContext';
 import WheelCoachSlot from './wheel/WheelCoachSlot';
 import { useWheelWordFx } from './wheel/useWheelWordFx';
 import { reportGoldenWordFound, useWheelGoldenWord } from './wheel/useWheelGoldenWord';
@@ -96,6 +97,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   const [scoreFlyId, setScoreFlyId] = useState(0);
   const comboState = useWheelCombo(bonuses, timers);
   const { combo, register: registerCombo, breakCombo } = comboState;
+  useWheelHeat(combo);
   const [lastFoundWord, setLastFoundWord] = useState<string | null>(null);
   const acceptedLogRef = useRef<Array<{ word: string; multiplier: number }>>([]);
   const [celebration, setCelebration] = useState<WheelCelebration | null>(null);
@@ -453,6 +455,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
         reducedMotion={prefersReducedMotion}
         onPressedChange={setPendingLetter}
         goldIndex={goldIndex >= 0 ? goldIndex : null}
+        wordCount={wordsFound.length} dir={wordDir}
       >
         {!paused && !inShell && !lessonHud && <GameMascotReactions {...mascotProps} personality="quiet" persistent slotClassName={WHEEL_ORBIT_MASCOT_SLOT} />}
       </WheelDisc>

@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { DISC, letterPoint } from '@/lib/wordWheel/discGeometry';
 import { HoldRing } from '../WordWheelParts';
+import { useWheel3dView } from '../wheel3d/wheel3dContext';
 import { GOLD_BONUS_MULTIPLIER } from '@/utils/dailyChallenge/wordWheelScoring';
 
 export interface WheelDiscLetterProps {
@@ -37,6 +38,7 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
 }) => {
   const btnRef = useRef<HTMLButtonElement>(null);
   const { t } = useLanguage();
+  const { on: is3d } = useWheel3dView();
   const isHub = index === -1;
   const size = isHub ? DISC.center : DISC.outer;
   const skin = !isHub && !isUsed && !gold && tileSkin ? tileSkin.replace('tile-', '') : null;
@@ -92,7 +94,7 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
       {...(cheerOrder !== null && { 'data-wheel-celebrate': 'true' })}
       {...(skin && { 'data-tile-skin': skin })}
     >
-      {isHub && !lit && !reducedMotion && (
+      {isHub && !lit && !reducedMotion && !is3d && (
         <m.span
           aria-hidden
           className="absolute -inset-[14%] rounded-full border-[0.7cqw] border-neo-lime/70 pointer-events-none"
@@ -100,7 +102,7 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
         />
       )}
-      {lit && !reducedMotion && (
+      {lit && !reducedMotion && !is3d && (
         <m.span
           aria-hidden
           className="absolute -inset-[3px] rounded-full border-[0.8cqw] border-neo-lime pointer-events-none"
