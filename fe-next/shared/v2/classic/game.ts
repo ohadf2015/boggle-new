@@ -5,7 +5,7 @@ import type { Persona } from '../personas';
 import { no, type Game, type Player, type Step, type Table } from '../rules';
 import { FIND_MS, ONLY_BEAT_MS, ONLY_LAST_MS, ONLY_LEAD_MS, RUSH_MS } from '../timing';
 import type { Action, Award, PhaseView, Result } from '../types';
-import { CELLS, NEAR, makeBoard, type Board, type Spot } from './board';
+import { CELLS, joined, makeBoard, type Board, type Spot } from './board';
 import type { ClassicBest, ClassicView, OnlyBeat } from './types';
 
 export const LONGEST = 9;
@@ -134,7 +134,7 @@ export class ClassicGame implements Game {
     const side = this.sides.get(p.id);
     if (!side) return no('not-now');
     const path = a.ids;
-    if (path.length > LONGEST || path.some((i, k) => i >= CELLS || path.indexOf(i) !== k || (k > 0 && !NEAR[path[k - 1]].includes(i)))) return no('bad-request');
+    if (path.length > LONGEST || !joined(path)) return no('bad-request');
     const word = path.map((i) => this.board.letters[i]).join('');
     const used = !!this.finders.get(word)?.has(p.id);
     if (a.t === 'feel') return { ok: true, word: word.length >= 3 && !used && this.isWord(word) };

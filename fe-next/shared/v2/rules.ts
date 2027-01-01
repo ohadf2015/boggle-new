@@ -47,7 +47,7 @@ export interface Game {
   finish(order: string[]): void;
   /** What a solo daily counts towards: how many words, and how long the longest was. */
   feats?(id: string): { words: number; longest: number };
-  view(id: string, phase: PhaseView): Partial<Pick<RoomView, 'rarest' | 'globe' | 'blast' | 'classic'>>;
+  view(id: string, phase: PhaseView): Partial<Pick<RoomView, 'rarest' | 'globe' | 'blast' | 'classic' | 'hunt'>>;
 }
 
 export const no = (why: Extract<Result, { ok: false }>['why']): Result => ({ ok: false, why });

@@ -13,6 +13,9 @@ export const NEAR: readonly (readonly number[])[] = Array.from({ length: CELLS }
   return Array.from({ length: CELLS }, (_x, k) => k).filter((k) => k !== i && Math.abs(Math.floor(k / SIDE) - c) <= 1 && Math.abs((k % SIDE) - r) <= 1);
 });
 
+/** Whether these places are on the board, next to each other, and none of them twice. */
+export const joined = (path: readonly number[]): boolean => path.every((i, k) => i < CELLS && path.indexOf(i) === k && (k === 0 || NEAR[path[k - 1]].includes(i)));
+
 export interface Spot { word: string; path: number[] }
 export interface Board {
   letters: string[];

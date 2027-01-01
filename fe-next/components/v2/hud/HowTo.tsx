@@ -48,6 +48,11 @@ const PICTURES: Record<GameId, readonly [Picture, Picture, Picture]> = {
     () => <><rect x="29" y="15" width="38" height="38" rx="10" fill={YELLOW} /><path d="M39 40q-1-9 6-9t5 6-10 9h11M57 36l6 8M63 36l-6 8" transform="translate(-3 -4)" fill="none" strokeWidth="3.500" /><Star x={70} y={17} /></>,
     () => <><Person x={6} y={33} /><Person x={35} y={33} fill={LIME} /><Person x={64} y={33} /><rect x="28" y="7" width="40" height="17" rx="6" fill={LIME} /><path d="M37 16h22" strokeWidth="4" /><path d="M46 24l2 5 2-5" fill={LIME} /></>,
   ],
+  hunt: [
+    () => <><path d="M6 50q42-14 84 0v8H6z" fill="#d8b27c" />{[0, 1, 2].map((i) => <rect key={i} x={13 + i * 25} y={i === 1 ? 26 : 31} width="20" height="20" rx="5" fill={i === 1 ? YELLOW : '#f0deb8'} />)}<path d="M66 7l14 14M62 20l12-14 8 8-14 12q-6 0-6-6z" fill={STONE} /></>,
+    (lang) => <>{word(lang).map((c, i) => <rect key={c} x={8 + i * 28} y="20" width="24" height="26" rx="6" fill={i === 1 ? '#241d4d' : YELLOW} strokeDasharray={i === 1 ? '5 5' : undefined} stroke={i === 1 ? CREAM : '#12121f'} />)}{word(lang).map((c, i) => i !== 1 && <text key={c} x={(lang === 'he' ? 76 : 20) + (lang === 'he' ? -i : i) * 28} y="38" textAnchor="middle" fontSize="16" fontWeight="700" stroke="none" fill="#12121f">{c}</text>)}<circle cx="48" cy="12" r="5" fill={LIME} /><path d="M39 5l5 4M57 5l-5 4" /></>,
+    () => <><path d="M20 30h56v22H20z" fill="#a8602f" /><path d="M22 20q26-18 52 0l-4 6H26z" fill="#a8602f" /><path d="M26 30q22-13 44 0z" fill={YELLOW} /><rect x="41" y="28" width="14" height="12" rx="3" fill={YELLOW} /></>,
+  ],
   rarest: [
     () => <><rect x="16" y="9" width="64" height="40" rx="10" fill={CREAM} /><path d="M28 22h40M28 34h24" stroke="#12121f" strokeWidth="5" /></>,
     () => <>{Array.from({ length: 21 }, (_, i) => <circle key={i} cx={12 + (i % 7) * 12} cy={14 + Math.floor(i / 7) * 16} r={i === 10 ? 7 : 4} fill={i === 10 ? LIME : '#8e82d6'} strokeWidth={i === 10 ? 3 : 0} />)}</>,

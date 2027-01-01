@@ -9,6 +9,7 @@
 import type { BlastPrize, BlastView } from './blast/types';
 import type { ClassicView } from './classic/types';
 import type { GlobeView } from './globe/types';
+import type { HuntView } from './hunt/types';
 import type { Prank, PrankView } from './prank';
 import type { RarestView } from './rarest/types';
 
@@ -30,7 +31,7 @@ export const LOOK_HATS = 10;
 export const EMOTES = ['wave', 'laugh', 'love', 'wow', 'grr', 'dance'] as const;
 export type Emote = (typeof EMOTES)[number];
 
-export const GAMES = ['classic', 'rarest', 'globe', 'blast', 'run'] as const;
+export const GAMES = ['classic', 'hunt', 'rarest', 'globe', 'blast', 'run'] as const;
 export type GameId = (typeof GAMES)[number];
 
 /** The games that work alone against everybody else's score. The other two need rivals at the table. */
@@ -74,6 +75,9 @@ export type PhaseName =
   // Classic
   | 'find'
   | 'only'
+  // Word Hunt
+  | 'hunt'
+  | 'dig'
   | 'finale';
 
 export interface PhaseView {
@@ -99,7 +103,7 @@ export interface SeatView {
   wins: number;
   /** Joined while a game was running: plays from the next round. */
   waiting: boolean;
-  /** Letters typed so far this round, so others can feel the pressure. */
+  /** Letters typed or dug up so far this round, so others can feel the pressure. */
   typing: number;
   locked: boolean;
   x: number;
@@ -143,6 +147,7 @@ export interface RoomView {
   globe: GlobeView | null;
   blast: BlastView | null;
   classic: ClassicView | null;
+  hunt: HuntView | null;
   /** Only in the finale. */
   prank: PrankView | null;
   /** Set when this is today's daily game. */
@@ -163,7 +168,7 @@ export type Action =
   /** World Clash: the tiles under my finger so far. The reply says whether they spell a word. */
   | { t: 'trace'; path: number[] }
   | { t: 'swipe'; path: number[] }
-  /** Blast Arena, the same pair: blocks by id, because they move. Classic: places on the board. */
+  /** Blast Arena, the same pair: blocks by id, because they move. Classic and Word Hunt: places on the board. */
   | { t: 'feel'; ids: number[] }
   | { t: 'pop'; ids: number[] }
   /** Blast Arena, while I hold the bomb: throw it at this one. */
@@ -205,9 +210,12 @@ export type Fx =
   | { k: 'wave'; id: string; what: 'clear' | 'heart' | 'won' | 'lost'; wave: number }
   | { k: 'pop'; id: string; word: string; ids: number[]; /** Blocks that went along. */ more: number[]; gain: number; streak: number; bomb: boolean; prize?: BlastPrize; /** Who got the stones. */ hit?: string; stones: number }
   /** Classic. The word itself stays between the room and whoever found it. */
-  | { k: 'find'; id: string; /** Letters. */ n: number; gain: number; streak: number; gold: boolean };
+  | { k: 'find'; id: string; /** Letters. */ n: number; gain: number; streak: number; gold: boolean }
+  /** Word Hunt: a word dug, and this many letters of the secret came up. */
+  | { k: 'dig'; id: string; n: number; hot: number; gain: number }
+  | { k: 'treasure'; id: string; gain: number; first: boolean };
 
-export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick' | 'longest' | 'thief' | 'stars' | 'busy' | 'bigpop' | 'stones' | 'streak' | 'only' | 'golds';
+export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick' | 'longest' | 'thief' | 'stars' | 'busy' | 'bigpop' | 'stones' | 'streak' | 'only' | 'golds' | 'finds';
 export interface Award {
   kind: AwardKind;
   seat: string;

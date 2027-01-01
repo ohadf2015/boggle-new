@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ANSWER_MS, BLAST_MS, FIND_MS, GRAB_MS } from '@/shared/v2/timing';
+import { ANSWER_MS, BLAST_MS, FIND_MS, GRAB_MS, HUNT_MS } from '@/shared/v2/timing';
 import type { RoomView } from '@/shared/v2/types';
 import { fill, useStrings } from '../strings';
 import { buzz, note, sfx, tone } from '../sound';
@@ -29,7 +29,7 @@ export function ClueSign({ view }: { view: RoomView }) {
 
 export function TimeBar({ view, room }: Props) {
   const { name, startedAt, endsAt } = view.phase;
-  const whole = name === 'grab' ? GRAB_MS : name === 'blast' ? BLAST_MS : name === 'find' ? FIND_MS : ANSWER_MS;
+  const whole = name === 'grab' ? GRAB_MS : name === 'blast' ? BLAST_MS : name === 'find' ? FIND_MS : name === 'hunt' ? HUNT_MS : ANSWER_MS;
   const hot = name === 'answer' ? 5 : 10;
   const left = useSecondsLeft(endsAt, room.clock);
   const last = useRef<number | null>(null);

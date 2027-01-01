@@ -1,4 +1,4 @@
-/** What a board stands on: a flashing dance floor in the arcade, the cobbles of the boss's castle, or grass. The cake sinks away while it is up. */
+/** What a board stands on: a flashing dance floor in the arcade, the cobbles of the boss's castle, grass, or a beach at night. The cake sinks away while it is up. */
 import * as THREE from 'three';
 import { ease, type Kit } from './kit';
 
@@ -10,11 +10,12 @@ const DANCE = ['#8d3a92', '#5136ae', '#2b6aa6', '#6d4fc0'].map((c) => new THREE.
 const DARK = new THREE.Color('#3a2a78');
 const COBBLE = ['#2f7f86', '#276d78', '#3a939a'].map((c) => new THREE.Color(c));
 const GRASS = ['#58b84a', '#4aa843', '#66c654'].map((c) => new THREE.Color(c));
+const SAND = ['#b98f66', '#a98059', '#c79d72'].map((c) => new THREE.Color(c));
 const LAVA = ['#8a2a4a', '#74203f', '#a5385a'].map((c) => new THREE.Color(c));
 
-export type World = 'arcade' | 'castle' | 'lava' | 'garden';
+export type World = 'arcade' | 'castle' | 'lava' | 'garden' | 'beach';
 
-const ROCKS = { castle: COBBLE, lava: LAVA, garden: GRASS };
+const ROCKS = { castle: COBBLE, lava: LAVA, garden: GRASS, beach: SAND };
 
 export class Ground {
   readonly mesh: THREE.InstancedMesh;

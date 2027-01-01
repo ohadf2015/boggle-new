@@ -3,12 +3,10 @@ import * as THREE from 'three';
 import { CELLS, SIDE } from '@/shared/v2/classic/board';
 import { Glyphs } from '../glyphs';
 import { INK, clamp, ease, growing, rand, type Bits, type Kit } from '../kit';
+import { STEP, type LetterBoard } from '../boardShow';
 import { Links } from '../links';
 
-/** One die with its gap, in stage units. */
-export const STEP = 0.96;
 const SIZE = 0.84;
-export const HALF = (SIDE * STEP) / 2;
 const TURN_S = 0.5;
 const CREAM = '#fff3da';
 const GOLD = '#ffc93c';
@@ -39,7 +37,7 @@ interface Die {
   color: THREE.Color;
 }
 
-export class Dice {
+export class Dice implements LetterBoard {
   readonly root = new THREE.Group();
   private readonly dice: Die[] = Array.from({ length: CELLS }, () => ({
     ch: '', sides: [], roll: 0, spin: rand(7, 12), landAt: 0, squash: 0, held: 0, lift: 0, hopAt: -9, noAt: -9, big: 1, color: new THREE.Color(CREAM),

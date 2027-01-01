@@ -25,6 +25,9 @@ export function Tags({ view, show }: Props) {
                 ? <span className={css.lock}><Icon name="check" /></span>
                 : s.typing > 0 && <span className={css.typing}>{Array.from({ length: Math.min(8, s.typing) }, (_, i) => <i key={i} />)}</span>
             )}
+            {name === 'hunt' && !s.waiting && (s.locked
+              ? <span className={css.lock}><Icon name="check" /></span>
+              : s.typing > 0 && <span className={css.typing} data-gold="">{Array.from({ length: Math.min(8, s.typing) }, (_, i) => <i key={i} />)}</span>)}
             {row && (me || called) && row.word && <span className={css.said} data-hit={called || undefined} dir="auto">{row.word}</span>}
             {row && called && <span className={css.gain} dir="ltr">+{row.points}</span>}
             {/* On the globe my colour says it all, and my name would hide letters. */}

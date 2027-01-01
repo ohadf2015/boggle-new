@@ -24,6 +24,7 @@ const SEAM = 0.3;
 export function trackFor(view: RoomView): Track {
   if (view.phase.name === 'lobby' || view.phase.name === 'finale') return 'lobby';
   if (view.game === 'rarest' || view.game === 'classic') return 'quiz';
+  if (view.game === 'hunt') return 'castle';
   if (view.game === 'globe') return 'planet';
   if (view.game === 'blast') return 'arcade';
   const run = view.blast?.run;

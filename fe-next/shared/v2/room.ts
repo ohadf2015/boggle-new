@@ -29,7 +29,7 @@ const FINALE_MS = 75_000;
 const LOUNGE_GONE_MS = 25_000;
 export const EMPTY_ROOM_MS = 3 * 60_000;
 export const DEFAULT_BOTS = 3;
-const NO_GAME = { rarest: null, globe: null, blast: null, classic: null };
+const NO_GAME = { rarest: null, globe: null, blast: null, classic: null, hunt: null };
 
 interface Seat {
   id: string;
