@@ -13,6 +13,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMemoryDb } from './memoryDb';
 
 vi.mock('next/server', () => ({
   NextResponse: Object.assign(
@@ -77,55 +78,25 @@ vi.mock('@/lib/connections/daily', () => ({
   maxDailyScore: () => 10000,
 }));
 
-// Blast and connections need a service-role client; the dispatch creates one.
-vi.mock('@supabase/supabase-js', () => ({
-  createClient: vi.fn().mockReturnValue({
-    from: vi.fn((table: string) => {
-      if (table === 'profiles') {
-        return {
-          select: () => ({
-            eq: () => ({
-              single: () => Promise.resolve({ data: { avatar_color: '#6366f1' } }),
-            }),
-          }),
-        };
-      }
-      return { from: vi.fn(), rpc: vi.fn() };
-    }),
-    rpc: vi.fn(),
-  }),
-}));
+// The award log is written with the service client only.
+const db = createMemoryDb();
+vi.mock('@/lib/admin/server', () => ({ getSupabaseAdmin: () => db.client }));
+const claims = () => db.rows('offline_award_log');
 
 const mockPosthogCapture = vi.fn();
 vi.mock('@/lib/posthog', () => ({
   getPostHogServer: () => ({ capture: mockPosthogCapture }),
 }));
 
-// Mock supabase client — only the bits the sync route's offline_award_log
-// logic touches.
-const mockAwardLogSelect = vi.fn();
-const mockAwardLogInsert = vi.fn();
 const mockGetUser = vi.fn();
-
 vi.mock('@/utils/supabase/server', () => ({
   createClient: vi.fn().mockResolvedValue({
     auth: { getUser: () => mockGetUser() },
-    from: (table: string) => {
-      if (table === 'offline_award_log') {
-        return {
-          select: () => ({
-            eq: () => ({
-              maybeSingle: () => mockAwardLogSelect(),
-            }),
-          }),
-          insert: (row: unknown) => mockAwardLogInsert(row),
-        };
-      }
-      return {};
-    },
+    from: () => { throw new Error('the player session must not touch the award log'); },
   }),
 }));
 
+import { claimIdFor } from '../awardLog';
 import { POST } from '../route';
 
 function makeRequest(body: unknown): Request {
@@ -196,11 +167,8 @@ function connectionsSubmission(overrides: Record<string, unknown> = {}) {
 
 describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
   beforeEach(() => {
-    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://test.supabase.co';
-    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
+    db.reset();
     mockGetUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
-    mockAwardLogSelect.mockResolvedValue({ data: null, error: null });
-    mockAwardLogInsert.mockResolvedValue({ data: null, error: null });
     mockProcessBlast.mockResolvedValue({
       ok: true,
       body: { isNewBestScore: true, xpAwarded: 40, percentile: 50 },
@@ -231,26 +199,23 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
   it('writes to offline_award_log with submission_id + user_id + mode + awards', async () => {
     const sub = brainSubmission();
     await POST(makeRequest({ submissions: [sub] }) as never);
-    expect(mockAwardLogInsert).toHaveBeenCalledTimes(1);
-    const row = mockAwardLogInsert.mock.calls[0][0] as Record<string, unknown>;
-    expect(row.submission_id).toBe(sub.id);
+    expect(claims()).toHaveLength(1);
+    const row = claims()[0];
+    expect(row.submission_id).toBe(claimIdFor('u1', sub.id));
     expect(row.user_id).toBe('u1');
     expect(row.mode).toBe('brain');
-    expect(row.awards).toBeDefined();
+    expect(row.awards).toMatchObject({ xpAwarded: 30 });
   });
 
   it('persistent idempotency: replay with prior offline_award_log row returns cached awards, no handler call', async () => {
     const sub = brainSubmission();
-    mockAwardLogSelect.mockResolvedValue({
-      data: { awards: { xpAwarded: 99, fromCache: true } },
-      error: null,
-    });
+    claims().push({ submission_id: claimIdFor('u1', sub.id), user_id: 'u1', mode: 'brain', awards: { xpAwarded: 99, fromCache: true } });
     const res = await POST(makeRequest({ submissions: [sub] }) as never);
     expect(res.status).toBe(200);
     const json = (await res.json()) as { results: Array<{ awards: Record<string, unknown> }> };
     expect(json.results[0].awards).toEqual({ xpAwarded: 99, fromCache: true });
     expect(mockProcessBrain).not.toHaveBeenCalled();
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(1);
   });
 
   it('fires PostHog offline_sync_award_granted on success', async () => {
@@ -275,7 +240,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     const json = (await res.json()) as { results: Array<{ accepted: boolean; awards: unknown; awardError?: string }> };
     expect(json.results[0].accepted).toBe(true);
     expect(json.results[0].awardError).toMatch(/Level not unlocked/);
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
     expect(mockPosthogCapture).not.toHaveBeenCalled();
   });
 
@@ -288,7 +253,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     const json = (await res.json()) as { results: Array<{ accepted: boolean; awardError?: string }> };
     expect(json.results[0].accepted).toBe(false);
     expect(json.results[0].awardError).toMatch(/database temporarily unavailable/);
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
   });
 
   it('UNEXPECTED throw (e.g. DB exception) is treated as transient → accepted=false (retry)', async () => {
@@ -308,8 +273,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     expect(mockProcessBlast).toHaveBeenCalledTimes(1);
     expect(json.results[0].accepted).toBe(true);
     expect(json.results[0].awards).toMatchObject({ isNewBestScore: true, xpAwarded: 40 });
-    expect(mockAwardLogInsert).toHaveBeenCalledTimes(1);
-    expect((mockAwardLogInsert.mock.calls[0][0] as Record<string, unknown>).mode).toBe('blast');
+    expect(claims()).toMatchObject([{ mode: 'blast', awards: expect.any(Object) }]);
   });
 
   it('blast transient failure (status 500) sets accepted=false so it retries', async () => {
@@ -319,7 +283,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     const json = (await res.json()) as { results: Array<{ accepted: boolean; awardError?: string }> };
     expect(json.results[0].accepted).toBe(false);
     expect(json.results[0].awardError).toMatch(/Failed to save result/);
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
   });
 
   it('dispatches connections submission to processConnectionsCompletion and logs awards', async () => {
@@ -330,8 +294,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     expect(mockProcessConnections).toHaveBeenCalledTimes(1);
     expect(json.results[0].accepted).toBe(true);
     expect(json.results[0].awards).toMatchObject({ action: 'insert', streak: 1, score: 500 });
-    expect(mockAwardLogInsert).toHaveBeenCalledTimes(1);
-    expect((mockAwardLogInsert.mock.calls[0][0] as Record<string, unknown>).mode).toBe('connections');
+    expect(claims()).toMatchObject([{ mode: 'connections', awards: expect.any(Object) }]);
   });
 
   it('connections transient failure (status 500) sets accepted=false so it retries', async () => {
@@ -341,7 +304,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     const json = (await res.json()) as { results: Array<{ accepted: boolean; awardError?: string }> };
     expect(json.results[0].accepted).toBe(false);
     expect(json.results[0].awardError).toMatch(/Failed to save submission/);
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
   });
 
   it('adventure submission is accepted with no award handler run (awards: null)', async () => {
@@ -353,7 +316,7 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     const json = (await res.json()) as { results: Array<{ accepted: boolean; awards: unknown }> };
     expect(json.results[0].accepted).toBe(true);
     expect(json.results[0].awards).toBeNull();
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
     expect(mockPosthogCapture).not.toHaveBeenCalled();
   });
 
@@ -368,6 +331,6 @@ describe('POST /api/scores/sync — Phase 1b award dispatch', () => {
     expect(res.status).toBe(200);
     const json = (await res.json()) as { results: Array<{ awards: unknown }> };
     expect(json.results[0].awards).toBeNull();
-    expect(mockAwardLogInsert).not.toHaveBeenCalled();
+    expect(claims()).toHaveLength(0);
   });
 });

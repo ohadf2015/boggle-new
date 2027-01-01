@@ -9,8 +9,8 @@
 // clients render the adjustment via the offline.sync.adjusted toast.
 //
 // Phase 1b: per-mode award dispatch wired in for `adventure` and `brain`.
-// Each handler calls its own pure processCompletion(...) and writes to
-// public.offline_award_log for persistent double-credit protection.
+// Each game is claimed in public.offline_award_log before its handler pays, and
+// the awards are stored on the claim after (awardLog.ts).
 
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
@@ -35,6 +35,7 @@ import { processBlastCompletion } from '@/app/api/blast/result/processCompletion
 import { processConnectionsCompletion } from '@/app/api/connections/daily/score/processCompletion';
 import { validateDailySubmission } from '@/lib/connections/dailyScore';
 import { maxDailyScore } from '@/lib/connections/daily';
+import { claimAward, claimIdFor, isGameSaved, releaseAward, storeAwards } from './awardLog';
 
 type SupabaseLike = any;
 
@@ -197,11 +198,12 @@ const SubmissionSchema = z.object({
     language: z.string().optional(),
     puzzleDate: z.string().optional(),
   }).passthrough(),
-  clientCompletedAt: z.number().int().positive(),
+  clientCompletedAt: z.number().int().positive().max(8.64e15),
 });
 
 const RequestSchema = z.object({
-  submissions: z.array(SubmissionSchema).min(1).max(50),
+  // Pages opened before the queue was sent in parts send up to 100 games at once.
+  submissions: z.array(z.object({ id: z.string().uuid() }).passthrough()).min(1).max(100),
 });
 
 interface SyncResult extends RevalidateResult {
@@ -223,41 +225,43 @@ function purgeStaleDedupe(): void {
   }
 }
 
-/**
- * Persistent idempotency check. Survives server restart and out-of-process
- * deploys (unlike the in-memory dedupeCache). Returns the previously
- * awarded payload if found, null otherwise.
- */
-async function readPriorAwardLog(
-  supabase: SupabaseLike,
-  submissionId: string,
-): Promise<Record<string, unknown> | null> {
-  const { data } = await supabase
-    .from('offline_award_log')
-    .select('awards')
-    .eq('submission_id', submissionId)
-    .maybeSingle();
-  return (data?.awards as Record<string, unknown> | undefined) ?? null;
-}
+const IN_PROGRESS = 'award_in_progress';
 
-async function writeAwardLog(
-  supabase: SupabaseLike,
-  submissionId: string,
-  userId: string,
-  mode: string,
-  awards: Record<string, unknown>,
-): Promise<void> {
-  const { error } = await supabase.from('offline_award_log').insert({
-    submission_id: submissionId,
-    user_id: userId,
-    mode,
-    awards,
-  });
-  // 23505 = unique-violation on submission_id — means a concurrent sync
-  // wrote the row first. Safe to swallow; awards already persisted.
-  if (error && error.code !== '23505') {
-    throw new Error(`offline_award_log insert failed: ${error.message}`);
+/** Pays one game once. Throws AwardError; a retryable one leaves nothing paid. */
+async function awardOnce(claimId: string, sub: ServerSubmission, userId: string, supabase: SupabaseLike, handler: AwardHandler) {
+  const db = getSupabaseAdmin();
+  if (!db) throw new AwardError('award log unavailable', true);
+
+  const claim = await claimAward(db, claimId, userId, sub.mode);
+  if (claim === 'busy') throw new AwardError(IN_PROGRESS, true);
+  if (claim !== 'mine') return claim;
+
+  let awards: Record<string, unknown>;
+  try {
+    // Games sent before claims were recorded, and claims whose request died.
+    awards = await isGameSaved(db, sub, userId)
+      ? { xpAwarded: 0, idempotent: true }
+      : await handler({ sub, userId, supabase });
+  } catch (err) {
+    // If this lookup fails too, the claim stays and is taken over later.
+    if (await isGameSaved(db, sub, userId)) {
+      await storeAwards(db, claimId, { incomplete: true });
+      throw new AwardError(`failed after the game was saved: ${err instanceof Error ? err.message : 'unknown'}`, false);
+    }
+    await releaseAward(db, claimId);
+    throw err;
   }
+
+  // Paid: failing to note the awards must not make the page send the game again.
+  await storeAwards(db, claimId, awards).catch((err) => captureApiError(err, 'scores-sync.award', { userId }));
+  if (!awards.idempotent) {
+    getPostHogServer()?.capture({
+      distinctId: userId,
+      event: 'offline_sync_award_granted',
+      properties: { mode: sub.mode, submissionId: sub.id, ...awards },
+    });
+  }
+  return awards;
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
@@ -282,8 +286,16 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     purgeStaleDedupe();
 
     const results: SyncResult[] = [];
-    for (const sub of parsed.data.submissions) {
-      const prior = dedupeCache.get(sub.id);
+    for (const row of parsed.data.submissions) {
+      // One game: a bad row must not hold back the rest of the queue.
+      const valid = SubmissionSchema.safeParse(row);
+      if (!valid.success) {
+        results.push({ id: row.id, accepted: false, finalScore: 0, rejectedWords: [], reason: 'invalid_payload' });
+        continue;
+      }
+      const sub = valid.data;
+      const claimId = claimIdFor(user.id, sub.id);
+      const prior = dedupeCache.get(claimId);
       if (prior) {
         results.push(prior);
         continue;
@@ -299,8 +311,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           rejectedWords: [],
           reason: 'puzzle_expired',
         };
-        dedupeCache.set(sub.id, stale);
-        dedupeTimes.set(sub.id, Date.now());
+        dedupeCache.set(claimId, stale);
+        dedupeTimes.set(claimId, Date.now());
         results.push(stale);
         continue;
       }
@@ -320,54 +332,40 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       }
 
       const result: SyncResult = { ...revalidated };
+      let sendAgain = false;
 
       if (revalidated.accepted) {
         const handler = awardHandlers[sub.mode];
         if (handler) {
           try {
-            // Persistent idempotency: if this submission already awarded
-            // (e.g. cache evicted and replayed), return cached awards
-            // without re-crediting.
-            const prior = await readPriorAwardLog(supabase, sub.id);
-            if (prior) {
-              result.awards = prior;
-            } else {
-              const awarded = await handler({
-                sub: sub as ServerSubmission,
-                userId: user.id,
-                supabase,
-              });
-              await writeAwardLog(supabase, sub.id, user.id, sub.mode, awarded);
-              result.awards = awarded;
-              getPostHogServer()?.capture({
-                distinctId: user.id,
-                event: 'offline_sync_award_granted',
-                properties: { mode: sub.mode, submissionId: sub.id, ...awarded },
-              });
-            }
+            result.awards = await awardOnce(claimId, sub as ServerSubmission, user.id, supabase, handler);
           } catch (err) {
             result.awardError = err instanceof Error ? err.message : 'unknown_award_error';
             // Transient failures (5xx, unexpected throws) must retry, not drop:
             // flip accepted=false so the client keeps the queued row. Permanent
             // 4xx rejections stay accepted=true (drop — retry can't help).
-            const retryable = err instanceof AwardError ? err.retryable : true;
-            if (retryable) {
+            sendAgain = err instanceof AwardError ? err.retryable : true;
+            if (sendAgain) {
               result.accepted = false;
               result.reason = result.reason ?? 'award_failed';
             }
-            captureApiError(
-              err instanceof Error ? err : new Error(String(err)),
-              'scores-sync.award',
-              { userId: user.id, body: { mode: sub.mode, submissionId: sub.id } },
-            );
+            if (result.awardError !== IN_PROGRESS) {
+              captureApiError(
+                err instanceof Error ? err : new Error(String(err)),
+                'scores-sync.award',
+                { userId: user.id, body: { mode: sub.mode, submissionId: sub.id } },
+              );
+            }
           }
         } else {
           result.awards = null;
         }
       }
 
-      dedupeCache.set(sub.id, result);
-      dedupeTimes.set(sub.id, Date.now());
+      if (!sendAgain) {
+        dedupeCache.set(claimId, result);
+        dedupeTimes.set(claimId, Date.now());
+      }
       results.push(result);
     }
 

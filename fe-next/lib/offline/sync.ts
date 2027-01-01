@@ -21,6 +21,8 @@ interface ApiResponse {
 }
 
 const SYNC_ENDPOINT = '/api/scores/sync';
+const MAX_ROWS = 1000;
+const ROWS_PER_REQUEST = 25;
 
 function buildBatch(rows: QueueRow[]) {
   return rows.map((row) => ({
@@ -33,9 +35,15 @@ function buildBatch(rows: QueueRow[]) {
 
 export async function syncQueueViaApi(store: OfflineStore): Promise<SyncSummary> {
   const summary: SyncSummary = { accepted: 0, rejected: 0, rejectedWordCount: 0, skipped: 0 };
-  const rows = await peekQueue(store);
-  if (rows.length === 0) return summary;
+  const queue = await peekQueue(store, MAX_ROWS);
+  for (let i = 0; i < queue.length; i += ROWS_PER_REQUEST) {
+    if (!(await syncRows(store, queue.slice(i, i + ROWS_PER_REQUEST), summary))) break;
+  }
+  return summary;
+}
 
+/** False when the server can't take more now; the rest waits for the next sync. */
+async function syncRows(store: OfflineStore, rows: QueueRow[], summary: SyncSummary): Promise<boolean> {
   let response: Response;
   try {
     response = await fetch(SYNC_ENDPOINT, {
@@ -44,16 +52,17 @@ export async function syncQueueViaApi(store: OfflineStore): Promise<SyncSummary>
       body: JSON.stringify({ submissions: buildBatch(rows) }),
     });
   } catch {
-    return summary;
+    return false;
   }
 
-  if (!response.ok) return summary;
+  // 400 is about these rows, not about the server.
+  if (!response.ok) return response.status === 400;
 
   let data: ApiResponse;
   try {
     data = (await response.json()) as ApiResponse;
   } catch {
-    return summary;
+    return false;
   }
 
   const resultsById = new Map<string, ApiResult>();
@@ -69,6 +78,9 @@ export async function syncQueueViaApi(store: OfflineStore): Promise<SyncSummary>
     if (result.accepted) {
       await store.sql.run('DELETE FROM score_queue WHERE id = ?', [row.id]);
       summary.accepted++;
+    } else if (result.reason === 'puzzle_expired') {
+      await store.sql.run('DELETE FROM score_queue WHERE id = ?', [row.id]);
+      summary.rejected++;
     } else {
       await store.sql.run(
         'UPDATE score_queue SET attempts = attempts + 1, last_error = ? WHERE id = ?',
@@ -78,5 +90,5 @@ export async function syncQueueViaApi(store: OfflineStore): Promise<SyncSummary>
     }
   }
 
-  return summary;
+  return true;
 }
