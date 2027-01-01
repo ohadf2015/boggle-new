@@ -75,4 +75,11 @@ describe('crosswordMpManager', () => {
     s = applyProgress(s, 'b', { percent: 100, solved: true, elapsedMs: 1, score: 1 });
     expect(allSolved(s, ['a', 'b'])).toBe(true);
   });
+
+  it('keeps a score within what the puzzle can give', () => {
+    const slots = Array.from({ length: 8 }, (_, i) => ({ id: `A${i}` }));
+    const start = initCrosswordMpState(['a'], { slots }, 0);
+    const solved = applyProgress(start, 'a', { percent: 100, solved: true, elapsedMs: 1, score: 100_000 });
+    expect(solved.progress.a.score).toBe(108);
+  });
 });

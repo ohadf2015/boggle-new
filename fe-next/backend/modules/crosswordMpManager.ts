@@ -7,6 +7,7 @@
  * player's outcome doesn't depend on opponents, so idle players (or bots) simply
  * sit at 0% and never stall the room. Socket glue lives in the handler.
  */
+import { crosswordScore } from '@/lib/solo/soloReward';
 import type { CrosswordMpModeState, CrosswordMpPlayerProgress } from '@/shared/types/game';
 
 export interface CrosswordStanding extends CrosswordMpPlayerProgress {
@@ -24,8 +25,10 @@ export function initCrosswordMpState(
   return { players: [...players], puzzle, progress, startedAt: now };
 }
 
+const slotsOf = (puzzle: unknown) => (puzzle as { slots?: Array<{ id?: unknown }> } | null)?.slots ?? [];
+
 function puzzleSlotIds(puzzle: unknown, claimed: readonly string[]): string[] {
-  const ids = new Set(((puzzle as { slots?: Array<{ id?: unknown }> } | null)?.slots ?? []).map((s) => s.id));
+  const ids = new Set(slotsOf(puzzle).map((s) => s.id));
   return [...new Set(claimed)].filter((id) => ids.has(id));
 }
 
@@ -45,7 +48,8 @@ export function applyProgress(
     percent: Math.max(0, Math.min(100, update.percent)),
     solved: update.solved,
     elapsedMs: Math.max(0, update.elapsedMs),
-    score: Math.max(0, update.score),
+    // The client scores itself with the same formula, so an instant solve is the ceiling.
+    score: Math.max(0, Math.min(update.score, crosswordScore(0, 0, slotsOf(state.puzzle).length))),
   };
   const solvedSlotIds = update.solvedSlotIds ? puzzleSlotIds(state.puzzle, update.solvedSlotIds) : prev.solvedSlotIds;
   if (solvedSlotIds) next.solvedSlotIds = solvedSlotIds;
