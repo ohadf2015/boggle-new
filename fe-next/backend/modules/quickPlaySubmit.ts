@@ -9,6 +9,7 @@ import { updateRivalScore } from './ghostRivalManager';
 import { savePlayerWord } from './supabase/words';
 import logger from '../utils/logger';
 import { grantDailyXp } from '@/lib/economy/dailyXp';
+import { claimOnce, releaseClaim } from '@/lib/server/claimOnce';
 import { rollRoundLuck, type RoundLuck } from '@/shared/utils/roundLuck';
 
 type SupabaseLike = {
@@ -85,6 +86,9 @@ export async function processQuickSubmit(
     return { scorePct, coins: 0, xp: 0, newTotalXp: null, levelUp: null, luck: null, ...stats };
   };
   if (!(await roundEarnsReward(db, userId, mode, seed))) return withoutReward();
+  // Rounds sent at the same moment all pass the check above; one of them gets the claim. Without Redis the check alone decides.
+  const pause = `quick-play:${userId}`;
+  if ((await claimOnce(pause, MIN_GAP_BETWEEN_REWARDS_MS / 1000)) === 'taken') return withoutReward();
 
   const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
@@ -94,6 +98,7 @@ export async function processQuickSubmit(
     perfect_score: round.perfectScore,
     score_pct: scorePct,
   }).select('id').single();
+  if (insertError) await releaseClaim(pause);
   if (insertError?.code === UNIQUE_VIOLATION) return withoutReward();
   if (insertError) throw new Error(`quick_play_results insert failed: ${insertError.message}`);
 
