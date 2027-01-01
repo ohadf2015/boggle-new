@@ -58,11 +58,42 @@ describe('referral rewards', () => {
     expect(payments()).toBe(1);
   });
 
-  it.each(['first_game_played', 'five_games_played', 'ten_games_played'])('pays %s once, at once and again later', async (milestone) => {
-    store.profiles[1].referred_by = 'friend';
-    const answers = await fiveAtOnce(() => reachMilestone(request({ milestone })));
-    expect(answers.every((a) => a.status === 200)).toBe(true);
-    await reachMilestone(request({ milestone }));
-    expect(payments()).toBe(1);
+  const ALL = ['first_game_played', 'five_games_played', 'ten_games_played'];
+  const paidFor = () => rpc.mock.calls.filter(([name]) => name === 'sync_coins').map(([, args]) => args.p_reason).sort();
+  const reasons = (names: string[]) => names.map((name) => `referral_milestone_${name}`).sort();
+  const played = (games: number) => Object.assign(store.profiles[1], { referred_by: 'friend', total_games: games });
+  const report = async (milestone: string) => (await reachMilestone(request({ milestone }))).json();
+
+  it.each([['first_game_played', 1], ['five_games_played', 5], ['ten_games_played', 10]])('pays %s only from game %i on, and then once', async (milestone, games) => {
+    played(games - 1);
+    expect((await report(milestone)).success).toBe(false);
+    expect(paidFor()).not.toContain(`referral_milestone_${milestone}`);
+
+    played(games);
+    await fiveAtOnce(() => reachMilestone(request({ milestone })));
+    await report(milestone);
+    expect(paidFor()).toEqual(reasons(ALL.slice(0, ALL.indexOf(milestone) + 1)));
+  });
+
+  const orders = ALL.flatMap((a) => ALL.filter((b) => b !== a).map((b) => [a, b, ALL.find((c) => c !== a && c !== b)!]));
+  it.each(orders)('pays each milestone once for %s, %s, %s, each sent twice', async (...order) => {
+    played(12);
+    for (const milestone of order) { await report(milestone); await report(milestone); }
+    for (const milestone of order) await report(milestone);
+    expect(paidFor()).toEqual(reasons(ALL));
+    expect(store.referrals[0].referred_games_played).toBe(12);
+  });
+
+  it('pays each milestone once as the games come in, and never lowers the count', async () => {
+    let count = 0;
+    for (let games = 0; games <= 12; games++) {
+      played(games);
+      for (const milestone of [...ALL].reverse()) {
+        await report(milestone);
+        expect(store.referrals[0].referred_games_played as number).toBeGreaterThanOrEqual(count);
+        count = store.referrals[0].referred_games_played as number;
+      }
+    }
+    expect(paidFor()).toEqual(reasons(ALL));
   });
 });

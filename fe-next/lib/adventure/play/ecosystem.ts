@@ -217,7 +217,9 @@ export async function creditEcosystem(input: EcosystemInput): Promise<EcosystemR
   await isolate('coins', undefined, async () => {
     const amount = (COINS_FOR[nodeKind] ?? 0) + (input.worldCleared ? COINS_WORLD_CLEAR : 0);
     if (amount <= 0) return;
-    if ((await claimOnce(`adv-coins:${userId}:${input.coinKey}`)) === 'taken') return;
+    const claim = await claimOnce(`adv-coins:${userId}:${input.coinKey}`);
+    if (claim === 'unavailable') throw new Error('adventure coins withheld: claim store unavailable');
+    if (claim === 'taken') return;
     const reason = input.worldCleared ? 'adventure_world' : nodeKind === 'boss' ? 'adventure_boss' : 'adventure_elite';
     const res = await awardCoinsServer(userId, amount, reason, { world, node: nodeKind });
     if (res?.success) out.coinsGained = amount;

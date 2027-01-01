@@ -111,6 +111,25 @@ export const __resetGameCompletedSignalForTests = (): void => {
 // correct granularity for "binge session" analysis.
 let sessionGameCount = 0;
 
+const REFERRAL_REPORTED_KEY = 'lexiclash_referral_first_game';
+/** The server pays by saved games, and a game is saved just after it ends. */
+const REFERRAL_REPORT_DELAY_MS = 5000;
+
+/**
+ * Pay the referrer, if this player arrived through someone's link. Runs again on
+ * the next game until the server has settled it, and never blocks a game.
+ * `requireSession`: most first games are played logged out, and a request without
+ * a session was the most common network error in session replay.
+ */
+const reportFirstGameToReferrer = async (): Promise<void> => {
+  try {
+    const res = await postWithAuth('/api/referral/milestone', { milestone: 'first_game_played' }, { requireSession: true });
+    if (res.ok && (await res.json()).success) localStorage.setItem(REFERRAL_REPORTED_KEY, '1');
+  } catch {
+    /* the next game reports it again */
+  }
+};
+
 /**
  * Fire activation funnel events once per device.
  *
@@ -142,20 +161,8 @@ export const markFirstGameActivation = (args: {
       localStorage.setItem(playedKey, '1');
       trackGrowthEvent('first_game_played', { score, wordCount, gameMode: mode });
       trackGA4Event('funnel_first_game', { mode });
-      // Pay the referrer, if this player arrived through someone's link. This is
-      // the only place that detects a genuine first game exactly once, and the
-      // endpoint had never been called by anything — 0 milestone rewards had ever
-      // been granted. It no-ops server-side for players who weren't referred.
-      // Fire-and-forget: a reward report must never block the end-of-game path.
-      // `requireSession`: a referral reward is credited against a profile, so this endpoint
-      // is meaningless without a session — and most first games are played logged out. It
-      // fired anyway and 401'd, which is the single most common network error in session
-      // replay (103 sessions in one week).
-      void postWithAuth('/api/referral/milestone', {
-        milestone: 'first_game_played',
-        metadata: { totalScore: score },
-      }, { requireSession: true }).catch(() => {});
     }
+    if (!localStorage.getItem(REFERRAL_REPORTED_KEY)) setTimeout(reportFirstGameToReferrer, REFERRAL_REPORT_DELAY_MS);
     if (won && !localStorage.getItem(wonKey)) {
       localStorage.setItem(wonKey, '1');
       // First-win-fast: how long from first game start to this win (D1 target

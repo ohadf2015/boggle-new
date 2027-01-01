@@ -4,12 +4,11 @@
  * → plays their first game → the referrer actually gets paid.
  *
  * `POST /api/referral/milestone` grants that reward and had never been called by
- * anything (0 reward rows, ever). `markFirstGameActivation` is the one place that
- * already detects "this device's first ever game", exactly once, so it is where
- * the call belongs.
+ * anything (0 reward rows, ever). `markFirstGameActivation` runs in every game, so
+ * it reports until the server answers that the milestone is settled.
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 const postMock = vi.fn();
 vi.mock('@/utils/authFetch', () => ({
@@ -22,40 +21,52 @@ import { armActivationCapture } from '@/utils/activationGate';
 
 const args = { won: false, score: 120, wordCount: 8, mode: 'classic' };
 
+const answer = (success: boolean) => ({ ok: true, status: 200, json: async () => ({ success }) }) as Response;
+const playGame = async () => {
+  markFirstGameActivation(args);
+  await vi.runAllTimersAsync();
+};
+
 describe('markFirstGameActivation → referral milestone', () => {
   beforeEach(() => {
+    vi.useFakeTimers();
     localStorage.clear();
     sessionStorage.clear();
     armActivationCapture();
     vi.spyOn(posthog, 'isLoaded').mockReturnValue(true);
     postMock.mockReset();
-    postMock.mockResolvedValue({ ok: true, status: 200 } as Response);
+    postMock.mockResolvedValue(answer(true));
   });
+  afterEach(() => { vi.useRealTimers(); });
 
-  it('reports the first-game milestone so the referrer gets their reward', () => {
-    markFirstGameActivation(args);
+  it('reports the first-game milestone so the referrer gets their reward', async () => {
+    await playGame();
 
     expect(postMock).toHaveBeenCalledWith(
       '/api/referral/milestone',
-      {
-        milestone: 'first_game_played',
-        metadata: { totalScore: 120 },
-      },
+      { milestone: 'first_game_played' },
       { requireSession: true },
     );
   });
 
-  it('fires only on the genuine first game, never again on this device', () => {
-    markFirstGameActivation(args);
-    markFirstGameActivation({ ...args, score: 300 });
-    markFirstGameActivation({ ...args, score: 400 });
+  it('stops reporting on this device once the server has settled it', async () => {
+    await playGame();
+    await playGame();
+    await playGame();
 
     expect(postMock).toHaveBeenCalledTimes(1);
   });
 
-  it('never lets a failed report break the end-of-game path', () => {
-    postMock.mockRejectedValue(new Error('offline'));
+  it.each([
+    ['the game is not saved yet', () => postMock.mockResolvedValueOnce(answer(false))],
+    ['nobody is signed in yet', () => postMock.mockResolvedValueOnce({ ok: false, status: 401 } as Response)],
+    ['the report fails', () => postMock.mockRejectedValueOnce(new Error('offline'))],
+  ])('reports again on the next game when %s', async (_why, first) => {
+    first();
+    await playGame();
+    await playGame();
+    await playGame();
 
-    expect(() => markFirstGameActivation(args)).not.toThrow();
+    expect(postMock).toHaveBeenCalledTimes(2);
   });
 });
