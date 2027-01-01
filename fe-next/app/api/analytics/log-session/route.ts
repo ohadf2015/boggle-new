@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit, rateLimitResponse } from '@/lib/apiRateLimit';
 import { captureApiError } from '@/utils/sentry';
+import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import type { GameSessionUpdateData } from '@/backend/modules/gameSessionLogger';
 
 type GameSessionLoggerModule = typeof import('@/backend/modules/gameSessionLogger');
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
     const {
       action, // 'start' or 'update'
       sessionId, // For updates
-      userId,
+      userId: claimedUserId,
       guestSessionId,
       mode,
       language,
@@ -70,7 +71,6 @@ export async function POST(request: NextRequest) {
       tokensEarned,
       tokensSpent,
       cluesUsed,
-      roomCode,
       playerCount,
       finalRank,
       deviceType,
@@ -103,6 +103,7 @@ export async function POST(request: NextRequest) {
       }
 
       const { logGameSession: logFn } = await getLoggers();
+      const userId = claimedUserId ? ((await getAuthedUser(request).catch(() => null))?.id ?? null) : null;
 
       // Ensure guest_sessions record exists for guest players (for analytics tracking)
       // Note: This is best-effort - game session will still be logged even if this fails
@@ -123,7 +124,7 @@ export async function POST(request: NextRequest) {
 
       // Log new session
       const newSessionId = await logFn({
-        userId: userId || null,
+        userId,
         guestSessionId: guestSessionId || null,
         mode,
         language,
@@ -141,7 +142,7 @@ export async function POST(request: NextRequest) {
         tokensEarned: tokensEarned || 0,
         tokensSpent: tokensSpent || 0,
         cluesUsed: cluesUsed || 0,
-        roomCode: roomCode || null,
+        roomCode: null, // multiplayer sessions are logged by the game server
         playerCount: playerCount || null,
         finalRank: finalRank || null,
         deviceType: deviceType || null,
