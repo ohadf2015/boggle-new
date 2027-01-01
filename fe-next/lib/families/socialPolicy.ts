@@ -81,22 +81,18 @@ export function computeSocialTier(
 /**
  * Resolve effective capabilities for a tier.
  * - base: adult → full; child/unknown → safe default.
- * - then merge an adult-set override on top.
- *
- * The override is only writable behind an adult-action gate (server-side, from
- * the caller's stored age), so:
- *  - a CHILD cannot raise their own caps (they can't write the override), and
- *  - an ADULT may voluntarily REDUCE their own functionality (e.g. turn their
- *    own chat off) — "select different levels of functionality" per the policy.
- * An override can never elevate beyond the adult baseline, so applying it to an
- * adult is always safe.
+ * - an override can only switch a capability off, for every tier.
  */
 export function resolveSocialCapabilities(
   tier: SocialTier,
   adultOverride?: Partial<SocialCapabilities> | null,
 ): SocialCapabilities {
   const base = tier === 'adult' ? ADULT_CAPABILITIES : CHILD_CAPABILITIES_DEFAULT;
-  return { ...base, ...(adultOverride ?? {}) };
+  const caps = { ...base };
+  for (const key of Object.keys(caps) as (keyof SocialCapabilities)[]) {
+    if (adultOverride?.[key] === false) caps[key] = false;
+  }
+  return caps;
 }
 
 /**

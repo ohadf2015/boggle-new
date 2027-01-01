@@ -75,7 +75,7 @@ describe('resolveSocketSocialContext — authenticated users', () => {
     expect(ctx.caps.customDisplayName).toBe(false);
   });
 
-  it('applies an adult-set override to raise a child capability', async () => {
+  it('never lets an override raise a child capability', async () => {
     getSupabaseMock.mockReturnValue(
       fakeSupabaseReturning({
         birth_year: CURRENT_YEAR - 9,
@@ -84,8 +84,8 @@ describe('resolveSocketSocialContext — authenticated users', () => {
     );
     const socket = makeSocket({ verifiedUserId: 'kid' });
     const ctx = await resolveSocketSocialContext(socket as never);
-    expect(ctx.caps.friendMessaging).toBe(true);
-    expect(ctx.caps.publicRoomChat).toBe(false); // not in override → still off
+    expect(ctx.caps.friendMessaging).toBe(false);
+    expect(ctx.caps.friendManagement).toBe(false);
   });
 
   it('treats an authed profile with no birth_year as unknown (restricted)', async () => {
