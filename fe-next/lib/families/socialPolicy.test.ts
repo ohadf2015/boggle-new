@@ -68,17 +68,8 @@ describe('resolveSocialCapabilities', () => {
     expect(resolveSocialCapabilities('unknown')).toEqual(CHILD_CAPABILITIES_DEFAULT);
   });
 
-  it('lets an adult-set override RAISE specific capabilities for a child', () => {
-    // adult enables friends-only chat for their kid
-    const caps = resolveSocialCapabilities('child', {
-      friendMessaging: true,
-      friendManagement: true,
-    });
-    expect(caps.friendMessaging).toBe(true);
-    expect(caps.friendManagement).toBe(true);
-    // surfaces not in the override stay off
-    expect(caps.publicRoomChat).toBe(false);
-    expect(caps.customDisplayName).toBe(false);
+  it.each(['child', 'unknown'] as const)('an override never raises a capability for %s', (tier) => {
+    expect(resolveSocialCapabilities(tier, { friendMessaging: true, friendManagement: true })).toEqual(CHILD_CAPABILITIES_DEFAULT);
   });
 
   it('lets an adult-set override turn a default-on capability OFF (level of functionality)', () => {
@@ -106,12 +97,12 @@ describe('isFreeformRestricted', () => {
     expect(isFreeformRestricted(resolveSocialCapabilities('adult'))).toBe(false);
   });
 
-  it('becomes false once an adult re-enables the freeform surfaces', () => {
+  it('stays true for a child whatever the override says', () => {
     const caps: SocialCapabilities = resolveSocialCapabilities('child', {
       publicRoomChat: true,
       friendMessaging: true,
       customDisplayName: true,
     });
-    expect(isFreeformRestricted(caps)).toBe(false);
+    expect(isFreeformRestricted(caps)).toBe(true);
   });
 });

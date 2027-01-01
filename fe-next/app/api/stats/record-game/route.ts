@@ -9,6 +9,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import { calculateGameXp, getLevelFromXp, checkLevelUp, getTitleForLevel } from '@/backend/modules/xpManager';
 import { grantPlayerXp, scaleBreakdown } from '@/backend/modules/xpGrant';
 import { checkLifetimeAchievements, type UserStats } from '@/backend/modules/achievementManager';
@@ -98,6 +99,8 @@ export async function POST(request: NextRequest) {
 
     const { score, wordCount, longestWord, timePlayed, achievementCount, mode, maxCombo, isDailyChallenge, longWordsFound } = validation.data;
     const userId = user.id;
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ error: 'Failed to update stats' }, { status: 503 });
     let questUpdate: { completed: boolean; questType: string; xpReward: number; description: string } | null = null;
 
     // Daily challenge competitive stats are owned by the validated, idempotent
@@ -164,7 +167,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Update profile stats
-    const { error: updateError } = await supabase
+    const { error: updateError } = await admin
       .from('profiles')
       .update(updates)
       .eq('id', userId);
@@ -175,7 +178,7 @@ export async function POST(request: NextRequest) {
     }
 
     // increment_player_xp applies prestige, diminishing returns and the daily cap.
-    const gameGrant = await grantPlayerXp(supabase, userId, xpResult.totalXp);
+    const gameGrant = await grantPlayerXp(admin, userId, xpResult.totalXp);
     const profileLevel = profile?.current_level || getLevelFromXp(profile?.total_xp || 0);
     let oldLevel = gameGrant?.oldLevel ?? profileLevel;
     let newTotalXp = gameGrant?.newTotalXp ?? (profile?.total_xp || 0);
@@ -208,7 +211,7 @@ export async function POST(request: NextRequest) {
         for (const achievement of newLifetimeAchievements) {
           updatedCounts[achievement.key] = (updatedCounts[achievement.key] || 0) + 1;
         }
-        await supabase
+        await admin
           .from('profiles')
           .update({ achievement_counts: updatedCounts })
           .eq('id', userId);
@@ -256,7 +259,7 @@ export async function POST(request: NextRequest) {
     if (levelUpInfo.leveledUp) {
       const newTitle = getTitleForLevel(newLevel);
       if (newTitle && newTitle !== profile?.player_title) {
-        await supabase
+        await admin
           .from('profiles')
           .update({ player_title: newTitle })
           .eq('id', userId);

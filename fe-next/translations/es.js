@@ -22104,6 +22104,7 @@ const es = {
     "birthYearLabel": "Año de nacimiento",
     "birthYearPlaceholder": "Selecciona un año",
     "ageGateError": "Algo salió mal. Inténtalo de nuevo.",
+    "ageGateLocked": "Tu año de nacimiento ya está guardado y no se puede cambiar aquí. Si no es correcto, pide a tu madre, padre o tutor que nos escriba.",
     "ageGateConfirm": "Continuar",
     "saving": "Guardando…",
     "reminderTitle": "Mantente seguro en línea",

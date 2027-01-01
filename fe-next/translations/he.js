@@ -22024,6 +22024,7 @@ const he = {
     "birthYearLabel": "שנת לידה",
     "birthYearPlaceholder": "בחרו שנה",
     "ageGateError": "משהו השתבש. נסו שוב.",
+    "ageGateLocked": "שנת הלידה כבר שמורה ואי אפשר לשנות אותה כאן. אם היא לא נכונה, בקשו מאחד ההורים לפנות אלינו.",
     "ageGateConfirm": "המשך",
     "saving": "שומר…",
     "reminderTitle": "שמרו על עצמכם ברשת",

@@ -37,6 +37,14 @@ vi.mock('@/utils/supabase/server', () => ({
       select: (...args: unknown[]) => mockSelect(...args),
       update: (...args: unknown[]) => mockUpdate(...args),
     }),
+  }),
+}));
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({
+    from: () => ({
+      select: (...args: unknown[]) => mockSelect(...args),
+      update: (...args: unknown[]) => mockUpdate(...args),
+    }),
     rpc: (...args: unknown[]) => mockRpc(...args),
   }),
 }));

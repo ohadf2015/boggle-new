@@ -4,11 +4,8 @@ import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
+import { claimAllowed, withinDailyCeiling } from '@/lib/economy/clientCoinClaims';
 
-// Server-side coin amount limits to prevent abuse
-// Daily rewards: base(25) + efficiency(50) + streak(100*10=1000) + streakBonus ≈ up to ~1500
-// Game rewards: capped at MAX_GAME_REWARD (500) in coinManager.ts
-const MAX_COIN_AWARD = 2000;
 const MAX_COIN_SPEND = 10000;
 
 /**
@@ -17,7 +14,7 @@ const MAX_COIN_SPEND = 10000;
  * Validates auth, caps amounts, and provides audit trail.
  *
  * Body: { amount: number, reason: string, metadata?: Record<string, string | number> }
- * - Positive amount = add coins (capped at MAX_COIN_AWARD)
+ * - Positive amount = add coins (known reasons only, see lib/economy/clientCoinClaims)
  * - Negative amount = spend coins (capped at MAX_COIN_SPEND)
  */
 export async function POST(request: NextRequest) {
@@ -51,7 +48,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Cap amounts to prevent abuse
-    if (amount > 0 && amount > MAX_COIN_AWARD) {
+    if (amount > 0 && !claimAllowed(reason, amount)) {
       return NextResponse.json(
         { error: 'Amount exceeds maximum award limit' },
         { status: 400 }
@@ -82,6 +79,9 @@ export async function POST(request: NextRequest) {
     const admin = createAdminClient();
     if (!admin) {
       return NextResponse.json({ success: false, error: 'Failed to process coin transaction' }, { status: 500 });
+    }
+    if (amount > 0 && !isAdReward && !(await withinDailyCeiling(user.id, reason, amount))) {
+      return NextResponse.json({ success: false, error: 'Daily coin limit reached' }, { status: 400 });
     }
     const { data, error } = await admin.rpc(rpcName, {
       p_user_id: user.id,
