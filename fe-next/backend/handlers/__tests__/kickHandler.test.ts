@@ -70,6 +70,7 @@ vi.mock('../../utils/playerCleanup.js', () => ({
 }));
 
 import { registerKickHandler } from '../kickHandler';
+import { isKicked } from '../../modules/kickList';
 
 // Helper to create mock socket
 function createMockSocket(id = 'host-socket-1'): Socket {
@@ -122,6 +123,36 @@ describe('kickHandler', () => {
   describe('kickPlayer event', () => {
     it('should register kickPlayer event handler', () => {
       expect(socket.on).toHaveBeenCalledWith('kickPlayer', expect.any(Function));
+    });
+
+    describe('who a kick covers', () => {
+      const kickSeat = (overrides = {}) => {
+        const game = createGame(overrides);
+        Object.assign(game.users.Player2, { authUserId: 'user-2', guestTokenHash: 'seat-2' });
+        mockGetGameBySocketId.mockReturnValue('TEST123');
+        mockGetGame.mockReturnValue(game);
+        socket._handlers['kickPlayer']({ targetUsername: 'Player2' });
+        return game as unknown as Parameters<typeof isKicked>[0];
+      };
+
+      it('follows the account and the guest seat to another name', () => {
+        const game = kickSeat();
+        expect(isKicked(game, { username: 'New', authUserId: 'user-2' })).toBe(true);
+        expect(isKicked(game, { username: 'New', guestTokenHash: 'seat-2' })).toBe(true);
+        expect(isKicked(game, { username: 'Other', authUserId: 'user-3', guestTokenHash: 'seat-3' })).toBe(false);
+      });
+
+      it('covers only the name in a class', () => {
+        const game = kickSeat({ isClassroom: true });
+        expect(isKicked(game, { username: 'Player2' })).toBe(true);
+        expect(isKicked(game, { username: 'New', guestTokenHash: 'seat-2' })).toBe(false);
+      });
+
+      it('still reads rooms saved with names only', () => {
+        const game = { ...createGame(), kickedPlayers: new Set(['Player2']) } as unknown as Parameters<typeof isKicked>[0];
+        expect(isKicked(game, { username: 'Player2' })).toBe(true);
+        expect(isKicked(game, { username: 'New', guestTokenHash: 'x' })).toBe(false);
+      });
     });
 
     it('should kick a player when host sends kickPlayer', () => {

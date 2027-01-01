@@ -74,7 +74,7 @@ vi.mock('../../utils/timerManager', () => ({
   default: { clearGameTimer: vi.fn() }, clearGameTimer: vi.fn(),
 }));
 
-vi.mock('../../utils/gameStartCoordinator', () => ({ default: { cancel: vi.fn() } }));
+vi.mock('../../utils/gameStartCoordinator', () => ({ default: { cancel: vi.fn(), handlePlayerDisconnect: vi.fn() } }));
 vi.mock('../../services/gameLifecycle/gameTimer.js', () => ({ startGameTimer: vi.fn(), resumeGameTimerIfMissing: vi.fn() }));
 vi.mock('../../services/gameLifecycle/gameTimer', () => ({ startGameTimer: vi.fn(), resumeGameTimerIfMissing: vi.fn() }));
 
@@ -112,6 +112,7 @@ vi.mock('../classroomSeatGate', () => ({ checkClassroomSeat: mockCheckSeat }));
 vi.mock('../playerDataInit', () => ({ ensurePlayerState: vi.fn().mockResolvedValue(undefined) }));
 
 import { registerPlayerJoinHandlers } from '../playerJoinHandler';
+import { executeKick } from '../kickHandler';
 import { handleReconnection, handleLateJoin } from '../playerReconnectHandler';
 
 function captureJoinHandler() {
@@ -309,5 +310,37 @@ describe('PlayerJoinHandler — seat avatar', () => {
     await join({ gameCode: 'ABC123', username: 'Friend', avatar: { emoji: 'OLD', color: '#111111', avatarImage: 'pizza-pete' } });
     expect(seatedAvatar()).toContain('customAvatar');
     expect(seatedAvatar()).not.toMatch(/OLD|pizza-pete|#111111/);
+  });
+});
+
+describe('PlayerJoinHandler: a player the host removed', () => {
+  const kickedError = () => (emitError as unknown as { mock: { calls: unknown[][] } }).mock.calls.find((c) => c[1] === 'PLAYER_KICKED');
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetGameUsers.mockReturnValue([]);
+    mockGetActiveRooms.mockReturnValue([]);
+    mockGetSocketIdByUsername.mockReturnValue(undefined);
+    mockIsInProgress.mockReturnValue(false);
+    mockCheckSeat.mockResolvedValue({ game: null, refused: false });
+    const users = { Sam: { socketId: 'old', guestTokenHash: 'hash-1' } };
+    const game = roomGame({ users, hostSocketId: 'h' });
+    mockGetGame.mockReturnValue(game);
+    executeKick({} as Server, 'ABC123', 'Sam', 'host');
+    game.users = {};
+  });
+
+  it('stays out under another name', async () => {
+    const { join } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Alex', guestTokenHash: 'hash-1' });
+    expect(kickedError()).toBeTruthy();
+    expect(mockAddUserToGame).not.toHaveBeenCalled();
+  });
+
+  it('does not keep anybody else out', async () => {
+    const { join } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Alex', guestTokenHash: 'hash-2' });
+    expect(kickedError()).toBeUndefined();
+    expect(mockAddUserToGame).toHaveBeenCalled();
   });
 });
