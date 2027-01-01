@@ -134,4 +134,11 @@ export type EducationGrowthEvent =
   // The trial page the day-before email opens. Props: { state } on viewed.
   | 'teacher_trial_page_viewed'
   | 'teacher_trial_cancel_completed'
-  | 'teacher_trial_feedback_completed';
+  | 'teacher_trial_feedback_completed'
+  // Exam trainer (admin-only). Never the score or the prediction, only that it happened.
+  // Props: { exam } on viewed and reported, { exam, kind, correct, total } on completed,
+  // { exam, answered, correct } on practice.
+  | 'exam_viewed'
+  | 'exam_completed'
+  | 'exam_practice_completed'
+  | 'exam_official_score_reported';

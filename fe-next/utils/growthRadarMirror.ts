@@ -62,6 +62,10 @@ const MIRRORED_EVENTS: ReadonlySet<string> = new Set([
   'consent_accepted',
   'consent_declined',
   'consent_custom_saved',
+  'exam_viewed',
+  'exam_completed',
+  'exam_practice_completed',
+  'exam_official_score_reported',
 ]);
 
 /** Keys matching this are dropped from mirrored props. `name` also covers

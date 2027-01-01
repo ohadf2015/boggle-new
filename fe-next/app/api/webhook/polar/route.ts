@@ -9,7 +9,8 @@
  * Events handled: subscription.* (Teacher Pro product only), order.paid,
  *   order.refunded (full refund ends Pro and revokes the subscription),
  *   checkout.completed, checkout.updated (status succeeded/confirmed/complete).
- * The one-time Teacher Pro year has its own handler (lib/education/pro/yearWebhook).
+ * The one-time Teacher Pro year has its own handler (lib/education/pro/yearWebhook),
+ * and so does the exam pass (lib/exams/server/pass), which never touches a tier.
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -35,6 +36,7 @@ import { notifyAdmins } from '@/lib/admin/adminNotifications'
 import { proNotice, refundNotice, refundRevokeFailedNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
 import { cleanAttribution } from '@/utils/eventContext'
 import { handleYearEvent, isYearProduct } from '@/lib/education/pro/yearWebhook'
+import { handleExamPassEvent, isExamPassProduct } from '@/lib/exams/server/pass'
 
 // Polar payloads are large; we only read a handful of fields.
 type WebhookPayload = any
@@ -209,6 +211,12 @@ export async function POST(request: NextRequest) {
     }
 
     console.log(`[Polar] Event: ${eventType}`, { userId })
+
+    // A product of its own: it must never reach the Teacher Pro tier logic below.
+    if (isExamPassProduct(getProductId(payload))) {
+      await handleExamPassEvent({ eventType, data: payload.data, userId })
+      return NextResponse.json({ received: true })
+    }
 
     if (isYearProduct(getProductId(payload))) {
       await handleYearEvent({ eventType, data: payload.data, userId, capture: (event) => captureFunnel(payload, userId, event) })
