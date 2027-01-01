@@ -1,3 +1,4 @@
+import { mayNotify } from '@/lib/rivals/contact';
 import type { Server } from 'socket.io';
 import * as friendsManager from './friendsManager';
 import { getSupabase } from './supabaseServer';
@@ -102,7 +103,9 @@ export async function runFriendAction(
           return { success: true, autoAccepted: true };
         }
       }
-      emitToUser(target, 'friends:requestReceived', { ...ids, fromName: actorName });
+      const db = getSupabase();
+      const named = !!db && (await mayNotify(db, actorId, target).catch(() => false));
+      emitToUser(target, 'friends:requestReceived', { ...ids, ...(named ? { fromName: actorName } : {}) });
       emitToUser(actorId, 'friends:requestSent', ids);
       notifyFriendRequest(target, actorName, actorId).catch(() => {});
       void flagSocialAbuse(getSupabase(), actorId, 'friend_requests');

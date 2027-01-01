@@ -5,6 +5,7 @@ import { isSupabaseConfigured, getSupabase } from './supabase';
 import logger from '../utils/logger';
 import { type FCMPayload, sendToUser } from './fcmService';
 import { getUserProfile } from '../utils/socialHelpers';
+import { mayNotify } from '@/lib/rivals/contact';
 import { emitLiveNotice, userHasLiveSocket } from '../utils/liveNotice';
 
 /**
@@ -295,6 +296,8 @@ export async function triggerPush(
   relatedEntityType?: string
 ): Promise<void> {
   try {
+    const db = senderId ? getSupabase() : null;
+    if (db && senderId && !(await mayNotify(db, senderId, userId))) return;
     const jobs: Promise<unknown>[] = [];
     // In-app toast on every connected socket in `user:<id>` (Redis adapter).
     // Skip FCM when they're already in the app so they don't also get a push

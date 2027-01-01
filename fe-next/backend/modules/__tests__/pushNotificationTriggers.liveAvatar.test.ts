@@ -8,6 +8,7 @@ const { mockGetUserProfile, mockSendToUser, mockInsert, mockMaybeSingle } = vi.h
   mockMaybeSingle: vi.fn(),
 }));
 
+vi.mock('@/lib/rivals/contact', () => ({ mayNotify: async () => true }));
 vi.mock('../fcmService', () => ({ sendToUser: (...args: unknown[]) => mockSendToUser(...args) }));
 vi.mock('../pushDedup', () => ({ shouldSendDirectMessagePush: vi.fn(async () => true) }));
 vi.mock('../supabase', () => ({
