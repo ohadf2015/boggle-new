@@ -5,7 +5,7 @@
  */
 import posthog from '@/lib/analytics/lazyPosthog';
 import { bestScoreFor, quickCoinsFor, quickXpFor, recordGuestRound } from '@/lib/quickPlay/guestProgress';
-import { getQuickPlayWordProgress } from '@/lib/quickPlay/wordCollection';
+import { collectGuestWords } from '@/lib/quickPlay/wordCollection';
 import { rollRoundLuck } from '@/shared/utils/roundLuck';
 import { updateGuestStatsAfterGame } from '@/utils/guestManager';
 import type { QuickRival } from './QuickPlayResults';
@@ -13,17 +13,13 @@ import type { CollectedWord } from './QuickWordsCollected';
 import type { ChallengeInfo } from './useQuickChallenge';
 import type { QuickRoundResult, QuickSubmitOutcome } from './types';
 
-/** Which of this round's words the player had never found before. A failed
- * lookup costs the ★ badges and leaves the total unknown (null). */
-export async function collectWords(result: QuickRoundResult, userId: string | null): Promise<{ words: CollectedWord[]; total: number | null }> {
+/** Which of this round's words a guest had never found before. Signed-in players
+ * have no stored collection, so they get no ★ badges and no total (null). */
+export function collectWords(result: QuickRoundResult, userId: string | null): { words: CollectedWord[]; total: number | null } {
   const roundWords = result.words ?? [];
-  try {
-    const progress = await getQuickPlayWordProgress(roundWords, userId);
-    const fresh = new Set(progress.new.map((w) => w.toLowerCase()));
-    return { words: roundWords.map((w) => ({ ...w, isNew: fresh.has(w.word.toLowerCase()) })), total: progress.total };
-  } catch {
-    return { words: roundWords.map((w) => ({ ...w, isNew: false })), total: null };
-  }
+  if (userId) return { words: roundWords.map((w) => ({ ...w, isNew: false })), total: null };
+  const { new: fresh, total } = collectGuestWords(roundWords);
+  return { words: roundWords.map((w) => ({ ...w, isNew: fresh.includes(w.word) })), total };
 }
 
 /**

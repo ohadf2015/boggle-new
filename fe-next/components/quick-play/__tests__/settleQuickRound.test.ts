@@ -6,8 +6,6 @@ import type { QuickRoundResult } from '../types';
 
 const capture = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/analytics/lazyPosthog', () => ({ default: { capture } }));
-const wordProgress = vi.hoisted(() => vi.fn());
-vi.mock('@/lib/quickPlay/wordCollection', () => ({ getQuickPlayWordProgress: wordProgress }));
 const updateGuestStatsAfterGame = vi.hoisted(() => vi.fn());
 vi.mock('@/utils/guestManager', () => ({ updateGuestStatsAfterGame }));
 
@@ -44,18 +42,20 @@ describe('recordLocally', () => {
 });
 
 describe('collectWords', () => {
-  it('stars the words found for the first time, in any case', async () => {
-    wordProgress.mockResolvedValue({ new: ['CAT'], total: 12 });
-    const { words, total } = await collectWords(result, null);
+  it('stars the words a guest found for the first time, in any case', () => {
+    localStorage.setItem('quick_play_guest_words', JSON.stringify(['horses', 'dog']));
+    const { words, total } = collectWords({ ...result, words: [{ word: 'CAT', score: 3 }, { word: 'Horses', score: 9 }] }, null);
     expect(words.map((w) => w.isNew)).toEqual([true, false]);
-    expect(total).toBe(12);
+    expect(total).toBe(3);
   });
 
-  it('keeps the words when the lookup fails', async () => {
-    wordProgress.mockRejectedValue(new Error('down'));
-    const { words, total } = await collectWords(result, null);
-    expect(words.map((w) => w.word)).toEqual(['cat', 'horses']);
+  it('claims nothing about a signed-in player, whose words are not stored', () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal('fetch', fetchSpy);
+    const { words, total } = collectWords(result, 'u1');
+    expect(words.map((w) => [w.word, w.isNew])).toEqual([['cat', false], ['horses', false]]);
     expect(total).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
 

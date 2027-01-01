@@ -3,7 +3,7 @@
  * support guest persistence via localStorage.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { getPlayerCollectedWords, mergeGuestWords, saveGuestWords, getNewWordsFromRound, getQuickPlayWordProgress } from '@/lib/quickPlay/wordCollection';
+import { getGuestWords, mergeGuestWords, saveGuestWords, getNewWordsFromRound, collectGuestWords } from '@/lib/quickPlay/wordCollection';
 
 const mockLocalStorage = (() => {
   let store: Record<string, string> = {};
@@ -39,8 +39,13 @@ describe('wordCollection', () => {
     it('retrieves guest words from localStorage', () => {
       const words = ['apple', 'banana'];
       saveGuestWords(words);
-      const retrieved = getPlayerCollectedWords(null);
+      const retrieved = getGuestWords();
       expect(retrieved).toContain('apple');
+    });
+
+    it('starts over when the saved list is not a list', () => {
+      mockLocalStorage.setItem('quick_play_guest_words', '{"a":1}');
+      expect(collectGuestWords([{ word: 'apple' }])).toEqual({ new: ['apple'], total: 1 });
     });
 
     it('deduplicates on merge', () => {
@@ -53,29 +58,13 @@ describe('wordCollection', () => {
     });
   });
 
-  describe('guest word progress — critical ordering bug', () => {
-    it('FAILS: merge-before-detect loses all new words', async () => {
-      // This test EXPOSES the bug: merging BEFORE detecting new words returns []
-      mockLocalStorage.clear();
-      mockLocalStorage.setItem('quick_play_guest_words', JSON.stringify(['apple']));
-
-      const roundWords = [
-        { word: 'apple', score: 10 },  // Already collected
-        { word: 'banana', score: 15 }, // NEW
-      ];
-
-      const progress = await getQuickPlayWordProgress(roundWords, null);
-
-      // BUG: progress.new is [] because merge() added banana to collection first,
-      // then getNewWordsFromRound compares against a set that already contains it
-      console.log('BUGGY OUTPUT:', { collected: progress.collected, new: progress.new });
-
-      // THIS WILL FAIL with current code (bug is real)
-      expect(progress.new).toContain('banana');
-      expect(progress.new).not.toContain('apple');
+  describe('guest word progress', () => {
+    it('reports only the words the guest did not have yet', () => {
+      saveGuestWords(['apple']);
+      expect(collectGuestWords([{ word: 'apple' }, { word: 'banana' }])).toEqual({ new: ['banana'], total: 2 });
     });
 
-    it('tracks collection across rounds: same word not reported new twice', async () => {
+    it('tracks collection across rounds: same word not reported new twice', () => {
       mockLocalStorage.clear();
 
       // Round 1: find "apple" + "banana"
@@ -83,7 +72,7 @@ describe('wordCollection', () => {
         { word: 'apple', score: 10 },
         { word: 'banana', score: 15 },
       ];
-      const progress1 = await getQuickPlayWordProgress(round1, null);
+      const progress1 = collectGuestWords(round1);
       expect(progress1.new).toHaveLength(2);
       expect(progress1.total).toBe(2);
 
@@ -92,7 +81,7 @@ describe('wordCollection', () => {
         { word: 'apple', score: 10 },
         { word: 'cherry', score: 20 },
       ];
-      const progress2 = await getQuickPlayWordProgress(round2, null);
+      const progress2 = collectGuestWords(round2);
 
       // CRITICAL: apple was in round 2 but is NOT new
       expect(progress2.new).not.toContain('apple');
@@ -100,14 +89,14 @@ describe('wordCollection', () => {
       expect(progress2.total).toBe(3);
     });
 
-    it('preserves original casing from round in new words', async () => {
+    it('preserves original casing from round in new words', () => {
       mockLocalStorage.clear();
 
       const roundWords = [
         { word: 'Apple', score: 10 },    // Capital A (original casing from round)
         { word: 'BANANA', score: 15 },   // All caps (original casing from round)
       ];
-      const progress = await getQuickPlayWordProgress(roundWords, null);
+      const progress = collectGuestWords(roundWords);
 
       // new words should have original casing from the round, not lowercased
       expect(progress.new).toContain('Apple');

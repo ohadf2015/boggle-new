@@ -102,7 +102,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
   const [settled, setSettled] = useState<SettledRound | null>(null);
   const [rival, setRival] = useState<QuickRival | null>(null);
   const [totalPoints, setTotalPoints] = useState<number | null>(null);
-  const [collectionTotal, setCollectionTotal] = useState(0);
+  const [collectionTotal, setCollectionTotal] = useState<number | null>(null);
 
   const holdCalmUntilResults = useQuickResultsCalmBridge(phase === 'results');
   useOverlayQuietZoneClaim(phase === 'results', 'quick-results');
@@ -185,8 +185,8 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
       holdCalmUntilResults();
       try {
         const local = recordLocally(result, userId);
-        const collected = await collectWords(result, userId);
-        if (collected.total !== null) setCollectionTotal(collected.total);
+        const collected = collectWords(result, userId);
+        setCollectionTotal(collected.total);
         const outcome = await submitRound(result, {
           language,
           challengeId: challenge?.id || undefined,
