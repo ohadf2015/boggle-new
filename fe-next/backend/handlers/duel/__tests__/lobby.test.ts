@@ -96,16 +96,41 @@ describe('Duel Lobby Handlers', () => {
       expect(mockSocket.join).toHaveBeenCalledWith(`duel:lobby:${classroomId}`);
     });
 
-    it.each(['no', 'unavailable'])('keeps the lobby closed when membership is "%s"', async (answer) => {
-      mockMembers.mockResolvedValueOnce(answer);
-      registerLobbyHandlers(mockNamespace, mockSocket);
-      const handler = (mockSocket.on as Mock).mock.calls.find((call) => call[0] === 'duel:join-lobby')?.[1];
+    describe('membership lookup', () => {
+      const join = async () => {
+        registerLobbyHandlers(mockNamespace, mockSocket);
+        const handler = (mockSocket.on as Mock).mock.calls.find((call) => call[0] === 'duel:join-lobby')?.[1];
+        const done = handler({ classroomId: VALID_CLASSROOM_ID });
+        await vi.runAllTimersAsync();
+        await done;
+      };
+      const errors = () => (mockSocket.emit as Mock).mock.calls.filter((c) => c[0] === 'duel:error').map((c) => c[1].code);
 
-      await handler({ classroomId: VALID_CLASSROOM_ID });
+      beforeEach(() => { vi.useFakeTimers(); mockMembers.mockClear(); });
+      afterEach(() => { mockMembers.mockImplementation(async () => 'yes'); vi.useRealTimers(); });
 
-      expect(mockSocket.join).not.toHaveBeenCalled();
-      expect(mockNamespace.emit).not.toHaveBeenCalled();
-      expect((mockSocket.emit as Mock).mock.calls.map((c) => c[0])).toEqual(['duel:error']);
+      it('keeps the lobby closed for someone outside the class, without asking again', async () => {
+        mockMembers.mockImplementation(async () => 'no');
+        await join();
+        expect(mockSocket.join).not.toHaveBeenCalled();
+        expect(mockMembers).toHaveBeenCalledTimes(1);
+        expect(errors()).toEqual([undefined]);
+      });
+
+      it('joins when a failed lookup works on the next try', async () => {
+        mockMembers.mockResolvedValueOnce('unavailable');
+        await join();
+        expect(mockSocket.join).toHaveBeenCalledTimes(1);
+        expect(errors()).toEqual([]);
+      });
+
+      it('stays closed and says so when the lookup keeps failing', async () => {
+        mockMembers.mockImplementation(async () => 'unavailable');
+        await join();
+        expect(mockSocket.join).not.toHaveBeenCalled();
+        expect(mockMembers).toHaveBeenCalledTimes(3);
+        expect(errors()).toEqual(['LOBBY_UNAVAILABLE']);
+      });
     });
 
     it('should emit lobby-state to joining socket', async () => {

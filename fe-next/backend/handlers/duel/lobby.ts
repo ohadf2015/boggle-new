@@ -140,6 +140,8 @@ function removeFromAllLobbies(userId: string): string[] {
   return affectedClassrooms;
 }
 
+const LOOKUP_RETRY_MS = [300, 1000];
+
 // ==========================================
 // Handler Registration
 // ==========================================
@@ -175,11 +177,16 @@ export function registerLobbyHandlers(
 
       const { classroomId } = validation.data;
 
-      const member = await resolveAllInClassroom([userId], classroomId);
+      let member = await resolveAllInClassroom([userId], classroomId);
+      for (const wait of LOOKUP_RETRY_MS) {
+        if (member !== 'unavailable' || socket.disconnected) break;
+        await new Promise((resolve) => setTimeout(resolve, wait));
+        member = await resolveAllInClassroom([userId], classroomId);
+      }
       if (member !== 'yes') {
-        socket.emit('duel:error', {
-          message: member === 'no' ? 'You are not a member of this classroom' : 'Database not available',
-        });
+        socket.emit('duel:error', member === 'no'
+          ? { message: 'You are not a member of this classroom' }
+          : { message: 'Database not available', code: 'LOBBY_UNAVAILABLE' });
         return;
       }
       await socket.data.nameReady;

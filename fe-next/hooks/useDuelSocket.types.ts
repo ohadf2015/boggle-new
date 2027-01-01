@@ -184,7 +184,7 @@ export interface UseDuelSocketReturn {
   onRematchInvited: (cb: (data: RematchInvitedData) => void) => () => void;
   onRematchWithdrawn: (cb: (data: RematchWithdrawnData) => void) => () => void;
   onScoreSubmitted: (cb: (data: ScoreSubmittedData) => void) => () => void;
-  onError: (cb: (data: { message: string }) => void) => () => void;
+  onError: (cb: (data: { message: string; code?: string }) => void) => () => void;
   // Real-time event listeners
   onDuelStarted: (cb: (data: DuelStartedData) => void) => () => void;
   onWordAccepted: (cb: (data: WordAcceptedData) => void) => () => void;
