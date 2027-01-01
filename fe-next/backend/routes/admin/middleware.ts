@@ -147,7 +147,7 @@ export async function adminAuth(req: AdminRequest, res: Response, next: NextFunc
     // Check if user is admin - server-side verification
     const { data: profile, error: profileError } = await supabase
       .from('profiles')
-      .select('is_admin, username, display_name, admin_role')
+      .select('is_admin, username, admin_role')
       .eq('id', user.id)
       .single();
 
@@ -163,16 +163,6 @@ export async function adminAuth(req: AdminRequest, res: Response, next: NextFunc
       username: profile.username,
       admin_role: profile.admin_role ?? 'viewer',
     };
-
-    // Forward admin context to downstream Next.js handlers via mutated request
-    // headers — saves a duplicate getUser+profile roundtrip in App Router routes
-    // mounted under /api/admin (e.g. android-release send routes).
-    // Header values must be ASCII (RFC 7230); non-ASCII names crash undici's
-    // ByteString conversion — percent-encode and decodeURIComponent on read.
-    req.headers['x-admin-user-id'] = user.id;
-    req.headers['x-admin-email'] = encodeURIComponent(user.email ?? '');
-    req.headers['x-admin-username'] = encodeURIComponent(profile.username ?? '');
-    req.headers['x-admin-display-name'] = encodeURIComponent(profile.display_name ?? '');
 
     // Log successful admin access (no PII — use admin ID only)
     logger.debug('ADMIN_API', `Admin access: ${user.id} -> ${req.method} ${req.path} [${requestId}]`);
