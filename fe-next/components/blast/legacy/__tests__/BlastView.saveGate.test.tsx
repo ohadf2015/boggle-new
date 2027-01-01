@@ -65,8 +65,8 @@ vi.mock('@/contexts/CoinContext', () => ({
 }));
 
 vi.mock('@/components/blast/legacy/BlastResultsSummary', () => ({
-  BlastResultsSummary: ({ results }: any) => (
-    <div data-testid="mock-blast-results" data-coins={results.sessionCoins} data-limit={String(!!results.coinLimitReached)} />
+  BlastResultsSummary: ({ results, onPlayAgain }: any) => (
+    <div data-testid="mock-blast-results" onClick={onPlayAgain} data-coins={results.sessionCoins} data-limit={String(!!results.coinLimitReached)} />
   ),
 }));
 
@@ -164,7 +164,51 @@ describe('BlastView — save gate', () => {
     clearWave();
     failWave();
     await act(async () => {});
-    expect(screen.getByTestId('mock-blast-results').dataset).toMatchObject({ coins: '0', limit: 'true' });
+    expect(screen.getByTestId('mock-blast-results').dataset.limit).toBe('true');
+    expect(screen.getByTestId('mock-blast-results').dataset.coins).toBeUndefined();
+  });
+
+  const shownCoins = () => screen.getByTestId('mock-blast-results').dataset.coins;
+
+  it('shows the coins only once they are credited', async () => {
+    let credited = (_c: { granted: number; limitReached: boolean; newBalance: number }) => {};
+    creditCoins.mockImplementationOnce(() => new Promise((ok) => { credited = ok; }));
+    startRun();
+    expect(blastGameProps.current.paysCoins).toBe(true);
+    clearWave();
+    failWave();
+    expect(shownCoins()).toBeUndefined();
+    await act(async () => credited({ granted: 55, limitReached: false, newBalance: 55 }));
+    expect(shownCoins()).toBe('55');
+  });
+
+  it.each([
+    ['refused', () => Promise.resolve({ granted: 0, limitReached: false, newBalance: 0 })],
+    ['lost', () => Promise.reject(new Error('offline'))],
+  ])('shows no coins when the claim was %s', async (_name, answer) => {
+    creditCoins.mockImplementationOnce(answer);
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(shownCoins()).toBeUndefined();
+  });
+
+  it('a later run in the same visit is saved, pays nothing and shows no coins', async () => {
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(Number(shownCoins())).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId('mock-blast-results'));
+    fireEvent.click(screen.getByTestId('play-button'));
+    expect(blastGameProps.current.paysCoins).toBe(false);
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(saveBlastResult).toHaveBeenCalledTimes(2);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+    expect(shownCoins()).toBeUndefined();
   });
 
   it('does NOT save or bank when wave 1 is lost without the ad', () => {
