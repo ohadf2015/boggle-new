@@ -21,6 +21,7 @@ async function payReferrer(
     p_xp_amount: reward.xp,
   });
 
+  // No second way to pay: an RPC whose answer got lost may have paid already.
   if (xpError) {
     console.error('Error granting milestone XP:', xpError);
     captureApiError(new Error(xpError.message), '/api/referral/milestone', {
@@ -28,24 +29,6 @@ async function payReferrer(
       userId,
       statusCode: 500,
     });
-    // Try direct update if RPC fails
-    const { data: fallbackProfile } = await admin
-      .from('profiles')
-      .select('referral_reward_xp, total_xp')
-      .eq('id', referrerId)
-      .single();
-
-    const { error: fallbackError } = await admin
-      .from('profiles')
-      .update({
-        total_xp: (fallbackProfile?.total_xp || 0) + reward.xp,
-        referral_reward_xp: (fallbackProfile?.referral_reward_xp || 0) + reward.xp,
-      })
-      .eq('id', referrerId);
-
-    if (fallbackError) {
-      console.error('Fallback XP update also failed:', fallbackError);
-    }
   }
 
   // Grant reward coins to referrer via atomic sync_coins RPC

@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 type Row = Record<string, unknown>;
 const store = vi.hoisted(() => ({ profiles: [] as Record<string, unknown>[], referrals: [] as Record<string, unknown>[] }));
-const rpc = vi.hoisted(() => vi.fn(async (_name: string, _args: Record<string, unknown>) => ({ data: null, error: null })));
+const rpc = vi.hoisted(() => vi.fn(async (_name: string, _args: Record<string, unknown>): Promise<{ data: null; error: { message: string } | null }> => ({ data: null, error: null })));
+const inserted = vi.hoisted(() => vi.fn());
 
 /** Rows in memory: a write applies to the rows its filters match when it runs, as one statement does. */
 function table(name: string) {
@@ -17,7 +18,7 @@ function table(name: string) {
   const b: Record<string, unknown> = {
     select: () => b,
     update: (p: Row) => { patch = p; return b; },
-    insert: () => b,
+    insert: (row: Row) => { inserted(name, row); return b; },
     eq: (c: string, v: unknown) => { filters.push((r) => r[c] === v); return b; },
     is: (c: string, v: unknown) => { filters.push((r) => (r[c] ?? null) === v); return b; },
     not: (c: string, _op: string, v: unknown) => { filters.push((r) => r[c] !== v); return b; },
@@ -35,6 +36,7 @@ vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => ({ from: tab
 vi.mock('@/utils/sentry', () => ({ captureApiError: vi.fn() }));
 
 import { NextRequest } from 'next/server';
+import { captureApiError } from '@/utils/sentry';
 import { POST as claimCode } from '../route';
 import { POST as reachMilestone } from '../milestone/route';
 
@@ -45,6 +47,8 @@ const fiveAtOnce = (send: () => Promise<Response>) => Promise.all(Array.from({ l
 describe('referral rewards', () => {
   beforeEach(() => {
     rpc.mockClear();
+    inserted.mockClear();
+    vi.mocked(captureApiError).mockClear();
     store.profiles = [
       { id: 'friend', referral_code: 'ABC123', referral_count: 0 },
       { id: 'new', referred_by: null, total_games: 2 },
@@ -95,5 +99,19 @@ describe('referral rewards', () => {
       }
     }
     expect(paidFor()).toEqual(reasons(ALL));
+  });
+
+  it('reports a failed XP grant without writing the profile, and goes on with the coins', async () => {
+    played(1);
+    Object.assign(store.profiles[0], { total_xp: 100, referral_reward_xp: 0 });
+    const before = structuredClone(store.profiles);
+    rpc.mockImplementationOnce(async () => ({ data: null, error: { message: 'answer lost' } }));
+
+    expect((await report('first_game_played')).success).toBe(true);
+    expect(rpc.mock.calls[0][0]).toBe('increment_profile_xp');
+    expect(store.profiles).toEqual(before);
+    expect(captureApiError).toHaveBeenCalledWith(expect.objectContaining({ message: 'answer lost' }), '/api/referral/milestone', expect.anything());
+    expect(paidFor()).toEqual(reasons(['first_game_played']));
+    expect(inserted).toHaveBeenCalledWith('referral_rewards', expect.objectContaining({ reward_type: 'milestone_first_game_played' }));
   });
 });
