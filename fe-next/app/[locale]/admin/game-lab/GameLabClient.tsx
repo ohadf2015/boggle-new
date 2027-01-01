@@ -13,7 +13,6 @@ const GAGS: Array<[string, MascotEvent]> = [
   ['Duck hop', { kind: 'word-submitted', wordLength: 4, gemLetterUsed: false }],
   ['Rocket launch', { kind: 'word-submitted', wordLength: 7, gemLetterUsed: false }],
   ['Screen splat', { kind: 'word-rejected' }],
-  ['Stampede', { kind: 'combo-milestone', level: 5 }],
 ];
 
 const button = 'min-h-11 rounded-neo border-[3px] border-neo-black bg-neo-cream px-3 font-neo-display text-sm font-black uppercase text-neo-black shadow-hard active:translate-y-0.5';
