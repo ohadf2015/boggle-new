@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     if (!admin) {
       return NextResponse.json({ success: false, error: 'Failed to process coin transaction' }, { status: 500 });
     }
-    if (amount > 0 && !isAdReward && !(await withinDailyCeiling(user.id, amount))) {
+    if (amount > 0 && !isAdReward && !(await withinDailyCeiling(user.id, reason, amount))) {
       return NextResponse.json({ success: false, error: 'Daily coin limit reached' }, { status: 400 });
     }
     const { data, error } = await admin.rpc(rpcName, {

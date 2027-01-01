@@ -222,13 +222,25 @@ describe('POST /api/coins', () => {
   );
 
   it('stops paying past the daily ceiling, and pays when the counter is down', async () => {
-    redis.incrby.mockResolvedValueOnce(15_001);
+    redis.incrby.mockResolvedValueOnce(100).mockResolvedValueOnce(15_001);
     const over = await post({ amount: 100, reason: 'Daily Challenge' });
     expect(over.res.status).toBe(400);
     expect(over.rpc).not.toHaveBeenCalled();
 
     redis.incrby.mockRejectedValueOnce(new Error('down'));
     expect((await post({ amount: 100, reason: 'Daily Challenge' })).res.status).toBe(200);
+  });
+
+  it('stops one reason past its own daily limit while the others still pay', async () => {
+    const totals = new Map<string, number>();
+    redis.incrby.mockImplementation(async (key: string, n: number) => {
+      totals.set(key, (totals.get(key) ?? 0) + n);
+      return totals.get(key);
+    });
+    const claim = async (reason: string) => (await post({ amount: 100, reason })).res.status;
+    for (let i = 0; i < 30; i++) expect(await claim('Brain Drill')).toBe(200);
+    expect(await claim('Brain Drill')).toBe(400);
+    expect(await claim('Daily Challenge')).toBe(200);
   });
 
   it('spends are not limited to known reasons', async () => {
