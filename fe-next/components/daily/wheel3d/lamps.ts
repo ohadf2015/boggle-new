@@ -13,5 +13,8 @@ export function lampLevel(index: number, words: number): LampLevel {
 /** The lamp the newest word lit. */
 export const freshLamp = (words: number): number | null => (words > 0 ? (words - 1) % LAMPS : null);
 
+/** The letter at twelve o'clock covers the lamps behind it, so the first word lights the first one clear of it. */
+const FIRST = 2;
+
 /** Degrees from twelve o'clock: clockwise, or the other way when the words read right to left. */
-export const lampAngle = (index: number, dir: 'ltr' | 'rtl'): number => (index * 360) / LAMPS * (dir === 'rtl' ? -1 : 1);
+export const lampAngle = (index: number, dir: 'ltr' | 'rtl'): number => ((index + FIRST) * 360) / LAMPS * (dir === 'rtl' ? -1 : 1);
