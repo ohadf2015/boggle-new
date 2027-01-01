@@ -28,6 +28,9 @@ const StateSchema = z
 /** Above the daily tower's 3,000 m, for an endless run. Taller claims are stored at the cap. */
 const MAX_BEST_HEIGHT_M = 10_000;
 const MAX_BEST_FLOORS = 10_000;
+/** One save raises the record by at most the daily tower's ceiling. The client sends its full height each time, so a longer climb lands over the next saves. */
+const MAX_GROWTH_M = 3_000;
+const MAX_GROWTH_FLOORS = 1_000;
 
 const BodySchema = z.object({
   heightM: z.number().min(0).max(1e9),
@@ -81,14 +84,24 @@ export async function POST(request: NextRequest) {
     const supabase = getSupabaseAdmin();
     if (!supabase) return NextResponse.json({ error: 'db unavailable' }, { status: 503 });
 
+    const { data: before, error: readError } = await supabase
+      .from('word_tower_progress')
+      .select('best_height_m, best_floors')
+      .eq('player_id', user.id)
+      .maybeSingle();
+    if (readError) {
+      captureApiError(readError as unknown as Error, 'word-tower-progress-post');
+      return NextResponse.json({ error: 'failed to save' }, { status: 500 });
+    }
+
     // Upsert: monotonic best_* / totals are clamped by the BEFORE UPDATE trigger.
     const { error } = await supabase
       .from('word_tower_progress')
       .upsert(
         {
           player_id: user.id,
-          best_height_m: heightM,
-          best_floors: floors,
+          best_height_m: Math.min(heightM, (Number(before?.best_height_m) || 0) + MAX_GROWTH_M),
+          best_floors: Math.min(floors, (Number(before?.best_floors) || 0) + MAX_GROWTH_FLOORS),
           current_height_m: heightM,
           current_floors: floors,
           current_state: b.state,
