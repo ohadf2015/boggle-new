@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'crypto';
 
 interface GuestProof {
   guestTokenHash?: string | null;
-  /** Missing when the page was opened before seats had keys. */
+  /** Missing on a seat stored before seats had keys; null when the page that took it sent none. */
   seatKeyHash?: string | null;
 }
 
@@ -16,7 +16,9 @@ const TOKEN_HASH_PROVES_UNTIL = Date.UTC(2027, 0, 4);
 
 export const tokenHashStillProves = (now: number): boolean => now < TOKEN_HASH_PROVES_UNTIL;
 
-export function provesGuestSeat(seat: GuestProof, proof: GuestProof, now: number): boolean {
+/** `reserved`: somebody else is on the seat right now, or it is the host's. A seat taken without a key is then not given out for its hash. */
+export function provesGuestSeat(seat: GuestProof, proof: GuestProof, { now, reserved }: { now: number; reserved: boolean }): boolean {
   if (seat.seatKeyHash) return !!proof.seatKeyHash && same(seat.seatKeyHash, proof.seatKeyHash);
-  return tokenHashStillProves(now) && !!seat.guestTokenHash && !!proof.guestTokenHash && same(seat.guestTokenHash, proof.guestTokenHash);
+  if (!tokenHashStillProves(now) || (seat.seatKeyHash === null && reserved)) return false;
+  return !!seat.guestTokenHash && !!proof.guestTokenHash && same(seat.guestTokenHash, proof.guestTokenHash);
 }

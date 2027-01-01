@@ -78,7 +78,7 @@ describe('a guest seat and its key', () => {
     expect(JSON.stringify(room().users)).not.toContain(ana.seatKey);
     const sent = JSON.stringify([tab.all(), wire.mock.calls]);
     expect(sent).toContain('Ana');
-    for (const secret of [ana.seatKey, sha(ana.seatKey)]) expect(sent).not.toContain(secret);
+    for (const secret of [ana.seatKey, sha(ana.seatKey), ana.guestTokenHash]) expect(sent).not.toContain(secret);
   });
 
   it('the guest who made the room gets the host seat back for the key only', async () => {
@@ -95,20 +95,45 @@ describe('a guest seat and its key', () => {
     } finally { gsm.deleteGame('SEAT02'); }
   });
 
-  it('an older page gets its seat back for the hash every time, until the last day is over', async () => {
+  describe('a seat taken without a key', () => {
     const proof = { guestTokenHash: ana.guestTokenHash };
-    const first = open('old');
-    await first.join(ROOM, 'Ana', proof);
-    first.close();
-    for (const id of ['old-1', 'old-2']) {
-      const tab = open(id);
-      await tab.join(ROOM, 'Ana', proof);
-      expect(seatOf(id)).toBe('Ana');
+    const take = async (name = 'Ana') => { const tab = open('old'); await tab.join(ROOM, name, proof); return tab; };
+
+    it('is not given out while its page is connected', async () => {
+      await take();
+      await open('other').join(ROOM, 'Ana', proof);
+      await open('renamed').join(ROOM, 'Somebody', proof);
+      expect(seatOf('old')).toBe('Ana');
+      expect([seatOf('other'), seatOf('renamed')]).toEqual(['Ana 2', 'Somebody']);
+    });
+
+    it('goes back for its hash after every drop, and takes no key from whoever returns', async () => {
+      (await take()).close();
+      for (const [id, more] of [['old-1', {}], ['new-page', { seatKey: ana.seatKey }], ['old-2', {}]] as const) {
+        const tab = open(id);
+        await tab.join(ROOM, 'Ana', { ...proof, ...more });
+        expect(seatOf(id)).toBe('Ana');
+        expect(room().users.Ana.seatKeyHash).toBeNull();
+        tab.close();
+      }
+    });
+
+    it('is never given out when it is the host seat, but the same connection may ask again', async () => {
+      const tab = await take('Host');
+      await tab.join(ROOM, 'Host', proof);
+      expect(seatOf('old')).toBe('Host');
       tab.close();
-    }
-    vi.setSystemTime(AFTER);
-    await open('old-3').join(ROOM, 'Ana', proof);
-    expect(seatOf('old-3')).not.toBe('Ana');
+      await open('other').join(ROOM, 'Host', proof);
+      expect(seatOf('other')).toBe('Host 2');
+      expect(room().hostUsername).toBe('Host');
+    });
+
+    it('is not given out once the last day is over', async () => {
+      (await take()).close();
+      vi.setSystemTime(AFTER);
+      await open('late').join(ROOM, 'Ana', proof);
+      expect(seatOf('late')).toBe('Ana 2');
+    });
   });
 
   it('the key gets the seat back after that day as well', async () => {

@@ -233,7 +233,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     if (
       seated &&
       seated.socketId !== socket.id &&
-      !ownsSeat(io, game, username, { authUserId, guestTokenHash, seatKeyHash }, Date.now())
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash, seatKeyHash, socketId: socket.id, now: Date.now() })
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });

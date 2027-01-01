@@ -11,7 +11,7 @@ import logger from '../utils/logger.js';
 import { handleExistingAuthConnectionJoin } from './playerReconnectHandler';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { classroomSeatName, cleanClassroomSeatName } from './classroomSeatName';
-import { provesGuestSeat } from '../modules/seatKey.js';
+import { provesSeat } from './droppedSeats.js';
 import { practiceSeatToken } from './practiceSeat';
 import { signUpStartedFrom } from './signInHoldHandler.js';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
@@ -75,6 +75,7 @@ export async function resolveJoinIdentity(
     authUserId = undefined;
   }
 
+  const proves = (name: string) => provesSeat(io, game, name, { guestTokenHash, seatKeyHash, socketId: socket.id, now: input.now });
   let accountHasSeat = false;
   // Handle multi-tab detection and existing auth connection
   if (authUserId) {
@@ -94,7 +95,7 @@ export async function resolveJoinIdentity(
     // lookup and lose their seat (and host status): match what it proved.
     for (const [existingName, user] of Object.entries(game.users)) {
       const mayReturn = user.authUserId ? user.authUserId === authUserId : !authUserId || signUpStartedFrom(gameCode, existingName);
-      if (mayReturn && provesGuestSeat(user, { guestTokenHash, seatKeyHash }, input.now)) {
+      if (mayReturn && proves(existingName)) {
         if (existingName !== username) {
           logger.info('SOCKET', `Guest reconnect by seat proof: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
           username = existingName;
@@ -104,7 +105,7 @@ export async function resolveJoinIdentity(
     }
   }
   if (seat.game && authUserId) username = classroomSeatName(game.users, username, authUserId);
-  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, { authUserId, guestTokenHash, seatKeyHash }, game.language, input.now);
+  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, authUserId, game.language, proves);
 
   return { username, authUserId, guestTokenHash, seatKeyHash, practiceSeat };
 }

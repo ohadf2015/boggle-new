@@ -81,4 +81,9 @@ describe('a locked class lobby', () => {
     vi.setSystemTime(Date.UTC(2027, 0, 4));
     await expect(open('old-3').join(ROOM, 'Old', oldPage)).rejects.toThrow(/ROOM_LOCKED/);
   });
+
+  it('does not let a second person in for the hash while the first one is back', async () => {
+    await open('old-2').join(ROOM, 'Old', oldPage);
+    await expect(open('copy').join(ROOM, 'Somebody', oldPage)).rejects.toThrow(/ROOM_LOCKED/);
+  });
 });

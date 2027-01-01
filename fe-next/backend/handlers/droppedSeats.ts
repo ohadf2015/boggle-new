@@ -49,15 +49,29 @@ export function accountSeat(game: GameState | null | undefined, authUserId: stri
   return { username, isHost: game?.hostUsername === username };
 }
 
+interface SeatClaim {
+  authUserId?: string;
+  guestTokenHash?: string;
+  seatKeyHash?: string | null;
+  socketId: string;
+  now: number;
+}
+
+export function provesSeat(io: Server, game: GameState, username: string, claim: SeatClaim): boolean {
+  const seat = game.users[username];
+  const reserved = seat.socketId !== claim.socketId && (username === game.hostUsername || isConnectedTo(io, game.gameCode, seat.socketId));
+  return provesGuestSeat(seat, claim, { now: claim.now, reserved });
+}
+
 /** Whether the seat goes back to whoever asks for it. A name alone would hand over its score and host controls. */
-export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string; seatKeyHash?: string | null }, now: number): boolean {
+export function ownsSeat(io: Server, game: GameState, username: string, claim: SeatClaim): boolean {
   const seat = game.users[username];
   if (!seat || seat.isBot) return false;
-  if (seat.authUserId) return seat.authUserId === proof.authUserId;
-  if (provesGuestSeat(seat, proof, now)) return true;
+  if (seat.authUserId) return seat.authUserId === claim.authUserId;
+  if (provesSeat(io, game, username, claim)) return true;
   if (seat.seatKeyHash || isConnectedTo(io, game.gameCode, seat.socketId)) return false;
   // No joinedAt: stored before this release, whose pages rejoin with a bare name. Remove once this release has run for a day.
-  if (!seat.joinedAt) return !(seat.guestTokenHash && proof.guestTokenHash);
+  if (!seat.joinedAt) return !(seat.guestTokenHash && claim.guestTokenHash);
   return !seat.guestTokenHash && username !== game.hostUsername;
 }
 

@@ -12,7 +12,7 @@ import {
 export { LOBBY_LOCK_EVENTS, ROOM_LOCKED } from '@/shared/types/classroomLobbyLock';
 
 interface JoinIdentity {
-  users: Record<string, unknown>;
+  users: Record<string, { guestTokenHash?: string | null } | undefined>;
   username: string;
   authUserId: string | undefined;
   guestTokenHash?: string;
@@ -46,7 +46,9 @@ export function isLockedOut(record: LockRecord | null, who: JoinIdentity): boole
   const seats = record.settings.lobbyLockedSeats ?? [];
   if (who.authUserId && seats.includes(`a:${who.authUserId}`)) return false;
   if (who.seatKeyHash && seats.includes(keySeat(who.seatKeyHash))) return false;
-  if (tokenHashStillProves(who.now) && who.guestTokenHash && seats.includes(guestSeat(who.guestTokenHash))) return false;
+  // While that seat is still in the room, the only way back in is through the seat.
+  const seatHeld = Object.values(who.users).some((u) => u?.guestTokenHash === who.guestTokenHash);
+  if (tokenHashStillProves(who.now) && who.guestTokenHash && !seatHeld && seats.includes(guestSeat(who.guestTokenHash))) return false;
   return !who.users[who.username] && !who.hasSocket;
 }
 

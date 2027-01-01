@@ -344,7 +344,8 @@ export function updateUserSocketId(
     if (authContext.guestTokenHash) {
       game.users[username].guestTokenHash = authContext.guestTokenHash;
     }
-    if (authContext.seatKeyHash) {
+    // A seat taken without a key never gets one: whoever came back for its hash could otherwise keep the owner out.
+    if (authContext.seatKeyHash && game.users[username].seatKeyHash === undefined) {
       game.users[username].seatKeyHash = authContext.seatKeyHash;
     }
   }

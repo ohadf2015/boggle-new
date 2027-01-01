@@ -1,7 +1,6 @@
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
 import { USERNAME_SOCKET_MAX } from '@/shared/constants/namePattern';
 import { isProfaneJoinName } from '@/lib/education/joinNameModeration';
-import { provesGuestSeat } from '../modules/seatKey';
 import { suggestPlayerName } from '@/utils/onboardingNameSuggestions';
 
 interface SeatIdentity {
@@ -25,14 +24,14 @@ export function classroomSeatName(users: Record<string, SeatIdentity | undefined
 export function cleanClassroomSeatName(
   users: Record<string, SeatIdentity | undefined>,
   requested: string,
-  identity: SeatIdentity,
+  authUserId: string | undefined,
   language: string,
-  now: number,
+  provesSeat: (name: string) => boolean,
 ): string {
   if (!isProfaneJoinName(requested)) return requested;
   const own = Object.keys(users).find((name) => {
     const u = users[name];
-    return !!u && ((!!identity.authUserId && u.authUserId === identity.authUserId) || provesGuestSeat(u, identity, now));
+    return !!u && ((!!authUserId && u.authUserId === authUserId) || provesSeat(name));
   });
   if (own) return own;
   return suggestAvailableGuestName(suggestPlayerName(language), new Set(Object.keys(users))).name;

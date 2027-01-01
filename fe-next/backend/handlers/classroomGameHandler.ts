@@ -389,7 +389,7 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
     }
 
     const seated = Object.fromEntries((existingGame.players ?? []).map((p) => [p.username, { authUserId: p.userId }]));
-    joinPayload.username = cleanClassroomSeatName(seated, joinPayload.username, { authUserId: joinAuthUserId }, existingGame.language ?? 'en', Date.now());
+    joinPayload.username = cleanClassroomSeatName(seated, joinPayload.username, joinAuthUserId, existingGame.language ?? 'en', () => false);
     try {
       await addPlayerToClassroomGame(joinPayload.gameCode, {
         userId: joinPayload.userId,
