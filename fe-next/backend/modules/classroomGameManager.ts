@@ -50,15 +50,28 @@ import type { ClassroomGamePlayer, ClassroomGameSettings, ClassroomGame, CreateC
 /**
  * Create a new classroom game
  */
-export async function createClassroomGame(data: CreateClassroomGameData): Promise<void> {
-  const existing = await getClassroomGame(data.gameCode);
+export function createClassroomGame(data: CreateClassroomGameData): Promise<void> {
+  return withClassroomGameLock(data.gameCode, () => writeNewClassroomGame(data));
+}
+
+function codeError(code: 'GAME_ENDED' | 'GAME_CODE_TAKEN', message: string): Error {
+  return Object.assign(new Error(message), { code });
+}
+
+async function writeNewClassroomGame(data: CreateClassroomGameData): Promise<void> {
+  const redis = getRedis();
+  // Read directly, not through getClassroomGame: that one answers null when the
+  // read fails, and a failed read is not a free code.
+  const stored = await redis.get(`classroom_game:${data.gameCode}`);
+  const existing = stored ? (JSON.parse(stored) as ClassroomGame) : null;
   // Same rule as markRoundLive / lookupLiveClassroomGame: a dead PIN is not a
   // free code. Overwriting the ended record would let a stale host tab
   // resurrect the room under the code students were told had expired.
   if (existing && isClassroomSessionEnded(existing)) {
-    const error = new Error(`Classroom game code ${data.gameCode} has ended`);
-    (error as Error & { code: string }).code = 'GAME_ENDED';
-    throw error;
+    throw codeError('GAME_ENDED', `Classroom game code ${data.gameCode} has ended`);
+  }
+  if (existing && existing.teacherId !== data.teacherId) {
+    throw codeError('GAME_CODE_TAKEN', `Classroom game code ${data.gameCode} is in use`);
   }
 
   const game: ClassroomGame = {
@@ -69,8 +82,6 @@ export async function createClassroomGame(data: CreateClassroomGameData): Promis
   };
 
   try {
-    const redis = getRedis();
-
     // Store game data with TTL
     await redis.setex(
       `classroom_game:${data.gameCode}`,

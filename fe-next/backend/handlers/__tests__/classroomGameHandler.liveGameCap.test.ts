@@ -13,7 +13,8 @@ vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({
   resolveBossGrant: async () => ({ bossId: undefined, freeTry: false }),
 }));
 vi.mock('../../modules/classroomGameManager');
-vi.mock('../../modules/gameStateManager', () => ({ bindSocketToGame: vi.fn(), unbindSocketFromGame: vi.fn() }));
+const { mockGetGame } = vi.hoisted(() => ({ mockGetGame: vi.fn() }));
+vi.mock('../../modules/gameStateManager', () => ({ getGame: mockGetGame, bindSocketToGame: vi.fn(), unbindSocketFromGame: vi.fn() }));
 vi.mock('../../modules/supabase/teacherActivation', () => ({
   markTeacherRoomOpened: vi.fn(async () => undefined),
   markTeacherLiveStarted: vi.fn(async () => undefined),
@@ -106,5 +107,39 @@ describe('createClassroomGame — free plan monthly class games', () => {
       expect(socket.emit).toHaveBeenCalledWith('classroomGameError', { error: 'education.classroomGame.cardRequired', code: 'TEACHER_CARD_REQUIRED' });
     }
     expect(classroomGameManager.createClassroomGame).not.toHaveBeenCalled();
+  });
+});
+
+describe('createClassroomGame — a code that is already in use', () => {
+  const room = (authUserId: string) => ({ hostSocketId: 'other', hostUsername: 'Host', users: { Host: { authUserId } } });
+  const refused = (socket: any) => socket.emit.mock.calls.some((c: any[]) => c[0] === 'classroomGameError' && c[1]?.code === 'GAME_ENDED');
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetGame.mockReturnValue(null);
+    mockRefusal.mockResolvedValue(null);
+    (classroomMembership.resolveClassroomTeacher as Mock).mockResolvedValue('yes');
+    (classroomGameManager.getClassroomGame as Mock).mockResolvedValue(null);
+    (classroomGameManager.createClassroomGame as Mock).mockResolvedValue(undefined);
+  });
+
+  it('asks for a fresh code when somebody else hosts a room under it', async () => {
+    mockGetGame.mockReturnValue(room('someone-else'));
+    const socket = await create();
+    expect(refused(socket)).toBe(true);
+    expect(classroomGameManager.createClassroomGame).not.toHaveBeenCalled();
+    expect(socket.join).not.toHaveBeenCalled();
+  });
+
+  it("opens on the teacher's own room", async () => {
+    mockGetGame.mockReturnValue(room(TEACHER));
+    expect(refused(await create())).toBe(false);
+  });
+
+  it("asks for a fresh code when the record is another teacher's", async () => {
+    (classroomGameManager.createClassroomGame as Mock).mockRejectedValue(Object.assign(new Error('x'), { code: 'GAME_CODE_TAKEN' }));
+    const socket = await create();
+    expect(refused(socket)).toBe(true);
+    expect(socket.join).not.toHaveBeenCalled();
   });
 });

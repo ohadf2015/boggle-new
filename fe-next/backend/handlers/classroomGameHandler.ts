@@ -16,7 +16,7 @@ import {
   type CreateClassroomGameData,
 } from '../modules/classroomGameManager.js';
 import { isClassroomSessionEnded } from '../modules/classroomGameSessionState.js';
-import { bindSocketToGame, gameExists, getGameUsers } from '../modules/gameStateManager.js';
+import { bindSocketToGame, gameExists, getGame, getGameUsers } from '../modules/gameStateManager.js';
 import { getGameRoom } from '../utils/socketHelpers.js';
 import {
   resolveClassroomTeacher,
@@ -46,6 +46,13 @@ import { liveGameRefusal } from './classroomLiveGameCap.js';
 import { resolveBossGrant } from '../services/classroomBoss/bossEntitlement.js';
 import { EDU_MAX_ROUND_SEC } from '@/shared/constants/lessonScoring';
 import { capQuizToRound } from '@/shared/types/vocabQuiz';
+
+/** An ordinary room already open under this code, with another person hosting it. */
+function isHostedBySomeoneElse(gameCode: string, socketId: string, userId: string): boolean {
+  const game = getGame(gameCode);
+  if (!game || game.hostSocketId === socketId) return false;
+  return game.users[game.hostUsername ?? '']?.authUserId !== userId;
+}
 
 /**
  * Register classroom game socket event handlers
@@ -117,15 +124,17 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
       return;
     }
 
-    const existingClassroomGame = await getClassroomGame(payload.gameCode);
-    if (existingClassroomGame && isClassroomSessionEnded(existingClassroomGame)) {
-      logger.info('CLASSROOM_GAME', `Refused createClassroomGame on ended code ${payload.gameCode}`);
+    // GAME_ENDED is the answer that makes the launch screen pick a fresh code.
+    const refuseCode = (why: string) => {
+      logger.info('CLASSROOM_GAME', `Refused createClassroomGame on ${payload.gameCode}: ${why}`);
       socket.emit('classroomGameError', {
         error: 'This game has ended. Start a new game for a fresh code.',
         code: 'GAME_ENDED',
       });
-      return;
-    }
+    };
+    const existingClassroomGame = await getClassroomGame(payload.gameCode);
+    if (existingClassroomGame && isClassroomSessionEnded(existingClassroomGame)) return refuseCode('ended');
+    if (!existingClassroomGame && isHostedBySomeoneElse(payload.gameCode, socket.id, authUserId)) return refuseCode('in use');
 
     // A NEW live room needs the card trial (or the kept free plan, inside its monthly class
     // games). A room that already exists (resume, reconnect) is never checked, so a lesson in
@@ -241,6 +250,8 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
         `Teacher ${payload.teacherId} created game ${payload.gameCode} for classroom ${payload.classroomId}`
       );
     } catch (error) {
+      const reason = (error as { code?: string }).code;
+      if (reason === 'GAME_CODE_TAKEN' || reason === 'GAME_ENDED') return refuseCode(reason);
       logger.error('CLASSROOM_GAME', `Failed to create classroom game: ${error}`);
       socket.emit('classroomGameError', {
         error: 'Failed to create classroom game',

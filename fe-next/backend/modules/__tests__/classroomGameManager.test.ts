@@ -106,6 +106,25 @@ describe('ClassroomGameManager', () => {
       expect(mockRedis.setex).not.toHaveBeenCalled();
     });
 
+    it("leaves another teacher's open game as it is", async () => {
+      mockRedis.get.mockResolvedValue(JSON.stringify({ gameCode: 'ABC123', classroomId: 'classroom-1', teacherId: 'teacher-1', status: 'waiting' }));
+      const base = { gameCode: 'ABC123', teacherName: 'T', lessonIds: [], lessonNames: [], vocabularyWords: [], settings: {} };
+
+      await expect(createClassroomGame({ ...base, classroomId: 'classroom-2', teacherId: 'teacher-2' })).rejects.toMatchObject({ code: 'GAME_CODE_TAKEN' });
+      expect(mockRedis.setex).not.toHaveBeenCalled();
+
+      await createClassroomGame({ ...base, classroomId: 'classroom-1', teacherId: 'teacher-1' });
+      expect(mockRedis.setex).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not write when the stored record cannot be read', async () => {
+      mockRedis.get.mockRejectedValue(new Error('read failed'));
+      await expect(createClassroomGame({
+        gameCode: 'ABC123', classroomId: 'c', teacherId: 't', teacherName: 'T', lessonIds: [], lessonNames: [], vocabularyWords: [], settings: {},
+      })).rejects.toThrow('read failed');
+      expect(mockRedis.setex).not.toHaveBeenCalled();
+    });
+
     it('should persist classroomId and lessonIds in Redis', async () => {
       // GIVEN
       const gameData = {
