@@ -11,10 +11,13 @@ const db = {
   inserts: [] as Array<Record<string, unknown>>,
   updates: [] as Array<Record<string, unknown>>,
   rows: [] as Array<Record<string, unknown>>,
+  students: [] as string[],
 };
 vi.mock('@/lib/email', () => ({
   getSupabaseAdmin: () => ({
-    from: () => {
+    from: (table: string) => {
+      const members = { classroom_memberships: db.students.map((id) => ({ student_id: id })), parental_consents: [] }[table];
+      if (members) return { select: () => ({ in: async () => ({ data: members, error: null }) }) };
       const b: Record<string, unknown> = {
         select: () => b,
         eq: () => b,
@@ -42,6 +45,7 @@ beforeEach(() => {
   db.inserts = [];
   db.updates = [];
   db.rows = [];
+  db.students = [];
 });
 
 describe('daily score — the tower travels with the row', () => {
@@ -76,5 +80,14 @@ describe('daily score — the tower travels with the row', () => {
     expect(body.leaderboard[0]).toMatchObject({ words: ['sun', 'moon'], isYou: false });
     expect(body.leaderboard[1]).toMatchObject({ words: [], isYou: true });
     expect(JSON.stringify(body)).not.toMatch(/fp-secret|p1/);
+  });
+
+  it('leaves class students off the board for signed-out callers only', async () => {
+    db.rows = ['kid', 'b'].map((id, i) => ({ player_id: id, display_name: id, best_height_m: 9 - i, rank_position: i + 1 }));
+    db.students = ['kid'];
+    const names = async () => (await (await get()).json()).leaderboard.map((r: { username: string; rank: number }) => [r.username, r.rank]);
+    expect(await names()).toEqual([['kid', 1], ['b', 2]]);
+    auth.user = null;
+    expect(await names()).toEqual([['b', 1]]);
   });
 });

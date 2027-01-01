@@ -13,7 +13,8 @@ const { getCachedLeaderboardTop100, cacheLeaderboardTop100, getCachedUserRank, c
 const { coalesce } = require('../utils/requestCoalescing');
 import logger from '../utils/logger';
 import { toPublicBoardRows } from '@/lib/names/publicName';
-import { hiddenFromSignedOut } from '../utils/signedOutScope';
+import { hiddenFromSignedOut } from '@/lib/leaderboard/signedOutScope';
+import { resolveViewer, rowsFor } from './dailyChallenge/boardViewer';
 
 const router: Router = express.Router();
 
@@ -94,17 +95,29 @@ interface CustomError {
  * GET /api/leaderboard
  * Get top 100 leaderboard
  */
-router.get('/', async (_req: Request, res: Response): Promise<void> => {
+router.get('/', async (req: Request, res: Response): Promise<void> => {
   try {
     if (!isSupabaseConfigured()) {
       res.status(503).json({ error: 'Leaderboard service not available' });
       return;
     }
 
+    // The shared cache holds the whole board; what this caller may see is decided on the way out.
+    const send = async (board: LeaderboardResponse): Promise<void> => {
+      const supabase = getSupabase();
+      const viewer = await resolveViewer(req, supabase);
+      const rows = board.data as Array<LeaderboardEntry & Record<string, unknown>>;
+      const listed = viewer?.playerId
+        ? rows
+        : (await rowsFor(supabase, viewer, rows)).map((r, i) => ({ ...r, rank_position: i + 1 }));
+      res.set('Cache-Control', 'private, no-store');
+      res.json({ ...board, data: toPublicBoardRows(listed) });
+    };
+
     // Try cache first
     const cached = await getCachedLeaderboardTop100();
     if (cached) {
-      res.json({ data: toPublicBoardRows(cached), cached: true } as LeaderboardResponse);
+      await send({ data: cached, cached: true });
       return;
     }
 
@@ -131,17 +144,14 @@ router.get('/', async (_req: Request, res: Response): Promise<void> => {
         throw new Error(`Leaderboard fetch error: ${error.message}`);
       }
 
-      const rows = (data || []) as LeaderboardEntry[];
-      const hidden = await hiddenFromSignedOut(supabase, rows.map((r) => r.player_id));
-      const visible = rows.filter((r) => !hidden.has(r.player_id));
       if (data) {
-        await cacheLeaderboardTop100(visible);
+        await cacheLeaderboardTop100(data);
       }
 
-      return { data: visible, cached: false };
+      return { data: (data || []) as LeaderboardEntry[], cached: false };
     });
 
-    res.json({ ...result, data: toPublicBoardRows(result.data) });
+    await send(result);
   } catch (error) {
     const err = error as Error;
     logger.error('API', `Leaderboard error: ${err.message}`);
@@ -166,7 +176,9 @@ router.get('/rank/:userId', async (req: Request, res: Response): Promise<void> =
       return;
     }
 
-    if ((await hiddenFromSignedOut(getSupabase(), [userId])).has(userId)) {
+    const viewer = await resolveViewer(req, getSupabase());
+    res.set('Cache-Control', 'private, no-store');
+    if (!viewer?.playerId && (await hiddenFromSignedOut(getSupabase(), [userId])).has(userId)) {
       res.status(404).json({ error: 'User not found in leaderboard' });
       return;
     }

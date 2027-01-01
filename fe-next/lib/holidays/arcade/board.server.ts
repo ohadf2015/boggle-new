@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isPlaceholderName } from '@/lib/displayName';
+import { listedWhenSignedOut } from '@/lib/leaderboard/signedOutScope';
 import { resolveDisplayTitle } from '@/lib/titles/playerTitles';
 import { isGeneratedName } from '@/utils/defaultPlayerNames';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
@@ -106,7 +107,9 @@ export async function loadArcadeBoard(
     }
   }
 
-  const top = ranked.slice(0, BOARD_SIZE);
+  const top = userId
+    ? ranked.slice(0, BOARD_SIZE)
+    : (await listedWhenSignedOut(supabase, ranked.slice(0, BOARD_SIZE * 3), (r) => r.id)).slice(0, BOARD_SIZE);
   const mine = userId ? ranked.findIndex((r) => r.id === userId) : -1;
   const ahead = mine > 0 ? ranked[mine - 1] : null;
   const ids = [...new Set([...top.map((r) => r.id), ...(ahead ? [ahead.id] : [])])];

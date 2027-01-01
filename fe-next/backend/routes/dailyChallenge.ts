@@ -19,6 +19,7 @@ import { resolveDailyPlayer } from './dailyChallenge/resolveDailyPlayer';
 import { seasonsListHandler } from './dailyChallenge/seasonLeaderboard';
 import { renameGuestDailyName } from './dailyChallenge/guestNameRoutes';
 import { rerankSequential, dedupeByPlayerKeepBest, sortClassicPuzzleRowsGlobally } from './dailyChallenge/leaderboardSort';
+import { type BoardRow, resolveViewer, rowsFor } from './dailyChallenge/boardViewer';
 import { updateQuestProgress } from '../modules/weeklyQuestManager';
 import { shouldCreditDailyChallengeQuest } from '../../lib/daily/questCredit';
 
@@ -155,11 +156,19 @@ router.get('/leaderboard/:date/:language', async (req: Request<LeaderboardParams
       return;
     }
 
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    // The shared cache holds the whole board; what this caller may see is decided on the way out.
+    const send = async (board: LeaderboardResponse): Promise<void> => {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error('Database connection unavailable');
+      const viewer = await resolveViewer(req as unknown as Request, supabase);
+      const data = rerankSequential(await rowsFor(supabase, viewer, board.data as unknown as BoardRow[]));
+      res.setHeader('Cache-Control', viewer?.playerId ? 'private, no-store' : 'public, s-maxage=60, stale-while-revalidate=300');
+      res.json({ ...board, data });
+    };
 
     const cached = await getCachedDailyLeaderboard(date, language, limit);
     if (cached) {
-      res.json(cached);
+      await send(cached as LeaderboardResponse);
       return;
     }
 
@@ -253,7 +262,7 @@ router.get('/leaderboard/:date/:language', async (req: Request<LeaderboardParams
       return payload;
     });
 
-    res.json(result);
+    await send(result);
   } catch (error) {
     const err = error as Error;
     logger.error('API', `Daily leaderboard error: ${err.message}`);

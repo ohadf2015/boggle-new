@@ -33,6 +33,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { getSupabaseAdmin } from '@/lib/email';
+import { listedWhenSignedOut } from '@/lib/leaderboard/signedOutScope';
 import { captureApiError } from '@/utils/sentry';
 import { mergeDailyBest } from '@/lib/wordTower/dailyBest';
 import { utcDateKey } from '@/lib/wordTower/dailySeed';
@@ -201,6 +202,8 @@ export async function GET(request: NextRequest) {
     const supabase = getSupabaseAdmin();
     if (!supabase) return NextResponse.json({ error: 'db unavailable' }, { status: 503 });
 
+    const user = await getAuthedUser(request);
+
     // Read the VIEW, which resolves display name/avatar via a LEFT JOIN on
     // profiles with COALESCE onto the row's own denormalized columns. The join
     // must stay LEFT: `profiles` SELECT is own-row-only, so an inner join would
@@ -211,7 +214,7 @@ export async function GET(request: NextRequest) {
       .eq('puzzle_date', puzzleDate)
       .eq('language', language)
       .order('rank_position', { ascending: true })
-      .limit(TOP_N);
+      .limit(user ? TOP_N : TOP_N * 3);
 
     if (error) {
       captureApiError(error as unknown as Error, 'word-tower-daily-leaderboard');
@@ -220,10 +223,13 @@ export async function GET(request: NextRequest) {
 
     // `isYou` is resolved against the caller when authed; guests get it from the
     // fingerprint they pass, so a guest still sees their own row highlighted.
-    const user = await getAuthedUser(request);
     const guestFingerprint = searchParams.get('guestFingerprint');
 
-    const leaderboard = (rows ?? []).map((r) => ({
+    const listed = user
+      ? (rows ?? [])
+      : (await listedWhenSignedOut(supabase, rows ?? [], (r) => r.player_id)).slice(0, TOP_N).map((r, i) => ({ ...r, rank_position: i + 1 }));
+
+    const leaderboard = listed.map((r) => ({
       rank: Number(r.rank_position) || 0,
       isGuest: !r.player_id,
       isYou: user

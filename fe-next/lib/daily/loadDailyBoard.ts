@@ -2,6 +2,7 @@ import { createHmac, randomBytes } from 'node:crypto';
 import { attachTitles, type TitleMeta } from './attachTitles';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { scopeDailyBoard } from '@/lib/connections/dailyBoard';
+import { listedWhenSignedOut } from '@/lib/leaderboard/signedOutScope';
 import { rankDailyBoard, type MergeInput, type RankedBoardRow } from './mergeDailyLeaderboard';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
@@ -94,6 +95,19 @@ export async function loadRankedDailyBoard(
   }
   cache.set(cacheKey, { at: Date.now(), ranked });
   return ranked;
+}
+
+const signedOutBoards = new WeakMap<RankedBoardRow[], Promise<RankedBoardRow[]>>();
+
+/** The same board as signed-out visitors see it, numbered again. Kept for as long as the board it came from is cached. */
+export function signedOutDailyBoard(admin: SupabaseClient, ranked: RankedBoardRow[]): Promise<RankedBoardRow[]> {
+  const known = signedOutBoards.get(ranked);
+  if (known) return known;
+  const board = listedWhenSignedOut(admin, ranked, (r) => (r.identity.startsWith('u:') ? r.identity.slice(2) : null))
+    .then((rows) => rows.map((r, i) => ({ ...r, rank: i + 1 })));
+  signedOutBoards.set(ranked, board);
+  board.catch(() => signedOutBoards.delete(ranked));
+  return board;
 }
 
 /** Test accounts to leave off the board, and every signed-in player's title, in one profiles read. */
