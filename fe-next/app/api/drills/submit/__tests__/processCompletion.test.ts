@@ -174,6 +174,7 @@ describe('processBrainDrillCompletion', () => {
       expect(result.body.idempotent).toBe(true);
       expect(result.body.xpAwarded).toBe(0);
     }
+    expect(supabase.rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
   });
 
   it('upserts daily history with integer scores instead of insert', async () => {
