@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { router, loggedProcedure } from '../trpc';
+import { resolveDailyPlayer } from '../../routes/dailyChallenge/resolveDailyPlayer';
 import { TRPCError } from '@trpc/server';
 import logger from '../../utils/logger';
 import { getSeasonRewards } from '@/lib/seasons';
@@ -12,7 +13,10 @@ export const leaderboardRouter = router({
       seasonId: z.number().int().positive(),
       playerId: z.string().uuid(),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      const player = await resolveDailyPlayer(ctx.req, input.playerId);
+      if (!player.ok) throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Unauthorized' });
+
       const supabase = getSupabase();
       if (!supabase) {
         throw new TRPCError({ code: 'PRECONDITION_FAILED', message: 'Database unavailable' });

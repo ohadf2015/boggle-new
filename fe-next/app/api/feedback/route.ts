@@ -8,6 +8,7 @@ import { sendTelegramMessage, sendTelegramPhoto, escapeTelegramMarkdownV2, isTel
 import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { awardCoinsServer } from '@/backend/services/economy/awardCoins';
 import { getSupabaseAdmin } from '@/lib/admin/server';
+import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
 import { describeContext, parsePromptContext, PROMPTED_MIN_CHARS, REPORT_MIN_CHARS, type PromptContext } from '@/lib/feedback/promptContext';
 
@@ -154,6 +155,15 @@ function str(v: unknown, max: number): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+/** A failed lookup files the report as anonymous rather than losing it. */
+async function sessionUserId(request: NextRequest): Promise<string | null> {
+  try {
+    return (await getAuthedUser(request))?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function POST(request: NextRequest) {
   const rateLimit = checkApiRateLimit(request, 'feedback', FEEDBACK_RATE_LIMIT);
   if (!rateLimit.success) {
@@ -186,7 +196,7 @@ export async function POST(request: NextRequest) {
       page: hideUrlSecrets(str(body.page, 300)),
       url: hideUrlSecrets(str(body.url, 500)),
       userAgent: str(body.userAgent, 500),
-      userId: typeof body.userId === 'string' && body.userId.trim() ? body.userId.trim().slice(0, 64) : null,
+      userId: body.userId ? await sessionUserId(request) : null,
       username: null,
       email: rawEmail && emailRegex.test(rawEmail) ? rawEmail : null,
       locale: str(body.locale, 8),

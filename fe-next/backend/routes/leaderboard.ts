@@ -13,6 +13,7 @@ const { getCachedLeaderboardTop100, cacheLeaderboardTop100, getCachedUserRank, c
 const { coalesce } = require('../utils/requestCoalescing');
 import logger from '../utils/logger';
 import { toPublicBoardRows } from '@/lib/names/publicName';
+import { hiddenFromSignedOut } from '../utils/signedOutScope';
 
 const router: Router = express.Router();
 
@@ -130,12 +131,14 @@ router.get('/', async (_req: Request, res: Response): Promise<void> => {
         throw new Error(`Leaderboard fetch error: ${error.message}`);
       }
 
-      // Cache the result
+      const rows = (data || []) as LeaderboardEntry[];
+      const hidden = await hiddenFromSignedOut(supabase, rows.map((r) => r.player_id));
+      const visible = rows.filter((r) => !hidden.has(r.player_id));
       if (data) {
-        await cacheLeaderboardTop100(data);
+        await cacheLeaderboardTop100(visible);
       }
 
-      return { data: data || [], cached: false };
+      return { data: visible, cached: false };
     });
 
     res.json({ ...result, data: toPublicBoardRows(result.data) });
@@ -160,6 +163,11 @@ router.get('/rank/:userId', async (req: Request, res: Response): Promise<void> =
     const userId = req.params.userId as string;
     if (!userId) {
       res.status(400).json({ error: 'User ID required' });
+      return;
+    }
+
+    if ((await hiddenFromSignedOut(getSupabase(), [userId])).has(userId)) {
+      res.status(404).json({ error: 'User not found in leaderboard' });
       return;
     }
 

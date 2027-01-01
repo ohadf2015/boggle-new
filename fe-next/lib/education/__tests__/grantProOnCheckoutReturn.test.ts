@@ -36,15 +36,15 @@ describe('planGrantFromPolarCheckout', () => {
     });
   });
 
-  it('treats confirmed / complete the same as succeeded', () => {
-    for (const status of ['confirmed', 'complete', 'completed']) {
+  it('treats complete the same as succeeded', () => {
+    for (const status of ['complete', 'completed']) {
       const plan = planGrantFromPolarCheckout(checkout({ status }), { authedUserId: USER, proProductId: PRO, now: NOW });
       expect(plan.ok).toBe(true);
     }
   });
 
-  it('does not grant an open, expired, or failed checkout', () => {
-    for (const status of ['open', 'expired', 'failed', '', undefined]) {
+  it('does not grant an open, confirmed, expired, or failed checkout', () => {
+    for (const status of ['open', 'confirmed', 'expired', 'failed', '', undefined]) {
       const plan = planGrantFromPolarCheckout(checkout({ status }), { authedUserId: USER, proProductId: PRO, now: NOW });
       expect(plan).toEqual({ ok: false, reason: 'not_success' });
     }

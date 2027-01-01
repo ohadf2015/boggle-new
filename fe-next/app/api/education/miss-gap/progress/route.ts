@@ -31,6 +31,9 @@ export const dynamic = 'force-dynamic';
 
 const MAX_RUNS = MAX_STUDENTS_PER_ASSIGNMENT;
 
+/** From here on a claim shows names only for runs filed after it; earlier owners keep the list they already had. */
+const NAMES_AFTER_CLAIM_SINCE = Date.parse('2027-01-01T00:00:00Z');
+
 interface RunRow {
   student_name?: string | null;
   student_key?: string | null;
@@ -78,10 +81,11 @@ export async function GET(request: NextRequest) {
   }
 
   const user = await getAuthedUser(request);
-  const showNames =
+  const ownership =
     user && (await callerIsTeacher(supabase, user.id))
       ? await callerOwnsClassKey(supabase, user.id, classKey)
-      : false;
+      : null;
+  const showNames = ownership !== null;
 
   const [{ data: runData, error: runError }, { data: streakRow }] = await Promise.all([
     (() => {
@@ -130,8 +134,8 @@ export async function GET(request: NextRequest) {
     perfect,
     streak,
     // Named roster for a teacher only — see the privacy gate above.
-    runs: showNames
-      ? rows.map((r) => ({
+    runs: ownership
+      ? rows.filter((r) => namesVisible(r, ownership.claimedAt)).map((r) => ({
           name: (r.student_name || '').trim(),
           stars: r.stars ?? 0,
           accuracy: r.accuracy ?? 0,
@@ -156,28 +160,34 @@ function ownerClassToken(classKey: string): { classToken?: string } {
   }
 }
 
+function namesVisible(run: RunRow, claimedAt: number): boolean {
+  if (claimedAt < NAMES_AFTER_CLAIM_SINCE) return true;
+  return Date.parse(run.completed_at ?? '') >= claimedAt;
+}
+
 async function callerOwnsClassKey(
   supabase: NonNullable<ReturnType<typeof createAdminClient>>,
   userId: string,
   classKey: string,
-): Promise<boolean> {
+): Promise<{ claimedAt: number } | null> {
   const { error: claimError } = await supabase
     .from('miss_gap_class_owners')
     .upsert({ class_key: classKey, owner_id: userId }, { onConflict: 'class_key', ignoreDuplicates: true });
   if (claimError) {
     logger.error('[miss-gap] progress: owner claim failed', claimError);
-    return false;
+    return null;
   }
   const { data, error } = await supabase
     .from('miss_gap_class_owners')
-    .select('owner_id')
+    .select('owner_id, claimed_at')
     .eq('class_key', classKey)
     .maybeSingle();
   if (error) {
     logger.error('[miss-gap] progress: owner read failed', error);
-    return false;
+    return null;
   }
-  return (data as { owner_id?: string } | null)?.owner_id === userId;
+  const row = data as { owner_id?: string; claimed_at?: string } | null;
+  return row?.owner_id === userId ? { claimedAt: Date.parse(row.claimed_at ?? '') || 0 } : null;
 }
 
 async function callerIsTeacher(

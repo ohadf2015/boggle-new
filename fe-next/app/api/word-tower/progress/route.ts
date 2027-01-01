@@ -25,6 +25,10 @@ const StateSchema = z
   })
   .passthrough();
 
+/** Above the daily tower's 3,000 m, for an endless run. Taller claims are stored at the cap. */
+const MAX_BEST_HEIGHT_M = 10_000;
+const MAX_BEST_FLOORS = 10_000;
+
 const BodySchema = z.object({
   heightM: z.number().min(0).max(1e9),
   floors: z.number().int().min(0).max(1e8),
@@ -71,6 +75,8 @@ export async function POST(request: NextRequest) {
     const parsed = BodySchema.safeParse(await request.json());
     if (!parsed.success) return NextResponse.json({ error: 'invalid body' }, { status: 400 });
     const b = parsed.data;
+    const heightM = Math.min(b.heightM, MAX_BEST_HEIGHT_M);
+    const floors = Math.min(b.floors, MAX_BEST_FLOORS);
 
     const supabase = getSupabaseAdmin();
     if (!supabase) return NextResponse.json({ error: 'db unavailable' }, { status: 503 });
@@ -81,10 +87,10 @@ export async function POST(request: NextRequest) {
       .upsert(
         {
           player_id: user.id,
-          best_height_m: b.heightM,
-          best_floors: b.floors,
-          current_height_m: b.heightM,
-          current_floors: b.floors,
+          best_height_m: heightM,
+          best_floors: floors,
+          current_height_m: heightM,
+          current_floors: floors,
           current_state: b.state,
           longest_combo: b.longestCombo,
           longest_word: b.longestWord ?? null,

@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 
 describe('GET /api/word-tower/estate/rivals', () => {
-  function rivalsDb(opts: { revenge?: unknown[] } = {}) {
+  function rivalsDb(opts: { revenge?: unknown[]; friends?: unknown[] } = {}) {
     const mine = row({ best_m: 30 });
     return fakeDb({
       word_tower_estates: (ops: Op[]) => {
@@ -60,6 +60,7 @@ describe('GET /api/word-tower/estate/rivals', () => {
         if (has(ops, 'lt')) return { data: [row({ player_id: R3, best_m: 29 }), row({ player_id: R4, best_m: 1 })], error: null };
         return { data: [], error: null };
       },
+      friends: () => ({ data: opts.friends ?? [], error: null }),
       word_tower_raids: () => ({ data: opts.revenge ?? [], error: null }),
       profiles: (ops: Op[]) => ({
         data: (argOf(ops, 'in', 1) as string[]).map((id) => profile(id, `name-${id.slice(0, 1)}`)),
@@ -77,6 +78,17 @@ describe('GET /api/word-tower/estate/rivals', () => {
       expect(has(c.ops, 'neq', 'player_id', ME)).toBe(true);
       expect(has(c.ops, 'eq', 'district', 1)).toBe(true);
     }
+  });
+
+  it('given a block in either direction, when listed, then neither player is offered, revenge included', async () => {
+    const db = rivalsDb({
+      friends: [{ user_id: ME, friend_id: THEM }, { user_id: R3, friend_id: ME }],
+      revenge: [{ id: 'raid-1', attacker_id: THEM, coins_stolen: 40, blocked: false, plot: 'vault', created_at: 'x' }],
+    });
+    (getSupabaseAdmin as any).mockReturnValue(db.client);
+    const b = await body(await getRivals(getReq()));
+    expect(b.rivals.map((r: { userId: string }) => r.userId)).toEqual([R2, R4]);
+    expect(b.revenge).toEqual([]);
   });
 
   it('given a rival ruined lately, when listed, then the ruin (who + whether it was me) rides on their tower', async () => {
@@ -189,7 +201,7 @@ const raidRpc = (db: { rpc: { mock: { calls: unknown[][] } } }) => db.rpc.mock.c
 describe('POST /api/word-tower/estate/raid', () => {
   const built = PLOT_SLOTS.map((slot) => ({ slot, level: slot === 'vault' ? 3 : 1, damaged: false }));
 
-  function raidDb(opts: { attacker?: object; defender?: object | null; revengeRow?: object | null; rpcError?: string } = {}) {
+  function raidDb(opts: { attacker?: object; defender?: object | null; revengeRow?: object | null; rpcError?: string; tables?: Record<string, unknown[]> } = {}) {
     return fakeDb(
       {
         word_tower_estates: (ops: Op[]) => {
@@ -200,7 +212,8 @@ describe('POST /api/word-tower/estate/raid', () => {
           return { data: null, error: null };
         },
         word_tower_raids: () => ({ data: opts.revengeRow ?? null, error: null }),
-        profiles: () => ({ data: { display_name: 'Me Myself', username: 'Player_me' }, error: null }),
+        profiles: () => ({ data: [profile(ME, 'Me Myself'), profile(THEM, 'Them')], error: null }),
+        ...Object.fromEntries(Object.entries(opts.tables ?? {}).map(([table, data]) => [table, () => ({ data, error: null })])),
       },
       () =>
         opts.rpcError
@@ -239,6 +252,28 @@ describe('POST /api/word-tower/estate/raid', () => {
     expect(args).toMatchObject({ p_attacker: ME, p_defender: THEM, p_blocked: false, p_slot: 'vault', p_coins_stolen: 120, p_revenge_raid_id: null });
     expect((await body(res)).outcome).toMatchObject({ kind: 'damaged', slot: 'vault' });
     expect(notifyWordTowerWreck).toHaveBeenCalledWith(THEM, 'Me Myself', 1, ME);
+  });
+
+  it.each([
+    ['in a class', { classroom_memberships: [{ student_id: THEM }] }],
+    ['with a parental consent', { parental_consents: [{ user_id: THEM }] }],
+    ['when staff muted the sender', { moderation_actions: [{ action_type: 'mute_pings', expires_at: null, other_player_id: null }] }],
+  ])('given a defender %s, when raiding, then the raid lands and nobody is pushed', async (_name, tables) => {
+    const db = raidDb({ tables });
+    (getSupabaseAdmin as any).mockReturnValue(db.client);
+    expect(status(await postRaid(postReq({ defenderId: THEM, accuracy: 1, nonce: 'nonce-quiet-1' })))).toBe(200);
+    expect(raidRpc(db)).toBeDefined();
+    expect(notifyWordTowerWreck).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a block', { friends: [{ user_id: THEM }] }],
+    ['a staff contact block', { moderation_actions: [{ action_type: 'contact_block', expires_at: null, other_player_id: THEM }] }],
+  ])('given %s, when raiding, then it is refused and no charge is spent', async (_name, tables) => {
+    const db = raidDb({ tables });
+    (getSupabaseAdmin as any).mockReturnValue(db.client);
+    expect(status(await postRaid(postReq({ defenderId: THEM, accuracy: 1, nonce: 'nonce-block-1' })))).toBe(404);
+    expect(raidRpc(db)).toBeUndefined();
   });
 
   it('given a shielded defender, when raiding, then it is blocked and nobody is pushed', async () => {

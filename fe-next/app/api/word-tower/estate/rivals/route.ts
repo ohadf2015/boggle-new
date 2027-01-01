@@ -36,13 +36,20 @@ async function rows(q: PromiseLike<{ data: unknown; error: unknown }>): Promise<
   return (data as Row[] | null) ?? [];
 }
 
-async function nearest(db: Db, me: string, district: number, bestM: number, wrecked: Set<string>): Promise<Row[]> {
+/** Players I blocked or who blocked me: a hit between us is refused, so neither is offered. */
+async function blockedWith(db: Db, me: string): Promise<Set<string>> {
+  const pairs = await rows(db.from('friends').select('user_id, friend_id').eq('status', 'blocked').or(`user_id.eq.${me},friend_id.eq.${me}`));
+  return new Set(pairs.map((r) => String(r.user_id === me ? r.friend_id : r.user_id)));
+}
+
+async function nearest(db: Db, me: string, district: number, bestM: number, wrecked: Set<string>, hidden: Set<string>): Promise<Row[]> {
   // PostgREST can't ORDER BY abs(best_m - x): take the closest few above and below, merge.
   const [up, down] = await Promise.all([
     rows(db.from(ESTATES).select(ESTATE_COLS).eq('district', district).neq('player_id', me).gte('best_m', bestM).order('best_m', { ascending: true }).limit(RIVALS + 1)),
     rows(db.from(ESTATES).select(ESTATE_COLS).eq('district', district).neq('player_id', me).lt('best_m', bestM).order('best_m', { ascending: false }).limit(RIVALS + 1)),
   ]);
   const picked = [...up, ...down]
+    .filter((r) => !hidden.has(String(r.player_id)))
     .map((r, i) => ({ r, d: Math.abs(Number(r.best_m) - bestM), i }))
     // Rivals already hit today go last, so a player with balls left still has a target.
     .sort((a, b) => Number(wrecked.has(String(a.r.player_id))) - Number(wrecked.has(String(b.r.player_id))) || a.d - b.d || a.i - b.i)
@@ -55,7 +62,8 @@ async function nearest(db: Db, me: string, district: number, bestM: number, wrec
   const seen = new Set(picked.map((r) => String(r.player_id)));
   for (const r of more) {
     if (picked.length >= RIVALS) break;
-    if (!seen.has(String(r.player_id))) picked.push(r);
+    const id = String(r.player_id);
+    if (!seen.has(id) && !hidden.has(id)) picked.push(r);
   }
   return picked;
 }
@@ -65,7 +73,7 @@ async function nearest(db: Db, me: string, district: number, bestM: number, wrec
  * daily players with an estate come first, closest to my own climb; the usual
  * nearest estates fill the rest. Returns player id -> today's metres.
  */
-async function todaysRivals(db: Db, me: string, language: string): Promise<{ picked: Row[]; dailyM: Map<string, number> }> {
+async function todaysRivals(db: Db, me: string, language: string, hidden: Set<string>): Promise<{ picked: Row[]; dailyM: Map<string, number> }> {
   const attempts = await rows(
     db.from('daily_word_tower_attempts')
       .select('player_id, best_height_m')
@@ -77,7 +85,7 @@ async function todaysRivals(db: Db, me: string, language: string): Promise<{ pic
   );
   const dailyM = new Map(attempts.map((a) => [String(a.player_id), Number(a.best_height_m) || 0]));
   const myM = dailyM.get(me) ?? 0;
-  dailyM.delete(me);
+  for (const id of [me, ...hidden]) dailyM.delete(id);
   if (dailyM.size === 0) return { picked: [], dailyM };
   const estates = await rows(db.from(ESTATES).select(ESTATE_COLS).in('player_id', [...dailyM.keys()]));
   const picked = estates
@@ -96,11 +104,11 @@ export async function GET(request: NextRequest) {
     if (!db) return NextResponse.json({ error: 'db unavailable' }, { status: 503 });
 
     const { estate: mine } = await loadOrCreateEstate(db, user.id);
-    const wrecked = await wreckedToday(db, user.id);
+    const [wrecked, hidden] = await Promise.all([wreckedToday(db, user.id), blockedWith(db, user.id)]);
     const dailyLang = new URL(request.url).searchParams.get('daily')?.slice(0, 8) || null;
-    const today = dailyLang ? await todaysRivals(db, user.id, dailyLang) : { picked: [], dailyM: new Map<string, number>() };
+    const today = dailyLang ? await todaysRivals(db, user.id, dailyLang, hidden) : { picked: [], dailyM: new Map<string, number>() };
     const [nearby, raids] = await Promise.all([
-      nearest(db, user.id, mine.district, mine.bestM, wrecked),
+      nearest(db, user.id, mine.district, mine.bestM, wrecked, hidden),
       rows(
         db.from(RAIDS)
           .select('id, attacker_id, coins_stolen, blocked, plot, created_at')
@@ -122,7 +130,7 @@ export async function GET(request: NextRequest) {
     const attackers = new Set<string>();
     for (const r of raids) {
       const id = String(r.attacker_id);
-      if (attackers.has(id) || revengeRaids.length >= REVENGE) continue;
+      if (hidden.has(id) || attackers.has(id) || revengeRaids.length >= REVENGE) continue;
       attackers.add(id);
       revengeRaids.push(r);
     }

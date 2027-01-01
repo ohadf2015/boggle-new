@@ -56,7 +56,7 @@ export function fakeDb(
     calls.push(call);
     const resolve = () => (handlers[table] ?? (() => ({ data: null, error: null })))(call.ops, call);
     const chain: Record<string, unknown> = {};
-    for (const m of ['select', 'insert', 'update', 'upsert', 'delete', 'eq', 'neq', 'in', 'is', 'gte', 'lt', 'lte', 'gt', 'order', 'limit', 'not']) {
+    for (const m of ['select', 'insert', 'update', 'upsert', 'delete', 'eq', 'neq', 'in', 'is', 'gte', 'lt', 'lte', 'gt', 'order', 'limit', 'not', 'or', 'like']) {
       chain[m] = (...args: unknown[]) => {
         call.ops.push([m, ...args]);
         return chain;

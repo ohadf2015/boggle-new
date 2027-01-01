@@ -78,6 +78,9 @@ vi.mock('@/lib/email', () => ({
   EMAIL_COLORS: {},
 }));
 
+const mockGetAuthedUser = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/auth/getAuthedUser', () => ({ getAuthedUser: mockGetAuthedUser }));
+
 import { POST } from '../route';
 
 beforeAll(() => {
@@ -107,6 +110,7 @@ const validBody = {
 describe('POST /api/feedback', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetAuthedUser.mockResolvedValue({ id: validBody.userId });
     mockCheckRateLimit.mockReturnValue({ success: true, remaining: 4, resetAt: Date.now() });
     mockInsert.mockResolvedValue({ error: null });
     mockSelect.mockReturnValue({ eq: mockEq });
@@ -269,6 +273,23 @@ describe('POST /api/feedback', () => {
     expect(inserted.reward_granted).toBe(false);
   });
 
+  it.each([
+    ['no session', () => mockGetAuthedUser.mockResolvedValue(null)],
+    ['a failed session lookup', () => mockGetAuthedUser.mockRejectedValue(new Error('auth down'))],
+  ])('files the report without an owner or reward on %s', async (_name, arrange) => {
+    arrange();
+    const json = await (await POST(makeRequest(validBody))).json();
+    expect(json).toMatchObject({ success: true, rewarded: false });
+    expect(mockInsert.mock.calls[0][0].user_id).toBeNull();
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('files the report under the session user, not the id in the body', async () => {
+    mockGetAuthedUser.mockResolvedValue({ id: 'session-user' });
+    await POST(makeRequest(validBody));
+    expect(mockInsert.mock.calls[0][0].user_id).toBe('session-user');
+  });
+
   it('does not attempt reward for anonymous reports', async () => {
     const { userId, ...anon } = validBody;
     void userId;
@@ -285,6 +306,7 @@ describe('POST /api/feedback — a note answering an in-app question', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetAuthedUser.mockResolvedValue({ id: validBody.userId });
     mockCheckRateLimit.mockReturnValue({ success: true, remaining: 4, resetAt: Date.now() });
     mockInsert.mockResolvedValue({ error: null });
     mockSelect.mockReturnValue({ eq: mockEq });

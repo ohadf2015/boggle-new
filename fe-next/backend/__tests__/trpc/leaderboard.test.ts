@@ -28,6 +28,9 @@ vi.mock('@/lib/seasons', () => ({
   }),
 }));
 
+const session = vi.hoisted(() => ({ ok: true }));
+vi.mock('../../routes/dailyChallenge/resolveDailyPlayer', () => ({ resolveDailyPlayer: async () => session }));
+
 import { vi } from 'vitest';
 import { appRouter } from '../../trpc/root';
 import { getSupabase } from '../../modules/supabaseServer';
@@ -37,6 +40,17 @@ describe('tRPC leaderboard router', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    session.ok = true;
+  });
+
+  it('claimSeasonRewards needs the session of the player it credits', async () => {
+    session.ok = false;
+    const rpc = vi.fn();
+    (getSupabase as any).mockReturnValue({ rpc });
+    await expect(
+      caller.leaderboard.claimSeasonRewards({ seasonId: 1, playerId: '11111111-1111-4111-8111-111111111111' }),
+    ).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+    expect(rpc).not.toHaveBeenCalled();
   });
 
   it('claimSeasonRewards calls the Postgres RPC and returns rewards on success', async () => {
