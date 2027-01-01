@@ -401,40 +401,6 @@ export async function getUserRank(userId: string) {
     .maybeSingle();
 }
 
-// Guest token helpers - used by backend
-
-export async function getGuestToken(tokenHash: string) {
-  if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
-  return supabase
-    .from('guest_tokens')
-    .select('id, token_hash, stats, claimed_by, created_at, updated_at')
-    .eq('token_hash', tokenHash)
-    .is('claimed_by', null)
-    .maybeSingle();
-}
-
-// Used by backend and components/views/ResultsPage.tsx
-export async function updateGuestStats(tokenHash: string, stats: Record<string, any>) {
-  if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
-  return supabase
-    .from('guest_tokens')
-    .update({ stats })
-    .eq('token_hash', tokenHash)
-    .is('claimed_by', null)
-    .select()
-    .single();
-}
-
-export async function claimGuestToken(tokenHash: string, userId: string) {
-  if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
-  return supabase
-    .from('guest_tokens')
-    .update({ claimed_by: userId })
-    .eq('token_hash', tokenHash)
-    .select()
-    .single();
-}
-
 // Ranked progress helpers
 type RankedProgressResult = { data: RankedProgress | null; error: { message: string } | null };
 

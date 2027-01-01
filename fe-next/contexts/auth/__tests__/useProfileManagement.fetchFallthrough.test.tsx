@@ -27,17 +27,10 @@ vi.mock('@/lib/supabase', () => ({
   createProfile: mockCreateProfile,
   getRankedProgress: mockGetRankedProgress,
   updateProfile: vi.fn(async () => ({ data: null })),
-  getGuestToken: vi.fn(() => null),
-  claimGuestToken: vi.fn(),
 }));
 vi.mock('@/utils/logger', () => ({
   __esModule: true,
   default: { error: mockLoggerError, warn: mockLoggerWarn, info: vi.fn(), debug: vi.fn() },
-}));
-vi.mock('@/utils/guestManager', () => ({
-  getGuestSessionId: vi.fn(() => null),
-  clearGuestData: vi.fn(),
-  hashToken: vi.fn(() => ''),
 }));
 vi.mock('@/utils/utmCapture', () => ({ getUtmDataForProfile: vi.fn(() => ({})) }));
 vi.mock('@/utils/dailyChallenge', () => ({ syncGuestDailyResultsToAccount: vi.fn() }));
