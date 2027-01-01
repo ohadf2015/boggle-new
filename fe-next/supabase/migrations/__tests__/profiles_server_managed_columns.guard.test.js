@@ -26,12 +26,6 @@ const EDITABLE = `
   teacher_activation_room_opened_at teacher_trial_checklist_dismissed_at teacher_trial_checklist_completed_at
   daily_email_subscribed avatar_image timezone
 `.trim().split(/\s+/);
-// Saved by the account and stats routes.
-const ACCOUNT_AND_STATS = `
-  birth_year age_verified_at safety_ack_at social_features_override
-  total_time_played casual_games unique_days_played last_game_at prestige_unlocks player_title
-  total_games total_score total_words longest_word longest_word_length
-`.trim().split(/\s+/);
 const ROW_BOOKKEEPING = ['id', 'created_at', 'updated_at'];
 
 // On the database, but added outside the migrations.
@@ -114,7 +108,7 @@ function playerSessionWrites() {
 
 describe('profiles guard trigger', () => {
   it('has every column on the editable list or under the guard', () => {
-    const known = new Set([...EDITABLE, ...ACCOUNT_AND_STATS, ...ROW_BOOKKEEPING, ...locked]);
+    const known = new Set([...EDITABLE, ...ROW_BOOKKEEPING, ...locked]);
     expect(profileColumns().filter((c) => !known.has(c))).toEqual([]);
   });
 
