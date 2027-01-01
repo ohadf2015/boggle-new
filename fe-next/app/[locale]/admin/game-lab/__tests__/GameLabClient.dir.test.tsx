@@ -7,9 +7,7 @@ import { GameLabClient } from '../GameLabClient';
 
 const lang = vi.hoisted(() => ({ current: 'en' }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ language: lang.current, t: (k: string) => k }) }));
-vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ isAdmin: true }) }));
 vi.mock('@/components/towerDefence/WordSiegeTD', () => ({ WordSiegeTD: () => null }));
-vi.mock('@/components/party/PartyChaos', () => ({ default: () => null }));
 
 // Admin routes are forced under /he, so <html dir> can disagree with the chosen language.
 describe('game lab direction', () => {

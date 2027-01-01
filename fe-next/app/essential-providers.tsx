@@ -99,7 +99,6 @@ const GlobalCoinEarnFx = dynamic(() => import(/* webpackChunkName: "app-root-mou
 const SharedFxMount = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/animations/SharedFxMount'), { ssr: false });
 const NativeSelectionGuard = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/native/NativeSelectionGuard'), { ssr: false });
 const EasterEggListener = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/EasterEggListener'), { ssr: false });
-import { PartyChaosGate } from '@/components/party/PartyChaosGate';
 const HolidayEggsLayer = dynamic(() => import('@/components/holidays/eggs/HolidayEggsLayer'), { ssr: false });
 const HiddenAchievementListener = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/achievements/HiddenAchievementListener'), { ssr: false });
 
@@ -321,7 +320,6 @@ export function EssentialProviders({ children, lang, initialTranslations }: Esse
                                                 {/* Hidden Konami-code easter egg → fireworks + toast (cosmetic only) */}
                                                 <EasterEggListener />
                                                 <HolidayEggsLayer />
-                                                <PartyChaosGate />
                                                 {/* Hidden in-app achievements (easter eggs) → localized reveal card + confetti.
                                                     Gameplay only emits on the bus; this listener owns all UI. */}
                                                 {gameSurface && <HiddenAchievementListener />}
