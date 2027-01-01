@@ -4,6 +4,7 @@ import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { getSupabaseAdmin } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
+import { attackContact } from '@/lib/rivals/contact';
 import { asyncWreckDamageFloors } from '@/lib/wordTower/sabotage';
 import { notifyWordTowerWreck, notifyWordTowerPass } from '@/backend/modules/pushNotificationTriggers';
 
@@ -114,22 +115,13 @@ export async function POST(request: NextRequest) {
     // (1..WRECK_MAX_FLOORS_PER_ATTACK). Skill lifts damage but never past the cap.
     const damageFloors = asyncWreckDamageFloors(attackerBest, targetBest, b.accuracy ?? 0);
 
-    // Denormalize the attacker's display name (server-derived, never client) so
-    // the defender's session-start read needs no profiles join.
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('display_name, username')
-      .eq('id', user.id)
-      .maybeSingle();
-    const attackerName =
-      (profile?.display_name as string | null) ||
-      (profile?.username as string | null) ||
-      'Rival';
+    const contact = await attackContact(supabase, user.id, b.targetPlayerId);
+    if (!contact.allowed) return NextResponse.json({ error: 'invalid target' }, { status: 400 });
 
     const { error } = await supabase.from('word_tower_pending_wrecks').insert({
       attacker_id: user.id,
       defender_id: b.targetPlayerId,
-      attacker_name: attackerName,
+      attacker_name: contact.name,
       damage_floors: damageFloors,
       reason: b.reason ?? null,
     });
@@ -146,9 +138,11 @@ export async function POST(request: NextRequest) {
 
     // Fire-and-forget push notifications: wreck to defender, pass if applicable.
     // Both awaited to ensure FCM attempt completes; they never throw.
-    await notifyWordTowerWreck(b.targetPlayerId, attackerName, damageFloors, user.id);
-    if (attackerBest > targetBest) {
-      await notifyWordTowerPass(b.targetPlayerId, attackerName, user.id);
+    if (contact.notify) {
+      await notifyWordTowerWreck(b.targetPlayerId, contact.name, damageFloors, user.id);
+      if (attackerBest > targetBest) {
+        await notifyWordTowerPass(b.targetPlayerId, contact.name, user.id);
+      }
     }
 
     return NextResponse.json({ ok: true, damageFloors });

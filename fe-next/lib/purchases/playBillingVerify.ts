@@ -10,6 +10,9 @@
  */
 import { createSign } from 'crypto';
 
+/** The one-time managed product in the Play Console. */
+export const REMOVE_ADS_PRODUCT_ID = 'remove_ads';
+
 const ANDROIDPUBLISHER_BASE = 'https://androidpublisher.googleapis.com/androidpublisher/v3';
 const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const PLAY_SCOPE = 'https://www.googleapis.com/auth/androidpublisher';

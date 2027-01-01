@@ -11,7 +11,8 @@
 
 import { grantProFromCheckout, type SubscriptionStatus } from '@/lib/subscriptions';
 
-export const CHECKOUT_SUCCESS_STATUSES = new Set(['succeeded', 'confirmed', 'complete', 'completed']);
+/** `confirmed` is not here: in Polar it only says the buyer pressed Pay. */
+export const CHECKOUT_SUCCESS_STATUSES = new Set(['succeeded', 'complete', 'completed']);
 
 export type PolarCheckoutSnapshot = Record<string, unknown>;
 

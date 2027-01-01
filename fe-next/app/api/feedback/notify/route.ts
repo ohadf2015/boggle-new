@@ -40,25 +40,15 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#039;');
 }
 
-/**
- * The reporter's address.
- *
- * `feedback_reports.email` is an OPTIONAL field in the report modal, so it is
- * null for most rows — including the 2026-09-02 "ice" report that prompted this
- * route. A signed-in reporter still has an address on their auth record, and
- * that is the one worth using: they are a registered player, so telling them the
- * bug is fixed is a retention message, not cold mail. Anonymous reporters simply
- * have no address and are marked as such rather than silently dropped.
- */
+/** Only the address on the reporter's own account: one typed into the form is unverified. */
 // NOT exported: a Next.js route module may only export the HTTP verbs and a
 // fixed set of config fields, and `next build` rejects anything else with
 // "is not a valid Route export field". `tsc --noEmit` does not check that —
 // only the real build does.
 async function resolveRecipient(
   supabase: ReturnType<typeof getSupabaseAdmin>,
-  report: { email: string | null; user_id: string | null },
+  report: { user_id: string | null },
 ): Promise<string | null> {
-  if (report.email) return report.email;
   if (!report.user_id || !supabase) return null;
   try {
     const { data, error } = await supabase.auth.admin.getUserById(report.user_id);
@@ -101,7 +91,7 @@ export async function POST(request: NextRequest) {
 
     const { data: report, error: readError } = await supabase
       .from('feedback_reports')
-      .select('id, message, email, user_id, username, status, locale')
+      .select('id, message, user_id, username, status, locale')
       .eq('id', reportId)
       .maybeSingle();
 

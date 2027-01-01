@@ -111,6 +111,14 @@ describe('progress: names only for the teacher who owns the class key', () => {
     expect(data.runs).toHaveLength(2);
   });
 
+  it('a claim made from 2027 on names only the runs filed after it, and still counts the rest', async () => {
+    state.claimedAt = '2027-01-05T08:00:00Z';
+    asTeacher('teacher-1');
+    const data = await (await progress()).json();
+    expect(data.players).toBe(2);
+    expect(data.runs).toEqual([]);
+  });
+
   it('when ownership cannot be read, names are withheld', async () => {
     state.ownerError = { message: 'db down' };
     asTeacher('teacher-1');

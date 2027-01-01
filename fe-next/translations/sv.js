@@ -22091,6 +22091,7 @@ const sv = {
     "birthYearLabel": "Födelseår",
     "birthYearPlaceholder": "Välj ett år",
     "ageGateError": "Något gick fel. Försök igen.",
+    "ageGateLocked": "Ditt födelseår är redan sparat och kan inte ändras här. Om det är fel kan du be en förälder kontakta oss.",
     "ageGateConfirm": "Fortsätt",
     "saving": "Sparar…",
     "reminderTitle": "Var trygg online",

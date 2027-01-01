@@ -15,6 +15,7 @@ import { COIN_COSTS } from '../../utils/coinManager';
 import type { Language } from '../../types';
 import wordHuntRouter from './dailyChallenge/wordHuntRoutes';
 import wordWheelRouter from './dailyChallenge/wordWheelRoutes';
+import { resolveDailyPlayer } from './dailyChallenge/resolveDailyPlayer';
 import { seasonsListHandler } from './dailyChallenge/seasonLeaderboard';
 import { renameGuestDailyName } from './dailyChallenge/guestNameRoutes';
 import { rerankSequential, dedupeByPlayerKeepBest, sortClassicPuzzleRowsGlobally } from './dailyChallenge/leaderboardSort';
@@ -35,6 +36,8 @@ import {
   isValidDateFormat,
   isValidLanguage,
 } from './dailyChallenge/utils';
+
+const MAX_DAILY_SCORE = 100_000;
 
 const router: Router = express.Router();
 
@@ -280,7 +283,7 @@ router.post('/submit', async (req: SubmitRequest, res: Response): Promise<void> 
     }
 
     const {
-      puzzleDate, puzzleNumber, language, playerId, guestFingerprint,
+      puzzleDate, puzzleNumber, language, playerId: bodyPlayerId, guestFingerprint,
       displayName,
       countryCode, score, wordCount, wordsByLength, timeSeconds, longestWord
     } = req.body;
@@ -289,6 +292,18 @@ router.post('/submit', async (req: SubmitRequest, res: Response): Promise<void> 
       res.status(400).json({ error: 'Missing required fields' });
       return;
     }
+
+    if (!Number.isFinite(score) || score < 0 || score > MAX_DAILY_SCORE) {
+      res.status(400).json({ error: 'Invalid score' });
+      return;
+    }
+
+    const resolvedPlayer = await resolveDailyPlayer(req, bodyPlayerId);
+    if (!resolvedPlayer.ok) {
+      res.status(resolvedPlayer.status).json({ error: 'Unauthorized' });
+      return;
+    }
+    const playerId = resolvedPlayer.playerId;
 
     if (!playerId && !guestFingerprint) {
       res.status(400).json({ error: 'Either playerId or guestFingerprint is required' });

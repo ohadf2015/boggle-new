@@ -186,7 +186,7 @@ describe('GET /api/custom-puzzle/[puzzleCode]/stats', () => {
 
     it('includes cache-control headers', async () => {
       const res = await GET(makeRequest(), makeParams());
-      expect(res.headers?.['Cache-Control']).toContain('s-maxage=10');
+      expect(res.headers?.['Cache-Control']).toBe('private, no-store');
     });
   });
 

@@ -21983,6 +21983,7 @@ const ja = {
     "birthYearLabel": "生まれた年",
     "birthYearPlaceholder": "年を選択",
     "ageGateError": "問題が発生しました。もう一度お試しください。",
+    "ageGateLocked": "生まれた年はすでに保存されていて、ここでは変更できません。まちがっている場合は、保護者の方からお問い合わせください。",
     "ageGateConfirm": "続ける",
     "saving": "保存中…",
     "reminderTitle": "オンラインでは安全に",

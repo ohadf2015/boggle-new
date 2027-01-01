@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import { captureApiError } from '@/utils/sentry';
 import { claimOnce } from '@/lib/server/claimOnce';
 import { resolveRecordXpGrant } from '@/lib/education/recordXpPolicy';
@@ -62,6 +63,8 @@ export async function POST(request: NextRequest) {
     }
 
     const userId = user.id;
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ error: 'Try again shortly' }, { status: 503 });
     // A school shares one IP; this is the per-student budget (a solve takes far longer than 5s).
     const perUser = checkApiRateLimit(request, `education-record-xp:${userId}`, { maxRequests: 12, windowMs: 60_000 });
     if (!perUser.success) {
@@ -93,7 +96,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Sync XP to main profiles table
-    const { data: xpData, error: xpError } = await supabase.rpc('increment_player_xp', {
+    const { data: xpData, error: xpError } = await admin.rpc('increment_player_xp', {
       p_player_id: userId,
       p_xp_amount: xpToGrant,
     });
@@ -115,7 +118,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Update last_game_at for activity tracking
-    void supabase
+    void admin
       .from('profiles')
       .update({ last_game_at: new Date().toISOString() })
       .eq('id', userId);

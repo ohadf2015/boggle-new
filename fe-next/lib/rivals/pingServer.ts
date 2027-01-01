@@ -1,11 +1,9 @@
 // Server-only: publicName pulls in the profanity filter.
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { publicNameOrNull } from '@/lib/names/publicName';
 import { grantCountLadder, type RpcClient } from '@/backend/modules/achievements/grantAchievements';
 import { COUNT_LADDERS } from '@/backend/modules/achievements/progressionAchievements';
 import type { IncomingPingView } from './pingClient';
-import { shieldedIds } from './shielded';
-import { socialRestriction } from '@/lib/moderation/restrictions';
+import { loadContact, publicNameOf, type ProfileRow } from './contact';
 import {
   RIVAL_PING_DAILY_LIMIT,
   RIVAL_PING_ENTITY_PREFIX,
@@ -26,33 +24,12 @@ type Db = Pick<SupabaseClient, 'from'>;
 
 const fail = (code: RivalPingErrorCode, status: number): PingCheck => ({ ok: false, code, status });
 
-interface ProfileRow {
-  id: string;
-  display_name: string | null;
-  username: string | null;
-  birth_year?: number | null;
-}
-
-export function publicNameOf(row: Pick<ProfileRow, 'display_name' | 'username'> | undefined): string | null {
-  if (!row) return null;
-  return publicNameOrNull(row.display_name) ?? publicNameOrNull(row.username);
-}
-
 /** Every gate a rival ping must pass. Any lookup error refuses the ping. */
 export async function checkPingAllowed(db: Db, senderId: string, targetId: string, now = new Date()): Promise<PingCheck> {
   if (senderId === targetId) return fail('self', 400);
 
-  const pair = [senderId, targetId];
-  const [profiles, blocks, students, consents, sent, restricted] = await Promise.all([
-    db.from('profiles').select('id, display_name, username, birth_year').in('id', pair),
-    db
-      .from('friends')
-      .select('user_id')
-      .eq('status', 'blocked')
-      .or(`and(user_id.eq.${senderId},friend_id.eq.${targetId}),and(user_id.eq.${targetId},friend_id.eq.${senderId})`)
-      .limit(2),
-    db.from('classroom_memberships').select('student_id').in('student_id', pair).limit(20),
-    db.from('parental_consents').select('user_id').in('user_id', pair).limit(2),
+  const [contact, sent] = await Promise.all([
+    loadContact(db, senderId, targetId, now),
     db
       .from('user_notifications')
       .select('user_id, created_at')
@@ -61,35 +38,22 @@ export async function checkPingAllowed(db: Db, senderId: string, targetId: strin
       .gte('created_at', new Date(now.getTime() - DAY_MS).toISOString())
       .order('created_at', { ascending: false })
       .limit(RIVAL_PING_DAILY_LIMIT + 5),
-    socialRestriction(db, senderId, targetId, 'ping', now),
   ]);
-  if (profiles.error || blocks.error || students.error || consents.error || sent.error || restricted.error) {
-    return fail('unavailable', 503);
-  }
+  if (!contact || sent.error) return fail('unavailable', 503);
   // An admin restriction (suspended, pings muted, or kept away from this player) reads as a generic refusal.
-  if (restricted.restriction) return fail('not_allowed', 403);
+  if (contact.restriction) return fail('not_allowed', 403);
 
-  const rows = (profiles.data ?? []) as ProfileRow[];
-  const target = rows.find((r) => r.id === targetId);
+  const { sender, target } = contact;
   if (!target) return fail('not_found', 404);
 
-  const blockRows = (blocks.data ?? []) as { user_id: string }[];
-  if (blockRows.some((r) => r.user_id === senderId)) return fail('blocked', 403);
+  if (contact.blockedBy === 'sender') return fail('blocked', 403);
   // Whoever blocked the sender stays private: the sender sees a generic refusal.
-  if (blockRows.length > 0) return fail('not_allowed', 403);
+  if (contact.blockedBy === 'target') return fail('not_allowed', 403);
 
-  const shielded = shieldedIds(
-    {
-      memberIds: ((students.data ?? []) as { student_id: string }[]).map((r) => r.student_id),
-      consentIds: ((consents.data ?? []) as { user_id: string }[]).map((r) => r.user_id),
-      birthYears: new Map(rows.map((r) => [r.id, r.birth_year])),
-    },
-    now,
-  );
-  if (shielded.has(senderId) || shielded.has(targetId)) return fail('not_allowed', 403);
+  if (contact.shielded) return fail('not_allowed', 403);
   if (!publicNameOf(target)) return fail('not_allowed', 403);
 
-  const senderName = publicNameOf(rows.find((r) => r.id === senderId));
+  const senderName = publicNameOf(sender);
   if (!senderName) return fail('name_required', 403);
 
   const recent = (sent.data ?? []) as { user_id: string; created_at: string }[];

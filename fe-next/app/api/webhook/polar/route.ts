@@ -8,7 +8,7 @@
  *   Secret → POLAR_WEBHOOK_SECRET (Standard Webhooks; `whsec_` secrets are decoded)
  * Events handled: subscription.* (Teacher Pro product only), order.paid,
  *   order.refunded (full refund ends Pro and revokes the subscription),
- *   checkout.completed, checkout.updated (status succeeded/confirmed/complete).
+ *   checkout.completed, checkout.updated (status succeeded).
  * The one-time Teacher Pro year has its own handler (lib/education/pro/yearWebhook),
  * and so does the exam pass (lib/exams/server/pass), which never touches a tier.
  */
@@ -16,6 +16,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { PolarApiError, PolarClient, getPolarClient } from '@/lib/polar'
 import { upsertSubscription, logSubscriptionEvent, grantProFromOrder, grantProFromCheckout, subscriptionRowIsPastDue, subscriptionRowStatus, subscriptionTrialAlreadyCounted, type Tier, type SubscriptionStatus } from '@/lib/subscriptions'
+import { CHECKOUT_SUCCESS_STATUSES } from '@/lib/education/grantProOnCheckoutReturn'
 import { maybeSendPaymentFailedEmail } from '@/lib/education/dunning'
 import { buildPolarCheckoutStatusEvent, buildPolarOrderPaidEvent, buildPolarSubscriptionEndedEvent, polarCancelRecord, polarRevenueProps, withRevenue } from '@/lib/education/polarRevenue'
 import { withPolarMetadataIdentity } from '@/lib/education/checkoutAnalyticsIdentity'
@@ -119,8 +120,6 @@ function getUserId(p: WebhookPayload): string | undefined {
   if (fromCustomer) return String(fromCustomer)
   return undefined
 }
-
-const CHECKOUT_SUCCESS_STATUSES = new Set(['succeeded', 'confirmed', 'complete', 'completed'])
 
 /**
  * Polar's current completion signal is `checkout.updated` with status

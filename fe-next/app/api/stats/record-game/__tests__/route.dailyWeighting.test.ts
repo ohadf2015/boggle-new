@@ -36,6 +36,14 @@ vi.mock('@/utils/supabase/server', () => ({
       select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: profileRow, error: null }) })) })),
       update: (...args: unknown[]) => mockUpdate(...args),
     })),
+  }),
+}));
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({ eq: vi.fn(() => ({ single: vi.fn().mockResolvedValue({ data: profileRow, error: null }) })) })),
+      update: (...args: unknown[]) => mockUpdate(...args),
+    })),
     rpc: (...args: unknown[]) => mockRpc(...args),
   }),
 }));

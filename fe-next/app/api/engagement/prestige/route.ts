@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import {
   canPrestige,
@@ -119,8 +120,11 @@ export async function POST(_request: NextRequest) {
     const newPrestigeLevel = currentPrestige + 1;
     const rewards = getNextPrestigeRewards(currentPrestige);
 
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ error: 'Failed to apply prestige' }, { status: 503 });
+
     // Use atomic RPC to apply prestige (race-condition safe)
-    const { data: rpcResult, error: rpcError } = await supabase
+    const { data: rpcResult, error: rpcError } = await admin
       .rpc('apply_prestige', {
         p_player_id: userId,
         p_expected_prestige: currentPrestige,
@@ -152,7 +156,7 @@ export async function POST(_request: NextRequest) {
       })),
     ];
 
-    const { error: unlockError } = await supabase
+    const { error: unlockError } = await admin
       .from('profiles')
       .update({ prestige_unlocks: newUnlocks })
       .eq('id', userId);
@@ -160,7 +164,7 @@ export async function POST(_request: NextRequest) {
     if (unlockError) {
       console.error('[PRESTIGE API] Failed to save unlocks, retrying once:', unlockError);
       // Retry once — prestige was already applied, rewards must be saved
-      const { error: retryError } = await supabase
+      const { error: retryError } = await admin
         .from('profiles')
         .update({ prestige_unlocks: newUnlocks })
         .eq('id', userId);

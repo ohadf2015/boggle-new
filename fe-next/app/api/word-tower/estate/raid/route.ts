@@ -6,7 +6,8 @@ import { getSupabaseAdmin } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
 import { notifyWordTowerWreck } from '@/backend/modules/pushNotificationTriggers';
 import { perksFromEstate, raidOutcome } from '@/lib/wordTowerV2/estate';
-import { type Db, RAIDS, loadEstate, wreckedToday } from '@/lib/wordTowerV2/estateServer';
+import { RAIDS, loadEstate, wreckedToday } from '@/lib/wordTowerV2/estateServer';
+import { attackContact } from '@/lib/rivals/contact';
 import { claimOnce } from '@/lib/server/claimOnce';
 
 export const runtime = 'nodejs';
@@ -28,12 +29,6 @@ const Body = z.object({
 });
 
 const RPC_STATUS: Record<string, number> = { no_charges: 409, no_defender: 404, no_revenge: 400 };
-
-async function attackerName(db: Db, id: string): Promise<string> {
-  const { data } = await db.from('profiles').select('display_name, username').eq('id', id).maybeSingle();
-  const p = data as { display_name?: string | null; username?: string | null } | null;
-  return p?.display_name || p?.username || 'Rival';
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -90,6 +85,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'already wrecked today', reason: 'already_wrecked' }, { status: 409 });
     }
 
+    const contact = await attackContact(db, user.id, defenderId);
+    if (!contact.allowed) return NextResponse.json({ error: 'unknown rival', reason: 'no_defender' }, { status: 404 });
+
     // Guard against retried raids crediting coins twice via claimOnce idempotency.
     // Key: user + nonce (one attempt per unique nonce). 24-hour TTL. Fails closed on Redis unavailable.
     if (nonce) {
@@ -134,9 +132,9 @@ export async function POST(request: NextRequest) {
               attackerCoins: applied?.out_attacker_coins ?? out.attackerCoins,
             };
 
-      if (outcome.kind === 'damaged') {
+      if (outcome.kind === 'damaged' && contact.notify) {
         try {
-          await notifyWordTowerWreck(defenderId, await attackerName(db, user.id), 1, user.id);
+          await notifyWordTowerWreck(defenderId, contact.name, 1, user.id);
         } catch (e) {
           captureApiError(e as Error, 'word-tower-estate-raid-notify');
         }

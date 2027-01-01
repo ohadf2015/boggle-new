@@ -81,19 +81,19 @@ describe('POST /api/feedback/notify — auth', () => {
 });
 
 describe('POST /api/feedback/notify — recipient resolution', () => {
-  it('emails the address on the report when it has one', async () => {
+  it('never mails an address that is not on an account', async () => {
     mockMaybeSingle.mockResolvedValue({
-      data: { id: 'r1', message: 'ice is rejected', email: 'given@example.com', user_id: 'u1', username: 'P', status: 'new' },
+      data: { id: 'r1', message: 'ice is rejected', email: 'given@example.com', user_id: null, username: null, status: 'new' },
       error: null,
     });
     const { POST } = await import('../route');
     const res = await POST(req({ reportId: 'r1', summary: 'Fixed the dictionary loader.' }, SECRET));
 
-    expect(await res.json()).toMatchObject({ ok: true, emailed: true, recipient: 'given@example.com' });
-    expect(mockGetUserById).not.toHaveBeenCalled();
+    expect(await res.json()).toMatchObject({ ok: true, emailed: false, reason: 'no_contact' });
+    expect(mockSend).not.toHaveBeenCalled();
   });
 
-  it('falls back to the signed-in account address when the report has none', async () => {
+  it('emails the signed-in account address', async () => {
     mockMaybeSingle.mockResolvedValue({
       data: { id: 'r1', message: 'ice is rejected', email: null, user_id: 'u1', username: 'P', status: 'new' },
       error: null,

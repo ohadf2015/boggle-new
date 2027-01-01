@@ -245,6 +245,26 @@ describe('POST /api/subscription/checkout-return', () => {
     expect(capture).toHaveBeenCalledTimes(2);
   });
 
+  it('looks again when the payment is still settling, and grants from the settled checkout', async () => {
+    vi.useFakeTimers();
+    try {
+      getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@school.org' });
+      const settled = { id: 'c', status: 'succeeded' };
+      getCheckout.mockResolvedValueOnce({ id: 'c', status: 'confirmed' }).mockResolvedValueOnce(settled);
+      const pending = POST(
+        new Request('http://localhost/api/subscription/checkout-return', {
+          method: 'POST',
+          body: JSON.stringify({ checkout_id: '4b9c2f1e-7a3d-4c5e-9f0a-1b2c3d4e5f6a' }),
+        }) as never,
+      );
+      await vi.advanceTimersByTimeAsync(2_000);
+      expect((await pending).status).toBe(204);
+      expect(grantProOnCheckoutReturn).toHaveBeenCalledWith(expect.objectContaining({ checkout: settled }));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('unlocks Teacher Pro on return when Polar already says this teacher’s checkout succeeded', async () => {
     getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@school.org' });
     process.env.POLAR_PRO_PRODUCT_ID = 'prod_pro';

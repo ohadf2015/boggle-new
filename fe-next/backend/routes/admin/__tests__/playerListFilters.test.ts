@@ -73,8 +73,8 @@ describe('applyPlayerListFilters', () => {
     applyPlayerListFilters(q as never, { search: 'alice' });
     const orCalls = q.calls.filter(c => c.method === 'or');
     expect(orCalls).toHaveLength(1);
-    expect(orCalls[0].args[0]).toContain('username.ilike.%alice%');
-    expect(orCalls[0].args[0]).toContain('display_name.ilike.%alice%');
+    expect(orCalls[0].args[0]).toContain('username.ilike."%alice%"');
+    expect(orCalls[0].args[0]).toContain('display_name.ilike."%alice%"');
   });
 
   it('escapes Postgres LIKE pattern chars in search input', () => {
@@ -83,8 +83,8 @@ describe('applyPlayerListFilters', () => {
     applyPlayerListFilters(q as never, { search: 'ev%il_one' });
     const orCalls = q.calls.filter(c => c.method === 'or');
     expect(orCalls[0].args[0]).not.toContain('ev%il_one');
-    // Backslash-escaped variants should be present (% and _).
-    expect(orCalls[0].args[0]).toContain('ev\\%il\\_one');
+    // Escaped once for LIKE and once more for the quoted or() value.
+    expect(orCalls[0].args[0]).toContain('ev\\\\%il\\\\_one');
   });
 
   it('combines all filters at once', () => {

@@ -12,6 +12,7 @@
  * conversion status, last activity, and acquisition source.
  */
 
+import { orContains } from '@/shared/utils/postgrestFilter';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminAuth } from '@/lib/auth/adminAuth';
 import { getSupabaseAdmin } from '@/lib/admin/server';
@@ -149,7 +150,7 @@ export async function GET(request: NextRequest) {
     if (search) {
       // Match by session_id prefix or country code
       sessionQuery = sessionQuery.or(
-        `session_id.ilike.%${search}%,country.ilike.%${search}%,utm_source.ilike.%${search}%`,
+        ['session_id', 'country', 'utm_source'].map((column) => `${column}.ilike.${orContains(search)}`).join(','),
       );
     }
 

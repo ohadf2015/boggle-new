@@ -41,6 +41,15 @@ vi.mock('@/utils/supabase/server', () => ({
         eq: vi.fn().mockResolvedValue({ error: null }),
       }),
     }),
+  }),
+}));
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({
+    from: vi.fn().mockReturnValue({
+      update: vi.fn().mockReturnValue({
+        eq: vi.fn().mockResolvedValue({ error: null }),
+      }),
+    }),
     rpc: (...args) => mockRpc(...args),
   }),
 }));
