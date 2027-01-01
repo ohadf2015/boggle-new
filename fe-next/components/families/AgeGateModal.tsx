@@ -38,7 +38,7 @@ export function AgeGateModal({ isOpen, onResolved, onClose }: AgeGateModalProps)
   const { setGuestBirthYear } = useSocialCapabilities();
   const [year, setYear] = useState<string>(''); // neutral: no default
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<'failed' | 'locked' | null>(null);
 
   const currentYear = new Date().getFullYear();
   const years = useMemo(() => {
@@ -50,11 +50,11 @@ export function AgeGateModal({ isOpen, onResolved, onClose }: AgeGateModalProps)
   const handleSubmit = async () => {
     const birthYear = Number(year);
     if (!Number.isInteger(birthYear)) {
-      setError(true);
+      setError('failed');
       return;
     }
     setSaving(true);
-    setError(false);
+    setError(null);
     try {
       if (isAuthenticated) {
         const res = await fetch('/api/account/age', {
@@ -62,6 +62,10 @@ export function AgeGateModal({ isOpen, onResolved, onClose }: AgeGateModalProps)
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ birthYear }),
         });
+        if (res.status === 403) {
+          setError('locked');
+          return;
+        }
         if (!res.ok) throw new Error('save failed');
         await refreshProfile();
       } else {
@@ -69,7 +73,7 @@ export function AgeGateModal({ isOpen, onResolved, onClose }: AgeGateModalProps)
       }
       onResolved();
     } catch {
-      setError(true);
+      setError('failed');
     } finally {
       setSaving(false);
     }
@@ -103,7 +107,7 @@ export function AgeGateModal({ isOpen, onResolved, onClose }: AgeGateModalProps)
           </select>
           {error && (
             <p className="mt-2 text-sm text-neo-red" role="alert">
-              {t('familiesSafety.ageGateError')}
+              {t(error === 'locked' ? 'familiesSafety.ageGateLocked' : 'familiesSafety.ageGateError')}
             </p>
           )}
         </DialogBody>

@@ -21100,6 +21100,7 @@ const en = {
     "birthYearLabel": "Year of birth",
     "birthYearPlaceholder": "Select a year",
     "ageGateError": "That didn't work. Try again.",
+    "ageGateLocked": "Your year of birth is already saved and can't be changed here. If it's wrong, ask a parent to contact us.",
     "ageGateConfirm": "Continue",
     "saving": "Saving…",
     "reminderTitle": "Stay safe online",
