@@ -4,6 +4,7 @@ import React, { type ReactNode, type Ref } from 'react';
 import { GameShell, ShellKeysCard } from '@/components/game/shell';
 import WordWheelRankLadder from '../WordWheelRankLadder';
 import WordWheelLiveRanks from '../WordWheelLiveRanks';
+import { useWheel3dView } from '../wheel3d/wheel3dContext';
 import type { RivalScore } from './useWheelRivals';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -26,11 +27,13 @@ interface WordWheelFrameProps {
 export default function WordWheelFrame({
   t, embedded, inShell, hideCompetitive, score, thresholds, rivals, mascotRailRef, foundWords, children,
 }: WordWheelFrameProps) {
+  const { on: is3d } = useWheel3dView();
   if (embedded) return <>{children}</>;
   return (
     <GameShell
       mode="wheel"
       accent="lime"
+      scene={is3d}
       left={inShell ? (
         <>
           <div className="min-h-0 flex-1 overflow-hidden rounded-neo zone-panel-pink">
