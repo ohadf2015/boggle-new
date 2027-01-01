@@ -1,6 +1,8 @@
 -- Awards made with a player's own session share a total per UTC day. Server calls are
 -- unchanged. 10000 is the daily practice cap in lib/education/practiceXpLimits.ts; the
 -- profile total also takes game XP, so it gets twice that.
+SET LOCAL lock_timeout = '2s';
+
 CREATE SCHEMA IF NOT EXISTS private;
 REVOKE ALL ON SCHEMA private FROM PUBLIC;
 

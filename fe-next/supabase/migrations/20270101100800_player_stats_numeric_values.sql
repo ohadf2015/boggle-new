@@ -1,4 +1,6 @@
 -- Same function as 20260410000000, with the number fields read as numbers. Server only.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.update_player_stats_and_xp(
   p_player_id UUID,
   p_stats JSONB,

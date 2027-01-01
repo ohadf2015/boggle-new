@@ -1,6 +1,8 @@
 -- public.public_profiles already leaves class students and consent-tracked minors out for
 -- logged-out visitors. The leaderboard functions and tables now follow the same rule, and
 -- one call returns at most 100 rows. Signed-in and server reads list the same players.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.get_leaderboard(
   p_limit integer DEFAULT 100,
   p_offset integer DEFAULT 0,

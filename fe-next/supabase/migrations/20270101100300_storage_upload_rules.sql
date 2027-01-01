@@ -1,5 +1,7 @@
 -- Board covers are uploaded by the server under <user id>/<board code>. Keep direct
 -- uploads inside the uploader's own folder, as the delete policy already does.
+SET LOCAL lock_timeout = '2s';
+
 DROP POLICY IF EXISTS "Authenticated users can upload board covers" ON storage.objects;
 CREATE POLICY "Authenticated users can upload board covers"
   ON storage.objects FOR INSERT TO authenticated

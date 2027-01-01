@@ -1,5 +1,7 @@
 -- From the app an account holder may withdraw a consent record, nothing else. Setting
 -- it active again or editing its details is left to the server.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.guard_parental_consent_updates()
  RETURNS trigger
  LANGUAGE plpgsql

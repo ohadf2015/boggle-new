@@ -1,5 +1,7 @@
 -- A word is promoted by two registered accounts that are at least a day old.
 -- Runs as owner to read account age; every other condition is unchanged.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.word_scores_promote_on_threshold()
 RETURNS trigger
 LANGUAGE plpgsql

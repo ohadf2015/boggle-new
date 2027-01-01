@@ -1,6 +1,8 @@
 -- These tables are written only by the server, which uses the service role and skips
 -- RLS, so the client-role write policies serve nobody. Looked up by command because the
 -- live policies were merged and renamed over time. Reads are unchanged.
+SET LOCAL lock_timeout = '2s';
+
 DO $$
 DECLARE
   r record;

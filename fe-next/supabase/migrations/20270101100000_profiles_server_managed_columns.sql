@@ -2,6 +2,8 @@
 -- are written by the server and by SECURITY DEFINER functions only. This extends the
 -- existing trigger so the client roles cannot change them either.
 -- Columns are compared through jsonb, so a column that does not exist is skipped.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.guard_profiles_privileged_columns()
  RETURNS trigger
  LANGUAGE plpgsql

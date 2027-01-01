@@ -1,5 +1,7 @@
 -- The client roles read and write rows under RLS. They never empty a table, reference it
 -- or put a trigger on it, and RLS does not cover those, so the grants go.
+SET LOCAL lock_timeout = '2s';
+
 DO $$
 DECLARE
   r record;
