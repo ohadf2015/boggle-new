@@ -223,7 +223,7 @@ describe('POST /api/coins', () => {
   );
 
   it('stops paying past the daily ceiling, and pays when the counter is down', async () => {
-    redis.incrby.mockResolvedValueOnce(100).mockResolvedValueOnce(40_001);
+    redis.incrby.mockResolvedValueOnce(100).mockResolvedValueOnce(15_001);
     const over = await post({ amount: 100, reason: 'Daily Challenge' });
     expect(over.res.status).toBe(400);
     expect(over.rpc).not.toHaveBeenCalled();
@@ -245,10 +245,10 @@ describe('POST /api/coins', () => {
   });
 
   it.each([
-    ['Single Player Game', 500, 25_000],
-    ['Multiplayer Game', 500, 25_000],
-    ['blast_legacy_earn', 500, 25_000],
-    ['Double Gold Ad', 500, 15_000],
+    ['Single Player Game', 500, 10_000],
+    ['Multiplayer Game', 500, 10_000],
+    ['blast_legacy_earn', 500, 10_000],
+    ['Double Gold Ad', 500, 5_000],
   ])('pays %s up to its own day total', async (reason, amount, perDay) => {
     redis.incrby.mockResolvedValueOnce(perDay);
     expect((await post({ amount, reason })).res.status).toBe(200);
@@ -258,9 +258,9 @@ describe('POST /api/coins', () => {
 
   it.each([
     ['there is room', null, '300', true],
-    ['it fills the day exactly', '14700', '39700', true],
-    ['the doubling total is used up', '14701', '20000', false],
-    ['the day total is used up', '0', '39701', false],
+    ['it fills the day exactly', '4700', '14700', true],
+    ['the doubling total is used up', '4701', '10000', false],
+    ['the day total is used up', '0', '14701', false],
   ])('says whether doubling a game still pays when %s', async (_name, doubled, total, canDouble) => {
     redis.get.mockImplementation(async (key: string) => (key.endsWith(':Double Gold Ad') ? doubled : total));
     const { res } = await post({ amount: 300, reason: 'Single Player Game' });

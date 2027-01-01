@@ -6,18 +6,18 @@ import logger from '@/utils/logger';
 const CLAIMS = new Map<string, { perClaim: number; perDay: number }>([
   // Once per language, and there are six.
   ['Daily Challenge', { perClaim: 2000, perDay: 12_000 }],
-  ['Single Player Game', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 25_000 }],
-  ['Multiplayer Game', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 25_000 }],
-  ['Double Gold Ad', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 15_000 }],
+  ['Single Player Game', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 10_000 }],
+  ['Multiplayer Game', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 10_000 }],
+  ['Double Gold Ad', { perClaim: COIN_EARNING_OTHER.MAX_GAME_REWARD, perDay: 5_000 }],
   ['Brain Drill', { perClaim: 100, perDay: 3_000 }],
   ['Combo Milestone', { perClaim: COMBO_COIN_REWARDS.MILESTONE_20, perDay: 3_000 }],
-  ['blast_legacy_earn', { perClaim: 2000, perDay: 25_000 }],
+  ['blast_legacy_earn', { perClaim: 2000, perDay: 10_000 }],
   // award_ad_coins counts the day's ads itself.
   ['Watched Ad', { perClaim: COIN_REWARDS.WATCH_AD, perDay: Infinity }],
 ]);
 
-/** 80 top-paying games a day: it stops scripts, not keen players. */
-export const DAILY_CLAIM_CEILING = 40_000;
+/** About 30 top-paying games a day, far past what anyone earns by playing. */
+export const DAILY_CLAIM_CEILING = 15_000;
 
 export function claimAllowed(reason: string, amount: number): boolean {
   return Number.isInteger(amount) && amount <= (CLAIMS.get(reason)?.perClaim ?? 0);
