@@ -21,6 +21,7 @@ const mockIsConfigured = vi.fn();
 const mockGetToken = vi.fn();
 const mockVerify = vi.fn();
 vi.mock('@/lib/purchases/playBillingVerify', () => ({
+  REMOVE_ADS_PRODUCT_ID: 'remove_ads',
   isPlayBillingConfigured: () => mockIsConfigured(),
   getPlayAccessToken: () => mockGetToken(),
   verifyPlayPurchase: (...a: unknown[]) => mockVerify(...a),
@@ -53,6 +54,11 @@ describe('POST /api/purchases/remove-ads/play', () => {
   it('returns 401 with no authenticated user', async () => {
     mockGetUser.mockResolvedValueOnce({ data: { user: null } });
     expect((await POST(req())).status).toBe(401);
+  });
+
+  it('returns 400 for any other product', async () => {
+    const res = await POST(req({ purchaseToken: 'tok', productId: 'something_else' }));
+    expect(res.status).toBe(400);
   });
 
   it('returns 400 when purchaseToken/productId are missing', async () => {

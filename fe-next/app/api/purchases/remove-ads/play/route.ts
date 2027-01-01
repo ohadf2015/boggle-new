@@ -4,6 +4,7 @@ import { createAdminClient } from '@/utils/supabase/admin';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
 import {
+  REMOVE_ADS_PRODUCT_ID,
   isPlayBillingConfigured,
   getPlayAccessToken,
   verifyPlayPurchase,
@@ -38,6 +39,9 @@ export async function POST(request: NextRequest) {
     const productId = body.productId?.trim();
     if (!purchaseToken || !productId) {
       return NextResponse.json({ error: 'missing_fields' }, { status: 400 });
+    }
+    if (productId !== REMOVE_ADS_PRODUCT_ID) {
+      return NextResponse.json({ error: 'invalid_purchase' }, { status: 400 });
     }
 
     const accessToken = await getPlayAccessToken();
