@@ -15,10 +15,11 @@ export const KEYS = {
   wordApproval: (lang: string, word: string): string =>
     `${REDIS_PREFIX}:${REDIS_VERSION}:word:${lang}:${word}`,
 
+  // `full`: the stored board holds every row and each reader filters it, unlike the one under the older key.
   leaderboardTop: (seasonId?: number): string =>
     seasonId !== undefined
-      ? `${REDIS_PREFIX}:${REDIS_VERSION}:lb:top100:s${seasonId}`
-      : `${REDIS_PREFIX}:${REDIS_VERSION}:lb:top100`,
+      ? `${REDIS_PREFIX}:${REDIS_VERSION}:lb:top100:full:s${seasonId}`
+      : `${REDIS_PREFIX}:${REDIS_VERSION}:lb:top100:full`,
 
   leaderboardUser: (userId: string): string =>
     `${REDIS_PREFIX}:${REDIS_VERSION}:lb:user:${userId}`,

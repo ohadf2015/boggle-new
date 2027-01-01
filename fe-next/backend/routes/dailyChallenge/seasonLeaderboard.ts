@@ -15,6 +15,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase, isSupabaseConfigured } from '../../modules/supabaseServer';
 import logger from '../../utils/logger';
 import { isLeaderboardLanguageScope } from './utils';
+import { resolveViewer, rowsFor } from './boardViewer';
 import { ALL_LANGUAGES_SCOPE, type LeaderboardLanguageScope } from './types';
 
 export interface SeasonViewRow {
@@ -341,7 +342,10 @@ export function createSeasonLeaderboardHandler(view: SeasonView) {
       // A season holds at most (players × languages) rows — dozens today,
       // low thousands at scale — so folding in memory is cheap. Ordered, so a
       // cap ever reached drops the lowest scores rather than arbitrary rows.
-      const { data, error } = await query.order('season_score', { ascending: false }).limit(5000);
+      const [{ data, error }, viewer] = await Promise.all([
+        query.order('season_score', { ascending: false }).limit(5000),
+        resolveViewer(req as unknown as Request, supabase),
+      ]);
 
       if (error) {
         logger.error('API', `${label} season leaderboard error: ${error.message}`);
@@ -350,9 +354,12 @@ export function createSeasonLeaderboardHandler(view: SeasonView) {
       }
 
       const ranked = await withoutTestAccounts(supabase, aggregateSeasonRows((data ?? []) as SeasonViewRow[], language));
-      const page = await enrichWithProfiles(supabase, ranked.slice(0, limit));
+      const listed = (await rowsFor(supabase, viewer, ranked.slice(0, limit * 3) as Array<SeasonBoardEntry & Record<string, unknown>>))
+        .slice(0, limit)
+        .map((e, i) => ({ ...e, rank_position: i + 1 }));
+      const page = await enrichWithProfiles(supabase, listed);
 
-      res.set('Cache-Control', 'public, max-age=60, s-maxage=60, stale-while-revalidate=180');
+      res.set('Cache-Control', viewer?.playerId ? 'private, no-store' : 'public, max-age=60, s-maxage=60, stale-while-revalidate=180');
       res.json({
         data: page,
         totalParticipants: ranked.length,

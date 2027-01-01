@@ -4,8 +4,6 @@ import { RealTimeDuelGame } from '../RealTimeDuelGame';
 import { subscribeMascotEvents, _resetMascotBus } from '@/lib/blast/mascotBus';
 import type { MascotEvent } from '@/lib/blast/mascotState';
 
-const { mockAwardGameCoins } = vi.hoisted(() => ({ mockAwardGameCoins: vi.fn() }));
-vi.mock('@/utils/coinManager', () => ({ awardGameCoins: mockAwardGameCoins }));
 vi.mock('@/utils/confettiUtils', () => ({ fireVictoryConfetti: vi.fn() }));
 vi.mock('@/hooks/useSafeTimeout', () => ({ useInterval: vi.fn() }));
 
@@ -105,7 +103,6 @@ describe('RealTimeDuelGame — shared mascot', () => {
   });
 
   it('leaves the win and loss to the reveal mascot', async () => {
-    mockAwardGameCoins.mockReturnValue({ awarded: 1, breakdown: {} });
     render(<RealTimeDuelGame {...props} />);
     startDuel();
     await waitFor(() => screen.getByTestId('duel-swing-bar'));

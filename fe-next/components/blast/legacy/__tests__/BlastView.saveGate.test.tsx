@@ -59,13 +59,15 @@ vi.mock('@/components/blast/legacy/BlastGame', () => ({
   },
 }));
 
-const addCoins = vi.fn();
+const creditCoins = vi.fn(async (amount: number) => ({ granted: amount, limitReached: false, newBalance: amount }));
 vi.mock('@/contexts/CoinContext', () => ({
-  useCoinContext: () => ({ addCoins, coins: 0 }),
+  useCoinContext: () => ({ creditCoins, coins: 0 }),
 }));
 
 vi.mock('@/components/blast/legacy/BlastResultsSummary', () => ({
-  BlastResultsSummary: () => <div data-testid="mock-blast-results" />,
+  BlastResultsSummary: ({ results, onPlayAgain }: any) => (
+    <div data-testid="mock-blast-results" onClick={onPlayAgain} data-coins={results.sessionCoins} data-limit={String(!!results.coinLimitReached)} />
+  ),
 }));
 
 vi.mock('@/components/blast/progress/BlastWaveClear', () => ({
@@ -125,7 +127,7 @@ describe('BlastView — save gate', () => {
   beforeEach(() => {
     blastGameProps.current = null;
     saveBlastResult.mockClear();
-    addCoins.mockClear();
+    creditCoins.mockClear();
   });
 
   function startRun() {
@@ -153,14 +155,68 @@ describe('BlastView — save gate', () => {
     failWave();
     expect(saveBlastResult).toHaveBeenCalledTimes(1);
     expect(saveBlastResult.mock.calls[0][0]).toMatchObject({ wavesCompleted: 2, finalScore: 600 + 1234 });
-    expect(addCoins).toHaveBeenCalledTimes(1);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows no run coins once the day\'s coins are used up', async () => {
+    creditCoins.mockResolvedValueOnce({ granted: 0, limitReached: true, newBalance: 0 });
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(screen.getByTestId('mock-blast-results').dataset.limit).toBe('true');
+    expect(screen.getByTestId('mock-blast-results').dataset.coins).toBeUndefined();
+  });
+
+  const shownCoins = () => screen.getByTestId('mock-blast-results').dataset.coins;
+
+  it('shows the coins only once they are credited', async () => {
+    let credited = (_c: { granted: number; limitReached: boolean; newBalance: number }) => {};
+    creditCoins.mockImplementationOnce(() => new Promise((ok) => { credited = ok; }));
+    startRun();
+    expect(blastGameProps.current.paysCoins).toBe(true);
+    clearWave();
+    failWave();
+    expect(shownCoins()).toBeUndefined();
+    await act(async () => credited({ granted: 55, limitReached: false, newBalance: 55 }));
+    expect(shownCoins()).toBe('55');
+  });
+
+  it.each([
+    ['refused', () => Promise.resolve({ granted: 0, limitReached: false, newBalance: 0 })],
+    ['lost', () => Promise.reject(new Error('offline'))],
+  ])('shows no coins when the claim was %s', async (_name, answer) => {
+    creditCoins.mockImplementationOnce(answer);
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(shownCoins()).toBeUndefined();
+  });
+
+  it('a later run in the same visit is saved, pays nothing and shows no coins', async () => {
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(Number(shownCoins())).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId('mock-blast-results'));
+    fireEvent.click(screen.getByTestId('play-button'));
+    expect(blastGameProps.current.paysCoins).toBe(false);
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(saveBlastResult).toHaveBeenCalledTimes(2);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+    expect(shownCoins()).toBeUndefined();
   });
 
   it('does NOT save or bank when wave 1 is lost without the ad', () => {
     startRun();
     failWave();
     expect(saveBlastResult).not.toHaveBeenCalled();
-    expect(addCoins).not.toHaveBeenCalled();
+    expect(creditCoins).not.toHaveBeenCalled();
+    expect(screen.getByTestId('mock-blast-results').dataset.coins).toBeUndefined();
   });
 
   it('remembers the run score on the device for a guest best, even when nothing saves', () => {
@@ -174,7 +230,7 @@ describe('BlastView — save gate', () => {
     startRun();
     failWave({ clearPercentage: 30, adContinueUsed: true });
     expect(saveBlastResult).toHaveBeenCalledTimes(1);
-    expect(addCoins).toHaveBeenCalledTimes(1);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
   });
 
   it('keeps install prompts off the results and wave-clear screens, not off play', () => {

@@ -5904,7 +5904,6 @@ const ru = {
       "revealDraw": "Ничья!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Лучшая цепочка {{count}}",
-      "coinsEarned": "{{count}} монет",
       "backToLobby": "В лобби",
       "newSeries": "Новая серия",
       "seriesWon": "Серия выиграна",
@@ -15248,6 +15247,7 @@ const ru = {
       "earning": "Просмотр...",
       "earned": "+{amount} золота!",
       "cooldown": "Доступно скоро",
+      "dailyLimit": "На сегодня реклама за золото закончилась. Возвращайся завтра!",
       "blocked": "Блокировщик рекламы мешает наградам. Отключи его для lexiclash.live, чтобы получать золото."
     },
     "doubleGold": {
@@ -17503,6 +17503,7 @@ const ru = {
     "placement": "Место",
     "efficiency": "Эффективность",
     "streak": "Серия",
+    "dailyLimit": "Сегодняшний лимит монет исчерпан. Играй дальше для удовольствия!",
     "guestTeasing": "Войди, чтобы заработать {amount} монет",
     "signInShort": "Войти",
     "notEnough": "Недостаточно монет"

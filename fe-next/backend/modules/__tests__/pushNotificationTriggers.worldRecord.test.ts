@@ -8,6 +8,7 @@ const { mockSendToUser, mockInsert, mockMaybeSingle } = vi.hoisted(() => ({
   mockInsert: vi.fn(),
   mockMaybeSingle: vi.fn(),
 }));
+vi.mock('@/lib/rivals/contact', () => ({ mayNotify: async () => true }));
 vi.mock('../fcmService', () => ({
   sendToUser: (...args: unknown[]) => mockSendToUser(...args),
 }));

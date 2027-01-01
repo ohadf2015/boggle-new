@@ -32,6 +32,14 @@ describe('BlastWaveClear', () => {
     expect(screen.getByTestId('blast-clear-tally-diamonds')).toHaveTextContent('+2');
   });
 
+  it('shows no coins in a run that earns none', () => {
+    const { container } = render(<BlastWaveClear {...base} paysCoins={false} onContinue={vi.fn()} autoContinueMs={6000} />);
+    expect(screen.queryByTestId('blast-clear-tally-coins')).toBeNull();
+    expect(container.querySelector('[data-counter="coins"]')).toBeNull();
+    expect(screen.queryByTestId('blast-clear-next-reward')).toBeNull();
+    expect(screen.getByTestId('blast-clear-tally-score')).toHaveTextContent('+240');
+  });
+
   it('shows the wave haul by gem color, dimming the colors not found, and the best word', () => {
     render(<BlastWaveClear {...base} waveGems={{ emerald: 2, ruby: 1 }} bestWord="jumping" onContinue={vi.fn()} autoContinueMs={6000} />);
     const slot = (k: string) => screen.getByTestId('blast-clear-gems').querySelector(`[data-gem-slot="${k}"]`) as HTMLElement;

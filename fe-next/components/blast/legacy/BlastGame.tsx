@@ -129,6 +129,8 @@ interface BlastGameProps {
   isDesktopCanvas?: boolean;
   /** Solo round on the MP engine (quick-play): no round shell hosts a mute, so the HUD carries one. */
   ownMute?: boolean;
+  /** False when this run earns no coins, so none fly. */
+  paysCoins?: boolean;
   /** SP run context for the HUD: run totals, furthest wave and targets to beat. */
   progress?: BlastHudProgress;
 }
@@ -172,6 +174,7 @@ export function BlastGame({
   activeModifier,
   livesRemaining = BLAST_MAX_LIVES,
   onConsumeLife,
+  paysCoins = true,
   onGridRetry,
   isDesktopCanvas = false,
   ownMute,
@@ -342,7 +345,7 @@ export function BlastGame({
   useEffect(() => {
     if (baseCoinsRef.current === 0) baseCoinsRef.current = contextCoins;
   }, [contextCoins]);
-  const { sessionCoins, walletCoins, launchCoins, creditCoins } = useBlastSessionCoins({ isMultiplayer, gridSize: config.gridSize });
+  const { sessionCoins, walletCoins, launchCoins, creditCoins } = useBlastSessionCoins({ enabled: !isMultiplayer && paysCoins, gridSize: config.gridSize });
 
   const onWordWithComboTypeRef = useRef(onWordWithComboType);
   useEffect(() => {

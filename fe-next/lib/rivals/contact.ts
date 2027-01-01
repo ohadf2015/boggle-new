@@ -85,3 +85,23 @@ function attackerNameOf(row: ProfileRow | undefined): string | undefined {
     .map((name) => name?.trim())
     .find((name) => name && publicNameIssue(name) !== 'profane');
 }
+
+/** Accepted friends, or students of one class. */
+async function connected(db: Db, a: string, b: string): Promise<boolean> {
+  const [friends, seats] = await Promise.all([
+    db.from('friends').select('user_id').eq('status', 'accepted').or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`).limit(1),
+    db.from('classroom_memberships').select('student_id, classroom_id').in('student_id', [a, b]).limit(200),
+  ]);
+  if (friends.error || seats.error) return false;
+  if (friends.data?.length) return true;
+  const rows = (seats.data ?? []) as { student_id: string; classroom_id: string }[];
+  const classesOfA = new Set(rows.filter((r) => r.student_id === a).map((r) => r.classroom_id));
+  return rows.some((r) => r.student_id === b && classesOfA.has(r.classroom_id));
+}
+
+/** Whether a notification to `targetId` may carry `senderId`'s name. A shielded player is named only to, and hears only from, friends and classmates. */
+export async function mayNotify(db: Db, senderId: string, targetId: string): Promise<boolean> {
+  const c = await loadContact(db, senderId, targetId);
+  if (!c || c.blockedBy) return false;
+  return !c.shielded || connected(db, senderId, targetId);
+}

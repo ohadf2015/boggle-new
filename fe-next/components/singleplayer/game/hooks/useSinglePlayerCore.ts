@@ -23,6 +23,7 @@ import { pickRichestBoardClient } from '@/lib/boardSelection';
 import { DIFFICULTIES } from '@/utils/consts';
 import { validateWordLocally, isWordOnBoard } from '@/utils/clientWordValidator';
 import { wordErrorToast } from '@/components/NeoToast';
+import { useAuth } from '@/contexts/AuthContext';
 import { awardComboCoins } from '@/utils/coinManager';
 import { hapticForWordScore } from '@/utils/haptics';
 import { recordNotInDictionary } from '@/utils/invalidWordTracker';
@@ -188,6 +189,7 @@ export function useSinglePlayerCore({
   const feedbackClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isEarthquakePaused, setIsEarthquakePaused] = useState(false);
   const [progressBarExpanded, setProgressBarExpanded] = useState(false);
+  const { user } = useAuth();
   const [comboCoinReward, setComboCoinReward] = useState<number | null>(null);
   const [liveAchievements, setLiveAchievements] = useState<SinglePlayerAchievement[]>([]);
   const achievementStateRef = useRef(createAchievementState());
@@ -234,7 +236,8 @@ export function useSinglePlayerCore({
     onComboSound: (level) => { if (level >= 2) playComboSound(level); },
     onComboMilestone: (level) => {
       const coinsAwarded = awardComboCoins(level, 'singleplayer');
-      if (coinsAwarded > 0) setComboCoinReward(coinsAwarded);
+      // Only a guest's balance lives on the device; an account is not paid for combos.
+      if (coinsAwarded > 0 && !user) setComboCoinReward(coinsAwarded);
     },
     trackMaxCombo: true,
     timerIntervalMs: isLowEnd ? 500 : 250,

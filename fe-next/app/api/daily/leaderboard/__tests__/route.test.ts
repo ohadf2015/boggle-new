@@ -64,6 +64,19 @@ describe('GET /api/daily/leaderboard', () => {
     expect(eqCalls.some(([, col, v]) => col === 'puzzle_date' && v === '2026-09-21')).toBe(true);
   });
 
+  it('leaves class students out for signed-out callers, and numbers the rest again', async () => {
+    rows.classroom_memberships = [{ student_id: 'p1' }];
+    const { GET } = await import('../route');
+    const names = async () => (await (await GET(req('date=2026-09-21&lang=all&limit=10'))).json()).data
+      .map((r: { rank: number; displayName?: string }) => [r.rank, r.displayName]);
+    const signedOut = await names();
+    getUser.mockResolvedValue({ data: { user: { id: 'p1' } }, error: null });
+    const signedIn = await names();
+    expect(signedIn).toHaveLength(5);
+    expect(signedOut).toHaveLength(4);
+    expect(signedOut[0]).toEqual([1, signedIn[1][1]]);
+  });
+
   it('given a signed-in caller outside the top N, appends their row with its true rank', async () => {
     getUser.mockResolvedValue({ data: { user: { id: 'zz-me' } }, error: null });
     const { GET } = await import('../route');

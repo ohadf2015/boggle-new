@@ -6,12 +6,12 @@
  *
  * Behaviors:
  * - Does not render when canShowAd is false or bonusAmount <= 0.
- * - On ad complete, calls addCoins(bonusAmount, reason) exactly once.
+ * - On ad complete, calls creditCoins(bonusAmount, reason) exactly once.
  * - After success, swaps to a "Doubled!" state and does not offer again.
  */
 import { render, screen, act } from '@testing-library/react';
 
-const addCoinsMock = vi.fn().mockResolvedValue(1000);
+const creditCoinsMock = vi.fn().mockResolvedValue({ granted: 120, limitReached: false, newBalance: 1000 });
 const showAdMock = vi.fn();
 const trackOfferedMock = vi.fn();
 
@@ -39,7 +39,7 @@ vi.mock('@/hooks/useRewardedAd', () => ({
 }));
 
 vi.mock('@/contexts/CoinContext', () => ({
-  useCoinContext: () => ({ addCoins: addCoinsMock }),
+  useCoinContext: () => ({ creditCoins: creditCoinsMock }),
 }));
 
 vi.mock('@/utils/growthTracking', () => ({
@@ -57,7 +57,7 @@ import DoubleGoldAdButton from '../DoubleGoldAdButton';
 
 describe('DoubleGoldAdButton', () => {
   beforeEach(() => {
-    addCoinsMock.mockClear();
+    creditCoinsMock.mockClear();
     showAdMock.mockClear();
     trackOfferedMock.mockClear();
     mockRewardedAdReturn = {
@@ -94,8 +94,8 @@ describe('DoubleGoldAdButton', () => {
     await act(async () => {
       await mockRewardedAdReturn._capturedOnReward?.();
     });
-    expect(addCoinsMock).toHaveBeenCalledTimes(1);
-    expect(addCoinsMock).toHaveBeenCalledWith(
+    expect(creditCoinsMock).toHaveBeenCalledTimes(1);
+    expect(creditCoinsMock).toHaveBeenCalledWith(
       120,
       expect.stringContaining('Double'),
       expect.objectContaining({ surface: 'sp_results' }),
@@ -121,5 +121,17 @@ describe('DoubleGoldAdButton', () => {
       await mockRewardedAdReturn._capturedOnReward?.();
     });
     expect(container.firstChild).toBeNull();
+  });
+
+  it('says the day\'s coins are used up when the double was not credited', async () => {
+    creditCoinsMock.mockResolvedValueOnce({ granted: 0, limitReached: true, newBalance: 1000 });
+    const onDoubled = vi.fn();
+    render(<DoubleGoldAdButton earnedAmount={120} surface="sp_results" onDoubled={onDoubled} />);
+    await act(async () => {
+      await mockRewardedAdReturn._capturedOnReward?.();
+    });
+    expect(screen.getByTestId('coin-limit-line')).toBeTruthy();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(onDoubled).not.toHaveBeenCalled();
   });
 });

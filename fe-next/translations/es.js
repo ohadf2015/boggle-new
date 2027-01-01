@@ -8884,6 +8884,7 @@ const es = {
     "placement": "Posición",
     "efficiency": "Eficiencia",
     "streak": "Racha",
+    "dailyLimit": "Ya llegaste al límite de monedas de hoy. ¡Sigue jugando por diversión!",
     "guestTeasing": "¡Inicia sesión para ganar {amount} monedas!",
     "signInShort": "Entrar",
     "notEnough": "No hay suficientes monedas"
@@ -17916,7 +17917,6 @@ const es = {
       "revealDraw": "¡Empate!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Mejor cadena {{count}}",
-      "coinsEarned": "{{count}} monedas",
       "backToLobby": "Sala",
       "newSeries": "Nueva serie",
       "seriesWon": "Serie ganada",
@@ -19677,6 +19677,7 @@ const es = {
       "earning": "Viendo...",
       "earned": "+{amount} oro ganado",
       "cooldown": "Disponible pronto",
+      "dailyLimit": "No quedan más anuncios con oro por hoy. ¡Vuelve mañana!",
       "blocked": "Tu bloqueador de anuncios impide las recompensas. Desactívalo en lexiclash.live para ganar oro."
     },
     "doubleGold": {

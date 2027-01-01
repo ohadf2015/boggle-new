@@ -190,6 +190,10 @@ describe('mapProgressRowToCompletion', () => {
 });
 
 describe('csvEscape formula-injection guard', () => {
+  it.each(['\t=A1', '\r=A1'])('prefixes a leading tab or carriage return (%j)', (value) => {
+    expect(csvEscape(value)).toContain(`'${value}`);
+  });
+
   it('prefixes a leading = with a quote so spreadsheets never execute it', () => {
     expect(csvEscape('=SUM(A1)')).toBe("'=SUM(A1)");
   });

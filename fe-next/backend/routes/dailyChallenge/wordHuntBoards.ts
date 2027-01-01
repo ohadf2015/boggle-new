@@ -9,7 +9,7 @@ import logger from '../../utils/logger';
 import type { LeaderboardParams, LeaderboardQuery } from './types';
 import { isValidDateFormat, isValidLanguage, isLeaderboardLanguageScope, withLanguageScope } from './utils';
 import { rerankSequential, dedupeByPlayerKeepBest, sortWordHuntRowsGlobally } from './leaderboardSort';
-import { type BoardRow, capped, excludeTestAccounts, testAccountIds, resolveViewer, isViewer } from './boardViewer';
+import { type BoardRow, capped, excludeTestAccounts, testAccountIds, resolveViewer, isViewer, rowsFor } from './boardViewer';
 
 const DAILY_COLUMNS: string = 'puzzle_date, puzzle_number, language, player_id, guest_fingerprint, display_name, profile_picture_url, custom_avatar, country_code, solved, attempts_used, efficiency_score, life_remaining, words_discovered, completed_at';
 const ALLTIME_COLUMNS: string = 'player_identifier, player_id, guest_fingerprint, language, display_name, profile_picture_url, custom_avatar, country_code, total_efficiency_score, total_games, games_won, avg_attempts, best_efficiency, last_played_at, rank_position';
@@ -85,10 +85,10 @@ export async function wordHuntDailyBoard(req: Request<LeaderboardParams, unknown
       if (r.error) logger.warn('API', `Word Hunt ${name} count error: ${r.error.message || r.error.code || 'Unknown'}`);
     }
 
-    const ranked = rerankSequential(await excludeTestAccounts(
+    const ranked = rerankSequential(await rowsFor(supabase, viewer, await excludeTestAccounts(
       supabase,
       dedupeByPlayerKeepBest(sortWordHuntRowsGlobally((board.data ?? []) as unknown as HuntBoardRow[])),
-    ));
+    )));
     const page = ranked.slice(0, limit);
     const totalSolved = solved.count ?? 0;
     const totalParticipants = Math.max(totalSolved, page.length);
@@ -150,9 +150,9 @@ export async function wordHuntAlltimeBoard(req: Request<{ language: string }, un
       return;
     }
 
-    // A little headroom so dropping QA accounts still fills the page.
+    // Headroom so the page still fills once rows are dropped.
     const [board, count, viewer] = await Promise.all([
-      supabase.from('word_hunt_alltime_leaderboard').select(ALLTIME_COLUMNS).order('rank_position', { ascending: true }).limit(limit + 20),
+      supabase.from('word_hunt_alltime_leaderboard').select(ALLTIME_COLUMNS).order('rank_position', { ascending: true }).limit(limit * 3),
       supabase.from('word_hunt_alltime_leaderboard').select('player_id', { count: 'exact', head: true }),
       resolveViewer(req as unknown as Request, supabase),
     ]);
@@ -163,7 +163,7 @@ export async function wordHuntAlltimeBoard(req: Request<{ language: string }, un
     if (count.error) logger.warn('API', `Word Hunt all-time leaderboard count error: ${count.error.message}`);
 
     const rows = (board.data ?? []) as unknown as BoardRow[];
-    const page: BoardRow[] = (await excludeTestAccounts(supabase, rows)).slice(0, limit).map((r, i) => ({ ...r, rank_position: i + 1 }));
+    const page: BoardRow[] = (await rowsFor(supabase, viewer, await excludeTestAccounts(supabase, rows))).slice(0, limit).map((r, i) => ({ ...r, rank_position: i + 1 }));
     if (viewer?.playerId && !page.some(r => r.player_id === viewer.playerId)) {
       const own = await ownAlltimeRow(supabase, viewer.playerId);
       if (own) page.push(own);

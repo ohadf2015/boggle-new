@@ -34,6 +34,8 @@ interface BlastWaveClearProps {
   reward?: BlastWaveClearReward;
   runScoreBefore: number;
   runCoinsBefore: number;
+  /** False when this run earns no coins, so none are shown. */
+  paysCoins?: boolean;
   runDiamondsBefore: number;
   waveDiamonds: number;
   /** Gems cleared this wave, by color */
@@ -55,7 +57,7 @@ type CounterKey = 'score' | 'coins' | 'diamonds';
 /** Between-wave beat: stars slam, the haul flies into the run totals, the next theme is teased. */
 export function BlastWaveClear({
   wave, waveScore, words, clearPct, reward, runScoreBefore, runCoinsBefore, runDiamondsBefore,
-  waveDiamonds, waveGems = {}, bestWord = '', ladder, recordWave, autoContinueMs, onContinue, nextExtra,
+  waveDiamonds, waveGems = {}, bestWord = '', ladder, paysCoins = true, recordWave, autoContinueMs, onContinue, nextExtra,
 }: BlastWaveClearProps) {
   const { t } = useLanguage();
   const { playAchievementSound } = useSoundEffects();
@@ -173,6 +175,7 @@ export function BlastWaveClear({
     { scope: rootRef, dependencies: [reducedMotion] },
   );
 
+  const shown = ({ key }: { key: CounterKey }) => paysCoins || key !== 'coins';
   const counters: Array<{ key: CounterKey; value: number; Icon: typeof Star; tone: string }> = [
     { key: 'score', value: score, Icon: Star, tone: 'text-neo-yellow' },
     { key: 'coins', value: coins, Icon: Coins, tone: 'text-neo-yellow' },
@@ -191,7 +194,7 @@ export function BlastWaveClear({
       className="flex flex-1 flex-col items-center gap-4 overflow-y-auto px-4 pb-6 pt-safe tv:gap-7"
     >
       <div className="flex w-full max-w-sm items-center justify-center gap-2 pt-3 tv:max-w-2xl">
-        {counters.map(({ key, value, Icon, tone }) => (
+        {counters.filter(shown).map(({ key, value, Icon, tone }) => (
           <span
             key={key}
             data-counter={key}
@@ -252,7 +255,7 @@ export function BlastWaveClear({
       </div>
 
       <div className="flex w-full max-w-sm justify-center gap-2 tv:max-w-2xl">
-        {tallies.map(({ key, amount, Icon, label }) => (
+        {tallies.filter(shown).map(({ key, amount, Icon, label }) => (
           <span
             key={key}
             data-tally={key}
@@ -355,7 +358,7 @@ export function BlastWaveClear({
             </p>
             <p className="font-neo-body text-sm text-neo-white tv:text-xl">{t('blast.objective.clearPercent', { target: getWavePassPct(nextWave) })}</p>
           </div>
-          <span
+          {paysCoins && <span
             data-testid="blast-clear-next-reward"
             className="flex shrink-0 items-center gap-1 rounded-md border-2 border-neo-black bg-neo-yellow px-2 py-1 font-neo-display text-xs font-black text-neo-black tv:text-lg"
           >
@@ -363,7 +366,7 @@ export function BlastWaveClear({
             {nextMult > 1
               ? t('blastProgress.bigReward', { mult: String(nextMult) })
               : t('blastProgress.reward', { coins: String(nextPrize) })}
-          </span>
+          </span>}
         </div>
         <div className="mt-3 flex justify-center">
           <BlastRunRibbon wave={nextWave} recordWave={recordWave} />

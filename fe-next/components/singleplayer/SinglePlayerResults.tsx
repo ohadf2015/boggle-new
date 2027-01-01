@@ -308,7 +308,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
       />
       <MissionsCompletedNote count={results.missionsCompleted} />
       <div className="mt-2 flex flex-col items-center gap-1 text-center">
-        <RewardLine coins={coinReward?.awarded} xp={isAuthenticated ? xp?.gained : null} mode={mode} t={t} className="text-base text-neo-yellow" />
+        <RewardLine coins={coinReward?.awarded} coinLimitReached={coinReward?.limitReached} xp={isAuthenticated ? xp?.gained : null} mode={mode} t={t} className="text-base text-neo-yellow" />
         <BestMissedWordLine best={bestMissed} mode={mode} language={results.language || language} t={t} className="text-neo-cream/85" />
       </div>
     </>
@@ -390,7 +390,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
               <div className="space-y-4">
                 {ctaBlock}
                 {/* Endowment/anchoring: double the exact amount they just earned */}
-                {isAuthenticated && coinReward?.awarded ? (
+                {isAuthenticated && coinReward?.awarded && coinReward.canDouble !== false ? (
                   <DoubleGoldAdButton earnedAmount={coinReward.awarded} surface="sp_results_double" />
                 ) : null}
                 {/* R7 — Rewarded gold top-up */}
@@ -419,7 +419,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
             <RevealIn delay={0.3}>{progressBlock}</RevealIn>
             {/* Streak Ignition (t_89663cfc) — the return hook, right after the next-game choice */}
             <RevealIn delay={0.34}>{retentionBlock}</RevealIn>
-            {isAuthenticated && coinReward?.awarded ? (
+            {isAuthenticated && coinReward?.awarded && coinReward.canDouble !== false ? (
               <RevealIn delay={0.38}>
                 <DoubleGoldAdButton earnedAmount={coinReward.awarded} surface="sp_results_double" />
               </RevealIn>

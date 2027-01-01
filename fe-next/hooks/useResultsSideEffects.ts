@@ -23,7 +23,7 @@ import {
   getGuestStatsSummary,
   updateGuestStatsAfterGame,
 } from '@/utils/guestManager';
-import { awardGameCoins } from '@/utils/coinManager';
+import { awardGameCoins, DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
 import { syncCoinsToDatabase } from '@/lib/supabase';
 import { addGameToHistory } from '@/utils/gameHistoryManager';
 import { trackGameCompletion, trackStreakMilestone } from '@/utils/growthTracking';
@@ -121,7 +121,7 @@ export interface UseResultsSideEffectsReturn {
   /** Set first win modal visibility */
   setShowFirstWinModal: (show: boolean) => void;
   /** Coin reward earned this game (null if none) */
-  coinReward: { awarded: number; breakdown: { base: number; scoreBonus?: number; placement?: number; efficiency?: number; streak?: number; streakBonus?: number } } | null;
+  coinReward: { awarded: number; breakdown: { base: number; scoreBonus?: number; placement?: number; efficiency?: number; streak?: number; streakBonus?: number }; limitReached?: boolean } | null;
 }
 
 // ==============================================
@@ -253,7 +253,7 @@ export function useResultsSideEffects({
   // EFFECT 2: Award Coins
   // ==============================================
 
-  const [coinReward, setCoinReward] = useState<{ awarded: number; breakdown: { base: number; scoreBonus?: number; placement?: number; efficiency?: number; streak?: number; streakBonus?: number } } | null>(null);
+  const [coinReward, setCoinReward] = useState<{ awarded: number; breakdown: { base: number; scoreBonus?: number; placement?: number; efficiency?: number; streak?: number; streakBonus?: number }; limitReached?: boolean } | null>(null);
 
   useEffect(() => {
     if (hasAwardedCoinsRef.current || !currentPlayerData || !gameCode) return;
@@ -274,8 +274,9 @@ export function useResultsSideEffects({
       );
 
       if (reward && reward.awarded > 0) {
-        startTransition(() => setCoinReward(reward));
-        if (user?.id) {
+        if (!user?.id) {
+          startTransition(() => setCoinReward(reward));
+        } else {
           syncCoinsToDatabase(
             user.id,
             reward.awarded,
@@ -286,7 +287,11 @@ export function useResultsSideEffects({
               rank: currentPlayerRank,
               totalPlayers,
             },
-          ).then(() => {
+          ).then((result) => {
+            const limitReached = result.error === DAILY_COIN_LIMIT_ERROR;
+            if (result.success || limitReached) {
+              startTransition(() => setCoinReward({ ...reward, awarded: limitReached ? 0 : reward.awarded, limitReached }));
+            }
             refreshCoins();
           }).catch((err: unknown) => {
             logger.error('[useResultsSideEffects] Coin sync failed:', err);

@@ -47,7 +47,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
     user: null,
-    isAuthenticated: false,
+    isAuthenticated,
     profile: null,
     updateProfile: vi.fn(),
     loading: false,
@@ -92,6 +92,9 @@ vi.mock('@/hooks/useConsentDecided', () => ({ useConsentDecided: () => true }));
 vi.mock('@/hooks/useAsyncChallengeProducer', () => ({ useAsyncChallengeProducer: vi.fn() }));
 
 let flagValue = false;
+let isAuthenticated = false;
+let coinReward: { awarded: number; canDouble?: boolean } | null = null;
+vi.mock('@/components/ads/DoubleGoldAdButton', () => ({ default: () => <div data-testid="double-gold" /> }));
 vi.mock('@/hooks/usePostHogFlag', () => ({
   usePostHogFlag: (key: string, defaultVal: unknown) =>
     key === 'supporter-card-sp-results' ? flagValue : defaultVal,
@@ -162,7 +165,7 @@ vi.mock('../results', () => ({
   useLeaderboardSync: () => ({ globalRank: null }),
   useGameHistory: () => {},
   useGameSessionLogging: () => {},
-  useCoinRewards: () => ({ coinReward: null }),
+  useCoinRewards: () => ({ coinReward }),
   useWinStreakTracking: () => {},
   useAchievementsSave: () => {},
   useWordValidation: () => ({
@@ -220,5 +223,24 @@ describe('SinglePlayerResults — supporter interest card (demand probe)', () =>
     flagValue = true;
     await act(async () => { renderResults(); });
     expect(screen.getByTestId('supporter-interest-card')).toBeDefined();
+  });
+});
+
+describe('SinglePlayerResults — doubling the coins with an ad', () => {
+  afterEach(() => {
+    isAuthenticated = false;
+    coinReward = null;
+  });
+
+  it.each([
+    ['offered while it pays', { awarded: 120, canDouble: true }, 1],
+    ['offered when the server did not say', { awarded: 120 }, 1],
+    ['not offered once doubling can no longer pay', { awarded: 120, canDouble: false }, 0],
+    ['not offered when the game paid nothing', { awarded: 0 }, 0],
+  ])('is %s', async (_name, reward, shown) => {
+    isAuthenticated = true;
+    coinReward = reward;
+    await act(async () => { renderResults(); });
+    expect(screen.queryAllByTestId('double-gold')).toHaveLength(shown);
   });
 });

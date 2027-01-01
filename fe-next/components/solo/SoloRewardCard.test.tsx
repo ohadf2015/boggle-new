@@ -22,6 +22,12 @@ const modifier: SoloModifier = {
 };
 
 describe('SoloRewardCard', () => {
+  it('says nothing about coins to a player who earns none here', () => {
+    render(<SoloRewardCard t={t} awarded={null} bonus={0} modifier={modifier} claimed={false} onPlayAgain={() => {}} />);
+    expect(screen.queryByTestId('solo-reward-coins')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/noCoins|comeBackTomorrow/);
+  });
+
   it('shows the coins awarded on a fresh daily completion', () => {
     render(
       <SoloRewardCard

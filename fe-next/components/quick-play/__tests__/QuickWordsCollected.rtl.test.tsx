@@ -25,6 +25,11 @@ describe('QuickWordsCollected in right-to-left', () => {
     expect(neu.className).not.toContain('mr-2');
   });
 
+  it('leaves the total out when nobody keeps count', () => {
+    const { container } = render(<QuickWordsCollected words={words} collectionTotal={null} />);
+    expect(container.textContent).not.toContain('wordsTotal');
+  });
+
   it("lets the best word's tiles follow the word's own direction", () => {
     render(<QuickWordsCollected words={words} collectionTotal={4} />);
     const tiles = screen.getByTestId('quick-best-word').nextElementSibling as HTMLElement;

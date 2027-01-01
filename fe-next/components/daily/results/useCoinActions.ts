@@ -58,6 +58,7 @@ export function useCoinActions({
         setCoinReward({
           awarded: reward.awarded,
           breakdown: reward.breakdown as CoinReward['breakdown'],
+          limitReached: reward.limitReached,
         });
       }
     };

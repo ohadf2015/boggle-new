@@ -161,7 +161,8 @@ export async function adminAuth(req: AdminRequest, res: Response, next: NextFunc
       id: user.id,
       email: user.email ?? '',
       username: profile.username,
-      admin_role: profile.admin_role ?? 'viewer',
+      // No stored role means a full admin, as on every route without a role check.
+      admin_role: profile.admin_role ?? 'superadmin',
     };
 
     // Log successful admin access (no PII — use admin ID only)

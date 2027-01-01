@@ -33,17 +33,12 @@ const fireVictoryConfetti = vi.fn();
 vi.mock('@/utils/confettiUtils', () => ({
   fireVictoryConfetti: () => fireVictoryConfetti(),
 }));
-vi.mock('../DuelCoinFlight', () => ({
-  DuelCoinFlight: ({ coins }: { coins: number }) => <div data-testid="coin-flight">{coins}</div>,
-}));
-
 const props = {
   myScore: 120,
   opponentScore: 80,
   myName: 'Alice',
   opponentName: 'Bob',
   xp: 30,
-  coins: 40,
   peakStreak: 5,
   series: { mine: 1, theirs: 0, games: 1 },
   seriesStatus: 'open' as const,

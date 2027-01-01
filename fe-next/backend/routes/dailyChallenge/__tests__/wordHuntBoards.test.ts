@@ -9,6 +9,7 @@ const h = vi.hoisted(() => {
     dailyRows: [] as Row[],
     alltimeRows: [] as Row[],
     testIds: [] as string[],
+    students: [] as string[],
     profilesError: false,
     sessionUser: null as string | null,
     selects: [] as Array<{ table: string; columns: string }>,
@@ -42,6 +43,8 @@ const h = vi.hoisted(() => {
         return { data: src.find(r => r.player_id === pid) ?? null, error: null };
       },
       then(resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) {
+        if (table === 'classroom_memberships') return Promise.resolve({ data: state.students.map(id => ({ student_id: id })), error: null }).then(resolve);
+        if (table === 'parental_consents') return Promise.resolve({ data: [], error: null }).then(resolve);
         if (table === 'profiles') {
           if (state.profilesError) return Promise.resolve({ data: null, error: { message: 'boom' } }).then(resolve, reject);
           const pool = inIds ?? state.testIds;
@@ -87,7 +90,7 @@ const daily = (id: string, eff: number, extra: Row = {}): Row => ({
 });
 
 beforeEach(() => {
-  Object.assign(h.state, { dailyRows: [], alltimeRows: [], testIds: [], profilesError: false, sessionUser: null, selects: [], inflight: 0, maxInflight: 0 });
+  Object.assign(h.state, { dailyRows: [], alltimeRows: [], testIds: [], students: [], profilesError: false, sessionUser: null, selects: [], inflight: 0, maxInflight: 0 });
 });
 
 describe('Word Hunt daily board', () => {
@@ -179,5 +182,24 @@ describe('Word Hunt all-time board', () => {
     h.state.sessionUser = 'me';
     const res = await request(app).get('/alltime-leaderboard/en?limit=2').set('Authorization', 'Bearer t');
     expect(res.body.data.map((r: Row) => r.player_id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('signed-out scope', () => {
+  const ranks = (res: { body: { data: Row[] } }) => res.body.data.map((r) => [r.player_id, r.rank_position]);
+
+  it.each(['/leaderboard/2026-11-05/en', '/alltime-leaderboard/en'])('%s leaves class students out for signed-out callers only', async (url) => {
+    h.state.dailyRows = [daily('a', 900), daily('kid', 500), daily('b', 400)];
+    h.state.alltimeRows = ['a', 'kid', 'b'].map((id, i) => ({ player_id: id, display_name: id, rank_position: i + 1 }));
+    h.state.students = ['kid'];
+
+    const out = await request(app).get(url);
+    expect(ranks(out)).toEqual([['a', 1], ['b', 2]]);
+    expect(out.headers['cache-control']).toContain('public');
+
+    h.state.sessionUser = 'kid';
+    const signedIn = await request(app).get(url).set('Authorization', 'Bearer t');
+    expect(ranks(signedIn)).toEqual([['a', 1], ['kid', 2], ['b', 3]]);
+    expect(signedIn.headers['cache-control']).toContain('private');
   });
 });

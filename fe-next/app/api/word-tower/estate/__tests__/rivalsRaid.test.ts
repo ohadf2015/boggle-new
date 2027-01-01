@@ -50,9 +50,10 @@ beforeEach(() => {
 });
 
 describe('GET /api/word-tower/estate/rivals', () => {
-  function rivalsDb(opts: { revenge?: unknown[]; friends?: unknown[] } = {}) {
+  function rivalsDb(opts: { revenge?: unknown[]; friends?: unknown[]; students?: unknown[] } = {}) {
     const mine = row({ best_m: 30 });
     return fakeDb({
+      classroom_memberships: () => ({ data: opts.students ?? [], error: null }),
       word_tower_estates: (ops: Op[]) => {
         if (has(ops, 'eq', 'player_id', ME)) return { data: mine, error: null };
         if (has(ops, 'in')) return { data: [row({ player_id: THEM, best_m: 12 })], error: null };
@@ -78,6 +79,13 @@ describe('GET /api/word-tower/estate/rivals', () => {
       expect(has(c.ops, 'neq', 'player_id', ME)).toBe(true);
       expect(has(c.ops, 'eq', 'district', 1)).toBe(true);
     }
+  });
+
+  it('given a class student nearby, when listed, then another player is offered instead', async () => {
+    (getSupabaseAdmin as any).mockReturnValue(rivalsDb({ students: [{ student_id: THEM }] }).client);
+    const { rivals } = await body(await getRivals(getReq()));
+    expect(rivals.length).toBeGreaterThan(0);
+    expect(rivals.map((r: { userId: string }) => r.userId)).not.toContain(THEM);
   });
 
   it('given a block in either direction, when listed, then neither player is offered, revenge included', async () => {

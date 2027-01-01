@@ -9346,6 +9346,7 @@ const he = {
     "placement": "מיקום",
     "efficiency": "יעילות",
     "streak": "רצף",
+    "dailyLimit": "הגעתם לתקרת המטבעות של היום. אפשר להמשיך לשחק בשביל הכיף!",
     "guestTeasing": "התחברו וקבלו {amount} מטבעות",
     "signInShort": "התחברות",
     "notEnough": "אין מספיק מטבעות"
@@ -17852,7 +17853,6 @@ const he = {
       "revealDraw": "תיקו!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "שרשרת שיא {{count}}",
-      "coinsEarned": "{{count}} מטבעות",
       "backToLobby": "ללובי",
       "newSeries": "סדרה חדשה",
       "seriesWon": "ניצחתם בסדרה",
@@ -19891,6 +19891,7 @@ const he = {
       "earning": "צופים...",
       "earned": "הרווחתם +{amount} זהב!",
       "cooldown": "זמין בקרוב",
+      "dailyLimit": "נגמרו הפרסומות עם זהב להיום. חזרו מחר!",
       "blocked": "חוסם הפרסומות מונע תגמולים. כבו אותו עבור lexiclash.live כדי להרוויח זהב."
     },
     "doubleGold": {

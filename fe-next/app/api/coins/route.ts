@@ -4,7 +4,8 @@ import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
-import { claimAllowed, withinDailyCeiling } from '@/lib/economy/clientCoinClaims';
+import { DAILY_COIN_LIMIT_ERROR } from '@/utils/coinManager';
+import { canDoubleToday, claimAllowed, withinDailyCeiling } from '@/lib/economy/clientCoinClaims';
 
 const MAX_COIN_SPEND = 10000;
 
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'Failed to process coin transaction' }, { status: 500 });
     }
     if (amount > 0 && !isAdReward && !(await withinDailyCeiling(user.id, reason, amount))) {
-      return NextResponse.json({ success: false, error: 'Daily coin limit reached' }, { status: 400 });
+      return NextResponse.json({ success: false, error: DAILY_COIN_LIMIT_ERROR }, { status: 400 });
     }
     const { data, error } = await admin.rpc(rpcName, {
       p_user_id: user.id,
@@ -124,6 +125,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       newBalance: result.new_balance,
+      ...(reason === 'Single Player Game' && { canDouble: await canDoubleToday(user.id, amount) }),
     });
   } catch (err) {
     captureApiError(

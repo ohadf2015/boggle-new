@@ -23,11 +23,13 @@ export function claimAllowed(reason: string, amount: number): boolean {
   return Number.isInteger(amount) && amount <= (CLAIMS.get(reason)?.perClaim ?? 0);
 }
 
+const dayKey = (userId: string, now: Date) => `coins:claimed:${now.toISOString().slice(0, 10)}:${userId}`;
+
 /** Counts the claim toward today's totals. An unreachable counter lets it through: a player must not lose coins to it. */
 export async function withinDailyCeiling(userId: string, reason: string, amount: number, now = new Date()): Promise<boolean> {
   const redis = getSharedRedisClient();
   if (!redis) return true;
-  const key = `coins:claimed:${now.toISOString().slice(0, 10)}:${userId}`;
+  const key = dayKey(userId, now);
   const addTo = async (counter: string) => {
     const total = await redis.incrby(counter, amount);
     if (total === amount) await redis.expire(counter, 2 * 24 * 60 * 60);
@@ -36,6 +38,23 @@ export async function withinDailyCeiling(userId: string, reason: string, amount:
   try {
     if ((await addTo(`${key}:${reason}`)) > (CLAIMS.get(reason)?.perDay ?? 0)) return false;
     return (await addTo(key)) <= DAILY_CLAIM_CEILING;
+  } catch (err) {
+    logger.warn('[coins] daily counter unavailable:', err instanceof Error ? err.message : String(err));
+    return true;
+  }
+}
+
+/** Whether doubling `amount` with an ad would still pay today, so nobody watches one for nothing. */
+export async function canDoubleToday(userId: string, amount: number, now = new Date()): Promise<boolean> {
+  const redis = getSharedRedisClient();
+  if (!redis) return true;
+  const reason = 'Double Gold Ad';
+  const key = dayKey(userId, now);
+  try {
+    const [doubled, total] = await Promise.all([redis.get(`${key}:${reason}`), redis.get(key)]);
+    return (
+      Number(doubled ?? 0) + amount <= (CLAIMS.get(reason)?.perDay ?? 0) && Number(total ?? 0) + amount <= DAILY_CLAIM_CEILING
+    );
   } catch (err) {
     logger.warn('[coins] daily counter unavailable:', err instanceof Error ? err.message : String(err));
     return true;

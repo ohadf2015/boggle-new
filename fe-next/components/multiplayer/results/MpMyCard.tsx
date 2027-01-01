@@ -33,6 +33,7 @@ export interface MpMyCardProps {
   bestWord: { word: string; score: number } | null;
   xp: number | null;
   coins: number | null;
+  coinLimitReached?: boolean;
   /** The single highest-scoring word on the board I did not find. */
   bestMissed?: BestMissedWord | null;
   /** Board language (Hebrew final letters on the missed word). */
@@ -61,7 +62,7 @@ export interface MpMyCardProps {
  * up, the best word and what I earned. Numbers are the server's (the counter
  * only animates the display, from 0 to `score`).
  */
-function MpMyCardImpl({ rank, winner, total, score, tied = false, allZero = false, bestWord, xp, coins, bestMissed = null, language = 'en', callout, revealed, series = false, hideClassPosition = false, t, className }: MpMyCardProps) {
+function MpMyCardImpl({ rank, winner, total, score, tied = false, allZero = false, bestWord, xp, coins, coinLimitReached, bestMissed = null, language = 'en', callout, revealed, series = false, hideClassPosition = false, t, className }: MpMyCardProps) {
   const calm = hideClassPosition;
   // A class that lost to the boss has no winner: the top scorer keeps a rank, not a crown.
   const lostBoss = useClassroomBossStore((s) => s.view?.status === 'escaped');
@@ -157,7 +158,7 @@ function MpMyCardImpl({ rank, winner, total, score, tied = false, allZero = fals
             </span>
           )}
           {/* Mounted while the card is still invisible, so the reveal never changes its height. */}
-          <RewardLine coins={coins} xp={xp} mode="multiplayer" seen={revealed} t={t} className={cn('text-[calc(13px*var(--mp-u,1))]', revealed && fx.rewardPop)} />
+          <RewardLine coins={coins} coinLimitReached={coinLimitReached} xp={xp} mode="multiplayer" seen={revealed} t={t} className={cn('text-[calc(13px*var(--mp-u,1))]', revealed && fx.rewardPop)} />
         </div>
         <BestMissedWordLine best={bestMissed} mode="multiplayer" language={language} seen={revealed} t={t} className="truncate text-[calc(12px*var(--mp-u,1))] opacity-80" />
       </div>

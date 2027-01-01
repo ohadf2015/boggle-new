@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Howler } from 'howler';
+import toast from 'react-hot-toast';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { useAdMob } from '@/hooks/useAdMob';
 import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
@@ -91,6 +92,13 @@ function recordDailyView(rewardKind: RewardKind): void {
       count: rewardKind === 'coins' ? count + 1 : count,
       featureCount: rewardKind === 'feature' ? featureCount + 1 : featureCount,
     }));
+  } catch { /* silent */ }
+}
+
+function markDailyAdsUsedUp(): void {
+  try {
+    const { featureCount } = readDailyCounts();
+    localStorage.setItem(DAILY_AD_VIEWS_KEY, JSON.stringify({ date: getTodayKey(), count: MAX_DAILY_AD_VIEWS, featureCount }));
   } catch { /* silent */ }
 }
 
@@ -492,6 +500,14 @@ export function useRewardedAd(options: UseRewardedAdOptions = {}): UseRewardedAd
       let awarded = 0;
       if (rewardKind === 'coins') {
         const result = await awardWatchedAd(platform);
+        if (result?.limitReached) {
+          // The server counts every device; stop offering ads here too.
+          markDailyAdsUsedUp();
+          setDailyViewCount(getDailyViewCount());
+          toast(t('ads.rewarded.dailyLimit'));
+          applyError('daily_limit_reached');
+          return;
+        }
         if (!result) {
           // DB write failed — don't report false success to analytics or caller
           applyError('Failed to grant coins — please try again');

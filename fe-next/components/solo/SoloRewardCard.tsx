@@ -21,8 +21,8 @@ export interface SoloRewardCardProps {
   t: TFunc;
   /** Language code for locale-aware number formatting */
   language?: string;
-  /** Coins awarded this completion (0 on a practice replay). */
-  awarded: number;
+  /** Coins awarded this completion (0 on a practice replay, null when this player earns none here). */
+  awarded: number | null;
   /** Variable surprise bonus included in `awarded` (shown as a flourish when > 0). */
   bonus: number;
   /** The day's modifier (always shown as a badge). */
@@ -45,7 +45,7 @@ export function SoloRewardCard({
 }: SoloRewardCardProps) {
   const firedRef = useRef(false);
   useEffect(() => {
-    if (!claimed && awarded > 0 && !firedRef.current) {
+    if (!claimed && awarded !== 0 && !firedRef.current) {
       firedRef.current = true;
       fireConfetti();
     }
@@ -70,7 +70,7 @@ export function SoloRewardCard({
         </span>
       </div>
 
-      {claimed ? (
+      {awarded === null ? null : claimed ? (
         <p className="font-neo-body font-bold text-sm text-neo-cream/90">
           {t('solo.reward.comeBackTomorrow')}
         </p>

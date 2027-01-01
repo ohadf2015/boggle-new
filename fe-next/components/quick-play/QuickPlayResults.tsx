@@ -79,8 +79,8 @@ interface QuickPlayResultsProps {
   rivals?: QuickGhostRival[];
   /** This round's words, flagged with which are new to this player. */
   collected?: CollectedWord[];
-  /** Distinct words this player has collected, after this round. */
-  collectionTotal?: number;
+  /** Distinct words this player has collected, after this round. Null when nobody keeps count. */
+  collectionTotal?: number | null;
   /** Signed out: rewards are computed but held until there's an account. */
   isGuest?: boolean;
   /** Consecutive days played (guests included). 0/1 hides the badge. */
@@ -116,7 +116,7 @@ export function QuickPlayResults({
   rival,
   rivals = [],
   collected = [],
-  collectionTotal = 0,
+  collectionTotal = null,
   isGuest = false,
   dayStreak = 0,
   prevBestScore = 0,
@@ -455,7 +455,7 @@ export function QuickPlayResults({
           </div>
           <div className="flex flex-col gap-3">
             {wordList.length > 0 ? (
-              <QuickWordsCollected words={wordList} collectionTotal={Math.max(collectionTotal, wordList.length)} />
+              <QuickWordsCollected words={wordList} collectionTotal={collectionTotal} />
             ) : result.wordsFound === 0 && (
               <div
                 className="flex items-center gap-3 rounded-2xl border-[3px] border-black bg-neo-navy-elevated p-3 shadow-hard"

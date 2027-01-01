@@ -8932,6 +8932,7 @@ const ja = {
     "placement": "順位",
     "efficiency": "効率",
     "streak": "連続",
+    "dailyLimit": "今日のコイン上限に達しました。このまま楽しんでね！",
     "guestTeasing": "ログインして{amount}コインを獲得！",
     "signInShort": "ログイン",
     "notEnough": "コインが足りません"
@@ -17959,7 +17960,6 @@ const ja = {
       "revealDraw": "引き分け！",
       "xpEarned": "+{{count}} XP",
       "bestChain": "最高連鎖 {{count}}",
-      "coinsEarned": "{{count}} コイン",
       "backToLobby": "ロビーへ",
       "newSeries": "新しいシリーズ",
       "seriesWon": "シリーズ制覇",
@@ -19958,6 +19958,7 @@ const ja = {
       "earning": "視聴中...",
       "earned": "+{amount}ゴールド獲得！",
       "cooldown": "まもなく利用可能",
+      "dailyLimit": "今日のゴールド広告はここまでです。また明日どうぞ！",
       "blocked": "広告ブロッカーが報酬を妨げています。lexiclash.liveで無効にしてゴールドを獲得してください。"
     },
     "doubleGold": {

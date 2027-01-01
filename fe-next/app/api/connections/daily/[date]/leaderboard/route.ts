@@ -6,12 +6,13 @@ import { createAdminClient } from '@/utils/supabase/admin';
 import { captureApiError } from '@/utils/sentry';
 import { pyramidLocalesOn } from '@/lib/connections/daily';
 import { scopeDailyBoard } from '@/lib/connections/dailyBoard';
+import { hiddenFromSignedOut } from '@/lib/leaderboard/signedOutScope';
 import { fetchTestAccountIds } from '@/lib/leaderboard/testAccountIds';
 import { isPlaceholderName } from '@/lib/displayName';
 import { friendlyPlayerName } from '@/lib/friendlyPlayerName';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const QA_HEADROOM = 20;
+const HEADROOM = 20;
 
 interface RouteParams {
   params: Promise<{ date: string }>;
@@ -40,6 +41,19 @@ async function qaRowsOn(admin: SupabaseClient, date: string): Promise<RankKey[]>
   return (data ?? []) as RankKey[];
 }
 
+/** The date's chain-board rows that signed-out visitors do not see. Throws when a lookup fails. */
+async function signedOutHiddenRowsOn(admin: SupabaseClient, date: string): Promise<RankKey[]> {
+  const { data, error } = await scopeDailyBoard(
+    admin.from('connections_daily_scores').select('player_id, score, time_taken_seconds, created_at').eq('puzzle_date', date).not('player_id', 'is', null),
+    date,
+    null,
+  ).order('score', { ascending: false });
+  if (error) throw error;
+  const rows = (data ?? []) as Array<RankKey & { player_id: string }>;
+  const hidden = await hiddenFromSignedOut(admin, rows.map((r) => r.player_id));
+  return rows.filter((r) => hidden.has(r.player_id));
+}
+
 /**
  * GET /api/connections/daily/[date]/leaderboard?limit=50
  * Top-N of the date's 5-riddle chain board (no identifiers leaked) plus the
@@ -57,6 +71,9 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const admin = createAdminClient();
     if (!admin) return NextResponse.json({ error: 'service unavailable' }, { status: 503 });
 
+    const user = await getAuthedUser(request);
+    const signedOutHidden = user ? [] : await signedOutHiddenRowsOn(admin, date);
+
     const topQuery = admin
       .from('connections_daily_leaderboard')
       .select(
@@ -64,21 +81,21 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       )
       .eq('puzzle_date', date)
       .order('rank_position', { ascending: true })
-      .limit(limit + QA_HEADROOM);
-    const [{ data: top, error }, { count: totalCount }, user, qaRows] = await Promise.all([
+      .limit(limit + HEADROOM + signedOutHidden.length);
+    const [{ data: top, error }, { count: totalCount }, qaRows] = await Promise.all([
       scopeDailyBoard(topQuery, date, null),
       scopeDailyBoard(
         admin.from('connections_daily_scores').select('id', { count: 'exact', head: true }).eq('puzzle_date', date),
         date,
         null,
       ),
-      getAuthedUser(request),
       qaRowsOn(admin, date),
     ]);
     if (error) throw error;
+    const skipped = [...signedOutHidden, ...qaRows.filter((qa) => !signedOutHidden.some((h) => sameRow(h, qa)))];
     // The view ranks every row of the date (pyramid runs and QA included), so renumber.
     const kept = ((top ?? []) as Array<Record<string, unknown> & RankKey>)
-      .filter((row) => !qaRows.some((qa) => sameRow(qa, row)))
+      .filter((row) => !skipped.some((s) => sameRow(s, row)))
       .slice(0, limit);
     const taken = new Set(kept.map((r) => r.display_name as string).filter((n) => !isPlaceholderName(n)));
     const leaderboard = kept.map(({ created_at: createdAt, ...row }, i) => ({
@@ -88,7 +105,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         : row.display_name,
       rank_position: i + 1,
     }));
-    const totalPlayers = Math.max(0, (totalCount ?? 0) - qaRows.length);
+    const totalPlayers = Math.max(0, (totalCount ?? 0) - skipped.length);
 
     const guestId = user ? null : readGuestId(request);
     let ownRank: number | null = null;
@@ -108,8 +125,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
           date,
           null,
         ).or(`score.gt.${s},and(score.eq.${s},time_taken_seconds.lt.${t}),and(score.eq.${s},time_taken_seconds.eq.${t},created_at.lt."${c}")`);
-        const qaAhead = qaRows.filter((qa) => isAhead(qa, ownRow)).length;
-        ownRank = Math.max(0, (better ?? 0) - qaAhead) + 1;
+        const skippedAhead = skipped.filter((s) => isAhead(s, ownRow)).length;
+        ownRank = Math.max(0, (better ?? 0) - skippedAhead) + 1;
       }
     }
 

@@ -103,6 +103,7 @@ async function callLeaderboard(date: string, language: string): Promise<{
   const req = {
     params: { date, language },
     query: {},
+    headers: {},
   };
 
   try {
@@ -121,6 +122,9 @@ describe('daily challenge leaderboard includes guests', () => {
 
     // Setup the mock for daily_puzzle_leaderboard queries
     mockSupabaseFrom.mockImplementation((table: string) => {
+      if (table === 'classroom_memberships' || table === 'parental_consents') {
+        return { select: () => ({ in: async () => ({ data: [], error: null }) }) };
+      }
       if (table === 'daily_puzzle_leaderboard') {
         // Build all the rows we might return
         const allRows = [

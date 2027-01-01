@@ -3,11 +3,9 @@
 /**
  * DuelRevealScreen — the payoff a duel never had.
  *
- * Before: a spring-animated trophy badge, silence, and coins credited off
- * screen. Blooket's Monster Brawl at least throws the word VICTORY across the
+ * Before: a spring-animated trophy badge and silence. Blooket's Monster Brawl at least throws the word VICTORY across the
  * board with confetti. This goes further — the mascot's own champion / defeat
- * clip carries the result, the winner gets confetti + a fanfare, the coins fly
- * into a counter you can watch fill, and REMATCH carries a best-of-3 tally so
+ * clip carries the result, the winner gets confetti + a fanfare, and REMATCH carries a best-of-3 tally so
  * the loser has a reason to press it.
  *
  * Dark-only surface: `bg-neo-navy` is hardcoded, never
@@ -16,7 +14,7 @@
  * column scrolls if a small phone runs out of room.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, Flame, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
@@ -26,7 +24,6 @@ import { type DuelSeries, type DuelSeriesStatus } from '@/lib/education/duelSeri
 import { DUEL_REVEAL_CLIPS, type DuelOutcome } from '@/lib/education/duelReveal';
 import { cn } from '@/lib/utils';
 import { DuelSeriesTally } from './DuelSeriesTally';
-import { DuelCoinFlight } from './DuelCoinFlight';
 import { DuelRevealMascot } from './DuelRevealMascot';
 import { DuelRematchButton } from './DuelRematchButton';
 import type { DuelRematchState } from '@/hooks/useDuelRematch';
@@ -77,7 +74,6 @@ export interface DuelRevealScreenProps {
   myName: string;
   opponentName: string;
   xp: number;
-  coins: number;
   /** Longest chain this student hit during the duel. */
   peakStreak: number;
   series: DuelSeries;
@@ -103,7 +99,6 @@ export function DuelRevealScreen({
   myName,
   opponentName,
   xp,
-  coins,
   peakStreak,
   series,
   seriesStatus,
@@ -115,7 +110,6 @@ export function DuelRevealScreen({
 }: DuelRevealScreenProps) {
   const { t } = useLanguage();
   const { playSound } = useSoundEffects();
-  const [coinsLanded, setCoinsLanded] = useState(false);
   const firedRef = useRef(false);
 
   const clip = DUEL_REVEAL_CLIPS[outcome];
@@ -150,8 +144,6 @@ export function DuelRevealScreen({
       data-celebration={outcome}
       data-confetti={outcome === 'win' ? 'fired' : 'none'}
       data-fanfare={FANFARE[outcome]}
-      /** Coin flight finished — a capture can tell the counter filled. */
-      data-coins={coinsLanded ? 'landed' : 'flying'}
       /**
        * z-[100]: the app's own header and bottom nav paint above z-50, and a
        * result screen sandwiched between them loses its banner to one and its
@@ -212,7 +204,7 @@ export function DuelRevealScreen({
           </div>
         </div>
 
-        {/* Rewards: XP, best chain, and coins you watch arrive */}
+        {/* Rewards: XP and best chain */}
         <div className="flex w-full max-w-md flex-wrap items-center justify-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-neo border-[2px] border-neo-black bg-neo-purple px-3 py-1.5 font-neo-display text-sm font-black text-neo-black shadow-hard-sm">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -225,7 +217,6 @@ export function DuelRevealScreen({
             <Flame className="h-4 w-4" aria-hidden="true" />
             {t('education.duels.bestChain', undefined, { count: peakStreak })}
           </span>
-          <DuelCoinFlight coins={coins} active onComplete={() => setCoinsLanded(true)} />
         </div>
 
         <DuelSeriesTally series={series} status={seriesStatus} className="mt-1" />

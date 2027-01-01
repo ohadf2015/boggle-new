@@ -146,7 +146,7 @@ export function buildAssignmentProgressRows(args: {
  * then apply the normal quote/comma/newline wrap on the result.
  */
 export function csvEscape(value: string): string {
-  const neutralized = /^[=+\-@]/.test(value) ? `'${value}` : value;
+  const neutralized = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   if (/[",\n\r]/.test(neutralized)) return `"${neutralized.replace(/"/g, '""')}"`;
   return neutralized;
 }

@@ -28,25 +28,25 @@ function wordCentre(path: Cell[], gridSize: number): { x: number; y: number } | 
  * through CoinContext.addCoins — nothing here grants coins. The wallet shows a
  * word's estimate while its coins fly and never rolls back down on an earn.
  */
-export function useBlastSessionCoins({ isMultiplayer, gridSize }: { isMultiplayer: boolean; gridSize: number }) {
+export function useBlastSessionCoins({ enabled, gridSize }: { enabled: boolean; gridSize: number }) {
   const [coins, setCoins] = useState({ session: 0, wallet: 0 });
   const launched = useRef<{ path: Cell[]; estimate: number } | null>(null);
 
   const launchCoins = useCallback(
     (path: Cell[], estimate: number) => {
-      if (isMultiplayer || path.length === 0 || !(estimate > 0)) return;
+      if (!enabled || path.length === 0 || !(estimate > 0)) return;
       const big = path.length >= BIG_WORD_LETTERS;
       const count = big ? BIG_WORD_COINS : Math.min(MAX_FLYING_COINS, Math.max(MIN_FLYING_COINS, path.length + 1));
       launched.current = { path, estimate };
       setCoins((c) => ({ ...c, wallet: Math.max(c.wallet, c.session + estimate) }));
       emitCoinEarned(estimate, wordCentre(path, gridSize), { inline: true, coins: count, ...(big ? { big } : {}) });
     },
-    [isMultiplayer, gridSize],
+    [enabled, gridSize],
   );
 
   const creditCoins = useCallback(
     (delta: number) => {
-      if (isMultiplayer) return;
+      if (!enabled) return;
       const word = launched.current;
       launched.current = null;
       if (!(delta > 0)) return;
@@ -57,7 +57,7 @@ export function useBlastSessionCoins({ isMultiplayer, gridSize }: { isMultiplaye
         emitCoinEarned(extra, wordCentre(word.path, gridSize), { inline: true, coins: count });
       }
     },
-    [isMultiplayer, gridSize],
+    [enabled, gridSize],
   );
 
   return { sessionCoins: coins.session, walletCoins: coins.wallet, launchCoins, creditCoins };

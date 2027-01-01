@@ -14,8 +14,8 @@ export interface CollectedWord {
 
 interface QuickWordsCollectedProps {
   words: CollectedWord[];
-  /** Distinct words this player has ever collected, after this round. */
-  collectionTotal: number;
+  /** Distinct words this player has ever collected, after this round. Null hides it. */
+  collectionTotal: number | null;
 }
 
 /** Rows of chips shown before the list collapses behind "show all". */
@@ -51,7 +51,7 @@ export function QuickWordsCollected({ words, collectionTotal }: QuickWordsCollec
               {t('quickPlay.solo.wordsNew', '{count} new', { count: String(newCount) })}
             </b>
           )}
-          {t('quickPlay.solo.wordsTotal', '{count} collected', { count: String(collectionTotal) })}
+          {collectionTotal !== null && t('quickPlay.solo.wordsTotal', '{count} collected', { count: String(collectionTotal) })}
         </>
       }
       bodyClassName="p-3"

@@ -2,10 +2,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 const trackRewardedAdDeclined = vi.fn();
+const awardWatchedAd = vi.fn(async (): Promise<Record<string, unknown>> => ({ awarded: 25 }));
+const showRewarded = vi.fn(async (_onReward: () => void) => true);
+const toast = vi.hoisted(() => vi.fn());
+vi.mock('react-hot-toast', () => ({ default: toast }));
 
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => true } }));
 vi.mock('@/hooks/useAdMob', () => ({
-  useAdMob: () => ({ isAvailable: true, showRewarded: vi.fn(async () => true), prepareRewarded: vi.fn() }),
+  useAdMob: () => ({ isAvailable: true, showRewarded: (onReward: () => void) => showRewarded(onReward), prepareRewarded: vi.fn() }),
 }));
 vi.mock('@/hooks/useH5GamesAds', () => ({ useH5GamesAds: () => ({ isAvailable: false }) }));
 vi.mock('@/hooks/useGameDistributionAds', () => ({ useGameDistributionAds: () => ({ isAvailable: false }) }));
@@ -21,7 +25,7 @@ vi.mock('@/utils/growthTracking', () => ({
 }));
 vi.mock('@/contexts/CoinContext', () => ({
   useCoinContext: () => ({
-    awardWatchedAd: vi.fn(async () => ({ awarded: 25 })),
+    awardWatchedAd,
     rewards: { WATCH_AD: 25 },
   }),
 }));
@@ -111,5 +115,15 @@ describe('useRewardedAd — daily cap is a COIN budget, not an ad budget', () =>
     const { result } = renderHook(() => useRewardedAd({ rewardKind: 'coins' }));
     expect(result.current.isDailyLimitReached).toBe(false);
   });
-});
 
+  it('stops offering coin ads once the server says the day is used up, and says why', async () => {
+    localStorage.removeItem(DAILY_KEY);
+    awardWatchedAd.mockResolvedValueOnce({ awarded: 0, limitReached: true });
+    const { result } = renderHook(() => useRewardedAd({ rewardKind: 'coins' }));
+    expect(result.current.canShowAd).toBe(true);
+    await act(async () => { result.current.showAd(); });
+    await act(async () => { showRewarded.mock.calls.at(-1)![0](); });
+    expect(toast).toHaveBeenCalledWith("That's all the gold ads for today. Come back tomorrow!");
+    expect(result.current.canShowAd).toBe(false);
+  });
+});

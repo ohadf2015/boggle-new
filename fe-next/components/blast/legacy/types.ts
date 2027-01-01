@@ -148,6 +148,8 @@ export interface BlastResultsData {
   finalObjectives?: BlastObjectiveProgress[];
   /** Coins earned this run (SP only) — awarded to global context on save. */
   sessionCoins?: number;
+  /** The day's coins were already used up, so none of this run's were credited. */
+  coinLimitReached?: boolean;
   /** Diamonds collected this run (earned by rare words) */
   diamondsCollected?: number;
   /** Gems collected this run, by color */

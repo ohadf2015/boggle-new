@@ -12,6 +12,7 @@ vi.mock('../../modules/supabaseServer', () => ({
         : [{ player_id: 'b', username: 'Ben', rank_position: 2 }],
       error: null,
     }),
+    auth: { getUser: async () => ({ data: { user: { id: 'b' } }, error: null }) },
     from: (table: string) => ({ select: () => ({ in: async () => ({ data: h.tables[table] ?? [], error: h.error }) }) }),
   }),
 }));
@@ -21,6 +22,7 @@ vi.mock('../../redisClient', () => ({
   getCachedUserRank: async () => ({ player_id: 'b', username: 'Ben' }),
   cacheUserRank: async () => {},
 }));
+vi.mock('../../../lib/auth/getAuthedUser', () => ({ cookieAccessToken: async () => null }));
 vi.mock('../../utils/logger', () => ({ default: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() } }));
 
 import router from '../leaderboard';
@@ -33,10 +35,20 @@ beforeEach(() => {
   h.error = null;
 });
 
-it('lists the same players as the signed-out profile view, in the answer and in the cache', async () => {
+const ids = (res: { body: { data: { player_id: string }[] } }) => res.body.data.map((r) => r.player_id);
+
+it('lists the same players as the signed-out profile view', async () => {
   const res = await request(app).get('/');
-  expect(res.body.data.map((r: { player_id: string }) => r.player_id)).toEqual(['a']);
-  expect(h.cached).toHaveBeenCalledWith([expect.objectContaining({ player_id: 'a' })]);
+  expect(ids(res)).toEqual(['a']);
+  expect(res.body.data[0].rank_position).toBe(1);
+  expect(h.cached).toHaveBeenCalledWith([expect.anything(), expect.anything(), expect.anything()]);
+});
+
+it('lists everyone for a signed-in player', async () => {
+  const res = await request(app).get('/').set('Authorization', 'Bearer t');
+  expect(ids(res)).toEqual(['a', 'b', 'c']);
+  expect(res.headers['cache-control']).toContain('private');
+  expect((await request(app).get('/rank/b').set('Authorization', 'Bearer t')).status).toBe(200);
 });
 
 it('has no rank page for a hidden player', async () => {

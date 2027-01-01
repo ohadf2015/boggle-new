@@ -10,13 +10,13 @@ import { renderHook, act } from '@testing-library/react';
 
 // ─── Mocks ───────────────────────────────────────────────────────────────────
 
-const { mockAddCoins } = vi.hoisted(() => {
-  const mockAddCoins = vi.fn().mockResolvedValue(100);
-  return { mockAddCoins };
+const { mockCreditCoins } = vi.hoisted(() => {
+  const mockCreditCoins = vi.fn();
+  return { mockCreditCoins };
 });
 vi.mock('@/contexts/CoinContext', () => ({
   useCoinContext: () => ({
-    addCoins: mockAddCoins,
+    creditCoins: mockCreditCoins,
   }),
 }));
 
@@ -61,7 +61,7 @@ describe('calculateDrillGold', () => {
 describe('useDrillRewards', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockAddCoins.mockResolvedValue(100);
+    mockCreditCoins.mockImplementation(async (amount: number) => ({ granted: amount, limitReached: false, newBalance: 100 }));
   });
 
   it('returns awardDrillRewards function', () => {
@@ -69,7 +69,7 @@ describe('useDrillRewards', () => {
     expect(typeof result.current.awardDrillRewards).toBe('function');
   });
 
-  it('calls addCoins with calculated gold amount', async () => {
+  it('calls creditCoins with calculated gold amount', async () => {
     const { result } = renderHook(() => useDrillRewards());
 
     await act(async () => {
@@ -77,7 +77,7 @@ describe('useDrillRewards', () => {
     });
 
     // level 1 base = 5, score bonus = floor(100/20) = 5, total = 10
-    expect(mockAddCoins).toHaveBeenCalledWith(10, 'Brain Drill', { level: 1, score: 100 });
+    expect(mockCreditCoins).toHaveBeenCalledWith(10, 'Brain Drill', { level: 1, score: 100 });
   });
 
   it('returns goldAwarded and xpAwarded in result', async () => {
@@ -100,8 +100,8 @@ describe('useDrillRewards', () => {
       await result.current.awardDrillRewards({ level: 0, score: 0, xpAwarded: 0 });
     });
 
-    // gold = max(0, ...) should still call addCoins with 0 — which addCoins ignores internally
-    expect(mockAddCoins).toHaveBeenCalledWith(0, 'Brain Drill', { level: 0, score: 0 });
+    // gold = max(0, ...) should still call creditCoins with 0 — which creditCoins ignores internally
+    expect(mockCreditCoins).toHaveBeenCalledWith(0, 'Brain Drill', { level: 0, score: 0 });
   });
 
   it('passes xpAwarded through without modification', async () => {
@@ -115,8 +115,19 @@ describe('useDrillRewards', () => {
     expect(rewardResult!.xpAwarded).toBe(42);
   });
 
-  it('handles addCoins failure gracefully', async () => {
-    mockAddCoins.mockRejectedValueOnce(new Error('Network error'));
+  it('returns no gold once the day\'s coins are used up', async () => {
+    mockCreditCoins.mockResolvedValueOnce({ granted: 0, limitReached: true, newBalance: 100 });
+    const { result } = renderHook(() => useDrillRewards());
+
+    await act(async () => {
+      expect(await result.current.awardDrillRewards({ level: 2, score: 200, xpAwarded: 20 })).toEqual({
+        goldAwarded: 0, coinLimitReached: true, xpAwarded: 20,
+      });
+    });
+  });
+
+  it('handles creditCoins failure gracefully', async () => {
+    mockCreditCoins.mockRejectedValueOnce(new Error('Network error'));
     const { result } = renderHook(() => useDrillRewards());
 
     let rewardResult: Awaited<ReturnType<typeof result.current.awardDrillRewards>>;

@@ -12,6 +12,7 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import { getRankTier, DEFAULT_RATING, DEFAULT_RD } from '@/shared/utils/eloRating';
+import { listedWhenSignedOut } from '@/lib/leaderboard/signedOutScope';
 import { captureApiError } from '@/utils/sentry';
 import { cacheAside } from '@/backend/cache/redisCache';
 import { cacheKeys } from '@/lib/cache/cacheKeys';
@@ -157,10 +158,11 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({
-      myRating,
-      leaderboard: enrichedLeaderboard,
-    });
+    const leaderboard = user
+      ? enrichedLeaderboard
+      : (await listedWhenSignedOut(serviceClient, enrichedLeaderboard, (r) => r.userId)).map((r, i) => ({ ...r, rank: i + 1 }));
+
+    return NextResponse.json({ myRating, leaderboard }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (err) {
     captureApiError(err as Error, 'ranked-get');
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

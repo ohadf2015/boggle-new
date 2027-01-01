@@ -49,6 +49,9 @@ vi.mock('@/components/blast/legacy/utils/saveBlastResult', () => ({
   saveBlastResult: vi.fn().mockResolvedValue(null),
 }));
 
+const creditCoins = vi.fn(async (amount: number) => ({ granted: amount, limitReached: false, newBalance: amount }));
+vi.mock('@/contexts/CoinContext', () => ({ useCoinContext: () => ({ creditCoins, coins: 0 }) }));
+
 const blastGameProps: { current: any } = { current: null };
 vi.mock('@/components/blast/legacy/BlastGame', () => ({
   BlastGame: (props: any) => {
@@ -58,7 +61,7 @@ vi.mock('@/components/blast/legacy/BlastGame', () => ({
 }));
 
 vi.mock('@/components/blast/legacy/BlastResultsSummary', () => ({
-  BlastResultsSummary: () => <div data-testid="mock-blast-results" />,
+  BlastResultsSummary: ({ results }: any) => <div data-testid="mock-blast-results" data-coins={results.sessionCoins} />,
 }));
 
 const useHasRealAdProviderMock = vi.fn(() => true);
@@ -92,6 +95,7 @@ const lossResults = (waveNumber: number, clearPct: number) => ({
   movesUsed: 12,
   clearPercentage: clearPct,
   wavesCompleted: waveNumber - 1,
+  sessionCoins: 10,
   waveResults: [],
   waveScores: [],
   finalWave: waveNumber,
@@ -186,5 +190,20 @@ describe('BlastView — retry-on-loss flow', () => {
     triggerLoss(2, 55);                         // lose again
     expect(screen.queryByTestId('blast-retry-wave-modal')).toBeNull();
     expect(screen.getByTestId('mock-blast-results')).toBeDefined();
+  });
+
+  it('a retried wave is not paid a second time, and shows what the run was paid', async () => {
+    creditCoins.mockClear();
+    render(<BlastView />);
+    startGame();
+    advanceToWave(2);
+    triggerLoss(2, 60);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+    act(() => { unlockOnUnlock.current?.(); });
+    expect(blastGameProps.current.paysCoins).toBe(false);
+    triggerLoss(2, 55);
+    await act(async () => {});
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('mock-blast-results').dataset.coins).toBe(String(creditCoins.mock.calls[0][0]));
   });
 });

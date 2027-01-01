@@ -24,10 +24,6 @@ vi.mock('framer-motion', () => ({
   AnimatePresence: ({ children }: any) => <>{children}</>,
 }));
 
-vi.mock('../DuelCoinFlight', () => ({
-  DuelCoinFlight: ({ coins }: any) => <div data-testid="coin-flight">{coins}</div>,
-}));
-
 const props = {
   outcome: 'win' as const,
   myScore: 120,
@@ -35,7 +31,6 @@ const props = {
   myName: 'Alice',
   opponentName: 'Bob',
   xp: 30,
-  coins: 40,
   peakStreak: 5,
   series: { mine: 1, theirs: 0, games: 1 },
   seriesStatus: 'open' as const,
@@ -88,12 +83,11 @@ describe('DuelRevealScreen', () => {
     );
   });
 
-  it('shows both final scores and the coin award', () => {
+  it('shows both final scores', () => {
     render(<DuelRevealScreen {...props} />);
 
     expect(screen.getByTestId('duel-reveal-my-score')).toHaveTextContent('120');
     expect(screen.getByTestId('duel-reveal-opponent-score')).toHaveTextContent('80');
-    expect(screen.getByTestId('coin-flight')).toHaveTextContent('40');
   });
 
   it('credits the best chain of the duel', () => {

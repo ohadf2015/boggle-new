@@ -11,6 +11,7 @@ import { pickProgressionSound } from '@/lib/drills/progressionSound';
 import type { CognitiveDomain } from '@/shared/types/cognitive';
 import type { DrillImprovement } from '@/shared/utils/drillImprovement';
 import type { BrainCheckAnalysis } from '@/shared/utils/brainCheck';
+import { CoinLimitLine } from '@/components/results/ResultsLines';
 import BrainCheckVerdict from './BrainCheckVerdict';
 
 interface DrillProgressionOverlayProps {
@@ -24,6 +25,7 @@ interface DrillProgressionOverlayProps {
   xpAwarded?: number;
   /** Gold awarded for this drill */
   goldAwarded?: number;
+  coinLimitReached?: boolean;
   /** Level change from the adaptive staircase (up = promoted, down = eased) */
   levelUp?: { newLevel: number; previousLevel: number };
   /** "You got better" signals — surfaces the single most flattering true one. */
@@ -73,6 +75,7 @@ export default function DrillProgressionOverlay({
   targetDomain,
   xpAwarded,
   goldAwarded,
+  coinLimitReached,
   levelUp,
   improvement,
   brainCheck,
@@ -301,6 +304,8 @@ export default function DrillProgressionOverlay({
                 </div>
               )}
             </>
+
+            {showOverall && coinLimitReached && <CoinLimitLine t={t} className="mt-3 text-center" />}
 
             {/* Tap to close hint */}
             <p

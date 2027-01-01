@@ -9288,6 +9288,7 @@ const sv = {
     "placement": "Placering",
     "efficiency": "Effektivitet",
     "streak": "Svit",
+    "dailyLimit": "Du har nått dagens mynttak. Spela vidare för skojs skull!",
     "guestTeasing": "Logga in för att tjäna {amount} mynt!",
     "signInShort": "Logga in",
     "notEnough": "Inte tillräckligt med mynt"
@@ -18272,7 +18273,6 @@ const sv = {
       "revealDraw": "Oavgjort!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Bästa kedja {{count}}",
-      "coinsEarned": "{{count}} mynt",
       "backToLobby": "Lobbyn",
       "newSeries": "Ny serie",
       "seriesWon": "Serien vunnen",
@@ -20314,6 +20314,7 @@ const sv = {
       "earning": "Tittar...",
       "earned": "+{amount} guld tjänat!",
       "cooldown": "Tillgänglig snart",
+      "dailyLimit": "Inga fler guldannonser i dag. Kom tillbaka i morgon!",
       "blocked": "Annonsblockerare hindrar belöningar. Inaktivera den för lexiclash.live för att tjäna guld."
     },
     "doubleGold": {

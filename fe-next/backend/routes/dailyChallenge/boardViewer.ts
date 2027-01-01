@@ -1,6 +1,7 @@
 import type { Request } from 'express';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { cookieAccessToken } from '../../../lib/auth/getAuthedUser';
+import { listedWhenSignedOut } from '../../../lib/leaderboard/signedOutScope';
 export { fetchTestAccountIds as testAccountIds } from '../../../lib/leaderboard/testAccountIds';
 
 const LOOKUP_CAP_MS = 1_000;
@@ -51,3 +52,7 @@ export async function resolveViewer(req: Request, supabase: SupabaseClient): Pro
 
 export const isViewer = (row: BoardRow, v: Viewer) =>
   v.playerId ? row.player_id === v.playerId : !row.player_id && row.guest_fingerprint === v.guestFingerprint;
+
+/** The rows this viewer may see: all of them when signed in, the signed-out list otherwise. */
+export const rowsFor = <T extends BoardRow>(supabase: SupabaseClient, viewer: Viewer | null, rows: T[]): Promise<T[]> =>
+  viewer?.playerId ? Promise.resolve(rows) : listedWhenSignedOut(supabase, rows, (r) => r.player_id);

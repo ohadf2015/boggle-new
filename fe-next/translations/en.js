@@ -8838,6 +8838,7 @@ const en = {
     "placement": "Placement",
     "efficiency": "Efficiency",
     "streak": "Streak",
+    "dailyLimit": "You've hit today's coin limit. Play on for fun!",
     "guestTeasing": "Sign in to earn {amount} coins",
     "signInShort": "Sign in",
     "notEnough": "Not enough coins"
@@ -16168,7 +16169,6 @@ const en = {
       "revealDraw": "Dead heat!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Best chain {{count}}",
-      "coinsEarned": "{{count}} coins earned",
       "backToLobby": "Lobby",
       "newSeries": "New series",
       "seriesWon": "Series won",
@@ -18135,6 +18135,7 @@ const en = {
       "earning": "Watching...",
       "earned": "+{amount} gold earned!",
       "cooldown": "Available soon",
+      "dailyLimit": "That's all the gold ads for today. Come back tomorrow!",
       "blocked": "Your ad blocker is blocking rewards. Turn it off for lexiclash.live to earn gold."
     },
     "doubleGold": {

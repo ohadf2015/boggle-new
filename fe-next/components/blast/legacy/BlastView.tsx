@@ -208,8 +208,11 @@ export function BlastView() {
   }, []);
 
   /** Game ended */
-  const { addCoins } = useCoinContext();
+  const { creditCoins } = useCoinContext();
+  /** One payout per visit: a later run or a retried wave earns nothing more. */
   const coinsAwardedRef = useRef(false);
+  /** What this run was really paid; a retried wave still shows it. */
+  const payoutRef = useRef<Pick<BlastResultsData, 'sessionCoins' | 'coinLimitReached'>>({});
   const handleGameEnd = useCallback((resultsData: BlastResultsData) => {
     const mergedResults: BlastResultsData = {
       ...resultsData,
@@ -235,6 +238,14 @@ export function BlastView() {
     if (resultsData.sessionCoins !== undefined) {
       mergedResults.sessionCoins = resultsData.sessionCoins + totalWaveRewardCoins(waveHistory);
     }
+
+    // A run only ends on a failed wave, so it saves when it earned something: a cleared wave or the ad continue.
+    const passedWave = (mergedResults.clearPercentage ?? 0) >= getWavePassPct(currentWave);
+    const adWatched = mergedResults.adContinueUsed === true;
+    const runCounts = passedWave || adWatched || mergedResults.wavesCompleted >= 1;
+    const earnedCoins = mergedResults.sessionCoins ?? 0;
+    mergedResults.sessionCoins = payoutRef.current.sessionCoins;
+    mergedResults.coinLimitReached = payoutRef.current.coinLimitReached;
     setResults(mergedResults);
     setPhase('results');
 
@@ -247,10 +258,7 @@ export function BlastView() {
 
     recordLocalBest(config.difficulty ?? 'medium', mergedResults.finalScore);
 
-    // A run only ends on a failed wave, so it saves when it earned something: a cleared wave or the ad continue.
-    const passedWave = (mergedResults.clearPercentage ?? 0) >= getWavePassPct(currentWave);
-    const adWatched = mergedResults.adContinueUsed === true;
-    if (passedWave || adWatched || mergedResults.wavesCompleted >= 1) {
+    if (runCounts) {
       saveBlastResult(mergedResults, config.difficulty ?? 'medium', language).then(
         (patch) => {
           if (!patch) return;
@@ -260,13 +268,16 @@ export function BlastView() {
 
       // Award coins earned this run (SP only, fire-and-forget)
       // ponytail: client-awarded from real word scores; move to server validation if cheating becomes a problem
-      if (!coinsAwardedRef.current && (mergedResults.sessionCoins ?? 0) > 0) {
+      if (!coinsAwardedRef.current && earnedCoins > 0) {
         coinsAwardedRef.current = true;
-        try {
-          addCoins(mergedResults.sessionCoins ?? 0, 'blast_legacy_earn', { wave: currentWave });
-        } catch {
-          // Coin award is decorative — swallow failures
-        }
+        const payout = payoutRef.current;
+        creditCoins(earnedCoins, 'blast_legacy_earn', { wave: currentWave }).then(
+          ({ granted, limitReached }) => {
+            Object.assign(payout, { sessionCoins: granted || undefined, coinLimitReached: limitReached });
+            if (payoutRef.current === payout) setResults((prev) => (prev ? { ...prev, ...payout } : prev));
+          },
+          () => {}, // Coin award is decorative — swallow failures
+        );
       }
     }
 
@@ -282,7 +293,7 @@ export function BlastView() {
       bestWordLength: mergedResults.bestWord.length,
       difficulty: config.difficulty ?? 'medium',
     });
-  }, [totalScore, allWordsFound, waveHistory, currentWave, config.difficulty, language, addCoins, ladder.personalBest]);
+  }, [totalScore, allWordsFound, waveHistory, currentWave, config.difficulty, language, creditCoins, ladder.personalBest]);
 
   /** Advance to next wave */
   const handleWaveAdvance = useCallback(() => {
@@ -340,6 +351,7 @@ export function BlastView() {
     setCurrentWave(1);
     setTotalScore(0);
     runCollectedRef.current = { diamonds: 0, bombs: 0, gems: {} };
+    payoutRef.current = {};
     setRunDiamonds(0);
     setAllWordsFound([]);
     setWaveHistory([]);
@@ -436,6 +448,7 @@ export function BlastView() {
             activeModifier={activeModifier}
             livesRemaining={livesRemaining + upgradeEffects.freeRecoveries}
             onConsumeLife={handleConsumeLife}
+            paysCoins={!coinsAwardedRef.current}
             onWaveComplete={handleWaveComplete}
             onGameEnd={handleGameEnd}
             onHighlightStart={handleHighlightStart}
@@ -479,6 +492,7 @@ export function BlastView() {
             clearPct={lastWaveStats.clearPct}
             reward={lastWave?.reward}
             runScoreBefore={totalScore - lastWaveStats.score}
+            paysCoins={!coinsAwardedRef.current}
             runCoinsBefore={totalWaveRewardCoins(waveHistory.slice(0, -1))}
             runDiamondsBefore={runDiamonds - lastWaveStats.diamonds}
             waveDiamonds={lastWaveStats.diamonds}

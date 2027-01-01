@@ -12,6 +12,8 @@ const db = {
   own: null as Row | null,
   testIds: [] as string[],
   qaRows: [] as Row[],
+  memberRows: [] as Row[],
+  students: [] as string[],
   orArgs: [] as string[],
   better: 0,
   calls: [] as string[][],
@@ -30,6 +32,9 @@ function builder(table: string) {
     maybeSingle: () => Promise.resolve({ data: db.own }),
     then: (res: (v: unknown) => unknown) => {
       if (table === 'profiles') return Promise.resolve({ data: db.testIds.map((id) => ({ id })), error: null }).then(res);
+      if (table === 'classroom_memberships') return Promise.resolve({ data: db.students.map((id) => ({ student_id: id })), error: null }).then(res);
+      if (table === 'parental_consents') return Promise.resolve({ data: [], error: null }).then(res);
+      if (calls.includes('not:player_id:is:null')) return Promise.resolve({ data: db.memberRows, error: null }).then(res);
       if (calls.some((c) => c.startsWith('in:player_id'))) return Promise.resolve({ data: db.qaRows, error: null }).then(res);
       return Promise.resolve(calls.includes('or') ? { count: db.better } : calls.includes('head') ? { count: 3 } : { data: db.top, error: null }).then(res);
     },
@@ -54,6 +59,8 @@ beforeEach(() => {
   db.calls = [];
   db.testIds = [];
   db.qaRows = [];
+  db.memberRows = [];
+  db.students = [];
   db.orArgs = [];
   db.better = 0;
 });
@@ -118,6 +125,27 @@ describe('GET /api/connections/daily/[date]/leaderboard', () => {
     expect(json.leaderboard[0]).not.toHaveProperty('created_at');
     expect(json.totalPlayers).toBe(2);
     expect(json.ownRank).toBe(2);
+  });
+
+  it('leaves class students out for signed-out callers only, with ranks that still add up', async () => {
+    const at = (score: number) => ({ score, time_taken_seconds: 10, created_at: `t${score}` });
+    db.memberRows = [{ player_id: 'kid', ...at(900) }, { player_id: 'p2', ...at(500) }];
+    db.students = ['kid'];
+    db.top = [
+      { rank_position: 1, display_name: 'kid', ...at(900), language: 'sv' },
+      { rank_position: 2, display_name: 'a', ...at(500), language: 'sv' },
+    ];
+    db.own = { ...at(100), language: 'sv' };
+    db.better = 2;
+    auth.guest = 'g1';
+    const out = await (await get('2026-09-08')).json();
+    expect(out.leaderboard.map((r: Row) => [r.display_name, r.rank_position])).toEqual([['a', 1]]);
+    expect([out.ownRank, out.totalPlayers]).toEqual([2, 2]);
+
+    auth.user = { id: 'kid' };
+    const signedIn = await (await get('2026-09-08')).json();
+    expect(signedIn.leaderboard.map((r: Row) => r.display_name)).toEqual(['kid', 'a']);
+    expect([signedIn.ownRank, signedIn.totalPlayers]).toEqual([3, 3]);
   });
 
   it('fails open when the QA lookup finds nothing', async () => {
