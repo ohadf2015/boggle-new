@@ -308,7 +308,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
       />
       <MissionsCompletedNote count={results.missionsCompleted} />
       <div className="mt-2 flex flex-col items-center gap-1 text-center">
-        <RewardLine coins={coinReward?.awarded} xp={isAuthenticated ? xp?.gained : null} mode={mode} t={t} className="text-base text-neo-yellow" />
+        <RewardLine coins={coinReward?.awarded} coinLimitReached={coinReward?.limitReached} xp={isAuthenticated ? xp?.gained : null} mode={mode} t={t} className="text-base text-neo-yellow" />
         <BestMissedWordLine best={bestMissed} mode={mode} language={results.language || language} t={t} className="text-neo-cream/85" />
       </div>
     </>

@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { BlastResultsHero } from '../results/BlastResultsHero';
 import { BlastResultsBadges } from '../results/BlastResultsBadges';
 import { BlastRunJourney } from '../results/BlastRunJourney';
+import { CoinLimitLine } from '@/components/results/ResultsLines';
 import { BlastLootRow } from '../results/BlastLootRow';
 import { BlastGemHaul } from '../results/BlastGemHaul';
 import { BlastBestWordTiles } from '../results/BlastBestWordTiles';
@@ -92,6 +93,7 @@ export function BlastResultsSummary({ results, t, onPlayAgain, onQuit, onOpenSto
           <ResultsSocialSlot mode="blast" score={view.score} previousBest={fromSpResults(results).personalBest} xp={user ? results.xp : null} />
           <BlastGemHaul gems={view.gems.byKind ?? undefined} total={view.gems.total} t={t} />
           <BlastLootRow view={view} t={t} locale={language} />
+          {results.coinLimitReached && <CoinLimitLine t={t} className="text-center text-neo-white" />}
           <BlastBestWordTiles word={view.bestWord} longestWord={view.longestWord} t={t} />
           <BlastResultsBadges badges={badges} t={t} />
 

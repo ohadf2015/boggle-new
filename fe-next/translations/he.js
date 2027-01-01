@@ -9346,6 +9346,7 @@ const he = {
     "placement": "מיקום",
     "efficiency": "יעילות",
     "streak": "רצף",
+    "dailyLimit": "הגעתם לתקרת המטבעות של היום. אפשר להמשיך לשחק בשביל הכיף!",
     "guestTeasing": "התחברו וקבלו {amount} מטבעות",
     "signInShort": "התחברות",
     "notEnough": "אין מספיק מטבעות"

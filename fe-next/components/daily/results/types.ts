@@ -55,6 +55,7 @@ export interface CoinReward {
     efficiency: number;
     streak: number;
   };
+  limitReached?: boolean;
 }
 
 /**

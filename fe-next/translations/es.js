@@ -8884,6 +8884,7 @@ const es = {
     "placement": "Posición",
     "efficiency": "Eficiencia",
     "streak": "Racha",
+    "dailyLimit": "Ya llegaste al límite de monedas de hoy. ¡Sigue jugando por diversión!",
     "guestTeasing": "¡Inicia sesión para ganar {amount} monedas!",
     "signInShort": "Entrar",
     "notEnough": "No hay suficientes monedas"

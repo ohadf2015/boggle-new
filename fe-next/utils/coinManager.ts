@@ -128,6 +128,9 @@ function addTransaction(transaction: CoinTransaction): void {
   saveJsonToLocalStorage(COINS_HISTORY_KEY, history);
 }
 
+/** What /api/coins answers once a player has earned all the coins one day allows. */
+export const DAILY_COIN_LIMIT_ERROR = 'Daily coin limit reached';
+
 /**
  * Add coins to balance
  */

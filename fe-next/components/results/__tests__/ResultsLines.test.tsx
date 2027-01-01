@@ -38,6 +38,19 @@ describe('BestMissedWordLine', () => {
 describe('RewardLine', () => {
   beforeEach(() => track.mockClear());
 
+  it('Given the day\'s coins are used up, When rendered, Then says so beside the XP and shows no coin amount', () => {
+    render(<RewardLine coins={0} coinLimitReached xp={120} mode="solo" t={t} />);
+    expect(screen.getByTestId('coin-limit-line').textContent).toBe('coins.dailyLimit');
+    expect(screen.getByTestId('results-reward-xp').textContent).toContain('+120');
+    expect(screen.queryByTestId('results-reward-coins')).toBeNull();
+  });
+
+  it('Given the day\'s coins are used up and no XP, When rendered, Then only the limit line shows', () => {
+    render(<RewardLine coins={0} coinLimitReached xp={null} mode="solo" t={t} />);
+    expect(screen.getByTestId('coin-limit-line')).toBeTruthy();
+    expect(screen.queryByTestId('results-reward-line')).toBeNull();
+  });
+
   it('Given coins and XP, When rendered, Then shows a single "+N coins · +N XP" line', () => {
     render(<RewardLine coins={30} xp={120} mode="multiplayer" t={t} />);
     const line = screen.getByTestId('results-reward-line');

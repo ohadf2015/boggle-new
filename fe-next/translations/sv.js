@@ -9288,6 +9288,7 @@ const sv = {
     "placement": "Placering",
     "efficiency": "Effektivitet",
     "streak": "Svit",
+    "dailyLimit": "Du har nått dagens mynttak. Spela vidare för skojs skull!",
     "guestTeasing": "Logga in för att tjäna {amount} mynt!",
     "signInShort": "Logga in",
     "notEnough": "Inte tillräckligt med mynt"

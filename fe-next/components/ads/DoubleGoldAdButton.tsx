@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { safeToLocaleString } from '@/utils/bcp47Locale';
 import { useRewardedAd } from '@/hooks/useRewardedAd';
+import { CoinLimitLine } from '@/components/results/ResultsLines';
 import { useCoinContext } from '@/contexts/CoinContext';
 import { trackRewardedAdOffered } from '@/utils/growthTracking';
 
@@ -36,8 +37,9 @@ export const DoubleGoldAdButton: React.FC<DoubleGoldAdButtonProps> = ({
   onDoubled,
 }) => {
   const { t, language } = useLanguage();
-  const { addCoins } = useCoinContext();
+  const { creditCoins } = useCoinContext();
   const [doubled, setDoubled] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
 
   const { showAd, status, canShowAd, isPlaceholderCooldown } = useRewardedAd({
     rewardKind: 'feature',
@@ -47,9 +49,10 @@ export const DoubleGoldAdButton: React.FC<DoubleGoldAdButtonProps> = ({
     // but never for a hidden CTA (earnedAmount 0 renders nothing).
     warm: earnedAmount > 0,
     onRewardEarned: async () => {
-      await addCoins(earnedAmount, 'Double Gold Ad', { surface, bonus: earnedAmount });
+      const credit = await creditCoins(earnedAmount, 'Double Gold Ad', { surface, bonus: earnedAmount });
       setDoubled(true);
-      onDoubled?.(earnedAmount);
+      setLimitReached(credit.limitReached);
+      if (credit.granted) onDoubled?.(credit.granted);
     },
   });
 
@@ -60,6 +63,7 @@ export const DoubleGoldAdButton: React.FC<DoubleGoldAdButtonProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
+  if (limitReached) return <CoinLimitLine t={t} className="text-center" />;
   if (!visible) return null;
 
   const isLoading = status === 'loading' || status === 'showing';

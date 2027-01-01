@@ -36,13 +36,14 @@ export interface DrillRewardInput {
 
 export interface DrillRewardResult {
   goldAwarded: number;
+  coinLimitReached?: boolean;
   xpAwarded: number;
 }
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 export function useDrillRewards() {
-  const { addCoins } = useCoinContext();
+  const { creditCoins } = useCoinContext();
 
   /**
    * Award gold for a drill session and pass through server-awarded XP.
@@ -50,18 +51,18 @@ export function useDrillRewards() {
    */
   const awardDrillRewards = useCallback(
     async ({ level, score, xpAwarded }: DrillRewardInput): Promise<DrillRewardResult> => {
-      const goldAwarded = calculateDrillGold(level, score);
+      const gold = calculateDrillGold(level, score);
 
       try {
-        await addCoins(goldAwarded, 'Brain Drill', { level, score });
-        return { goldAwarded, xpAwarded };
+        const { granted, limitReached } = await creditCoins(gold, 'Brain Drill', { level, score });
+        return { goldAwarded: granted, coinLimitReached: limitReached, xpAwarded };
       } catch {
         // Non-fatal: gold award failed but XP was already granted server-side
         console.error('[useDrillRewards] Failed to award gold');
         return { goldAwarded: 0, xpAwarded };
       }
     },
-    [addCoins]
+    [creditCoins]
   );
 
   return { awardDrillRewards };

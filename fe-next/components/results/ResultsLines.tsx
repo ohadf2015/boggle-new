@@ -44,8 +44,14 @@ export function BestMissedWordLine({ best, mode, language, t, className, seen = 
   );
 }
 
+/** Shown instead of a coin amount once the day's coins are used up. */
+export function CoinLimitLine({ t, className }: { t: (key: string) => string; className?: string }) {
+  return <p data-testid="coin-limit-line" className={cn('font-neo-body font-bold text-sm leading-snug', className)}>{t('coins.dailyLimit')}</p>;
+}
+
 interface RewardLineProps {
   coins: number | null | undefined;
+  coinLimitReached?: boolean;
   xp: number | null | undefined;
   mode: string;
   t: TFn;
@@ -57,15 +63,16 @@ interface RewardLineProps {
 }
 
 /** The one reward line: "+N coins · +N XP" (either part dropped when zero). */
-export function RewardLine({ coins, xp, mode, t, className, leading, seen = true }: RewardLineProps) {
+export function RewardLine({ coins, coinLimitReached, xp, mode, t, className, leading, seen = true }: RewardLineProps) {
   const c = coins && coins > 0 ? coins : 0;
   const x = xp && xp > 0 ? xp : 0;
   useOnce(seen && (c > 0 || x > 0), () => trackGrowthEvent('results_reward_line_shown', { coins: c, xp: x, mode }));
-  if (c === 0 && x === 0) return null;
+  const limitLine = coinLimitReached && c === 0 ? <CoinLimitLine t={t} className={className} /> : null;
+  if (c === 0 && x === 0) return limitLine;
   const parts: Array<{ id: string; amount: number; label: string }> = [];
   if (c > 0) parts.push({ id: 'coins', amount: c, label: t('results.rewardLine.coins') });
   if (x > 0) parts.push({ id: 'xp', amount: x, label: t('results.rewardLine.xp') });
-  return (
+  const line = (
     <p data-testid="results-reward-line" className={cn('inline-flex flex-wrap items-center gap-1.5 font-neo-display font-bold tabular-nums', className)}>
       {leading}
       {parts.map((p, i) => (
@@ -78,4 +85,5 @@ export function RewardLine({ coins, xp, mode, t, className, leading, seen = true
       ))}
     </p>
   );
+  return limitLine ? <>{line}{limitLine}</> : line;
 }

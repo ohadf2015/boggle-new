@@ -14,11 +14,13 @@ import { getScoreBreakdown } from '@/utils/aiHintGenerator';
 import { safeToLocaleString } from '@/utils/bcp47Locale';
 import { ScoreGaugeRing } from './ScoreGaugeRing';
 import type { CoinRewardMode } from '@/components/results/CoinRewardDisplay';
+import { CoinLimitLine } from '@/components/results/ResultsLines';
+import type { CoinReward } from './types';
 
 const EXTRA_TRY_PENALTY = 150;
 
 export interface PerformanceSectionProps {
-  coinReward: { awarded: number; breakdown: { base: number; efficiency: number; streak: number } } | null;
+  coinReward: CoinReward | null;
   coinRewardMode?: CoinRewardMode;
   survivalBonusTime: number;
   rarestWord: { word: string; rarity: number; emoji: string; label: string } | null;
@@ -163,6 +165,8 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({
           </div>
         </m.div>
       )}
+
+      {coinReward?.limitReached && <CoinLimitLine t={t} className="mt-3 pt-3 border-t border-neo-black/30 text-slate-300" />}
 
       {/* Coin Reward — Compact inline display */}
       {coinReward && coinReward.awarded > 0 && (

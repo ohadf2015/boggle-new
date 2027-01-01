@@ -351,6 +351,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             bestWord={bestWord}
             xp={socketEvents.xpGainedData?.xpEarned ?? null}
             coins={c.sideEffects.coinReward?.awarded ?? null}
+            coinLimitReached={c.sideEffects.coinReward?.limitReached}
             bestMissed={bestMissed}
             language={boardLanguage}
             callout={callout}

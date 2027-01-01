@@ -8932,6 +8932,7 @@ const ja = {
     "placement": "順位",
     "efficiency": "効率",
     "streak": "連続",
+    "dailyLimit": "今日のコイン上限に達しました。このまま楽しんでね！",
     "guestTeasing": "ログインして{amount}コインを獲得！",
     "signInShort": "ログイン",
     "notEnough": "コインが足りません"

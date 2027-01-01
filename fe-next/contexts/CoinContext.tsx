@@ -24,6 +24,7 @@ import {
   isComboMilestone,
   COIN_COSTS,
   COIN_REWARDS,
+  DAILY_COIN_LIMIT_ERROR,
 } from '@/utils/coinManager';
 import { emitCoinEarned, emitCoinSpent } from '@/utils/coinEarnedFx';
 import toast from 'react-hot-toast';
@@ -51,6 +52,15 @@ export interface CoinRewardResult {
   awarded: number;
   breakdown: CoinRewardBreakdown;
   newBalance: number;
+  /** The day's coins are used up, so `awarded` is 0. */
+  limitReached?: boolean;
+}
+
+/** What a claim really added to the balance. */
+export interface CoinCredit {
+  granted: number;
+  limitReached: boolean;
+  newBalance: number;
 }
 
 interface CoinContextValue {
@@ -63,6 +73,7 @@ interface CoinContextValue {
 
   // Core operations
   addCoins: (amount: number, reason: string, metadata?: Record<string, string | number>) => Promise<number>;
+  creditCoins: (amount: number, reason: string, metadata?: Record<string, string | number>) => Promise<CoinCredit>;
   spendCoins: (amount: number, reason: string, metadata?: Record<string, string | number>, fxSource?: { x: number; y: number }) => Promise<boolean>;
   refreshCoins: () => Promise<number>;
 
@@ -103,6 +114,7 @@ const CoinContext = createContext<CoinContextValue | null>(null);
 /** Actions-only context — consumers that never read `coins` or `isLoading` won't re-render on balance changes. */
 interface CoinActionsValue {
   addCoins: CoinContextValue['addCoins'];
+  creditCoins: CoinContextValue['creditCoins'];
   spendCoins: CoinContextValue['spendCoins'];
   refreshCoins: CoinContextValue['refreshCoins'];
   canAfford: CoinContextValue['canAfford'];
@@ -204,14 +216,14 @@ export function CoinProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /**
-   * Core: Add coins to balance
+   * Core: Add coins to balance and say how many were really credited
    */
-  const addCoins = useCallback(async (
+  const creditCoins = useCallback(async (
     amount: number,
     reason: string,
     metadata?: Record<string, string | number>
-  ): Promise<number> => {
-    if (amount <= 0) return coins;
+  ): Promise<CoinCredit> => {
+    if (amount <= 0) return { granted: 0, limitReached: false, newBalance: coins };
 
     // Fire global coin-earned event so GlobalCoinEarnFx can play sound + fly coins
     const fireCoinEarnedFx = () => emitCoinEarned(amount);
@@ -224,7 +236,9 @@ export function CoinProvider({ children }: { children: ReactNode }) {
         await refreshProfile();
         const { data: freshProfile } = await getProfile(user.id);
         fireCoinEarnedFx();
-        return freshProfile?.total_coins ?? result.newBalance ?? (coins + amount);
+        return { granted: amount, limitReached: false, newBalance: freshProfile?.total_coins ?? result.newBalance ?? (coins + amount) };
+      } else if (result.error === DAILY_COIN_LIMIT_ERROR) {
+        return { granted: 0, limitReached: true, newBalance: coins };
       } else {
         // Rate-limits are expected under burst play — don't surface as Sentry errors.
         if (result.error === 'TOO_MANY_REQUESTS') {
@@ -233,15 +247,20 @@ export function CoinProvider({ children }: { children: ReactNode }) {
           console.error('[CoinContext] Failed to add coins:', result.error);
         }
         toast.error('Failed to update coin balance');
-        return coins;
+        return { granted: 0, limitReached: false, newBalance: coins };
       }
     } else {
       const newTotal = addLocalCoins(amount, reason, metadata);
       setLocalCoins(newTotal);
       fireCoinEarnedFx();
-      return newTotal;
+      return { granted: amount, limitReached: false, newBalance: newTotal };
     }
   }, [isAuthenticated, user, coins, refreshProfile]);
+
+  const addCoins = useCallback<CoinContextValue['addCoins']>(
+    async (...claim) => (await creditCoins(...claim)).newBalance,
+    [creditCoins],
+  );
 
   /**
    * Core: Spend coins from balance
@@ -327,7 +346,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
 
     try {
       // Award coins using unified method
-      const newBalance = await addCoins(reward.total, 'Daily Challenge', {
+      const credit = await creditCoins(reward.total, 'Daily Challenge', {
         puzzleDate,
         language,
         solved: solved ? 'yes' : 'no',
@@ -338,10 +357,12 @@ export function CoinProvider({ children }: { children: ReactNode }) {
       // Mark as awarded
       markAsAwarded(awardKey);
 
+      if (!credit.granted && !credit.limitReached) return null;
       return {
-        awarded: reward.total,
+        awarded: credit.granted,
         breakdown: reward.breakdown,
-        newBalance,
+        newBalance: credit.newBalance,
+        limitReached: credit.limitReached,
       };
     } catch (error) {
       console.error('[CoinContext] Failed to award daily coins:', error);
@@ -349,7 +370,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     } finally {
       pendingOperationsRef.current.delete(awardKey);
     }
-  }, [isAuthenticated, user, addCoins]);
+  }, [isAuthenticated, user, creditCoins]);
 
   /**
    * Award coins for game completion (singleplayer/multiplayer)
@@ -404,7 +425,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     try {
       // Award coins using unified method
       const reason = mode === 'multiplayer' ? 'Multiplayer Game' : 'Single Player Game';
-      const newBalance = await addCoins(reward.total, reason, {
+      const credit = await creditCoins(reward.total, reason, {
         sessionId,
         ...(gameCode && { gameCode }),
         score,
@@ -415,10 +436,12 @@ export function CoinProvider({ children }: { children: ReactNode }) {
       // Mark as awarded
       markAsAwarded(awardKey);
 
+      if (!credit.granted && !credit.limitReached) return null;
       return {
-        awarded: reward.total,
+        awarded: credit.granted,
         breakdown: reward.breakdown,
-        newBalance,
+        newBalance: credit.newBalance,
+        limitReached: credit.limitReached,
       };
     } catch (error) {
       console.error('[CoinContext] Failed to award game coins:', error);
@@ -426,7 +449,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     } finally {
       pendingOperationsRef.current.delete(awardKey);
     }
-  }, [isAuthenticated, user, addCoins]);
+  }, [isAuthenticated, user, creditCoins]);
 
   /**
    * Award coins for reaching a combo milestone
@@ -456,13 +479,13 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     }
 
     // Award coins using unified method (syncs to DB for auth users)
-    await addCoins(reward, 'Combo Milestone', {
+    const { granted } = await creditCoins(reward, 'Combo Milestone', {
       comboLevel,
       gameMode,
     });
 
-    return reward;
-  }, [addCoins]);
+    return granted;
+  }, [creditCoins]);
 
   /**
    * Award coins for watching a rewarded ad.
@@ -506,6 +529,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     isLoading,
     canAfford,
     addCoins,
+    creditCoins,
     spendCoins,
     refreshCoins,
     awardDailyCompletion,
@@ -519,6 +543,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     isLoading,
     canAfford,
     addCoins,
+    creditCoins,
     spendCoins,
     refreshCoins,
     awardDailyCompletion,
@@ -530,6 +555,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
   // Actions-only value — stable across balance changes (no coins/isLoading deps)
   const actionsValue = useMemo<CoinActionsValue>(() => ({
     addCoins,
+    creditCoins,
     spendCoins,
     refreshCoins,
     canAfford,
@@ -539,7 +565,7 @@ export function CoinProvider({ children }: { children: ReactNode }) {
     awardWatchedAd,
     costs: COIN_COSTS,
     rewards: COIN_REWARDS,
-  }), [addCoins, spendCoins, refreshCoins, canAfford, awardDailyCompletion, awardGameCompletion, awardComboMilestone, awardWatchedAd]);
+  }), [addCoins, creditCoins, spendCoins, refreshCoins, canAfford, awardDailyCompletion, awardGameCompletion, awardComboMilestone, awardWatchedAd]);
 
   return (
     <CoinContext.Provider value={value}>
@@ -565,6 +591,7 @@ export function useCoinContext(): CoinContextValue {
       isLoading: false,
       canAfford: () => false,
       addCoins: async () => 0,
+      creditCoins: async () => ({ granted: 0, limitReached: false, newBalance: 0 }),
       spendCoins: async () => false,
       refreshCoins: async () => 0,
       awardDailyCompletion: async () => null,
@@ -591,6 +618,7 @@ export function useCoinActions(): CoinActionsValue {
     );
     return {
       addCoins: async () => 0,
+      creditCoins: async () => ({ granted: 0, limitReached: false, newBalance: 0 }),
       spendCoins: async () => false,
       refreshCoins: async () => 0,
       canAfford: () => false,
@@ -619,6 +647,7 @@ export function useCoinsFromContext() {
       coins: 0,
       canAfford: () => false,
       addCoins: async () => 0,
+      creditCoins: async () => ({ granted: 0, limitReached: false, newBalance: 0 }),
       spendCoins: async () => false,
       refreshCoins: async () => 0,
     };

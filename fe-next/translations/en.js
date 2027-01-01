@@ -8838,6 +8838,7 @@ const en = {
     "placement": "Placement",
     "efficiency": "Efficiency",
     "streak": "Streak",
+    "dailyLimit": "You've hit today's coin limit. Play on for fun!",
     "guestTeasing": "Sign in to earn {amount} coins",
     "signInShort": "Sign in",
     "notEnough": "Not enough coins"

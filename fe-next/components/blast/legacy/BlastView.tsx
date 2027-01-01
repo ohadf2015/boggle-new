@@ -208,7 +208,7 @@ export function BlastView() {
   }, []);
 
   /** Game ended */
-  const { addCoins } = useCoinContext();
+  const { creditCoins } = useCoinContext();
   const coinsAwardedRef = useRef(false);
   const handleGameEnd = useCallback((resultsData: BlastResultsData) => {
     const mergedResults: BlastResultsData = {
@@ -262,11 +262,12 @@ export function BlastView() {
       // ponytail: client-awarded from real word scores; move to server validation if cheating becomes a problem
       if (!coinsAwardedRef.current && (mergedResults.sessionCoins ?? 0) > 0) {
         coinsAwardedRef.current = true;
-        try {
-          addCoins(mergedResults.sessionCoins ?? 0, 'blast_legacy_earn', { wave: currentWave });
-        } catch {
-          // Coin award is decorative — swallow failures
-        }
+        creditCoins(mergedResults.sessionCoins ?? 0, 'blast_legacy_earn', { wave: currentWave }).then(
+          ({ granted, limitReached }) => {
+            setResults((prev) => (prev ? { ...prev, sessionCoins: granted, coinLimitReached: limitReached } : prev));
+          },
+          () => {}, // Coin award is decorative — swallow failures
+        );
       }
     }
 
@@ -282,7 +283,7 @@ export function BlastView() {
       bestWordLength: mergedResults.bestWord.length,
       difficulty: config.difficulty ?? 'medium',
     });
-  }, [totalScore, allWordsFound, waveHistory, currentWave, config.difficulty, language, addCoins, ladder.personalBest]);
+  }, [totalScore, allWordsFound, waveHistory, currentWave, config.difficulty, language, creditCoins, ladder.personalBest]);
 
   /** Advance to next wave */
   const handleWaveAdvance = useCallback(() => {

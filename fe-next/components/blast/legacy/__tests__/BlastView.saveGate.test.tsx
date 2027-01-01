@@ -59,13 +59,15 @@ vi.mock('@/components/blast/legacy/BlastGame', () => ({
   },
 }));
 
-const addCoins = vi.fn();
+const creditCoins = vi.fn(async (amount: number) => ({ granted: amount, limitReached: false, newBalance: amount }));
 vi.mock('@/contexts/CoinContext', () => ({
-  useCoinContext: () => ({ addCoins, coins: 0 }),
+  useCoinContext: () => ({ creditCoins, coins: 0 }),
 }));
 
 vi.mock('@/components/blast/legacy/BlastResultsSummary', () => ({
-  BlastResultsSummary: () => <div data-testid="mock-blast-results" />,
+  BlastResultsSummary: ({ results }: any) => (
+    <div data-testid="mock-blast-results" data-coins={results.sessionCoins} data-limit={String(!!results.coinLimitReached)} />
+  ),
 }));
 
 vi.mock('@/components/blast/progress/BlastWaveClear', () => ({
@@ -125,7 +127,7 @@ describe('BlastView — save gate', () => {
   beforeEach(() => {
     blastGameProps.current = null;
     saveBlastResult.mockClear();
-    addCoins.mockClear();
+    creditCoins.mockClear();
   });
 
   function startRun() {
@@ -153,14 +155,23 @@ describe('BlastView — save gate', () => {
     failWave();
     expect(saveBlastResult).toHaveBeenCalledTimes(1);
     expect(saveBlastResult.mock.calls[0][0]).toMatchObject({ wavesCompleted: 2, finalScore: 600 + 1234 });
-    expect(addCoins).toHaveBeenCalledTimes(1);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows no run coins once the day\'s coins are used up', async () => {
+    creditCoins.mockResolvedValueOnce({ granted: 0, limitReached: true, newBalance: 0 });
+    startRun();
+    clearWave();
+    failWave();
+    await act(async () => {});
+    expect(screen.getByTestId('mock-blast-results').dataset).toMatchObject({ coins: '0', limit: 'true' });
   });
 
   it('does NOT save or bank when wave 1 is lost without the ad', () => {
     startRun();
     failWave();
     expect(saveBlastResult).not.toHaveBeenCalled();
-    expect(addCoins).not.toHaveBeenCalled();
+    expect(creditCoins).not.toHaveBeenCalled();
   });
 
   it('remembers the run score on the device for a guest best, even when nothing saves', () => {
@@ -174,7 +185,7 @@ describe('BlastView — save gate', () => {
     startRun();
     failWave({ clearPercentage: 30, adContinueUsed: true });
     expect(saveBlastResult).toHaveBeenCalledTimes(1);
-    expect(addCoins).toHaveBeenCalledTimes(1);
+    expect(creditCoins).toHaveBeenCalledTimes(1);
   });
 
   it('keeps install prompts off the results and wave-clear screens, not off play', () => {

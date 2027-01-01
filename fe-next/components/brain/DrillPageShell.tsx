@@ -58,6 +58,7 @@ interface Props {
 interface OverlayState {
   xpAwarded?: number;
   goldAwarded?: number;
+  coinLimitReached?: boolean;
   levelUp?: { newLevel: number; previousLevel: number };
   improvement?: DrillImprovement;
   brainCheck?: { status: 'recorded' | 'rejected'; analysis: BrainCheckAnalysis | null };
