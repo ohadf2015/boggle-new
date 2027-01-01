@@ -174,6 +174,7 @@ async function sendRematchInvite(
     return;
   }
 
+  await socket.data.nameReady;
   emitToUser(namespace, payload.opponentId, 'duel:challenge-received', {
     duelId: duel.id,
     challengerName: socket.data.displayName,
