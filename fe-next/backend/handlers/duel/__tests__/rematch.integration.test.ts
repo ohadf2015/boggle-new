@@ -19,6 +19,9 @@ import { registerRematchHandlers } from '../rematch';
 import { realtimeGames } from '../realtime';
 import { clearRematchPacts } from '@/backend/modules/duelRematchPacts';
 
+const { mockMembers } = vi.hoisted(() => ({ mockMembers: vi.fn(async (): Promise<string> => 'yes') }));
+vi.mock('@/backend/modules/supabase/classroomMembership', () => ({ resolveAllInClassroom: mockMembers }));
+
 vi.mock('@/backend/utils/logger', () => ({
   default: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));

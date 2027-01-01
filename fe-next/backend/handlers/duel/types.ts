@@ -24,6 +24,8 @@ export interface DuelSocket extends Socket {
   data: {
     userId: string;
     displayName: string;
+    /** Settles once `displayName` holds the profile's name. */
+    nameReady?: Promise<void>;
     classroomIds: string[];
   };
 }

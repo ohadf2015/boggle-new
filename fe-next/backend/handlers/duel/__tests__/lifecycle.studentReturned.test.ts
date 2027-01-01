@@ -4,6 +4,9 @@ import type { DuelSocket } from '../types';
 
 const h = vi.hoisted(() => ({ returned: vi.fn(async () => undefined) }));
 
+const { mockMembers } = vi.hoisted(() => ({ mockMembers: vi.fn(async (): Promise<string> => 'yes') }));
+vi.mock('@/backend/modules/supabase/classroomMembership', () => ({ resolveAllInClassroom: mockMembers }));
+
 vi.mock('@/lib/education/studentReturnTelemetry', () => ({ captureStudentReturned: h.returned }));
 vi.mock('@/backend/utils/logger', () => ({ default: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('../realtime', () => ({ startRealtimeDuel: vi.fn() }));

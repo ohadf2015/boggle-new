@@ -16,6 +16,7 @@ import { z } from 'zod';
 import type { DuelSocket } from './types';
 import { getPendingDuelsForStudent, type DuelRow } from '@/lib/supabase/education/duels';
 import { getSupabaseAdmin } from '@/lib/admin/server';
+import { resolveAllInClassroom } from '@/backend/modules/supabase/classroomMembership';
 import logger from '@/backend/utils/logger';
 import { checkRateLimit } from '../../utils/rateLimiter';
 
@@ -153,7 +154,6 @@ export function registerLobbyHandlers(
   socket: DuelSocket
 ): void {
   const userId = socket.data.userId;
-  const displayName = socket.data.displayName;
 
   // ==========================================
   // duel:join-lobby - Join classroom lobby
@@ -175,12 +175,23 @@ export function registerLobbyHandlers(
 
       const { classroomId } = validation.data;
 
+      const member = await resolveAllInClassroom([userId], classroomId);
+      if (member !== 'yes') {
+        socket.emit('duel:error', {
+          message: member === 'no' ? 'You are not a member of this classroom' : 'Database not available',
+        });
+        return;
+      }
+      await socket.data.nameReady;
+      // They may have closed the tab while we looked.
+      if (socket.disconnected) return;
+
       // Join Socket.IO room
       const roomName = `duel:lobby:${classroomId}`;
       await socket.join(roomName);
 
       // Add to in-memory lobby tracking
-      addToLobby(classroomId, userId, displayName, socket.id);
+      addToLobby(classroomId, userId, socket.data.displayName, socket.id);
 
       logger.info('DUEL', `User ${userId} joined lobby: ${classroomId}`);
 

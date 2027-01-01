@@ -21,6 +21,7 @@ import {
 import { generateRandomTable } from '@/backend/utils/gameUtils';
 import { generateRichBoard } from '@/backend/utils/boardSelection';
 import { getSupabase } from '@/backend/modules/supabase/client';
+import { resolveAllInClassroom } from '@/backend/modules/supabase/classroomMembership';
 import { captureStudentReturned } from '@/lib/education/studentReturnTelemetry';
 import { startRealtimeDuel } from './realtime';
 import { emitToUser, joinUserToRoom } from './userSockets';
@@ -56,7 +57,6 @@ export function registerLifecycleHandlers(
 
       const payload: CreateDuelPayload = validation.data;
       const userId = socket.data.userId;
-      const displayName = socket.data.displayName;
 
       // Get lesson details to determine language
       const supabase = getSupabase();
@@ -65,6 +65,14 @@ export function registerLifecycleHandlers(
           message: 'Database not available',
         });
         logger.error('DUEL', 'Supabase client not initialized');
+        return;
+      }
+
+      const members = await resolveAllInClassroom([userId, payload.opponentId], payload.classroomId);
+      if (members !== 'yes') {
+        socket.emit('duel:error', {
+          message: members === 'no' ? 'Both players must be in this classroom' : 'Database not available',
+        });
         return;
       }
 
@@ -125,9 +133,10 @@ export function registerLifecycleHandlers(
 
       // Notify EVERY socket the opponent has open — the lobby and the
       // notification banner each hold their own (see ./userSockets).
+      await socket.data.nameReady;
       emitToUser(namespace, payload.opponentId, 'duel:challenge-received', {
         duelId: duel.id,
-        challengerName: displayName,
+        challengerName: socket.data.displayName,
         lessonId: payload.lessonId,
         duelType: payload.duelType,
       });

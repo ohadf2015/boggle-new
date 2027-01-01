@@ -9,6 +9,9 @@ import type { DuelSocket } from '../types';
 import { registerLifecycleHandlers } from '../lifecycle';
 import { generateRandomTable } from '@/backend/utils/gameUtils';
 
+const { mockMembers } = vi.hoisted(() => ({ mockMembers: vi.fn(async (): Promise<string> => 'yes') }));
+vi.mock('@/backend/modules/supabase/classroomMembership', () => ({ resolveAllInClassroom: mockMembers }));
+
 // Mock dependencies
 vi.mock('@/backend/utils/logger', () => ({ default: {
   debug: vi.fn(),
@@ -203,6 +206,23 @@ describe('Duel Lifecycle Handlers', () => {
         status: 'pending',
         board_state: expect.any(Array),
       }));
+    });
+
+    test('creates nothing and tells nobody unless both players are in the class', async () => {
+      const payload = {
+        opponentId: '550e8400-e29b-41d4-a716-446655440099',
+        lessonId: '550e8400-e29b-41d4-a716-446655440001',
+        classroomId: '550e8400-e29b-41d4-a716-446655440002',
+      };
+      mockSupabaseSingle.mockResolvedValue({ data: { language: 'en' }, error: null });
+      mockMembers.mockResolvedValueOnce('no');
+
+      await socketHandlers['duel:create'](payload);
+
+      expect(mockSupabaseInsert).not.toHaveBeenCalled();
+      expect(opponentSocket.emit).not.toHaveBeenCalled();
+      expect(mockNamespace.emit).not.toHaveBeenCalled();
+      expect(mockSocket.emit).toHaveBeenCalledWith('duel:error', expect.anything());
     });
 
     test('should emit duel:created to creator', async () => {

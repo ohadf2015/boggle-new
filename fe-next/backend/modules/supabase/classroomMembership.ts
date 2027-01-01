@@ -98,6 +98,13 @@ export async function resolveClassroomRole(
   return { status: 'ok', role: null };
 }
 
+/** Does every one of these users belong to `classroomId`, as its teacher or a student? Three-state. */
+export async function resolveAllInClassroom(userIds: string[], classroomId: string): Promise<MembershipCheck> {
+  const results = await Promise.all(userIds.map((id) => resolveClassroomRole(id, classroomId)));
+  if (results.some((r) => r.status === 'ok' && !r.role)) return 'no';
+  return results.some((r) => r.status === 'unavailable') ? 'unavailable' : 'yes';
+}
+
 /**
  * The classroom's display name, or null when it cannot be resolved.
  *

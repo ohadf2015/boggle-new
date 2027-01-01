@@ -14,6 +14,9 @@ import { z } from 'zod';
 import { registerLobbyHandlers } from '../lobby';
 import type { DuelSocket } from '../types';
 
+const { mockMembers } = vi.hoisted(() => ({ mockMembers: vi.fn(async (): Promise<string> => 'yes') }));
+vi.mock('@/backend/modules/supabase/classroomMembership', () => ({ resolveAllInClassroom: mockMembers }));
+
 // Mock duels module to avoid importing broken server utilities
 vi.mock('@/lib/supabase/education/duels', () => ({
   getPendingDuelsForStudent: vi.fn().mockResolvedValue({ data: [], error: null }),
@@ -91,6 +94,18 @@ describe('Duel Lobby Handlers', () => {
       await handler({ classroomId });
 
       expect(mockSocket.join).toHaveBeenCalledWith(`duel:lobby:${classroomId}`);
+    });
+
+    it.each(['no', 'unavailable'])('keeps the lobby closed when membership is "%s"', async (answer) => {
+      mockMembers.mockResolvedValueOnce(answer);
+      registerLobbyHandlers(mockNamespace, mockSocket);
+      const handler = (mockSocket.on as Mock).mock.calls.find((call) => call[0] === 'duel:join-lobby')?.[1];
+
+      await handler({ classroomId: VALID_CLASSROOM_ID });
+
+      expect(mockSocket.join).not.toHaveBeenCalled();
+      expect(mockNamespace.emit).not.toHaveBeenCalled();
+      expect((mockSocket.emit as Mock).mock.calls.map((c) => c[0])).toEqual(['duel:error']);
     });
 
     it('should emit lobby-state to joining socket', async () => {
