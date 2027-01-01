@@ -15,10 +15,7 @@ import {
   createProfile,
   getRankedProgress,
   updateProfile,
-  getGuestToken,
-  claimGuestToken,
 } from '@/lib/supabase';
-import { getGuestSessionId, clearGuestData, hashToken } from '@/utils/guestManager';
 import { getUtmDataForProfile } from '@/utils/utmCapture';
 import { syncGuestDailyResultsToAccount } from '@/utils/dailyChallenge';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
@@ -311,7 +308,7 @@ export function useProfileManagement({
   );
 
   /**
-   * Create profile after OAuth sign up with optional guest data merge
+   * Create profile after OAuth sign up
    */
   const setupProfile = useCallback(
     async (username: string) => {
@@ -334,31 +331,6 @@ export function useProfileManagement({
         utm_campaign: utmData.utm_campaign,
         referrer: utmData.referrer,
       };
-
-      // Check if there's a guest session to merge
-      const guestSessionId = getGuestSessionId();
-      if (guestSessionId) {
-        const tokenHash = await hashToken(guestSessionId);
-        if (tokenHash) {
-          const { data: guestData } = await getGuestToken(tokenHash);
-
-          if (guestData?.stats) {
-            // Merge guest stats into profile
-            profilePayload.total_games = guestData.stats.games || 0;
-            profilePayload.total_score = guestData.stats.score || 0;
-            profilePayload.total_words = guestData.stats.words || 0;
-            profilePayload.longest_word = guestData.stats.longestWord || null;
-            profilePayload.longest_word_length = guestData.stats.longestWord?.length || 0;
-            profilePayload.achievement_counts = guestData.stats.achievementCounts || {};
-
-            // Mark guest token as claimed
-            await claimGuestToken(tokenHash, user.id);
-          }
-        }
-
-        // Clear local guest data
-        clearGuestData();
-      }
 
       const { data, error } = await createProfile(profilePayload);
 
