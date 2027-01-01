@@ -8,6 +8,7 @@ import { awardCoinsServer } from '../services/economy/awardCoins';
 import { updateRivalScore } from './ghostRivalManager';
 import { savePlayerWord } from './supabase/words';
 import logger from '../utils/logger';
+import { grantDailyXp } from '@/lib/economy/dailyXp';
 import { rollRoundLuck, type RoundLuck } from '@/shared/utils/roundLuck';
 
 type SupabaseLike = {
@@ -59,7 +60,9 @@ export function quickPlayCoinsFor(scorePct: number): number {
 
 export async function processQuickSubmit(
   db: SupabaseLike,
-  input: QuickSubmitInput
+  input: QuickSubmitInput,
+  /** Service role: XP is granted by the server, never by the player's own session. */
+  admin: SupabaseLike | null,
 ): Promise<QuickSubmitOutcome> {
   const { userId, mode, language, seed, score, challengeId, words } = input;
 
@@ -116,15 +119,10 @@ export async function processQuickSubmit(
 
   const xpRequested = Math.round(QUICK_XP_BASE + scorePct * QUICK_XP_PCT_FACTOR);
   const levelBefore = await readLevel(db, userId);
-  const { data: xpRows, error: xpError } = await db.rpc('increment_player_xp', {
-    p_player_id: userId,
-    p_xp_amount: xpRequested,
-  });
-  if (xpError) logger.error('QUICK_PLAY', `XP grant failed for ${userId}: ${xpError.message}`);
-  const xpRow = Array.isArray(xpRows) ? xpRows[0] : null;
-  const xp = xpRow ? Number(xpRow.xp_granted ?? 0) : 0;
-  const newTotalXp = xpRow && xpRow.new_total_xp != null ? Number(xpRow.new_total_xp) : null;
-  const newLevel = typeof xpRow?.new_level === 'number' ? xpRow.new_level : null;
+  const grant = await grantDailyXp(admin, userId, xpRequested);
+  const xp = grant?.xpEarned ?? 0;
+  const newTotalXp = grant?.newTotalXp ?? null;
+  const newLevel = grant?.newLevel ?? null;
   const levelUp = levelBefore !== null && newLevel !== null && newLevel > levelBefore
     ? { oldLevel: levelBefore, newLevel }
     : null;

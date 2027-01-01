@@ -4,6 +4,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { processQuickSubmit } from '@/backend/modules/quickPlaySubmit';
 import type { QuickMode } from '@/backend/modules/quickPlayRound';
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
       durationMs: typeof durationMs === 'number' ? durationMs : 60_000,
       challengeId: typeof challengeId === 'string' ? challengeId : undefined,
       words: validatedWords,
-    });
+    }, createAdminClient() as never);
 
     return NextResponse.json(outcome);
   } catch (err) {

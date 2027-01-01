@@ -13,9 +13,11 @@ import { captureStudentReturned } from '@/lib/education/studentReturnTelemetry';
 import { gateWordCraftCompletion } from '@/lib/education/wordcraftCompletionGate';
 import { practiceWordCounts } from '@/lib/education/practiceWordCounts';
 import { allowedPracticeXp, capPracticeXpInput, readPracticeXpLimits } from '@/lib/education/practiceXpLimits';
+import { awardLessonXp } from '@/lib/education/lessonXp';
 import { isQuestBetaUser } from '@/lib/education/questBetaAccess';
 import { MISSED_REVIEW_SESSION_MODE, startSessionSchema, tooManyRequests, updateSessionSchema } from '@/lib/education/practiceSessionSchemas';
-import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
+import { grantDailyXp } from '@/lib/economy/dailyXp';
+import { levelUpOf } from '@/backend/modules/xpGrant';
 import { readAwardState, type AwardState } from '@/lib/education/grantStudentAwards';
 import { grantPracticeRewards } from '@/lib/education/practiceRewards';
 import { nextPracticeStreak, utcDay, type PracticeStreak } from '@/lib/education/practiceStreak';
@@ -346,6 +348,7 @@ export async function PATCH(request: NextRequest) {
     let satisfiedAssignment: { id: string; classroomId: string | null } | null = null;
     let awardState: AwardState | null = null;
     let nextStreak: PracticeStreak | null = null;
+    let lessonStarted = false;
 
     if (completed) {
       const merged = { ...existing, ...updateObj } as typeof existing & Record<string, unknown>;
@@ -400,6 +403,7 @@ export async function PATCH(request: NextRequest) {
       ]);
       satisfiedAssignment = foundAssignment;
       awardState = awardsBefore;
+      lessonStarted = Boolean(progressData);
 
       nextStreak = nextPracticeStreak(progressData, utcDay(Date.now()));
       streakDays = nextStreak.current;
@@ -425,10 +429,9 @@ export async function PATCH(request: NextRequest) {
     // tables and none of them reads another's result, so they travel as ONE
     // round trip instead of three.
     // Trade-off, deliberate: if the session write fails while the RPCs succeed,
-    // a client retry re-awards XP (award_education_xp and increment_player_xp are
-    // blind increments, not idempotent). Previously the write was awaited first so
-    // that could not happen. It needs the write to fail on a row whose ownership
-    // SELECT succeeded milliseconds earlier.
+    // a client retry re-awards XP (both RPCs are blind increments, not idempotent).
+    // It needs the write to fail on a row whose ownership SELECT succeeded
+    // milliseconds earlier.
     const sessionWrite = supabase
       .from('practice_sessions')
       .update(updateObj)
@@ -439,19 +442,13 @@ export async function PATCH(request: NextRequest) {
     const shouldAwardXp = Boolean(completed) && serverCalculatedXp > 0;
 
     const awardEducationXp = shouldAwardXp
-      ? Promise.resolve(
-          supabase.rpc('award_education_xp', {
-            p_student_id: existing.student_id,
-            p_xp_amount: serverCalculatedXp,
-            p_lesson_id: existing.lesson_id,
-          })
-        )
+      ? awardLessonXp(createAdminClient(), { studentId: user.id, lessonId: existing.lesson_id, xp: serverCalculatedXp, started: lessonStarted })
       : Promise.resolve(null);
 
     // BUG-02 fix: also bump global profile XP (single server-owned write path).
     // Previously the client called /api/education/record-xp separately, double-counting profile XP.
     const incrementProfileXp = shouldAwardXp
-      ? grantPlayerXp(supabase, existing.student_id, serverCalculatedXp)
+      ? grantDailyXp(createAdminClient(), user.id, serverCalculatedXp)
       : Promise.resolve(null);
 
     const stampAssignment = satisfiedAssignment ? stampAssignmentCompletion(supabase, { studentId: existing.student_id,

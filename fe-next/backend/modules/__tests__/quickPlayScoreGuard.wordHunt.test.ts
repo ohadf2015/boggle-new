@@ -31,7 +31,9 @@ vi.mock('../ghostRivalManager', () => ({
   updateRivalScore: vi.fn().mockResolvedValue(undefined),
 }));
 
-import { processQuickSubmit } from '../quickPlaySubmit';
+import { processQuickSubmit as submitRound } from '../quickPlaySubmit';
+
+const processQuickSubmit = (db: never, input: Parameters<typeof submitRound>[1]) => submitRound(db, input, db);
 
 function makeDb() {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};

@@ -61,8 +61,10 @@ vi.mock('@/lib/apiRateLimit', () => ({
 // the service-role client — RLS hides a classroom lesson from the student's
 // own session. See app/api/education/practice/lessons/route.ts.
 const mockAdmin = vi.fn();
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
 vi.mock('@/utils/supabase/admin', () => ({
-  createAdminClient: () => mockAdmin(),
+  createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; },
 }));
 
 vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
@@ -133,8 +135,9 @@ describe('PATCH /api/education/practice', () => {
     mockSupabase = {
       auth: mockAuth,
       from: mockFrom,
-      rpc: mockRpc,
     };
+    serviceRpc = (...args: any[]) => mockRpc(...args);
+    mockAdmin.mockReturnValue({ from: mockFrom });
 
     // Mock createClient to return our mock
 

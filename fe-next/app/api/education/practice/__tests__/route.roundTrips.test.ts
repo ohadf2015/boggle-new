@@ -173,6 +173,9 @@ function createHarness(overrides: { existing?: Record<string, unknown> } = {}) {
       },
     },
     from: vi.fn(from),
+  };
+  const service = {
+    from: vi.fn(from),
     rpc: (name: string, params: Record<string, unknown>) => {
       rpcCalls.push({ name, params });
       return track(`rpc.${name}`, { data: null, error: null });
@@ -181,6 +184,7 @@ function createHarness(overrides: { existing?: Record<string, unknown> } = {}) {
 
   return {
     client,
+    service,
     ops,
     updateCalls,
     rpcCalls,
@@ -198,6 +202,7 @@ function completionRequest() {
 describe('PATCH /api/education/practice — round-trip budget', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    adminClient = null;
     (calculatePracticeXp as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
       totalXp: 120,
       breakdown: {},
@@ -216,13 +221,9 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
 
   it('a completion that grants an award reads before the XP RPC, writes after it, and fits in 5 round trips', async () => {
     const harness = createHarness();
-    adminClient = harness.client;
+    adminClient = harness.service;
     (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
-    try {
-      await PATCH(completionRequest());
-    } finally {
-      adminClient = null;
-    }
+    await PATCH(completionRequest());
     const wave = (label: string) => harness.ops.find(o => o.label === label)?.wave;
     const rpcWave = wave('rpc.award_education_xp')!;
     const awardRead = harness.ops.filter(o => o.label === 'student_achievements.select');
@@ -250,6 +251,7 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
     const harness = createHarness();
     (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
 
+    adminClient = harness.service;
     await PATCH(completionRequest());
 
     const award = harness.ops.find(o => o.label === 'rpc.award_education_xp');
@@ -263,15 +265,17 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
     const harness = createHarness();
     (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
 
+    adminClient = harness.service;
     await PATCH(completionRequest());
 
     expect(calculatePracticeXp).toHaveBeenCalledWith(
       expect.objectContaining({ type: 'flashcard', streakDays: 3 })
     );
-    expect(harness.rpcCalls).toEqual([
+    expect(harness.rpcCalls).toHaveLength(2);
+    expect(harness.rpcCalls).toEqual(expect.arrayContaining([
       { name: 'award_education_xp', params: { p_student_id: USER, p_xp_amount: 120, p_lesson_id: LESSON } },
       { name: 'increment_player_xp', params: { p_player_id: USER, p_xp_amount: 120 } },
-    ]);
+    ]));
   });
 
   it('returns the updated session row', async () => {

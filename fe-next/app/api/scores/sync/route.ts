@@ -97,7 +97,7 @@ async function dispatchBrain({ sub, userId, supabase }: AwardHandlerArgs): Promi
   // UUID and gives processBrainDrillCompletion its 5-min same-submission
   // guard for free.
   const body = sub.payload as unknown as DrillSubmitBody;
-  const ctx: ProcessDrillContext = { supabase, source: 'offline-sync' };
+  const ctx: ProcessDrillContext = { supabase, admin: getSupabaseAdmin(), source: 'offline-sync' };
   const result = await processBrainDrillCompletion(body, userId, sub.id, ctx);
   if (!result.ok) {
     throw new AwardError(`brain handler ${result.status}: ${result.error}`, result.status >= 500);

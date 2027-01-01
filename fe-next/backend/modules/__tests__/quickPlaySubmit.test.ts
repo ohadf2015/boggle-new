@@ -17,7 +17,9 @@ vi.mock('../supabase/words', () => ({
   savePlayerWord: vi.fn().mockResolvedValue({ data: null, error: null, isNewWord: true }),
 }));
 
-import { processQuickSubmit, quickPlayCoinsFor } from '../quickPlaySubmit';
+import { processQuickSubmit as submitRound, quickPlayCoinsFor } from '../quickPlaySubmit';
+
+const processQuickSubmit = (db: never, input: Parameters<typeof submitRound>[1]) => submitRound(db, input, db);
 import logger from '../../utils/logger';
 import { savePlayerWord } from '../supabase/words';
 import { awardCoinsServer } from '../../services/economy/awardCoins';
@@ -122,6 +124,14 @@ describe('processQuickSubmit', () => {
     await processQuickSubmit(db, baseInput);
     expect(rpc).toHaveBeenCalledWith('increment_player_xp',
       expect.objectContaining({ p_player_id: 'u1', p_xp_amount: expect.any(Number) }));
+  });
+
+  it('grants XP with the service client, never with the player session', async () => {
+    const session = makeDb();
+    const service = makeDb();
+    await submitRound(session.db, baseInput, service.db);
+    expect(session.rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+    expect(service.rpc).toHaveBeenCalledWith('increment_player_xp', expect.objectContaining({ p_player_id: 'u1' }));
   });
 
   it('reports the XP the RPC granted after caps, and the new total', async () => {

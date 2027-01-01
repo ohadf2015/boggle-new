@@ -44,8 +44,10 @@ vi.mock('@/lib/apiRateLimit', () => ({
 // Lesson access is read with the service-role client (classroom membership,
 // not lesson_assignments) — see lib/education/lessonAccess.ts.
 const mockAdmin = vi.fn();
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
 vi.mock('@/utils/supabase/admin', () => ({
-  createAdminClient: () => mockAdmin(),
+  createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; },
 }));
 
 vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
@@ -179,7 +181,6 @@ describe('PATCH /api/education/practice — vocab_focus completion', () => {
     (createClient as any).mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: USER } }, error: null }) },
       from,
-      rpc: vi.fn().mockResolvedValue({ data: null, error: null }),
     });
 
     const request = new NextRequest('http://localhost/api/education/practice', {

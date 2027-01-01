@@ -8,6 +8,7 @@
  * Behavior-preserving against route.ts as of 2026-05-11.
  */
 
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
 import { DRILL_DOMAINS, type DrillType, type CognitiveDomain } from '@/shared/types/cognitive';
@@ -21,7 +22,8 @@ import { computeDrillProgressUpdate } from '@/shared/utils/drillLeveling';
 import { validateDrillSubmission } from '@/shared/utils/drillSubmissionValidation';
 import { computeDrillImprovement, type DrillImprovement } from '@/shared/utils/drillImprovement';
 import { upsertDailyBrainScoreHistory } from '@/lib/brain/dailyHistoryWrite';
-import { levelChangeFromRow, levelUpOf, mergeLevelUps } from '@/backend/modules/xpGrant';
+import { levelUpOf, mergeLevelUps } from '@/backend/modules/xpGrant';
+import { grantDailyXp } from '@/lib/economy/dailyXp';
 import { creditDailyQuests } from '@/lib/daily/questSeams';
 import { emptyQuestResult } from '@/shared/dailyQuestPool';
 import {
@@ -35,6 +37,8 @@ export type SupabaseLike = any;
 
 export interface ProcessDrillContext {
   supabase: SupabaseLike;
+  /** Service role: XP is granted by the server, never by the player's own session. */
+  admin: SupabaseClient | null;
   source: 'live' | 'offline-sync';
 }
 
@@ -96,7 +100,7 @@ export async function processBrainDrillCompletion(
   submissionId: string,
   ctx: ProcessDrillContext,
 ): Promise<DrillProcessResult> {
-  const { supabase } = ctx;
+  const { supabase, admin } = ctx;
   const { drillType, level, score, durationSeconds, wordsFound, domainScoreEarned, extraData } = body ?? {};
 
   if (
@@ -405,19 +409,9 @@ export async function processBrainDrillCompletion(
   let levelUp: DrillCompletionResponseBody['levelUp'] = null;
 
   if (xpToAward > 0) {
-    const { data: xpData, error: xpError } = await supabase.rpc('increment_player_xp', {
-      p_player_id: userId,
-      p_xp_amount: xpToAward,
-    });
-
-    if (xpError) {
-      console.error('Error awarding drill XP:', xpError);
-    } else if (xpData && xpData.length > 0) {
-      xpAwarded = xpData[0].xp_granted ?? xpToAward;
-      levelUp = levelUpOf(levelChangeFromRow(xpData[0]));
-    } else {
-      xpAwarded = xpToAward;
-    }
+    const grant = await grantDailyXp(admin, userId, xpToAward);
+    xpAwarded = grant?.xpEarned ?? 0;
+    levelUp = levelUpOf(grant);
   }
 
   getPostHogServer()?.capture({
