@@ -11,6 +11,7 @@ import logger from '../utils/logger.js';
 import { handleExistingAuthConnectionJoin } from './playerReconnectHandler';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { classroomSeatName, cleanClassroomSeatName } from './classroomSeatName';
+import { provesSeat } from './droppedSeats.js';
 import { practiceSeatToken } from './practiceSeat';
 import { signUpStartedFrom } from './signInHoldHandler.js';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
@@ -20,15 +21,18 @@ export interface JoinIdentityInput {
   username: string;
   authUserId: string | undefined;
   guestTokenHash: string | undefined;
+  seatKeyHash: string | null;
   verifiedUserId: string | undefined;
   wantsPracticeSeat: boolean;
   hostSeat: boolean;
+  now: number;
 }
 
 export interface JoinIdentity {
   username: string;
   authUserId: string | undefined;
   guestTokenHash: string | undefined;
+  seatKeyHash: string | null;
   practiceSeat: boolean;
 }
 
@@ -40,7 +44,7 @@ export async function resolveJoinIdentity(
   seat: ClassroomSeat,
   input: JoinIdentityInput,
 ): Promise<JoinIdentity> {
-  let { username, authUserId, guestTokenHash } = input;
+  let { username, authUserId, guestTokenHash, seatKeyHash } = input;
   const { verifiedUserId, wantsPracticeSeat } = input;
 
   // A practice seat is the teacher trying the student side of their own classroom
@@ -61,6 +65,8 @@ export async function resolveJoinIdentity(
   if (teacherSecondPage) logger.info('SOCKET', `Teacher ${verifiedUserId} opened ${gameCode} on a second page while hosting; seating it as the practice seat`);
   if (practiceSeat) {
     guestTokenHash = practiceSeatToken(verifiedUserId, guestTokenHash, socket.id);
+    // The teacher comes back to it from any of their devices, and only the server can make this token.
+    if (verifiedUserId) seatKeyHash = guestTokenHash;
     authUserId = undefined;
   }
 
@@ -69,6 +75,7 @@ export async function resolveJoinIdentity(
     authUserId = undefined;
   }
 
+  const proves = (name: string) => provesSeat(io, game, name, { guestTokenHash, seatKeyHash, socketId: socket.id, now: input.now });
   let accountHasSeat = false;
   // Handle multi-tab detection and existing auth connection
   if (authUserId) {
@@ -83,14 +90,14 @@ export async function resolveJoinIdentity(
   // A guest who signs up comes back under their account's name, still holding the token of their seat.
   // The next person on a shared device holds it too, so an account needs more proof, and never in a class.
   const surelyNoClass = !seat.game && !seat.unread && !game.isClassroom;
-  if (guestTokenHash && !accountHasSeat && (!authUserId || surelyNoClass)) {
+  if ((seatKeyHash || guestTokenHash) && !accountHasSeat && (!authUserId || surelyNoClass)) {
     // A returning guest who picks a different name would miss the username
-    // lookup and lose their seat (and host status): match the token hash.
+    // lookup and lose their seat (and host status): match what it proved.
     for (const [existingName, user] of Object.entries(game.users)) {
-      const mayReturn = !authUserId || (user.authUserId ? user.authUserId === authUserId : signUpStartedFrom(gameCode, existingName));
-      if (user.guestTokenHash && user.guestTokenHash === guestTokenHash && mayReturn) {
+      const mayReturn = user.authUserId ? user.authUserId === authUserId : !authUserId || signUpStartedFrom(gameCode, existingName);
+      if (mayReturn && proves(existingName)) {
         if (existingName !== username) {
-          logger.info('SOCKET', `Guest reconnect by tokenHash: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
+          logger.info('SOCKET', `Guest reconnect by seat proof: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
           username = existingName;
         }
         break;
@@ -98,7 +105,7 @@ export async function resolveJoinIdentity(
     }
   }
   if (seat.game && authUserId) username = classroomSeatName(game.users, username, authUserId);
-  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, { authUserId, guestTokenHash }, game.language);
+  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, authUserId, game.language, proves);
 
-  return { username, authUserId, guestTokenHash, practiceSeat };
+  return { username, authUserId, guestTokenHash, seatKeyHash, practiceSeat };
 }

@@ -52,6 +52,7 @@ export interface AddUserOptions {
   playerId?: string | null;
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
   guestSessionId?: string | null;
   isPractice?: boolean;
 }
@@ -79,6 +80,7 @@ export interface GameUserInfo {
 export interface AuthContext {
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
 }
 
 // Type for games object passed from gameStateManager
@@ -144,7 +146,7 @@ export function addUserToGame(
 ): boolean {
   if (!game) return false;
 
-  const { avatar = null, isHost = false, playerId = null, authUserId = null, guestTokenHash = null, guestSessionId = null, isPractice = false } = options;
+  const { avatar = null, isHost = false, playerId = null, authUserId = null, guestTokenHash = null, seatKeyHash = null, guestSessionId = null, isPractice = false } = options;
 
   // Store user data with auth context and presence tracking
   game.users[username] = {
@@ -154,6 +156,7 @@ export function addUserToGame(
     playerId,
     authUserId,        // Supabase user ID for authenticated users
     guestTokenHash,    // Hashed guest token for guest users
+    seatKeyHash,
     guestSessionId,    // Session ID for guest game logging
     ...(isPractice ? { isPractice: true } : {}),
     username,
@@ -328,19 +331,13 @@ export function updateUserSocketId(
   restartAwayClock(game.users[username]);
   game.users[username].joinedAt ??= Date.now(); // ownsSeat: a bare name reclaims an older seat only once
 
-  // Update auth context if provided (for reconnection with new auth state)
-  // IMPORTANT: Only overwrite if the new value is truthy (not null/undefined)
-  // This preserves the existing auth context when reconnecting without auth data
+  const seat = game.users[username];
   if (authContext) {
-    // Only update authUserId if the new value is truthy (a real user ID)
-    // This prevents clearing an existing authUserId when reconnecting without auth data
-    if (authContext.authUserId) {
-      game.users[username].authUserId = authContext.authUserId;
-    }
-    // Only update guestTokenHash if the new value is truthy
-    if (authContext.guestTokenHash) {
-      game.users[username].guestTokenHash = authContext.guestTokenHash;
-    }
+    // Coming back only fills in what is missing: votes, kicks and results follow these two.
+    if (!seat.authUserId && authContext.authUserId) seat.authUserId = authContext.authUserId;
+    if (!seat.guestTokenHash && authContext.guestTokenHash) seat.guestTokenHash = authContext.guestTokenHash;
+    // A seat taken without a key never gets one: whoever came back for its hash could otherwise keep the owner out.
+    if (authContext.seatKeyHash && seat.seatKeyHash === undefined) seat.seatKeyHash = authContext.seatKeyHash;
   }
 
   // Set up new mappings
@@ -349,13 +346,12 @@ export function updateUserSocketId(
   usernameToSocket.set(`${gameCode}:${username}`, newSocketId);
 
   // Update auth user connection tracking
-  const authUserId = authContext?.authUserId || game.users[username]?.authUserId;
-  if (authUserId) {
-    setAuthUserConnection(authUserId, {
+  if (seat.authUserId) {
+    setAuthUserConnection(seat.authUserId, {
       gameCode,
       socketId: newSocketId,
       username,
-      isHost: game.users[username]?.isHost || false
+      isHost: seat.isHost || false
     });
   }
 

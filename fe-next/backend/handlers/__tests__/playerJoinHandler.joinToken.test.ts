@@ -183,7 +183,7 @@ describe('PlayerJoinHandler — access token sent with join', () => {
     await join({ gameCode: 'ABC123', username: 'Dana', authUserId: HOST, authToken: await accessToken(HOST) });
     expect(emitError).not.toHaveBeenCalled();
     expect(mockAddUserToGame).not.toHaveBeenCalled();
-    expect(handleReconnection).toHaveBeenCalledWith(expect.anything(), socket, expect.anything(), 'ABC123', 'Dana', HOST, undefined);
+    expect(handleReconnection).toHaveBeenCalledWith(expect.anything(), socket, expect.anything(), 'ABC123', 'Dana', HOST, undefined, null);
     expect((socket.data as Record<string, unknown>).verifiedUserId).toBe(HOST);
     expect(socket.join).toHaveBeenCalledWith(`user:${HOST}`);
   });
@@ -215,7 +215,7 @@ describe('PlayerJoinHandler — access token sent with join', () => {
     const { join, socket } = captureJoinHandler();
     (socket.data as Record<string, unknown>).verifiedUserId = OTHER;
     await join({ gameCode: 'ABC123', username: 'Dana', authToken: await accessToken(HOST) });
-    expect(handleReconnection).toHaveBeenCalledWith(expect.anything(), socket, expect.anything(), 'ABC123', 'Dana', HOST, undefined);
+    expect(handleReconnection).toHaveBeenCalledWith(expect.anything(), socket, expect.anything(), 'ABC123', 'Dana', HOST, undefined, null);
     expect(socket.leave).toHaveBeenCalledWith(`user:${OTHER}`);
   });
 

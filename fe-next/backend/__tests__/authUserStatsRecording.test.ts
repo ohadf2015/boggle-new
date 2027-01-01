@@ -148,29 +148,15 @@ describe('Auth User Stats Recording', () => {
       expect(game.users[username].authUserId).toBe(authUserId);
     });
 
-    it('should update authUserId when reconnecting with new auth data', () => {
+    it.each([
+      ['fills in what the seat lacks', { authUserId: null, guestTokenHash: null }, { authUserId: 'new-account', guestTokenHash: 'new-hash' }],
+      ['never replaces what it has', { authUserId: 'account', guestTokenHash: 'hash' }, { authUserId: 'account', guestTokenHash: 'hash' }],
+    ])('reconnecting with other auth data %s', (_what, before, after) => {
       const game = createMockGame();
-      const gameCode = 'TEST123';
-      const username = 'testuser';
-      const originalSocketId = 'socket-original';
-      const newSocketId = 'socket-reconnect';
-      const originalAuthUserId = 'original-auth-uuid';
-      const newAuthUserId = 'new-auth-uuid';
-
-      // Add user with original authUserId
-      addUserToGame(game, gameCode, username, originalSocketId, {
-        authUserId: originalAuthUserId,
-        guestTokenHash: null,
-      });
-
-      // Reconnect with NEW auth data (legitimate auth update)
-      updateUserSocketId(game, gameCode, username, newSocketId, {
-        authUserId: newAuthUserId,
-        guestTokenHash: null,
-      });
-
-      // Should update to new authUserId
-      expect(game.users[username].authUserId).toBe(newAuthUserId);
+      addUserToGame(game, 'TEST123', 'testuser', 'socket-original', before);
+      updateUserSocketId(game, 'TEST123', 'testuser', 'socket-reconnect', { authUserId: 'new-account', guestTokenHash: 'new-hash' });
+      expect(game.users.testuser).toMatchObject({ socketId: 'socket-reconnect', ...after });
+      expect(getAuthUserConnection(after.authUserId)).toMatchObject({ username: 'testuser', socketId: 'socket-reconnect' });
     });
 
     it('should preserve guest token when reconnecting without new guest data', () => {

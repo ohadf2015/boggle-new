@@ -17,7 +17,7 @@ const io = {} as never;
 const socket = { id: 'tab-b', data: {}, emit: vi.fn() } as never;
 const quickPlayRoom = { users: {}, hostSocketId: 'someone' } as unknown as GameState;
 const noClassroom = { game: null } as unknown as ClassroomSeat;
-const input = { username: 'Ms T', authUserId: 'teacher-1', guestTokenHash: undefined, verifiedUserId: 'teacher-1', wantsPracticeSeat: false, hostSeat: false };
+const input = { username: 'Ms T', authUserId: 'teacher-1', guestTokenHash: undefined, verifiedUserId: 'teacher-1', wantsPracticeSeat: false, hostSeat: false, now: Date.UTC(2027, 0, 3) };
 
 describe('joining another room while hosting a live classroom game', () => {
   beforeEach(() => {

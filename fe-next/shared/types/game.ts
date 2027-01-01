@@ -103,6 +103,7 @@ export interface GameUser extends BaseUser, SeatPresence {
   socketId: string;
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
   playerId?: string | null;
   disconnected?: boolean;
   disconnectedAt?: number;
@@ -118,6 +119,7 @@ export interface Spectator {
   avatar: Avatar | null;
   authUserId: string | null;
   guestTokenHash: string | null;
+  seatKeyHash?: string | null;
   joinedAt: number;
 }
 

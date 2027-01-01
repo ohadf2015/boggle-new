@@ -21,7 +21,7 @@ const join = (seat: { authUserId?: string } = {}, gate: object = { game: null },
   { users: { 'Taco Talent': { guestTokenHash: 'mine', ...seat } }, hostSocketId: 'someone', ...room } as unknown as GameState,
   'ROOM01',
   { refused: false, ...gate } as unknown as ClassroomSeat,
-  { username: 'Ann', authUserId: 'ann-1', guestTokenHash: 'mine', verifiedUserId: 'ann-1', wantsPracticeSeat: false, hostSeat: false },
+  { username: 'Ann', authUserId: 'ann-1', guestTokenHash: 'mine', verifiedUserId: 'ann-1', wantsPracticeSeat: false, hostSeat: false, now: Date.UTC(2027, 0, 3) },
 );
 
 describe('an account that holds the token of a guest seat', () => {

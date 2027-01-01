@@ -145,6 +145,7 @@ function roomGame(overrides: Record<string, unknown> = {}) {
 
 import { resolveAvatarConfig } from '../../../shared/utils/resolveAvatarConfig';
 import { emitError } from '../../utils/errorHandler';
+import { hashSeatKey } from '../../modules/seatKey';
 import { lockSeatsOf } from '../../modules/classroomLobbyLock';
 import { addSpectatorToGame } from '../../modules/gameStateManager';
 
@@ -222,11 +223,11 @@ describe('PlayerJoinHandler — classroom room lock', () => {
     expect(mockAddUserToGame).toHaveBeenCalled();
   });
 
-  it('GIVEN a guest seated at lock time was dropped after the grace WHEN they rejoin with the same token THEN they get in', async () => {
+  it('GIVEN a guest seated at lock time was dropped after the grace WHEN they rejoin with the same key THEN they get in', async () => {
     mockGetGame.mockReturnValue(roomGame());
-    mockCheckSeat.mockResolvedValue({ game: { teacherId: 'teacher-1', settings: { lobbyLocked: true, lobbyLockedSeats: lockSeatsOf([{ guestTokenHash: 'hash-1' }]) } }, refused: false });
+    mockCheckSeat.mockResolvedValue({ game: { teacherId: 'teacher-1', settings: { lobbyLocked: true, lobbyLockedSeats: lockSeatsOf([{ guestTokenHash: 'hash-1', seatKeyHash: hashSeatKey('key-1') }]) } }, refused: false });
     const { join } = captureJoinHandler();
-    await join({ gameCode: 'ABC123', username: 'Sam', guestTokenHash: 'hash-1' });
+    await join({ gameCode: 'ABC123', username: 'Sam', guestTokenHash: 'hash-1', seatKey: 'key-1' });
     expect(lockedError()).toBeUndefined();
     expect(mockAddUserToGame).toHaveBeenCalled();
   });

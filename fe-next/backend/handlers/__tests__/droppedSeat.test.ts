@@ -36,13 +36,16 @@ import { restoreLiveRoomFromDb } from '../../modules/classroomLiveRoomPersistenc
 import { renamePlayerInGame } from '../../modules/playerRename';
 import { startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
 import { setupCleanupTimers, clearCleanupTimers } from '../../../server/socketSetup';
+import { hashSeatKey } from '../../modules/seatKey';
 import { createServer, openTab, type Proof } from './helpers/waitingRoom';
 
 const ROOM = 'DROP01';
 const MIN = 60_000;
 const hashOf = (guest: string) => createHash('sha256').update(guest).digest('hex');
-const hostProof = { guestTokenHash: hashOf('host') };
-const guestProof: Proof = { guestTokenHash: hashOf('guest') };
+const proofOf = (guest: string) => ({ guestTokenHash: hashOf(guest), seatKey: hashOf(`key of ${guest}`) });
+const heldBy = (guest: string) => ({ guestTokenHash: hashOf(guest), seatKeyHash: hashSeatKey(proofOf(guest).seatKey) });
+const hostProof = proofOf('host');
+const guestProof: Proof = proofOf('guest');
 let clock = Date.UTC(2027, 1, 1);
 
 describe('a dropped connection', () => {
@@ -61,8 +64,8 @@ describe('a dropped connection', () => {
     vi.setSystemTime((clock += 24 * 60 * MIN));
     server = createServer();
     gsm.createGame(ROOM, { hostSocketId: 'host', hostUsername: 'Host', roomName: 'r', language: 'en', allowLateJoin: true } as never);
-    gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...hostProof });
-    gsm.addUserToGame(ROOM, 'Guest', 'guest', { guestTokenHash: hashOf('guest') });
+    gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...heldBy('host') });
+    gsm.addUserToGame(ROOM, 'Guest', 'guest', heldBy('guest'));
     host = open('host');
     guest = open('guest');
     for (const id of ['host', 'guest']) await server.sockets.get(id)!.join(`game:${ROOM}`);
@@ -134,7 +137,7 @@ describe('a dropped connection', () => {
   });
 
   describe('a full room', () => {
-    const fill = async () => { await open('ann').join(ROOM, 'Ann', { guestTokenHash: hashOf('ann') }); };
+    const fill = async () => { await open('ann').join(ROOM, 'Ann', proofOf('ann')); };
     const pocket = async () => {
       guest.hide();
       await vi.advanceTimersByTimeAsync(5_000);
@@ -215,7 +218,7 @@ describe('a dropped connection', () => {
     it.each([['in the waiting room', false], ['in a running round', true]])('leaves their seats and scores %s, and the role passes to one of them', async (_, playing) => {
       if (playing) startRound();
       room()!.playerScores.Guest = 42;
-      await open('third').join(ROOM, 'Third', { guestTokenHash: hashOf('third') });
+      await open('third').join(ROOM, 'Third', proofOf('third'));
       guest.drop('transport close');
       tabs.at(-1)!.drop('transport close');
       host.send('leaveRoom', { gameCode: ROOM });
@@ -228,11 +231,11 @@ describe('a dropped connection', () => {
 
     it('the role goes on to whoever does come back', async () => {
       const third = open('third');
-      await third.join(ROOM, 'Third', { guestTokenHash: hashOf('third') });
+      await third.join(ROOM, 'Third', proofOf('third'));
       guest.drop('transport close');
       third.drop('transport close');
       host.send('leaveRoom', { gameCode: ROOM });
-      await open('third-2').join(ROOM, 'Third', { guestTokenHash: hashOf('third') });
+      await open('third-2').join(ROOM, 'Third', proofOf('third'));
       await wait(6);
       expect(room()).toMatchObject({ hostUsername: 'Third', hostSocketId: 'third-2' });
     });
@@ -283,8 +286,8 @@ describe('a dropped connection', () => {
     });
 
     it.each(['waiting', 'in-progress'])('having inherited the role, gives it back to the old host who is away (%s)', async (state) => {
-      Object.assign(room()!.users.Host, { guestTokenHash: null, authUserId: null });
-      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...hostProof });
+      Object.assign(room()!.users.Host, { guestTokenHash: null, seatKeyHash: null, authUserId: null });
+      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...heldBy('host') });
       gsm.addUserToGame(ROOM, 'Guest', 'guest', { authUserId: account });
       host.drop('transport close');
       expect(room()!.hostUsername).toBe('Guest');
@@ -328,14 +331,14 @@ describe('a dropped connection', () => {
   describe('whose seat it is', () => {
     const strangers: Array<[string, Proof]> = [
       ['another account', { account: 'account-x' }],
-      ['another guest', { guestTokenHash: hashOf('x') }],
+      ['another guest', proofOf('x')],
       ['a guest without the token', {}],
     ];
-    const owners: Array<[string, Proof]> = [['a guest', { guestTokenHash: hashOf('owner') }], ['an account', { account: 'account-1' }]];
+    const owners: Array<[string, Proof]> = [['a guest', proofOf('owner')], ['an account', { account: 'account-1' }]];
     const seats = ['Host', 'Guest'] as const;
     const cases = strangers.flatMap(([who, proof]) => owners.flatMap(([owner, own]) => seats.map((seat) => ({ who, proof, owner, own, seat }))));
     const giveTo = (seat: string, own: Proof) =>
-      Object.assign(room()!.users[seat], { guestTokenHash: own.guestTokenHash ?? null, authUserId: own.account ?? null });
+      Object.assign(room()!.users[seat], { guestTokenHash: own.guestTokenHash ?? null, seatKeyHash: hashSeatKey(own.seatKey), authUserId: own.account ?? null });
 
     it.each(cases)('$who does not get the $seat seat of $owner, connected or gone', async ({ proof, own, seat }) => {
       Object.assign(room()!, { isRanked: false });
@@ -374,13 +377,13 @@ describe('a dropped connection', () => {
       const old = seat === 'Host' ? host : guest;
       gsm.updateUserSocketId(ROOM, seat, 'new');
       if (seat === 'Host') gsm.updateHostSocketId(ROOM, 'new');
-      giveTo(seat, { guestTokenHash: hashOf('after') });
+      giveTo(seat, proofOf('after'));
       open('new').drop('transport close');
       Object.assign(room()!, { isRanked: false });
       old.show();
       old.send('leaveRoom', { gameCode: ROOM, username: seat });
       old.send('disconnect', 'transport close');
-      await open('old-2').join(ROOM, seat, { guestTokenHash: hashOf('before') });
+      await open('old-2').join(ROOM, seat, proofOf('before'));
       expect(room()!.users[seat]).toMatchObject({ socketId: 'new', disconnected: true });
       expect(room()).toMatchObject({ hostUsername: 'Host', hostSocketId: seat === 'Host' ? 'new' : 'host' });
     });
@@ -421,7 +424,7 @@ describe('a dropped connection', () => {
     });
 
     it('a seat without proof is not given to its name while its connection is alive', async () => {
-      room()!.users.Guest.guestTokenHash = null;
+      Object.assign(room()!.users.Guest, { guestTokenHash: null, seatKeyHash: null });
       const other = open('x');
       await other.join(ROOM, 'Guest');
       expect(other.got('joined')[0].username).not.toBe('Guest');
@@ -429,14 +432,14 @@ describe('a dropped connection', () => {
     });
 
     it('a seat without proof goes back to its name once the connection is gone', async () => {
-      room()!.users.Guest.guestTokenHash = null;
+      Object.assign(room()!.users.Guest, { guestTokenHash: null, seatKeyHash: null });
       guest.drop('transport close');
       await open('guest-2').join(ROOM, 'Guest');
       expect(room()!.users.Guest.socketId).toBe('guest-2');
     });
 
     it('a host seat without proof is never given to its name', async () => {
-      room()!.users.Host.guestTokenHash = null;
+      Object.assign(room()!.users.Host, { guestTokenHash: null, seatKeyHash: null });
       room()!.isRanked = true;
       host.drop('transport close');
       room()!.isRanked = false;
@@ -453,7 +456,7 @@ describe('a dropped connection', () => {
       if (playing) startRound();
       room()!.playerScores.Bot = 42;
       const person = open('x');
-      await person.join(ROOM, 'Bot', { guestTokenHash: hashOf('x') });
+      await person.join(ROOM, 'Bot', proofOf('x'));
       expect(person.got('joined')[0].username).toBe('Bot 2');
       expect(room()!.users.Bot).toMatchObject({ isBot: true, socketId: 'bot-1' });
       expect(room()!.playerScores).toMatchObject({ Bot: 42, 'Bot 2': 0 });
@@ -463,7 +466,7 @@ describe('a dropped connection', () => {
       room()!.isClassroom = true;
       gsm.addUserToGame(ROOM, 'Bot', 'bot-1');
       Object.assign(room()!.users.Bot, { isBot: true });
-      await expect(open('x').join(ROOM, 'Bot', { guestTokenHash: hashOf('x') })).rejects.toThrow('PLAYER_USERNAME_TAKEN');
+      await expect(open('x').join(ROOM, 'Bot', proofOf('x'))).rejects.toThrow('PLAYER_USERNAME_TAKEN');
     });
 
     it('someone watching under a name that was taken since does not get that seat', async () => {
@@ -474,13 +477,13 @@ describe('a dropped connection', () => {
 
     it('a guest who reloads the page sends the token and gets the seat', async () => {
       guest.drop('transport close');
-      await open('guest-2').join(ROOM, 'Guest', { guestTokenHash: hashOf('guest') });
+      await open('guest-2').join(ROOM, 'Guest', proofOf('guest'));
       expect(room()!.users.Guest).toMatchObject({ socketId: 'guest-2', disconnected: false });
     });
 
     it('a guest who has just signed in keeps the seat, which is then the account\'s', async () => {
       guest.drop('transport close');
-      await open('guest-2').join(ROOM, 'Guest', { account: 'account-1', guestTokenHash: hashOf('guest') });
+      await open('guest-2').join(ROOM, 'Guest', { account: 'account-1', ...guestProof });
       expect(room()!.users.Guest).toMatchObject({ socketId: 'guest-2', authUserId: 'account-1' });
     });
 
@@ -636,7 +639,7 @@ describe('a dropped connection', () => {
 
     it('a class keeps the students who come back and frees the rest after ten minutes', async () => {
       room()!.isClassroom = true;
-      gsm.addUserToGame(ROOM, 'Pupil', 'pupil', { guestTokenHash: hashOf('pupil') });
+      gsm.addUserToGame(ROOM, 'Pupil', 'pupil', heldBy('pupil'));
       await crash();
       gsm.updateUserSocketId(ROOM, 'Host', 'host-2');
       gsm.updateHostSocketId(ROOM, 'host-2');
@@ -665,7 +668,10 @@ describe('a dropped connection', () => {
 
     describe('seats stored by the previous release, whose pages rejoin with a bare name', () => {
       const savedByOldServer = (host: Proof = hostProof) => crash(() => {
-        for (const u of Object.values(room()!.users)) delete u.joinedAt;
+        for (const u of Object.values(room()!.users)) {
+          delete u.joinedAt;
+          delete u.seatKeyHash;
+        }
         room()!.users.Host.guestTokenHash = host.guestTokenHash ?? null;
         room()!.users.Host.authUserId = host.account ?? null;
       });
@@ -681,7 +687,7 @@ describe('a dropped connection', () => {
       });
 
       it.each<[string, Proof, Proof]>([
-        ['another guest\'s token', hostProof, { guestTokenHash: hashOf('x') }],
+        ['another guest\'s token', hostProof, proofOf('x')],
         ['no sign-in for an account\'s seat', { account: 'account-1' }, {}],
       ])('but not with %s', async (_, own, proof) => {
         await savedByOldServer(own);
@@ -753,7 +759,7 @@ describe('a dropped connection', () => {
         db.classRoom = { room_code: 'CLASS1', teacher_id: 'teacher', host_identity: { userId: 'teacher', username: 'Teacher' }, roster: [{ userId: 's1', username: 'Pupil' }] };
         expect(await restoreLiveRoomFromDb('CLASS1')).toBe(true);
         db.classRoom = null;
-        await open('late').join('CLASS1', 'Late', { guestTokenHash: hashOf('late') });
+        await open('late').join('CLASS1', 'Late', proofOf('late'));
         expect(Object.keys(gsm.getGame('CLASS1')!.users)).toEqual(['Teacher', 'Pupil', 'Late']);
         expect(unmarked('CLASS1')).toEqual([]);
 

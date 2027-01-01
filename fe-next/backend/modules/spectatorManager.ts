@@ -20,6 +20,7 @@ export interface SpectatorOptions {
   avatar?: Avatar | null;
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
   guestSessionId?: string | null;
 }
 
@@ -43,6 +44,7 @@ export function addSpectatorToGame(
     avatar: options.avatar || null,
     authUserId: options.authUserId || null,
     guestTokenHash: options.guestTokenHash || null,
+    seatKeyHash: options.seatKeyHash || null,
     joinedAt: Date.now()
   };
 
@@ -114,6 +116,7 @@ export function upgradeSpectatorToPlayer(
     isHost: false,
     authUserId: spectatorData.authUserId,
     guestTokenHash: spectatorData.guestTokenHash,
+    seatKeyHash: spectatorData.seatKeyHash,
     username,
     ...newSeatPresence(),
   } as GameUser;

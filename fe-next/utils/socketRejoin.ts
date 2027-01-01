@@ -24,6 +24,7 @@
  * (where the normal join flow runs again anyway).
  */
 
+import { getSeatKey } from '@/utils/seatKey';
 import { getJsonFromStorage, removeFromStorage, saveJsonToStorage } from '@/utils/storageHelpers';
 
 export interface RejoinIntent {
@@ -41,11 +42,11 @@ export interface RejoinIntent {
   tapped?: true;
 }
 
-type RejoinJoin = RejoinIntent & { authToken?: string };
+type RejoinJoin = RejoinIntent & { authToken?: string; seatKey?: string };
 
 let currentIntent: RejoinIntent | null = null;
 
-// Proves whose seat it is. Signing in clears the device's own guest id, so the room's token is kept here.
+// Proves whose seat it is for a seat from before seats had keys (see utils/seatKey). Signing in clears the device's own guest id, so the room's token is kept here.
 const SEAT_TOKEN_KEY = 'lexiclash_seat_token';
 
 /** The guest token this device joined `gameCode` with; it outlives a page reload. */
@@ -81,6 +82,12 @@ export function getRejoinIntent(): RejoinIntent | null {
   return currentIntent;
 }
 
+/** Added only on the way out, so neither secret travels with the intent into a log or an error report. */
+function withProof(intent: RejoinIntent, authToken: string | undefined): RejoinJoin {
+  const seatKey = getSeatKey(intent.gameCode);
+  return { ...intent, ...(authToken && { authToken }), ...(seatKey && { seatKey }) };
+}
+
 /**
  * Decide what (if anything) to re-emit as `join` when a socket fires `connect`.
  *
@@ -93,7 +100,7 @@ export function planReconnectRejoin(opts: {
   intent: RejoinIntent | null;
 }): RejoinJoin | null {
   if (!opts.isReconnect || !opts.intent) return null;
-  return handshake ? { ...opts.intent, authToken: handshake.token } : opts.intent;
+  return withProof(opts.intent, handshake?.token);
 }
 
 const NOT_SEATED_REJOIN_THROTTLE_MS = 5000;
@@ -109,5 +116,5 @@ export function planNotSeatedRejoin(opts: {
   if (opts.now - opts.lastAttemptAt < NOT_SEATED_REJOIN_THROTTLE_MS) return null;
   // The connection may be older than the seat, and then belong to someone else.
   const same = handshake && handshake.userId === opts.intent.authUserId;
-  return same ? { ...opts.intent, authToken: handshake!.token } : opts.intent;
+  return withProof(opts.intent, same ? handshake!.token : undefined);
 }
