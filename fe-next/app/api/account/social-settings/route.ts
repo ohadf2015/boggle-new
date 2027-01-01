@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import {
   computeSocialTier,
   resolveSocialCapabilities,
@@ -76,7 +77,10 @@ export async function POST(request: Request) {
     const override = parsed.data.override as Partial<SocialCapabilities>;
     const nowIso = new Date().toISOString();
 
-    const { error } = await supabase
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ error: 'Failed to save settings' }, { status: 500 });
+
+    const { error } = await admin
       .from('profiles')
       .update({ social_features_override: override, updated_at: nowIso })
       .eq('id', user.id);

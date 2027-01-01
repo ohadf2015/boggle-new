@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import {
   computeSocialTier,
   resolveSocialCapabilities,
@@ -42,7 +43,25 @@ export async function POST(request: Request) {
     const { birthYear } = parsed.data;
     const nowIso = new Date().toISOString();
 
-    const { error } = await supabase
+    const tier = computeSocialTier(birthYear, currentYear);
+
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ error: 'Failed to save age' }, { status: 500 });
+
+    const { data: stored, error: readError } = await admin
+      .from('profiles')
+      .select('birth_year')
+      .eq('id', user.id)
+      .single();
+    if (readError) {
+      console.error('Failed to read profiles.birth_year:', readError);
+      return NextResponse.json({ error: 'Failed to save age' }, { status: 500 });
+    }
+    if (computeSocialTier(stored?.birth_year ?? null, currentYear) === 'child' && tier !== 'child') {
+      return NextResponse.json({ error: 'Age can only be changed by support' }, { status: 403 });
+    }
+
+    const { error } = await admin
       .from('profiles')
       .update({ birth_year: birthYear, age_verified_at: nowIso, updated_at: nowIso })
       .eq('id', user.id);
@@ -52,7 +71,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Failed to save age' }, { status: 500 });
     }
 
-    const tier = computeSocialTier(birthYear, currentYear);
     const capabilities: SocialCapabilities = resolveSocialCapabilities(tier);
 
     return NextResponse.json({ success: true, tier, capabilities });

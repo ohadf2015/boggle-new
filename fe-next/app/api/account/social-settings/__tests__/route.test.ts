@@ -19,6 +19,9 @@ vi.mock('@/utils/supabase/server', () => ({
     from: (...args) => mockFrom(...args),
   }),
 }));
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({ from: (...args) => mockFrom(...args) }),
+}));
 
 import { POST } from '../route';
 

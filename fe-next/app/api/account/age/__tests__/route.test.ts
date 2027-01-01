@@ -12,11 +12,13 @@ const mockUpdateEq = vi.fn();
 const mockUpdate = vi.fn();
 const mockFrom = vi.fn();
 
+const mockStored = vi.fn();
+
 vi.mock('@/utils/supabase/server', () => ({
-  createClient: vi.fn().mockResolvedValue({
-    auth: { getUser: () => mockGetUser() },
-    from: (...args) => mockFrom(...args),
-  }),
+  createClient: vi.fn().mockResolvedValue({ auth: { getUser: () => mockGetUser() } }),
+}));
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({ from: (...args) => mockFrom(...args) }),
 }));
 
 import { POST } from '../route';
@@ -32,7 +34,11 @@ beforeEach(() => {
   mockGetUser.mockResolvedValue({ data: { user: { id: 'uid-1' } }, error: null });
   mockUpdateEq.mockResolvedValue({ error: null });
   mockUpdate.mockImplementation(() => ({ eq: (...a) => mockUpdateEq(...a) }));
-  mockFrom.mockImplementation(() => ({ update: (...a) => mockUpdate(...a) }));
+  mockStored.mockResolvedValue({ data: { birth_year: null }, error: null });
+  mockFrom.mockImplementation(() => ({
+    update: (...a) => mockUpdate(...a),
+    select: () => ({ eq: () => ({ single: () => mockStored() }) }),
+  }));
 });
 
 describe('POST /api/account/age', () => {
@@ -70,6 +76,23 @@ describe('POST /api/account/age', () => {
     expect(res.data.tier).toBe('child');
     expect(res.data.capabilities.publicRoomChat).toBe(false);
     expect(res.data.capabilities.friendMessaging).toBe(false);
+  });
+
+  it.each([['adult', NOW_YEAR - 30], ['implausible', 1900]])('a stored child year cannot become an %s one', async (_name, birthYear) => {
+    mockStored.mockResolvedValue({ data: { birth_year: NOW_YEAR - 9 }, error: null });
+    expect((await POST(makeRequest({ birthYear }))).status).toBe(403);
+    expect(mockUpdate).not.toHaveBeenCalled();
+  });
+
+  it('a stored child year can still be corrected to another child year', async () => {
+    mockStored.mockResolvedValue({ data: { birth_year: NOW_YEAR - 9 }, error: null });
+    expect((await POST(makeRequest({ birthYear: NOW_YEAR - 10 }))).status).toBe(200);
+  });
+
+  it('writes nothing when the stored year cannot be read', async () => {
+    mockStored.mockResolvedValue({ data: null, error: { message: 'db down' } });
+    expect((await POST(makeRequest({ birthYear: NOW_YEAR - 30 }))).status).toBe(500);
+    expect(mockUpdate).not.toHaveBeenCalled();
   });
 
   it('returns 500 when the DB update fails', async () => {
