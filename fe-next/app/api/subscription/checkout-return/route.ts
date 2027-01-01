@@ -16,6 +16,7 @@ import logger from '@/utils/logger';
 
 const RETURN_RECORD_TIMEOUT_MS = 1500;
 const GRANT_TIMEOUT_MS = 2000;
+const CONFIRMED_RECHECK_MS = 2000;
 const TEST_FLAG_LOOKUP_TIMEOUT_MS = 800;
 const LOCALE_RE = /^[a-z]{2}(-[A-Za-z]{2})?$/;
 
@@ -64,7 +65,13 @@ async function polarCheckoutLookup(checkoutId: string | null): Promise<{
 }> {
   if (!checkoutId) return { status: 'no_checkout_id', checkoutId: null, checkout: null };
   try {
-    const checkout = await getPolarClient().getCheckout(checkoutId);
+    const polar = getPolarClient();
+    let checkout = await polar.getCheckout(checkoutId);
+    if (checkout?.status === 'confirmed') {
+      // The payment is still settling: look once more so a paid teacher is unlocked on this return.
+      await new Promise((resolve) => setTimeout(resolve, CONFIRMED_RECHECK_MS));
+      checkout = (await polar.getCheckout(checkoutId)) ?? checkout;
+    }
     const status = typeof checkout?.status === 'string' && checkout.status ? checkout.status : 'unknown';
     return { status, checkoutId, checkout };
   } catch {

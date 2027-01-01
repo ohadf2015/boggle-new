@@ -404,10 +404,10 @@ describe('polar webhook', () => {
       }))
     })
 
-    it('does not grant on checkout.updated while the session is still open', async () => {
+    it.each(['open', 'confirmed'])('does not grant on checkout.updated while the session is %s', async (status) => {
       const res = await POST(polarEvent('checkout.updated', {
         id: 'chk_3',
-        status: 'open',
+        status,
         product_id: PRO_PRODUCT_ID,
         metadata: { user_id: 'u1' },
       }))
