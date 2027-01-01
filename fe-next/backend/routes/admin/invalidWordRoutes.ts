@@ -27,6 +27,7 @@ router.get('/', async (req: AdminRequest, res: Response): Promise<void> => {
     const offset = parseInt(req.query.offset as string) || 0;
     // status filter: 'all' | 'verified' | 'needs_review' | 'pending' | 'rejected_type' | 'not_found'
     const status = (req.query.status as string) || 'all';
+    if (!/^[a-z_]+$/.test(status)) { res.status(400).json({ error: 'Invalid status' }); return; }
 
     let query = supabase
       .from('invalid_word_submissions')

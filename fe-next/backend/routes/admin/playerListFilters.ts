@@ -17,6 +17,8 @@ interface FilterableQuery {
   or: (expr: string) => FilterableQuery;
 }
 
+import { orContains } from '../../../shared/utils/postgrestFilter';
+
 export interface PlayerListFilters {
   search?: string | null;
   country?: string | null;
@@ -28,11 +30,6 @@ export interface PlayerListFilters {
   daysSinceActive?: number | null;
 }
 
-function escapeLikePattern(input: string): string {
-  // Backslash-escape Postgres LIKE wildcards so user input can't hijack the pattern.
-  return input.replace(/[\\%_]/g, '\\$&');
-}
-
 export function applyPlayerListFilters<Q extends FilterableQuery>(
   query: Q,
   filters: PlayerListFilters,
@@ -40,8 +37,8 @@ export function applyPlayerListFilters<Q extends FilterableQuery>(
   let q = query;
 
   if (filters.search) {
-    const safe = escapeLikePattern(filters.search);
-    q = q.or(`username.ilike.%${safe}%,display_name.ilike.%${safe}%`) as Q;
+    const pattern = orContains(filters.search);
+    q = q.or(`username.ilike.${pattern},display_name.ilike.${pattern}`) as Q;
   }
 
   if (filters.country) {
