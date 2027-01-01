@@ -16,6 +16,7 @@
  * pattern app/api/stats/record-game/route.ts runs for a casual game.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { claimOnce } from '@/lib/server/claimOnce';
 import { captureApiError } from '@/utils/sentry';
 import { calculateGameXp, checkLevelUp, getTitleForLevel } from '@/backend/modules/xpManager';
 import { levelChangeFromRow } from '@/backend/modules/xpGrant';
@@ -58,6 +59,8 @@ export interface EcosystemInput {
   level: number;
   /** Boss node cleared for the first time — the world is done. */
   worldCleared: boolean;
+  /** Names the won node: its coins are paid once, however many attempts at it are won. */
+  coinKey: string;
   elapsedMs: number;
 }
 
@@ -214,6 +217,7 @@ export async function creditEcosystem(input: EcosystemInput): Promise<EcosystemR
   await isolate('coins', undefined, async () => {
     const amount = (COINS_FOR[nodeKind] ?? 0) + (input.worldCleared ? COINS_WORLD_CLEAR : 0);
     if (amount <= 0) return;
+    if ((await claimOnce(`adv-coins:${userId}:${input.coinKey}`)) === 'taken') return;
     const reason = input.worldCleared ? 'adventure_world' : nodeKind === 'boss' ? 'adventure_boss' : 'adventure_elite';
     const res = await awardCoinsServer(userId, amount, reason, { world, node: nodeKind });
     if (res?.success) out.coinsGained = amount;

@@ -189,10 +189,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Update new user's profile with referrer
-    const { error: updateError } = await admin
+    const { data: linked, error: updateError } = await admin
       .from('profiles')
       .update({ referred_by: referrer.id })
-      .eq('id', user.id);
+      .eq('id', user.id)
+      .is('referred_by', null)
+      .select('id');
 
     if (updateError) {
       console.error('Error updating referred_by:', updateError);
@@ -202,6 +204,10 @@ export async function POST(request: NextRequest) {
         statusCode: 500,
       });
       return NextResponse.json({ error: 'Failed to track referral' }, { status: 500 });
+    }
+    // Another request linked this player a moment ago, and that one pays.
+    if (!linked?.length) {
+      return NextResponse.json({ error: 'User already referred' }, { status: 400 });
     }
 
     // Create referral tracking record

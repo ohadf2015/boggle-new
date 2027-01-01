@@ -78,6 +78,17 @@ vi.mock('@/lib/email', () => ({
   EMAIL_COLORS: {},
 }));
 
+const claims = vi.hoisted(() => ({ kept: new Map<string, string>(), up: false }));
+vi.mock('@/backend/redis/connection', () => ({
+  getSharedRedisClient: () => (claims.up ? {
+    set: async (key: string) => (claims.kept.has(key) ? null : (claims.kept.set(key, '1'), 'OK')),
+    del: async (key: string) => (claims.kept.delete(key) ? 1 : 0),
+    get: async () => null,
+    incrby: async (_key: string, by: number) => by,
+    expire: async () => 1,
+  } : null),
+}));
+
 const mockGetAuthedUser = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/auth/getAuthedUser', () => ({ getAuthedUser: mockGetAuthedUser }));
 
@@ -234,6 +245,17 @@ describe('POST /api/feedback', () => {
     const inserted = mockInsert.mock.calls[0][0];
     expect(inserted.reward_granted).toBe(true);
     expect(mockRpc).toHaveBeenCalledWith('increment_player_xp', expect.any(Object));
+  });
+
+  it('rewards one of several reports sent at the same moment', async () => {
+    claims.up = true;
+    mockSingle.mockResolvedValue({ data: { username: 'fay' }, error: null });
+    mockGte.mockResolvedValue({ count: 0, error: null });
+    const answers = await Promise.all(Array.from({ length: 5 }, () => POST(makeRequest(validBody)).then((r) => r.json())));
+    claims.up = false;
+    expect(answers.every((a) => a.success)).toBe(true);
+    expect(answers.filter((a) => a.rewarded)).toHaveLength(1);
+    expect(mockRpc.mock.calls.filter((c) => c[0] === 'increment_player_xp')).toHaveLength(1);
   });
 
   it('given the reward XP crosses a level, when reported, then the response carries levelUp', async () => {

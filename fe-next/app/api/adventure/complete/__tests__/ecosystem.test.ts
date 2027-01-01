@@ -39,6 +39,17 @@ vi.mock('@/backend/modules/pushNotificationTriggers', () => ({ notifyLevelUp: (.
 const mockCheckLifetime = vi.fn(() => []);
 vi.mock('@/backend/modules/achievementManager', () => ({ checkLifetimeAchievements: (...a: unknown[]) => mockCheckLifetime(...a) }));
 
+const claims = vi.hoisted(() => ({ kept: new Map<string, string>(), up: false }));
+vi.mock('@/backend/redis/connection', () => ({
+  getSharedRedisClient: () => (claims.up ? {
+    set: async (key: string) => (claims.kept.has(key) ? null : (claims.kept.set(key, '1'), 'OK')),
+    del: async (key: string) => (claims.kept.delete(key) ? 1 : 0),
+    get: async () => null,
+    incrby: async (_key: string, by: number) => by,
+    expire: async () => 1,
+  } : null),
+}));
+
 import { POST } from '../route';
 import { signAttempt } from '@/lib/adventure/play/attemptToken';
 import { freshRun, enterNode } from '@/lib/adventure/play/runToken';
@@ -198,6 +209,18 @@ describe('ecosystem crediting', () => {
     expect(second.data.coinsGained).toBe(0);
     expect(rpcCalls.filter((c) => c.fn === 'increment_player_xp')).toHaveLength(xpCallsAfterFirst);
     expect(updates.filter((u) => u.table === 'profiles' && 'total_games' in u.row)).toHaveLength(profileUpdatesAfterFirst);
+  });
+
+  it('Given one elite node won in several attempts at once, When completed, Then its coins are paid once', async () => {
+    claims.up = true;
+    const { db } = makeDb();
+    mockCreateAdminClient.mockReturnValue(db);
+    const wins = await Promise.all([200, 201, 202].map((n) =>
+      POST(makeRequest({ token: token({ t: T(n), node: ELITE }), words: ['cats', 'catser'], hpLeft: 4 }))));
+    claims.up = false;
+    expect(wins.every((r) => r.data.won)).toBe(true);
+    expect(wins.filter((r) => r.data.coinsGained > 0)).toHaveLength(1);
+    expect(wins.every((r) => r.data.xpGained > 0)).toBe(true);
   });
 
   it('Given the completion row, When written, Then it carries the ATTEMPT time as the idempotency stamp', async () => {

@@ -146,13 +146,16 @@ export async function POST(request: NextRequest) {
       updateData.referred_first_game_played = true;
       updateData.referred_games_played = 1;
     } else {
-      updateData.referred_games_played = profile.total_games;
+      // Never below the milestone itself, or the same one could be reached again.
+      updateData.referred_games_played = Math.max(profile.total_games ?? 0, milestone === 'five_games_played' ? 5 : 10);
     }
 
-    const { error: updateError } = await admin
-      .from('referrals')
-      .update(updateData)
-      .eq('id', referral.id);
+    // The write that reaches the milestone claims it, and only that request pays.
+    const write = admin.from('referrals').update(updateData).eq('id', referral.id);
+    const { data: reached, error: updateError } = await (milestone === 'first_game_played'
+      ? write.not('referred_first_game_played', 'is', true)
+      : write.lt('referred_games_played', milestone === 'five_games_played' ? 5 : 10)
+    ).select('id');
 
     if (updateError) {
       console.error('Error updating referral milestone:', updateError);
@@ -161,6 +164,10 @@ export async function POST(request: NextRequest) {
         userId: user.id,
         statusCode: 500,
       });
+      return NextResponse.json({ error: 'Failed to record milestone' }, { status: 500 });
+    }
+    if (!reached?.length) {
+      return NextResponse.json({ success: true, message: 'Milestone already granted' });
     }
 
     // Grant reward XP to referrer
