@@ -13,6 +13,9 @@ import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
+import { ADVENTURE_ACHIEVEMENTS } from '@/utils/adventureAchievementUtils';
+
+const KNOWN_IDS = new Set(Object.keys(ADVENTURE_ACHIEVEMENTS));
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -100,7 +103,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const counts = (body as { counts: Record<string, number> }).counts;
+  const counts = Object.fromEntries(
+    Object.entries((body as { counts: Record<string, unknown> }).counts).filter(
+      ([id, n]) => KNOWN_IDS.has(id) && Number.isSafeInteger(n) && (n as number) >= 0,
+    ),
+  );
 
   // player_progression INSERT/UPDATE are service_role-only (RLS): the user client got 42501 on every save.
   const admin = createAdminClient();

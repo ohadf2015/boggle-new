@@ -124,7 +124,7 @@ describe('POST /api/adventure/achievements', () => {
     mockFrom.mockReturnValue({ upsert: vi.fn().mockResolvedValue({ error: { code: '42501' } }) });
 
     const counts = { BOSS_SLAYER: 2, FIRST_WORD: 1 };
-    const res = await POST(makeRequest({ counts }));
+    const res = await POST(makeRequest({ counts: { ...counts, unknown_id: 1, toString: 1, WORD_STREAK_5: 'x'.repeat(9) } }));
 
     expect(res.status).toBe(200);
     expect(res.data.success).toBe(true);

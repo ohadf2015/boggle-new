@@ -1,3 +1,5 @@
+import { BLAST_COMBO_TYPES } from '@/shared/types/blast';
+
 export interface ComboCodexSupabase {
   from(table: string): {
     select(columns: string): {
@@ -64,7 +66,7 @@ export async function handlePostComboCodex(
     };
   }
 
-  const incoming = body.discoveredCombos as string[];
+  const incoming = BLAST_COMBO_TYPES.filter((c) => (body.discoveredCombos as unknown[]).includes(c));
 
   try {
     const { data: existing } = await supabase
