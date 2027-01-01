@@ -58,6 +58,9 @@ export function quickPlayCoinsFor(scorePct: number): number {
   return Math.min(COINS_CAP, COINS_FLAT + Math.round(scorePct));
 }
 
+/** Postgres: the same round was saved by another request a moment ago. */
+const UNIQUE_VIOLATION = '23505';
+
 export async function processQuickSubmit(
   db: SupabaseLike,
   input: QuickSubmitInput,
@@ -76,11 +79,12 @@ export async function processQuickSubmit(
   const target = round.parScore > 0 ? round.parScore : round.perfectScore;
   const scorePct = Math.min(100, Math.round((score / target) * 100));
 
-  if (!(await roundEarnsReward(db, userId, mode, seed))) {
+  const withoutReward = async (): Promise<QuickSubmitOutcome> => {
     if (challengeId) await acceptChallenge(db, challengeId, userId, score, scorePct);
     const stats = await readStandings(db, userId, mode, scorePct);
     return { scorePct, coins: 0, xp: 0, newTotalXp: null, levelUp: null, luck: null, ...stats };
-  }
+  };
+  if (!(await roundEarnsReward(db, userId, mode, seed))) return withoutReward();
 
   const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
@@ -90,6 +94,7 @@ export async function processQuickSubmit(
     perfect_score: round.perfectScore,
     score_pct: scorePct,
   }).select('id').single();
+  if (insertError?.code === UNIQUE_VIOLATION) return withoutReward();
   if (insertError) throw new Error(`quick_play_results insert failed: ${insertError.message}`);
 
   // Save words to player's collection (best-effort, non-blocking)

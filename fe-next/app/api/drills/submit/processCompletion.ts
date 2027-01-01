@@ -122,30 +122,24 @@ export async function processBrainDrillCompletion(
     return { ok: false, status: 400, error: validation.error };
   }
 
-  if (submissionId) {
-    const fiveMinAgoIso = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-    const { data: existing } = await supabase
-      .from('drill_sessions')
-      .select('id, score, level, duration_seconds, words_found, domain_score_earned, created_at')
-      .eq('user_id', userId)
-      .eq('drill_type', drillType)
-      .gte('created_at', fiveMinAgoIso)
-      .filter('extra_data->>submissionId', 'eq', submissionId)
-      .maybeSingle();
+  // The id the game was saved under wins over the one the request carries: offline sync sends its own.
+  const gameId = extraData?.submissionId ? String(extraData.submissionId) : submissionId;
+  const savedGame = (since: string) => supabase
+    .from('drill_sessions')
+    .select('id, score, level, duration_seconds, words_found, domain_score_earned, created_at')
+    .eq('user_id', userId)
+    .eq('drill_type', drillType)
+    .gte('created_at', since)
+    .filter('extra_data->>submissionId', 'eq', gameId)
+    .maybeSingle();
+  const alreadySent = (data: Record<string, unknown>): DrillProcessResult => ({
+    ok: true,
+    body: { success: true, idempotent: true, data, xpAwarded: 0, levelUp: null, levelPromoted: false },
+  });
 
-    if (existing) {
-      return {
-        ok: true,
-        body: {
-          success: true,
-          idempotent: true,
-          data: existing,
-          xpAwarded: 0,
-          levelUp: null,
-          levelPromoted: false,
-        },
-      };
-    }
+  if (gameId) {
+    const { data: existing } = await savedGame(new Date(Date.now() - 5 * 60 * 1000).toISOString());
+    if (existing) return alreadySent(existing);
   }
 
   // Newest-first recent runs: adaptive-staircase input. Read BEFORE the insert
@@ -185,6 +179,7 @@ export async function processBrainDrillCompletion(
   const storedExtra = checkRequested
     ? { ...extraData, benchmark: checkAccepted, ...(checkAccepted ? {} : { benchmarkRejected: true }) }
     : extraData || null;
+  const storedRow = gameId ? { ...storedExtra, submissionId: gameId } : storedExtra;
 
   const { data: sessionData, error: sessionError } = await supabase
     .from('drill_sessions')
@@ -196,11 +191,16 @@ export async function processBrainDrillCompletion(
       duration_seconds: durationSeconds,
       words_found: wordsFound,
       domain_score_earned: domainScoreEarned || null,
-      extra_data: storedExtra,
+      extra_data: storedRow,
     })
     .select()
     .single();
 
+  // 23505: another request saved the same game a moment ago.
+  if (sessionError?.code === '23505' && gameId) {
+    const { data: existing } = await savedGame(new Date(0).toISOString());
+    return alreadySent(existing ?? {});
+  }
   if (sessionError) {
     console.error('Error saving drill session:', sessionError);
     captureApiError(new Error(sessionError.message), '/api/drills/submit', {

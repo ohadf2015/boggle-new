@@ -166,6 +166,7 @@ describe('PATCH /api/education/practice — Word Craft completion', () => {
             single: vi.fn().mockResolvedValue({ data: existing, error: null }),
           }) }) }),
           update: (updateSpy = vi.fn().mockReturnValue({ eq: vi.fn().mockReturnValue({
+            is: vi.fn().mockReturnThis(),
             select: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: { ...existing, completed_at: 'now' }, error: null }) }),
           }) })),
         };

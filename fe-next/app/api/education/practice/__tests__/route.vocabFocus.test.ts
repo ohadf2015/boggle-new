@@ -166,6 +166,7 @@ describe('PATCH /api/education/practice — vocab_focus completion', () => {
           }),
           update: vi.fn().mockReturnValue({
             eq: vi.fn().mockReturnValue({
+              is: vi.fn().mockReturnThis(),
               select: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: completedSession, error: null }) }),
               then: undefined,
             }),

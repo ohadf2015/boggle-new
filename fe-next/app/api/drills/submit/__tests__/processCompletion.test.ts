@@ -177,6 +177,28 @@ describe('processBrainDrillCompletion', () => {
     expect(supabase.rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
   });
 
+  it('answers like a repeat and pays nothing when the same game was saved a moment ago', async () => {
+    const supabase = makeMockSupabase();
+    supabase.spies.sessionInsert.mockReturnValueOnce({
+      select: () => ({ single: async () => ({ data: null, error: { code: '23505', message: 'duplicate key' } }) }),
+    });
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-uuid-1',
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
+    expect(result).toMatchObject({ ok: true, body: { idempotent: true, xpAwarded: 0 } });
+    expect(supabase.rpc).not.toHaveBeenCalled();
+    expect(supabase.spies.progressInsert).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the request id when the game has none', undefined, 'sub-uuid-1'],
+    ["the game's own id", { submissionId: 'game-1' }, 'game-1'],
+  ])('saves the game under %s', async (_name, extraData, expected) => {
+    const supabase = makeMockSupabase();
+    await processBrainDrillCompletion({ ...validBody, extraData }, 'user-1', 'sub-uuid-1',
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' });
+    expect(supabase.spies.sessionInsert.mock.calls[0][0].extra_data.submissionId).toBe(expected);
+  });
+
   it('upserts daily history with integer scores instead of insert', async () => {
     const supabase = makeMockSupabase();
     const result = await processBrainDrillCompletion(

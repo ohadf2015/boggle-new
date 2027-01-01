@@ -174,6 +174,7 @@ describe('PATCH /api/education/practice: word memory', () => {
       const builder: Record<string, Mock> = {
         select: vi.fn(() => builder),
         eq: vi.fn(() => builder),
+        is: vi.fn().mockReturnThis(),
         update: vi.fn((row: Record<string, unknown>) => {
           isWrite = true;
           writes.push(row);

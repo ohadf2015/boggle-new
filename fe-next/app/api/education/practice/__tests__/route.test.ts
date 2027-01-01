@@ -119,6 +119,7 @@ describe('PATCH /api/education/practice', () => {
     mockFrom = vi.fn(() => ({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       update: vi.fn().mockReturnThis(),
       single: vi.fn(),
     }));
@@ -191,6 +192,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => {
             isWrite = true;
             xpUpdateMock();
@@ -259,6 +261,7 @@ describe('PATCH /api/education/practice', () => {
         const builder = {
           select: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn().mockReturnThis(),
           single: callCount === 1 ? ownershipCheckMock : sessionUpdateMock,
         };
@@ -300,6 +303,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => { isWrite = true; return builder; }),
           single: vi.fn(async () => (isWrite
             ? { data: { id: ids.sessionId, completed_at: '2026-02-14T12:00:00Z' }, error: null }
@@ -419,6 +423,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => {
             isWrite = true;
             xpUpdateMock();

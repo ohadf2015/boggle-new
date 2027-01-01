@@ -219,6 +219,18 @@ describe('processQuickSubmit — one reward per round', () => {
     expect(out.scorePct).toBe(68);
   });
 
+  it('a round another request saved a moment ago pays nothing and answers like a repeat', async () => {
+    const { db, rpc, chain } = makeDb();
+    chain.insert.mockReturnValueOnce({
+      select: () => ({ single: async () => ({ data: null, error: { code: '23505', message: 'duplicate key' } }) }),
+    });
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out).toMatchObject({ coins: 0, xp: 0, luck: null, scorePct: 68, percentileToday: 73 });
+    expect(vi.mocked(awardCoinsServer)).not.toHaveBeenCalled();
+    expect(savePlayerWord).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+  });
+
   it('a result within 20 seconds of the last one pays nothing', async () => {
     const { db, chain } = makeDb('row-1', [{ count: 0, error: null }, { count: 1, error: null }]);
     const out = await processQuickSubmit(db, baseInput);

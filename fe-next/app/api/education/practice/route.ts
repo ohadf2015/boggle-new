@@ -23,6 +23,9 @@ import { grantPracticeRewards } from '@/lib/education/practiceRewards';
 import { nextPracticeStreak, utcDay, type PracticeStreak } from '@/lib/education/practiceStreak';
 import { recordPracticeWordReviews } from '@/lib/education/practiceWordReviews';
 
+/** PostgREST: the write matched no row. */
+const NO_ROWS = 'PGRST116';
+
 /**
  * GET /api/education/practice
  * Get practice sessions or progress
@@ -425,19 +428,20 @@ export async function PATCH(request: NextRequest) {
       Object.assign(updateObj, practiceWordCounts(updateData));
     }
 
-    // PERF: the session write and the two XP RPCs write to three independent
-    // tables and none of them reads another's result, so they travel as ONE
-    // round trip instead of three.
-    // Trade-off, deliberate: if the session write fails while the RPCs succeed,
-    // a client retry re-awards XP (both RPCs are blind increments, not idempotent).
-    // It needs the write to fail on a row whose ownership SELECT succeeded
-    // milliseconds earlier.
-    const sessionWrite = supabase
-      .from('practice_sessions')
-      .update(updateObj)
-      .eq('id', sessionId)
-      .select('*')
-      .single();
+    // The write that turns completed_at from empty to a time claims the finish, and only
+    // that request pays: XP goes out after it, never beside it.
+    const write = supabase.from('practice_sessions').update(updateObj).eq('id', sessionId);
+    const { data: session, error } = await (completed ? write.is('completed_at', null) : write).select('*').single();
+
+    if (completed && error?.code === NO_ROWS) {
+      return NextResponse.json({
+        session: { id: existing.id, student_id: existing.student_id, completed_at: updateObj.completed_at },
+      });
+    }
+    if (error) {
+      logger.error('Error updating session:', error);
+      return NextResponse.json({ error: 'Failed to update session' }, { status: 500 });
+    }
 
     const shouldAwardXp = Boolean(completed) && serverCalculatedXp > 0;
 
@@ -461,18 +465,12 @@ export async function PATCH(request: NextRequest) {
           .catch((err) => logger.error('Word memory update failed:', err))
       : Promise.resolve();
 
-    const [{ data: session, error }, xpResult, profileXp, stamped] = await Promise.all([
-      sessionWrite,
+    const [xpResult, profileXp, stamped] = await Promise.all([
       awardEducationXp,
       incrementProfileXp,
       stampAssignment,
       wordMemory,
     ]);
-
-    if (error) {
-      logger.error('Error updating session:', error);
-      return NextResponse.json({ error: 'Failed to update session' }, { status: 500 });
-    }
 
     if (shouldAwardXp) {
       if (xpResult?.error) {

@@ -5,8 +5,8 @@ import { vi } from 'vitest';
  * A student finishing a practice session is the most frequent write in the
  * education module and the moment they are staring at a spinner on a school
  * Chromebook. Every awaited Supabase hop is a serial network round trip on
- * district Wi-Fi, so the handler has a budget: at most 4 sequential waves, plus a
- * fifth for award and streak writes, which must wait until the XP RPC has committed.
+ * district Wi-Fi, so the handler has a budget: at most 5 sequential waves (the finish is
+ * claimed before XP is paid), plus a sixth for award and streak writes, which must wait until the XP RPC has committed.
  *
  * "Wave" = a group of operations issued before any earlier operation has
  * resolved. Operations inside one wave travel concurrently, so they cost one
@@ -210,16 +210,16 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
     });
   });
 
-  it('completes a session in at most 4 sequential round trips', async () => {
+  it('completes a session in at most 5 sequential round trips', async () => {
     const harness = createHarness();
     (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
 
     await PATCH(completionRequest());
 
-    expect(harness.waves()).toBeLessThanOrEqual(4);
+    expect(harness.waves()).toBeLessThanOrEqual(5);
   });
 
-  it('a completion that grants an award reads before the XP RPC, writes after it, and fits in 5 round trips', async () => {
+  it('a completion that grants an award reads before the XP RPC, writes after it, and fits in 6 round trips', async () => {
     const harness = createHarness();
     adminClient = harness.service;
     (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
@@ -232,7 +232,7 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
     expect(awardWrite.length).toBeGreaterThan(0);
     expect(Math.max(...awardRead.map(o => o.wave))).toBeLessThan(rpcWave);
     expect(Math.min(...awardWrite.map(o => o.wave))).toBeGreaterThan(rpcWave);
-    expect(harness.waves()).toBeLessThanOrEqual(5);
+    expect(harness.waves()).toBeLessThanOrEqual(6);
   });
 
   it('writes the practice session exactly once (xp_awarded merged into the completion write)', async () => {
@@ -259,6 +259,15 @@ describe('PATCH /api/education/practice — round-trip budget', () => {
     expect(award).toBeDefined();
     expect(profile).toBeDefined();
     expect(award!.wave).toBe(profile!.wave);
+  });
+
+  it('pays XP only after the finish is saved', async () => {
+    const harness = createHarness();
+    (createClient as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(harness.client);
+    adminClient = harness.service;
+    await PATCH(completionRequest());
+    const wave = (start: string) => harness.ops.find(o => o.label.startsWith(start))!.wave;
+    expect(wave('practice_sessions.update')).toBeLessThan(wave('rpc.award_education_xp'));
   });
 
   it('still reads the streak before computing XP (same XP amounts)', async () => {
