@@ -29,6 +29,9 @@ vi.mock('@/lib/posthog', () => ({
   getPostHogServer: vi.fn(() => null),
 }));
 
+const redis = vi.hoisted(() => ({ incrby: vi.fn(), expire: vi.fn() }));
+vi.mock('@/backend/redis/connection', () => ({ getSharedRedisClient: () => redis }));
+
 import { GET, POST } from '../route';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { createClient } from '@/utils/supabase/server';
@@ -48,6 +51,7 @@ const req = (body?: unknown) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  redis.incrby.mockImplementation(async (_key: string, n: number) => n);
 });
 
 afterEach(() => {
@@ -152,7 +156,7 @@ describe('POST /api/coins', () => {
       },
     });
 
-    const res = await POST(req({ amount: 100, reason: 'test' }));
+    const res = await POST(req({ amount: 100, reason: 'Daily Challenge' }));
     expect(res.status).toBe(401);
   });
 
@@ -163,13 +167,13 @@ describe('POST /api/coins', () => {
       rpc: vi.fn(() => Promise.resolve({ data: [{ success: true, new_balance: 1500, error_message: null }], error: null })),
     });
 
-    const res = await POST(req({ amount: 100, reason: 'test' }));
+    const res = await POST(req({ amount: 100, reason: 'Daily Challenge' }));
     expect(res.status).toBe(200);
     expect(mockGetUser).toHaveBeenCalled();
   });
 
   it.each([
-    ['sync_coins', 'test'],
+    ['sync_coins', 'Daily Challenge'],
     ['award_ad_coins', 'Watched Ad'],
   ])('credits through the service-role client (%s is not executable by signed-in users)', async (rpcName, reason) => {
     const userRpc = vi.fn();
@@ -188,7 +192,48 @@ describe('POST /api/coins', () => {
     mockCreateClient.mockResolvedValueOnce({ auth: { getUser: vi.fn(() => ({ data: { user: { id: USER_ID } } })) } });
     mockCreateAdminClient.mockReturnValueOnce(null);
 
-    const res = await POST(req({ amount: 100, reason: 'test' }));
+    const res = await POST(req({ amount: 100, reason: 'Daily Challenge' }));
     expect(res.status).toBe(500);
+  });
+
+  const post = async (body: unknown) => {
+    const rpc = vi.fn(async () => ({ data: [{ success: true, new_balance: 1, error_message: null }], error: null }));
+    mockCreateClient.mockResolvedValueOnce({ auth: { getUser: vi.fn(() => ({ data: { user: { id: USER_ID } } })) } });
+    mockCreateAdminClient.mockReturnValueOnce({ rpc });
+    return { res: await POST(req(body)), rpc };
+  };
+
+  it.each([
+    ['an unknown reason', { amount: 5, reason: 'x' }],
+    ['more than one game pays', { amount: 501, reason: 'Single Player Game' }],
+    ['more than one ad pays', { amount: 251, reason: 'Watched Ad' }],
+    ['a fraction', { amount: 1.5, reason: 'Daily Challenge' }],
+  ])('refuses %s', async (_name, body) => {
+    const { res, rpc } = await post(body);
+    expect(res.status).toBe(400);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it.each(['Daily Challenge', 'Single Player Game', 'Multiplayer Game', 'Double Gold Ad', 'Brain Drill', 'Combo Milestone', 'blast_legacy_earn'])(
+    'pays %s',
+    async (reason) => {
+      expect((await post({ amount: 5, reason })).res.status).toBe(200);
+    },
+  );
+
+  it('stops paying past the daily ceiling, and pays when the counter is down', async () => {
+    redis.incrby.mockResolvedValueOnce(15_001);
+    const over = await post({ amount: 100, reason: 'Daily Challenge' });
+    expect(over.res.status).toBe(400);
+    expect(over.rpc).not.toHaveBeenCalled();
+
+    redis.incrby.mockRejectedValueOnce(new Error('down'));
+    expect((await post({ amount: 100, reason: 'Daily Challenge' })).res.status).toBe(200);
+  });
+
+  it('spends are not limited to known reasons', async () => {
+    const { res } = await post({ amount: -60, reason: 'Reveal word' });
+    expect(res.status).toBe(200);
+    expect(redis.incrby).not.toHaveBeenCalled();
   });
 });
