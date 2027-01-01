@@ -154,7 +154,7 @@ If you want to try it tomorrow, here's the small version. Draw a 4x4 grid on the
     title: 'למה כל מורה צריך משחק מילים בארגז הכלים שלו',
     subtitle: 'מה המחקר על משחקים ואוצר מילים באמת תומך בו, איפה הוא דל, ואיך מריצים סיבוב של חמש דקות שהוא חלק מהשיעור.',
     category: 'חינוך',
-    readTime: 'זמן קריאה: 12 דקות',
+    readTime: 'זמן קריאה: 7 דקות',
     authorName: 'Ohad Fisher',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
@@ -286,7 +286,7 @@ If you want to try it tomorrow, here's the small version. Draw a 4x4 grid on the
     title: 'Varför Varje Lärare Borde Ha ett Ordspel i sin Verktygslåda',
     subtitle: 'Vad forskningen om spel och ordförråd ger stöd för, var den är tunn, och hur du kör en femminutersrunda som är en del av lektionen.',
     category: 'Utbildning',
-    readTime: '12 min läsning',
+    readTime: '7 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
@@ -394,7 +394,7 @@ Vill du prova i morgon? Rita ett 4x4-rutnät på tavlan, ge klassen fyra minuter
     title: 'すべての教師がツールキットにワードゲームを持つべき理由',
     subtitle: 'ゲームと語彙の研究で言えること、まだ言えないこと、そして5分のゲームを授業の一部にする方法。',
     category: '教育',
-    readTime: '読了時間：12分',
+    readTime: '読了時間：8分',
     authorName: 'Ohad Fisher',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
@@ -502,7 +502,7 @@ Vill du prova i morgon? Rita ett 4x4-rutnät på tavlan, ge klassen fyra minuter
     title: 'Por Qué Cada Profesor Debería Tener un Juego de Palabras en su Kit',
     subtitle: 'Qué respalda la investigación sobre juegos y vocabulario, dónde se queda corta, y cómo hacer que una ronda de cinco minutos sea parte de la clase.',
     category: 'Educación',
-    readTime: '12 min de lectura',
+    readTime: '8 min de lectura',
     authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
@@ -610,7 +610,7 @@ Mi recomendación: juegos físicos para el trabajo en grupo, y digitales para ca
     title: 'Почему каждому учителю нужна словесная игра в своем арсенале',
     subtitle: 'Что исследования об играх и словарном запасе действительно подтверждают, где данных мало и как сделать пятиминутный раунд частью урока.',
     category: 'Образование',
-    readTime: 'Время чтения: 12 минут',
+    readTime: 'Время чтения: 7 минут',
     authorName: 'Ohad Fisher',
     authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [

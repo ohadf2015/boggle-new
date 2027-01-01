@@ -55,33 +55,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — honest comparison.',
     heroTitle: 'The classroom vocabulary game your whole class can use, with no student logins.',
     intro:
-      'Kahoot, Gimkit and Vocabulary.com are all good tools — but each one caps or prices its free tier in a way that bites a real classroom. Kahoot limits live players, Gimkit gates its Pro modes and reports behind Gimkit Pro, and Vocabulary.com has no real free classroom tier at all. LexiClash has no free teacher plan either: it is 7 days free with a card, then $9 a month, for up to 50 students in a class game, no student logins, 1v1 duels, and native dictionaries in six languages. Students always play free. Here is the honest, side-by-side comparison.',
+      'Kahoot, Gimkit and Vocabulary.com are all good tools, and each one prices classroom use differently. Kahoot’s free plan limits live players, Gimkit Basic keeps its Pro Exclusive modes to 5 players, and Vocabulary.com sells a yearly classroom licence. LexiClash has no free teacher plan either: it is 7 days free with a card, then $9 a month, for up to 50 students in a class game, no student logins, 1v1 duels, and native dictionaries in six languages. Students always play free. Here is the honest, side-by-side comparison.',
     ctaPlayClass: 'Try a Class Game',
     ctaForSchools: 'For Schools & Districts',
 
     comparisonTitle: 'Side-by-side, no spin',
     comparisonTableFeatureHeader: 'Feature',
     compareRows: [
-      ['Free for a full class', '7 days free, up to 50 students', '40-player cap', 'Free on featured modes; 5 in Pro modes', '✗ No free tier'],
-      ['Paid tier (schools)', '$9/mo; schools $49/teacher/yr', 'Kahoot+ per teacher', '~$650–$1,000/yr', '~$199/classroom/yr'],
-      ['No student logins', '✓ Join by code', '✓ PIN', 'Account-based', 'Account-based'],
+      ['Free for a full class', '7 days free, up to 50 students', '40 in the plans table, 10 in the FAQ', 'Free on featured modes; 5 in Pro modes', 'Free trial, then a yearly licence'],
+      ['Paid tier (schools)', '$9/mo; schools $49/teacher/yr', 'Kahoot!+ per teacher', '$650/yr (up to 20 teachers) or $1,000/yr (school)', '$199/yr for 25 students'],
+      ['No student logins', '✓ Join by code', '✓ PIN, link or QR', '✓ Game code or QR', 'Vocabulary Jam joins by the host’s code'],
       ['Core format', 'Word-formation game', 'Quiz / multiple choice', 'Quiz + game economy', 'Adaptive vocabulary drills'],
-      ['1v1 duels', '✓ Built-in', '✗', '✗', '✗'],
-      ['Languages (native dict.)', '✓ EN/HE/SV/JA/ES/RU', 'Text any lang; no dict.', 'English-first', 'English-first'],
-      ['Hebrew RTL', '✓', '✗', '✗', '✗'],
+      ['Live class game', '✓ Up to 50, plus 1v1 duels', '✓ Live quiz', '✓ Live kits', '✓ Vocabulary Jam'],
+      ['Languages', '✓ Dictionaries: EN/HE/SV/JA/ES/RU', 'Questions in any language', 'Custom language setting', 'English vocabulary'],
       ['Best for', 'Vocabulary, spelling, ESL', 'Trivia / fact review', 'Review with game loop', 'Adaptive vocab mastery'],
-      ['Setup time', 'Under 60 seconds', '2–5 min/quiz', '2–5 min/kit', 'Account + list setup'],
+      ['To start', 'Pick or paste a word list', 'Pick or write a quiz', 'Pick or write a kit', 'Pick a word list'],
     ] as const,
     comparePricingFooter:
-      'Pricing as of 2026, from public pricing pages: Kahoot free tier caps live players with Kahoot+ for advanced features; Gimkit Basic is free and unlimited on its rotating featured modes, but gates Pro modes and reports; Vocabulary.com from ~$199/classroom/yr with no free classroom tier. Always confirm current pricing on each vendor\'s site.',
+      'Checked January 1, 2027 on each vendor’s own pages: Kahoot! Go lists a participant limit of 40 in its plans table and 10 in its FAQ; Gimkit Basic includes reports and featured modes for as many students as you want, with Pro Exclusive modes at 5 players; a Vocabulary.com classroom licence is $199 a year for 25 students. Always confirm current pricing on each vendor\'s site.',
 
     whyTitle: 'Why teachers reach for LexiClash',
     whyCards: [
       { title: 'One small price', desc: 'Every game mode, unlimited classes and reports in one teacher plan: 7 days free with a card, then $9 a month. Students always play free.' },
       { title: 'No student logins', desc: 'Students join with a code. There are no accounts for you to set up or passwords to reset.' },
-      { title: 'Word games, not quizzes', desc: 'For vocabulary, spelling and language practice, students find and build words instead of picking A/B/C/D. A better fit for the goal.' },
-      { title: '6 languages incl. Hebrew RTL', desc: 'Native dictionaries for EN/HE/SV/JA/ES/RU — built for ESL, bilingual and immersion classrooms the others don\'t serve.' },
-      { title: '1v1 vocabulary duels', desc: 'Pair students for 2–3 minute head-to-head word battles — a mode none of these three offer.' },
+      { title: 'Word games, not quizzes', desc: 'For vocabulary, spelling and language practice, students find and build words instead of picking A/B/C/D.' },
+      { title: '6 languages incl. Hebrew RTL', desc: 'Native dictionaries for EN/HE/SV/JA/ES/RU, for ESL, bilingual and immersion classrooms.' },
+      { title: '1v1 vocabulary duels', desc: 'Pair students for short head-to-head word battles on your own word list.' },
       { title: 'Scales to your school', desc: 'Teacher Pro for the whole team, from $49 per teacher a year for 5 or more teachers, by invoice or purchase order. See the For Schools page.' },
     ],
 
@@ -89,33 +88,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: 'for trivia, fact recall and presentation-driven review quizzes, its quiz-show format is purpose-built and hard to beat.',
     whenGimkits: 'its money/upgrade game loop is genuinely motivating for review days when you want a game-economy hook.',
     whenVocabularys: 'for deep, adaptive, curriculum-aligned vocabulary mastery with per-student progression, it\'s a strong dedicated platform.',
-    whenFinal: 'Many teachers use more than one. The point isn\'t that the others are bad — it\'s that for live, multilingual word-building with no student logins, LexiClash is built for exactly that.',
+    whenFinal: 'You can use more than one. If you want live word-building in several languages with no student logins, LexiClash is built for exactly that.',
 
     faqTitle: 'Frequently asked questions',
     faqs: [
       {
         q: 'What is the best vocabulary game for the classroom?',
-        a: 'For word and vocabulary practice specifically, LexiClash gives a whole class of up to 50 one live game with no student logins and native dictionaries in 6 languages (English, Hebrew RTL, Spanish, Swedish, Japanese, Russian). It is 7 days free with a card, then $9 a month. Kahoot, Gimkit and Vocabulary.com are strong tools with their own prices: Kahoot limits live players, Gimkit gates its Pro modes and reports behind Gimkit Pro, and Vocabulary.com has no real free classroom tier ($199/classroom to start).',
+        a: 'For word and vocabulary practice specifically, LexiClash gives a whole class of up to 50 one live game with no student logins and native dictionaries in 6 languages (English, Hebrew RTL, Spanish, Swedish, Japanese, Russian). It is 7 days free with a card, then $9 a month. Kahoot, Gimkit and Vocabulary.com are strong tools with their own prices: Kahoot’s free plan limits live players, Gimkit Basic keeps Pro Exclusive modes to 5 players, and a Vocabulary.com classroom licence is $199 a year for 25 students.',
       },
       {
         q: 'Is LexiClash a free alternative to Gimkit?',
-        a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Gimkit Basic is free and unlimited on featured modes, with Pro modes and reports paid, and its school plans run roughly $650–$1,000 per year. Gimkit\'s game-economy mechanic is fun for review; LexiClash is purpose-built for word-formation and vocabulary.',
+        a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Gimkit Basic is free, with featured modes for as many students as you want and reports included. Gimkit Pro adds every mode, assignments and media uploads, and its group plans are $650 a year for up to 20 teachers or $1,000 for a school. Gimkit\'s game-economy mechanic is fun for review; LexiClash is made for word-formation and vocabulary.',
       },
       {
         q: 'Is LexiClash a free alternative to Vocabulary.com?',
-        a: 'Vocabulary.com is a strong adaptive-vocabulary platform, but it has no real free classroom tier — pricing starts around $199 per classroom per year. LexiClash is 7 days free with a card, then $9 a month, with multiplayer word games, 1v1 duels and 6 languages. For curriculum-aligned adaptive drilling Vocabulary.com is excellent; for fun, multiplayer vocabulary practice LexiClash fits better.',
+        a: 'Vocabulary.com is a strong adaptive-vocabulary platform with a free trial. A classroom licence for 25 students is $199 a year. LexiClash is 7 days free with a card, then $9 a month, with multiplayer word games, 1v1 duels and 6 languages. Pick Vocabulary.com for adaptive practice, which also includes the live Vocabulary Jam, and LexiClash for live games where students build the words.',
       },
       {
         q: 'How does LexiClash compare to Kahoot for vocabulary?',
-        a: 'Kahoot is a quiz-show platform — students answer multiple-choice questions on a timer. LexiClash is a word-formation game — students search for, build and recognize words. For vocabulary, spelling and language practice, word-building is a better fit than multiple-choice. On price, Kahoot has a free tier capped at 40 live players with advanced features in Kahoot+; LexiClash is 7 days free with a card, then $9 a month.',
+        a: 'Kahoot is a quiz-show platform: students answer questions on a timer. LexiClash is a word-formation game: students search for, build and recognize words. Kahoot suits checking what words mean; LexiClash suits spelling and finding words. On price, Kahoot has a free plan (participant limit 40 in the plans table, 10 in the FAQ) with more in Kahoot!+; LexiClash is 7 days free with a card, then $9 a month.',
       },
       {
         q: 'Do students need accounts or logins?',
-        a: 'No. Students join a LexiClash class game with a code — there are no accounts to set up and no roster to upload. That makes a school- or district-wide rollout far simpler than tools that require rostering or sign-in before play.',
+        a: 'No. Students join a LexiClash class game with a code. There are no accounts to set up and no roster to upload, which keeps a school-wide rollout simple.',
       },
       {
         q: 'Which one is best for ESL or multilingual classrooms?',
-        a: 'LexiClash, by a wide margin: it has native dictionaries for English, Hebrew (full RTL), Spanish, Swedish, Japanese and Russian, so word games work in the target language. Kahoot, Gimkit and Vocabulary.com are English-first and do not have language-game mechanics tied to per-language dictionaries.',
+        a: 'LexiClash has native dictionaries for English, Hebrew (full RTL), Spanish, Swedish, Japanese and Russian, so its word games check real words in the language you teach. Kahoot questions can be written in any language, and Gimkit has a custom language setting. Choose by activity: quiz questions in your language, or word-building in one of these six.',
       },
       {
         q: 'Can a whole school or district use LexiClash?',
@@ -132,7 +131,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
 
     finalTitle: 'Bringing it to your school?',
     finalBody:
-      'You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel. If you\'re thinking about a wider rollout — or want to know what school and district options look like — tell us about your school and we\'ll bring you in early.',
+      'You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel. If you\'re thinking about a wider rollout or want to know what school and district options look like — tell us about your school and we\'ll bring you in early.',
     finalCtaPlay: 'Try a Class Game',
     finalCtaSchools: 'Tell Us About Your School',
   },
@@ -147,33 +146,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — ärlig jämförelse.',
     heroTitle: 'Ordspelet för klassrummet som hela klassen kan använda, utan elevinloggning.',
     intro:
-      'Kahoot, Gimkit och Vocabulary.com är alla bra verktyg — men var och en begränsar eller prissätter sin gratisversion på ett sätt som påverkar riktiga klassrum. Kahoot begränsar antalet direktspelare, Gimkit lägger sina Pro-lägen och rapporter i Gimkit Pro, och Vocabulary.com har ingen gratis klassrumsversion alls. LexiClash har inte heller någon gratis lärarplan: 7 dagar gratis med kort, sedan $9 i månaden, för upp till 50 elever i ett klasspel, utan elevinloggning, med 1v1-dueller och ordböcker på sex språk. Här är den ärliga jämförelsen sida vid sida.',
+      'Kahoot, Gimkit och Vocabulary.com är alla bra verktyg, och de tar betalt på olika sätt. Kahoots gratisplan begränsar antalet spelare, Gimkit Basic har högst 5 spelare i Pro Exclusive-lägena och Vocabulary.com säljer en årslicens per klassrum. LexiClash har inte heller någon gratis lärarplan: 7 dagar gratis med kort, sedan $9 i månaden, för upp till 50 elever i ett klasspel, utan elevinloggning, med 1v1-dueller och ordböcker på sex språk. Här är den ärliga jämförelsen sida vid sida.',
     ctaPlayClass: 'Prova ett klasspel',
     ctaForSchools: 'För skolor och distrikt',
 
     comparisonTitle: 'Sida vid sida, utan vridning',
     comparisonTableFeatureHeader: 'Funktion',
     compareRows: [
-      ['Gratis för en hel klass', '7 dagar gratis, upp till 50 elever', 'Gräns på 40 spelare', 'Gratis i utvalda lägen; 5 i Pro-lägen', '✗ Ingen gratisversion'],
-      ['Betald version (skolor)', '$9/mån; skolor $49/lärare/år', 'Kahoot+ per lärare', '~$650–$1,000/år', '~$199/klassrum/år'],
-      ['Ingen elevloggning', '✓ Anslut med kod', '✓ PIN', 'Kontobaserad', 'Kontobaserad'],
+      ['Gratis för en hel klass', '7 dagar gratis, upp till 50 elever', '40 i plantabellen, 10 i FAQ', 'Gratis i utvalda lägen; 5 i Pro-lägen', 'Gratis provperiod, sedan årslicens'],
+      ['Betald version (skolor)', '$9/mån; skolor $49/lärare/år', 'Kahoot!+ per lärare', '$650/år (upp till 20 lärare) eller $1,000/år (skola)', '$199/år för 25 elever'],
+      ['Ingen elevinloggning', '✓ Anslut med kod', '✓ PIN, länk eller QR', '✓ Spelkod eller QR', 'Vocabulary Jam: värdens kod'],
       ['Kärnformat', 'Ordbindningsspel', 'Quiz / flervalssamling', 'Quiz + spelekonomisystem', 'Adaptiv ordöversiktsträning'],
-      ['1v1-dueller', '✓ Inbyggt', '✗', '✗', '✗'],
-      ['Språk (inbyggd ordbok)', '✓ EN/HE/SV/JA/ES/RU', 'Text på vilket språk som helst; ingen ordbok', 'Engelskfokuserad', 'Engelskfokuserad'],
-      ['Hebreiska RTL', '✓', '✗', '✗', '✗'],
+      ['Livespel för klassen', '✓ Upp till 50, plus 1v1-dueller', '✓ Livequiz', '✓ Live med kit', '✓ Vocabulary Jam'],
+      ['Språk', '✓ Ordböcker: EN/HE/SV/JA/ES/RU', 'Frågor på valfritt språk', 'Inställning för eget språk', 'Engelskt ordförråd'],
       ['Bäst för', 'Ordförråd, stavning, ESL', 'Trivia / faktaåterkallelse', 'Granskning med spelloop', 'Adaptiv ordöversiktsmästerskap'],
-      ['Installationstid', 'Under 60 sekunder', '2–5 min/frågesport', '2–5 min/kit', 'Konto + listinstallation'],
+      ['Så börjar du', 'Välj eller klistra in en ordlista', 'Välj eller skriv ett quiz', 'Välj eller skriv ett kit', 'Välj en ordlista'],
     ] as const,
     comparePricingFooter:
-      'Prissättning från 2026, från offentliga prissidor: Kahoots gratisversion begränsar direktspelarna med Kahoot+ för avancerade funktioner; Gimkit Basic är gratis och obegränsat i de utvalda lägena, Pro-lägen och rapporter kostar, skolplaner ~$650–$1,000/år; Vocabulary.com från ~$199/klassrum/år utan gratis klassrumsversion. Bekräfta alltid aktuell prissättning på varje leverantörs webbplats.',
+      'Kontrollerat 1 januari 2027 på varje leverantörs egna sidor: Kahoot! Go anger deltagargränsen 40 i plantabellen och 10 i FAQ; Gimkit Basic innehåller rapporter och utvalda lägen för så många elever du vill, men högst 5 spelare i Pro Exclusive-lägen; en klassrumslicens för Vocabulary.com kostar $199 per år för 25 elever. Bekräfta alltid aktuella priser på leverantörens webbplats.',
 
     whyTitle: 'Varför lärare väljer LexiClash',
     whyCards: [
       { title: 'Ett lågt pris', desc: 'Alla spellägen, obegränsat antal klasser och rapporter i en enda lärarplan: 7 dagar gratis med kort, sedan $9 i månaden. Eleverna spelar alltid gratis.' },
-      { title: 'Ingen elevloggning', desc: 'Elever ansluter med en kod. Ingenting att etablera, ingen elevdata att hantera — det enklaste verktyget för utbyggnad på skolnivå.' },
-      { title: 'Ordspel, inte quiz', desc: 'För ordförråd, stavning och språkträning hittar och bygger eleverna ord istället för att välja A/B/C/D. En bättre passning för målet.' },
-      { title: '6 språk inkl. hebreiska RTL', desc: 'Inbyggda ordböcker för EN/HE/SV/JA/ES/RU — designade för ESL, tvåspråkiga och nedsänkningsklassrum som de andra inte tjänar.' },
-      { title: '1v1 ordöversikt-dueller', desc: 'Para elever för 2–3 minuters rakt motsatt ordbataljer — ett läge som ingen av dessa tre erbjuder.' },
+      { title: 'Ingen elevinloggning', desc: 'Eleverna ansluter med en kod. Du behöver inte skapa konton eller återställa lösenord.' },
+      { title: 'Ordspel, inte quiz', desc: 'För ordförråd, stavning och språkträning hittar och bygger eleverna ord istället för att välja A/B/C/D.' },
+      { title: '6 språk inkl. hebreiska RTL', desc: 'Inbyggda ordböcker för EN/HE/SV/JA/ES/RU, för engelska som andraspråk, tvåspråkiga klasser och språkbad.' },
+      { title: 'Ordförrådsdueller 1v1', desc: 'Para ihop elever i korta orddueller med din egen ordlista.' },
       { title: 'Skalbar för din skola', desc: 'Teacher Pro för hela kollegiet, från $49 per lärare och år för minst 5 lärare, mot faktura eller inköpsorder. Se sidan För skolor.' },
     ],
 
@@ -181,33 +179,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: 'för trivia, faktaåterkallelse och presentationsdrivna granskningstester, dess quiz-show-format är specialbyggt och svårt att slå.',
     whenGimkits: 'dess pengar/uppgraderingsspelloop är genuint motiverande för granskningsdagar när du vill ha en spelekonomikrok.',
     whenVocabularys: 'för djup, adaptiv, läroplansjusterad ordöversiktsmästerskap med elevspecifik progression, det är en stark dedikerad plattform.',
-    whenFinal: 'Många lärare använder mer än en. Poängen är inte att de andra är dåliga — det är att LexiClash är byggt just för live-ordspel på flera språk utan elevinloggning.',
+    whenFinal: 'Du kan använda mer än ett. Vill du ha livespel där eleverna bygger ord på flera språk, utan elevinloggning, är LexiClash byggt just för det.',
 
     faqTitle: 'Vanliga frågor',
     faqs: [
       {
         q: 'Vilket är det bästa ordspelet för klassrummet?',
-        a: 'För ordförråds- och ordöversiktsträning specifikt ger LexiClash en hel klass på upp till 50 elever ett gemensamt livespel, utan elevinloggning och med inbyggda ordböcker på 6 språk (engelska, hebreiska RTL, spanska, svenska, japanska, ryska). Priset är 7 dagar gratis med kort, sedan $9 i månaden. Kahoot, Gimkit och Vocabulary.com är starka verktyg med egna priser: Kahoot begränsar antalet spelare, Gimkit lägger Pro-lägen och rapporter i Gimkit Pro, och Vocabulary.com har ingen gratis klassrumsversion ($199/klassrum för att börja).',
+        a: 'För just ord och ordförråd ger LexiClash en hel klass på upp till 50 elever ett gemensamt livespel, utan elevinloggning och med inbyggda ordböcker på 6 språk (engelska, hebreiska RTL, spanska, svenska, japanska, ryska). Priset är 7 dagar gratis med kort, sedan $9 i månaden. Kahoot, Gimkit och Vocabulary.com är starka verktyg med egna priser: Kahoots gratisplan begränsar antalet spelare, Gimkit Basic har högst 5 spelare i Pro Exclusive-lägen, och en klassrumslicens för Vocabulary.com kostar $199 per år för 25 elever.',
       },
       {
         q: 'Är LexiClash ett gratis alternativ till Gimkit?',
-        a: 'Delvis. Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till 50 spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i 7 dagar med kort, sedan kostar Teacher Pro $9 i månaden tills du avslutar. Gimkit Basic är gratis och obegränsat i de utvalda lägena, medan Pro-lägen och rapporter kostar, och skolplanerna ligger på ungefär $650–$1,000 per år. Gimkits spelekonomimekanik är rolig för granskning; LexiClash är designat för ordbindning och ordförråd.',
+        a: 'Delvis. Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till 50 spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i 7 dagar med kort, sedan kostar Teacher Pro $9 i månaden tills du avslutar. Gimkit Basic är gratis, med utvalda lägen för så många elever du vill och rapporter inkluderade. Gimkit Pro ger alla lägen, uppgifter och egna bilder och ljud, och gruppplanerna kostar $650 per år för upp till 20 lärare eller $1,000 för en skola. Gimkits spelekonomi är rolig vid repetition; LexiClash är gjort för ordbildning och ordförråd.',
       },
       {
         q: 'Är LexiClash ett gratis alternativ till Vocabulary.com?',
-        a: 'Vocabulary.com är en stark adaptiv ordöversiktsplattform, men den har ingen gratis klassrumsversion — prissättningen börjar omkring $199 per klassrum per år. LexiClash är gratis i 7 dagar med kort, sedan $9 i månaden, med ordspel för flera spelare, 1v1-dueller och 6 språk. För läroplansjusterad adaptiv träning är Vocabulary.com utmärkt; för rolig ordförrådsträning tillsammans passar LexiClash bättre.',
+        a: 'Vocabulary.com är en stark adaptiv plattform för ordförråd med gratis provperiod. En klassrumslicens för 25 elever kostar $199 per år. LexiClash är gratis i 7 dagar med kort, sedan $9 i månaden, med ordspel för flera spelare, 1v1-dueller och 6 språk. Välj Vocabulary.com för adaptiv träning, där även livetävlingen Vocabulary Jam ingår, och LexiClash för livespel där eleverna bygger orden.',
       },
       {
         q: 'Hur jämförs LexiClash med Kahoot för ordförråd?',
-        a: 'Kahoot är en quiz-show-plattform — elever svarar på flervalssamlingar på en timer. LexiClash är ett ordbindningsspel — elever söker efter, bygger och känner igen ord. För ordförråd, stavning och språkträning är ordbindning en bättre passning än flervalssamling. Priset: Kahoot har en gratisversion med högst 40 spelare och avancerade funktioner i Kahoot+; LexiClash är gratis i 7 dagar med kort, sedan $9 i månaden.',
+        a: 'Kahoot är en quizplattform: eleverna svarar på frågor på tid. LexiClash är ett ordbildningsspel: eleverna letar efter, bygger och känner igen ord. Kahoot passar för att kontrollera vad ord betyder; LexiClash passar för att stava och hitta ord. Priset: Kahoot har en gratisplan (deltagargräns 40 i plantabellen, 10 i FAQ) och mer i Kahoot!+; LexiClash är gratis i 7 dagar med kort, sedan $9 i månaden.',
       },
       {
         q: 'Behöver elever konton eller loggning?',
-        a: 'Nej. Elever ansluter till ett LexiClash klassrumsspel med en kod — inga konton att etablera och ingen elevdata att hantera. Det gör utbyggnad på skol- eller distriktnivå mycket enklare än verktyg som kräver samling eller inloggning före spel.',
+        a: 'Nej. Eleverna ansluter till ett klasspel i LexiClash med en kod. Det finns inga konton att skapa och ingen klasslista att ladda upp, så det är enkelt att införa på hela skolan.',
       },
       {
         q: 'Vilken är bäst för ESL eller flerspråkiga klassrum?',
-        a: 'LexiClash, utan tvekan: den har inbyggda ordböcker för engelska, hebreiska (full RTL), spanska, svenska, japanska och ryska, så ordspel fungerar på målspråket. Kahoot, Gimkit och Vocabulary.com är engelskfokuserade och har inte språkspelmekanik knutna till per-språkordböcker.',
+        a: 'LexiClash har inbyggda ordböcker för engelska, hebreiska (full RTL), spanska, svenska, japanska och ryska, så ordspelen kontrollerar riktiga ord på språket du undervisar i. Frågor i Kahoot kan skrivas på valfritt språk, och Gimkit har en inställning för eget språk. Välj efter aktivitet: quizfrågor på ditt språk, eller ordbygge på ett av dessa sex.',
       },
       {
         q: 'Kan en hel skola eller ett helt distrikt använda LexiClash?',
@@ -224,7 +222,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
 
     finalTitle: 'Får du in det på din skola?',
     finalBody:
-      'Du kan spela ett provspel innan du lägger till ett kort, och de första 7 dagarna med klassen är gratis. Sedan kostar det $9 i månaden tills du avslutar. Om du tänker på en bredare utbyggnad — eller vill veta hur skol- och distriktsalternativ ser ut — berätta om din skola och vi tar in dig tidigt.',
+      'Du kan spela ett provspel innan du lägger till ett kort, och de första 7 dagarna med klassen är gratis. Sedan kostar det $9 i månaden tills du avslutar. Om du tänker på en bredare utbyggnad eller vill veta hur skol- och distriktsalternativ ser ut — berätta om din skola och vi tar in dig tidigt.',
     finalCtaPlay: 'Prova ett klasspel',
     finalCtaSchools: 'Berätta om din skola',
   },
@@ -239,33 +237,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot、Gimkit、Vocabulary.com — 正直な比較。',
     heroTitle: 'クラス全員で使える、生徒ログイン不要の単語ゲーム。',
     intro:
-      'Kahoot、Gimkit、Vocabulary.com はすべて優れたツールですが、それぞれ無料版をを実際のクラスルームに影響を与える方法で制限または価格設定しています。Kahoot は直接プレイ数を制限し、Gimkit は Pro モードとレポートを Gimkit Pro に含め、Vocabulary.com は実質的な無料教室版がまったくありません。LexiClash にも先生向けの無料プランはありません。カード登録で7日間無料、その後は月$9で、クラスゲームに最大50人が参加でき、生徒はいつでも無料です。生徒ログインなし、1v1デュエル、6言語のネイティブ辞書を備えています。正直な、横並びの比較をご紹介します。',
+      'Kahoot、Gimkit、Vocabulary.com はどれも優れたツールで、授業で使うときの料金のしくみがそれぞれ違います。Kahoot の無料プランには参加人数の上限があり、Gimkit Basic では Pro Exclusive モードの上限が5人、Vocabulary.com は教室単位の年間ライセンスです。LexiClash にも先生向けの無料プランはありません。カード登録で7日間無料、その後は月$9で、クラスゲームに最大50人が参加でき、生徒はいつでも無料です。生徒のログインは不要で、1v1デュエルと6言語のネイティブ辞書があります。4つを並べて正直に比べます。',
     ctaPlayClass: 'クラスゲームを試す',
     ctaForSchools: '学校と地区向け',
 
     comparisonTitle: '横並び、偏りなし',
     comparisonTableFeatureHeader: '機能',
     compareRows: [
-      ['クラス全体で無料', '7日間無料、最大50人', '40人の人数制限', '注目モードは無料、Proモードは5人', '✗ 無料版なし'],
-      ['有料版（学校）', '月$9、学校は教員1人あたり年$49', 'Kahoot+ (教師ごと)', '~$650–$1,000/年', '~$199/教室/年'],
-      ['生徒ログインなし', '✓ コードで参加', '✓ PIN', 'アカウントベース', 'アカウントベース'],
+      ['クラス全体で無料', '7日間無料、最大50人', 'プラン表では40人、FAQでは10人', '注目モードは無料、Proモードは5人', '無料トライアル後は年間ライセンス'],
+      ['有料版（学校）', '月$9、学校は教員1人あたり年$49', 'Kahoot!+（先生ごと）', '年$650（教員は最大20名）または年$1,000（学校）', '25人で年$199'],
+      ['生徒ログインなし', '✓ コードで参加', '✓ PIN・リンク・QR', '✓ ゲームコードまたはQR', 'Vocabulary Jam はホストのコードで参加'],
       ['コア形式', '単語形成ゲーム', 'クイズ/多肢選択', 'クイズ + ゲーム経済', '適応型語彙ドリル'],
-      ['1v1デュエル', '✓ 組み込み済み', '✗', '✗', '✗'],
-      ['言語（ネイティブ辞書）', '✓ EN/HE/SV/JA/ES/RU', 'テキストは任意の言語; 辞書なし', '英語が中心', '英語が中心'],
-      ['ヘブライ語RTL', '✓', '✗', '✗', '✗'],
+      ['クラスのライブゲーム', '✓ 最大50人、1v1デュエルも', '✓ ライブクイズ', '✓ キットでライブ', '✓ Vocabulary Jam'],
+      ['言語', '✓ 辞書: EN/HE/SV/JA/ES/RU', '問題文はどの言語でも可', 'カスタム言語の設定あり', '英語の語彙'],
       ['最適な用途', '語彙、綴り、ESL', '雑学/事実のリコール', 'ゲーム経済ループによるレビュー', '適応型語彙習得'],
-      ['セットアップ時間', '60秒以内', '2–5分/クイズ', '2–5分/キット', 'アカウント + リストセットアップ'],
+      ['始め方', '単語リストを選ぶか貼り付ける', 'クイズを選ぶか作る', 'キットを選ぶか作る', '単語リストを選ぶ'],
     ] as const,
     comparePricingFooter:
-      '2026年の価格は公開の価格ページから：Kahoot の無料版はプレイ人数を制限し、Kahoot+ で高度な機能をゲート；Gimkit Basic は注目モードが無料で人数無制限、Pro モードとレポートは有料、学校プランは約 $650–$1,000/年；Vocabulary.com は約 $199/教室/年から始まり、無料の教室版がありません。常に各ベンダーのサイトで現在の価格を確認してください。',
+      '2027年1月1日に各社の公式ページで確認：Kahoot! Go の参加人数の上限は、プラン表では40人、FAQでは10人です。Gimkit Basic はレポートと、人数を気にせず使える注目モードを含み、Pro Exclusive モードの上限は5人です。Vocabulary.com の教室ライセンスは25人で年$199です。最新の料金は各社のサイトでご確認ください。',
 
     whyTitle: '教師が LexiClash を選ぶ理由',
     whyCards: [
       { title: '手ごろな料金ひとつ', desc: 'すべてのゲームモード、クラス数無制限、レポートが1つの先生向けプランに。カード登録で7日間無料、その後は月$9です。生徒はいつでも無料で遊べます。' },
-      { title: '生徒ログインなし', desc: '生徒はコードで参加します。セットアップするものはなく、生徒データを管理する必要がありません — 学校全体にロールアウトするための最も簡単なツール。' },
-      { title: '単語ゲーム、クイズではない', desc: '語彙、綴り、言語練習の場合、生徒は A/B/C/D を選ぶ代わりに単語を見つけて構築します。目標により適合しています。' },
-      { title: 'ヘブライ語 RTL を含む 6言語', desc: 'EN/HE/SV/JA/ES/RU 用のネイティブ辞書 — ESL、二言語、没入型教室用に設計された、他のツールがサポートしていません。' },
-      { title: '1v1 語彙デュエル', desc: '学生を2～3分のヘッド・トゥ・ヘッドの単語対戦でペアにします — これら3つのどれもが提供していないモード。' },
+      { title: '生徒ログインなし', desc: '生徒はコードで参加します。先生がアカウントを作ったり、パスワードを再設定したりする必要はありません。' },
+      { title: '単語ゲーム、クイズではない', desc: '語彙、綴り、言語練習の場合、生徒は A/B/C/D を選ぶ代わりに単語を見つけて構築します。' },
+      { title: 'ヘブライ語 RTL を含む 6言語', desc: 'EN/HE/SV/JA/ES/RU のネイティブ辞書があり、ESL、バイリンガル、イマージョンのクラスで使えます。' },
+      { title: '1v1 語彙デュエル', desc: '自分の単語リストを使って、生徒どうしが短い1対1の単語対決をします。' },
       { title: 'あなたの学校にスケール', desc: '教員5人以上なら、1人あたり年$49からTeacher Proを使えます（請求書・発注書対応）。「学校向け」ページをご覧ください。' },
     ],
 
@@ -273,33 +270,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: '雑学、事実のリコール、プレゼンテーション駆動型のレビュークイズの場合、そのクイズショー形式は特別に作られており、打ち破るのは困難です。',
     whenGimkits: 'お金/アップグレードゲームループは、レビュー日にゲーム経済フックが欲しい時に本当に動機付けられます。',
     whenVocabularys: '深く、適応型で、カリキュラム調整された語彙習得に学生別の進捗で、強力な専用プラットフォームです。',
-    whenFinal: '多くの教師は複数を使用しています。ポイントは他のツールが悪いということではなく、生徒ログインなしで多言語の単語づくりをライブで楽しむなら、LexiClash がそのために作られているということです。',
+    whenFinal: '複数を使い分けてもかまいません。生徒ログインなしで、多言語の単語づくりをライブで楽しむなら、LexiClash がそのために作られています。',
 
     faqTitle: 'よくある質問',
     faqs: [
       {
         q: 'クラス向けの最高の単語ゲームは何ですか？',
-        a: '単語と語彙練習の場合、LexiClash は最大50人のクラス全員が1つのライブゲームに参加でき、生徒ログインなし、6言語（英語、ヘブライ語 RTL、スペイン語、スウェーデン語、日本語、ロシア語）のネイティブ辞書を備えています。料金はカード登録で7日間無料、その後は月$9です。Kahoot、Gimkit、Vocabulary.com は強力なツールですが、それぞれ料金があります：Kahoot は参加人数を制限し、Gimkit は Pro モードとレポートを Gimkit Pro に含め、Vocabulary.com は無料の教室版がありません（開始するには $199/教室）。',
+        a: '単語と語彙の練習なら、LexiClash は最大50人のクラス全員が1つのライブゲームに参加でき、生徒ログインは不要、6言語（英語、ヘブライ語 RTL、スペイン語、スウェーデン語、日本語、ロシア語）のネイティブ辞書があります。料金はカード登録で7日間無料、その後は月$9です。Kahoot、Gimkit、Vocabulary.com も優れたツールで、料金はそれぞれ違います。Kahoot の無料プランには人数の上限があり、Gimkit Basic の Pro Exclusive モードの上限は5人、Vocabulary.com の教室ライセンスは25人で年$199です。',
       },
       {
         q: 'LexiClash は Gimkit の無料代替品ですか？',
-        a: '一部は無料です。生徒はいつでも無料で遊べ、通常のマルチプレイルーム（最大50人）もアカウントやカードなしで無料です。クラス向けの機能（自分の単語リストでのクラスゲーム、宿題、レポート）はカード登録で7日間無料、その後は解約するまでTeacher Proが月$9です。Gimkit Basic は注目モードが無料で人数無制限ですが、Pro モードとレポートは有料で、学校プランは年間約 $650–$1,000 です。Gimkit のゲーム経済メカニズムはレビューに楽しいです；LexiClash は単語形成と語彙向けに特別に設計されています。',
+        a: '一部は無料です。生徒はいつでも無料で遊べ、通常のマルチプレイルーム（最大50人）もアカウントやカードなしで無料です。クラス向けの機能（自分の単語リストでのクラスゲーム、宿題、レポート）はカード登録で7日間無料、その後は解約するまでTeacher Proが月$9です。Gimkit Basic は無料で、注目モードは人数を気にせず使え、レポートも含まれます。Gimkit Pro では全モード、課題、画像や音声の追加が使え、団体プランは教員最大20名で年$650、学校全体で年$1,000です。Gimkit のゲーム内のお金のしくみは復習に楽しく、LexiClash は単語づくりと語彙のために作られています。',
       },
       {
         q: 'LexiClash は Vocabulary.com の無料代替品ですか？',
-        a: 'Vocabulary.com は強力な適応型語彙プラットフォームですが、実質的な無料教室版がなく — 価格は年間約 $199 クラスあたり $199 から始まります。LexiClash はカード登録で7日間無料、その後は月$9で、マルチプレイヤー単語ゲーム、1v1デュエル、6言語があります。カリキュラム調整された適応型ドリルの場合、Vocabulary.com は優れています；楽しいマルチプレイヤー語彙練習の場合、LexiClash がより適しています。',
+        a: 'Vocabulary.com は優れた適応型の語彙学習サービスで、無料トライアルがあります。教室ライセンスは25人で年$199です。LexiClash はカード登録で7日間無料、その後は月$9で、みんなで遊ぶ単語ゲーム、1v1デュエル、6言語に対応しています。適応型の練習（ライブ対戦の Vocabulary Jam もあります）なら Vocabulary.com、生徒が単語を組み立てるライブゲームなら LexiClash が向いています。',
       },
       {
         q: 'LexiClash は語彙の面で Kahoot とどのように比較されますか？',
-        a: 'Kahoot はクイズショープラットフォームです — 学生はタイマー上の多肢選択問題に答えます。LexiClash は単語形成ゲームです — 学生は単語を検索、構築、認識します。語彙、綴り、言語練習の場合、単語構築は多肢選択よりも適切です。料金面では、Kahoot には最大40人の無料版があり、高度な機能は Kahoot+ に含まれます。LexiClash はカード登録で7日間無料、その後は月$9です。',
+        a: 'Kahoot はクイズ番組型のサービスで、生徒は制限時間の中で問題に答えます。LexiClash は単語づくりのゲームで、生徒は単語を探し、組み立て、見分けます。単語の意味の確認には Kahoot、スペルや単語探しには LexiClash が向いています。料金面では、Kahoot に無料プラン（上限はプラン表で40人、FAQで10人）があり、追加機能は Kahoot!+ です。LexiClash はカード登録で7日間無料、その後は月$9です。',
       },
       {
         q: '生徒はアカウントまたはログインが必要ですか？',
-        a: 'いいえ。生徒は LexiClash クラスゲームにコードで参加します — アカウント プロビジョニング不要、生徒データ管理不要。これにより、ロースター化またはプレイ前のサインインが必要なツールよりも、学校または地区全体のロールアウトがはるかに簡単になります。',
+        a: 'いいえ。生徒は LexiClash のクラスゲームにコードで参加します。アカウントの作成も名簿のアップロードも不要なので、学校全体でも導入しやすくなっています。',
       },
       {
         q: 'ESL またはマルチリンガルクラス向けはどれが最適ですか？',
-        a: 'LexiClash、圧倒的に：英語、ヘブライ語（完全 RTL）、スペイン語、スウェーデン語、日本語、ロシア語のネイティブ辞書があり、単語ゲームは対象言語で機能します。Kahoot、Gimkit、Vocabulary.com は英語が中心で、言語別辞書に関連する言語ゲームメカニクスがありません。',
+        a: 'LexiClash には英語、ヘブライ語（完全 RTL）、スペイン語、スウェーデン語、日本語、ロシア語のネイティブ辞書があり、教えている言語の単語を実際に判定します。Kahoot の問題文はどの言語でも書け、Gimkit にはカスタム言語の設定があります。自分の言語でクイズを出すか、この6言語で単語を組み立てるか、活動に合わせて選んでください。',
       },
       {
         q: '学校全体または地区全体が LexiClash を使用できますか？',
@@ -331,33 +328,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot, Gimkit y Vocabulary.com — comparación honesta.',
     heroTitle: 'El juego de palabras para el aula que puede usar toda la clase, sin cuentas de estudiantes.',
     intro:
-      'Kahoot, Gimkit y Vocabulary.com son herramientas valiosas — pero cada una limita o fija el precio de su versión gratuita de una manera que afecta a las aulas reales. Kahoot limita los jugadores en vivo, Gimkit deja sus modos Pro y los informes en Gimkit Pro, y Vocabulary.com no tiene una versión de aula verdaderamente gratuita. LexiClash tampoco tiene un plan docente gratuito: 7 días gratis con tarjeta y después $9 al mes, con hasta 50 estudiantes en una partida de clase, sin inicio de sesión de estudiantes, duelos 1v1 y diccionarios nativos en seis idiomas. Aquí está la comparación honesta lado a lado.',
+      'Kahoot, Gimkit y Vocabulary.com son buenas herramientas, y cada una cobra el uso en clase a su manera. El plan gratuito de Kahoot limita los jugadores en vivo, Gimkit Basic deja los modos Pro Exclusive en 5 jugadores y Vocabulary.com vende una licencia anual por aula. LexiClash tampoco tiene un plan docente gratuito: 7 días gratis con tarjeta y después $9 al mes, con hasta 50 estudiantes en una partida de clase, sin inicio de sesión de estudiantes, duelos 1v1 y diccionarios nativos en seis idiomas. Aquí está la comparación honesta lado a lado.',
     ctaPlayClass: 'Prueba una partida de clase',
     ctaForSchools: 'Para escuelas y distritos',
 
     comparisonTitle: 'Lado a lado, sin sesgo',
     comparisonTableFeatureHeader: 'Función',
     compareRows: [
-      ['Gratuito para una clase completa', '7 días gratis, hasta 50 estudiantes', 'Límite de 40 jugadores', 'Gratis en modos destacados; 5 en modos Pro', '✗ Sin versión gratuita'],
-      ['Nivel de pago (escuelas)', '$9/mes; escuelas $49/docente/año', 'Kahoot+ por maestro', '~$650–$1,000/año', '~$199/aula/año'],
-      ['Sin inicio de sesión de estudiantes', '✓ Únete por código', '✓ PIN', 'Basado en cuenta', 'Basado en cuenta'],
+      ['Gratuito para una clase completa', '7 días gratis, hasta 50 estudiantes', '40 en la tabla de planes, 10 en las FAQ', 'Gratis en modos destacados; 5 en modos Pro', 'Prueba gratuita, después licencia anual'],
+      ['Nivel de pago (escuelas)', '$9/mes; escuelas $49/docente/año', 'Kahoot!+ por docente', '$650/año (hasta 20 docentes) o $1,000/año (escuela)', '$199/año por 25 estudiantes'],
+      ['Sin inicio de sesión de estudiantes', '✓ Únete por código', '✓ PIN, enlace o QR', '✓ Código de partida o QR', 'Vocabulary Jam: código del anfitrión'],
       ['Formato principal', 'Juego de formación de palabras', 'Quiz / opción múltiple', 'Quiz + economía de juego', 'Ejercicios de vocabulario adaptativos'],
-      ['Duelos 1v1', '✓ Integrado', '✗', '✗', '✗'],
-      ['Idiomas (diccionario nativo)', '✓ EN/HE/SV/JA/ES/RU', 'Texto en cualquier idioma; sin diccionario', 'Centrado en inglés', 'Centrado en inglés'],
-      ['Hebreo RTL', '✓', '✗', '✗', '✗'],
+      ['Juego en vivo para la clase', '✓ Hasta 50, más duelos 1v1', '✓ Quiz en vivo', '✓ Kits en vivo', '✓ Vocabulary Jam'],
+      ['Idiomas', '✓ Diccionarios: EN/HE/SV/JA/ES/RU', 'Preguntas en cualquier idioma', 'Ajuste de idioma personalizado', 'Vocabulario en inglés'],
       ['Mejor para', 'Vocabulario, ortografía, ESL', 'Trivias / recuperación de hechos', 'Revisión con bucle de juego', 'Dominio de vocabulario adaptativo'],
-      ['Tiempo de configuración', 'Menos de 60 segundos', '2–5 min/quiz', '2–5 min/kit', 'Cuenta + configuración de lista'],
+      ['Para empezar', 'Elige o pega una lista de palabras', 'Elige o escribe un quiz', 'Elige o escribe un kit', 'Elige una lista de palabras'],
     ] as const,
     comparePricingFooter:
-      'Precios a partir de 2026, desde páginas de precios públicas: la versión gratuita de Kahoot limita los jugadores en vivo con Kahoot+ para funciones avanzadas; Gimkit Basic es gratis e ilimitado en los modos destacados, con los modos Pro y los informes de pago, planes escolares ~$650–$1,000/año; Vocabulary.com desde ~$199/aula/año sin versión de aula gratuita. Siempre confirma los precios actuales en el sitio de cada proveedor.',
+      'Comprobado el 1 de enero de 2027 en las páginas de cada proveedor: Kahoot! Go indica un límite de 40 participantes en la tabla de planes y de 10 en las FAQ; Gimkit Basic incluye informes y modos destacados para todos los estudiantes que quieras, con 5 jugadores en los modos Pro Exclusive; una licencia de aula de Vocabulary.com cuesta $199 al año por 25 estudiantes. Confirma siempre los precios actuales en el sitio de cada proveedor.',
 
     whyTitle: 'Por qué los maestros eligen LexiClash',
     whyCards: [
       { title: 'Un solo precio pequeño', desc: 'Todos los modos de juego, clases ilimitadas e informes en un único plan docente: 7 días gratis con tarjeta y después $9 al mes. Los estudiantes siempre juegan gratis.' },
-      { title: 'Sin inicio de sesión de estudiantes', desc: 'Los estudiantes se unen con un código. Nada que configurar, sin datos de estudiantes que administrar — la herramienta más fácil para implementar en toda la escuela.' },
-      { title: 'Juegos de palabras, no cuestionarios', desc: 'Para vocabulario, ortografía y práctica del idioma, los estudiantes encuentran y construyen palabras en lugar de elegir A/B/C/D. Mejor adaptación al objetivo.' },
-      { title: '6 idiomas incl. hebreo RTL', desc: 'Diccionarios nativos para EN/HE/SV/JA/ES/RU — diseñados para aulas de ESL, bilingües e inmersión que los otros no atienden.' },
-      { title: 'Duelos de vocabulario 1v1', desc: 'Empareja estudiantes para batallas de palabras cara a cara de 2–3 minutos — un modo que ninguno de estos tres ofrece.' },
+      { title: 'Sin inicio de sesión de estudiantes', desc: 'Los estudiantes se unen con un código. No tienes que crear cuentas ni restablecer contraseñas.' },
+      { title: 'Juegos de palabras, no cuestionarios', desc: 'Para vocabulario, ortografía y práctica del idioma, los estudiantes encuentran y construyen palabras en lugar de elegir A/B/C/D.' },
+      { title: '6 idiomas incl. hebreo RTL', desc: 'Diccionarios nativos para EN/HE/SV/JA/ES/RU, para aulas de ESL, bilingües y de inmersión.' },
+      { title: 'Duelos de vocabulario 1v1', desc: 'Empareja estudiantes para duelos de palabras cortos con tu propia lista.' },
       { title: 'Se escala a tu escuela', desc: 'Teacher Pro para todo el equipo, desde $49 por docente al año a partir de 5 docentes, con factura u orden de compra. Mira la página Para escuelas.' },
     ],
 
@@ -365,33 +361,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: 'para trivias, recuperación de hechos y cuestionarios de revisión dirigidos por presentación, su formato de concurso está diseñado especialmente y es difícil de superar.',
     whenGimkits: 'su bucle de dinero/mejora es genuinamente motivador para días de revisión cuando quieres un gancho de economía de juego.',
     whenVocabularys: 'para dominio de vocabulario profundo, adaptativo y alineado con el currículo con progresión por estudiante, es una plataforma dedicada fuerte.',
-    whenFinal: 'Muchos maestros usan más de una. El punto no es que los otros sean malos — es que LexiClash está hecho justo para formar palabras en vivo, en varios idiomas y sin cuentas de estudiantes.',
+    whenFinal: 'Puedes usar más de una. Si quieres formar palabras en vivo, en varios idiomas y sin cuentas de estudiantes, LexiClash está hecho justo para eso.',
 
     faqTitle: 'Preguntas frecuentes',
     faqs: [
       {
         q: '¿Cuál es el mejor juego de vocabulario para el aula?',
-        a: 'Para práctica de palabras y vocabulario específicamente, LexiClash reúne a una clase de hasta 50 estudiantes en una misma partida en vivo, sin inicio de sesión de estudiantes y con diccionarios nativos en 6 idiomas (inglés, hebreo RTL, español, sueco, japonés, ruso). Cuesta así: 7 días gratis con tarjeta y después $9 al mes. Kahoot, Gimkit y Vocabulary.com son herramientas sólidas con sus propios precios: Kahoot limita los jugadores en vivo, Gimkit deja los modos Pro y los informes en Gimkit Pro, y Vocabulary.com no tiene una versión de aula verdaderamente gratuita ($199/aula para comenzar).',
+        a: 'Para practicar palabras y vocabulario, LexiClash reúne a una clase de hasta 50 estudiantes en una misma partida en vivo, sin inicio de sesión de estudiantes y con diccionarios nativos en 6 idiomas (inglés, hebreo RTL, español, sueco, japonés, ruso). Son 7 días gratis con tarjeta y después $9 al mes. Kahoot, Gimkit y Vocabulary.com son herramientas sólidas con sus propios precios: el plan gratuito de Kahoot limita los jugadores en vivo, Gimkit Basic deja los modos Pro Exclusive en 5 jugadores y una licencia de aula de Vocabulary.com cuesta $199 al año por 25 estudiantes.',
       },
       {
         q: '¿Es LexiClash una alternativa gratuita a Gimkit?',
-        a: 'En parte. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles. Gimkit Basic es gratis e ilimitado en los modos destacados, los modos Pro y los informes son de pago, y sus planes escolares cuestan aproximadamente $650–$1,000 por año. La mecánica de economía de juego de Gimkit es divertida para revisar; LexiClash está diseñado específicamente para formación de palabras y vocabulario.',
+        a: 'En parte. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles. Gimkit Basic es gratis, con modos destacados para todos los estudiantes que quieras e informes incluidos. Gimkit Pro añade todos los modos, tareas e imágenes y audio propios, y sus planes de grupo cuestan $650 al año para hasta 20 docentes o $1,000 para una escuela. La economía de juego de Gimkit es divertida para repasar; LexiClash está hecho para formar palabras y practicar vocabulario.',
       },
       {
         q: '¿Es LexiClash una alternativa gratuita a Vocabulary.com?',
-        a: 'Vocabulary.com es una plataforma de vocabulario adaptativa sólida, pero no tiene una versión de aula verdaderamente gratuita — la fijación de precios comienza alrededor de $199 por aula por año. LexiClash ofrece 7 días gratis con tarjeta y después $9 al mes, con juegos de palabras multijugador, duelos 1v1 y 6 idiomas. Para ejercicios adaptativos alineados con el currículo, Vocabulary.com es excelente; para práctica de vocabulario divertida y multijugador, LexiClash encaja mejor.',
+        a: 'Vocabulary.com es una plataforma sólida de vocabulario adaptativo con prueba gratuita. Una licencia de aula para 25 estudiantes cuesta $199 al año. LexiClash ofrece 7 días gratis con tarjeta y después $9 al mes, con juegos de palabras multijugador, duelos 1v1 y 6 idiomas. Elige Vocabulary.com para la práctica adaptativa, que también incluye la competición en vivo Vocabulary Jam, y LexiClash para partidas en vivo en las que se construyen las palabras.',
       },
       {
         q: '¿Cómo compara LexiClash con Kahoot para vocabulario?',
-        a: 'Kahoot es una plataforma de concurso — los estudiantes responden preguntas de opción múltiple en un temporizador. LexiClash es un juego de formación de palabras — los estudiantes buscan, construyen y reconocen palabras. Para vocabulario, ortografía y práctica del idioma, la formación de palabras es mejor que la opción múltiple. En cuanto al precio, Kahoot tiene una versión gratuita de hasta 40 jugadores y deja las funciones avanzadas en Kahoot+; LexiClash ofrece 7 días gratis con tarjeta y después $9 al mes.',
+        a: 'Kahoot es una plataforma de concursos: los estudiantes responden preguntas con un temporizador. LexiClash es un juego de formar palabras: los estudiantes buscan, construyen y reconocen palabras. Kahoot va bien para comprobar qué significan las palabras; LexiClash, para escribirlas y encontrarlas. En cuanto al precio, Kahoot tiene un plan gratuito (límite de 40 participantes en la tabla de planes, 10 en las FAQ) y más funciones en Kahoot!+; LexiClash ofrece 7 días gratis con tarjeta y después $9 al mes.',
       },
       {
         q: '¿Los estudiantes necesitan cuentas o inicios de sesión?',
-        a: 'No. Los estudiantes se unen a un juego de clase LexiClash con un código — sin cuentas que configurar, sin datos de estudiantes que administrar. Eso hace que un despliegue en toda la escuela o distrito sea mucho más simple que las herramientas que requieren nómina o inicio de sesión antes de jugar.',
+        a: 'No. Los estudiantes se unen a una partida de clase de LexiClash con un código. No hay cuentas que crear ni listas de clase que subir, así que es sencillo usarlo en toda la escuela.',
       },
       {
         q: '¿Cuál es mejor para aulas ESL o multilingües?',
-        a: 'LexiClash, por mucho: tiene diccionarios nativos para inglés, hebreo (RTL completo), español, sueco, japonés y ruso, para que los juegos de palabras funcionen en el idioma de destino. Kahoot, Gimkit y Vocabulary.com están centrados en inglés y no tienen mecánicas de juego de idioma vinculadas a diccionarios por idioma.',
+        a: 'LexiClash tiene diccionarios nativos para inglés, hebreo (RTL completo), español, sueco, japonés y ruso, así que sus juegos comprueban palabras reales en el idioma que enseñas. Las preguntas de Kahoot se pueden escribir en cualquier idioma, y Gimkit tiene un ajuste de idioma personalizado. Elige según la actividad: preguntas en tu idioma, o formar palabras en uno de estos seis.',
       },
       {
         q: '¿Puede una escuela o distrito completo usar LexiClash?',
@@ -408,7 +404,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
 
     finalTitle: '¿Lo llevas a tu escuela?',
     finalBody:
-      'Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Si estás pensando en un despliegue más amplio — o quieres saber cómo se ven las opciones de escuela y distrito — cuéntanos sobre tu escuela y te llevaremos temprano.',
+      'Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Si estás pensando en un despliegue más amplio o quieres saber cómo se ven las opciones de escuela y distrito — cuéntanos sobre tu escuela y te llevaremos temprano.',
     finalCtaPlay: 'Prueba una partida de clase',
     finalCtaSchools: 'Cuéntanos sobre tu escuela',
   },
@@ -423,33 +419,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — השוואה כנה.',
     heroTitle: 'משחק אוצר המילים שכל הכיתה משחקת יחד, בלי חשבונות תלמידים.',
     intro:
-      'Kahoot, Gimkit ו-Vocabulary.com הם כלים טובים — אבל כל אחד מגביל או מתמחר את הגרסה החינם בדרך שפוגעת בכיתה אמיתית. Kahoot מגביל משחקים חי, Gimkit שומר את מצבי ה-Pro ואת הדוחות ל-Gimkit Pro, ו-Vocabulary.com אין לה בכלל גרסת כיתה חינם. גם ל-LexiClash אין תוכנית מורים חינמית: 7 ימים חינם עם כרטיס, ואז $9 לחודש, עם עד 50 תלמידים במשחק כיתתי, בלי חשבונות תלמידים, עם דו קרבות 1v1, ומילונים מובנים בשש שפות. הנה ההשוואה הכנה זו לצד זו.',
+      'Kahoot, Gimkit ו-Vocabulary.com הם כלים טובים, וכל אחד מהם מתמחר שימוש בכיתה בדרך אחרת. בתוכנית החינמית של Kahoot יש הגבלה על מספר השחקנים, ב-Gimkit Basic מצבי Pro Exclusive מוגבלים ל-5 שחקנים, ו-Vocabulary.com מוכר רישיון שנתי לכיתה. גם ל-LexiClash אין תוכנית מורים חינמית: 7 ימים חינם עם כרטיס, ואז $9 לחודש, עם עד 50 תלמידים במשחק כיתתי, בלי חשבונות תלמידים, עם דו קרבות 1v1 ומילונים מובנים בשש שפות. הנה ההשוואה הכנה, זה לצד זה.',
     ctaPlayClass: 'נסו משחק כיתתי',
     ctaForSchools: 'לבתי ספר ומחוזות',
 
-    comparisonTitle: 'זה לצד זה, ללא טרנדים',
+    comparisonTitle: 'זה לצד זה, בלי הטיות',
     comparisonTableFeatureHeader: 'תכונה',
     compareRows: [
-      ['חינם לכיתה מלאה', '7 ימים חינם, עד 50 תלמידים', 'עד 40 שחקנים', 'חינם במצבים נבחרים; 5 במצבי Pro', '✗ ללא גרסה חינם'],
-      ['רמה בתשלום (בתי ספר)', '$9 לחודש; בתי ספר $49 למורה לשנה', 'Kahoot+ לכל מורה', '~$650–$1,000/שנה', '~$199/כיתה/שנה'],
-      ['ללא כניסה לתלמידים', '✓ הצטרף לפי קוד', '✓ PIN', 'מבוסס חשבון', 'מבוסס חשבון'],
+      ['חינם לכיתה מלאה', '7 ימים חינם, עד 50 תלמידים', '40 בטבלת התוכניות, 10 ב-FAQ', 'חינם במצבים נבחרים; 5 במצבי Pro', 'תקופת ניסיון חינם, ואז רישיון שנתי'],
+      ['רמה בתשלום (בתי ספר)', '$9 לחודש; בתי ספר $49 למורה לשנה', 'Kahoot!+ לכל מורה', '$650 לשנה (עד 20 מורים) או $1,000 לשנה (בית ספר)', '$199 לשנה ל-25 תלמידים'],
+      ['בלי כניסה לתלמידים', '✓ מצטרפים עם קוד', '✓ PIN, קישור או QR', '✓ קוד משחק או QR', 'Vocabulary Jam: קוד של המארח'],
       ['פורמט ליבה', 'משחק יצירת מילים', 'חידון / בחירה מרובה', 'חידון + כלכלת משחק', 'תרגילי אוצר מילים אדפטיביים'],
-      ['דו קרבות 1v1', '✓ מובנה', '✗', '✗', '✗'],
-      ['שפות (מילון נטיבי)', '✓ EN/HE/SV/JA/ES/RU', 'טקסט בכל שפה; ללא מילון', 'ממוקדת באנגלית', 'ממוקדת באנגלית'],
-      ['עברית (מימין לשמאל)', '✓', '✗', '✗', '✗'],
+      ['משחק כיתתי חי', '✓ עד 50, וגם דו קרבות 1v1', '✓ חידון חי', '✓ ערכות במשחק חי', '✓ Vocabulary Jam'],
+      ['שפות', '✓ מילונים: EN/HE/SV/JA/ES/RU', 'שאלות בכל שפה', 'הגדרת שפה מותאמת', 'אוצר מילים באנגלית'],
       ['הטוב ביותר ל', 'אוצר מילים, איות, ESL', 'טריוויה / ציטוט עובדות', 'סקירה עם לולאת משחק', 'שליטה באוצר מילים אדפטיבית'],
-      ['זמן הגדרה', 'פחות מ-60 שניות', '2-5 דקות/חידון', '2-5 דקות/ערכה', 'חשבון + הגדרת רשימה'],
+      ['איך מתחילים', 'בוחרים או מדביקים רשימת מילים', 'בוחרים או כותבים חידון', 'בוחרים או כותבים ערכה', 'בוחרים רשימת מילים'],
     ] as const,
     comparePricingFooter:
-      'תמחור מ-2026, מעמודי תמחור ציבוריים: גרסה חינם של Kahoot מגבילה משחקים חי עם Kahoot+ לתכונות מתקדמות; Gimkit Basic חינמי וללא הגבלה במצבים הנבחרים, מצבי Pro ודוחות בתשלום, תוכניות בתי ספר ~$650–$1,000/שנה; Vocabulary.com מ-~$199/כיתה/שנה ללא גרסת כיתה חינם. תמיד אמת את התמחור הנוכחי בעמוד של כל ספק.',
+      'נבדק ב-1 בינואר 2027 בעמודים של כל ספק: ב-Kahoot! Go מופיעה מגבלה של 40 משתתפים בטבלת התוכניות ו-10 ב-FAQ; Gimkit Basic כולל דוחות ומצבים נבחרים לכמה תלמידים שרוצים, ומצבי Pro Exclusive מוגבלים ל-5 שחקנים; רישיון כיתה ב-Vocabulary.com עולה $199 לשנה ל-25 תלמידים. תמיד כדאי לבדוק את המחיר העדכני באתר של כל ספק.',
 
     whyTitle: 'למה מורים בוחרים ב-LexiClash',
     whyCards: [
       { title: 'מחיר אחד קטן', desc: 'כל מצבי המשחק, כיתות ללא הגבלה ודוחות בתוכנית מורים אחת: 7 ימים חינם עם כרטיס, ואז $9 לחודש. תלמידים תמיד משחקים בחינם.' },
-      { title: 'ללא כניסה לתלמידים', desc: 'תלמידים מצטרפים עם קוד. לא צריך להגדיר, ללא נתוני תלמידים לניהול — הכלי הקל ביותר להרמה ברמה בית הספר.' },
-      { title: 'משחקי מילים, לא חידונים', desc: 'עבור אוצר מילים, איות ותרגול שפה, תלמידים מוצאים ובונים מילים במקום לבחור A/B/C/D. התאמה טובה יותר לתכלית.' },
-      { title: '6 שפות כולל עברית (מימין לשמאל)', desc: 'מילונים מובנים עבור EN/HE/SV/JA/ES/RU — בנוי לכיתות ESL, דו-לשוניות וטבילה שאחרים לא משרתים.' },
-      { title: 'דו קרבות אוצר מילים 1v1', desc: 'זווג תלמידים לקרבות מילים פנים אל פנים של 2-3 דקות — מצב שאחד מהשלושה לא מציע.' },
+      { title: 'בלי כניסה לתלמידים', desc: 'התלמידים מצטרפים עם קוד. לא צריך לפתוח להם חשבונות או לאפס סיסמאות.' },
+      { title: 'משחקי מילים, לא חידונים', desc: 'עבור אוצר מילים, איות ותרגול שפה, תלמידים מוצאים ובונים מילים במקום לבחור A/B/C/D.' },
+      { title: '6 שפות כולל עברית (מימין לשמאל)', desc: 'מילונים מובנים ל-EN/HE/SV/JA/ES/RU, לכיתות אנגלית, לכיתות דו-לשוניות ולכיתות טבילה בשפה.' },
+      { title: 'דו קרבות אוצר מילים 1v1', desc: 'מזווגים תלמידים לקרבות מילים קצרים, אחד מול אחד, על רשימת המילים שלכם.' },
       { title: 'מתרחב לבית הספר שלך', desc: 'Teacher Pro לכל הצוות, החל מ-$49 למורה לשנה מ-5 מורים ומעלה, בחשבונית או בהזמנת רכש. הפרטים בעמוד לבתי ספר.' },
     ],
 
@@ -457,33 +452,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: 'לטריוויה, ציטוט עובדות וחידונים סקירה מונעים הצגה, פורמט המשחק שלו בנוי למטרה וקשה להשמיט.',
     whenGimkits: 'לולאת המשחק שלה של כסף/שדרוג היא באמת מוטיבציה לימי סקירה כשאתה רוצה קולב כלכלת משחק.',
     whenVocabularys: 'לשליטה עמוקה, אדפטיבית ומיושרת בתוכנית לימודים בהתקדמות לתלמיד, היא פלטפורמה ייעודית חזקה.',
-    whenFinal: 'מורים רבים משתמשים ביותר מאחד. העניין אינו שאחרים רעים — זה ש-LexiClash נבנה בדיוק בשביל בניית מילים חיה, בכמה שפות ובלי חשבונות תלמידים.',
+    whenFinal: 'אפשר להשתמש ביותר מכלי אחד. אם אתם רוצים בניית מילים חיה, בכמה שפות ובלי חשבונות תלמידים, LexiClash נבנה בדיוק בשביל זה.',
 
     faqTitle: 'שאלות נפוצות',
     faqs: [
       {
         q: 'מהו משחק אוצר המילים הטוב ביותר לכיתה?',
-        a: 'עבור תרגול מילים ואוצר מילים ספציפיים, LexiClash מכניס כיתה שלמה של עד 50 תלמידים למשחק חי אחד, בלי חשבונות תלמידים ועם מילונים מובנים בשש שפות (אנגלית, עברית (מימין לשמאל), ספרדית, שוודית, יפנית, רוסית). המחיר: 7 ימים חינם עם כרטיס, ואז $9 לחודש. Kahoot, Gimkit ו-Vocabulary.com הם כלים חזקים עם מחירים משלהם: Kahoot מגביל את מספר השחקנים, Gimkit שומר את מצבי ה-Pro ואת הדוחות ל-Gimkit Pro, ול-Vocabulary.com אין גרסת כיתה חינם אמיתית ($199/כיתה להתחיל).',
+        a: 'לתרגול מילים ואוצר מילים, LexiClash מכניס כיתה שלמה של עד 50 תלמידים למשחק חי אחד, בלי חשבונות תלמידים ועם מילונים מובנים בשש שפות (אנגלית, עברית (מימין לשמאל), ספרדית, שוודית, יפנית, רוסית). המחיר: 7 ימים חינם עם כרטיס, ואז $9 לחודש. Kahoot, Gimkit ו-Vocabulary.com הם כלים חזקים עם מחירים משלהם: התוכנית החינמית של Kahoot מגבילה את מספר השחקנים, ב-Gimkit Basic מצבי Pro Exclusive מוגבלים ל-5 שחקנים, ורישיון כיתה ב-Vocabulary.com עולה $199 לשנה ל-25 תלמידים.',
       },
       {
         q: 'האם LexiClash חלופה חינם ל-Gimkit?',
-        a: 'חלקית. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. Gimkit Basic חינמי וללא הגבלה במצבים הנבחרים, מצבי Pro ודוחות בתשלום, ותוכניות בתי הספר עולות בערך $650–$1,000 בשנה. מכניקת כלכלת המשחק של Gimkit היא מהנה לסקירה; LexiClash בנוי במטרה ליצירת מילים ואוצר מילים.',
+        a: 'חלקית. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. Gimkit Basic חינמי, עם מצבים נבחרים לכמה תלמידים שרוצים ועם דוחות. Gimkit Pro מוסיף את כל המצבים, מטלות והעלאת תמונות ושמע, והתוכניות הקבוצתיות עולות $650 לשנה לעד 20 מורים או $1,000 לבית ספר. כלכלת המשחק של Gimkit כיפית לחזרה; LexiClash בנוי ליצירת מילים ולאוצר מילים.',
       },
       {
         q: 'האם LexiClash חלופה חינם ל-Vocabulary.com?',
-        a: 'Vocabulary.com היא פלטפורמה חזקה של אוצר מילים אדפטיבי, אבל אין לה גרסת כיתה חינם אמיתית — התמחור מתחיל בסביבות $199 לכיתה בשנה. ב-LexiClash 7 ימים חינם עם כרטיס, ואז $9 לחודש, עם משחקי מילים לכמה שחקנים, דו קרבות 1v1 ו-6 שפות. לתרגילים אדפטיביים מיושרים בתוכנית לימודים Vocabulary.com מעולה; לתרגול אוצר מילים כיפי עם כל הכיתה LexiClash מתאימה טוב יותר.',
+        a: 'Vocabulary.com היא פלטפורמה חזקה ללימוד אוצר מילים אדפטיבי, עם תקופת ניסיון חינם. רישיון כיתה ל-25 תלמידים עולה $199 לשנה. ב-LexiClash מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש, עם משחקי מילים לכל הכיתה, דו קרבות 1v1 ו-6 שפות. Vocabulary.com מתאימה לתרגול אדפטיבי, ויש בה גם תחרות חיה בשם Vocabulary Jam; LexiClash מתאים למשחקים חיים שבהם התלמידים בונים את המילים.',
       },
       {
         q: 'כיצד LexiClash משווה ל-Kahoot עבור אוצר מילים?',
-        a: 'Kahoot היא פלטפורמת משחק חידון — תלמידים עונים לשאלות בחירה מרובה בטיימר. LexiClash היא משחק יצירת מילים — תלמידים חיפושים, בונים ומזהים מילים. עבור אוצר מילים, איות ותרגול שפה, יצירת מילים היא התאמה טובה יותר מבחירה מרובה. ומבחינת מחיר, ל-Kahoot יש גרסה חינמית לעד 40 שחקנים והתכונות המתקדמות ב-Kahoot+; ב-LexiClash 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
+        a: 'Kahoot היא פלטפורמת חידונים: התלמידים עונים על שאלות מול שעון. LexiClash הוא משחק יצירת מילים: התלמידים מחפשים, בונים ומזהים מילים. Kahoot מתאים לבדוק מה פירוש המילים; LexiClash מתאים לאיות ולמציאת מילים. מבחינת מחיר, ל-Kahoot יש תוכנית חינמית (מגבלה של 40 משתתפים בטבלת התוכניות, 10 ב-FAQ) ועוד תכונות ב-Kahoot!+; ב-LexiClash 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
       },
       {
         q: 'תלמידים צריכים חשבונות או כניסות?',
-        a: 'לא. תלמידים מצטרפים למשחק כיתה LexiClash עם קוד — ללא חשבונות לאספקה ללא נתוני תלמידים לניהול. זה הופך התפשטות ברחבי בית הספר או מחוז לפשוטה הרבה יותר מאשר כלים הדורשים רישום או כניסה לפני משחק.',
+        a: 'לא. התלמידים מצטרפים למשחק כיתה ב-LexiClash עם קוד. לא צריך לפתוח חשבונות או להעלות רשימת תלמידים, ולכן קל להכניס אותו לכל בית הספר.',
       },
       {
         q: 'איזה הטוב ביותר לכיתות ESL או רב-לשוניות?',
-        a: 'LexiClash, בשולי רחוקים: יש לה מילונים מובנים לאנגלית, עברית (RTL מלא), ספרדית, שוודית, יפנית ורוסית, אז משחקי מילים עובדים בשפת המטרה. Kahoot, Gimkit ו-Vocabulary.com ממוקדות באנגלית ואין להן מכניקות משחק שפה הקשורות למילונים לכל שפה.',
+        a: 'ל-LexiClash יש מילונים מובנים לאנגלית, עברית (RTL מלא), ספרדית, שוודית, יפנית ורוסית, כך שמשחקי המילים בודקים מילים אמיתיות בשפה שאתם מלמדים. ב-Kahoot אפשר לכתוב שאלות בכל שפה, וב-Gimkit יש הגדרת שפה מותאמת. בחרו לפי הפעילות: שאלות חידון בשפה שלכם, או בניית מילים באחת משש השפות האלה.',
       },
       {
         q: 'האם בית ספר או מחוז שלם יכול להשתמש ב-LexiClash?',
@@ -500,7 +495,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
 
     finalTitle: 'מביא את זה לבית הספר שלך?',
     finalBody:
-      'אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים. אם אתה חושב על התפשטות רחבה יותר — או רוצה לדעת איך נראות אפשרויות בית ספר ומחוז — ספר לנו על בית הספר שלך ואנחנו נביא אותך בזמן מוקדם.',
+      'אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים. אם אתה חושב על התפשטות רחבה יותר או רוצה לדעת איך נראות אפשרויות בית ספר ומחוז — ספר לנו על בית הספר שלך ואנחנו נביא אותך בזמן מוקדם.',
     finalCtaPlay: 'נסו משחק כיתתי',
     finalCtaSchools: 'ספר לנו על בית הספר שלך',
   },
@@ -515,33 +510,32 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     twitterDescription: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — честное сравнение.',
     heroTitle: 'Игра для обучения лексике, в которую играет весь класс, без входа для учеников.',
     intro:
-      'Kahoot, Gimkit и Vocabulary.com — все хорошие инструменты — но каждый ограничивает или устанавливает цену на свою бесплатную версию так, что влияет на реальный класс. Kahoot ограничивает количество активных игроков, Gimkit оставляет режимы Pro и отчёты в Gimkit Pro, а Vocabulary.com вообще не имеет бесплатной версии для класса. У LexiClash тоже нет бесплатного плана для учителя: 7 дней бесплатно с картой, затем $9 в месяц, до 50 учеников в игре с классом, без входа учеников, с 1v1 дуэлями и нативными словарями на шести языках. Вот честное сравнение этих решений.',
+      'Kahoot, Gimkit и Vocabulary.com — хорошие инструменты, и каждый по-своему берёт плату за работу с классом. Бесплатный план Kahoot ограничивает число игроков, в Gimkit Basic режимы Pro Exclusive рассчитаны на 5 игроков, а Vocabulary.com продаёт годовую лицензию на класс. У LexiClash тоже нет бесплатного плана для учителя: 7 дней бесплатно с картой, затем $9 в месяц, до 50 учеников в игре с классом, без входа учеников, с дуэлями 1v1 и нативными словарями на шести языках. Вот честное сравнение.',
     ctaPlayClass: 'Попробовать игру для класса',
     ctaForSchools: 'Для школ и округов',
 
     comparisonTitle: 'Рядом, без уловок',
     comparisonTableFeatureHeader: 'Функция',
     compareRows: [
-      ['Бесплатно для полного класса', '7 дней бесплатно, до 50 учеников', 'Ограничение 40 игроков', 'Бесплатно в избранных режимах; 5 в режимах Pro', '✗ Нет бесплатной версии'],
-      ['Платная версия (школы)', '$9/мес.; школам $49 за учителя в год', 'Kahoot+ на учителя', '~$650–$1,000/год', '~$199/класс/год'],
-      ['Без входа учеников', '✓ Присоединиться по коду', '✓ PIN', 'На основе аккаунта', 'На основе аккаунта'],
+      ['Бесплатно для полного класса', '7 дней бесплатно, до 50 учеников', '40 в таблице планов, 10 в FAQ', 'Бесплатно в избранных режимах; 5 в режимах Pro', 'Пробный период, затем годовая лицензия'],
+      ['Платная версия (школы)', '$9/мес.; школам $49 за учителя в год', 'Kahoot!+ на учителя', '$650/год (до 20 учителей) или $1,000/год (школа)', '$199/год за 25 учеников'],
+      ['Без входа учеников', '✓ Вход по коду', '✓ PIN, ссылка или QR', '✓ Код игры или QR', 'Vocabulary Jam: код ведущего'],
       ['Основной формат', 'Игра на составление слов', 'Викторина / множественный выбор', 'Викторина + игровая экономика', 'Адаптивные упражнения по лексике'],
-      ['1v1 дуэли', '✓ Встроено', '✗', '✗', '✗'],
-      ['Языки (нативные словари)', '✓ EN/HE/SV/JA/ES/RU', 'Текст на любом языке; нет словаря', 'Ориентирована на английский', 'Ориентирована на английский'],
-      ['Еврейский RTL', '✓', '✗', '✗', '✗'],
+      ['Живая игра с классом', '✓ До 50 учеников и дуэли 1v1', '✓ Живая викторина', '✓ Живая игра по наборам', '✓ Vocabulary Jam'],
+      ['Языки', '✓ Словари: EN/HE/SV/JA/ES/RU', 'Вопросы на любом языке', 'Настройка своего языка', 'Английская лексика'],
       ['Лучше всего для', 'Лексика, орфография, ESL', 'Викторина / вспоминание фактов', 'Повторение с игровым циклом', 'Адаптивное овладение лексикой'],
-      ['Время настройки', 'Менее 60 секунд', '2-5 мин/викторина', '2-5 мин/набор', 'Аккаунт + настройка списка'],
+      ['Как начать', 'Выбрать или вставить список слов', 'Выбрать или составить викторину', 'Выбрать или составить набор', 'Выбрать список слов'],
     ] as const,
     comparePricingFooter:
-      'Цены по состоянию на 2026 год, с официальных страниц цен: бесплатная версия Kahoot ограничивает активных игроков, Kahoot+ для расширенных функций; Gimkit Basic бесплатен и не ограничен в избранных режимах, режимы Pro и отчёты платные, школьные планы ~$650–$1,000/год; Vocabulary.com начиная с ~$199/класс/год без бесплатной версии для класса. Всегда проверяйте текущие цены на сайте каждого поставщика.',
+      'Проверено 1 января 2027 года на страницах самих сервисов: у Kahoot! Go в таблице планов указан лимит 40 участников, а в FAQ 10; Gimkit Basic включает отчёты и избранные режимы для любого числа учеников, а режимы Pro Exclusive — до 5 игроков; лицензия Vocabulary.com на класс из 25 учеников стоит $199 в год. Всегда проверяйте текущие цены на сайте каждого сервиса.',
 
     whyTitle: 'Почему учителя выбирают LexiClash',
     whyCards: [
       { title: 'Одна небольшая цена', desc: 'Все режимы, неограниченное число классов и отчёты в одном плане для учителя: 7 дней бесплатно с картой, затем $9 в месяц. Ученики всегда играют бесплатно.' },
-      { title: 'Без входа учеников', desc: 'Студенты присоединяются по коду. Ничего не нужно настраивать, нет данных учеников для управления — самый простой инструмент для развертывания по всей школе.' },
-      { title: 'Словесные игры, не викторины', desc: 'Для обучения лексике, орфографии и практики языка ученики ищут и составляют слова вместо выбора A/B/C/D. Лучше всего соответствует цели.' },
-      { title: '6 языков включая иврит (RTL)', desc: 'Нативные словари для EN/HE/SV/JA/ES/RU — разработано для ESL, двуязычных и погружающих классов, которых другие не обслуживают.' },
-      { title: '1v1 лексические дуэли', desc: 'Спарьте учеников на 2-3 минутные словесные поединки лицом к лицу — режим, который ни один из этих трех не предлагает.' },
+      { title: 'Без входа учеников', desc: 'Ученики входят по коду. Вам не нужно создавать аккаунты и сбрасывать пароли.' },
+      { title: 'Словесные игры, не викторины', desc: 'Для обучения лексике, орфографии и практики языка ученики ищут и составляют слова вместо выбора A/B/C/D.' },
+      { title: '6 языков включая иврит (RTL)', desc: 'Нативные словари EN/HE/SV/JA/ES/RU: для изучения английского, двуязычных классов и языкового погружения.' },
+      { title: 'Словарные дуэли 1v1', desc: 'Объединяйте учеников в пары для коротких словесных поединков по вашему списку слов.' },
       { title: 'Масштабируется для вашей школы', desc: 'Teacher Pro для всей команды: от $49 за учителя в год при подключении от 5 учителей, по счёту или заказу на закупку. Подробнее на странице "Для школ".' },
     ],
 
@@ -549,33 +543,33 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whenKahoots: 'для викторин, вспоминания фактов и викторин на основе презентаций, его формат викторины специально разработан и трудно превзойти.',
     whenGimkits: 'его игровой цикл денег/улучшений действительно мотивирует в дни повторения, когда вам нужен крючок игровой экономики.',
     whenVocabularys: 'для глубокого, адаптивного овладения лексикой, согласованного с учебной программой, с прогрессом на ученика, это мощная специализированная платформа.',
-    whenFinal: 'Многие учителя используют более одного. Суть не в том, что другие плохи — а в том, что LexiClash создана именно для живой игры в слова на разных языках и без входа для учеников.',
+    whenFinal: 'Можно пользоваться несколькими сразу. Если вам нужна живая игра в составление слов на разных языках и без входа для учеников, LexiClash создана именно для этого.',
 
     faqTitle: 'Часто задаваемые вопросы',
     faqs: [
       {
         q: 'Какая игра лучше всего подходит для обучения лексике в классе?',
-        a: 'Для практики слов и лексики в частности, LexiClash собирает целый класс до 50 учеников в одной живой игре, без входа учеников и с нативными словарями на 6 языках (английский, иврит (RTL), испанский, шведский, японский, русский). Цена: 7 дней бесплатно с картой, затем $9 в месяц. Kahoot, Gimkit и Vocabulary.com — мощные инструменты со своими ценами: Kahoot ограничивает число игроков, Gimkit оставляет режимы Pro и отчёты в Gimkit Pro, а Vocabulary.com не имеет реальной бесплатной версии для класса ($199/класс для начала).',
+        a: 'Для практики слов и лексики LexiClash собирает целый класс до 50 учеников в одной живой игре, без входа учеников и с нативными словарями на 6 языках (английский, иврит (RTL), испанский, шведский, японский, русский). Цена: 7 дней бесплатно с картой, затем $9 в месяц. Kahoot, Gimkit и Vocabulary.com — сильные инструменты со своими ценами: бесплатный план Kahoot ограничивает число игроков, в Gimkit Basic режимы Pro Exclusive рассчитаны на 5 игроков, а лицензия Vocabulary.com на класс из 25 учеников стоит $199 в год.',
       },
       {
         q: 'Является ли LexiClash бесплатной альтернативой Gimkit?',
-        a: 'Частично. Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените. Gimkit Basic бесплатен и не ограничен в избранных режимах, режимы Pro и отчёты платные, а школьные планы стоят примерно $650–$1,000 в год. Механика игровой экономики Gimkit забавна для повторения; LexiClash специально разработана для составления слов и лексики.',
+        a: 'Частично. Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените. Gimkit Basic бесплатен: избранные режимы для любого числа учеников и отчёты. Gimkit Pro добавляет все режимы, задания, свои изображения и аудио, а групповые планы стоят $650 в год до 20 учителей или $1,000 на школу. Игровая экономика Gimkit хороша для повторения; LexiClash создана для составления слов и лексики.',
       },
       {
         q: 'Является ли LexiClash бесплатной альтернативой Vocabulary.com?',
-        a: 'Vocabulary.com — это мощная адаптивная платформа лексики, но у нее нет реальной бесплатной версии для класса — цены начинаются около $199 за класс в год. LexiClash: 7 дней бесплатно с картой, затем $9 в месяц, с многопользовательскими словесными играми, 1v1 дуэлями и 6 языками. Для адаптивных упражнений, согласованных с учебной программой, Vocabulary.com отличная; для веселой многопользовательской практики лексики LexiClash подходит лучше.',
+        a: 'Vocabulary.com — сильная адаптивная платформа для лексики с бесплатным пробным периодом. Лицензия на класс из 25 учеников стоит $199 в год. LexiClash: 7 дней бесплатно с картой, затем $9 в месяц, с многопользовательскими словесными играми, дуэлями 1v1 и 6 языками. Vocabulary.com подойдёт для адаптивных упражнений, там есть и живое соревнование Vocabulary Jam; LexiClash для живых игр, где ученики сами составляют слова.',
       },
       {
         q: 'Как LexiClash сравнивается с Kahoot по лексике?',
-        a: 'Kahoot — это платформа викторины — ученики отвечают на вопросы с множественным выбором по таймеру. LexiClash — это игра на составление слов — ученики ищут, составляют и узнают слова. Для лексики, орфографии и практики языка составление слов лучше соответствует задаче, чем множественный выбор. О цене: у Kahoot есть бесплатная версия до 40 игроков, а расширенные функции входят в Kahoot+; LexiClash: 7 дней бесплатно с картой, затем $9 в месяц.',
+        a: 'Kahoot — платформа для викторин: ученики отвечают на вопросы на время. LexiClash же игра на составление слов: ученики ищут, составляют и узнают слова. Kahoot удобен, чтобы проверить значение слов, LexiClash удобен, чтобы тренировать правописание и поиск слов. О цене: у Kahoot есть бесплатный план (лимит 40 участников в таблице планов, 10 в FAQ), остальное входит в Kahoot!+; LexiClash: 7 дней бесплатно с картой, затем $9 в месяц.',
       },
       {
         q: 'Нужны ли ученикам аккаунты или входы?',
-        a: 'Нет. Ученики присоединяются к игре класса LexiClash по коду — нет аккаунтов для подготовки и нет данных учеников для управления. Это делает развертывание по всей школе или округу намного проще, чем инструменты, требующие регистрации или входа до игры.',
+        a: 'Нет. Ученики входят в игру класса LexiClash по коду. Не нужно создавать аккаунты и загружать список класса, поэтому подключить всю школу несложно.',
       },
       {
         q: 'Какой лучше всего для ESL или многоязычных классов?',
-        a: 'LexiClash, и это не близко: у нее есть нативные словари для английского, иврита (полный RTL), испанского, шведского, японского и русского языков, поэтому словесные игры работают на целевом языке. Kahoot, Gimkit и Vocabulary.com ориентированы на английский и не имеют механики словесных игр, связанной со словарями для каждого языка.',
+        a: 'У LexiClash есть нативные словари английского, иврита (полный RTL), испанского, шведского, японского и русского, поэтому игра проверяет настоящие слова на языке, который вы преподаёте. Вопросы в Kahoot можно писать на любом языке, а в Gimkit есть настройка своего языка. Выбирайте по заданию: вопросы викторины на вашем языке или составление слов на одном из этих шести.',
       },
       {
         q: 'Может ли вся школа или округ использовать LexiClash?',
@@ -592,7 +586,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
 
     finalTitle: 'Приносите это в вашу школу?',
     finalBody:
-      'Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените. Если вы думаете о более широком развертывании — или хотите узнать, как выглядят варианты школы и округа — расскажите нам о вашей школе, и мы привлечем вас рано.',
+      'Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените. Если вы думаете о более широком развертывании или хотите узнать, как выглядят варианты школы и округа — расскажите нам о вашей школе, и мы привлечем вас рано.',
     finalCtaPlay: 'Попробовать игру для класса',
     finalCtaSchools: 'Расскажите нам о вашей школе',
   },

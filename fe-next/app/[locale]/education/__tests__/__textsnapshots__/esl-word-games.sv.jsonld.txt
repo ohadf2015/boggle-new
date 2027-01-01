@@ -102,7 +102,7 @@
       "name": "Hur hjälper ordspel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Stärker stavning, ordförråd, snabbhet under tryck — allt som hjälper till flyt. Flerspelar engagerar, speciellt tonåringar."
+        "text": "Eleverna tränar stavning, ordigenkänning och att plocka fram ord snabbt, och en liverunda ger hela klassen en anledning att vara med. De fungerar bäst tillsammans med tal och läsning."
       }
     },
     {
@@ -118,7 +118,7 @@
       "name": "Fungerar för vuxna?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolut. Vuxna och universitet använder LexiClash för ordförrådsuppgifter."
+        "text": "Ja. Du väljer ordlistan, så en runda kan handla om jobb, resor eller akademiska ord."
       }
     },
     {

@@ -41,9 +41,9 @@ describe('ComparisonTable', () => {
     expect(screen.getAllByText('No')).toHaveLength(falseCount);
   });
 
-  it('renders text cells verbatim (e.g. the 2-50 multiplayer value)', () => {
+  it('renders text cells verbatim (e.g. how each game is played)', () => {
     render(<ComparisonTable />);
-    expect(screen.getByText('2-50')).toBeInTheDocument();
-    expect(screen.getAllByText('Por turnos').length).toBe(2);
+    expect(screen.getByText('Una cuadrícula para toda la sala')).toBeInTheDocument();
+    expect(screen.getAllByText('Tablero y atril').length).toBe(2);
   });
 });

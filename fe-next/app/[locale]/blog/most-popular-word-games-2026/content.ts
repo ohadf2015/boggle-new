@@ -116,7 +116,7 @@ For playing in the browser at the same moment as your friends, there's LexiClash
       {
         content: `What strikes me about 2026 is how ordinary this has become. A daily word puzzle is now something you expect to find next to the news, and even next to your TV shows.
 
-Netflix has one as well: [a new version of Scattergories, playable on its Tudum site and in the Netflix Puzzled app](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). It's all built on the simple pleasure of finding a word that wasn't obvious a second ago.
+Netflix has one as well: [a daily version of Scattergories, playable on its Tudum site](https://www.netflix.com/tudum/puzzled/scattergories). It's all built on the simple pleasure of finding a word that wasn't obvious a second ago.
 
 Grandma was right all along. The pen was just optional.`,
       },
@@ -132,7 +132,7 @@ Grandma was right all along. The pen was just optional.`,
     subtitle:
       'הכול התחיל בחידה שמפתח אחד בנה לבת הזוג שלו. אלה כמה ממשחקי המילים המוכרים ביותר ב-2026, והסיבות האנושיות המפתיעות שכל אחד מהם המריא.',
     category: 'מגמות',
-    readTime: '10 דקות קריאה',
+    readTime: '5 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio:
       'אני בונה את LexiClash, משחק מילים, אז יש לי עניין אישי בנושא. ההטיה מוצהרת.',
@@ -201,7 +201,7 @@ Words With Friends, היום תחת Take-Two Interactive, [עבר 200 מיליו
         title: 'נטפליקס מצטרפת למסיבה — Scattergories',
         content: `גם נטפליקס הצטרפה לחידות היומיות.
 
-באפריל 2026 היא הוסיפה [גרסה מחודשת של Scattergories, שאפשר לשחק באתר Tudum ובאפליקציית Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). יש בה נושאים מיוחדים ורמיזות לסדרות של נטפליקס.
+ב-2026 היא הוסיפה [גרסה יומית של Scattergories, שאפשר לשחק באתר Tudum](https://www.netflix.com/tudum/puzzled/scattergories).
 
 למה ששירות סטרימינג יעשה את זה? הניחוש שלי: סדרה נותנת סיבה לפתוח את האפליקציה לכמה שבועות, וחידה יומית נותנת סיבה לחזור גם מחר.
 
@@ -248,7 +248,7 @@ Words With Friends, היום תחת Take-Two Interactive, [עבר 200 מיליו
     subtitle:
       'Det började med ett pussel som en utvecklare byggde åt sin partner. Här är några av de mest kända ordspelen 2026, och de förvånansvärt mänskliga skälen till varför vart och ett tog fart.',
     category: 'Trender',
-    readTime: '10 min läsning',
+    readTime: '7 min läsning',
     authorName: 'Ohad Fisher',
     authorBio:
       'Jag bygger ordspelet LexiClash, så jag har ett eget intresse i ämnet. Partiskhet noterad.',
@@ -317,7 +317,7 @@ Den skillnaden spelar roll, för de två sorternas spel gör olika saker: det da
         title: 'Netflix hakar på — Scattergories',
         content: `Även Netflix har gett sig in bland de dagliga pusslen.
 
-I april 2026 lade de till [en ny version av Scattergories, som går att spela på sajten Tudum och i appen Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). Den har egna teman och blinkningar till Netflix egna serier.
+2026 lade de till [en daglig version av Scattergories, som går att spela på sajten Tudum](https://www.netflix.com/tudum/puzzled/scattergories).
 
 Varför skulle en streamingtjänst göra det? Min gissning: en serie ger dig en anledning att öppna appen i några veckor, och ett dagligt pussel ger dig en anledning att komma tillbaka i morgon.
 
@@ -433,7 +433,7 @@ Words With Friendsは今はTake-Two Interactive傘下で、[2017年、8周年の
         title: 'Netflixも参入：Scattergories',
         content: `Netflixも毎日のパズルに加わりました。
 
-2026年4月、Netflixは[新しくなったScattergoriesを、TudumのサイトとNetflix Puzzledアプリで遊べるようにしました](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/)。独自のテーマや、Netflix作品にちなんだネタが入っています。
+2026年、Netflixは[日替わりのScattergoriesを、Tudumのサイトで遊べるようにしました](https://www.netflix.com/tudum/puzzled/scattergories)。
 
 動画配信サービスがなぜパズルを出すのか。私の推測はこうです。ドラマはアプリを開く理由を数週間くれますが、毎日のパズルは明日また開く理由をくれます。
 
@@ -549,7 +549,7 @@ Esa distinción importa, porque cada tipo de juego cumple una función: el puzzl
         title: 'Netflix se une a la fiesta — Scattergories',
         content: `Netflix también se ha sumado a los puzzles diarios.
 
-En abril de 2026 añadió [una versión renovada de Scattergories, que se puede jugar en su web Tudum y en la app Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). Tiene temas propios y guiños a las series de Netflix.
+En 2026 añadió [una versión diaria de Scattergories, que se puede jugar en su web Tudum](https://www.netflix.com/tudum/puzzled/scattergories).
 
 ¿Por qué haría eso un servicio de streaming? Mi suposición: una serie te da una razón para abrir la app durante unas semanas, y un puzzle diario te da una razón para volver mañana.
 

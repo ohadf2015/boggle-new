@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'Is LexiClash like Words With Friends?',
-    a: "LexiClash is a free multiplayer word game like Words With Friends, with one big difference: every player searches the same letter grid simultaneously, in real-time, instead of taking turns. A full match takes 2-3 minutes instead of waiting days for your friend's next move. It's the same social-word-game itch, scratched faster.",
+    a: "LexiClash is a free multiplayer word game like Words With Friends, with one big difference: every player searches the same letter grid simultaneously, in real-time, instead of taking turns. A round takes 1-3 minutes instead of waiting days for your friend's next move. It's the same social-word-game itch, scratched faster.",
   },
   {
     q: 'Is there a real-time alternative to Words With Friends that works without an app?',
@@ -67,15 +67,15 @@ const faqs = [
   },
   {
     q: 'What games are like Words With Friends but faster?',
-    a: "LexiClash is built for that: nobody takes turns, everyone gets the same letter grid at once, and a round is over in one to three minutes. It's free, with no download, no signup and no pay-to-win. Create a room, share the 4-letter code or QR, and your friends are in the game in seconds from any modern browser on a phone, tablet or laptop.",
+    a: "LexiClash is built for that: nobody takes turns, everyone gets the same letter grid at once, and a round is over in one to three minutes. It's free, with no download, no signup and no pay-to-win. Create a room, share the 6-character code or QR, and your friends are in the game in seconds from any modern browser on a phone, tablet or laptop.",
   },
   {
     q: "What's the best free Words With Friends multiplayer alternative?",
-    a: 'LexiClash is the best free alternative if you want real-time gameplay (no turn waiting), more than 2 players (up to 50 in one room), no app download, daily challenges, adventure mode, and 6 languages. Words With Friends is great if you specifically want async turn-based; LexiClash is built for everything else.',
+    a: 'We make LexiClash, so this is our pick: choose it if you want real-time play with no turn waiting, more than 2 players (up to 50 in one room), no app download, daily challenges, an adventure mode and 6 languages. Stay with Words With Friends if you like placing tiles on a board and taking a turn whenever you have a minute.',
   },
   {
     q: 'How many players can I play with at once?',
-    a: 'Up to 50 players can join a single LexiClash room, so it works for parties, family game nights, classrooms, and team building — Words With Friends maxes out at 2 players per match.',
+    a: 'Up to 50 players can join a single LexiClash room, so it works for parties, family game nights, classrooms, and team building. A Words With Friends game is for 2 players.',
   },
   {
     q: 'Do I need to download an app?',
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: 'Are there online multiplayer word games like Hanging With Friends?',
-    a: 'LexiClash captures the competitive spirit of Hanging With Friends with richer gameplay. Instead of guessing letters, you find words on a grid in real-time against friends. Plus daily challenges, adventure mode with boss battles, and brain training drills — all multiplayer-ready, all free.',
+    a: 'LexiClash is one, though the game itself is different. Instead of guessing a hidden word letter by letter, you find words on a shared grid in real time against friends. When nobody is around, there are daily challenges, an adventure mode with boss battles and brain training drills to play alone. All of it is free.',
   },
   {
     q: 'Is LexiClash free or pay-to-win?',
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: 'What languages are supported?',
-    a: 'LexiClash supports 6 full dictionaries: English, Hebrew (with full RTL), Swedish, Japanese, Spanish, and Russian. Multilingual rooms work — useful for ESL classrooms, language learners, and mixed-language friend groups.',
+    a: 'LexiClash supports 6 full dictionaries: English, Hebrew (with full RTL), Swedish, Japanese, Spanish, and Russian. The host picks the language of the room, which is handy for ESL classrooms and language learners.',
   },
 ];
 
@@ -115,11 +115,11 @@ const videoGameJsonLd = JSON.stringify({
   name: 'LexiClash',
   alternateName: ['LexiClash Word Battle', 'LexiClash Multiplayer Word Game'],
   url: 'https://www.lexiclash.live/en/words-with-friends-alternative',
-  description: 'Free real-time multiplayer word game. A browser-based alternative to Words With Friends — 2 to 50 players play the same letter grid simultaneously. 8 game modes including real-time grid battles, Wordle-style daily survival, word wheel, adventure mode with boss battles, blast cascading, brain drills, vocabulary duels, and party games. No download, no signup, no pay-to-win.',
+  description: 'Free real-time multiplayer word game. A browser-based alternative to Words With Friends — 2 to 50 players play the same letter grid simultaneously. 8 game modes including real-time grid battles, Wordle-style daily survival, word wheel, adventure mode with boss battles, Blast, brain drills, vocabulary duels, and party games. No download, no signup, no pay-to-win.',
   image: 'https://www.lexiclash.live/og-image-en.webp',
   genre: ['Word Game', 'Puzzle', 'Multiplayer', 'Casual', 'Educational'],
-  gamePlatform: ['Web Browser', 'iOS', 'Android', 'PWA'],
-  playMode: ['MultiPlayer', 'SinglePlayer', 'CoOp'],
+  gamePlatform: ['Web Browser', 'Android', 'PWA'],
+  playMode: ['MultiPlayer', 'SinglePlayer'],
   numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 50 },
   applicationCategory: 'GameApplication',
   operatingSystem: 'Any (Web Browser)',
@@ -140,7 +140,7 @@ const softwareAppJsonLd = JSON.stringify({
   name: 'LexiClash — Words With Friends Alternative',
   applicationCategory: 'GameApplication',
   applicationSubCategory: 'Word Game',
-  operatingSystem: 'Web, iOS, Android',
+  operatingSystem: 'Web, Android',
   url: 'https://www.lexiclash.live/en/words-with-friends-alternative',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList: [
@@ -165,9 +165,9 @@ const howToJsonLd = JSON.stringify({
   totalTime: 'PT30S',
   step: [
     { '@type': 'HowToStep', name: 'Open LexiClash multiplayer', text: 'Visit lexiclash.live/en/multiplayer in any browser. No download, no signup, no app store.', url: 'https://www.lexiclash.live/en/multiplayer' },
-    { '@type': 'HowToStep', name: 'Create or join a room', text: 'Click Create Room to get a 4-letter code, or paste a friend\'s code to join. Share the room link or QR code with up to 50 players.' },
+    { '@type': 'HowToStep', name: 'Create or join a room', text: 'Click Create Room to get a 6-character code, or paste a friend\'s code to join. Share the room link or QR code with up to 50 players.' },
     { '@type': 'HowToStep', name: 'Find words simultaneously', text: 'Everyone plays the same letter grid at the same time. Connect adjacent letters to form words. Longer words and faster combos score more points.' },
-    { '@type': 'HowToStep', name: 'Highest score wins', text: 'After 2-3 minutes, the highest scorer wins. Words found by multiple players don\'t count for anyone — uniqueness is rewarded.' },
+    { '@type': 'HowToStep', name: 'Highest score wins', text: 'The round ends after 1-3 minutes and the highest scorer wins. In a small room, a word that only you found is worth more.' },
   ],
 });
 
@@ -187,23 +187,22 @@ const stats = [
   { value: '8', label: 'Game Modes' },
   { value: '6', label: 'Languages' },
   { value: '50', label: 'Max Players/Room' },
-  { value: '2-3min', label: 'Avg Match' },
+  { value: '1-3min', label: 'Typical Round' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Gameplay style', 'Real-time (everyone plays at once)', 'Turn-based (wait for friends)'],
-  ['Avg match duration', '2-3 minutes', 'Days (asynchronous)'],
+  ['Length', '1-3 minutes a round', 'As long as you like, turn by turn'],
   ['Players per room', '2-50', '2 only'],
-  ['Price', 'Free, no pay-to-win', 'Free with ads + paid boosts'],
+  ['Price', 'Free, no pay-to-win', 'Free with ads + in-app purchases'],
   ['Ads', 'Yes, but not during a multiplayer round. None in class games', 'Yes'],
-  ['App download', 'No (browser)', 'Yes (app store install)'],
+  ['App download', 'No (browser)', 'Mainly an app, with a web version'],
   ['Languages', '6 (EN · HE · SV · JA · ES · RU)', '6 (EN · ES · FR · DE · IT · PT)'],
-  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Daily goals for rewards'],
-  ['Adventure / story mode', 'Yes (boss battles)', 'No'],
-  ['Group / party mode', 'Yes (up to 50 players, classrooms)', 'No'],
-  ['Brain training drills', 'Yes (5+ drill types)', 'No'],
-  ['Sign-up required', 'No', 'Yes (account)'],
-  ['Cross-device room links', 'Yes (link + QR)', 'Limited (in-app only)'],
+  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Goals and rewards'],
+  ['Solo play', 'Adventure with 70 levels and boss battles', 'Solo Challenge against WordMasters'],
+  ['Group / party mode', 'Yes (up to 50 players, classrooms)', '2 players per game'],
+  ['Brain training drills', 'Yes (4 drills)', 'Word Wheel mini-game'],
+  ['Sign-up required', 'No', 'Check the app'],
 ];
 
 const otherLiveGames = [
@@ -213,32 +212,32 @@ const otherLiveGames = [
 ];
 
 const gameModes = [
-  { mode: 'Multiplayer Grid Battle', tag: 'CORE', desc: 'Real-time word brawl — 2-50 players race the same grid for 1-3 min.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+  { mode: 'Multiplayer Grid Battle', tag: 'CORE', desc: 'Real-time word brawl: 2-50 players race the same grid for 1-3 min.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
   { mode: 'Word Hunt Survival', tag: 'DAILY', desc: 'Wordle-meets-Boggle. Find a hidden 4-6 letter target in 10 attempts. Green/yellow feedback.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
-  { mode: 'Daily Word Wheel', tag: 'DAILY', desc: 'One letter wheel, the whole world plays it. Use the center letter, climb the global leaderboard.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
-  { mode: 'Adventure', tag: 'STORY', desc: 'Roguelike word-crawler. Boss battles, abilities, loot. 5-8 rooms per run, 3 chapters.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
+  { mode: 'Daily Word Wheel', tag: 'DAILY', desc: 'One letter wheel a day, the same for everyone. Use the center letter, climb the global leaderboard.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
+  { mode: 'Adventure', tag: 'STORY', desc: '70 levels in 10 worlds. Every word is a hit, and each world ends in a boss fight.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
   { mode: 'Blast', tag: 'JUICE', desc: 'Fast-paced cascading combos. Tiles fall, chains explode. The arcade-y one.', href: 'blast', mascot: '/mascot/bomber.webp', accent: 'pink' },
-  { mode: 'Brain Drills', tag: 'TRAIN', desc: 'Quick vocabulary workouts: anagrams, definitions, spelling sprints. 60-second sets.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
+  { mode: 'Brain Drills', tag: 'TRAIN', desc: 'Four short drills for speed, memory, combos and rare letters.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
   { mode: 'Vocabulary Duels', tag: 'EDU', desc: '1v1 student-vs-student vocabulary battles. Teacher dashboard + custom word lists.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-  { mode: 'Party Games', tag: 'PARTY', desc: 'TV + phone hybrid. Wheel Rush, Connections, Codenames-style group games.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
+  { mode: 'Party Games', tag: 'PARTY', desc: 'Put the room on a TV and play from your phones, or pass one phone around.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
 ] as const;
 
 const bestForBuckets = [
   { tag: 'PARTIES', title: 'Best for parties & groups', desc: `Up to ${MAX_PLAYERS_PER_ROOM} players in one room. Share a QR, everyone plays at once. No app, no setup.`, cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
-  { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Free, no student accounts needed.', cta: 'Open Education', href: 'education', color: 'lime' },
-  { tag: 'FAMILY', title: 'Best for family game night', desc: 'Phone + tablet + TV — same game everywhere. Works for ages 6+, all skill levels.', cta: 'Play with family', href: 'multiplayer', color: 'cyan' },
-  { tag: 'ASYNC', title: 'Best as a Words With Friends replacement', desc: 'Daily challenges keep the streak alive. Fast 2-min sessions instead of days of waiting.', cta: 'Try Daily', href: 'daily', color: 'lime' },
-  { tag: 'TEAMS', title: 'Best for remote team building', desc: 'Send a Slack link. 5-min icebreaker. No download, no IT approval, no friction.', cta: 'Spin up a room', href: 'multiplayer', color: 'pink' },
+  { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Free for students, no accounts. Teachers get 7 days free with a card, then $9 a month.', cta: 'Open Education', href: 'education', color: 'lime' },
+  { tag: 'FAMILY', title: 'Best for family game night', desc: 'Phone, tablet or TV, same game. Pick a longer round and a shorter minimum word for younger players.', cta: 'Play with family', href: 'multiplayer', color: 'cyan' },
+  { tag: 'ASYNC', title: 'Best as a Words With Friends replacement', desc: 'Daily challenges keep the streak alive. Rounds of a few minutes instead of days of waiting.', cta: 'Try Daily', href: 'daily', color: 'lime' },
+  { tag: 'TEAMS', title: 'Best for remote team building', desc: 'Send a Slack link. A quick icebreaker that opens in the browser, with nothing to download.', cta: 'Spin up a room', href: 'multiplayer', color: 'pink' },
   { tag: 'ESL', title: 'Best for language learners', desc: '6 full dictionaries including Hebrew RTL and Japanese. Vocabulary practice in the target language.', cta: 'Pick a language', href: 'multiplayer', color: 'purple' },
 ] as const;
 
 const whySwitch = [
-  { title: 'No more waiting', desc: 'Everyone plays the grid simultaneously. Match takes 2-3 minutes, not 3 days.' },
+  { title: 'No more waiting', desc: 'Everyone plays the grid simultaneously. A round takes 1-3 minutes.' },
   { title: `Up to ${MAX_PLAYERS_PER_ROOM} players, not 2`, desc: 'Built for groups: parties, classrooms, family nights, team building.' },
   { title: 'Zero downloads', desc: 'Open a browser. Send a link. Friends join instantly. No app store.' },
-  { title: '6 languages', desc: 'English, Hebrew (RTL), Swedish, Japanese, Spanish, Russian — full dictionaries.' },
-  { title: 'No pay-to-win', desc: 'Skill wins, not wallet. Optional cosmetics never affect competitive play.' },
-  { title: '8 game modes, not 1', desc: 'Grid battles, Wordle survival, word wheel, adventure, blast, brain drills, duels, party games.' },
+  { title: '6 languages', desc: 'English, Hebrew (RTL), Swedish, Japanese, Spanish and Russian, each with its own dictionary.' },
+  { title: 'No pay-to-win', desc: 'There are no boosts for sale. Coins are earned by playing.' },
+  { title: '8 game modes', desc: 'Grid battles, Wordle survival, word wheel, adventure, blast, brain drills, duels, party games.' },
 ];
 
 const TAG = 'rounded-full border-2 border-neo-black bg-neo-cream px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide';
@@ -268,7 +267,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
         lead={
           <>
             Stop waiting for turns. LexiClash is the browser-based word game where 2-50 friends play the same grid
-            <em className="not-italic font-bold text-neo-lime"> at the same time</em>. Real-time, real-fast, really free.
+            <em className="not-italic font-bold text-neo-lime"> at the same time</em>. Rounds take one to three minutes and it&apos;s free.
             Eight game modes, six languages, zero downloads.
           </>
         }
@@ -298,7 +297,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
 
       <Section
         title="LexiClash vs Words With Friends"
-        intro="Side-by-side. Honest. Both are good — they're just built for different things."
+        intro="We make LexiClash. The Words With Friends column comes from its app-store pages, checked January 1, 2027."
       >
         <CompareTable columns={['Feature', 'LexiClash', 'Words With Friends']} rows={compareRows.map((r) => [...r])} />
       </Section>
@@ -309,11 +308,11 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
       />
 
       <Section
-        title="8 modes, not 1."
+        title="8 ways to play."
         intro={
           <>
-            <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-neo-white/60">{'// way more than tile-placement'}</span>
-            Words With Friends gives you one mode: turn-based tile placement. LexiClash gives you eight — pick the format that fits the moment.
+            <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-neo-white/60">{'// live, daily and solo'}</span>
+            Words With Friends is built around turn-based tile placement, with a few solo extras. LexiClash has eight modes, so pick the one that fits the moment.
           </>
         }
       >
@@ -360,7 +359,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
       </Section>
 
       <section className="flex flex-col gap-6 rounded-neo-lg border-3 border-neo-black bg-neo-pink p-6 text-neo-black shadow-hard-xl sm:p-10">
-        <h2 className="font-neo-display text-2xl font-bold leading-tight sm:text-3xl">Why players switch.</h2>
+        <h2 className="font-neo-display text-2xl font-bold leading-tight sm:text-3xl">Why try LexiClash.</h2>
         <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {whySwitch.map((item) => (
             <li key={item.title} className="flex flex-col gap-1 border-t-3 border-neo-black pt-3">
@@ -375,7 +374,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
         <Steps
           items={[
             { title: 'Open lexiclash.live', body: 'Any browser, any device. No download. No account.' },
-            { title: 'Create or join', body: 'Get a 4-letter room code. Share via link or QR. Friends drop in instantly.' },
+            { title: 'Create or join', body: 'Get a 6-character room code. Share via link or QR. Friends drop in instantly.' },
             { title: 'Find words. Win.', body: 'Same grid for everyone. Race the clock and friends. Highest score wins.' },
           ]}
         />
@@ -397,7 +396,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
           variant="paper"
           columns={4}
           items={[
-            { href: 'best-online-word-games', tag: 'GUIDE', title: 'Best Word Games 2026', desc: '9 games ranked, honest pros & cons' },
+            { href: 'best-online-word-games', tag: 'GUIDE', title: 'Best Word Games 2026', desc: '9 games compared, pros & cons' },
             { href: 'scrabble-alternative-online', tag: 'ALT', title: 'Scrabble Alternative Online', desc: `Real-time, browser, 2-${MAX_PLAYERS_PER_ROOM} players` },
             { href: 'lexiclash-vs-wordle', tag: 'VS', title: 'LexiClash vs Wordle', desc: 'Unlimited play vs 1 puzzle/day' },
             { href: 'lexiclash-vs-scrabble', tag: 'VS', title: 'LexiClash vs Scrabble', desc: 'Real-time vs turn-based' },

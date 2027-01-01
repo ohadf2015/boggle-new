@@ -153,7 +153,7 @@ Panicking at the end. With 30 seconds left it is easy to freeze or to start tapp
     subtitle: 'איך לסרוק את הלוח, מתי לקחת מילים קצרות, ואיפה הארוכות נוטות להסתתר.',
     category: 'אסטרטגיה',
     readTime: '8 דקות קריאה',
-    authorName: 'חנון המילים',
+    authorName: 'אוהד פישר',
     authorBio: 'אני בונה את LexiClash ומשחק במצבי הלוח שלו.',
     quickTips: [
       'התחילו מהפינות. יש להן הכי מעט שכנים, ולכן הכי קל להתחיל מהן מילה.',
@@ -275,7 +275,7 @@ Panicking at the end. With 30 seconds left it is easy to freeze or to start tapp
     subtitle: 'Så skannar du rutnätet, tar de korta orden i rätt läge och hittar var de långa brukar gömma sig.',
     category: 'Strategi',
     readTime: '8 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Jag bygger LexiClash och spelar dess rutnätslägen.',
     quickTips: [
       'Börja i hörnen. De har minst antal grannar, så det är lättast att följa ett ord därifrån.',
@@ -385,7 +385,7 @@ Panik på slutet. Med 30 sekunder kvar är det lätt att frysa till eller börja
     subtitle: 'グリッドの見渡し方、短い単語を取るタイミング、長い単語が隠れやすい場所をまとめました。',
     category: '攻略',
     readTime: '8分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashを作っていて、グリッド系のモードもプレイしています。',
     quickTips: [
       '角から始めましょう。隣のタイルがいちばん少ないので、単語をたどりやすい場所です。',
@@ -495,7 +495,7 @@ Sにも注目しましょう。見つけた単語の最後の文字の隣にSが
     subtitle: 'Cómo recorrer la cuadrícula, cuándo tomar las palabras cortas y dónde suelen esconderse las largas.',
     category: 'Estrategia',
     readTime: '8 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Desarrollo LexiClash y juego a sus modos de cuadrícula.',
     quickTips: [
       'Empieza por las esquinas. Tienen menos vecinas, así que es donde resulta más fácil seguir una palabra.',

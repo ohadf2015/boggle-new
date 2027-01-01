@@ -134,7 +134,7 @@ In a grid game like LexiClash there's no rack and no bag, so leaves and tile tra
     subtitle: 'מה סריקות מוח, ספירת אותיות ומחקר על שחמט מלמדים על הדרך שבה שחקני סקרבל חזקים חושבים.',
     category: 'משחק תחרותי',
     readTime: 'זמן קריאה: 10 דקות',
-    authorName: 'חנון המילים',
+    authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
@@ -289,7 +289,7 @@ In a grid game like LexiClash there's no rack and no bag, so leaves and tile tra
     subtitle: 'Vad hjärnavbildning, brickräkning och en gammal schackstudie säger om hur starka Scrabble-spelare tänker.',
     category: 'Tävlingsspel',
     readTime: '10 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
@@ -446,7 +446,7 @@ Det som ser ut som naturlig talang hos starka spelare har väldigt mycket övnin
     subtitle: '脳の画像研究、タイルの数え方、そして古いチェスの実験から見えてくる、強いスクラブルプレイヤーの考え方。',
     category: '競技プレイ',
     readTime: '読了時間：10分',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {

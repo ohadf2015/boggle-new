@@ -94,7 +94,7 @@ const howToPlaySeoContent: Record<string, {
     description:
       'Learn how to play LexiClash step by step. This guide covers Classic, Blast, and Word Hunt modes with rules, scoring tables, tips, and strategies for beginners and advanced players.',
     features: [
-      'Classic mode — find words on a 4x4 or 5x5 grid before time runs out',
+      'Classic mode — find words on a 5x5, 6x6 or 7x7 grid before time runs out',
       'Blast mode — chain words with combo multipliers for explosive scores',
       'Word Hunt — daily Wordle-like puzzle with color-coded clues and 10 attempts',
       'Scoring guide — points by word length, combo bonuses, and bonus tile multipliers',
@@ -122,7 +122,7 @@ const howToPlaySeoContent: Record<string, {
     title: 'איך לשחק ב-LexiClash — חוקים, מצבים ומדריך ניקוד',
     description: 'למדו איך לשחק ב-LexiClash צעד אחר צעד. המדריך מכסה מצבי קלאסי, בלאסט וציד מילים עם חוקים וטיפים.',
     features: [
-      'מצב קלאסי — מצאו מילים על לוח 4x4 או 5x5 לפני שהזמן נגמר',
+      'מצב קלאסי — מצאו מילים על לוח 5x5, 6x6 או 7x7 לפני שהזמן נגמר',
       'מצב בלאסט — שרשרו מילים עם מכפילי קומבו',
       'ציד מילים — פאזל יומי עם רמזי צבע ו-10 ניסיונות',
     ],
@@ -137,7 +137,7 @@ const howToPlaySeoContent: Record<string, {
     title: 'Hur man spelar LexiClash — Regler, Lägen & Poängguide',
     description: 'Lär dig spela LexiClash steg för steg. Guiden täcker Klassiskt, Blast och Word Hunt med regler och tips.',
     features: [
-      'Klassiskt läge — hitta ord på ett 4x4 eller 5x5 rutnät innan tiden tar slut',
+      'Klassiskt läge — hitta ord på ett rutnät på 5x5, 6x6 eller 7x7 innan tiden tar slut',
       'Blast-läge — kedja ord med kombomultiplikatorer',
       'Word Hunt — dagligt pussel med färgkodade ledtrådar',
     ],
@@ -152,7 +152,7 @@ const howToPlaySeoContent: Record<string, {
     title: 'LexiClashの遊び方 — ルール、モード＆スコアリングガイド',
     description: 'LexiClashの遊び方をステップバイステップで学びましょう。クラシック、ブラスト、ワードハントモードのルールとヒント。',
     features: [
-      'クラシックモード — 時間切れ前に4x4または5x5グリッドで単語を見つける',
+      'クラシックモード — 時間切れ前に5x5、6x6、7x7のグリッドで単語を見つける',
       'ブラストモード — コンボ倍率で単語をチェーン',
       'ワードハント — 色分けされたヒントで毎日のパズル',
     ],
@@ -167,7 +167,7 @@ const howToPlaySeoContent: Record<string, {
     title: 'Cómo Jugar LexiClash — Reglas, Modos y Guía de Puntuación',
     description: 'Aprende a jugar LexiClash paso a paso. Esta guía cubre los modos Clásico, Blast y Word Hunt con reglas y estrategias.',
     features: [
-      'Modo Clásico — encuentra palabras en una cuadrícula 4x4 o 5x5 antes de que se acabe el tiempo',
+      'Modo Clásico — encuentra palabras en una cuadrícula 5x5, 6x6 o 7x7 antes de que se acabe el tiempo',
       'Modo Blast — encadena palabras con multiplicadores de combo',
       'Word Hunt — puzzle diario con pistas de colores y 10 intentos',
       'Guía de puntuación — puntos por longitud, bonificaciones de combo y multiplicadores',
@@ -187,7 +187,7 @@ const howToPlaySeoContent: Record<string, {
     title: 'Как играть в LexiClash: правила, режимы и подсчёт очков',
     description: 'Узнайте, как играть в LexiClash, шаг за шагом. Руководство охватывает классический режим, Blast и Word Hunt, с правилами и советами.',
     features: [
-      'Классический режим: ищите слова на поле 4x4 или 5x5, пока не вышло время',
+      'Классический режим: ищите слова на поле 5x5, 6x6 или 7x7, пока не вышло время',
       'Режим Blast: составляйте цепочки слов с множителями комбо',
       'Word Hunt: ежедневная головоломка с цветными подсказками и 10 попытками',
       'Подсчёт очков: баллы за длину слова, бонусы за комбо и множители',

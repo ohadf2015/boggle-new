@@ -111,7 +111,7 @@
       "name": "Does competitive gameplay turn off struggling readers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on how you frame it. LexiClash lets you hide leaderboards, group students by level, or focus on individual improvement. Games also move fast, so a low score feels less stigmatizing than a failed test."
+        "text": "It depends on how you frame it. You can set each student to Support, Core, or Challenge for solo practice, and talk about the words rather than the ranking. Games also move fast, so a low score feels less stigmatizing than a failed test."
       }
     },
     {
@@ -135,7 +135,7 @@
       "name": "Will my school block this?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LexiClash is educational and usually whitelisted. If you hit a block, contact your IT team—we can help make the case."
+        "text": "That depends on the school filter, so open lexiclash.live on a class device before the lesson. If it is blocked, ask your IT team to allow the site."
       }
     },
     {

@@ -14,7 +14,7 @@ const KEYWORDS =
  * The comparison table's column heads are product names and were never
  * translated — they are hardcoded in the page markup, and stay that way.
  */
-const COMPARE_COLUMNS = ['Feature', 'LexiClash', 'Quizlet', 'Wordwall', 'Kahoot'];
+const COMPARE_COLUMNS = ['Feature', 'LexiClash', 'Kahoot'];
 
 /**
  * Adapter onto the shared landing shape. The copy in `content.ts` is untouched —

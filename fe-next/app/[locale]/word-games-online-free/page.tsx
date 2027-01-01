@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: 'Are these word games good for learning vocabulary?',
-    a: 'Yes! LexiClash helps build vocabulary in 6 languages (English, Hebrew, Swedish, Japanese, Spanish, Russian). The brain training drills specifically target pattern recognition and word recall. Teachers use it in classrooms for engaging vocabulary practice.',
+    a: 'They are good practice. You can play in 6 languages (English, Hebrew, Swedish, Japanese, Spanish, Russian), and the brain drills practise spotting words and recalling them. Teachers can also run class games from their own word lists.',
   },
   {
     q: 'How is LexiClash different from Wordle or Scrabble?',
@@ -123,7 +123,7 @@ export default async function WordGamesOnlineFreePage({ params }: PageProps) {
             { title: 'Word Hunt', body: 'Find specific target words hidden in the grid before time runs out.' },
             { title: 'Blast Mode', body: 'Chain combos for explosive scores. Rapid-fire word finding at its best.' },
             { title: 'Adventure Mode', body: 'Boss battles, upgrades, and quests. An RPG word game experience.' },
-            { title: 'Brain Training', body: '5 drill types to sharpen pattern recognition, memory, and speed.' },
+            { title: 'Brain Training', body: '4 short drills for recall, quick word-finding, and vocabulary.' },
           ]}
         />
       </Section>

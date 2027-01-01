@@ -43,7 +43,7 @@ export type LocaleContent = {
   faqTitle: string;
   faqs: Array<{ q: string; a: string }>;
   features: Array<{ icon: string; text: string }>;
-  compareRows: Array<readonly [string, string, string, string, string]>;
+  compareRows: Array<readonly [string, string, string]>;
   useCases: Array<{ tag: string; title: string; desc: string }>;
   ctaHeading: string;
   ctaSubtitle: string;
@@ -118,7 +118,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: 'No student sign-up.',
     },
     heroSubtitle:
-      'The classroom vocabulary game teachers actually use. Live multiplayer, your word lists, six languages — students join with a code, no sign-up.',
+      'A vocabulary game for the classroom. Live multiplayer, your word lists, six languages — students join with a code, no sign-up.',
     ctaSubLabel: `${P.days} days free with a card, then ${P.price}/mo · No student sign-up`,
     duelCta: { label: '⚔ Run a 1v1 Duel', note: 'Pair students head-to-head' },
     related: {
@@ -130,7 +130,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'Why teachers pick LexiClash',
     whyPoints: [
       'No student sign-up. Students join with a 6-character code, no email needed.',
-      'Word-formation, not flashcards. Beats Quizlet for spelling + recall.',
+      'Students build words from letters, so every round is spelling practice.',
       'Six languages with full dictionaries. ESL, Hebrew immersion, Spanish bilingual — all native.',
       `Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month. No ads in the classroom.`,
     ],
@@ -198,7 +198,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: 'No student sign-up — a 6-character code in any browser' },
-      { icon: '🎯', text: 'Three game modes: Boggle grid, Word Hunt, Word Wheel' },
+      { icon: '🎯', text: 'Live modes include the letter grid, Word Hunt and Wheel Rush' },
       { icon: '👥', text: 'Live multiplayer a whole class per session' },
       { icon: '📚', text: 'Upload your own curriculum word lists — any unit, any subject' },
       { icon: '🌍', text: 'Six languages: English, Hebrew (RTL), Spanish, Swedish, Japanese, Russian' },
@@ -206,17 +206,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '💸', text: `Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month` },
     ],
     compareRows: [
-      ['Free plan for teachers', `${P.days} days free, then ${P.price}/mo`, 'Limited', '✓ basic', 'Limited'],
-      ['Word-formation gameplay', '✓ Boggle/Wheel/Anagram', '✗ flashcards', '✗ templates', '✗ quizzes'],
-      ['Live whole-class multiplayer', '✓', '✓ paid', '✗', '✓'],
-      ['6 languages incl. RTL', '✓', '✗', '✗', '✗'],
-      ['Custom word lists', '✓', '✓', '✓', '✓'],
-      ['Class analytics dashboard', 'Teacher Pro', '✓ paid', 'Basic', '✓ paid'],
+      ['Plan for teachers', `${P.days} days free, then ${P.price}/mo`, 'Free plan (Go), plus paid plans'],
+      ['Players in a live game', `Up to ${P.students}`, 'Up to 10 on the free plan, more on paid plans'],
+      ['What students do', 'Build words from letters, plus a quiz mode', 'Answer quiz and puzzle questions'],
     ],
     useCases: [
       { tag: 'WARM-UP', title: '5-minute opener', desc: 'Spin a quick Word Wheel from yesterday\'s vocabulary list to wake the class up.' },
       { tag: 'REVIEW', title: 'End-of-unit recap', desc: 'Run a whole-class Boggle round on the unit\'s 30 target words; dashboard surfaces gaps.' },
-      { tag: 'ESL', title: 'Target-language practice', desc: 'Play in students\' target language — supports EN, HE, ES, SV, JA dictionaries.' },
+      { tag: 'ESL', title: 'Target-language practice', desc: 'Play in students\' target language — EN, HE, ES, SV, JA and RU each have a dictionary.' },
       { tag: 'SUB DAY', title: 'Substitute teacher activity', desc: 'Zero prep — sub picks a list, projects a code, students play. Done in 10 minutes.' },
     ],
     ctaHeading: 'Ten minutes left in class?',
@@ -231,8 +228,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'What you get.',
-      comparison: 'LexiClash vs the usual suspects.',
-      comparisonSubtitle: 'A teacher-honest comparison. We\'re not for everyone — just for teachers who want word games without a paywall.',
+      comparison: 'LexiClash and Kahoot, side by side.',
+      comparisonSubtitle: 'Kahoot facts are from its school plans page, read on 1 January 2027.',
       howTeachersUse: 'How teachers use it.',
     },
     noAccount: {
@@ -293,7 +290,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: 'בלי הרשמה לתלמידים.',
     },
     heroSubtitle:
-      `משחק אוצר המילים שמורים באמת משתמשים בו. משחק חי לכל הכיתה, הרשימות שלכם, ${P.languages} שפות — התלמידים נכנסים עם קוד, בלי הרשמה.`,
+      `משחק אוצר מילים לכיתה. משחק חי לכל הכיתה, הרשימות שלכם, ${P.languages} שפות — התלמידים נכנסים עם קוד, בלי הרשמה.`,
     ctaSubLabel: `${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש · בלי הרשמה לתלמידים`,
     duelCta: { label: '⚔ הפעילו דו-קרב 1 על 1', note: 'שבצו תלמידים זה מול זה' },
     related: {
@@ -305,7 +302,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'למה מורים בוחרים ב־LexiClash',
     whyPoints: [
       'בלי הרשמה לתלמידים. נכנסים עם קוד בן 6 תווים, בלי מייל.',
-      'משחקי בניית מילים, לא כרטיסיות. עדיף מ־Quizlet לאיות ולזיכרון.',
+      'התלמידים בונים מילים מאותיות, כך שכל סבב הוא גם תרגול כתיב.',
       `${P.languages} שפות עם מילונים מלאים. ESL, הטמעת עברית, ספרדית דו־לשונית — הכל בשפת אם.`,
       `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש.`,
     ],
@@ -373,7 +370,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: 'בלי הרשמה לתלמידים — קוד בן 6 תווים בכל דפדפן' },
-      { icon: '🎯', text: '3 משחקים: Boggle, Word Hunt, Word Wheel' },
+      { icon: '🎯', text: 'מצבים חיים: לוח אותיות, Word Hunt, Wheel Rush ועוד' },
       { icon: '👥', text: 'ריבוי משתתפים חי — כל הכיתה במשחק אחד' },
       { icon: '📚', text: 'העלו את רשימות המילים שלכם — כל יחידה, כל מקצוע' },
       { icon: '🌍', text: `${P.languages} שפות: אנגלית, עברית (RTL), ספרדית, שוודית, יפנית, רוסית` },
@@ -381,17 +378,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '💸', text: `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש` },
     ],
     compareRows: [
-      ['תוכנית חינמית למורים', `${P.days} ימים חינם, ואז ${P.price} לחודש`, 'מוגבל', '✓ בסיסי', 'מוגבל'],
-      ['משחקי יצירת מילים', '✓ Boggle/Wheel/Anagram', '✗ כרטיסיות', '✗ תבניות', '✗ חידונים'],
-      ['ריבוי משתתפים חי', '✓', '✓ בתשלום', '✗', '✓'],
-      ['6 שפות + RTL', '✓', '✗', '✗', '✗'],
-      ['רשימות מילים משלכם', '✓', '✓', '✓', '✓'],
-      ['לוח אנליטיקה למורה', 'פרו למורים', '✓ בתשלום', 'בסיסי', '✓ בתשלום'],
+      ['תוכנית למורים', `${P.days} ימים חינם, ואז ${P.price} לחודש`, 'תוכנית חינמית (Go) ותוכניות בתשלום'],
+      ['שחקנים במשחק חי', `עד ${P.students}`, 'עד 10 בתוכנית החינמית, יותר בתשלום'],
+      ['מה התלמידים עושים', 'בונים מילים מאותיות, ויש גם מצב חידון', 'עונים על שאלות חידון ופאזל'],
     ],
     useCases: [
       { tag: 'חימום', title: 'פתיחה של 5 דקות', desc: 'Word Wheel מהיר מהרשימה של אתמול — מעיר את הכיתה.' },
       { tag: 'חזרה', title: 'סיכום בסוף היחידה', desc: 'סבב Boggle על 30 המילים; לוח המורה מציג אילו מילים צריך לחזור עליהן.' },
-      { tag: 'ESL', title: 'תרגול בשפת היעד', desc: 'משחק בשפת הלימוד של התלמידים — EN, HE, ES, SV, JA.' },
+      { tag: 'ESL', title: 'תרגול בשפת היעד', desc: 'משחק בשפת הלימוד של התלמידים — EN, HE, ES, SV, JA, RU.' },
       { tag: 'יום חלופי', title: 'פעילות ליום ללא מורה', desc: 'ללא הכנה — בחר רשימה, שתף קוד, תלמידים משחקים. 10 דקות וסיים.' },
     ],
     ctaHeading: 'נשארו 10 דקות בשיעור?',
@@ -406,8 +400,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'מה מקבלים.',
-      comparison: 'LexiClash לעומת האחרים.',
-      comparisonSubtitle: 'השוואה כנה. לא בשביל כולם — בשביל מורים שרוצים משחקי מילים בלי תשלומים נסתרים.',
+      comparison: 'LexiClash ו-Kahoot, זה מול זה.',
+      comparisonSubtitle: 'הנתונים על Kahoot מעמוד התוכניות לבתי ספר שלהם, נקרא ב-1 בינואר 2027.',
       howTeachersUse: 'איך מורים משתמשים בזה.',
     },
     noAccount: {
@@ -468,7 +462,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: 'Sin registro de estudiantes.',
     },
     heroSubtitle:
-      `El juego de vocabulario que los maestros usan. Multijugador en vivo, tus listas, ${P.languages} idiomas — el alumnado entra con un código, sin registro.`,
+      `Un juego de vocabulario para el aula. Multijugador en vivo, tus listas, ${P.languages} idiomas — el alumnado entra con un código, sin registro.`,
     ctaSubLabel: `${P.days} días gratis con tarjeta, después ${P.price}/mes · Sin registro de estudiantes`,
     duelCta: { label: '⚔ Iniciar un duelo 1 vs 1', note: 'Enfrenta a los estudiantes de a dos' },
     related: {
@@ -480,7 +474,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'Por qué los maestros eligen LexiClash',
     whyPoints: [
       'Sin registro de estudiantes. Entran con un código de 6 caracteres, sin correo.',
-      'Formar palabras, no tarjetas. Mejor que Quizlet para ortografía y memoria.',
+      'El alumnado forma palabras con letras, así que cada ronda es práctica de ortografía.',
       `${P.languages} idiomas con diccionarios completos. ESL, inmersión hebraica, bilingüe español — todo nativo.`,
       `El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes.`,
     ],
@@ -548,7 +542,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: 'Sin registro de estudiantes — un código de 6 caracteres en cualquier navegador' },
-      { icon: '🎯', text: '3 juegos: Boggle, Word Hunt, Word Wheel' },
+      { icon: '🎯', text: 'Modos en vivo: cuadrícula de letras, Word Hunt, Wheel Rush y más' },
       { icon: '👥', text: 'Multijugador en vivo — toda la clase por sesión' },
       { icon: '📚', text: 'Carga tus listas — cualquier unidad, cualquier materia' },
       { icon: '🌍', text: `${P.languages} idiomas: inglés, hebreo (RTL), español, sueco, japonés, ruso` },
@@ -556,17 +550,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '💸', text: `El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes` },
     ],
     compareRows: [
-      ['Plan gratuito para docentes', `${P.days} días gratis, después ${P.price}/mes`, 'Limitado', '✓ básico', 'Limitado'],
-      ['Juegos de palabras', '✓ Boggle/Wheel/Anagrama', '✗ tarjetas', '✗ plantillas', '✗ cuestionarios'],
-      ['Multijugador', '✓', '✓ pago', '✗', '✓'],
-      ['6 idiomas + RTL', '✓', '✗', '✗', '✗'],
-      ['Tus listas', '✓', '✓', '✓', '✓'],
-      ['Panel analítico', 'Teacher Pro', '✓ pago', 'Básico', '✓ pago'],
+      ['Plan para docentes', `${P.days} días gratis, después ${P.price}/mes`, 'Plan gratuito (Go) y planes de pago'],
+      ['Jugadores en una partida en vivo', `Hasta ${P.students}`, 'Hasta 10 en el plan gratuito, más en los de pago'],
+      ['Qué hacen los estudiantes', 'Forman palabras con letras; también hay modo de preguntas', 'Responden preguntas de cuestionario y puzle'],
     ],
     useCases: [
       { tag: 'CALENTAMIENTO', title: 'Apertura de 5 minutos', desc: 'Word Wheel rápida de la lista de ayer — despierta la clase.' },
       { tag: 'REPASO', title: 'Fin de unidad', desc: 'Boggle con las 30 palabras de la unidad; el panel muestra qué falta.' },
-      { tag: 'ESL', title: 'Práctica en idioma objetivo', desc: 'Elige el idioma de tus estudiantes — EN, HE, ES, SV, JA.' },
+      { tag: 'ESL', title: 'Práctica en idioma objetivo', desc: 'Elige el idioma de tus estudiantes — EN, HE, ES, SV, JA, RU.' },
       { tag: 'DÍA DE SUSTITUTO', title: 'Actividad fácil', desc: 'Sin preparación — elige una lista, proyecta código, estudiantes juegan. 10 minutos.' },
     ],
     ctaHeading: '¿Diez minutos al final de la clase?',
@@ -581,8 +572,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'Lo que obtienes.',
-      comparison: 'LexiClash vs. los demás.',
-      comparisonSubtitle: 'Honesto. No para todos — solo para maestros que quieren juegos sin paywall.',
+      comparison: 'LexiClash y Kahoot, lado a lado.',
+      comparisonSubtitle: 'Los datos de Kahoot son de su página de planes escolares, leída el 1 de enero de 2027.',
       howTeachersUse: 'Cómo se usa.',
     },
     noAccount: {
@@ -643,7 +634,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: 'Ingen elevregistrering.',
     },
     heroSubtitle:
-      `Ordförrådsspelet som lärare använder. Live multiplayer, dina ordlistor, ${P.languages} språk — eleverna ansluter med en kod, utan registrering.`,
+      `Ett ordförrådsspel för klassrummet. Live multiplayer, dina ordlistor, ${P.languages} språk — eleverna ansluter med en kod, utan registrering.`,
     ctaSubLabel: `${P.days} dagar gratis med kort, sedan ${P.price}/mån · Ingen elevregistrering`,
     duelCta: { label: '⚔ Kör en 1-mot-1-duell', note: 'Ställ elever mot varandra' },
     related: {
@@ -655,7 +646,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'Varför lärare väljer LexiClash',
     whyPoints: [
       'Ingen elevregistrering. Eleverna ansluter med en kod på 6 tecken, utan mejl.',
-      'Ordbildning, inte flashkort. Bättre än Quizlet för stavning och minne.',
+      'Eleverna bygger ord av bokstäver, så varje runda är stavningsträning.',
       `${P.languages} språk med kompletta ordböcker. ESL, hebreisk nedsänkning, spansk tvåspråkig — allt modersmål.`,
       `Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden.`,
     ],
@@ -723,7 +714,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: 'Ingen elevregistrering — en kod på 6 tecken i valfri webbläsare' },
-      { icon: '🎯', text: '3 spel: Boggle, Word Hunt, Word Wheel' },
+      { icon: '🎯', text: 'Livelägen: bokstavsrutnät, Word Hunt, Wheel Rush med flera' },
       { icon: '👥', text: 'Live multiplayer — hela klassen per spel' },
       { icon: '📚', text: 'Dina ordlistor — vilken enhet, vilket ämne som helst' },
       { icon: '🌍', text: `${P.languages} språk: engelska, hebreiska (RTL), spanska, svenska, japanska, ryska` },
@@ -731,17 +722,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '💸', text: `Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden` },
     ],
     compareRows: [
-      ['Gratisplan för lärare', `${P.days} dagar gratis, sedan ${P.price}/mån`, 'Begränsad', '✓ grund', 'Begränsad'],
-      ['Ordbildningsspel', '✓ Boggle/Wheel/Anagram', '✗ kort', '✗ mallar', '✗ quiz'],
-      ['Live multiplayer', '✓', '✓ betald', '✗', '✓'],
-      ['6 språk + RTL', '✓', '✗', '✗', '✗'],
-      ['Dina ordlistor', '✓', '✓', '✓', '✓'],
-      ['Analyspanel', 'Teacher Pro', '✓ betald', 'Grund', '✓ betald'],
+      ['Plan för lärare', `${P.days} dagar gratis, sedan ${P.price}/mån`, 'Gratisplan (Go) och betalplaner'],
+      ['Spelare i ett livespel', `Upp till ${P.students}`, 'Upp till 10 i gratisplanen, fler i betalplanerna'],
+      ['Vad eleverna gör', 'Bygger ord av bokstäver, och det finns ett quizläge', 'Svarar på quiz- och pusselfrågor'],
     ],
     useCases: [
       { tag: 'UPPVÄRMNING', title: '5-minutersöppnare', desc: 'Snabbt Word Wheel från gårdagens lista — väcker klassen.' },
       { tag: 'REPETITION', title: 'Slut på enhet', desc: 'Boggle på enhetens 30 ord; panelen visar vad som saknas.' },
-      { tag: 'ESL', title: 'Målspråkspraktik', desc: 'Deras målspråk — EN, HE, ES, SV, JA.' },
+      { tag: 'ESL', title: 'Målspråkspraktik', desc: 'Deras målspråk — EN, HE, ES, SV, JA, RU.' },
       { tag: 'VIKARD', title: 'Vikaraktivitet', desc: 'Noll förberedelse — välj lista, dela kod, eleverna spelar. 10 minuter.' },
     ],
     ctaHeading: 'Tio minuter kvar i lektionen?',
@@ -756,8 +744,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'Det du får.',
-      comparison: 'LexiClash vs. de andra.',
-      comparisonSubtitle: 'Ärlig jämförelse. Inte för alla — bara för lärare som vill ha ordspel utan paywall.',
+      comparison: 'LexiClash och Kahoot sida vid sida.',
+      comparisonSubtitle: 'Uppgifterna om Kahoot kommer från deras sida med skolplaner, läst 1 januari 2027.',
       howTeachersUse: 'Hur det fungerar.',
     },
     noAccount: {
@@ -830,7 +818,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'クラスルームでLexiClashが選ばれる理由',
     whyPoints: [
       '生徒の登録は不要。6文字のコードで参加でき、メールもいりません。',
-      '単語を作るゲーム。フラッシュカードじゃない。スペリングと記憶で Quizlet より優れている。',
+      '文字から単語を作るので、毎ラウンドがスペリングの練習になります。',
       `${P.languages}言語、完全な辞書付き。ESL、ヘブライ語コース、スペイン語バイリンガル — すべてネイティブ。`,
       `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}。授業中に広告は出ません。`,
     ],
@@ -898,25 +886,22 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: '生徒の登録不要 — どのブラウザでも6文字のコードで参加' },
-      { icon: '🎯', text: '3つのゲーム：Boggle、Word Hunt、Word Wheel' },
-      { icon: '👥', text: 'ライブマルチプレイヤー — 1セッション最大30人' },
+      { icon: '🎯', text: 'ライブモード：文字グリッド、Word Hunt、Wheel Rushなど' },
+      { icon: '👥', text: `ライブマルチプレイヤー — 1セッション最大${P.students}人` },
       { icon: '📚', text: 'あなたの単語リスト — どの単元、どの科目でも' },
       { icon: '🌍', text: `${P.languages}言語：英語、ヘブライ語（RTL）、スペイン語、スウェーデン語、日本語、ロシア語` },
       { icon: '📊', text: '先生用ダッシュボード：生徒ごとの成績 + 苦手な単語がわかる' },
       { icon: '💸', text: `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}` },
     ],
     compareRows: [
-      ['先生向け無料プラン', `${P.days}日間無料、その後は月${P.price}`, '限定的', '✓ 基本', '限定的'],
-      ['単語ゲーム', '✓ Boggle/Wheel/Anagram', '✗ カード', '✗ テンプレート', '✗ クイズ'],
-      ['ライブマルチプレイヤー', '✓', '✓ 有料', '✗', '✓'],
-      [`${P.languages}言語 + RTL`, '✓', '✗', '✗', '✗'],
-      ['自分のリスト', '✓', '✓', '✓', '✓'],
-      ['ダッシュボード', 'Teacher Pro', '✓ 有料', '基本', '✓ 有料'],
+      ['先生向けプラン', `${P.days}日間無料、その後は月${P.price}`, '無料プラン(Go)と有料プラン'],
+      ['ライブゲームの人数', `最大${P.students}人`, '無料プランは最大10人、有料プランはそれ以上'],
+      ['生徒がすること', '文字から単語を作る。クイズモードもあり', 'クイズやパズルの問題に答える'],
     ],
     useCases: [
       { tag: 'ウォームアップ', title: '5分のオープナー', desc: '昨日の単語リストから Word Wheel — クラスを起こします。' },
       { tag: 'レビュー', title: '単元の終わり', desc: '単元の30語でクラス Boggle。ダッシュボードで足りない部分がわかります。' },
-      { tag: 'ESL', title: 'ターゲット言語', desc: '生徒の言語で — EN、HE、ES、SV、JA対応。' },
+      { tag: 'ESL', title: 'ターゲット言語', desc: '生徒の言語で — EN、HE、ES、SV、JA、RU対応。' },
       { tag: '代講', title: '代講用', desc: '準備なし — リスト選んで、コード見せて、生徒がプレイ。10分で終了。' },
     ],
     ctaHeading: '授業の終わりに10分残った？',
@@ -931,8 +916,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'あなたが得るもの。',
-      comparison: 'LexiClash vs. 他のアプリ。',
-      comparisonSubtitle: '正直な比較。みんなに向いているわけじゃない — paywall なしの単語ゲームを求めてる先生だけ。',
+      comparison: 'LexiClashとKahootの比較。',
+      comparisonSubtitle: 'Kahootの情報は、学校向けプランのページを2027年1月1日に確認したものです。',
       howTeachersUse: '先生はどう使うか。',
     },
     noAccount: {
@@ -993,7 +978,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: 'Ученикам не нужна регистрация.',
     },
     heroSubtitle:
-      `Словарная игра, которую действительно используют учителя. Живой мультиплеер, ваши списки, ${P.languages} языков — ученики входят по коду, без регистрации.`,
+      `Словарная игра для урока. Живой мультиплеер, ваши списки, ${P.languages} языков — ученики входят по коду, без регистрации.`,
     ctaSubLabel: `${P.days} дней бесплатно с картой, затем ${P.price}/мес. · Без регистрации учеников`,
     duelCta: { label: '⚔ Запустить дуэль 1 на 1', note: 'Ставьте учеников друг против друга' },
     related: {
@@ -1005,7 +990,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     whyTitle: 'Почему учителя выбирают LexiClash',
     whyPoints: [
       'Без регистрации учеников. Вход по коду из 6 символов, без почты.',
-      'Словообразование, не карточки. Лучше Quizlet для орфографии и запоминания.',
+      'Ученики составляют слова из букв, поэтому каждый раунд тренирует орфографию.',
       `${P.languages} языков со скомплектованными словарями. ESL, иврит погружение, испанский билингвизм — всё на родном языке.`,
       `Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц. Без рекламы на уроке.`,
     ],
@@ -1064,7 +1049,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Вы продаёте данные учеников?',
-        a: 'Нет, никогда. Мы соответствуем стандартам защиты данных учащихся. Полная приватность гарантирована.',
+        a: 'Нет. Мы никогда не продаём данные учеников и не используем их для рекламы. На странице /education/student-data (на английском) указано, что мы храним и какие сервисы используем.',
       },
       {
         q: 'Что если WiFi слабый?',
@@ -1073,7 +1058,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     ],
     features: [
       { icon: '⚡', text: 'Без регистрации учеников — код из 6 символов в любом браузере' },
-      { icon: '🎯', text: '3 игры: Boggle, Word Hunt, Word Wheel' },
+      { icon: '🎯', text: 'Живые режимы: поле с буквами, Word Hunt, Wheel Rush и другие' },
       { icon: '👥', text: 'Живой мультиплеер — весь класс за сеанс' },
       { icon: '📚', text: 'Загружайте свои списки — любая тема, любой предмет' },
       { icon: '🌍', text: `${P.languages} языков: английский, иврит (RTL), испанский, шведский, японский, русский` },
@@ -1081,12 +1066,9 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '💸', text: `Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц` },
     ],
     compareRows: [
-      ['Бесплатный план для учителя', `${P.days} дней бесплатно, затем ${P.price}/мес.`, 'Ограничено', '✓ базовое', 'Ограничено'],
-      ['Словообразующие игры', '✓ Boggle/Wheel/Anagram', '✗ карточки', '✗ шаблоны', '✗ викторины'],
-      ['Живой мультиплеер', '✓', '✓ платно', '✗', '✓'],
-      ['6 языков + RTL', '✓', '✗', '✗', '✗'],
-      ['Собственные списки', '✓', '✓', '✓', '✓'],
-      ['Аналитическая панель', 'Teacher Pro', '✓ платно', 'Базовое', '✓ платно'],
+      ['План для учителя', `${P.days} дней бесплатно, затем ${P.price}/мес.`, 'Бесплатный план (Go) и платные планы'],
+      ['Игроков в живой игре', `До ${P.students}`, 'До 10 в бесплатном плане, больше в платных'],
+      ['Что делают ученики', 'Составляют слова из букв, есть и режим викторины', 'Отвечают на вопросы викторины и задания-пазлы'],
     ],
     useCases: [
       { tag: 'РАЗМИНКА', title: '5-минутный старт', desc: 'Быстрый Word Wheel из вчерашнего списка — разбудит класс.' },
@@ -1106,8 +1088,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     sections: {
       whatYouGet: 'Что вы получите.',
-      comparison: 'LexiClash против других.',
-      comparisonSubtitle: 'Честное сравнение. Не для всех — только для учителей, которые хотят словесные игры без платёжных стен.',
+      comparison: 'LexiClash и Kahoot рядом.',
+      comparisonSubtitle: 'Данные о Kahoot взяты со страницы его школьных планов 1 января 2027 года.',
       howTeachersUse: 'Как учителя его используют.',
     },
     noAccount: {

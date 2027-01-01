@@ -49,7 +49,7 @@
       "name": "¿En qué se diferencia de Kahoot, Gimkit o Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Esas son herramientas de cuestionarios/tarjetas que priorizan el inglés. LexiClash es sobre todo un juego de formar palabras, con un modo de preguntas también. Admite seis idiomas incluido hebreo RTL, admite una clase completa de hasta 50 estudiantes, con 8 modos en vivo."
+        "text": "LexiClash es sobre todo un juego de formar palabras, con un modo de preguntas también. Admite seis idiomas incluido hebreo RTL, admite una clase completa de hasta 50 estudiantes, con 8 modos en vivo."
       }
     },
     {

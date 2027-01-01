@@ -128,7 +128,7 @@ So invite some friends, open the snacks and set a timer. A seven-letter word is 
     heading: 'למה משחקי מילים עם חברים מרגישים אחרת',
     subtitle: 'מה משתנה כשעוד אנשים מצטרפים למשחק, מה המחקר אומר על זה ומה לא, ואיך מתחילים ערב משחקים משלכם.',
     category: 'מדע חברתי',
-    readTime: 'קריאה של 11 דקות',
+    readTime: 'קריאה של 6 דקות',
     authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל האנשים שמשחקים איתם.',
     sections: [
@@ -225,7 +225,7 @@ So invite some friends, open the snacks and set a timer. A seven-letter word is 
     subtitle: 'Om tävlingsinstinkt, vänligt skitsnack och vad som händer när fler sätter sig vid bordet. Och om vad forskningen faktiskt säger.',
     category: 'Samhällsvetenskap',
     readTime: '11 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel och om människorna man spelar med.',
     sections: [
       {
@@ -333,7 +333,7 @@ Så bjud in några kompisar, öppna chipsen och ställ en timer. Ett sjubokstavs
     subtitle: 'ほかの人が加わるとゲームはどう変わるのか。研究で分かっていることと分かっていないこと、そしてゲーム会の始め方。',
     category: '社会科学',
     readTime: '11分',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲームと、それを一緒に遊ぶ人たちについて書いています。',
     sections: [
       {
@@ -441,7 +441,7 @@ Så bjud in några kompisar, öppna chipsen och ställ en timer. Ett sjubokstavs
     subtitle: 'Qué cambia cuando se suma gente a la partida, qué dice y qué no dice la investigación, y cómo montar tu propia noche de juegos.',
     category: 'Ciencia Social',
     readTime: '11 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras y sobre la gente con la que se juegan.',
     sections: [
       {

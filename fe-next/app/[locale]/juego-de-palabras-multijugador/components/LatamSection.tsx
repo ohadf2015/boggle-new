@@ -84,7 +84,7 @@ export function LatamSection({ locale }: { locale: string }) {
               del celular o de la compu, así que no hace falta bajar ninguna app ni crearse una cuenta.
             </p>
             <p>
-              Juega gente de México, Argentina, Colombia, Chile, Perú, Ecuador, Uruguay y España. Lo más común es armar una partida rápida con el grupo: creas la sala, mandas el enlace
+              Se juega igual desde México, Argentina, Colombia, Chile, Perú, Ecuador, Uruguay y España. Lo más común es armar una partida rápida con el grupo: creas la sala, mandas el enlace
               al grupo de WhatsApp y cada quien entra con un apodo. También funciona en una videollamada,
               compartiendo pantalla para que todos vean el marcador.
             </p>

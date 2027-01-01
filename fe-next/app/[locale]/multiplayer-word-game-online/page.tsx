@@ -66,7 +66,7 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
     },
     {
       q: 'What makes LexiClash different from other word games?',
-      a: 'LexiClash combines the fun of Boggle, Scrabble, and Wordle. Compete in real-time with instant scoring feedback, multiple game modes, boss battles, and daily challenges.',
+      a: 'Everyone in the room searches the same letter grid at the same time, and the score updates live. There are several multiplayer modes, daily puzzles, and a solo Adventure with boss levels.',
     },
     {
       q: 'Can I play with friends online for free?',
@@ -74,7 +74,7 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
     },
     {
       q: 'How many words does LexiClash support?',
-      a: 'LexiClash includes 10,000+ words in each language (English, Hebrew, Swedish, and Japanese). Our dictionary is constantly updated.',
+      a: 'Each of the six languages (English, Hebrew, Swedish, Japanese, Spanish, and Russian) has its own dictionary, and new words are added as they are approved.',
     },
     {
       q: 'What are the different game modes?',
@@ -108,10 +108,9 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
         </h1>
 
         <p className="mb-8 text-lg leading-relaxed text-neo-gray-200">
-          Welcome to LexiClash, the ultimate free multiplayer word game online! Whether you love Boggle, Scrabble, or
-          Wordle, our real-time word battle platform combines the best features of each. Create a room, send a link to
-          your friends, and compete in thrilling word battles instantly. With 10,000+ words in our dictionary, no
-          download required, and completely free access, LexiClash is your go-to word game for competitive fun.
+          LexiClash is a free multiplayer word game online. If you like Boggle, Scrabble, or Wordle, you will know the
+          feeling: find words, beat the clock, compare scores. Create a room, send a link to your friends, and play on
+          the same grid in real time, with no download.
         </p>
 
         <section className="mb-12">
@@ -122,12 +121,12 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
             {[
               'Real-time multiplayer battles with instant scoring',
               'Create rooms and invite friends via shareable link',
-              ' 10,000+ word dictionary for rich gameplay',
+              'A separate dictionary for each language',
               'Multiple game modes (Boggle, Hunt, Blast)',
               'Daily challenges with leaderboards',
-              'Boss battles with unique twists',
+              'Solo Adventure mode with boss levels',
               'Completely free, no downloads needed',
-              'Play in 6 languages (EN, HE, SV, JA, ES)',
+              'Play in 6 languages (EN, HE, SV, JA, ES, RU)',
             ].map((feature) => (
               <div
                 key={feature}
@@ -234,9 +233,8 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
         <section className="mb-12 max-w-none">
           <h2 className="font-neo-display text-2xl font-bold sm:text-3xl">About LexiClash Multiplayer</h2>
           <p className="mt-4 text-neo-gray-200">
-            LexiClash revolutionizes online word gaming by combining the strategic depth of Scrabble, the real-time
-            speed of Boggle, and the puzzle satisfaction of Wordle. Our platform is designed for word enthusiasts,
-            casual gamers, and competitive players alike.
+            LexiClash is a live word race: everyone gets the same letters and the same clock, and longer words score more.
+            Bots can fill empty seats, and they are labelled.
           </p>
           <p className="mt-4 text-neo-gray-200">
             Play multiplayer word games online with friends, family, or strangers worldwide. Whether you want a quick
@@ -244,9 +242,8 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
             interface works on desktop and mobile, letting you play word games anywhere, anytime.
           </p>
           <p className="mt-4 text-neo-gray-200">
-            Compete on global leaderboards, earn achievements, and unlock special game modes. Our boss battles add a
-            unique PvE twist where players collaborate against AI opponents. Daily challenges offer fresh puzzles every
-            day with exclusive rewards.
+            Compete on global leaderboards and earn achievements. Daily challenges bring a fresh puzzle every day, and the
+            solo Adventure mode has 70 levels with bosses along the way.
           </p>
         </section>
       </div>

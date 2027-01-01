@@ -34,11 +34,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en/online-word-games-with-friends`;
 
   return {
-    title: 'Words With Friends Online Free — Real-Time, No App | LexiClash',
-    description: 'Play Words With Friends 2 free online — real-time battles, no turns to wait! No app, no account, 2–50 players. Join in seconds →',
+    title: 'Word Games With Friends Online — Real-Time, No App | LexiClash',
+    description: 'A free online alternative to Words With Friends 2: real-time battles, no turns to wait. No app, no account, 2–50 players.',
     keywords: 'online word games with friends, play word games with friends, multiplayer word game online, word games for groups, word game with friends free, online multiplayer word games like hanging with friends, word battle with friends, party word game online, word game for groups no download, online free word cloud game multiplayer, word games live with people',
     openGraph: {
-      title: 'Words With Friends Online Free — Real-Time, No App | LexiClash',
+      title: 'Word Games With Friends Online — Real-Time, No App | LexiClash',
       description: 'Real-time word battles with friends — no turns to wait! Create a room, share the link, play instantly. No app, no account. 2–50 players.',
       locale: 'en_US',
       type: 'website',
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Words With Friends Online Free — Real-Time, No App | LexiClash',
+      title: 'Word Games With Friends Online — Real-Time, No App | LexiClash',
       description: 'Real-time word battles with friends. No app, no account. Create a room, share the link, play instantly!',
       images: [`${BASE_URL}/en/online-word-games-with-friends/opengraph-image?v=2`],
     },
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'Can I play Words With Friends online for free, without the app?',
-    a: "Words With Friends is built around its mobile app, and the browser route people mention is its Facebook version. LexiClash is a free alternative that runs entirely in your browser — no app, no account, no ads popping between turns. And instead of waiting for each other's moves, everyone plays the same grid live, so a whole rivalry resolves in one sitting.",
+    a: "Words With Friends is an app on Google Play and the App Store. LexiClash is a separate, free game that runs in your browser with no app and no account. Everyone plays the same grid live, so nobody waits for a move. It has ads on menus and between games, never during a multiplayer round.",
   },
   {
     q: 'Can I play a Words With Friends style game on Android with no download?',
@@ -77,11 +77,11 @@ const faqs = [
   },
   {
     q: 'Is this like Words With Friends but multiplayer?',
-    a: "Same family, very different tempo. Words With Friends is turn-based and one-on-one — you play a word, then wait. LexiClash is real-time: the whole group races on the same grid simultaneously. It's faster, louder, and built for groups rather than duels.",
+    a: "Same family, different game. In Words With Friends you place tiles on a crossword-style board. In LexiClash the whole group searches the same letter grid at the same time, for about a minute, with up to 50 people in the room.",
   },
   {
     q: 'What online multiplayer word games are like Hanging With Friends?',
-    a: 'LexiClash captures the social, competitive spirit of Hanging With Friends with richer gameplay. Instead of guessing letters one at a time, you find words on a grid in real-time against friends — plus daily challenges, adventure mode, and brain training, all multiplayer.',
+    a: 'If you liked guessing words with friends, try Word Hunt on LexiClash: one secret word is hidden and the whole room races to work it out from green and yellow clues. Classic mode is a live word search on a shared grid. Daily puzzles and Adventure are there for playing solo.',
   },
   {
     q: 'Can I play word games with friends on different devices?',
@@ -133,14 +133,12 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
         more={
           <>
             <p>
-              Here&apos;s the catch with the classic: you take a turn, then wait hours — sometimes days — for
-              your friend to notice. LexiClash is that same itch scratched at full speed: everyone plays the
-              same letter grid at the same time, live, and the bragging rights settle in a minute instead of
-              3 weeks.
+              In a turn-based game you play a word, then wait for your friend to notice. On LexiClash everyone
+              plays the same letter grid at the same time, and a round is over in about a minute.
             </p>
             <p>
               Create a room, share one link, and up to 50 friends join instantly from any browser — phone,
-              laptop, whatever they&apos;re holding. No download, no account, no &quot;your move... eventually.&quot;{' '}
+              laptop, whatever they&apos;re holding. No download and no account.{' '}
               If the game you wanted is Boggle, you can{' '}
               <Link href={`/${locale}/play-boggle-online-free`}>play Boggle with friends online</Link> the same
               way: a room code, a QR, or the share button.
@@ -160,12 +158,11 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
         />
       </Section>
 
-      <Section title="Why Real-Time Beats Turn-Based">
+      <Section title="Real-Time or Turn-Based?">
         <Prose>
           <p>
-            Turn-based word games have a dirty secret: most matches never finish. Someone forgets, the
-            notification gets buried, and three weeks later you&apos;re both pretending the game doesn&apos;t
-            exist. Real-time flips that — a LexiClash round lasts 1 minute by default (the host can make it longer), with everyone shouting at the same
+            A turn-based match can drag on for days, or stop when someone forgets their move. Real-time play is
+            over in one go: a LexiClash round lasts 1 minute by default (the host can make it longer), with everyone shouting at the same
             grid, and it always ends with a winner.
           </p>
           <p>

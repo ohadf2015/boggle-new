@@ -35,7 +35,7 @@ const EN: EducationLandingContent = {
   },
   answer: {
     question: 'What can I do with my class on the last days of school?',
-    answer: 'Use LexiClash word games—no prep, no grading. Create a classroom, give students a join code, and run your choice of live Boggle, Word Wheel, Connections puzzles, or 1v1 vocabulary duels. Grades are done; students play together while you watch their progress. For teachers it is 7 days free with a card, then $9 a month.',
+    answer: 'Use LexiClash word games—no prep, no grading. Create a classroom, give students a join code, and run your choice of live Boggle, Word Wheel, Crossword, or 1v1 vocabulary duels. Grades are done; students play together while you watch their progress. For teachers it is 7 days free with a card, then $9 a month.',
   },
   sections: [
     {
@@ -61,7 +61,7 @@ const EN: EducationLandingContent = {
         {
           step: 'Day 4: Creative & Personal',
           focus: 'Students own the content',
-          activity: 'Create a second custom word list: words students nominate that make them laugh, belong to an inside joke, or are just weird. Play Connections (the grouping puzzle) on theme words: animals, foods, places, silly words. Frees students from "right answer" thinking.',
+          activity: 'Create a second custom word list: words students nominate that make them laugh, belong to an inside joke, or are just weird. Play Crossword on theme words: animals, foods, places, silly words. Frees students from "right answer" thinking.',
         },
         {
           step: 'Day 5: Reflection & Goodbye',
@@ -107,7 +107,7 @@ const EN: EducationLandingContent = {
         },
         {
           title: 'Can I use this every day?',
-          desc: 'Yes. Rotate the modes (Boggle on Monday, Word Wheel on Tuesday, Connections on Wednesday). The plan above covers one week; copy it weekly.',
+          desc: 'Yes. Rotate the modes (Boggle on Monday, Word Wheel on Tuesday, Crossword on Wednesday). The plan above covers one week; copy it weekly.',
         },
         {
           title: 'What if we are still testing?',
@@ -123,7 +123,7 @@ const EN: EducationLandingContent = {
   faqs: [
     {
       q: 'What is the best game for the last week of school?',
-      a: 'Boggle-style word hunts and Connections puzzles work best: fast-paced, no winners or losers (just "did you find the words?"), and every student plays at once. Word Wheel is great for speed and light competition.',
+      a: 'Boggle-style word hunts and Crossword work best: fast-paced, no winners or losers (just "did you find the words?"), and every student plays at once. Word Wheel is great for speed and light competition.',
     },
     {
       q: 'Can my students play from home?',
@@ -131,7 +131,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'How many students can play at once?',
-      a: 'The whole class. Any number of students can join a game and play live together.',
+      a: 'The whole class. One game holds 50 players, all playing live together.',
     },
     {
       q: 'What if a student finishes early?',
@@ -143,7 +143,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Do the games teach reading or vocabulary?',
-      a: 'Yes. Word hunts build pattern recognition and spelling. Connections teach categorization and relationships. Both reinforce active word knowledge without worksheets.',
+      a: 'Yes. Word hunts build pattern recognition and spelling. Crosswords practise meanings. Both reinforce active word knowledge without worksheets.',
     },
     {
       q: 'What if my students have different reading levels?',
@@ -194,7 +194,7 @@ const HE: EducationLandingContent = {
   },
   answer: {
     question: 'מה אני יכול לעשות עם הכיתה שלי בימים האחרונים של בית הספר?',
-    answer: 'השתמש במשחקי מילים של LexiClash—בלי הכנה, בלי בדיקות. צור כיתה, תן לתלמידים קוד הצטרפות, והפעל Boggle, Word Wheel, משחקי Connections או דו-קרבות. למורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
+    answer: 'השתמש במשחקי מילים של LexiClash—בלי הכנה, בלי בדיקות. צור כיתה, תן לתלמידים קוד הצטרפות, והפעל Boggle, Word Wheel, תשבץ או דו-קרבות. למורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   },
   sections: [
     {
@@ -220,7 +220,7 @@ const HE: EducationLandingContent = {
         {
           step: 'יום 4: יצירתי וגלוי פנים',
           focus: 'תלמידים שולטים בתוכן',
-          activity: 'צור רשימת מילים שניה: מילים שתלמידים מצביעים עליהן שמעשיקות, שייכות לבדיחה פנימית, או פשוט מוזרות. משחק Connections בקבוצות: בעלי חיים, אוכל, מקומות, מילים מוזרות. משחרר תלמידים מחשיבה "תשובה נכונה".',
+          activity: 'צור רשימת מילים שניה: מילים שתלמידים מצביעים עליהן שמעשיקות, שייכות לבדיחה פנימית, או פשוט מוזרות. שחקו תשבץ עם מילים לפי נושא: בעלי חיים, אוכל, מקומות, מילים מוזרות. משחרר תלמידים מחשיבה "תשובה נכונה".',
         },
         {
           step: 'יום 5: השתקפות וללכת',
@@ -266,7 +266,7 @@ const HE: EducationLandingContent = {
         },
         {
           title: 'האם אני יכול להשתמש בזה כל יום?',
-          desc: 'כן. סובב את המצבים (Boggle ביום שני, Word Wheel ביום שלישי, Connections ביום רביעי). התוכנית לעיל מכסה שבוע אחד; העתק אותה שבועית.',
+          desc: 'כן. סובב את המצבים (Boggle ביום שני, Word Wheel ביום שלישי, תשבץ ביום רביעי). התוכנית לעיל מכסה שבוע אחד; העתק אותה שבועית.',
         },
         {
           title: 'מה אם אנחנו עדיין בבדיקות?',
@@ -282,7 +282,7 @@ const HE: EducationLandingContent = {
   faqs: [
     {
       q: 'מה המשחק הטוב ביותר לשבוע האחרון של בית הספר?',
-      a: 'Boggle וחידות Connections עובדות הכי טוב: בקצב מהיר, בלי מנצחים או מפסידים (רק "מצאת את המילים?"), וכל תלמיד משחק בו זמנית.',
+      a: 'Boggle ותשבץ עובדים הכי טוב: בקצב מהיר, בלי מנצחים או מפסידים (רק "מצאת את המילים?"), וכל תלמיד משחק בו זמנית.',
     },
     {
       q: 'האם התלמידים שלי יכולים למשחק מהבית?',
@@ -290,7 +290,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: 'כמה תלמידים יכולים למשחק בו זמנית?',
-      a: 'כל הכיתה. כל מספר של תלמידים יכול להצטרף למשחק ולמשחק ישיר ביחד.',
+      a: 'כל הכיתה. במשחק אחד יש מקום ל-50 שחקנים, וכולם משחקים יחד בשידור חי.',
     },
     {
       q: 'מה אם תלמיד מסיים מוקדם?',
@@ -302,7 +302,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: 'האם המשחקים מלמדים קריאה או אוצר מילים?',
-      a: 'כן. ציד מילים בונה זיהוי דפוסים ואיות. Connections מלמד קטגוריה וקשרים. שניהם מחזקים ידע מילים פעיל ללא דפים.',
+      a: 'כן. ציד מילים בונה זיהוי דפוסים ואיות. תשבץ מתרגל משמעויות. שניהם מחזקים ידע מילים פעיל ללא דפים.',
     },
     {
       q: 'מה אם לתלמידים שלי יש רמות קריאה שונות?',
@@ -353,7 +353,7 @@ const SV: EducationLandingContent = {
   },
   answer: {
     question: 'Vad kan jag göra med min klass under slutet av skolåret?',
-    answer: 'Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
+    answer: 'Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, korsord eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
   },
   sections: [
     {
@@ -379,7 +379,7 @@ const SV: EducationLandingContent = {
         {
           step: 'Dag 4: Kreativ & Personlig',
           focus: 'Eleverna äger innehållet',
-          activity: 'Skapa en andra anpassad ordlista: ord som eleverna nominerar som gör dem skratta, tillhör ett gruppskämt, eller bara är konstiga. Spela Connections (grupperings-pussel) på temord: djur, mat, platser, konstiga ord. Befria eleverna från "rätt svar"-tänkande.',
+          activity: 'Skapa en andra anpassad ordlista: ord som eleverna nominerar som gör dem skratta, tillhör ett gruppskämt, eller bara är konstiga. Spela korsord med temaord: djur, mat, platser, konstiga ord. Befria eleverna från "rätt svar"-tänkande.',
         },
         {
           step: 'Dag 5: Eftertanke & Avslutning',
@@ -425,7 +425,7 @@ const SV: EducationLandingContent = {
         },
         {
           title: 'Kan jag använda detta varje dag?',
-          desc: 'Ja. Rotera mellan spelen (Boggle på måndag, Ordhjul på tisdag, Connections på onsdag). Planen ovan täcker en vecka; kopiera den varje vecka.',
+          desc: 'Ja. Rotera mellan spelen (Boggle på måndag, Ordhjul på tisdag, korsord på onsdag). Planen ovan täcker en vecka; kopiera den varje vecka.',
         },
         {
           title: 'Vad om vi fortfarande gör prov?',
@@ -441,7 +441,7 @@ const SV: EducationLandingContent = {
   faqs: [
     {
       q: 'Vilket spel är bäst för sista veckan av skolan?',
-      a: 'Boggle och Connections-pussel fungerar bäst: snabbt tempo, ingen vinnare eller förlorare (bara "hittade du orden?") och varje elev spelar samtidigt. Ordhjul är utmärkt för snabbhet och lätt tävling.',
+      a: 'Boggle och korsord fungerar bäst: snabbt tempo, ingen vinnare eller förlorare (bara "hittade du orden?") och varje elev spelar samtidigt. Ordhjul är utmärkt för snabbhet och lätt tävling.',
     },
     {
       q: 'Kan mina elever spela hemifrån?',
@@ -449,7 +449,7 @@ const SV: EducationLandingContent = {
     },
     {
       q: 'Hur många elever kan spela samtidigt?',
-      a: 'Hela klassrummet. Vilket antal elever som helst kan ansluta till ett spel och spela live tillsammans.',
+      a: 'Hela klassrummet. Ett spel rymmer 50 spelare som alla spelar live tillsammans.',
     },
     {
       q: 'Vad händer om en elev är klar innan andra?',
@@ -461,7 +461,7 @@ const SV: EducationLandingContent = {
     },
     {
       q: 'Lär spelen läsning eller ordkunskap?',
-      a: 'Ja. Ordletande bygger mönsterigenkänning och stavning. Connections lär kategorisering och samband. Båda förstärker aktiv ordkunskap utan arbetsblad.',
+      a: 'Ja. Ordletande bygger mönsterigenkänning och stavning. Korsord tränar betydelser. Båda förstärker aktiv ordkunskap utan arbetsblad.',
     },
     {
       q: 'Vad om mina elever har olika läsnivåer?',
@@ -512,7 +512,7 @@ const JA: EducationLandingContent = {
   },
   answer: {
     question: '学年末の授業で生徒と何をできますか？',
-    answer: 'LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、Connections、または単語の決闘をプレイしてください。先生はカード登録で7日間無料、その後は月$9です。',
+    answer: 'LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、クロスワード、または単語の決闘をプレイしてください。先生はカード登録で7日間無料、その後は月$9です。',
   },
   sections: [
     {
@@ -538,7 +538,7 @@ const JA: EducationLandingContent = {
         {
           step: '4日目：創造的かつ個人的',
           focus: '生徒がコンテンツを所有',
-          activity: '2番目のカスタム単語リストを作成します：生徒が提案する笑える単語、クラス内ジョークに属する単語、または単に奇妙な単語。テーマ単語でConnectionsをプレイします：動物、食べ物、場所、奇妙な言葉。生徒を「正しい答え」の考えから解放します。',
+          activity: '2番目のカスタム単語リストを作成します：生徒が提案する笑える単語、クラス内ジョークに属する単語、または単に奇妙な単語。テーマ単語でクロスワードをプレイします：動物、食べ物、場所、奇妙な言葉。生徒を「正しい答え」の考えから解放します。',
         },
         {
           step: '5日目：振り返りとさようなら',
@@ -584,7 +584,7 @@ const JA: EducationLandingContent = {
         },
         {
           title: '毎日これを使用できますか？',
-          desc: 'はい。ゲームを交換してください（月曜日Boggle、火曜日Word Wheel、水曜日Connections）。上記の計画は1週間を対象としています。毎週それをコピーしてください。',
+          desc: 'はい。ゲームを交換してください（月曜日Boggle、火曜日Word Wheel、水曜日クロスワード）。上記の計画は1週間を対象としています。毎週それをコピーしてください。',
         },
         {
           title: 'まだテスト中の場合はどうしますか？',
@@ -600,7 +600,7 @@ const JA: EducationLandingContent = {
   faqs: [
     {
       q: '学年末で最高のゲームは何ですか？',
-      a: 'Boggleスタイルの単語探しとConnectionsパズルが最適です。テンポが速く、勝者も敗者もありません（「単語を見つけた？」だけ）、全ての生徒が同時にプレイします。',
+      a: 'Boggleスタイルの単語探しとクロスワードが最適です。テンポが速く、勝者も敗者もありません（「単語を見つけた？」だけ）、全ての生徒が同時にプレイします。',
     },
     {
       q: '生徒は自宅からプレイできますか？',
@@ -608,7 +608,7 @@ const JA: EducationLandingContent = {
     },
     {
       q: '同時に何人の生徒がプレイできますか？',
-      a: 'クラス全体です。任意の数の生徒がゲームに参加して一緒にプレイできます。',
+      a: 'クラス全体です。1つのゲームに50人まで入れて、みんなで一緒にライブでプレイできます。',
     },
     {
       q: '生徒が早く終わったらどうしますか？',
@@ -620,7 +620,7 @@ const JA: EducationLandingContent = {
     },
     {
       q: 'ゲームは読解や単語力を教えていますか？',
-      a: 'はい。単語探しはパターン認識とスペルを構築します。Connectionsはカテゴリー化と関係を教えます。どちらも能動的な単語知識を強化します。',
+      a: 'はい。単語探しはパターン認識とスペルを構築します。クロスワードは意味の練習になります。どちらも能動的な単語知識を強化します。',
     },
     {
       q: '生徒の読解レベルが異なる場合はどうしますか？',
@@ -671,7 +671,7 @@ const ES: EducationLandingContent = {
   },
   answer: {
     question: '¿Qué puedo hacer con mi clase en los últimos días del año escolar?',
-    answer: 'Usa juegos de palabras que no requieren preparación ni corrección. Crea un aula en LexiClash, proyecta el código de clase y juega una ronda de Boggle, Word Wheel, Connections o duelos de vocabulario. El grupo compite, tú recuperas el aliento, y los últimos días del curso siguen contando como aprendizaje. Para docentes: 7 días gratis con tarjeta y después $9 al mes.',
+    answer: 'Usa juegos de palabras que no requieren preparación ni corrección. Crea un aula en LexiClash, proyecta el código de clase y juega una ronda de Boggle, Word Wheel, crucigrama o duelos de vocabulario. El grupo compite, tú recuperas el aliento, y los últimos días del curso siguen contando como aprendizaje. Para docentes: 7 días gratis con tarjeta y después $9 al mes.',
   },
   sections: [
     {
@@ -697,7 +697,7 @@ const ES: EducationLandingContent = {
         {
           step: 'Día 4: Creativo y Personal',
           focus: 'Los estudiantes dueños del contenido',
-          activity: 'Crea una segunda lista de palabras personalizada: palabras que los estudiantes nominan que los hacen reír, pertenecen a una broma interna, o son simplemente extrañas. Juega Connections (el rompecabezas de agrupación) en palabras temáticas: animales, comidas, lugares, palabras tontas. Libera a los estudiantes del pensamiento de "respuesta correcta".',
+          activity: 'Crea una segunda lista de palabras personalizada: palabras que los estudiantes nominan que los hacen reír, pertenecen a una broma interna, o son simplemente extrañas. Juega al crucigrama con palabras temáticas: animales, comidas, lugares, palabras tontas. Libera a los estudiantes del pensamiento de "respuesta correcta".',
         },
         {
           step: 'Día 5: Reflexión y Despedida',
@@ -743,7 +743,7 @@ const ES: EducationLandingContent = {
         },
         {
           title: '¿Puedo usar esto cada día?',
-          desc: 'Sí. Rota los modos (Boggle el lunes, Word Wheel el martes, Connections el miércoles). El plan anterior cubre una semana; cópialo semanalmente.',
+          desc: 'Sí. Rota los modos (Boggle el lunes, Word Wheel el martes, crucigrama el miércoles). El plan anterior cubre una semana; cópialo semanalmente.',
         },
         {
           title: '¿Qué si aún estamos haciendo pruebas?',
@@ -759,7 +759,7 @@ const ES: EducationLandingContent = {
   faqs: [
     {
       q: '¿Cuál es el mejor juego para la última semana de escuela?',
-      a: 'Las búsquedas de palabras estilo Boggle y los rompecabezas Connections funcionan mejor: ritmo rápido, sin ganadores ni perdedores (solo "¿encontraste las palabras?"), y todos los estudiantes juegan simultáneamente. Word Wheel es excelente para la velocidad y la competencia ligera.',
+      a: 'Las búsquedas de palabras estilo Boggle y el crucigrama funcionan mejor: ritmo rápido, sin ganadores ni perdedores (solo "¿encontraste las palabras?"), y todos los estudiantes juegan simultáneamente. Word Wheel es excelente para la velocidad y la competencia ligera.',
     },
     {
       q: '¿Pueden mis estudiantes jugar desde casa?',
@@ -767,7 +767,7 @@ const ES: EducationLandingContent = {
     },
     {
       q: '¿Cuántos estudiantes pueden jugar a la vez?',
-      a: 'Toda la clase. Cualquier número de estudiantes puede unirse a un juego y jugar juntos en vivo.',
+      a: 'Toda la clase. En una partida caben 50 jugadores, todos juntos en vivo.',
     },
     {
       q: '¿Qué pasa si un estudiante termina temprano?',
@@ -779,7 +779,7 @@ const ES: EducationLandingContent = {
     },
     {
       q: '¿Estos juegos enseñan lectura o vocabulario?',
-      a: 'Sí. Las búsquedas de palabras construyen reconocimiento de patrones y ortografía. Connections enseña categorización y relaciones. Ambos refuerzan el conocimiento activo de palabras sin hojas de trabajo.',
+      a: 'Sí. Las búsquedas de palabras construyen reconocimiento de patrones y ortografía. El crucigrama practica los significados. Ambos refuerzan el conocimiento activo de palabras sin hojas de trabajo.',
     },
     {
       q: '¿Qué si mis estudiantes tienen diferentes niveles de lectura?',
@@ -830,7 +830,7 @@ const RU: EducationLandingContent = {
   },
   answer: {
     question: 'Что я могу делать с классом в последние дни учебного года?',
-    answer: 'Возьмите словесные игры, которые не требуют ни подготовки, ни проверки. Создайте класс в LexiClash, покажите код на доске и запустите раунд Boggle, «Колеса слов», Connections или словарных дуэлей. Класс соревнуется, вы переводите дух, а последние дни учебного года всё ещё считаются учёбой. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
+    answer: 'Возьмите словесные игры, которые не требуют ни подготовки, ни проверки. Создайте класс в LexiClash, покажите код на доске и запустите раунд Boggle, «Колеса слов», кроссворда или словарных дуэлей. Класс соревнуется, вы переводите дух, а последние дни учебного года всё ещё считаются учёбой. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
   },
   sections: [
     {
@@ -856,7 +856,7 @@ const RU: EducationLandingContent = {
         {
           step: 'День 4: Творческий и Личный',
           focus: 'Учащиеся владеют контентом',
-          activity: 'Создайте второй список слов под заказ: слова, которые учащиеся предлагают, которые их смешат, относятся к внутреннему юмору или просто странные. Играйте в Connections (головоломку по группировке) на тематических словах: животные, еда, места, странные слова. Освобождает учащихся от мышления "правильный ответ".',
+          activity: 'Создайте второй список слов под заказ: слова, которые учащиеся предлагают, которые их смешат, относятся к внутреннему юмору или просто странные. Играйте в кроссворд на тематических словах: животные, еда, места, странные слова. Освобождает учащихся от мышления "правильный ответ".',
         },
         {
           step: 'День 5: Размышление и Прощание',
@@ -902,7 +902,7 @@ const RU: EducationLandingContent = {
         },
         {
           title: 'Могу ли я использовать это каждый день?',
-          desc: 'Да. Чередуйте режимы (Boggle в понедельник, Word Wheel во вторник, Connections в среду). План выше охватывает одну неделю; копируйте его еженедельно.',
+          desc: 'Да. Чередуйте режимы (Boggle в понедельник, Word Wheel во вторник, кроссворд в среду). План выше охватывает одну неделю; копируйте его еженедельно.',
         },
         {
           title: 'Что если мы всё ещё проводим тесты?',
@@ -918,7 +918,7 @@ const RU: EducationLandingContent = {
   faqs: [
     {
       q: 'Какая лучшая игра для последней недели школы?',
-      a: 'Поиск слов в стиле Boggle и головоломки Connections работают лучше всего: быстрый темп, нет побеждённых или проигравших (только "нашли ли вы слова?"), и все учащиеся играют одновременно.',
+      a: 'Поиск слов в стиле Boggle и кроссворд работают лучше всего: быстрый темп, нет побеждённых или проигравших (только "нашли ли вы слова?"), и все учащиеся играют одновременно.',
     },
     {
       q: 'Могут ли мои учащиеся играть дома?',
@@ -926,7 +926,7 @@ const RU: EducationLandingContent = {
     },
     {
       q: 'Сколько учащихся могут играть одновременно?',
-      a: 'Весь класс. Любое количество учащихся может присоединиться к игре и играть вместе в реальном времени.',
+      a: 'Весь класс. В одной игре помещается 50 игроков, и все играют вместе в реальном времени.',
     },
     {
       q: 'Что если учащийся закончит раньше?',
@@ -938,7 +938,7 @@ const RU: EducationLandingContent = {
     },
     {
       q: 'Эти игры обучают чтению или словарному запасу?',
-      a: 'Да. Поиск слов развивает распознавание паттернов и орфографию. Connections учат категоризации и отношениям. Оба усиливают активное словарное знание без рабочих листов.',
+      a: 'Да. Поиск слов развивает распознавание паттернов и орфографию. Кроссворды тренируют значения слов. Оба усиливают активное словарное знание без рабочих листов.',
     },
     {
       q: 'Что если мои учащиеся имеют разные уровни чтения?',

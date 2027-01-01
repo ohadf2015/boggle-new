@@ -6,9 +6,10 @@ describe('lexiclash-vs-classpoint Basic Free 25/5Q honesty wiring', () => {
   it('wires the ClassPoint Basic Free honesty strip and locks 25 / 5 Q + URLs', () => {
     const page = readFileSync(join(__dirname, '../page.tsx'), 'utf8') + readFileSync(join(__dirname, '../copy.ts'), 'utf8');
     expect(page).toMatch(/strip="classPointBasicFree"/);
-    expect(page).toMatch(/Max 25 class size/);
-    expect(page).toMatch(/5 Questions per PPT/);
-    expect(page).toMatch(/3 Draggable objects/);
+    expect(page).toMatch(/25 students per class/);
+    expect(page).toMatch(/5 activities per presentation/);
+    expect(page).toMatch(/Draggable objects are unlimited/);
+    expect(readFileSync(join(__dirname, '../copy.ts'), 'utf8')).not.toMatch(/3 Draggable objects/);
     expect(page).toMatch(/3 saved classes/);
     expect(page).toMatch(/classpoint\.io\/pricing/);
     expect(page).toMatch(/classpoint\.io\/schools-districts/);
@@ -31,6 +32,17 @@ describe('lexiclash-vs-classpoint Basic Free 25/5Q honesty wiring', () => {
       const line = src.slice(cta, src.indexOf('\n', cta));
       expect(line).toMatch(/50/);
       expect(line).not.toMatch(/Max 25|5 Questions|Draggable|3 saved/);
+    }
+  });
+
+  it('strip copy in every locale carries no outdated competitor limit', () => {
+    for (const loc of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
+      const src = readFileSync(join(__dirname, `../../../../translations/${loc}.js`), 'utf8');
+      const at = src.indexOf('"basicFree": {');
+      expect(at).toBeGreaterThan(-1);
+      const block = src.slice(at, src.indexOf('}', at));
+      expect(block).not.toMatch(/3 Draggable|Max-25|PPT/);
+      expect(block).toMatch(/2027/);
     }
   });
 });

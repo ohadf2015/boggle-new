@@ -111,7 +111,7 @@
       "name": "Demotiverar konkurrens svaga läsare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det beror på hur du presenterar det. LexiClash låter dig dölja resultattabeller, gruppera elever efter nivå, eller fokusera på personlig förbättring. Spelen rör sig också snabbt, så ett lågt poängtal känns mindre stigmatiserande än ett misslyckat prov."
+        "text": "Det beror på hur du presenterar det. Du kan ge varje elev en egen nivå i soloträningen och prata om orden i stället för placeringen. Spelen rör sig också snabbt, så ett lågt poängtal känns mindre stigmatiserande än ett misslyckat prov."
       }
     },
     {
@@ -135,7 +135,7 @@
       "name": "Blockerar min skola detta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LexiClash är undervisande och vanligtvis på vitlistan. Kontakta IT om du stöter på ett block—vi kan hjälpa till att göra ett fall för det."
+        "text": "Det beror på skolans filter, så öppna lexiclash.live på en klassenhet före lektionen. Är sidan blockerad, be IT att tillåta den."
       }
     },
     {

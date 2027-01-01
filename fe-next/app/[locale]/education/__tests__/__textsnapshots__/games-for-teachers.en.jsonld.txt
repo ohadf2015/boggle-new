@@ -115,7 +115,7 @@
       "name": "How do I track student progress?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The classroom dashboard shows per-student scores, word accuracy, speed, and engagement metrics in real time. Download reports by class, date range, or game type. No manual grading needed."
+        "text": "The teacher dashboard shows word accuracy for each student and the words the class missed. Teacher Pro also has PDF and CSV progress reports. No manual grading needed."
       }
     },
     {
@@ -131,7 +131,7 @@
       "name": "Do I need a Chromebook cart or special hardware?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Any device with a browser works: Chromebooks, iPads, laptops, or student phones. Works offline in classrooms with patchy WiFi via cached assets."
+        "text": "No. Any device with a browser works: Chromebooks, iPads, laptops, or student phones. Live games need an internet connection."
       }
     }
   ]

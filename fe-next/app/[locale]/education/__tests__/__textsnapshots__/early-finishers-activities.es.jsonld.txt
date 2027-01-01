@@ -87,7 +87,7 @@
       "name": "¿Se apresurarán en el trabajo principal para llegar al juego?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Algunos lo harán, al principio. Establece reglas claras: \"Debes terminar el trabajo correctamente antes de jugar.\" Usa una lista de verificación para que sepan qué significa \"terminado\". Después de una semana, se vuelve normal. La mayoría de los docentes dicen que el juego motiva a los estudiantes más lentos porque ven a sus compañeros jugando."
+        "text": "Algunos lo harán, al principio. Establece reglas claras: \"Debes terminar el trabajo correctamente antes de jugar.\" Usa una lista de verificación para que sepan qué significa \"terminado\". Después de una semana, se vuelve normal."
       }
     },
     {

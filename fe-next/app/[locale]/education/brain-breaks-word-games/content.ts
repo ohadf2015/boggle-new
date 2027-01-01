@@ -121,7 +121,7 @@ const EN: EducationLandingContent = {
           step: '2:30–3:00',
           focus: 'Lesson restart',
           activity:
-            'Re-engage the lesson. Energy is reset. Attention is back. You have just spent 3 minutes and gained 20 minutes of renewed focus.',
+            'Re-engage the lesson. Energy is reset. Attention is back. The break took about 3 minutes.',
         },
       ],
     },
@@ -151,7 +151,7 @@ const EN: EducationLandingContent = {
         },
         {
           icon: 'globe',
-          text: 'Works offline-first: Games run on any internet. No downloads, no logins, no friction.',
+          text: 'Runs in the browser: you need an internet connection. No downloads, no logins, no friction.',
         },
       ],
     },
@@ -347,7 +347,7 @@ const HE: EducationLandingContent = {
           step: '2:30–3:00',
           focus: 'חזרה לשיעור',
           activity:
-            'חזור לשיעור. הקשב חוזר. בדיוק בילית 3 דקות וקיבלת 20 דקות של קשב חדש.',
+            'חזור לשיעור. הקשב חוזר. ההפסקה לקחה בערך 3 דקות.',
         },
       ],
     },
@@ -573,7 +573,7 @@ const ES: EducationLandingContent = {
           step: '2:30–3:00',
           focus: 'Regreso a la lección',
           activity:
-            'Vuelve a la lección. El enfoque regresa. Gastaste 3 minutos y ganaste 20 minutos de atención restaurada.',
+            'Vuelve a la lección. El enfoque regresa. La pausa duró unos 3 minutos.',
         },
       ],
     },
@@ -799,7 +799,7 @@ const SV: EducationLandingContent = {
           step: '2:30–3:00',
           focus: 'Tillbaka till lektion',
           activity:
-            'Återgå till lektionen. Fokus är tillbaka. Du har spenderat 3 minuter och vunnit 20 minuter av återställd uppmärksamhet.',
+            'Återgå till lektionen. Fokus är tillbaka. Pausen tog ungefär 3 minuter.',
         },
       ],
     },
@@ -1025,7 +1025,7 @@ const JA: EducationLandingContent = {
           step: '2:30～3:00',
           focus: '授業に戻る',
           activity:
-            '授業に戻ります。集中力が戻りました。3分を使用して、20分の復元された注意力を獲得しました。',
+            '授業に戻ります。集中力が戻りました。休憩は約3分でした。',
         },
       ],
     },
@@ -1251,7 +1251,7 @@ const RU: EducationLandingContent = {
           step: '2:30–3:00',
           focus: 'Возврат к уроку',
           activity:
-            'Вернитесь к уроку. Внимание восстановлено. Вы потратили 3 минуты и получили 20 минут восстановленного внимания.',
+            'Вернитесь к уроку. Внимание восстановлено. Перерыв занял около 3 минут.',
         },
       ],
     },

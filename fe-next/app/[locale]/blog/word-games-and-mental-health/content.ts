@@ -155,7 +155,7 @@ The grid isn't magic. It's just letters. I love the tiny joy of finding a word I
     subtitle: 'זרימה, מחשבות שרצות בלופ, והקו הדק בין הפסקה לבריחה. מה המחקרים אומרים, ומה הם לא אומרים.',
     category: 'בריאות הנפש',
     readTime: 'זמן קריאה: 11 דקות',
-    authorName: 'חנון המילים',
+    authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
@@ -659,7 +659,7 @@ Una noche con demasiadas rondas no es una catástrofe. Pero si casi todos los d�
     heading: 'Может ли игра в слова помочь отдохнуть? Что говорят исследования',
     subtitle: 'Поток, мысли по кругу и тонкая грань между передышкой и бегством. Что говорят исследования и чего они не говорят.',
     category: 'Психическое здоровье',
-    readTime: '11 мин чтения',
+    readTime: '7 мин чтения',
     authorName: 'Ohad Fisher',
     authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [

@@ -120,7 +120,7 @@ Yes. LexiClash is free, runs in any browser, and needs no signup: create a room,
     heading: 'למה ההמתנה לתור הורגת משחקי מילים',
     subtitle: 'במשחקי מילים מבוססי תורות מחכים לחברים. במשחקים בזמן אמת כולם באותו סיבוב. טור דעה על ההבדל, ועל המקרים שבהם דווקא נעים לחכות.',
     category: 'דעה',
-    readTime: '9 דקות קריאה',
+    readTime: '5 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל האנשים שמשחקים איתם.',
     sections: [

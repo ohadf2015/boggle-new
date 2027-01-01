@@ -9,11 +9,9 @@ import { ES_DICT_FLOOR } from '../data';
 const QUERY = 'apalabrados online gratis sin descargar';
 
 const MODES: { theirs: string; ours: string }[] = [
-  { theirs: 'Clásico / Rápido', ours: 'Sala en tiempo real, 2–50, ronda de 60 s' },
-  { theirs: 'Sopa de letras', ours: 'Caza de palabras, en el navegador' },
-  { theirs: 'Desafío', ours: 'Desafío diario, el mismo tablero para todos' },
+  { theirs: 'Modo clásico', ours: 'Sala en tiempo real, 2–50, ronda de 60 s' },
   { theirs: 'Adivina la palabra', ours: 'Rueda de palabras diaria' },
-  { theirs: 'Color / Casual', ours: 'No los clonamos. No hay modo de robar fichas.' },
+  { theirs: 'Jugar con amigos', ours: 'Un enlace de WhatsApp y entran todos' },
 ];
 
 const H3 = 'font-neo-display text-xl font-bold';
@@ -24,8 +22,8 @@ export function SinDescargarSection({ locale }: { locale: string }) {
       title={QUERY}
       intro={
         <>
-          Las páginas que rankean esta búsqueda explican cómo instalar la app. Esta no:{' '}
-          <strong className="text-neo-white">{QUERY}</strong> significa abrir el navegador, crear sala y jugar.
+          Apalabrados es una app con tablero y atril. LexiClash es otro juego de palabras que se abre en el navegador:{' '}
+          <strong className="text-neo-white">{QUERY}</strong> aquí significa crear sala, mandar el enlace y jugar.
           Cero tienda, cero APK, cero cuenta.
         </>
       }
@@ -39,17 +37,16 @@ export function SinDescargarSection({ locale }: { locale: string }) {
             highlight={2}
             columns={['Antes de la primera palabra', 'Apalabrados (app)', 'LexiClash']}
             rows={[
-              ['Instalación', 'Tienda o APK', 'Nada que instalar'],
-              ['Cuenta', 'Registro para jugar', 'Sin cuenta'],
-              ['Diccionario ES medido', 'No publican el tamaño del Set', `${ES_DICT_FLOOR}+`],
-              ['Primera palabra', 'Descargar, instalar, registrarse', 'Crear sala, enlace, deslizar'],
+              ['Instalación', 'App de Google Play', 'Nada que instalar'],
+              ['Precio', 'Gratis, con anuncios y compras', 'Gratis, con anuncios'],
+              ['Cómo se juega', 'Tablero y atril de 7 fichas', 'Una cuadrícula para toda la sala'],
+              ['Palabras en español', 'No lo indica su ficha', `${ES_DICT_FLOOR}+`],
             ]}
             caption={
               <>
-                Apalabrados pide una app. LexiClash se juega en el navegador, sin instalar nada, y publica el
-                suelo del diccionario español. {ES_DICT_FLOOR}+ es el suelo del Set de validación en español, no
-                un recuento de líneas del archivo. Crece cuando entra una palabra aprobada; el suelo no miente al
-                día siguiente. Ninguna ficha de la tienda publica esa cifra.
+                Datos de Apalabrados leídos el 1 ene 2027 en su ficha de Google Play. {ES_DICT_FLOOR}+ es una cifra
+                redondeada a la baja de las palabras en español que acepta LexiClash. Crece cuando entra una
+                palabra aprobada.
               </>
             }
           />

@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${BASE_URL}/en/lexiclash-vs-scrabble`;
 
   return {
-    title: 'LexiClash vs Scrabble GO — No Interruptions, No Bots, Real Competition | LexiClash',
-    description: 'Tired of Scrabble GO interstitials and fake bot opponents? LexiClash is a real-time word game with real players, no mid-game ad interruptions, and no pay-to-win. Free comparison.',
-    keywords: 'lexiclash vs scrabble, scrabble go alternative, scrabble go too many ads, scrabble go bots, scrabble go pay to win, best scrabble alternative 2026, no interstitial word games, real multiplayer word game',
+    title: 'LexiClash vs Scrabble GO: How the Two Word Games Compare',
+    description: 'Looking for a Scrabble GO alternative? Compare turn-based tiles with live word rounds: game length, players, ads, boosters and what runs in the browser.',
+    keywords: 'lexiclash vs scrabble, scrabble go alternative, best scrabble alternative 2026, real-time word game, multiplayer word game',
     openGraph: {
-      title: 'LexiClash vs Scrabble GO — Honest Comparison 2026',
-      description: 'No interruptions, no bots, no pay-to-win. See why players are switching from Scrabble GO.',
+      title: 'LexiClash vs Scrabble GO: How They Compare',
+      description: 'Turn-based tiles or live rounds on a shared letter grid. What each game is good at.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Scrabble GO — No Interruptions, Real Players',
-      description: 'Tired of Scrabble GO interstitials? LexiClash is the clean alternative.',
+      title: 'LexiClash vs Scrabble GO: How They Compare',
+      description: 'Turn-based tiles or live rounds on a shared letter grid. What each game is good at.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -48,24 +48,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 // Static FAQ data — all values are hardcoded string literals, safe for JSON-LD serialization
 const faqs = [
   {
-    q: 'Why are people leaving Scrabble GO?',
-    a: 'Honestly? The ads broke people. You finish a game, get an ad. You open the app, get an ad. You breathe near your phone, believe it or not — ad. Then you realize half your opponents were bots the whole time, and the other half bought Word Radar so they never actually had to think. People aren\'t leaving because they stopped loving word games. They\'re leaving because Scrabble GO stopped respecting them.',
+    q: 'What is a good alternative to Scrabble GO?',
+    a: 'It depends on what you want to change. If you like placing tiles and thinking between turns, another turn-based game will suit you better than LexiClash. If you want short games where everyone plays at once, LexiClash is a closer fit: one letter grid, one timer, and the whole room searching for words together.',
   },
   {
-    q: 'Does LexiClash have ads like Scrabble GO?',
+    q: 'Does LexiClash have ads?',
     a: "Not in the middle of a multiplayer round. LexiClash is free and has ads, so you may see one on a menu, a results screen or between games. You can also choose to watch a video for extra coins, a hint or another try in the solo games.",
   },
   {
-    q: 'Are there bots pretending to be real players?',
-    a: 'No, and this one really matters. In LexiClash multiplayer, every single opponent is a real human being. When you play solo, the AI bots are clearly labeled with their difficulty level — because treating players like adults who can handle the truth shouldn\'t be revolutionary, but here we are.',
+    q: 'Will I play against bots?',
+    a: 'Sometimes. If you start a room with few or no other players, bots can join so the round is still a contest. They are marked as bots in the player list and in the results. If you would rather play only people, share the room code with friends first.',
   },
   {
     q: 'Is LexiClash pay-to-win?',
-    a: 'Absolutely not. You can\'t buy your way to a win. Coins are earned by playing and can only buy cosmetic stuff — skins, avatar parts, that kind of thing. Your vocabulary is your advantage, not your credit card. Scrabble GO sells boosters that literally reveal the best word on the board. At that point, what are you even playing?',
+    a: 'No. Nothing you can buy wins a multiplayer round. You earn coins by playing, and they pay for avatar looks, plus hints and retries in the solo games.',
   },
   {
     q: 'How is the gameplay different?',
-    a: 'Scrabble is turn-based tile placement on a shared board — and to be clear, that\'s a genuinely great game design. The board game is a classic for a reason. LexiClash is a different beast: everyone plays the same letter grid at the same time, racing to find words by connecting adjacent letters. Games take 60 to 180 seconds instead of hours. It\'s less chess, more arena.',
+    a: 'Scrabble is turn-based: you place tiles on a shared board and score from letter values and bonus squares. In LexiClash everyone gets the same letter grid at the same moment and links neighbouring letters into words before the timer runs out. Scrabble rewards patience and board control. LexiClash rewards speed and spotting patterns.',
   },
 ];
 
@@ -94,41 +94,36 @@ export default async function LexiClashVsScrabblePage({ params }: PageProps) {
       <ComparisonLanding
         locale={locale}
         showBackLink={true}
-        h1="LexiClash vs Scrabble GO — No Interruptions, No Bots, Real Competition"
+        h1="LexiClash vs Scrabble GO: How the Two Word Games Compare"
         intro={[
-          "Let's get one thing straight: Scrabble is a brilliant game. The board game has earned every bit of its 80-year reputation. But Scrabble GO — the app — is a different story entirely.",
-          "If you've played it recently, you already know. The ads that hit you every 30 seconds. The \"opponents\" who are obviously bots but the app pretends they're real. The boosters that let people pay to skip the whole \"thinking\" part of a word game. I spent two years on Scrabble GO before I snapped. LexiClash is what I wish that app had been. Here's the honest breakdown.",
+          'Scrabble GO is the mobile app version of a board game people have played for more than 80 years. In the main game you take turns placing tiles, and it can stretch over hours or days while you wait for the other player. The app also has shorter timed modes, including one where you find words in a letter grid.',
+          'LexiClash is a different kind of word game. A whole room gets the same grid of letters and one timer, and everyone looks for words at the same time. We make LexiClash, so read this as our view: it covers how the two games play, and who each one suits.',
         ]}
         quickCtas={[
-          { href: `/${locale}/multiplayer`, label: 'Play Real Multiplayer', variant: 'lime' },
-          { href: `/${locale}/quick-play`, label: 'Solo vs Labeled Bots', variant: 'cyan' },
+          { href: `/${locale}/multiplayer`, label: 'Play Multiplayer', variant: 'lime' },
+          { href: `/${locale}/quick-play`, label: 'Solo Practice', variant: 'cyan' },
           { href: `/${locale}/daily`, label: 'Daily Challenge', variant: 'pink' },
         ]}
         competitorName="Scrabble GO"
         comparisonRows={[
-          ['Price', 'Free', 'Free (but good luck with that)'],
-          ['Ads', 'Optional rewarded only', 'Mandatory, every 30s'],
-          ['Real opponents', 'Yes, always', 'Mixed with unlabeled bots'],
-          ['Pay-to-win', 'No', 'Yes (Word Radar, Swap+)'],
-          ['Game speed', '60-180 sec rounds', 'Hours or days per game'],
-          ['Multiplayer type', 'Real-time simultaneous', 'Turn-based'],
-          ['Players per game', `2-${MAX_PLAYERS_PER_ROOM}`, '2'],
-          ['No download needed', 'Yes (runs in browser)', 'No (app required)'],
-          ['Languages', '5', '1'],
-          ['Adventure mode', 'Yes, 100+ levels', 'No'],
-          ['Daily challenges', 'Yes + global leaderboard', 'Yes (limited)'],
-          ['UI complexity', 'Clean, game-focused', 'Gems, energy, events, popups'],
+          ['How you play', 'Link letters on a shared grid', 'Place tiles on a board'],
+          ['Turns', 'Everyone plays at once', 'One player at a time in the main game'],
+          ['Game length', 'Rounds of about 1-3 minutes', 'Hours or days in the main game, minutes in timed modes'],
+          ['Players', `Up to ${MAX_PLAYERS_PER_ROOM} in a room`, 'Mainly one against one'],
+          ['Price', 'Free to play', 'Free with in-app purchases'],
+          ['Ads', 'On menus, results and between games, not during a multiplayer round', 'Contains ads'],
+          ['Computer opponents', 'Can fill a room, marked as bots', 'Practice mode against the computer'],
+          ['Where it runs', 'In the browser, nothing to install', 'Mobile app'],
         ]}
-        featuresTitle="The Scrabble GO Pain Points (You Know the Ones)"
+        featuresTitle="What LexiClash Does Differently"
         features={[
-          { title: 'Ads every 30 seconds, sometimes mid-game', desc: 'Optional rewarded ads only. You choose. Zero interruptions, ever.' },
-          { title: 'Bot opponents dressed up as real players', desc: 'Multiplayer is 100% real humans. Bots in solo mode are clearly labeled.' },
-          { title: 'Pay-to-win boosters (Word Radar, Swap+)', desc: 'No boosters for sale. You earn coins by playing, and they buy avatar looks plus hints and retries in the solo games.' },
-          { title: 'A UI buried under gems, energy bars, and event popups', desc: 'Clean interface. You open the app, you play the game. That\'s it.' },
-          { title: 'Games that drag on for hours or even days', desc: 'Fast 60-180 second rounds. Quick, intense, done.' },
-          { title: 'Have to download a 300MB+ app', desc: 'Runs in your browser. Click and play, nothing to install.' },
+          { title: 'No waiting for a turn', desc: 'Everyone searches the same grid against the same clock, so a game starts and ends in one sitting.' },
+          { title: 'Room for a group', desc: `Share a code and up to ${MAX_PLAYERS_PER_ROOM} people can join from their own phones or laptops.` },
+          { title: 'No boosters in a multiplayer round', desc: 'Coins buy avatar looks, plus hints and retries in the solo games. They do not win a round for you.' },
+          { title: 'Ads stay out of the round', desc: 'You may see one on a menu, a results screen or between games. It will not interrupt a multiplayer round.' },
+          { title: 'Opens in the browser', desc: 'Click a link and play. There is nothing to download first.' },
+          { title: 'Where Scrabble is stronger', desc: 'Long-term planning, bonus squares and holding back a good tile. If that is what you love, stay with Scrabble.' },
         ]}
-        featuresStyle="pain"
         faqs={faqs}
         moreComparisons={[
           { href: `/${locale}/scrabble-alternative-online#online-multiplayer`, title: 'Online Multiplayer Scrabble Alternative', subtitle: 'How a live room works, up to 50 players' },
@@ -137,13 +132,13 @@ export default async function LexiClashVsScrabblePage({ params }: PageProps) {
           { href: `/${locale}/play-boggle-online-free`, title: 'Play Boggle Online Free', subtitle: 'No download, instant play' },
         ]}
         finalCta={{
-          title: 'Look, Just Try It',
+          title: 'Try One Round',
           body: [
-            "I'm not going to pretend LexiClash is perfect. But it does the one thing Scrabble GO forgot how to do: it lets you play a word game without constantly trying to sell you something. No interstitials ambushing you between rounds. No bots wearing human masks. No $9.99 booster that plays the game for you.",
-            "Just your brain, a grid of letters, and someone real on the other side. It's free, it runs in your browser, and you'll know within one round whether it's for you.",
+            'The quickest way to tell which game suits you is to play one round. It takes a couple of minutes and runs in your browser.',
+            'If you miss planning three moves ahead, Scrabble is still a great game. If you liked the rush of finding words before everyone else, invite a friend and go again.',
           ],
           href: `/${locale}/multiplayer`,
-          label: 'Play LexiClash — No Interruptions, No Bots',
+          label: 'Play LexiClash',
         }}
       />
     </>

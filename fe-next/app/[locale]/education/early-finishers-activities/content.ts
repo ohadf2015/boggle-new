@@ -123,7 +123,7 @@ const EN: EducationLandingContent = {
   faqs: [
     {
       q: 'Will they rush through their main work just to get to the game?',
-      a: 'Some will, at first. Set clear rules: "You must finish the work properly before you play." Use a checklist so they know what "finished" means. After a week, it becomes normal. Most teachers say the game actually motivates slower workers because they see peers playing.',
+      a: 'Some will, at first. Set clear rules: "You must finish the work properly before you play." Use a checklist so they know what "finished" means. After a week, it becomes normal.',
     },
     {
       q: 'Is it safe? Any chat or outside links?',
@@ -288,7 +288,7 @@ const HE: EducationLandingContent = {
   faqs: [
     {
       q: 'האם הם ימהרו בעבודה הראשונה כדי לשחק?',
-      a: "חלקם כן, בתחילה. קבעו כללים ברורים: \"צריך לסיים את העבודה כראוי לפני משחק.\" השתמשו בתבנית כדי שידעו מה \"סיים\" אומר. אחרי שבוע זה הופך לנורמה. רוב המורים אומרים שהמשחק למעשה מעודד תלמידים איטיים כי הם רואים חברים משחקים.",
+      a: "חלקם כן, בתחילה. קבעו כללים ברורים: \"צריך לסיים את העבודה כראוי לפני משחק.\" השתמשו בתבנית כדי שידעו מה \"סיים\" אומר. אחרי שבוע זה הופך לנורמה.",
     },
     {
       q: "זה בטוח? יש צ'ט או קישורים?",
@@ -453,7 +453,7 @@ const ES: EducationLandingContent = {
   faqs: [
     {
       q: '¿Se apresurarán en el trabajo principal para llegar al juego?',
-      a: 'Algunos lo harán, al principio. Establece reglas claras: "Debes terminar el trabajo correctamente antes de jugar." Usa una lista de verificación para que sepan qué significa "terminado". Después de una semana, se vuelve normal. La mayoría de los docentes dicen que el juego motiva a los estudiantes más lentos porque ven a sus compañeros jugando.',
+      a: 'Algunos lo harán, al principio. Establece reglas claras: "Debes terminar el trabajo correctamente antes de jugar." Usa una lista de verificación para que sepan qué significa "terminado". Después de una semana, se vuelve normal.',
     },
     {
       q: '¿Es seguro? ¿Hay chat o enlaces externos?',
@@ -618,7 +618,7 @@ const SV: EducationLandingContent = {
   faqs: [
     {
       q: 'Skyndar de sig genom huvudarbetet bara för att få spela?',
-      a: 'Vissa gör det, till en början. Sätt tydliga regler: "Du måste göra arbetet ordentligt innan du spelar." Använd en checklista så de vet vad "klar" betyder. Efter en vecka blir det normalt. De flesta lärare säger att spelet faktiskt motiverar elever som arbetar långsammare eftersom de ser kamrater spela.',
+      a: 'Vissa gör det, till en början. Sätt tydliga regler: "Du måste göra arbetet ordentligt innan du spelar." Använd en checklista så de vet vad "klar" betyder. Efter en vecka blir det normalt.',
     },
     {
       q: 'Är det säkert? Finns det chatt eller externa länkar?',
@@ -783,7 +783,7 @@ const JA: EducationLandingContent = {
   faqs: [
     {
       q: 'ゲームのために課題を急いでしてしまわないでしょうか？',
-      a: '最初はするかもしれません。明確なルール：「遊ぶ前に課題をちゃんと終わらせてください」。チェックリストで「完了」の意味を明確にします。1週間でふつうになります。ほとんどの先生は、友達がゲームしているのを見ると遅い生徒もやる気になると言います。',
+      a: '最初はするかもしれません。明確なルール：「遊ぶ前に課題をちゃんと終わらせてください」。チェックリストで「完了」の意味を明確にします。1週間でふつうになります。',
     },
     {
       q: 'セキュリティは大丈夫？チャットや外部リンクは？',
@@ -948,7 +948,7 @@ const RU: EducationLandingContent = {
   faqs: [
     {
       q: 'Будут ли они торопиться с основной работой, чтобы поиграть?',
-      a: 'Некоторые будут, поначалу. Установите чёткие правила: "Вы должны закончить работу правильно, прежде чем играть." Используйте контрольный список, чтобы они знали, что значит "закончено". После недели это становится нормой. Большинство учителей говорят, что игра мотивирует медленных учеников, потому что они видят, как играют одноклассники.',
+      a: 'Некоторые будут, поначалу. Установите чёткие правила: "Вы должны закончить работу правильно, прежде чем играть." Используйте контрольный список, чтобы они знали, что значит "закончено". После недели это становится нормой.',
     },
     {
       q: 'Это безопасно? Есть ли чат или внешние ссылки?',

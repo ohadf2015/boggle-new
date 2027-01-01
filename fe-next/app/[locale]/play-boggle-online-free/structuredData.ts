@@ -20,24 +20,24 @@ export const faqs = [
   },
   {
     q: 'Can I play with friends online?',
-    a: 'Yes. Create a room in Multiplayer, then share the 4-letter code, the QR, or the share button. Friends join from any browser. No download and no account. One room holds up to 50 players.',
+    a: 'Yes. Create a room in Multiplayer, then share the 6-character code, the QR, or the share button. Friends join from any browser. No download and no account. One room holds up to 50 players.',
   },
   TWO_PLAYER_FAQ,
   {
     q: 'Is there a Boggle With Friends I can play in the browser?',
-    a: "Boggle With Friends is the official app. If you want the same idea without installing anything, LexiClash runs in the browser: make a room, send the link, and everyone plays the same board at once. It's free, with no in-app purchases and no pay-to-win boosts, and nobody waits for a turn.",
+    a: "Boggle With Friends is the official app. If you want the same idea without installing anything, LexiClash runs in the browser: make a room, send the link, and everyone plays the same board at once. It's free with ads, with no in-app purchases and no pay-to-win boosts, and nobody waits for a turn.",
   },
   {
     q: 'What are the best Boggle alternatives online?',
-    a: 'LexiClash is one of the best free Boggle alternatives. It offers the classic letter-grid word-finding gameplay plus multiplayer battles, daily challenges, adventure mode with boss fights, and brain training drills. All free, no download needed, available in 6 languages.',
+    a: 'LexiClash, our game, is a free Boggle alternative. It has the same letter-grid word-finding plus multiplayer battles, daily challenges, adventure mode with boss fights, and brain training drills. It is free with ads, needs no download, and comes in 6 languages. If you want the official app, that is Boggle With Friends.',
   },
   {
     q: 'Does it work on mobile without downloading an app?',
-    a: "Yes! LexiClash works perfectly in your mobile browser — no app download needed. It's optimized for touch screens and works on iOS and Android. You can also install it as a Progressive Web App (PWA) from your browser for an app-like experience.",
+    a: "Yes! LexiClash works in your mobile browser — no app download needed. It's optimized for touch screens and works on iOS and Android. You can also install it as a Progressive Web App (PWA) from your browser for an app-like experience.",
   },
   {
     q: 'Can students play Boggle online free in a classroom?',
-    a: 'They can play LexiClash, a free Boggle-style game that works well in class — no accounts, no downloads, no setup. Teachers create a room in seconds and share the link or QR code. Up to 50 students compete simultaneously on the word grid, making it ideal for vocabulary practice, spelling drills, and ESL classes.',
+    a: 'They can play LexiClash, a Boggle-style game that runs in the browser. The teacher shares a link or QR code, and up to 50 students play on the same word grid at once, for vocabulary practice, spelling drills, and ESL classes. Students join a class game free, with no account. A teacher can look around and try a sample game, then starts a 7-day Teacher Pro trial with a card before the first class. After that it is $9 a month.',
   },
   {
     q: 'Is there a Boggle-style game unblocked at school?',
@@ -45,7 +45,7 @@ export const faqs = [
   },
   {
     q: 'Is there a free Boggle app?',
-    a: 'Yes. Boggle With Friends is the official free app: it has ads and in-app purchases, 1M+ Android installs, and a 316.7 MB iPhone download. LexiClash is a separate Boggle-style game and not an app — $0, no download, no in-app purchases. Open lexiclash.live in the browser and the grid starts.',
+    a: 'Yes. Boggle With Friends is the official free app: it has ads and in-app purchases, 1M+ Android installs, and a 499.5 MB iPhone download (store listings read on 1 Jan 2027). LexiClash is a separate Boggle-style game you can play without an app: free with ads, no in-app purchases. Open lexiclash.live in the browser and the grid starts.',
   },
 ];
 

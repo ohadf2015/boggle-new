@@ -101,7 +101,7 @@
       "name": "¿Puedo practicar 1v1 con otro competidor de ortografía?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Usa el modo de duelos de vocabulario para emparejar a dos estudiantes cara a cara en la misma cuadrícula de letras. El primero en alcanzar la puntuación objetivo gana. Excelente simulación de presión competitiva para competidores serios entrenando juntos."
+        "text": "Sí. Usa el modo de duelos de vocabulario para emparejar a dos estudiantes cara a cara en la misma cuadrícula de letras. Gana quien suma más puntos. Es buena práctica para deletrear bajo presión."
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "¿Con qué frecuencia debe practicar un competidor de ortografía?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La investigación sobre práctica de recuperación (Roediger & Karpicke 2006) y repetición espaciada (Cepeda et al. 2008) sugiere sesiones de 10-15 minutos, 4-5 días por semana, distribuidas en semanas en lugar de apretadas en días. Las sesiones de LexiClash están diseñadas para ajustarse a ese patrón: rondas multijugador de 5-10 minutos + ejercicios solo de 2-3 minutos."
+        "text": "Mejor poco y a menudo: 10-15 minutos, 4-5 días por semana es nuestra sugerencia. La investigación respalda ponerse a prueba (Roediger & Karpicke 2006, doi 10.1111/j.1467-9280.2006.01693.x) y espaciar la práctica (Cepeda et al. 2008, doi 10.1111/j.1467-9280.2008.02209.x). Una sesión puede ser: rondas multijugador de 5-10 minutos + ejercicios solo de 2-3 minutos."
       }
     },
     {

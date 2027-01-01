@@ -7,8 +7,8 @@ import {
   DIFFICULTIES,
   MIN_WORD_LENGTH_OPTIONS,
   MAX_PLAYERS_PER_ROOM,
-  ROOM_CODE_LENGTH,
 } from '@/shared/constants/gameConstants';
+import { generateGameCode } from '@/components/multiplayer/useQuickPlay';
 import { BOARD_BY_DIFFICULTY } from '@/components/multiplayer/lobby/LobbySettingsSummary';
 
 const params = (locale: string) => ({ params: Promise.resolve({ locale }) });
@@ -48,7 +48,7 @@ describe('/play-boggle-5x5-online', () => {
     expect(BOARD_BY_DIFFICULTY.EASY).toBe('5×5');
     expect(MIN_WORD_LENGTH_OPTIONS.map((o) => o.value)).toEqual([2, 3, 4]);
     expect(text).toContain(`Up to ${MAX_PLAYERS_PER_ROOM} players`);
-    expect(text).toContain(`${ROOM_CODE_LENGTH}-letter code`);
+    expect(text).toContain(`${generateGameCode().length}-character code`);
   });
 
   it('is linked from the Boggle hub page', async () => {

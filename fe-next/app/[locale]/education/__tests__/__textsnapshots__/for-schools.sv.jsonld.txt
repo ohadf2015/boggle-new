@@ -49,7 +49,7 @@
       "name": "Hur skiljer sig detta från Kahoot, Gimkit eller Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är främst ett ordbyggande spel, med ett quizläge också. Det stöder sex språk inklusive hebreiska RTL, rymmer en hel klass på upp till 50 elever, med 8 livelägen."
+        "text": "LexiClash är främst ett ordbyggande spel, med ett quizläge också. Det stöder sex språk inklusive hebreiska RTL, rymmer en hel klass på upp till 50 elever, med 8 livelägen."
       }
     },
     {

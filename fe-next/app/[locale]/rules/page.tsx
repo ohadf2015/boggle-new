@@ -16,24 +16,24 @@ const seoContent: Record<string, {
   en: {
     title: 'LexiClash Rules — How to Play Every Game Mode',
     description:
-      'Learn how to play LexiClash, the free multiplayer word game. This page covers the complete rules for all six game modes: Classic, Word Hunt, Blast, Wheel Rush, Adventure, and Brain Training. Understand scoring, combos, time bonuses, and how words are validated against our dictionaries. Whether you are a first-time player or a competitive veteran looking to master advanced strategies, these rules explain everything you need to know.',
+      'Learn how to play LexiClash, the free multiplayer word game. This page covers the complete rules for all six game modes: Classic, Word Hunt, Blast, Wheel Rush, Adventure, and Brain Training. Understand scoring, combos, time bonuses, and how words are validated against our dictionaries. New players can start with Classic; the rest covers what changes from mode to mode.',
     features: [
-      'Classic Mode: Find words on a 4×4 or 5×5 grid within a timed round — longer words score exponentially more points',
-      'Word Hunt Mode: Themed word challenges with bonus multipliers for matching the hidden category',
+      'Classic Mode: Find words on a 4×4 or 5×5 grid within a timed round — longer words score far more points',
+      'Word Hunt Mode: One secret word is hidden on the board, and the words you find give you clues to it',
       'Blast Mode: Fast-paced explosive rounds where finding words clears tiles and triggers chain reactions',
-      'Wheel Rush Mode: Spin the letter wheel and race to form as many words as possible from the selected letters',
-      'Adventure Mode: 50+ progressive levels with boss fights, star ratings, and story progression',
-      'Brain Training: Five cognitive drills — Lightning Round, Rare Gems, Combo Master, Pattern Switcher, Memory Hunt',
-      'Scoring system: Points scale with word length (3-letter = 1pt, 4 = 1, 5 = 2, 6 = 3, 7 = 5, 8+ = 11+)',
-      'Combo chains: Find words in quick succession to earn multiplier bonuses up to 5×',
+      'Wheel Rush Mode: Everyone gets the same letter wheel, and every word must use the centre letter',
+      'Adventure Mode: 70 levels in 10 worlds, with boss fights and star ratings',
+      'Brain Training: Four word drills — Lightning Round, Rare Gems, Combo Master, Memory Hunt',
+      'Scoring system: Points scale with word length (3 letters = 10 points, 4 = 20, 5 = 50, 6 = 100, 7 = 200, 8+ = 500)',
+      'Combo chains: Find words in quick succession to earn bonus points, with bigger bonuses for longer words',
       'Dictionary validation: Every word checked against curated dictionaries for English, Hebrew, Swedish, Japanese, Spanish, and Russian',
-      'Fair play: All players see the same grid, same timer, same dictionary — skill decides the winner',
+      'Fair play: All players see the same grid, same timer, same dictionary',
     ],
     faq: [
       {
         question: 'How does scoring work in LexiClash?',
         answer:
-          'Scoring is based on word length. Three and four-letter words score 1 point each. Five-letter words score 2 points, six-letter words score 3, seven-letter words score 5, and eight-letter words or longer score 11 points or more. Combo chains multiply your score when you find words in rapid succession.',
+          'Scoring is based on word length. A three-letter word scores 10 points, four letters 20, five letters 50, six letters 100, seven letters 200, and eight letters or more 500. Combo chains add bonus points when you find words in quick succession.',
       },
       {
         question: 'What dictionaries does LexiClash use?',
@@ -48,7 +48,7 @@ const seoContent: Record<string, {
       {
         question: 'What is a combo chain and how do I get one?',
         answer:
-          'A combo chain builds when you find multiple valid words in quick succession without long pauses. The combo multiplier increases from 1× up to 5× as you chain words faster. The chain breaks if you wait too long between words or submit an invalid word.',
+          'A combo chain builds when you find multiple valid words in quick succession without long pauses. The combo level goes up with each word, and each level adds a bigger bonus, most of all on longer words. The chain breaks if you wait too long between words or submit an invalid word.',
       },
       {
         question: 'Can I play LexiClash in different languages?',
@@ -64,7 +64,7 @@ const seoContent: Record<string, {
     features: [
       'מצב קלאסי: מצאו מילים על לוח 4×4 או 5×5 בסבב מתוזמן',
       'ניקוד: נקודות עולות עם אורך המילה — מילים ארוכות שוות הרבה יותר',
-      'שרשראות קומבו: מצאו מילים ברצף מהיר לבונוס מכפיל עד 5×',
+      'שרשראות קומבו: מצאו מילים ברצף מהיר וקבלו נקודות בונוס',
       'אימות מילון: כל מילה נבדקת מול מילונים מאורגנים לכל שפה',
       'משחק הוגן: כל השחקנים רואים את אותו לוח, אותו טיימר, אותו מילון',
     ],
@@ -72,7 +72,7 @@ const seoContent: Record<string, {
       {
         question: 'איך עובד הניקוד ב-LexiClash?',
         answer:
-          'הניקוד מבוסס על אורך המילה. מילים בנות 3-4 אותיות שוות נקודה אחת. מילים בנות 5 אותיות שוות 2 נקודות, 6 אותיות — 3 נקודות, 7 אותיות — 5 נקודות, ו-8+ אותיות שוות 11 נקודות ומעלה.',
+          'הניקוד מבוסס על אורך המילה. מילה בת 3 אותיות שווה 10 נקודות, 4 אותיות — 20, 5 אותיות — 50, 6 אותיות — 100, 7 אותיות — 200, ו-8 אותיות ומעלה — 500. רצף מהיר של מילים מוסיף נקודות קומבו.',
       },
       {
         question: 'איך מחברים אותיות ליצירת מילה?',
@@ -87,8 +87,8 @@ const seoContent: Record<string, {
       'Lär dig spela LexiClash, det gratis multiplayer-ordspelet. Den här sidan täcker de kompletta reglerna för alla sex spellägen: Klassiskt, Ordjakt, Blast, Ordhjul, Äventyr och Hjärnträning. Förstå poängsättning, kombos, tidsbonusar och ordvalidering.',
     features: [
       'Klassiskt läge: Hitta ord på ett 4×4 eller 5×5 rutnät inom en tidsbegränsad runda',
-      'Poäng skalas med ordlängd — längre ord ger exponentiellt fler poäng',
-      'Kombokedjor: Hitta ord i snabb följd för multiplikatorbonus upp till 5×',
+      'Poäng skalas med ordlängd — längre ord ger mycket fler poäng',
+      'Kombokedjor: Hitta ord i snabb följd och få bonuspoäng',
       'Ordboksvalidering: Varje ord kontrolleras mot kurerade ordlistor för varje språk',
       'Rättvist spel: Alla spelare ser samma rutnät, samma timer, samma ordbok',
     ],
@@ -96,7 +96,7 @@ const seoContent: Record<string, {
       {
         question: 'Hur fungerar poängsättningen i LexiClash?',
         answer:
-          'Poängen baseras på ordlängd. Tre- och fyrabokstavsord ger 1 poäng vardera. Fembokstavsord ger 2 poäng, sex ger 3, sju ger 5 och åtta bokstäver eller fler ger 11+ poäng.',
+          'Poängen baseras på ordlängd. Ett ord på tre bokstäver ger 10 poäng, fyra ger 20, fem ger 50, sex ger 100, sju ger 200 och åtta eller fler ger 500. Ord i snabb följd ger dessutom kombobonus.',
       },
       {
         question: 'Hur kopplar jag ihop bokstäver för att bilda ett ord?',
@@ -111,8 +111,8 @@ const seoContent: Record<string, {
       'LexiClashの遊び方を学びましょう。無料マルチプレイヤーワードゲームの全6モード（クラシック、ワードハント、ブラスト、ワードホイール、アドベンチャー、脳トレ）の完全なルールを解説します。スコアリング、コンボ、タイムボーナス、辞書バリデーションについて理解しましょう。',
     features: [
       'クラシックモード：タイムリミット内に4×4または5×5グリッドで単語を見つける',
-      'スコアは単語の長さに応じて増加 — 長い単語ほど指数的に高得点',
-      'コンボチェーン：素早く連続で単語を見つけると最大5倍のマルチプライヤーボーナス',
+      'スコアは単語の長さに応じて増加 — 長い単語ほど大きく得点が伸びる',
+      'コンボチェーン：素早く連続で単語を見つけるとボーナスポイント',
       '辞書バリデーション：各言語の厳選された辞書で全単語をチェック',
       'フェアプレイ：全プレイヤーが同じグリッド、同じタイマー、同じ辞書',
     ],
@@ -120,7 +120,7 @@ const seoContent: Record<string, {
       {
         question: 'LexiClashのスコアリングはどう機能しますか？',
         answer:
-          'スコアは単語の長さに基づきます。3-4文字の単語は各1ポイント。5文字は2ポイント、6文字は3ポイント、7文字は5ポイント、8文字以上は11ポイント以上です。',
+          'スコアは単語の長さに基づきます。3文字は10ポイント、4文字は20、5文字は50、6文字は100、7文字は200、8文字以上は500ポイントです。続けて素早く見つけるとコンボボーナスが加わります。',
       },
       {
         question: '文字をつなげて単語を作るには？',
@@ -135,8 +135,8 @@ const seoContent: Record<string, {
       'Aprende a jugar LexiClash, el juego de palabras multijugador gratuito. Esta página cubre las reglas completas para los seis modos de juego: Clásico, Caza de Palabras, Blast, Rueda de Palabras, Aventura y Entrenamiento Cerebral. Comprende la puntuación, los combos, los bonos de tiempo y la validación de palabras.',
     features: [
       'Modo Clásico: Encuentra palabras en un tablero 4×4 o 5×5 en una ronda cronometrada',
-      'La puntuación escala con la longitud de la palabra — palabras más largas valen exponencialmente más',
-      'Cadenas de combo: Encuentra palabras en rápida sucesión para bonus multiplicador hasta 5×',
+      'La puntuación escala con la longitud de la palabra — las palabras más largas valen mucho más',
+      'Cadenas de combo: Encuentra palabras seguidas para sumar puntos extra',
       'Validación de diccionario: Cada palabra se verifica contra diccionarios curados para cada idioma',
       'Juego limpio: Todos los jugadores ven el mismo tablero, mismo temporizador, mismo diccionario',
     ],
@@ -144,7 +144,7 @@ const seoContent: Record<string, {
       {
         question: '¿Cómo funciona la puntuación en LexiClash?',
         answer:
-          'La puntuación se basa en la longitud de la palabra. Palabras de 3-4 letras valen 1 punto cada una. Palabras de 5 letras valen 2 puntos, de 6 letras valen 3, de 7 valen 5 y de 8+ letras valen 11 puntos o más.',
+          'La puntuación se basa en la longitud de la palabra. Una palabra de 3 letras vale 10 puntos, de 4 vale 20, de 5 vale 50, de 6 vale 100, de 7 vale 200 y de 8 o más vale 500. Si encadenas palabras seguidas, el combo suma puntos extra.',
       },
       {
         question: '¿Cómo conecto letras para formar una palabra?',

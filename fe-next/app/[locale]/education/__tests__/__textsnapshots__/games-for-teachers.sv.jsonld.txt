@@ -115,7 +115,7 @@
       "name": "Hur spårar jag elevernas framsteg?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Klassrummets instrumentpanel visar poäng per elev, ordnoggrannhet, hastighet och engagemangsmätvärden i realtid. Ladda ned rapporter efter klass, datumintervall eller speltyp. Ingen manuell betygsättning krävs."
+        "text": "Lärarpanelen visar varje elevs träffsäkerhet och vilka ord klassen missade. Teacher Pro har också rapporter i PDF och CSV. Ingen manuell betygsättning krävs."
       }
     },
     {
@@ -131,7 +131,7 @@
       "name": "Behöver jag en Chromebook-vagn eller speciell hårdvara?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej. Alla enheter med en webbläsare fungerar: Chromebooks, iPad-skivor, bärbara datorer eller elevtelefoner. Fungerar i klassrum med instabil WiFi via cachade tillgångar."
+        "text": "Nej. Alla enheter med en webbläsare fungerar: Chromebooks, iPad-skivor, bärbara datorer eller elevtelefoner. Livespel kräver internetanslutning."
       }
     }
   ]

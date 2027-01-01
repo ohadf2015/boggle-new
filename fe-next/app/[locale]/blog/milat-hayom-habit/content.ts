@@ -25,7 +25,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
     subtitle: 'למה משחק של מילה אחת ביום נדבק, מה ידוע על שכחה וחזרה, ומה מיוחד בחידת מילים בעברית.',
     category: 'הרגלים',
     readTime: '9 דקות קריאה',
-    authorName: 'נרד המילים',
+    authorName: 'אוהד פישר',
     authorBio: 'אני בונה את LexiClash, משחק מילים שעובד גם בעברית, וכותב כאן על מילים והרגלים.',
     sections: [
       {

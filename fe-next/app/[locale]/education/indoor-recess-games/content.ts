@@ -223,7 +223,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Do I have to keep score?',
-      a: 'No. The game keeps it. But you can turn off the score display if your class does better without a leaderboard.',
+      a: 'No. The game keeps it. If your class does better without a winner, read out good words at the end instead of the ranking.',
     },
     {
       q: 'Can I use these games for something other than recess?',

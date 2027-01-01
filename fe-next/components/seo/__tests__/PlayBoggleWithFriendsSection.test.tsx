@@ -15,7 +15,7 @@ describe('PlayBoggleWithFriendsSection facts', () => {
   it('leads with a 40–60 word answer that matches InviteCard', () => {
     expect(words(FRIENDS_ANSWER)).toBeGreaterThanOrEqual(40);
     expect(words(FRIENDS_ANSWER)).toBeLessThanOrEqual(60);
-    expect(FRIENDS_ANSWER).toMatch(/4-letter room code/i);
+    expect(FRIENDS_ANSWER).toMatch(/6-character room code/i);
     expect(FRIENDS_ANSWER).toMatch(/\bQR\b/);
     expect(FRIENDS_ANSWER).toMatch(/share button/i);
     expect(FRIENDS_ANSWER).toMatch(/any browser/i);

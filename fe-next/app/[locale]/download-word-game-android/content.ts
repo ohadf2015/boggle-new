@@ -80,7 +80,7 @@ const en: DownloadLandingCopy = {
   metaDescription:
     `Download LexiClash free for Android — a fast multiplayer word game with daily challenges, brain drills, and 2-${MAX_PLAYERS_PER_ROOM} player rooms. No paywall, no signup needed. Get it on Google Play.`,
   metaKeywords:
-    'word game android, download word game, free word game app, multiplayer word game android, word puzzle app android, boggle android app, word game google play, free word puzzle download, android word games, word game app no ads',
+    'word game android, download word game, free word game app, multiplayer word game android, word puzzle app android, boggle android app, word game google play, free word puzzle download, android word games',
   ogTitle: 'Download LexiClash — Free Word Game for Android',
   ogDescription:
     `A fast multiplayer word game on your home screen. Daily challenges, brain drills, 2-${MAX_PLAYERS_PER_ROOM} player rooms. Free on Google Play — no paywall.`,

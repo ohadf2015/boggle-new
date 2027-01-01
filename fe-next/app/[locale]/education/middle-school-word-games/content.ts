@@ -174,7 +174,7 @@ const EN: EducationLandingContent = {
       items: [
         {
           title: 'Vocabulary sticks faster',
-          desc: 'Competitive games trigger memory better than worksheets. They play to win—not because the teacher said so.',
+          desc: 'Competition gives them a reason to care. They play to win—not because the teacher said so.',
         },
         {
           title: 'Real-time reading of the room',
@@ -210,7 +210,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Does competitive gameplay turn off struggling readers?',
-      a: 'It depends on how you frame it. LexiClash lets you hide leaderboards, group students by level, or focus on individual improvement. Games also move fast, so a low score feels less stigmatizing than a failed test.',
+      a: 'It depends on how you frame it. You can set each student to Support, Core, or Challenge for solo practice, and talk about the words rather than the ranking. Games also move fast, so a low score feels less stigmatizing than a failed test.',
     },
     {
       q: 'How long is a typical game?',
@@ -222,7 +222,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Will my school block this?',
-      a: 'LexiClash is educational and usually whitelisted. If you hit a block, contact your IT team—we can help make the case.',
+      a: 'That depends on the school filter, so open lexiclash.live on a class device before the lesson. If it is blocked, ask your IT team to allow the site.',
     },
     {
       q: 'What devices does it work on?',
@@ -409,7 +409,7 @@ const HE: EducationLandingContent = {
       items: [
         {
           title: 'אוצר מילים תופס מהר יותר',
-          desc: 'משחקים תחרותיים מעוררים זיכרון טוב יותר מדפי עבודה. הם משחקים כדי לנצח—לא כי המורה אמר.',
+          desc: 'התחרות נותנת להם סיבה להתאמץ. הם משחקים כדי לנצח—לא כי המורה אמר.',
         },
         {
           title: 'קריאה בזמן אמת של הכיתה',
@@ -479,7 +479,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: 'האם משחק תחרותי מנטרל קוראים חלשים?',
-      a: 'זה תלוי בדרך שבה אתה מסגרת זאת. LexiClash מאפשר לך להסתיר לוחות דירוג, קבוצה תלמידים לפי רמה, או להתמקד בשיפור אישי. משחקים גם זזים מהר, כך שניקוד נמוך מרגיש פחות מלבוש מאשר בדיקה נכשלה.',
+      a: 'זה תלוי בדרך שבה אתה מסגרת זאת. אפשר להגדיר לכל תלמיד רמה לתרגול האישי (תמיכה, בסיס או אתגר), ולדבר על המילים ולא על הדירוג. הסבבים קצרים, כך שתוצאה נמוכה נשכחת מהר.',
     },
     {
       q: 'כמה זמן לוקח משחק טיפוסי?',
@@ -491,7 +491,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: 'האם בית הספר שלנו יחסום זאת?',
-      a: 'LexiClash היא חינוכית ובדרך כלל מאושרת בבתי ספר. אם נתקלת בחסימה, פנה לחטיבת ה-IT—אנחנו יכולים לעזור.',
+      a: 'זה תלוי בסינון של בית הספר, אז כדאי לפתוח את lexiclash.live במכשיר כיתתי לפני השיעור. אם האתר חסום, בקשו מצוות המחשוב לאשר אותו.',
     },
     {
       q: 'אילו מכשירים זה עובד עליהם?',
@@ -678,7 +678,7 @@ const ES: EducationLandingContent = {
       items: [
         {
           title: 'El vocabulario se pega más rápido',
-          desc: 'Los juegos competitivos activan la memoria mejor que las hojas de trabajo. Juegan para ganar—no porque el maestro dijo.',
+          desc: 'La competencia les da un motivo para esforzarse. Juegan para ganar—no porque el maestro dijo.',
         },
         {
           title: 'Lectura en tiempo real del aula',
@@ -748,7 +748,7 @@ const ES: EducationLandingContent = {
     },
     {
       q: '¿El juego competitivo desmoraliza a los lectores débiles?',
-      a: 'Depende de cómo lo enmarques. LexiClash te deja ocultar rankings, agrupar estudiantes por nivel, o enfocarse en mejora personal. Los juegos también se mueven rápido, así que una puntuación baja se siente menos vergüenza que un examen fallido.',
+      a: 'Depende de cómo lo enmarques. Puedes dar a cada estudiante su nivel en la práctica individual y hablar de las palabras, no del ranking. Los juegos también se mueven rápido, así que una puntuación baja se siente menos vergüenza que un examen fallido.',
     },
     {
       q: '¿Cuánto dura un juego típico?',
@@ -760,7 +760,7 @@ const ES: EducationLandingContent = {
     },
     {
       q: '¿Mi escuela lo bloqueará?',
-      a: 'LexiClash es educativo y generalmente está en lista blanca. Si encuentras un bloqueo, contacta a TI—podemos ayudar a hacer el caso.',
+      a: 'Depende del filtro del centro, así que abre lexiclash.live en un dispositivo del aula antes de la clase. Si está bloqueado, pide a TI que permita el sitio.',
     },
     {
       q: '¿En qué dispositivos funciona?',
@@ -947,7 +947,7 @@ const SV: EducationLandingContent = {
       items: [
         {
           title: 'Ordförrådet fastnar snabbare',
-          desc: 'Konkurrensiva spel aktiverar minnet bättre än kalkylblad. De spelar för att vinna—inte för att läraren sa det.',
+          desc: 'Tävlingen ger dem en anledning att bry sig. De spelar för att vinna—inte för att läraren sa det.',
         },
         {
           title: 'Realtidsavläsning av klassrummet',
@@ -1017,7 +1017,7 @@ const SV: EducationLandingContent = {
     },
     {
       q: 'Demotiverar konkurrens svaga läsare?',
-      a: 'Det beror på hur du presenterar det. LexiClash låter dig dölja resultattabeller, gruppera elever efter nivå, eller fokusera på personlig förbättring. Spelen rör sig också snabbt, så ett lågt poängtal känns mindre stigmatiserande än ett misslyckat prov.',
+      a: 'Det beror på hur du presenterar det. Du kan ge varje elev en egen nivå i soloträningen och prata om orden i stället för placeringen. Spelen rör sig också snabbt, så ett lågt poängtal känns mindre stigmatiserande än ett misslyckat prov.',
     },
     {
       q: 'Hur långt tar ett typiskt spel?',
@@ -1029,7 +1029,7 @@ const SV: EducationLandingContent = {
     },
     {
       q: 'Blockerar min skola detta?',
-      a: 'LexiClash är undervisande och vanligtvis på vitlistan. Kontakta IT om du stöter på ett block—vi kan hjälpa till att göra ett fall för det.',
+      a: 'Det beror på skolans filter, så öppna lexiclash.live på en klassenhet före lektionen. Är sidan blockerad, be IT att tillåta den.',
     },
     {
       q: 'Vilka enheter fungerar det på?',
@@ -1216,7 +1216,7 @@ const JA: EducationLandingContent = {
       items: [
         {
           title: '語彙が速くに定着',
-          desc: '競争的なゲームはワークシートより記憶をよく刺激します。先生の指示ではなく、勝つためにプレイします。',
+          desc: '競争があると、やる理由ができます。先生の指示ではなく、勝つためにプレイします。',
         },
         {
           title: 'リアルタイムの教室把握',
@@ -1286,7 +1286,7 @@ const JA: EducationLandingContent = {
     },
     {
       q: '競争が弱い読者を落ち込ませないか？',
-      a: 'フレーミング次第です。LexiClash でランキングを隠す、レベル別グループ化、個人改善に注力を選べます。ゲームは速く進むので、低スコアは失敗したテストほど恥ずかしくありません。',
+      a: 'フレーミング次第です。個人練習では生徒ごとにレベルを設定でき、順位ではなく単語の話をするとよいでしょう。ゲームは速く進むので、低スコアは失敗したテストほど恥ずかしくありません。',
     },
     {
       q: '典型的なゲーム時間？',
@@ -1298,7 +1298,7 @@ const JA: EducationLandingContent = {
     },
     {
       q: '学校がブロックするか？',
-      a: 'LexiClash は教育的で通常ホワイトリスト。ブロックされたら IT に連絡—サポート可能です。',
+      a: '学校のフィルターによります。授業の前に教室の端末で lexiclash.live を開いて確認してください。ブロックされていたら、IT担当に許可を依頼してください。',
     },
     {
       q: 'どのデバイスで動作？',
@@ -1485,7 +1485,7 @@ const RU: EducationLandingContent = {
       items: [
         {
           title: 'Словарь быстрее усваивается',
-          desc: 'Конкурентные игры активируют память лучше, чем листы. Они играют, чтобы выиграть—не потому что учитель сказал.',
+          desc: 'Соревнование даёт им повод стараться. Они играют, чтобы выиграть—не потому что учитель сказал.',
         },
         {
           title: 'Мониторинг класса в реальном времени',
@@ -1555,7 +1555,7 @@ const RU: EducationLandingContent = {
     },
     {
       q: 'Соревнование не демотивирует слабых читателей?',
-      a: 'Зависит от подачи. LexiClash позволяет скрывать рейтинги, группировать по уровню или сосредоточиться на улучшении. Игры идут быстро, низкий балл болит меньше, чем провал.',
+      a: 'Зависит от подачи. Для самостоятельной практики каждому ученику можно задать свой уровень, а обсуждать лучше слова, а не места. Игры идут быстро, низкий балл болит меньше, чем провал.',
     },
     {
       q: 'Сколько длится типичная игра?',
@@ -1567,7 +1567,7 @@ const RU: EducationLandingContent = {
     },
     {
       q: 'Школа это заблокирует?',
-      a: 'LexiClash образовательный и обычно разрешён. Если блокируется, свяжитесь с IT—поможем.',
+      a: 'Это зависит от школьного фильтра, поэтому откройте lexiclash.live на классном устройстве до урока. Если сайт заблокирован, попросите IT-отдел его разрешить.',
     },
     {
       q: 'На каких устройствах это работает?',

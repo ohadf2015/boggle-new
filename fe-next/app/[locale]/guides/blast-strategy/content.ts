@@ -76,7 +76,7 @@ Gems come from good words. Find a rarer word and a gem can land on the board. Pl
 
 Bombs clear a 3x3 area and can set off one more bomb. They are useful when part of the board is a clump of consonants that no word is going to use.
 
-The strongest plays put two specials in one word. Both effects count. Two coins in the same word, for example, multiply it by nine, and a bomb next to a coin clears space while the word pays out. If two specials sit near each other, it is worth a few seconds to look for a word that runs through both.`,
+The strongest plays put two specials in one word. Both effects count. Two coins in the same word, for example, multiply it by nine, and a coin with a bomb multiplies it by five on top of the coin's own three. Two bombs double the word. If two specials sit near each other, it is worth a few seconds to look for a word that runs through both.`,
       },
       {
         title: 'Keeping a Chain Going',
@@ -156,8 +156,8 @@ And be steady. A run of decent 5- and 6-letter words will usually beat one spect
     heading: 'אסטרטגיה למצב בלאסט: קומבו, שרשראות וניקוד גבוה',
     subtitle: 'איך עובדים הקומבו, המטבעות, אבני החן והפצצות, ואיך להוציא יותר מכל מהלך.',
     category: 'אסטרטגיה',
-    readTime: '9 דקות קריאה',
-    authorName: 'חנון המילים',
+    readTime: '6 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'אני בונה את LexiClash, כולל מצב בלאסט.',
     quickTips: [
       'הסתכלו לפני שמחליקים. בכל גל יש מספר מוגבל של מהלכים, וכדאי שכל מילה תצדיק את עצמה.',
@@ -200,7 +200,7 @@ And be steady. A run of decent 5- and 6-letter words will usually beat one spect
 
 פצצות מנקות אזור של 3x3 ויכולות להפעיל עוד פצצה אחת. הן שימושיות כשחלק מהלוח הוא גוש של עיצורים ששום מילה לא תשתמש בהם.
 
-המהלכים החזקים ביותר שמים שני אריחים מיוחדים במילה אחת, ושני האפקטים נספרים. שני מטבעות באותה מילה, למשל, מכפילים אותה פי תשעה. אם שני אריחים כאלה קרובים זה לזה, שווה להקדיש כמה שניות לחיפוש מילה שעוברת בשניהם.`,
+המהלכים החזקים ביותר שמים שני אריחים מיוחדים במילה אחת, ושני האפקטים נספרים. שני מטבעות באותה מילה, למשל, מכפילים אותה פי תשעה. מטבע ופצצה יחד מוסיפים הכפלה פי חמישה מעבר למטבע, ושתי פצצות מכפילות את המילה פי שניים. אם שני אריחים כאלה קרובים זה לזה, שווה להקדיש כמה שניות לחיפוש מילה שעוברת בשניהם.`,
       },
       {
         title: 'איך לשמור על שרשרת',
@@ -269,7 +269,7 @@ And be steady. A run of decent 5- and 6-letter words will usually beat one spect
     subtitle: 'Så fungerar kombon, mynten, ädelstenarna och bomberna, och så får du ut mer av varje drag.',
     category: 'Strategi',
     readTime: '9 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Jag bygger LexiClash, Blast-läget inräknat.',
     quickTips: [
       'Titta innan du sveper. Varje våg har ett begränsat antal drag, så varje ord ska göra nytta.',
@@ -312,7 +312,7 @@ Mynt tredubblar poängen för ordet de ligger i, ger tillbaka ett drag och lägg
 
 Bomber rensar ett område på 3x3 och kan utlösa en bomb till. De är användbara när en del av brädet är en klump konsonanter som inget ord kommer att använda.
 
-De starkaste dragen har två specialbrickor i samma ord, och båda effekterna räknas. Två mynt i ett ord ger till exempel nio gånger poängen. Ligger två specialbrickor nära varandra är det värt några sekunder att leta efter ett ord som går genom båda.`,
+De starkaste dragen har två specialbrickor i samma ord, och båda effekterna räknas. Två mynt i ett ord ger till exempel nio gånger poängen. Ett mynt och en bomb ger fem gånger till utöver myntet, och två bomber dubblar ordet. Ligger två specialbrickor nära varandra är det värt några sekunder att leta efter ett ord som går genom båda.`,
       },
       {
         title: 'Håll i gång kedjan',
@@ -381,7 +381,7 @@ Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda 
     subtitle: 'コンボ、コイン、宝石、ボムの仕組みと、1手を無駄にしない進め方をまとめました。',
     category: '攻略',
     readTime: '9分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashを作っています。ブラストモードもその一部です。',
     quickTips: [
       'なぞる前に見渡しましょう。ウェーブごとに手数が限られているので、1語ずつ大事に使います。',
@@ -424,7 +424,7 @@ Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda 
 
 ボム：3x3エリアをクリアし、もう1つのボムを誘爆させることもあります。どの単語にも使えそうにない子音のかたまりがあるときに便利です。
 
-いちばん強いのは、1つの単語に特殊タイルを2つ入れる手です。効果は両方とも有効。たとえばコイン2枚なら得点は9倍になります。特殊タイルが近くに2つあったら、数秒かけてでも両方を通る単語を探してみましょう。`,
+いちばん強いのは、1つの単語に特殊タイルを2つ入れる手です。効果は両方とも有効。たとえばコイン2枚なら得点は9倍になります。コインと爆弾の組み合わせなら、コインの分にさらに5倍。爆弾2つなら2倍です。特殊タイルが近くに2つあったら、数秒かけてでも両方を通る単語を探してみましょう。`,
       },
       {
         title: 'チェーンを続けるコツ',
@@ -493,7 +493,7 @@ Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda 
     subtitle: 'Cómo funcionan el combo, las monedas, las gemas y las bombas, y cómo sacar más de cada movimiento.',
     category: 'Estrategia',
     readTime: '9 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Desarrollo LexiClash, modo Blast incluido.',
     quickTips: [
       'Mira antes de deslizar. En cada oleada los movimientos son limitados, así que cada palabra cuenta.',
@@ -536,7 +536,7 @@ Las gemas se ganan con buenas palabras. Si encuentras una menos común, puede ca
 
 Las bombas limpian un área de 3x3 y pueden activar una más. Vienen bien cuando una parte del tablero es un montón de consonantes que ninguna palabra va a usar.
 
-Las jugadas más fuertes meten dos especiales en una palabra, y los dos efectos cuentan. Dos monedas en la misma palabra, por ejemplo, la multiplican por nueve. Si hay dos especiales cerca, vale la pena dedicar unos segundos a buscar una palabra que pase por ambas.`,
+Las jugadas más fuertes meten dos especiales en una palabra, y los dos efectos cuentan. Dos monedas en la misma palabra, por ejemplo, la multiplican por nueve. Una moneda con una bomba la multiplica por cinco además de lo que da la moneda, y dos bombas la duplican. Si hay dos especiales cerca, vale la pena dedicar unos segundos a buscar una palabra que pase por ambas.`,
       },
       {
         title: 'Cómo mantener una cadena',

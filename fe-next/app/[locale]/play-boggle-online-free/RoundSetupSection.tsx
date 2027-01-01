@@ -15,7 +15,7 @@ export const HOST_SETTINGS: ReadonlyArray<{ label: string; value: string }> = [
 
 export const TWO_PLAYER_FAQ = {
   q: 'Can two people play Boggle online?',
-  a: 'You can play LexiClash, a Boggle-style game, with just two players: create a room, send the 4-letter code or the link, and you both play the same board at the same time. If you both have accounts and are friends on LexiClash, you can also send a challenge: "Beat my score" lets you play first and gives your friend the score to beat, and "Play live" starts a real-time race when they accept.',
+  a: 'You can play LexiClash, a Boggle-style game, with just two players: create a room, send the 6-character code or the link, and you both play the same board at the same time. If you both have accounts and are friends on LexiClash, you can also send a challenge: "Beat my score" lets you play first and gives your friend the score to beat, and "Play live" starts a real-time race when they accept.',
 };
 
 export function RoundSetupSection() {

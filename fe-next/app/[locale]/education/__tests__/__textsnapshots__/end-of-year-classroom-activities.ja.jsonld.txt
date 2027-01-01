@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/ja/education/end-of-year-classroom-activities#resource",
   "name": "学年末活動 — 単語ゲーム",
-  "description": "LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、Connections、または単語の決闘をプレイしてください。先生はカード登録で7日間無料、その後は月$9です。",
+  "description": "LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、クロスワード、または単語の決闘をプレイしてください。先生はカード登録で7日間無料、その後は月$9です。",
   "url": "https://www.lexiclash.live/ja/education/end-of-year-classroom-activities",
   "inLanguage": "ja",
   "learningResourceType": "Activity",
@@ -87,7 +87,7 @@
       "name": "学年末で最高のゲームは何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Boggleスタイルの単語探しとConnectionsパズルが最適です。テンポが速く、勝者も敗者もありません（「単語を見つけた？」だけ）、全ての生徒が同時にプレイします。"
+        "text": "Boggleスタイルの単語探しとクロスワードが最適です。テンポが速く、勝者も敗者もありません（「単語を見つけた？」だけ）、全ての生徒が同時にプレイします。"
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "同時に何人の生徒がプレイできますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "クラス全体です。任意の数の生徒がゲームに参加して一緒にプレイできます。"
+        "text": "クラス全体です。1つのゲームに50人まで入れて、みんなで一緒にライブでプレイできます。"
       }
     },
     {
@@ -127,7 +127,7 @@
       "name": "ゲームは読解や単語力を教えていますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。単語探しはパターン認識とスペルを構築します。Connectionsはカテゴリー化と関係を教えます。どちらも能動的な単語知識を強化します。"
+        "text": "はい。単語探しはパターン認識とスペルを構築します。クロスワードは意味の練習になります。どちらも能動的な単語知識を強化します。"
       }
     },
     {

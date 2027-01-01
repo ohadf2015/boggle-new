@@ -26,18 +26,18 @@ export const seoContent: Record<string, HomepageSeoContent> = {
   en: {
     title: 'LexiClash — Free Multiplayer Word Game Online',
     description:
-      'LexiClash is a free online multiplayer word game that combines the grid-based word hunting of Boggle with real-time competitive gameplay. Find words on a shared letter grid, race against friends or strangers, and climb the leaderboard — all in your browser with no download or signup required. Play in English, Hebrew, Swedish, Japanese, Spanish, or Russian across multiple game modes including Classic, Word Hunt, Blast, and the daily Word Wheel challenge. LexiClash also features Adventure Mode with 100 progressive levels across 10 themed worlds, Brain Training drills for cognitive improvement, and a Party Mode designed for group play on a shared TV screen.',
+      'LexiClash is a free online multiplayer word game that combines the grid-based word hunting of Boggle with real-time competitive gameplay. Find words on a shared letter grid, race against friends or strangers, and climb the leaderboard — all in your browser with no download or signup required. Play in English, Hebrew, Swedish, Japanese, Spanish, or Russian across multiple game modes including Classic, Word Hunt, Blast, and the daily Word Wheel challenge. LexiClash also features Adventure Mode with 70 levels across 10 themed worlds, short Brain Training word drills, and a Party Mode designed for group play on a shared TV screen.',
     features: [
       `Real-time multiplayer word battles — 2 to ${MAX_PLAYERS_PER_ROOM} players on the same grid simultaneously`,
       'Six distinct game modes: Classic, Word Hunt, Blast, Wheel Rush, Adventure, and Brain Training',
       'Daily Word Wheel challenge with global leaderboards and streak tracking',
       'Adventure Mode with 70 levels across 10 themed worlds, boss fights, and progressive difficulty',
-      'Brain Training drills: Lightning Round, Rare Gems, Combo Master, Pattern Switcher, Memory Hunt',
+      'Brain Training drills: Lightning Round, Rare Gems, Combo Master, and Memory Hunt',
       'Party Mode for game nights — play on a shared TV with phones as controllers',
-      'Five language support: English, Hebrew (RTL), Swedish, Japanese, Spanish, and Russian',
+      'Six languages: English, Hebrew (RTL), Swedish, Japanese, Spanish, and Russian',
       'No download, no signup — play instantly in any modern browser on phone, tablet, or desktop',
       'Custom avatars, achievements, XP progression, and seasonal leaderboards',
-      'Built on peer-reviewed cognitive science — word games improve vocabulary, memory, and processing speed',
+      'Short word drills for practising vocabulary, recall, and quick word-finding',
     ],
     faq: [
       {
@@ -63,7 +63,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'What languages does LexiClash support?',
         answer:
-          'LexiClash supports six languages: English, Hebrew (with full right-to-left support), Swedish, Japanese, Spanish, and Russian. Each language has its own validated dictionary, scoring system, and localized UI. You can switch languages at any time from the settings menu.',
+          'LexiClash supports six languages: English, Hebrew (with full right-to-left support), Swedish, Japanese, Spanish, and Russian. Each language has its own dictionary and a localized UI. You can switch languages at any time from the settings menu.',
       },
       {
         question: 'Can I play LexiClash on my phone?',
@@ -96,12 +96,12 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       'Шесть режимов: «Классический», «Охота за словами», «Бласт», «Колесо слов», «Приключение» и «Тренировка мозга»',
       'Ежедневное «Колесо слов» (слово дня) с мировыми таблицами лидеров и сериями',
       'Режим приключений: 70 уровней в 10 тематических мирах, боссы и растущая сложность',
-      'Тренировки мозга: молниеносный раунд, редкие самоцветы, мастер комбо, переключатель шаблонов',
+      'Тренировки мозга: молниеносный раунд, редкие самоцветы, мастер комбо и охота на память',
       'Режим вечеринки для игровых вечеров — играйте на экране телевизора, телефоны как пульты',
       'Поддержка шести языков: русский, английский, иврит (RTL), шведский, японский и испанский',
       'Без скачивания и регистрации — играйте сразу в любом современном браузере на телефоне, планшете или компьютере',
       'Свои аватары, достижения, прокачка опыта и сезонные таблицы лидеров',
-      'Игры в слова развивают словарный запас, память и скорость мышления',
+      'Короткие упражнения со словами: словарный запас, память и быстрый поиск слов',
     ],
     faq: [
       {
@@ -122,7 +122,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'Какие языки поддерживает LexiClash?',
         answer:
-          'LexiClash поддерживает шесть языков: русский, английский, иврит (с полной поддержкой письма справа налево), шведский, японский и испанский. У каждого языка свой проверенный словарь, своя система очков и переведённый интерфейс. Язык можно сменить в любой момент в настройках.',
+          'LexiClash поддерживает шесть языков: русский, английский, иврит (с полной поддержкой письма справа налево), шведский, японский и испанский. У каждого языка свой словарь и переведённый интерфейс. Язык можно сменить в любой момент в настройках.',
       },
       {
         question: 'Можно ли играть в LexiClash на телефоне?',
@@ -149,18 +149,18 @@ export const seoContent: Record<string, HomepageSeoContent> = {
   he: {
     title: 'LexiClash — משחק מילים מרובה משתתפים חינם',
     description:
-      'LexiClash הוא משחק מילים מרובה משתתפים חינמי בעברית שמשלב את חיפוש המילים על לוח אותיות בסגנון בוגל עם משחק תחרותי בזמן אמת בסגנון סקרבל. מצאו מילים על לוח משותף, התחרו ראש בראש מול חברים או יריבים אקראיים, וטפסו בטבלת המובילים — הכל ישירות בדפדפן, בלי הורדה ובלי הרשמה. שחקו בעברית, אנגלית, שוודית, יפנית, ספרדית או רוסית במגוון מצבי משחק: קלאסי, ציד מילים, בלאסט, גלגל מילים (מילת היום), מצב הרפתקה עם 50+ שלבים, ואימוני מוח לשיפור אוצר מילים, זיכרון ומהירות עיבוד. LexiClash כולל גם מצב מסיבה למשחק קבוצתי על מסך טלוויזיה משותף עם הטלפונים כשלטים.',
+      'LexiClash הוא משחק מילים מרובה משתתפים חינמי בעברית שמשלב את חיפוש המילים על לוח אותיות בסגנון בוגל עם משחק תחרותי בזמן אמת בסגנון סקרבל. מצאו מילים על לוח משותף, התחרו ראש בראש מול חברים או יריבים אקראיים, וטפסו בטבלת המובילים — הכל ישירות בדפדפן, בלי הורדה ובלי הרשמה. שחקו בעברית, אנגלית, שוודית, יפנית, ספרדית או רוסית במגוון מצבי משחק: קלאסי, ציד מילים, בלאסט, גלגל מילים (מילת היום), מצב הרפתקה עם 70 שלבים ב-10 עולמות, ותרגילי מילים קצרים באימון המוח. LexiClash כולל גם מצב מסיבה למשחק קבוצתי על מסך טלוויזיה משותף עם הטלפונים כשלטים.',
     features: [
       `קרבות מילים מרובי משתתפים בזמן אמת — 2 עד ${MAX_PLAYERS_PER_ROOM} שחקנים על אותו לוח בו-זמנית`,
       'שישה מצבי משחק: קלאסי, ציד מילים, בלאסט, גלגל מילים, הרפתקה ואימון מוח',
       'אתגר מילת היום בגלגל מילים יומי עם טבלאות מובילים גלובליות ומעקב רצפים',
-      'מצב הרפתקה עם 50+ שלבים, קרבות בוסים ורמת קושי עולה',
-      'אימוני מוח: סיבוב ברק, אבנים נדירות, מאסטר קומבו, מחליף תבניות וציד זיכרון',
+      'מצב הרפתקה עם 70 שלבים ב-10 עולמות, קרבות בוסים ורמת קושי עולה',
+      'אימוני מוח: סיבוב ברק, אבנים נדירות, מאסטר קומבו וציד זיכרון',
       'מצב מסיבה לערבי משחקים — שחקו על מסך טלוויזיה משותף עם טלפונים כשלטים',
       'תמיכה בשש שפות: עברית (RTL מלא), אנגלית, שוודית, יפנית, ספרדית ורוסית',
       'ללא הורדה, ללא הרשמה — שחקו מיד בכל דפדפן מודרני בטלפון, בטאבלט או במחשב',
       'אווטרים מותאמים אישית, הישגים, התקדמות XP וטבלאות מובילים עונתיות',
-      'מבוסס על מדע קוגניטיבי — משחקי מילים משפרים אוצר מילים, זיכרון ומהירות עיבוד',
+      'תרגילי מילים קצרים לתרגול אוצר מילים, זיכרון ומציאת מילים מהירה',
     ],
     faq: [
       {
@@ -181,7 +181,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'באילו שפות LexiClash תומך?',
         answer:
-          'LexiClash תומך בשש שפות: עברית (עם תמיכה מלאה מימין לשמאל), אנגלית, שוודית, יפנית, ספרדית ורוסית. לכל שפה מילון מאומת משלה, שיטת ניקוד משלה, וממשק מתורגם. ניתן להחליף שפה בכל עת מתפריט ההגדרות.',
+          'LexiClash תומך בשש שפות: עברית (עם תמיכה מלאה מימין לשמאל), אנגלית, שוודית, יפנית, ספרדית ורוסית. לכל שפה מילון משלה וממשק מתורגם. ניתן להחליף שפה בכל עת מתפריט ההגדרות.',
       },
       {
         question: 'האם אפשר לשחק ב-LexiClash מהטלפון?',
@@ -218,7 +218,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       `Ordstrider i realtid — 2 till ${MAX_PLAYERS_PER_ROOM} spelare på samma rutnät samtidigt`,
       'Sex spellägen: Klassiskt, Ordjakt, Blast, Ordhjul, Äventyr och Hjärnträning',
       'Daglig Ordhjulsutmaning med globala topplistor',
-      'Äventyrsläge med 50+ nivåer och stigande svårighetsgrad',
+      'Äventyrsläge med 70 nivåer i 10 världar och stigande svårighetsgrad',
       'Sex språk: engelska, hebreiska, svenska, japanska, spanska och ryska',
       'Ingen nedladdning — spela direkt i valfri modern webbläsare',
     ],
@@ -258,7 +258,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       `リアルタイムマルチプレイヤーワードバトル — 同じグリッドで2〜${MAX_PLAYERS_PER_ROOM}人が同時プレイ`,
       '6つのゲームモード：クラシック、ワードハント、ブラスト、ワードホイール、アドベンチャー、脳トレ',
       'デイリーワードホイールチャレンジとグローバルリーダーボード',
-      'アドベンチャーモード：50以上のレベルとプログレッシブ難易度',
+      'アドベンチャーモード：10のワールドに全70レベル、進むほど難しくなる',
       '6言語対応：英語、ヘブライ語、スウェーデン語、日本語、スペイン語、ロシア語',
       'ダウンロード不要 — 任意のモダンブラウザで即座にプレイ',
     ],
@@ -298,7 +298,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       `Batallas de palabras en tiempo real — de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores en el mismo tablero simultáneamente`,
       'Seis modos de juego: Clásico, Caza de Palabras, Blast, Rueda de Palabras, Aventura y Entrenamiento Cerebral',
       'Desafío diario de Rueda de Palabras con tablas de clasificación globales',
-      'Modo Aventura con más de 50 niveles y dificultad progresiva',
+      'Modo Aventura con 70 niveles en 10 mundos y dificultad progresiva',
       'Seis idiomas: inglés, hebreo, sueco, japonés, español y ruso',
       'Sin descarga — juega directamente en cualquier navegador moderno',
     ],

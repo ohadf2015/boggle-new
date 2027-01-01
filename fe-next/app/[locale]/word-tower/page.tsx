@@ -26,7 +26,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       'Spell words to add floors and build your tower higher and higher',
       'Earn coins per run and unlock permanent tower upgrades (foundations, cranes, vaults, shields)',
       'Stabilize your tower with the brace mechanic or rescue words to prevent collapse',
-      'Wreck rival towers and raid their coins in real-time PvP battles',
+      'Wreck rival towers and raid their coins',
       'Compete in the daily climb with unique challenges, same board worldwide',
     ],
     faq: [
@@ -53,7 +53,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: 'Is Word Tower free?',
         answer:
-          'Completely free! Play unlimited runs, unlock upgrades with coins you earn, and compete on leaderboards without any paywalls or ads. No download or signup required.',
+          'Completely free! Play unlimited runs, unlock upgrades with coins you earn, and compete on leaderboards. Nothing is behind a paywall. LexiClash is paid for by ads, so you may see one on menus or between games. No download or signup required.',
       },
     ],
   },
@@ -65,7 +65,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       'כתבו מילים כדי להוסיף קומות ולהעלות את המגדל גבוה יותר',
       'אספו מטבעות בכל סיבוב וטפסו שדרוגים קבועים למגדל (בסיסים, עגורנים, כספות, מגנים)',
       'יצרו מיתקן מגן עם אריח הגנה או מילים להצלה כדי למנוע התמוטטות',
-      'הרסו מגדלים של יריבים וגנבו את המטבעות שלהם בקרבות PvP בזמן אמת',
+      'הרסו מגדלים של יריבים וגנבו את המטבעות שלהם',
       'התחרו בטיפוס היומי עם אתגרים ייחודיים, לוח משותף בעולם',
     ],
     faq: [
@@ -92,7 +92,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: 'האם וורד טאוור חינם?',
         answer:
-          'חינם לחלוטין! שחקו סיבובים בלא הגבלה, טפסו שדרוגים עם מטבעות שאתם אוספים, והתחרו בדירוגים ללא תשלומים או מודעות. ללא הורדה או הרשמה נדרשת.',
+          'חינם לחלוטין! שחקו סיבובים בלא הגבלה, טפסו שדרוגים עם מטבעות שאתם אוספים, והתחרו בדירוגים בלי לשלם. LexiClash ממומן מפרסומות, כך שאפשר להיתקל בפרסומת בתפריטים או בין משחקים. אין צורך בהורדה או בהרשמה.',
       },
     ],
   },
@@ -104,7 +104,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       'Stava ord för att lägga till våningar och bygga ditt torn högre och högre',
       'Tjäna mynt per omgång och låsa upp permanenta tornuppgraderingar (fundament, kranar, valv, sköldar)',
       'Stabilisera ditt torn med mekaniken för förstärkning eller rädda ord för att förhindra kollaps',
-      'Förstöra rivalernas torn och råna deras mynt i realtids-PvP-strider',
+      'Förstör rivalernas torn och råna dem på mynt',
       'Tävla i den dagliga klättringen med unika utmaningar, samma bräde världen över',
     ],
     faq: [
@@ -131,7 +131,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: 'Är Word Tower gratis?',
         answer:
-          'Helt gratis! Spela obegränsade omgångar, låsa upp uppgraderingar med mynt du tjänar, och tävla på topplisorna utan några betalmurar eller annonser. Ingen nedladdning eller registrering krävs.',
+          'Helt gratis! Spela obegränsade omgångar, låsa upp uppgraderingar med mynt du tjänar, och tävla på topplistorna utan betalvägg. LexiClash finansieras av annonser, så du kan se en i menyer eller mellan spel. Ingen nedladdning eller registrering krävs.',
       },
     ],
   },
@@ -143,7 +143,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       '単語を綴ってフロアを追加し、タワーをどんどん高く建築',
       '各ラウンドでコインを獲得し、永続的なタワーアップグレード（基礎、クレーン、金庫、シールド）をアンロック',
       '補強メカニックまたは救出ワードでタワーを安定させ、崩壊を防止',
-      'リアルタイムPvP戦でライバルのタワーを破壊してコインを奪う',
+      'ライバルのタワーを壊してコインを奪う',
       '世界中で共有される毎日のランキングに登ろう、ユニークなチャレンジに挑戦',
     ],
     faq: [
@@ -170,7 +170,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: 'ワードタワーは無料ですか？',
         answer:
-          '完全に無料です。無制限のラウンドをプレイし、稼いだコインでアップグレードをアンロックし、支払い壁や広告なしでランキングで競う。ダウンロードまたはサインアップは必要ありません。',
+          '完全に無料です。無制限のラウンドをプレイし、稼いだコインでアップグレードをアンロックし、課金なしでランキングを競えます。LexiClashは広告で運営しているため、メニューやゲームの合間に広告が出ることがあります。ダウンロードも登録も不要です。',
       },
     ],
   },
@@ -182,7 +182,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       'Deletrea palabras para agregar pisos y construye tu torre cada vez más alta',
       'Gana monedas por ronda y desbloquea mejoras permanentes de la torre (cimientos, grúas, bóvedas, escudos)',
       'Estabiliza tu torre con el mecanismo de refuerzo o palabras de rescate para evitar el colapso',
-      'Destruye torres rivales y roba sus monedas en batallas PvP en tiempo real',
+      'Destruye torres rivales y roba sus monedas',
       'Compite en la escalada diaria con desafíos únicos, tablero compartido en todo el mundo',
     ],
     faq: [
@@ -209,7 +209,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: '¿Es Word Tower gratis?',
         answer:
-          '¡Completamente gratis! Juega rondas ilimitadas, desbloquea mejoras con monedas que ganes, y compite en rankings sin muros de pago ni anuncios. No requiere descarga ni registro.',
+          '¡Completamente gratis! Juega rondas ilimitadas, desbloquea mejoras con monedas que ganes, y compite en rankings sin muros de pago. LexiClash se financia con anuncios, así que puedes ver alguno en los menús o entre partidas. No requiere descarga ni registro.',
       },
     ],
   },
@@ -221,7 +221,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       'Составляйте слова, чтобы добавить этажи и построить башню выше и выше',
       'Зарабатывайте монеты за раунд и открывайте постоянные улучшения башни (фундаменты, краны, хранилища, щиты)',
       'Стабилизируйте башню с помощью механизма крепления или спасательных слов, чтобы предотвратить коллапс',
-      'Разрушайте вражеские башни и крадите их монеты в боях PvP в реальном времени',
+      'Разрушайте башни соперников и забирайте их монеты',
       'Соревнуйтесь в ежедневном восхождении с уникальными испытаниями, одна доска на весь мир',
     ],
     faq: [
@@ -248,7 +248,7 @@ const seoContent: Record<string, { title: string; description: string; features:
       {
         question: 'Бесплатна ли Word Tower?',
         answer:
-          'Совершенно бесплатно! Играйте в неограниченные раунды, открывайте улучшения с помощью монет, которые вы зарабатываете, и соревнуйтесь в рейтингах без платежей и объявлений. Загрузка и регистрация не требуются.',
+          'Совершенно бесплатно! Играйте в неограниченные раунды, открывайте улучшения с помощью монет, которые вы зарабатываете, и соревнуйтесь в рейтингах, ничего не покупая. LexiClash живёт за счёт рекламы, поэтому она может появиться в меню или между играми. Загрузка и регистрация не требуются.',
       },
     ],
   },

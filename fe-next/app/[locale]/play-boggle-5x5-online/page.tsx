@@ -30,7 +30,7 @@ const PAGE_URL = `${BASE_URL}/en${PATH}`;
 
 const EN_TITLE = 'Play Boggle 5x5 Online Free, Multiplayer | LexiClash';
 const EN_DESCRIPTION =
-  'Play 5x5 Boggle online free: pick the 5×5 board in a LexiClash room, share a 4-letter code and race up to 50 friends live. No download, no signup.';
+  'Play 5x5 Boggle online free: pick the 5×5 board in a LexiClash room, share a 6-character code and race up to 50 friends live. No download, no signup.';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: 'How many people can play on one 5x5 board?',
-    a: 'Up to 50 players can join one room. The host shares the room link, the 4-letter room code or the QR code, and each player joins from their own phone, tablet or computer. Everyone plays the same board at the same time.',
+    a: 'Up to 50 players can join one room. The host shares the room link, the 6-character room code or the QR code, and each player joins from their own phone, tablet or computer. Everyone plays the same board at the same time.',
   },
   {
     q: 'How long is a round?',
@@ -126,7 +126,7 @@ const articleJsonLd = JSON.stringify({
 const STEPS = [
   { title: 'Open Multiplayer', desc: 'Go to lexiclash.live/en/multiplayer and create a room. No account needed.' },
   { title: 'Pick the 5×5 board', desc: 'Open Advanced settings and set Board size to 5×5. Set the timer and minimum word length while you are there.' },
-  { title: 'Invite your friends', desc: 'Share the room link, the 4-letter code or the QR code. Friends join from any phone or computer.' },
+  { title: 'Invite your friends', desc: 'Share the room link, the 6-character code or the QR code. Friends join from any phone or computer.' },
   { title: 'Start and race', desc: 'Everyone gets the same 25 letters. Swipe or type words that connect through touching tiles, including diagonals, using each tile once.' },
 ];
 
@@ -172,7 +172,7 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
         lead={
           <span data-speakable="true">
             LexiClash is a free Boggle-style word game with a 5×5 board: create a multiplayer room, set the board to
-            5×5 and share the 4-letter code. Up to 50 players race the same 25 letters live, in the browser, with no
+            5×5 and share the 6-character code. Up to 50 players race the same 25 letters live, in the browser, with no
             download and no signup.
           </span>
         }
@@ -232,7 +232,7 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
             so you can run a rematch on a fresh board straight away.
           </p>
           <p>
-            Friends can join from anywhere with the link or the 4-letter code. For a group in one room, put the
+            Friends can join from anywhere with the link or the 6-character code. For a group in one room, put the
             board on a TV and let everyone play on their phones. The host picks 5×5, 6×6 or 7×7 in the lobby, so a
             mixed group can start on 5×5 and move up when it gets easy.
           </p>

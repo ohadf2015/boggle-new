@@ -27,7 +27,7 @@ export default function DeathOfTurnBasedWordGamesPageClient(): React.ReactElemen
     { slug: 'free-word-games-online', title: 'Free Word Games Online: The Honest Guide', excerpt: '', readTime: '9 min read', category: 'Reviews', image: '' },
     { slug: 'best-boggle-alternatives-2026', title: 'Best Boggle Alternatives in 2026', excerpt: '', readTime: '10 min read', category: 'Reviews', image: '' },
     { slug: 'multiplayer-strategy-guide', title: 'The Multiplayer Strategy Guide', excerpt: '', readTime: '10 min read', category: 'Strategy', image: '' },
-    { slug: 'netflix-word-game-2026-rise', title: 'Netflix Just Dropped a Word Game', excerpt: '', readTime: '7 min read', category: 'Trends', image: '' },
+    { slug: 'netflix-word-game-2026-rise', title: 'Netflix Added a Word Game in 2026', excerpt: '', readTime: '7 min read', category: 'Trends', image: '' },
     { slug: 'why-word-games-are-addictive', title: 'Why You Can\'t Stop Playing Word Games', excerpt: '', readTime: '11 min read', category: 'Psychology', image: '' },
     { slug: 'word-game-history', title: 'The Surprising History of Word Games', excerpt: '', readTime: '8 min read', category: 'History', image: '' },
     { slug: 'most-popular-word-games-2026', title: 'The Most Popular Word Games of 2026', excerpt: '', readTime: '9 min read', category: 'Trends', image: '' },

@@ -146,7 +146,7 @@ So play today's board if you feel like it, look up one word you didn't know, and
     subtitle: 'ספוילר: המחקרים זהירים יותר מהכותרות.',
     category: 'מחקר',
     readTime: 'זמן קריאה: 9 דקות',
-    authorName: 'חנון המילים',
+    authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
@@ -267,7 +267,7 @@ So play today's board if you feel like it, look up one word you didn't know, and
     subtitle: 'Spoiler: studierna är försiktigare än rubrikerna.',
     category: 'Forskning',
     readTime: '9 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
@@ -388,7 +388,7 @@ Så spela dagens bräde om du har lust, slå upp ett ord du inte kunde och gå o
     subtitle: 'ネタバレ：研究は世間の見出しよりずっと慎重です。',
     category: '研究',
     readTime: '読了時間：9分',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {

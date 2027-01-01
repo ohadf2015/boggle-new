@@ -15,7 +15,8 @@ describe('lexiclash-vs-wooclap Starter 5 active / 30d honesty wiring', () => {
     expect(page).toMatch(/https:\/\/www\.lexiclash\.live/);
     expect(page).not.toMatch(/https:\/\/([a-z.]*\.)?lexiclash\.com/);
     expect(page).toMatch(/Unlimited participants/);
-    expect(page).toMatch(/1000 participants/);
+    expect(page).toMatch(/November 18, 2026/);
+    expect(readFileSync(join(__dirname, '../copy.ts'), 'utf8')).not.toMatch(/June 2, 2026|1000 participants/);
   });
 
   it('JA/ES CTA i18n has LexiClash free-classroom only — no Wooclap meter copy', () => {
@@ -31,6 +32,17 @@ describe('lexiclash-vs-wooclap Starter 5 active / 30d honesty wiring', () => {
       const line = src.slice(cta, src.indexOf('\n', cta));
       expect(line).toMatch(/free|gratis|無料|classroom|clase|クラス/i);
       expect(line).not.toMatch(/5 active|30 days|1000 participants|14402104|3\+/);
+    }
+  });
+
+  it('strip copy in every locale carries no outdated competitor limit', () => {
+    for (const loc of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
+      const src = readFileSync(join(__dirname, `../../../../translations/${loc}.js`), 'utf8');
+      const at = src.indexOf('"starter5": {');
+      expect(at).toBeGreaterThan(-1);
+      const block = src.slice(at, src.indexOf('}', at));
+      expect(block).not.toMatch(/1000|June 2|2 juni/);
+      expect(block).toMatch(/2027/);
     }
   });
 });

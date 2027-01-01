@@ -4953,7 +4953,7 @@ const sv = {
     "language": "Swedish",
     "showcase3d": {
       "title": "Ordspel på svenska | LexiClash gratis multiplayer online",
-      "description": "Ordspel på svenska online i realtid med upp till 4 spelare. Bygg combos, klättra i den globala rankningen och spela gratis — ingen nedladdning ingen registrering i webbläsaren."
+      "description": "Ordspel på svenska online i realtid med upp till 50 spelare. Bygg combos, klättra i den globala rankningen och spela gratis — ingen nedladdning ingen registrering i webbläsaren."
     },
     "leaderboard": {
       "title": "Topplista för ordspel — bästa spelarna live | LexiClash",
@@ -5056,7 +5056,7 @@ const sv = {
     },
     "brain": {
       "title": "Hjärngym - Ordspelsträning & Kognitiva Övningar",
-      "description": "Träna hjärnan med LexiClash ordövningar! Blixtomgångar, minnesjakt, mönsterbyten och sällsynta ädelstenar. Följ ditt hjärnpoäng.",
+      "description": "Träna med LexiClash ordövningar! Blixtomgångar, minnesjakt, kombomästare och sällsynta ädelstenar. Följ ditt hjärnpoäng.",
       "ogTitle": "Hjärngym - Ordspelsträning",
       "ogDescription": "Skärp sinnet med kognitiva ordövningar. Följ dina framsteg!"
     },
@@ -5304,7 +5304,7 @@ const sv = {
     },
     "educationHub": {
       "title": "Gratis ordförrådsspel för klassrummet — utan elevkonton",
-      "description": "Gratis ord- och ordförrådsspel för klassen — inga elevkonton, inga annonser, inga nedladdningar. Använd egna ordlistor, kör multiplayer för hela klassen, på 6 språk.",
+      "description": "Ord- och ordförrådsspel för klassen. Gratis för elever, inga konton, inga annonser i klasspelen. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.",
       "ogTitle": "Gratis ordförrådsspel för klassrummet",
       "ogDescription": "Inga elevkonton, inga annonser — egna ordlistor och ordspel för hela klassen på 6 språk."
     },
@@ -7263,7 +7263,7 @@ const sv = {
       "playPractice": "Träning",
       "playMultiplayer": "Flerspelare",
       "demoCaption": "Så spelar du",
-      "freeBadge": "Alltid gratis",
+      "freeBadge": "Gratis",
       "tutorial": {
         "tag": "Steg 1 · Så spelar du",
         "heading": "Svep",
@@ -7917,11 +7917,11 @@ const sv = {
     "tryDailyChallenge": "Daglig utmaning",
     "tryDailyChallengeDesc": "Samma pussel för alla. Hur högt rankas du?",
     "goMultiplayer": "Utmana vänner",
-    "goMultiplayerDesc": "Riktiga motståndare, riktig tävling, riktigt skryt",
+    "goMultiplayerDesc": "Liverum, med vänner eller öppna matcher",
     "goMultiplayerFromDaily": "Varför nöja sig med en?",
-    "goMultiplayerFromDailyDesc": "Obegränsat med matcher, riktiga motståndare, ingen väntan till imorgon",
+    "goMultiplayerFromDailyDesc": "Obegränsat med matcher mot andra spelare, ingen väntan till imorgon",
     "goMultiplayerFromBots": "Spela mot riktiga motståndare",
-    "goMultiplayerFromBotsDesc": "Bottarna var bara träning. Riktiga spelare väntar",
+    "goMultiplayerFromBotsDesc": "Bottarna var bara träning. Testa ett liverum nu",
     "brainTraining": "Hjärnträning",
     "brainTrainingDesc": "Vässa hjärnan"
   },
@@ -10506,7 +10506,7 @@ const sv = {
     "seo": {
       "showcase3d": {
         "title": "LexiClash – En värld av ord | Gratis flerspelarordspel",
-        "description": "Scrolla in i en ordvärld: dra ord på brädet, kedja bonusar, slå rummet i realtidsstrider 1v3 och ta kronan. Gratis, i webbläsaren, 6 språk, ingen nedladdning."
+        "description": "Scrolla in i en ordvärld: dra ord på brädet, kedja bonusar, slå rummet i realtidsstrider och ta kronan. Gratis, i webbläsaren, 6 språk, ingen nedladdning."
       },
       "stepLabel": "Steg",
       "whatIsTitle": "Vad är LexiClash?",
@@ -11564,7 +11564,7 @@ const sv = {
         },
         {
           "q": "Är det gratis?",
-          "a": "Ja, helt gratis. Ingen nedladdning, ingen registrering, inga annonser. Spela i webbläsaren på valfri enhet."
+          "a": "Ja, helt gratis. Ingen nedladdning, ingen registrering. Spela i webbläsaren på valfri enhet."
         },
         {
           "q": "Kan jag se världsrekordet?",
@@ -12983,20 +12983,7 @@ const sv = {
       "advanced": "Avancerad",
       "expert": "Expert",
       "master": "Mästare"
-    },
-    "tips": {
-      "tip1": "Tre veckors ordträning = 15% snabbare tänkande.",
-      "tip2": "Korsord slår hjärnappar på att bevara minnet — Duke följde 78 veckor.",
-      "tip3": "Lite ordlek höjer din fokuskemikalie med 2,3%.",
-      "tip4": "16 studier, en slutsats: hjärnträning funkar.",
-      "tip5": "Nära hälften av hjärnhälsan ligger hos dig. Håll den i gång.",
-      "source1": "NIH",
-      "source2": "Duke University",
-      "source3": "Hjärnkemiforskning",
-      "source4": "NIH-metaanalys",
-      "source5": "National Geographic"
-    },
-    "sourceLabel": "Källa"
+    }
   },
   "levelUp": {
     "title": "Nivå upp!",
@@ -16270,7 +16257,7 @@ const sv = {
       "trialPreview": "Pro-förhandsvisning: den här sidan är öppen i {{days}} dagar till. Därefter krävs Pro.",
       "trialPreviewCta": "Behåll med Pro",
       "trialEnded": "Pro-förhandsvisningen är slut. Dina klasser och din spelhistorik finns kvar. Med Pro öppnas sidan igen.",
-      "freeKeeps": "Gratis behåller du alla {{modes}} spellägen i klassrummet, dina egna ordlistor och noll reklam för eleverna.",
+      "freeKeeps": "Eleverna spelar alltid gratis och utan reklam. Prova {{modes}} spellägen för klassrummet och dina egna ordlistor gratis i 7 dagar med kort.",
       "cta": "Lås upp med Pro för {{price}}/månad"
     },
     "digest": {
@@ -18821,7 +18808,7 @@ const sv = {
         },
         "q6": {
           "q": "Vad gör LexiClash annorlunda?",
-          "a": "Sex spellägen, verkligt flerspråkigt, noll annonser och ordförråd från elevernas eget språk. Och eleverna spelar alltid gratis."
+          "a": "Flera spellägen, sex språk med egna ordböcker och inga annonser för eleverna. Och eleverna spelar alltid gratis."
         },
         "q7": {
           "q": "Kan jag följa elevernas framsteg?",
@@ -18959,7 +18946,7 @@ const sv = {
         "title": "Gimkit Basic: Pro Exclusive-lägen är begränsade till 5 spelare. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
         "lede": "Enligt Gimkits hjälpsida om maxantal spelare är Pro Exclusive-lägen begränsade till 5 spelare för Gimkit Basic-medlemmar. I LexiClash rymmer ett livespel upp till 50 elever, utan något läge som stannar vid 5 platser. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "gimkitTitle": "Gimkit Basic: Pro Exclusive-lägen, max 5 spelare",
-        "gimkitBody": "Utvalda lägen: obegränsat på Basic. Pro Exclusive-lägen: max 5 spelare tills du uppgraderar, även när hela klassen behöver läget.",
+        "gimkitBody": "Utvalda lägen: obegränsat på Basic. Pro Exclusive-lägen: max 5 spelare tills du uppgraderar, även när hela klassen behöver läget. Gäller januari 2027.",
         "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
         "lexiBody": "Upp till 50 elever i ett live-ordspel. En enda publicerad gräns, inget läge som krymper till fem platser. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Gimkit help:",
@@ -18972,16 +18959,16 @@ const sv = {
     "vsMentimeter": {
       "free50": {
         "eyebrow": "Gränser och pris: ärlig jämförelse",
-        "title": "Mentimeter Free: 50 deltagare/månad. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
-        "lede": "Mentimeters hjälp publicerar upp till 50 deltagare per månad; pristabellen listar Participants per month: 50. Räknaren nollställs på kontots skapandedatum, med 8 timmars respit för en presentation över 50. Free-marknadsföringspunkter säger Unlimited participants once per month. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
+        "title": "Mentimeter Free: 50 deltagare i månaden för konton skapade före 4 november 2026. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Mentimeters hjälpsida (13 november 2026) beskriver två gratisplaner. Konton som skapades före 4 november 2026 kan ha upp till 50 deltagare i månaden, och räknaren nollställs på kontots skapandedatum. Konton som skapats senare har ingen deltagargräns, men kan bara visa ett begränsat antal resultat efter en session. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "mentiTitle": "Mentimeter Free (gratis) – publicerade tak",
-        "mentiBody": "Help: upp till 50 deltagare per månad. Tabell Free: Participants per month: 50. Nollställs på skapandedatum; 8 timmars respit.",
+        "mentiBody": "Konton från före 4 november 2026: upp till 50 deltagare i månaden; en gång i månaden får en session gå över 50 och fortsätta i 8 timmar. Nyare konton: ingen deltagargräns, begränsade resultat efter sessionen.",
         "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
         "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Ingen månadsräknare för deltagare.",
         "citePrefix": "Mentimeter:",
-        "citeHelpLabel": "Help – Free account (50/månad)",
-        "citePlansLabel": "plans?view=standard (tabell: 50)",
-        "citeSuffix": " – 50 deltagare per månad; nollställs på skapandedatum; 8 timmars respit.",
+        "citeHelpLabel": "Hjälp: vad gratiskontot innehåller",
+        "citePlansLabel": "Prissidan",
+        "citeSuffix": " (hjälpartikel från 13 november 2026; kontrollerad i januari 2027).",
         "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
@@ -18989,15 +18976,15 @@ const sv = {
       "starter5": {
         "eyebrow": "Gränser och pris: ärlig jämförelse",
         "title": "Wooclap Starter: 5 aktiva frågor / 30d. LexiClash: ingen aktivfrågemätare, $9/månad efter 7 gratisdagar.",
-        "lede": "Wooclaps hjälp (2 juni 2026) publicerar Starter gratis upp till 5 aktiva frågor; fler än 5 aktiva på 30 dagar → uppgradering. Aktiv = 3+ svar från unika deltagare. Prissidan listar 5 questions per month och Unlimited participants (upp till 1000). LexiClash har ingen aktivfrågemätare. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
+        "lede": "Enligt Wooclaps hjälpsida (18 november 2026) är Starter gratis för upp till 5 aktiva frågor; fler än 5 aktiva på 30 dagar ger en uppmaning att uppgradera. Aktiv = 3+ svar från unika deltagare. Prissidan för utbildning anger 5 questions per month och Unlimited participants. LexiClash har ingen aktivfrågemätare. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "wooTitle": "Wooclap Starter (gratis) – publicerade tak",
-        "wooBody": "Help: upp till 5 aktiva frågor; >5 aktiva på 30 dagar → uppgradering. Aktiv = 3+ svar från unika deltagare. Pricing: 5 questions per month; Unlimited participants; upp till 1000.",
+        "wooBody": "Hjälp: upp till 5 aktiva frågor; fler än 5 på 30 dagar ger en uppmaning att uppgradera. Aktiv = 3+ svar från unika deltagare. Priser: 5 frågor per månad, obegränsat antal deltagare i alla planer.",
         "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
         "lexiBody": "Ordförrådsspel för klassen utan kvot på 5 aktiva / 30 dagar. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help – pricing (5 aktiva / 30d)",
         "citePlansLabel": "pricing-education (5 questions/month)",
-        "citeSuffix": " – Starter: 5 aktiva frågor / 30 dagar; aktiv = 3+ unika svar; upp till 1000 deltagare.",
+        "citeSuffix": " (Starter: 5 aktiva frågor / 30 dagar; obegränsat antal deltagare; januari 2027).",
         "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
@@ -19020,16 +19007,16 @@ const sv = {
     "vsClassPoint": {
       "basicFree": {
         "eyebrow": "Gränser och pris: ärlig jämförelse",
-        "title": "ClassPoint Basic Free: Max-25-class-size / 5 frågor per PPT. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
-        "lede": "ClassPoints prissida publicerar Basic Free: Max-25-class-size, 5 frågor per PPT, 5 frågetyper, 3 Draggable, 3 sparade klasser. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
+        "title": "ClassPoint Basic Free: klasstorlek 25, 5 aktiviteter per presentation. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "I januari 2027 anger ClassPoints prissida för Basic Free en klasstorlek på 25, 5 aktiviteter per presentation, 5 aktivitetstyper och 3 sparade klasser. Dragbara objekt är obegränsade. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "cpTitle": "ClassPoint Basic Free – publicerade gränser",
-        "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 types · 3 Draggable · 3 saved classes.",
+        "cpBody": "Klasstorlek 25 · 5 aktiviteter per presentation · 5 aktivitetstyper · 3 sparade klasser · obegränsat med dragbara objekt. Gäller januari 2027.",
         "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
-        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Inget tak på Max-25 / 5 frågor per PPT.",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Ingen gräns vid 25 i klassen och ingen gräns för aktiviteter per presentation.",
         "citePrefix": "ClassPoint:",
-        "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
+        "citePlansLabel": "classpoint.io/pricing (Basic Free)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
-        "citeSuffix": " – Basic Free: Max-25-class-size · 5 Questions per PPT.",
+        "citeSuffix": " (klasstorlek 25, 5 aktiviteter per presentation).",
         "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
@@ -19083,23 +19070,23 @@ const sv = {
     "vsBlooket": {
       "gapsSet": {
         "eyebrow": "Efter rapporten – ärlig jämförelse",
-        "title": "Blooket: sortera Incorrect%, bygg om en 「Gaps Set」. LexiClash: miss → Live-djuplänk.",
-        "lede": "Blookets Opportunities for Growth / Incorrect%-flöde slutar fortfarande i manuellt läxbygge. LexiClash gör samma misslista till en automatisk reteach Live-djuplänk (#1124), utan att du behöver skriva ett nytt set.",
-        "blooketTitle": "Blooket – manuell 「Gaps Set」",
-        "blooketBody": "Sortera Questions-rapporten efter Incorrect%, skumma Opportunities for Growth (Plus), notera toppluckorna och öppna Edit / Question Bank för att bygga en 「Gaps Set」 som läxa eller fokuserad repetition. Diagnosen är snabb; reteach-setet byggs fortfarande för hand.",
-        "lexiTitle": "LexiClash – automatisk miss-gap-djuplänk (#1124)",
-        "lexiBody": "Miss-chip från senaste lektionen och lärarens progress visar redan Unplugged / 2-min reteach Live-djuplänkar. Ett klick lägger in de missade orden i Live, ingen 「Gaps Set」, ingen Question Bank.",
-        "citePrefix": "Blookets lärarguide:",
-        "citeLabel": "Identify knowledge gaps in Blooket reports",
-        "citeSuffix": " – Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
-        "cta": "Testa miss-gap → Live utan att bygga om ett set"
+        "title": "Blooket Plus: sortera efter Incorrect % och gör ett nytt set. LexiClash: missade ord öppnar ett livespel för repetition.",
+        "lede": "I Blooket Plus kan du sortera en rapport efter Incorrect %, och Blooket föreslår ett nytt set med frågorna som missades mest. LexiClash länkar orden som klassen missade till ett livespel för repetition, så du behöver inte skriva ett nytt set.",
+        "blooketTitle": "Blooket Plus: nytt set av missade frågor",
+        "blooketBody": "Sortera rapportens frågor efter Incorrect % och gör sedan ett nytt set med Question Bank eller genom att kopiera och ändra det gamla. Blooket anger detta som en Plus-funktion. Gäller januari 2027.",
+        "lexiTitle": "LexiClash: repetitionsspel av missade ord",
+        "lexiBody": "Efter ett klasspel ser läraren de missade orden med en länk till ett livespel för repetition. Ett klick lägger in orden i nästa spel.",
+        "citePrefix": "Blookets hjälp:",
+        "citeLabel": "How to Identify Opportunities for Further Review",
+        "citeSuffix": " (funktion i Blooket Plus).",
+        "cta": "Testa ett livespel med klassen"
       },
       "freeTier": {
         "eyebrow": "Gränser och pris: ärlig jämförelse",
         "title": "Blooket Starter: ≤60 live-spelare + läxa 14 dagar. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
         "lede": "Blookets hjälp och upgrade publicerar på Starter gratis upp till 60 live-spelare och läxdeadlines upp till 14 dagar (Plus höjer till 300 / 365). LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "blooketTitle": "Blooket Starter (gratis) – publicerade tak",
-        "blooketBody": "Upp till 60 personer live på gratis; Plus upp till 300. Läxor: upp till 14 dagar på Starter, upp till 365 på Plus.",
+        "blooketBody": "Upp till 60 personer live på gratis; Plus upp till 300 (utom Racing och laglägen). Läxor: upp till 14 dagar på Starter, upp till 365 på Plus. Gäller januari 2027.",
         "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
         "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Blooket-hjälp / upgrade:",
@@ -22040,9 +22027,9 @@ const sv = {
     "cap0Title": "Dra ordet",
     "cap0Body": "Dra över brädet. Bokstäverna lyser upp på vägen.",
     "cap1Title": "Kedja kombos",
-    "cap1Body": "Länka ord efter varandra så skjuter poängmultiplikatorn i höjden.",
+    "cap1Body": "Länka ord efter varandra och få extrapoäng.",
     "cap2Title": "Besegra rummet",
-    "cap2Body": "Slå upp till tre rivaler på ett live-bräde.",
+    "cap2Body": "Slå hela rummet på ett live-bräde.",
     "cap3Title": "Ta kronan",
     "cap3Body": "Klättra till toppen och skryt om det.",
     "scrollHint": "Rulla för att spela",
@@ -22057,9 +22044,9 @@ const sv = {
     "mode1Tag": "Dagligt · Solo",
     "mode1": "Ett bräde. Ett försök.",
     "mode1Body": "Samma dagliga bräde för alla världen över. Klättra i den globala rankningen före midnatt.",
-    "mode2Tag": "Upp till 1v3",
+    "mode2Tag": "2–50 spelare",
     "mode2": "Partykamp i realtid",
-    "mode2Body": "Fyra spelare, ett live-bräde, ingen nåd. Högsta poängen vinner.",
+    "mode2Body": "Ett rum, ett live-bräde, ingen nåd. Högsta poängen vinner.",
     "mode3Tag": "6 språk",
     "mode3": "Spela på ditt språk",
     "mode3Body": "Svenska, engelska, hebreiska, japanska, spanska. Dina ord, din arena.",
@@ -22068,9 +22055,9 @@ const sv = {
     "floatCta": "Spela gratis",
     "faqTitle": "Vanliga frågor",
     "faqQ1": "Är LexiClash gratis?",
-    "faqA1": "Ja. LexiClash är ett gratis ordspel online som du spelar direkt i webbläsaren. Ingen nedladdning och ingen registrering: öppna sidan så är du redan i en runda.",
+    "faqA1": "Ja. LexiClash är ett gratis ordspel online som du spelar direkt i webbläsaren och som betalas av annonser. Ingen nedladdning och ingen registrering: öppna sidan så är du redan i en runda.",
     "faqQ2": "Kan jag spela ordkamper med vänner?",
-    "faqA2": "Ja. Hoppa in i ordkamper i realtid, 1v3, där upp till fyra spelare tävlar på ett live-bräde. Flerspelarspelet för dig som inte vill vänta på långsamma rundor.",
+    "faqA2": "Ja. Öppna ett rum, skicka länken, och upp till 50 spelare tävlar på ett live-bräde. Flerspelarspelet för dig som inte vill vänta på långsamma rundor.",
     "faqQ3": "Är det som Scrabble?",
     "faqA3": "Samma kärlek till ord, mycket snabbare. Istället för att lägga brickor i tur och ordning drar du ord på ett live-bräde mot klockan. Ett snabbt Scrabble-alternativ som du spelar gratis online.",
     "faqQ4": "Vilka språk kan jag spela på?",
@@ -22078,7 +22065,7 @@ const sv = {
     "faqQ5": "Måste jag ladda ner eller registrera mig?",
     "faqA5": "Nej. LexiClash funkar i alla moderna webbläsare på telefon, surfplatta eller TV. Ingen installation och inget konto behövs.",
     "faqQ6": "Finns det topplistor?",
-    "faqA6": "Ja: dagliga utmaningar och globala topplistor. Klättra i den dagliga rankningen, bygg kombos och toppa listan i ett av de bästa gratis ordspelen online."
+    "faqA6": "Ja: dagliga utmaningar och globala topplistor. Klättra i den dagliga rankningen, bygg kombos och sikta på toppen av listan."
   },
   "mascotCelebration": {
     "titleChampion": "MÄSTARE!",
@@ -22288,7 +22275,7 @@ const sv = {
   "supporter": {
     "card": {
       "title": "Gillar du LexiClash?",
-      "body": "Hjälp oss hålla LexiClash gratis och reklamfritt. Supporterplaner kommer snart.",
+      "body": "Hjälp oss hålla LexiClash gratis. Supporterplaner kommer snart.",
       "cta": "Jag är intresserad",
       "thanks": "Du är på listan! Vi meddelar dig när supporterplanerna lanseras."
     }

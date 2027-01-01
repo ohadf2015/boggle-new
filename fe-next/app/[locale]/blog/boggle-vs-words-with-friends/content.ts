@@ -132,8 +132,8 @@ Obviously. One fits a free evening and the other fits the gaps in a busy week.`,
     title: 'בוגל מול מילים עם חברים: אחד מהם הוא משחק מילים, השני הוא משחק המתנה',
     subtitle: 'כאוס בזמן אמת מול הנחת אריחים אסינכרונית. מי מכבד את הזמן שלך (ואת הארנק)?',
     category: 'השוואה',
-    readTime: '9 דקות קריאה',
-    authorName: 'נרד המילים',
+    readTime: '5 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'בעל דעות חזקות על משחקי מילים ואפס סבלנות למכניקות Pay-to-Win.',
     sections: [
       {
@@ -248,7 +248,7 @@ LexiClash משלב את העוצמה של בוגל בזמן אמת עם פיצ'�
     subtitle: 'Realtidskaos mot asynkron brickläggning. Vilket respekterar din tid (och din plånbok)?',
     category: 'Jämförelse',
     readTime: '9 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Har starka åsikter om ordspel och noll tålamod med pay-to-win-mekanik.',
     sections: [
       {
@@ -360,7 +360,7 @@ Jag känner inte till någon studie som jämför dem. Man blir bättre på det s
     subtitle: 'リアルタイムグリッド vs 非同期タイル配置。あなたの時間（と財布）を大切にするのはどっち？',
     category: '比較',
     readTime: '9分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'ワードゲームにはうるさく、お金を払えば勝てる仕組みは大の苦手。',
     sections: [
       {
@@ -472,7 +472,7 @@ Word RadarやSwap+などのパワーアップを対局中に購入できます�
     subtitle: 'Caos en tiempo real vs colocación de fichas asíncrona. ¿Cuál respeta tu tiempo (y tu billetera)?',
     category: 'Comparativa',
     readTime: '9 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Tiene opiniones firmes sobre juegos de palabras y cero paciencia con las mecánicas pay-to-win.',
     sections: [
       {

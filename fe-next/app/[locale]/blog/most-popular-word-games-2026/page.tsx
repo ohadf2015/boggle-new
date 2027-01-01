@@ -88,7 +88,7 @@ export default async function MostPopularWordGamesPage({ params }: PageProps) {
             datePublished: '2022-01-12',
           },
           {
-            title: 'The New York Times Buys Wordle',
+            title: 'The New York Times Is Buying Wordle for More than $1 Million',
             url: 'https://time.com/6143832/new-york-times-buys-wordle/',
             publisher: 'TIME',
             datePublished: '2022-02-01',

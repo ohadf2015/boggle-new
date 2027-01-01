@@ -65,7 +65,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { tag: 'REVIEW', title: 'End-of-unit recap', desc: 'Boggle round on the unit\'s 30 target words; dashboard surfaces gaps for review.' },
       { tag: 'SUB-DAY', title: 'Substitute teacher', desc: 'Sub picks a saved list, projects code, students play. Zero permissions needed.' },
       { tag: 'BREAK', title: 'Mid-lesson brain break', desc: 'A 3-minute whole-class round on the projector — energizes without losing focus.' },
-      { tag: 'ESL', title: 'Target-language drill', desc: 'Switch dictionaries (EN/ES/HE/SV/JA) per round for bilingual or ESL practice.' },
+      { tag: 'ESL', title: 'Target-language drill', desc: 'Switch dictionaries (EN/ES/HE/SV/JA/RU) per round for bilingual or ESL practice.' },
       { tag: 'CLUB', title: 'After-school club', desc: 'Word-game club runs itself — daily challenges + leaderboard create natural engagement.' },
     ],
     features: [
@@ -100,7 +100,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'How do I track student progress?',
-        a: 'The classroom dashboard shows per-student scores, word accuracy, speed, and engagement metrics in real time. Download reports by class, date range, or game type. No manual grading needed.',
+        a: 'The teacher dashboard shows word accuracy for each student and the words the class missed. Teacher Pro also has PDF and CSV progress reports. No manual grading needed.',
       },
       {
         q: 'Can a substitute teacher run this?',
@@ -108,7 +108,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Do I need a Chromebook cart or special hardware?',
-        a: 'No. Any device with a browser works: Chromebooks, iPads, laptops, or student phones. Works offline in classrooms with patchy WiFi via cached assets.',
+        a: 'No. Any device with a browser works: Chromebooks, iPads, laptops, or student phones. Live games need an internet connection.',
       },
     ],
     heroCtaStartGame: '▶ Start a Class Game',
@@ -144,7 +144,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { tag: 'חזרה', title: 'סוף נושא', desc: 'Boggle על 30 המילים; לוח המורה מציג את הפערים.' },
       { tag: 'מילוי מקום', title: 'מורה מחליף', desc: 'בוחר רשימה שמורה, משדר קוד. בלי שום הגדרות.' },
       { tag: 'הפסקה', title: 'הפסקת מוח', desc: 'סבב של 3 דקות לכל הכיתה על המקרן — מעיר בלי לפזר את הריכוז.' },
-      { tag: 'אנגלית', title: 'שפת היעד', desc: 'מחליפים מילון (EN/ES/HE/SV/JA) — לכיתות דו-לשוניות ו-ESL.' },
+      { tag: 'אנגלית', title: 'שפת היעד', desc: 'מחליפים מילון (EN/ES/HE/SV/JA/RU) — לכיתות דו-לשוניות ו-ESL.' },
       { tag: 'מועדון', title: 'אחרי הלימודים', desc: 'המשחקים רצים לבד — אתגר יומי + טבלת מובילים = עניין טבעי.' },
     ],
     features: [
@@ -179,7 +179,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'איך עוקבים אחר ההתקדמות?',
-        a: 'לוח המורה מציג ניקוד, דיוק ומהירות בזמן אמת, ואפשר להוריד דוחות. בלי לבדוק ולנקד ביד.',
+        a: 'לוח המורה מציג את הדיוק של כל תלמיד ואת המילים שהכיתה פספסה, ואפשר להוריד דוחות PDF ו-CSV. בלי לבדוק ולנקד ביד.',
       },
       {
         q: 'מתאים למורה מחליף?',
@@ -187,7 +187,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'צריך Chromebook או ציוד מיוחד?',
-        a: 'לא. כל דפדפן מספיק: טלפונים, טאבלטים ומחשבים. עובד אפילו עם WiFi חלש.',
+        a: 'לא. כל דפדפן מספיק: טלפונים, טאבלטים ומחשבים. למשחק חי צריך חיבור לאינטרנט.',
       },
     ],
     heroCtaStartGame: '▶ התחל משחק כיתה',
@@ -223,7 +223,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { tag: 'REVIEW', title: 'Recapitulación de fin de unidad', desc: 'Ronda Boggle en las 30 palabras objetivo de la unidad; el panel de control muestra brechas para revisar.' },
       { tag: 'DÍA-SUB', title: 'Maestro sustituto', desc: 'Sub elige una lista guardada, proyecta código, estudiantes juegan. Cero permisos necesarios.' },
       { tag: 'DESCANSO', title: 'Descanso cerebral a mitad de lección', desc: 'Una ronda de 3 minutos para toda la clase en el proyector: energiza sin perder el enfoque.' },
-      { tag: 'ESL', title: 'Práctica en idioma objetivo', desc: 'Cambia diccionarios (EN/ES/HE/SV/JA) por ronda para práctica bilingüe o ESL.' },
+      { tag: 'ESL', title: 'Práctica en idioma objetivo', desc: 'Cambia diccionarios (EN/ES/HE/SV/JA/RU) por ronda para práctica bilingüe o ESL.' },
       { tag: 'CLUB', title: 'Club después de la escuela', desc: 'El club de juegos de palabras se ejecuta solo - desafíos diarios + clasificación crean compromiso natural.' },
     ],
     features: [
@@ -258,7 +258,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Sigo progreso?',
-        a: 'Sí. Panel en tiempo real: puntuaciones, precisión, velocidad. Descargas reportes. Sin calificar manual.',
+        a: 'El panel del docente muestra la precisión de cada estudiante y las palabras que falló la clase. Teacher Pro incluye informes en PDF y CSV. No hay que calificar a mano.',
       },
       {
         q: '¿Maestro sustituto?',
@@ -266,7 +266,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Chromebook o hardware?',
-        a: 'No. Cualquier dispositivo. Funciona hasta con WiFi deficiente.',
+        a: 'No. Cualquier dispositivo. Las partidas en vivo necesitan conexión a internet.',
       },
     ],
     heroCtaStartGame: '▶ Iniciar un juego de clase',
@@ -302,7 +302,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { tag: 'REVIEW', title: 'Sammanfattning vid enhetens slut', desc: 'Boggle-runda på enhetens 30 målord; instrumentpanelen visar luckor för granskning.' },
       { tag: 'VIKAR-DAG', title: 'Vikarierande lärare', desc: 'Vikarie väljer en sparad lista, projicerar kod, elever spelar. Noll behörigheter behövs.' },
       { tag: 'PAUS', title: 'Hjärnpaus mitt i lektionen', desc: 'En 3-minutersrunda för hela klassen på projektorn – energiserar utan att tappa fokus.' },
-      { tag: 'SPRÅK', title: 'Målspråksövning', desc: 'Byt ordböcker (EN/ES/HE/SV/JA) per rond för tvåspråkig eller ESL-övning.' },
+      { tag: 'SPRÅK', title: 'Målspråksövning', desc: 'Byt ordböcker (EN/ES/HE/SV/JA/RU) per rond för tvåspråkig eller ESL-övning.' },
       { tag: 'KLUBB', title: 'Efterskoleclub', desc: 'Ordspelsklubben kör sig själv - dagliga utmaningar + rankingslista skapar naturligt engagemang.' },
     ],
     features: [
@@ -337,7 +337,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Hur spårar jag elevernas framsteg?',
-        a: 'Klassrummets instrumentpanel visar poäng per elev, ordnoggrannhet, hastighet och engagemangsmätvärden i realtid. Ladda ned rapporter efter klass, datumintervall eller speltyp. Ingen manuell betygsättning krävs.',
+        a: 'Lärarpanelen visar varje elevs träffsäkerhet och vilka ord klassen missade. Teacher Pro har också rapporter i PDF och CSV. Ingen manuell betygsättning krävs.',
       },
       {
         q: 'Kan en vikarierande lärare köra detta?',
@@ -345,7 +345,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Behöver jag en Chromebook-vagn eller speciell hårdvara?',
-        a: 'Nej. Alla enheter med en webbläsare fungerar: Chromebooks, iPad-skivor, bärbara datorer eller elevtelefoner. Fungerar i klassrum med instabil WiFi via cachade tillgångar.',
+        a: 'Nej. Alla enheter med en webbläsare fungerar: Chromebooks, iPad-skivor, bärbara datorer eller elevtelefoner. Livespel kräver internetanslutning.',
       },
     ],
     heroCtaStartGame: '▶ Starta ett klassrumsspel',
@@ -416,7 +416,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '生徒の進捗をどのように追跡しますか？',
-        a: 'クラスダッシュボードは、生徒ごとのスコア、単語の正確さ、速度、エンゲージメント指標をリアルタイムで表示します。クラス、日付範囲、またはゲームタイプ別にレポートをダウンロードします。手動採点は不要です。',
+        a: '先生用ダッシュボードで、生徒ごとの正答率と、クラスが間違えた単語がわかります。Teacher ProではPDFとCSVのレポートも出せます。手動採点は不要です。',
       },
       {
         q: '代替教師がこれを実行できますか？',
@@ -424,7 +424,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Chromebook カートまたは特別なハードウェアが必要ですか？',
-        a: 'いいえ。ブラウザを備えたすべてのデバイスが機能します：Chromebook、iPad、ラップトップ、または生徒の携帯電話。WiFiが不安定な教室でもキャッシュされたアセットを通じて機能します。',
+        a: 'いいえ。ブラウザを備えたすべてのデバイスが機能します：Chromebook、iPad、ラップトップ、または生徒の携帯電話。ライブゲームにはインターネット接続が必要です。',
       },
     ],
     heroCtaStartGame: '▶ クラスゲームを開始',
@@ -495,7 +495,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Как отслеживать прогресс учеников?',
-        a: 'Панель управления класса показывает баллы по каждому ученику, точность, скорость и метрики участия в реальном времени. Скачивай отчеты по классу, диапазону дат или типу игры. Ручное оценивание не требуется.',
+        a: 'Панель учителя показывает точность каждого ученика и слова, которые класс пропустил. В Teacher Pro есть отчёты в PDF и CSV. Ручное оценивание не требуется.',
       },
       {
         q: 'Может ли учитель-заместитель это использовать?',
@@ -503,7 +503,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Нужен Chromebook или специальное оборудование?',
-        a: 'Нет. Работает на любом устройстве с браузером: Chromebook, iPad, ноутбуках или телефонах учеников. Функционирует даже в классах с нестабильным WiFi благодаря кэшированным ресурсам.',
+        a: 'Нет. Работает на любом устройстве с браузером: Chromebook, iPad, ноутбуках или телефонах учеников. Для живой игры нужен интернет.',
       },
     ],
     heroCtaStartGame: '▶ Начать игру для класса',

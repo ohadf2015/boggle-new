@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { TeacherProCompareCheckoutStrip } from '@/components/education/TeacherProCompareCheckoutStrip';
 import { CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Prose, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { CLASSROOM_MODE_COUNT } from '@/lib/education/proFeatures';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,34 +48,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Wordwall?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Wordwall has a free tier (limited to 5 active activities, basic templates) and paid plans starting at £4-9/month for unlimited activities and advanced templates.' },
-  { q: 'How is LexiClash different from Wordwall?', a: 'Wordwall is a templated activity platform — teachers fill in word lists and get pre-built activities (match-up, anagram, balloon pop, quiz). LexiClash is a dedicated word-formation game — students play actual Boggle-style grids, anagrams, and word wheels with real multiplayer mechanics. Wordwall favors variety of templates; LexiClash favors depth of word-game experience.' },
-  { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code. Wordwall activities are typically student-account-free too (just a link), but Wordwall gates leaderboards, time limits, and tracking behind teacher accounts and paid tiers.' },
-  { q: 'Can teachers upload their own word lists?', a: 'Yes on both. LexiClash word lists upload as plain CSV or paste-in. Wordwall has a similar workflow but requires you to pick a template + redo for each new activity type.' },
-  { q: 'Which is better for ESL or language classes?', a: 'LexiClash has built-in dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian — vocabulary games run natively in each language. Wordwall supports any language for activity text but doesn’t have native word-game mechanics tied to language dictionaries.' },
-  { q: 'Does LexiClash have whole-class multiplayer?', a: 'Yes — real-time, up to 50 students per class game. Wordwall’s "Race The Clock" and similar live modes are mostly Wordwall Pro/Plus features.' },
-  { q: 'How long is a typical session?', a: '5-10 minutes for whole-class multiplayer; 2-3 minutes for 1v1 vocabulary duels. Same 5-minute warm-up window Wordwall is used for, but with deeper word-game mechanics.' },
+  { q: 'Is LexiClash a free alternative to Wordwall?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Wordwall’s free Basic plan lets you create up to 3 activities; its paid Standard and Pro plans have no activity limit (wordwall.net/price-plans, checked January 1, 2027).' },
+  { q: 'How is LexiClash different from Wordwall?', a: 'Wordwall is an activity maker: teachers enter their content and turn it into match-ups, quizzes, anagrams, wordsearches, crosswords and more, on screen or as a printed worksheet. LexiClash is a word game: students play Boggle-style grids, anagrams, and word wheels live against each other. Wordwall gives you more kinds of activity; LexiClash is one live game played several ways.' },
+  { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code. Wordwall activities can also be opened on students’ own devices, and when a teacher sets an assignment, each student’s results are recorded.' },
+  { q: 'Can teachers upload their own word lists?', a: 'Yes on both. LexiClash takes a pasted list or a text, CSV or TSV file. On Wordwall you pick a template and enter your content, and you can then switch the same content to another template.' },
+  { q: 'Which is better for ESL or language classes?', a: 'LexiClash has built-in dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian — vocabulary games run natively in each language. Wordwall activities use whatever words you enter, in the language you teach.' },
+  { q: 'Does LexiClash have whole-class multiplayer?', a: 'Yes, in real time, for up to 50 students per class game. They join with a code and see the same leaderboard. Wordwall activities can be played on the board by the class or on each student’s own device.' },
+  { q: 'How long is a typical session?', a: 'As long as you want it to be. Rounds are short, so one or two work as a warm-up, and you can keep adding rounds for a longer review.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Before you pay', '7 days free, card needed', 'Free account with 5 activities'],
-  ['Pricing', 'Teacher Pro $9/mo; students free', 'Pro £4-9/mo, Plus £15/mo'],
-  ['No student signup', '✓ 6-character join code', '✓ link-based'],
-  ['Game type', 'Dedicated word-formation games', 'Templated activities (match/quiz/spin)'],
-  ['Word-game depth (Boggle/Wheel/Anagram)', '✓ Native mechanics', 'Anagram template only'],
-  ['Live whole-class multiplayer', '✓', '✓ Pro tier'],
-  ['1v1 student duels', '✓ Built-in', '✗'],
-  ['6 native-dictionary languages', '✓ EN/HE/SV/JA/ES/RU', 'Activity text any language; no dictionaries'],
+  ['Before you pay', '7 days free, card needed', 'Free Basic plan with up to 3 activities'],
+  ['Pricing', 'Teacher Pro $9/mo; students free', 'Standard and Pro plans, priced by country'],
+  ['No student signup', '✓ 6-character join code', 'Students play on their own devices'],
+  ['Game type', 'Dedicated word-formation games', 'Templates (match, quiz, wordsearch, crossword)'],
+  ['Word games', 'Letter grids, word wheels, anagrams', 'Anagram, Wordsearch, Hangman, Crossword and more'],
+  ['Live whole-class multiplayer', '✓ Up to 50, join by code', 'On the board or on student devices'],
+  ['Printing', 'Reports on Teacher Pro', 'Printable worksheets on paid plans'],
+  ['6 native-dictionary languages', '✓ EN/HE/SV/JA/ES/RU', 'Uses the words you enter'],
   ['Custom curriculum word lists', '✓', '✓'],
-  ['Class analytics', 'Teacher Pro ($9/mo)', 'Limited free; Pro for full'],
-  ['Activity templates variety', '3 word-game modes', '50+ templates (varied formats)'],
-  ['Setup time', 'Under 60 seconds', '2-5 minutes per activity'],
+  ['Class analytics', 'Teacher Pro ($9/mo)', 'Student results recorded for assignments'],
+  ['Variety', `${CLASSROOM_MODE_COUNT} class game modes`, '30+ activity types'],
+  ['To start', 'Pick or paste a list, share the code', 'Pick a template, enter content'],
 ];
 
 const wordwallAlternatives = [
   { name: 'Kahoot', href: '/lexiclash-vs-kahoot', desc: 'Live multiple-choice quiz on the board, students answer from their devices. Best for a fast check of what the class remembers.' },
   { name: 'Quizlet', href: '/lexiclash-vs-quizlet', desc: 'Flashcard sets with study and test modes. Best for memorizing definitions one term at a time.' },
-  { name: 'Blooket', href: '/lexiclash-vs-blooket', desc: 'Your quiz questions played inside arcade-style game modes. Best when you already have a question bank.' },
+  { name: 'Blooket', href: '/lexiclash-vs-blooket', desc: 'Quiz questions, from its library or your own, played inside arcade-style game modes. Best for quick quiz review.' },
   { name: 'Gimkit', href: '/lexiclash-vs-gimkit', desc: 'Quiz questions where right answers earn in-game cash for upgrades. Best for longer review sessions.' },
   { name: 'Wayground (formerly Quizizz)', href: '/lexiclash-vs-wayground', desc: 'Quizzes and lessons played live or at each student\'s own pace. Best for homework-style practice.' },
   { name: 'LexiClash', href: '/education/classroom-game', desc: 'Students find words on a letter grid, live against the class or in 1v1 duels. Best for spelling and vocabulary building.' },
@@ -107,8 +108,8 @@ export default async function Page({ params }: PageProps) {
 
       <LandingHero
         eyebrow="LexiClash vs Wordwall"
-        title="Wordwall's template library is huge. LexiClash goes deeper on word games."
-        lead="Wordwall is the swiss-army knife of classroom activities — 50+ templates, fill-in-the-blanks, balloon pops, quiz games, the works."
+        title="Wordwall's template library is huge. LexiClash is one live word game."
+        lead="Wordwall makes more than 30 kinds of classroom activity, from match-ups and quizzes to crosswords and wordsearches."
         actions={
           <>
             <LandingButton href={`/${locale}/education/classroom-game`}>Try LexiClash Free</LandingButton>
@@ -121,10 +122,10 @@ export default async function Page({ params }: PageProps) {
         artTone="cyan"
         more={
           <p>
-            Great breadth. But for vocabulary teachers who specifically want word-formation gameplay (find words on a grid,
-            build anagrams, spin word wheels), Wordwall&apos;s anagram template is shallow compared to a purpose-built
-            word-game platform. LexiClash trades template variety for depth in the one category teachers reach for most: word
-            games. No student signup, no limit on activities, six languages with native dictionaries.
+            That includes word activities such as Anagram, Hangman and Spell the word. LexiClash does one thing: live
+            word-formation games, where students find words on a grid, build anagrams and work a word wheel against each
+            other. There is no student signup, no limit on word lists, and it has native dictionaries in six
+            languages.
           </p>
         }
       >
@@ -139,26 +140,25 @@ export default async function Page({ params }: PageProps) {
         <CompareTable
           columns={['Feature', 'LexiClash', 'Wordwall']}
           rows={compareRows.map((row) => [...row])}
-          caption="Wordwall pricing as of 2026: free tier limited to 5 active activities; Wordwall Pro £4-9/month, Plus £15/month per teacher."
+          caption="Wordwall plan details from wordwall.net, checked January 1, 2027. Prices are shown in your local currency on its pricing page."
         />
       </Section>
 
       <Section title="Is Wordwall free? What the free account covers">
         <Prose paper>
           <p>
-            Wordwall has a free teacher account. It keeps 5 active activities at a time, with the basic templates.
-            Leaderboards, time limits and student tracking sit behind teacher accounts and paid tiers. Wordwall Pro
-            costs £4-9 a month and Plus costs £15 a month per teacher. Check Wordwall&apos;s own pricing page for
-            today&apos;s prices.
+            Wordwall has a free plan called Basic. It lets you create up to 3 activities. The paid plans are Standard
+            and Pro: both remove the activity limit and add printable worksheets, and Pro has the most templates. Prices
+            depend on your country, so check Wordwall&apos;s own pricing page for today&apos;s numbers.
           </p>
           <p>
             LexiClash has no free teacher account. Teachers get 7 days free with a card, then Teacher Pro is $9 a month, with no
             cap on word lists, plus class analytics and printable reports. Students always play free.
           </p>
           <p>
-            If you mostly use Wordwall&apos;s anagram or word-search style activities and keep hitting the 5-activity
-            cap, LexiClash covers that for $9 a month. If you need quizzes, balloon pops or image matching, Wordwall&apos;s
-            paid plan is the better fit.
+            If you mostly use Wordwall&apos;s word activities and want students playing live against each other,
+            LexiClash covers that for $9 a month. If you need quizzes, match-ups, crosswords or printed worksheets,
+            a paid Wordwall plan is the better fit.
           </p>
         </Prose>
       </Section>
@@ -167,12 +167,12 @@ export default async function Page({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { title: 'Word-formation depth', desc: 'Wordwall\'s anagram template scrambles letters; that\'s it. LexiClash has Boggle-style grids, multi-letter word wheels with center-letter rules, and proper anagram puzzles — actual word-game mechanics.' },
-            { title: 'Real-time multiplayer', desc: 'Wordwall\'s live multiplayer modes are mostly Pro features. LexiClash class games are live by default and support up to 50 students.' },
-            { title: '6 native-dictionary languages', desc: 'For ESL, Hebrew immersion, Spanish bilingual — LexiClash has full dictionaries in EN/HE/SV/JA/ES/RU. Wordwall is text-only multilingual, no language-game depth.' },
-            { title: '1v1 vocabulary duels', desc: 'Pair students for head-to-head 2-3 minute word battles. Wordwall doesn\'t have a paired-student game format.' },
-            { title: 'No 5-activity limit', desc: 'Wordwall\'s free tier caps you at 5 active activities. LexiClash has no activity cap — make as many word lists as you want.' },
-            { title: 'Faster setup for word games', desc: 'Wordwall: pick template, paste words, configure. LexiClash: pick a list, share the code. Under 60 seconds vs 2-5 minutes per activity.' },
+            { title: 'Open-ended word building', desc: 'LexiClash gives students a letter grid or a word wheel, and they find every word they can. The dictionary checks each one, so there is no answer key to write.' },
+            { title: 'Real-time multiplayer', desc: 'LexiClash class games are live by default. Up to 50 students join with a code and race on the same board.' },
+            { title: '6 native-dictionary languages', desc: 'For ESL, Hebrew immersion, Spanish bilingual — LexiClash has full dictionaries in EN/HE/SV/JA/ES/RU.' },
+            { title: '1v1 vocabulary duels', desc: 'Pair students for short head-to-head word battles.' },
+            { title: 'No limit on word lists', desc: 'Wordwall\'s free plan stops at 3 activities. LexiClash has no free teacher plan, but there is no cap: make as many word lists as you want.' },
+            { title: 'One list, many games', desc: 'Pick a list and share the code. The same words work across the class game modes, so you can change the game without changing the list.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
       </Section>
@@ -180,18 +180,17 @@ export default async function Page({ params }: PageProps) {
       <Section title="When Wordwall still wins">
         <Prose paper>
           <p>
-            Wordwall&apos;s breadth is unmatched. If you need quiz games, fill-in-the-blanks, image-matching, balloon
-            pops, sorting activities, or any of 40+ non-word-game templates, Wordwall is the right tool. LexiClash
-            is purpose-built for word-formation games specifically — if that&apos;s your need, the depth wins; if you
-            need a Swiss-army knife of activity formats, Wordwall is the better pick. Many teachers use both: Wordwall
-            for varied activity formats, LexiClash for vocabulary and word-game review.
+            Wordwall covers far more kinds of activity. If you need quizzes, match-ups, crosswords, sorting, or a
+            printed worksheet, or want to start from its large library of ready-made activities, Wordwall is the right
+            tool. LexiClash only does live word games. The two also work side by side: Wordwall for varied activity
+            formats, LexiClash for vocabulary and word-game review.
           </p>
         </Prose>
       </Section>
 
       <Section
         title="Other Wordwall alternatives, by what you need"
-        intro="Most Wordwall alternatives are quiz platforms: you bring the questions and the tool turns them into an activity, the way Wordwall does with its templates. LexiClash is the odd one out, since students make the words themselves instead of answering questions. Pick by what you want the lesson to do."
+        intro="The first five tools below are built around questions, flashcards or lessons. LexiClash is the odd one out, since students make the words themselves. Pick by what you want the lesson to do."
       >
         <TileGrid
           columns={2}
@@ -217,7 +216,7 @@ export default async function Page({ params }: PageProps) {
       <CtaBand
         tone="pink"
         title="Try it before next class"
-        body="5-minute slot, vocabulary list ready, code on the projector. If word-game depth matters more than template variety for your classroom, LexiClash is built for that. No student signup, and students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime."
+        body="5-minute slot, vocabulary list ready, code on the projector. If you want the class building words together, LexiClash is made for that. No student signup, and students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime."
         actions={<LandingButton href={`/${locale}/education/classroom-game`}>Try a Classroom Game</LandingButton>}
         art={LANDING_ART.trophy('')}
       />

@@ -187,7 +187,7 @@ export default async function DailyWordWheelPage({ params }: PageProps) {
       applicationCategory: 'GameApplication',
       operatingSystem: 'Any',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      featureList: ['New puzzle every day at midnight UTC', 'Global daily leaderboard', 'No download or signup required', '5 language support', 'Mobile-friendly browser game'],
+      featureList: ['New puzzle every day at midnight UTC', 'Global daily leaderboard', 'No download or signup required', '6 language support', 'Mobile-friendly browser game'],
       browserRequirements: 'Requires a modern web browser',
       inLanguage: LOCALES,
     },

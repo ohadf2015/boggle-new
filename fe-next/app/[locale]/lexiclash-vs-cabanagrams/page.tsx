@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'LexiClash vs Cabanagrams — Which Word Game Wins? | LexiClash',
-    description: 'LexiClash vs Cabanagrams compared: 30+ game modes, mobile + web, competitive ladder vs single Bananagrams mode, no signup. Free comparison for multiplayer word gamers.',
+    description: 'LexiClash vs Cabanagrams compared: one shared letter grid or your own tile crossword, languages, player limits and price. Both are free, with no signup.',
     keywords: 'lexiclash vs cabanagrams, cabanagrams alternative, multiplayer word game, bananagrams online, word games like cabanagrams, free multiplayer word game, best word game 2026, cabanagrams vs lexiclash',
     openGraph: {
       title: 'LexiClash vs Cabanagrams — Which Word Game Wins in 2026?',
-      description: 'Bananagrams meets 30 game modes. Compare features, gameplay, and why competitive word gamers choose LexiClash.',
+      description: 'A shared letter grid or your own tile crossword? Compare gameplay, languages, player limits and price.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Cabanagrams — Which Is Better?',
-      description: 'Bananagrams online with 30+ modes, mobile, ranked play. Full comparison inside.',
+      description: 'A shared letter grid or your own tile crossword? Full comparison inside.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -51,27 +51,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'How is LexiClash different from Cabanagrams?',
-    a: 'Cabanagrams is a Bananagrams-style word game: you race to build a personal grid of connected tiles. LexiClash is grid-based letter finding: you race to find words by connecting adjacent letters on a shared board. Same "no setup, no scoring, just build words fast" vibe, completely different mechanics. Cabanagrams is beautifully laser-focused on one mode; LexiClash offers 30+ modes and progression systems.',
+    a: 'Cabanagrams, now called Cabana Cross, is a tile game in the style of Bananagrams: you race to build a personal grid of connected tiles. LexiClash is grid-based letter finding: you race to find words by connecting adjacent letters on a shared board. Both are quick and need no setup, but the puzzle is different. Cabanagrams keeps to one idea and does it well. LexiClash adds other modes, such as daily puzzles and an adventure.',
   },
   {
     q: 'Does LexiClash work on mobile?',
-    a: 'Yes, web + Android. Cabanagrams is web-only — no native iOS or Android apps. Both work in your browser. LexiClash is also available as an Android app if you prefer downloading.',
+    a: 'Yes. Both run in your phone browser with nothing to install. LexiClash also has an Android app if you prefer one.',
   },
   {
     q: 'Can you play solo in both games?',
-    a: 'Cabanagrams: Solo play exists (vs AI at 3 difficulty levels). LexiClash: Extensive solo content — adventure mode with 100+ levels, five brain-training drills, daily challenges, and solo classic games. If you want a game that\'s great solo AND with friends, LexiClash wins. If you just want quick Bananagrams sessions, Cabanagrams is simpler.',
+    a: 'Yes. Cabanagrams has a Solo challenge against the clock, a daily puzzle, and games against 1 to 3 bots at three difficulty levels. LexiClash has an adventure mode with 70 levels, four brain-training drills, daily challenges and solo classic games. For a quick tile race alone, Cabanagrams is the simpler choice. For more kinds of solo play, try LexiClash.',
   },
   {
     q: 'What about languages and accessibility?',
-    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), with reduced-motion, high-contrast and larger-text settings. Cabanagrams: 11 languages supported, including many European and Asian languages. Cabanagrams has broader language reach; LexiClash uniquely supports Hebrew RTL and combines language with 30+ game modes.',
+    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), with reduced-motion, high-contrast and larger-text settings. Cabanagrams: 11 European languages, including French, German, Polish and Ukrainian. Both cover English, Spanish and Swedish. Only LexiClash of the two has Hebrew, Japanese and Russian.',
   },
   {
     q: 'How is progression different?',
-    a: 'Cabanagrams: No progression system — each session is independent. Great for casual play. LexiClash: Ranked ladder, daily challenges with leaderboards, adventure campaign with unlocks, brain-drill levels. If you like casual drop-in play, Cabanagrams wins. If you want long-term goals, LexiClash offers it.',
+    a: 'Cabanagrams has leaderboards and achievements, and a free account keeps your stats and best times. LexiClash has a ranked ladder, daily leaderboards, achievements and an adventure campaign with tile skins to unlock. Both let you drop in for one game and leave.',
   },
   {
     q: 'What about the business model?',
-    a: 'Cabanagrams: Free, donationware (Buy Me a Coffee). Sustains the game via voluntary donations. LexiClash: Free, supported by ads (optional, can be skipped). Both are truly free to play. Cabanagrams is donation-based (great for minimal interruptions); LexiClash offers sustainable freemium with ads and a thriving competitive community.',
+    a: 'Cabanagrams is free, and its maker lists it as having no ads. There is a Buy Me a Coffee link if you want to chip in. LexiClash is free with ads on menus, articles and results screens and between games. They never interrupt a multiplayer round, and you can also choose to watch a video for a reward.',
   },
 ];
 
@@ -99,7 +99,7 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
       <LandingHero
         eyebrow="LexiClash vs Cabanagrams"
         title="LexiClash vs Cabanagrams — Which Word Game Wins?"
-        lead="Both are free, no-signup word games built on the foundation of Bananagrams — build words fast, race other players, no complicated scoring."
+        lead="Both are free word games you can play without signing up. Find or build words fast, and race other players."
         actions={
           <>
             <LandingButton href={`/${locale}/multiplayer`}>Try LexiClash Free</LandingButton>
@@ -110,30 +110,30 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
         artTone="yellow"
         more={
           <p>
-            But they diverge from there. Cabanagrams nails the purist Bananagrams experience in your browser with 11 languages. LexiClash swaps the personal-grid mechanic for shared-board word finding and wraps it in 30+ game modes, progression systems, and mobile apps. Here&apos;s the breakdown.
+            But they diverge from there. Cabanagrams, which now goes by the name Cabana Cross, is a tile race where you build your own crossword, in 11 languages. In LexiClash everyone searches one shared board, and there are daily puzzles and an adventure besides. We make LexiClash. What we say about Cabanagrams comes from its own site, checked January 1, 2027.
           </p>
         }
       >
         <LinkPills items={[{ href: `/${locale}/brain`, label: 'Brain Drills' }]} />
       </LandingHero>
 
-      <Section title="The Honest Comparison">
+      <Section title="Side by Side">
         <CompareTable
           columns={['Feature', 'LexiClash', 'Cabanagrams']}
           rows={[
             ['Game mechanic', 'Shared grid, connect letters', 'Personal grid, build words'],
-            ['Game modes', '30+', '1 main mode (Bananagrams-style)'],
-            ['Solo vs AI', 'Yes, extensive solo + adventure', 'Yes, 3 difficulty tiers'],
-            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, up to 4 players'],
-            ['Languages', '5 (EN, HE, SV, JA, ES)', '11 (broad multilingual support)'],
+            ['Game modes', 'Multiplayer, daily puzzles, adventure, Blast, drills', 'Solo challenge, vs bots, multiplayer, daily puzzle'],
+            ['Solo vs AI', 'Yes, plus a 70-level adventure', 'Yes, 1 to 3 bots, 3 difficulty levels'],
+            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, up to 8 players'],
+            ['Languages', '6 (EN, HE, SV, JA, ES, RU)', '11 (European languages)'],
             ['RTL support', 'Yes (Hebrew)', 'No'],
-            ['Platforms', 'Web + Android app', 'Web-only'],
+            ['Platforms', 'Web + Android app', 'Web'],
             ['No download needed', 'Yes (browser only)', 'Yes (browser only)'],
-            ['Free to play', 'Completely', 'Completely'],
-            ['Monetization', 'Ad-supported (optional)', 'Donationware (Buy Me a Coffee)'],
-            ['Progression system', 'Ranked ladder, achievements', 'None (session-based)'],
-            ['Daily challenges', 'Yes, with leaderboards', 'Word of the day (varies)'],
-            ['Adventure/Story', 'Yes (100+ levels, boss fights)', 'No'],
+            ['Free to play', 'Yes', 'Yes'],
+            ['Paid for by', 'Ads, not during a multiplayer round', 'Donations (Buy Me a Coffee)'],
+            ['Progression system', 'Ranked ladder, achievements', 'Leaderboards, achievements'],
+            ['Daily challenges', 'Yes, with leaderboards', 'Yes, a daily puzzle'],
+            ['Adventure/Story', 'Yes (70 levels, boss fights)', 'Not listed'],
             ['Accessibility', 'Reduced motion, high contrast, larger text', 'Not checked'],
           ]}
         />
@@ -143,12 +143,12 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
         <TileGrid
           variant="paper"
           items={[
-            { title: 'Adventure Campaign', body: '100+ levels, story progression, boss battles, loot upgrades. A full narrative experience that turns word games into exploration.' },
-            { title: 'Brain Training Drills', body: '5 dedicated modes (Memory Hunt, Combo Master, etc.) designed around cognitive improvement, not just competition.' },
-            { title: '30+ Game Modes', body: 'Connections, Wordle-style daily, Blast action mode, party games, ranked competitive, and more. Same skill set, wildly different feels.' },
-            { title: 'Native Android App', body: 'Play from your home screen. Cabanagrams is web-only; LexiClash has a proper Android app with offline access and shortcuts.' },
-            { title: 'Ranked Competitive Play', body: 'ELO ladder, ranked seasons, leaderboards. Cabanagrams is casual drop-in; LexiClash has infrastructure for serious players.' },
-            { title: 'Cross-Locale Progression', body: '6 languages (EN, HE, SV, JA, ES) with full progression sync. Hebrew speakers get a full RTL experience.' },
+            { title: 'Adventure Campaign', body: '70 levels in 10 worlds. Every word you spell is a hit, and each world ends in a boss battle.' },
+            { title: 'Brain Training Drills', body: 'Four short drills, such as Memory Hunt and Combo Master, for when you want to practice one skill alone.' },
+            { title: 'More Ways to Play', body: 'Connections, a Wordle-style daily, Blast, party games and ranked matches. All of them are about words, and each plays differently.' },
+            { title: 'Native Android App', body: 'Play from your home screen if you like apps. Cabanagrams runs in the browser, and so does LexiClash on any other device.' },
+            { title: 'Ranked Competitive Play', body: 'Ranked matches with an ELO-style rating, a monthly season and an all-time leaderboard.' },
+            { title: 'Hebrew, Japanese and Russian', body: 'Three languages that are not on the Cabanagrams list. Hebrew is laid out right to left across the whole game.' },
           ]}
         />
       </Section>
@@ -160,12 +160,12 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
             {
               tone: 'cyan',
               title: 'Cabanagrams (Personal Grid)',
-              body: "You each get your own grid of random tiles. Your job: rearrange them into a connected, valid word grid as fast as possible. Think Bananagrams — competitive scrabble where setup and strategy matter. You win by finishing first. It's clever, tactile, and multiplayer-focused but simple in scope.",
+              body: "You each get your own grid of random tiles. Your job: rearrange them into a connected, valid word grid as fast as possible. Use every tile and everyone draws one more. Stuck on a letter? Swap it for three new ones. The first good grid wins once the pool has nearly run out.",
             },
             {
               tone: 'pink',
               title: 'LexiClash (Shared Grid)',
-              body: "Everyone sees the same grid of random letters (like Boggle). Your job: find as many words as possible by connecting adjacent letters. Unlimited words per round. It's scanning + pattern recognition + speed. Less chess-like than Cabanagrams, more arcade-like. The same energy (real-time, competitive, frantic) but completely different puzzle-solving path.",
+              body: "Everyone sees the same grid of random letters (like Boggle). Your job: find as many words as possible by connecting adjacent letters. There is no limit on words per round, so it rewards quick scanning and spotting patterns. You never rearrange anything.",
             },
           ]}
         />
@@ -177,10 +177,10 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
             <h3 className="font-neo-display text-xl font-bold text-neo-cyan">Choose Cabanagrams If You Want:</h3>
             <CheckList
               items={[
-                'Pure Bananagrams experience in your browser',
-                'Minimal, focused gameplay (one great mode)',
+                'A Bananagrams-style tile race in your browser',
+                'One focused idea, done well',
                 '11 language options for global play',
-                'No ads, fully supported by donations',
+                'No ads, paid for by donations',
                 'Quick, casual sessions with friends',
               ]}
             />
@@ -189,12 +189,12 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
             <h3 className="font-neo-display text-xl font-bold text-neo-lime">Choose LexiClash If You Want:</h3>
             <CheckList
               items={[
-                '30+ game modes (variety + replayability)',
+                'Several kinds of word game in one place',
                 'Adventure campaign + brain training',
-                'Native Android app (no browser required)',
+                'An Android app as well as the browser',
                 'Ranked competitive play with progression',
-                'Hebrew, Swedish, Japanese support',
-                'Everything for free with optional ads',
+                'Hebrew, Japanese or Russian',
+                'Rooms of up to 50 players',
               ]}
             />
           </div>
@@ -210,7 +210,7 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
           variant="paper"
           items={[
             { href: `/${locale}/lexiclash-vs-wordle`, title: 'LexiClash vs Wordle', body: 'Unlimited vs 1 puzzle/day' },
-            { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'No interruptions, no bots' },
+            { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'Live rounds, no pay-to-win' },
             { href: `/${locale}/best-online-word-games`, title: 'Best Word Games 2026', body: 'Complete comparison guide' },
           ]}
         />
@@ -222,13 +222,13 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
         body={
           <div className="flex flex-col gap-3">
             <p>
-              Cabanagrams is a fantastic game. It nails the Bananagrams experience and has incredible language breadth. If you love that personal-grid-building puzzle and want it with real players online, that&apos;s exactly what you get. The donation model is honest and friction-free.
+              If you love building your own grid out of tiles, pick Cabanagrams. It is free, it runs in the browser, and it covers 11 languages.
             </p>
             <p>
-              LexiClash is for people who want more: the same multiplayer adrenaline, but also adventure campaigns, brain training, 30+ modes, mobile apps, ranked play, and progression systems. It&apos;s bigger, deeper, and built for players who want to invest hours, not just sessions.
+              If you would rather hunt for words on one shared board, with a bigger group, pick LexiClash. You also get daily puzzles, an adventure, brain drills and ranked matches for the days you play alone.
             </p>
             <p>
-              Both are free. Both are real multiplayer. You honestly can&apos;t go wrong. But if you&apos;re scrolling this page, you probably want to see what LexiClash has to offer. Here&apos;s your shot.
+              Both are free and need no account, so you can try a round of each and see which one you go back to.
             </p>
           </div>
         }

@@ -16,7 +16,7 @@ const SLUG = 'boggle-vs-wordle';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'Boggle vs Wordle in 2026: I Played Both Daily — Here\'s My Verdict',
+  en: 'Boggle vs Wordle in 2026: Which Word Game Suits You?',
   he: 'באגל מול וורדל 2026 - השוואה כנה: איזה משחק מילים יותר טוב?',
   sv: 'Boggle vs Wordle 2026 - Ärlig Jämförelse: Vilket Ordspel Är Bäst?',
   ja: 'Boggle vs Wordle 2026 - 正直比較：どちらのワードゲームが優れている？',
@@ -24,7 +24,7 @@ const metaTitles: Record<string, string> = {
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Boggle vs Wordle in 2026 — I played both daily. Gameplay, difficulty, addictiveness, daily-ritual value compared. Which deserves your 5 minutes? Verdict inside.',
+  en: 'Boggle vs Wordle in 2026: how each one plays, how hard it is and how well it fits into a daily routine, and which one deserves your five minutes.',
   he: 'באגל מול וורדל — איזה משחק מילים יותר טוב? השוואה כנה של גיימפליי, קושי, ממכרות וערך. גלו מי באמת שווה את הזמן שלכם ב-2026.',
   sv: 'Boggle vs Wordle — vilket ordspel är bäst? En ärlig jämförelse av gameplay, svårighetsgrad, beroendeframkallande och värde. Ta reda på vilket som förtjänar din dagliga tid 2026.',
   ja: 'Boggle vs Wordle — どちらのワードゲームが優れている？ゲームプレイ、難易度、中毒性、価値を正直に比較。2026年にどちらが毎日の時間に値するか。',

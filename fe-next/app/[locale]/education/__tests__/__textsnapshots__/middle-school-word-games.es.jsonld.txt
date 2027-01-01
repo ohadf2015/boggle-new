@@ -111,7 +111,7 @@
       "name": "¿El juego competitivo desmoraliza a los lectores débiles?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Depende de cómo lo enmarques. LexiClash te deja ocultar rankings, agrupar estudiantes por nivel, o enfocarse en mejora personal. Los juegos también se mueven rápido, así que una puntuación baja se siente menos vergüenza que un examen fallido."
+        "text": "Depende de cómo lo enmarques. Puedes dar a cada estudiante su nivel en la práctica individual y hablar de las palabras, no del ranking. Los juegos también se mueven rápido, así que una puntuación baja se siente menos vergüenza que un examen fallido."
       }
     },
     {
@@ -135,7 +135,7 @@
       "name": "¿Mi escuela lo bloqueará?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LexiClash es educativo y generalmente está en lista blanca. Si encuentras un bloqueo, contacta a TI—podemos ayudar a hacer el caso."
+        "text": "Depende del filtro del centro, así que abre lexiclash.live en un dispositivo del aula antes de la clase. Si está bloqueado, pide a TI que permita el sitio."
       }
     },
     {

@@ -49,7 +49,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
               'Tiempo real, no por turnos',
               '2–50 jugadores en una sala',
               `Diccionario ES ${ES_DICT_FLOOR}+ palabras`,
-              '8 modos, 6 idiomas, 0€',
+              'Varios modos, 6 idiomas, 0€',
               'Móvil y PC, sin app',
               'Ronda por defecto: 60 segundos',
             ]}
@@ -62,7 +62,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
         intro={
           <>
             Una partida clásica de LexiClash, no un tablero de Scrabble 15×15. Palabras comprobadas en nuestro
-            diccionario español. Puntos = reglas clásicas de longitud (las mismas que en{' '}
+            diccionario español. Puntos según la longitud, sin contar el combo (como en{' '}
             <Link href={`/${locale}/rules`} className="font-bold text-neo-cyan underline">
               las reglas
             </Link>
@@ -138,32 +138,30 @@ export function SerpGapSections({ locale }: { locale: string }) {
           <h2>Dificultad</h2>
           <p>
             Contra humanos no hay niveles: el tablero es el mismo. Si practicas solo, hay bots fácil / medio /
-            difícil en <Link href={`/${locale}/quick-play`}>modo individual</Link>. No es una IA de Scrabble 15×15
-            (Minijuegos, Locura de Letras): busca en la misma rejilla que tú, a distinta velocidad.
+            difícil en <Link href={`/${locale}/quick-play`}>modo individual</Link>. Buscan en la misma rejilla que tú,
+            a distinta velocidad.
           </p>
         </div>
         <div className="space-y-2 pt-4">
           <h2>Fin de la partida</h2>
           <p>
             Se acaba el reloj (60 s por defecto en Clásico) y el marcador se congela. No se vacía una bolsa ni se restan las
-            fichas del atril. Empate: mismo tablero, misma ronda — gana quien encontró más. Luego creas otra sala o
+            fichas del atril. Gana quien suma más puntos. Luego creas otra sala o
             cambias de modo.
           </p>
         </div>
         <div className="space-y-2 pt-4">
           <h2>Gameplays: la partida es en vivo</h2>
           <p>
-            Minijuegos tiene un apartado de gameplays para su Scrabble contra la computadora. Aquí no hay vídeo
-            embebido ni grabación que mirar. La partida multijugador es la sala: abres{' '}
+            Aquí no hay vídeo ni grabación que mirar. La partida multijugador es la sala: abres{' '}
             <Link href={`/${locale}/multiplayer`}>Crear sala</Link>, pegas el enlace y ves el marcador de tus amigos
-            en la misma cuadrícula. No es un gameplay de un extraño contra una IA.
+            en la misma cuadrícula.
           </p>
         </div>
         <div className="space-y-2 pt-4">
           <h2>Diccionario medido (dato propio)</h2>
           <p>
-            Minijuegos, JuegoSpot y Locura de Letras no publican el tamaño real de su léxico. El nuestro se mide
-            igual que el validador en vivo:{' '}
+            El tamaño de nuestro diccionario se mide igual que el validador en vivo:{' '}
             <Link href={`/${locale}/words`}>más de {ES_DICT_FLOOR} palabras en español</Link>, Set deduplicado, no
             un <code>wc -l</code> del archivo fuente. Suelo redondeado: el Set crece cuando se aprueban palabras de
             la comunidad.
@@ -197,8 +195,8 @@ export function SerpGapSections({ locale }: { locale: string }) {
               </summary>
               <div className="flex flex-col gap-3 px-4 pb-4">
             <p className="leading-relaxed">
-              Locura de Letras publica la bolsa del Scrabble de tablero. Esta es la edición castellana de 100 fichas
-              (fuera de Norteamérica): la A sale 12 veces y vale 1; la Z sale una vez y vale 10; hay 2 comodines. No
+              Esta es la bolsa del Scrabble de tablero en la edición castellana de 100 fichas (fuera de
+              Norteamérica): la A sale 12 veces y vale 1; la Z sale una vez y vale 10; hay 2 comodines. No
               es la bolsa de LexiClash: en las salas no se reparten fichas. Sirve para comparar, no para jugar nuestra
               ronda.
             </p>
@@ -216,7 +214,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
 
       <Section
         title="Casillas de bonificación"
-        intro="En el tablero 15×15 de Locura de Letras y de Minijuegos la puntuación no es solo la ficha: hay casillas que doblan o triplican. Por eso su sección de puntuación habla de colocación, no de longitud."
+        intro="En el tablero 15×15 del Scrabble la puntuación no es solo la ficha: hay casillas que doblan o triplican, así que importa dónde colocas la palabra."
       >
         <TileGrid columns={4} items={BONUS_SQUARES.map((sq) => ({ title: `${sq.name} (${sq.mark})`, body: sq.effect }))} />
         <Prose>
@@ -238,17 +236,13 @@ export function SerpGapSections({ locale }: { locale: string }) {
             Para profesores: una clase entera en una sala
           </h2>
           <p>
-            Locura de Letras y Minijuegos enfrentan a un alumno contra el ordenador. El Internet Scrabble Club es
-            multijugador, pero pide cuenta y un cliente. Ninguno sienta a una clase.
-          </p>
-          <p>
-            En LexiClash el profesor pulsa Crear sala y proyecta el enlace o el QR. Hasta 50 estudiantes entran en la
+            En LexiClash pulsas Crear sala y proyectas el enlace o el QR. Hasta 50 estudiantes entran en la
             misma cuadrícula, en español (ñ incluida), sin email de alumno y sin app — vale en el navegador del
             Chromebook o del móvil. La ronda dura 60 segundos, así que cabe entre dos explicaciones.
           </p>
           <p>
-            El Internet Scrabble Club publica un contador de jugadores conectados a su lobby. Una sala de LexiClash es
-            privada: la prueba es el marcador en vivo de quien abrió tu enlace, no un número de un club ajeno.
+            Las clases con tus propias listas de palabras, tareas e informes van en Teacher Pro. Se empieza con una
+            prueba de 7 días con tarjeta y luego cuesta 9 $ al mes. Los alumnos entran gratis y sin cuenta.
           </p>
         </div>
         <LinkPills

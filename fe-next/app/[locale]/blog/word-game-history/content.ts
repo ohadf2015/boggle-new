@@ -198,7 +198,7 @@ Butts waited years for somebody to manufacture his game. Wardle went from 90 pla
     title: 'Från Antika Brickor till Digitala Rutnät: Ordspelens Vilda Historia',
     subtitle: 'Gåtor på lertavlor, korsordsfeber, en låda med bokstavstärningar och ett ord med fem bokstäver om dagen.',
     category: 'Historia',
-    readTime: '11 min läsning',
+    readTime: '5 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Jag bygger LexiClash, ett ordspel för flera spelare, och tycker om att veta var sådana spel kommer ifrån.',
     sections: [
@@ -289,7 +289,7 @@ Gissa ordet-spel hade funnits i årtionden. Det nya var att alla fick samma ord 
     title: '古代のタイルからデジタルグリッドへ：ワードゲームの驚くべき歴史',
     subtitle: '粘土板のなぞなぞ、クロスワードの大流行、文字ダイスのトレイ、そして1日1つの5文字の単語。',
     category: '歴史',
-    readTime: '読了時間：11分',
+    readTime: '読了時間：7分',
     authorName: 'Ohad Fisher',
     authorBio: 'マルチプレイのワードゲーム「LexiClash」を作っています。こうしたゲームがどこから来たのかを知るのが好きです。',
     sections: [
@@ -377,7 +377,7 @@ LexiClashが受け継いでいるのも、この仕組みです。全員が同�
     practice: '練習',
   },
   es: {
-    title: 'De Azulejos Antiguos a Cuadrículas Digitales: La Alocada Historia de los Juegos de Palabras',
+    title: 'De Fichas Antiguas a Cuadrículas Digitales: La Alocada Historia de los Juegos de Palabras',
     subtitle: 'Acertijos en tablillas de arcilla, fiebre de crucigramas, una bandeja de dados con letras y una palabra de cinco letras al día.',
     category: 'Historia',
     readTime: '6 min de lectura',

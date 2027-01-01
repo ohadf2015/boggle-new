@@ -115,7 +115,7 @@
       "name": "¿Sigo progreso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Panel en tiempo real: puntuaciones, precisión, velocidad. Descargas reportes. Sin calificar manual."
+        "text": "El panel del docente muestra la precisión de cada estudiante y las palabras que falló la clase. Teacher Pro incluye informes en PDF y CSV. No hay que calificar a mano."
       }
     },
     {
@@ -131,7 +131,7 @@
       "name": "¿Chromebook o hardware?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Cualquier dispositivo. Funciona hasta con WiFi deficiente."
+        "text": "No. Cualquier dispositivo. Las partidas en vivo necesitan conexión a internet."
       }
     }
   ]

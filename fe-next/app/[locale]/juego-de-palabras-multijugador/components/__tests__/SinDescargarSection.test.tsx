@@ -31,16 +31,16 @@ describe('SinDescargarSection — GR #3729 heading gaps', () => {
 
   it('publishes the measured dictionary floor and a no-install row, not a store size', () => {
     render(<SinDescargarSection locale="es" />);
-    const table = screen.getByRole('table', { name: /sin instalar nada, y publica el suelo del diccionario/i });
+    const table = screen.getByRole('table', { name: /cifra redondeada a la baja de las palabras en español/i });
     expect(within(table).getByRole('cell', { name: 'Nada que instalar' })).toBeInTheDocument();
     expect(within(table).getByRole('cell', { name: `${ES_DICT_FLOOR}+` })).toBeInTheDocument();
     expect(screen.queryByText(/158/)).not.toBeInTheDocument();
   });
 
-  it('maps Apalabrados modes without inventing a Color clone', () => {
+  it('maps only the Apalabrados modes its store page lists', () => {
     render(<SinDescargarSection locale="es" />);
-    expect(screen.getByRole('rowheader', { name: 'Color / Casual' })).toBeInTheDocument();
-    expect(screen.getByText(/No los clonamos/)).toBeInTheDocument();
+    expect(screen.getByRole('rowheader', { name: 'Modo clásico' })).toBeInTheDocument();
+    expect(screen.queryByText(/Color \/ Casual/)).not.toBeInTheDocument();
   });
 
   it('links the computer FAQ to the Spanish multiplayer room', () => {

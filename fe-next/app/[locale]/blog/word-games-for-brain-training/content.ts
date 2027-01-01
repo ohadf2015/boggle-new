@@ -134,8 +134,8 @@ Play your word games. Challenge yourself. Just don't believe anyone who sells th
     heading: 'האם משחקי מילים הם אימון טוב למוח? מה המחקרים מצאו',
     subtitle: 'מה המחקרים הגדולים על אימון מוחי וחידות מילים מצאו, ואיפה הם נעצרים. ספוילר: זה יותר מורכב ממה שהכותרות מבטיחות.',
     category: 'בריאות המוח',
-    readTime: '12 דק׳ קריאה',
-    authorName: 'חנון המילים',
+    readTime: '6 דק׳ קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
@@ -257,7 +257,7 @@ ACTIVE הוא [ניסוי אקראי עם 2,832 מתנדבים](https://doi.org/
     heading: 'Är ordspel bra hjärnträning? Det här fann studierna',
     subtitle: 'Vad de stora studierna om hjärnträning och ordpussel fann, och var de tar slut. Spoiler: det är mer nyanserat än klickbetesrubrikerna.',
     category: 'Hjärnhälsa',
-    readTime: '12 min läsning',
+    readTime: '8 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [

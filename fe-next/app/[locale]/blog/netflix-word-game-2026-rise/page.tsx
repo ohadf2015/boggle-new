@@ -16,18 +16,18 @@ const SLUG = 'netflix-word-game-2026-rise';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'Netflix Just Dropped a Word Game — 2026 Is the Year Word Games Took Over',
-  he: 'נטפליקס שחררה משחק מילים — 2026 היא השנה של משחקי המילים',
-  sv: 'Netflix släppte ett ordspel — 2026 är ordspelens år',
-  ja: 'Netflixがワードゲームを投入 — 2026年はワードゲームの年',
+  en: 'Netflix Added a Word Game in 2026: Why I Think It Did',
+  he: 'נטפליקס הוסיפה משחק מילים ב-2026: למה, לדעתי',
+  sv: 'Netflix fick ett ordspel 2026: så tror jag att de tänkte',
+  ja: 'Netflixが2026年にワードゲームを追加。その理由を考える',
   es: 'Juego de Palabras Netflix 2026 — Qué Es y Dónde Jugar Gratis',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Netflix added a daily word game and it is not a coincidence. Why every streaming service, brain-training app and TikTok feed is suddenly powered by 4x4 letter grids in 2026.',
-  he: 'נטפליקס הוסיפה משחק מילים יומי וזה לא צירוף מקרים. למה כל שירות סטרימינג, אפליקציית אימון מוחי ופיד טיק־טוק פתאום בנויים סביב לוחות אותיות ב־2026.',
-  sv: 'Netflix lade till ett dagligt ordspel och det är ingen tillfällighet. Varför varje streamingtjänst, hjärnträningsapp och TikTok-flöde plötsligt drivs av bokstavsrutnät 2026.',
-  ja: 'Netflixがデイリーワードゲームを追加。偶然じゃない。なぜ全ストリーミング、脳トレアプリ、TikTokフィードが2026年に文字グリッドで動いているのか。',
+  en: 'Netflix added a daily version of Scattergories to its puzzle collection in 2026. A word game maker on why that might be, and what makes short word games work.',
+  he: 'נטפליקס הוסיפה ב-2026 גרסה יומית של Scattergories לאוסף החידות שלה. מפתח משחקי מילים על הסיבות האפשריות ועל מה שעובד במשחק מילים קצר.',
+  sv: 'Netflix lade 2026 till en daglig version av Scattergories i sin pusselsamling. En ordspelsutvecklare om varför, och om vad som får korta ordspel att fungera.',
+  ja: 'Netflixは2026年、パズル集に日替わりのScattergoriesを加えた。ワードゲームの作り手が、その理由と短いワードゲームの面白さを考える。',
   es: 'Descubre el juego de palabras Netflix 2026: qué es, cómo funciona y dónde jugar gratis sin descargas. Análisis del boom de word games en streaming.',
 };
 

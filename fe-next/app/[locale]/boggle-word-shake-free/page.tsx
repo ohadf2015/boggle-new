@@ -33,12 +33,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'Boggle WordShake Free Online — Play Boggle Shake | LexiClash',
-    description: 'Wordplay boggle shake: shake a 4x4 letter grid, find words in 3 minutes. Play free in the browser — no download, no signup. Solo or with up to 50 friends live.',
+    description: 'Wordplay boggle shake: shake a 5x5 letter grid, find words before time runs out. Play free in the browser — no download, no signup. Solo or with up to 50 friends live.',
     keywords: 'wordplay boggle shake, boggle wordshake, boggle shake, boggle shake free, wordshake boggle, play boggle shake online, free boggle online no download, boggle word shake free no download, boggle word shake online, word shake game free, boggle shake free online, word scramble game free no download, boggle word game free, word shake multiplayer',
     robots: isTargetLocale ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title: 'Boggle Word Shake Free — Play Online | LexiClash',
-      description: 'Wordplay boggle shake: shake a 4x4 letter grid, find words in 3 minutes. Free, no download.',
+      description: 'Wordplay boggle shake: shake a 5x5 letter grid, find words before time runs out. Free, no download.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,

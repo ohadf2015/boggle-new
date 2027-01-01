@@ -110,8 +110,8 @@ Now go play something. Your productivity won't thank you, but it'll be fun.`,
     title: 'באגל מול וורדל: איזה משחק מילים באמת שווה את הזמן שלכם?',
     subtitle: 'במה שני המשחקים נבדלים, ואיזה מהם מתאים לאיזה רגע.',
     category: 'השוואה',
-    readTime: '9 דקות קריאה',
-    authorName: 'חנון המילים',
+    readTime: '6 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'בונה את LexiClash, משחק מילים בסגנון באגל, וחושב שוורדל הוא חידת בוקר מצוינת.',
     sections: [
       {
@@ -232,7 +232,7 @@ Now go play something. Your productivity won't thank you, but it'll be fun.`,
     subtitle: 'Så skiljer sig spelen åt, och när passar vilket bäst?',
     category: 'Jämförelse',
     readTime: '9 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Bygger LexiClash, ett ordspel i Boggle-stil, och tycker att Wordle är ett utmärkt morgonpussel.',
     sections: [
       {
@@ -353,7 +353,7 @@ Gå och spela nu. Din produktivitet kommer inte att tacka dig, men kul blir det.
     subtitle: '二つのゲームの違いと、どんなときにどちらが向いているか。',
     category: '比較',
     readTime: '9分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'Boggle系ワードゲーム「LexiClash」を開発中。Wordleは朝にぴったりのパズルだと思っている。',
     sections: [
       {
@@ -474,7 +474,7 @@ Boggle系では、Word Blitzが速いけれど内容は薄め。LexiClashは、B
     subtitle: 'En qué se diferencian los dos juegos y cuál encaja mejor en cada momento.',
     category: 'Comparación',
     readTime: '9 min de lectura',
-    authorName: 'El Friki de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Desarrolla LexiClash, un juego de palabras al estilo de Boggle, y cree que Wordle es un gran puzzle para la mañana.',
     sections: [
       {

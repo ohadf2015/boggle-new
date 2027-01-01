@@ -16,7 +16,7 @@ export const FEATURES = [
   `Más de ${ES_DICT_FLOOR} palabras en español`,
   'Modos: Clásico, Caza de palabras, Blast y Rueda de palabras',
   'Desafíos diarios con clasificaciones',
-  'Batallas de jefes con giros únicos',
+  'Modo Aventura: 70 niveles en 10 mundos, con jefes',
   '100 % gratis, sin descargas',
   'Juega en 6 idiomas (EN, HE, SV, JA, ES, RU)',
 ];
@@ -49,8 +49,8 @@ export const MODES = [
     desc: 'Forma una palabra y sus fichas explotan. Caen letras nuevas y, si encadenas palabras, sube el combo.',
   },
   {
-    name: 'Batalla de Jefes',
-    desc: 'PvE cooperativo. Tú y tus amigos contra una IA con habilidades raras.',
+    name: 'Rueda de palabras',
+    desc: 'Toda la sala recibe la misma rueda de letras. Cada palabra tiene que llevar la letra del centro.',
   },
 ];
 
@@ -60,15 +60,12 @@ export const COMPARISON: {
   columns: [string, string, string];
   rows: { label: string; cells: [CompareCell, CompareCell, CompareCell] }[];
 } = {
-  columns: ['LexiClash', 'Scrabble (app)', 'Apalabrados'],
+  columns: ['LexiClash', 'Scrabble GO (app)', 'Apalabrados'],
   rows: [
-    { label: '100 % gratis, sin pagar por ganar', cells: [true, 'Compras', 'Compras'] },
-    { label: 'Sin registrarse ni descargar', cells: [true, false, false] },
-    { label: 'Multijugador en tiempo real', cells: ['2-50', 'Por turnos', 'Por turnos'] },
-    { label: `Diccionario español ${ES_DICT_FLOOR}+`, cells: [true, true, true] },
-    { label: 'Modos de juego', cells: ['8 modos', '1', '1'] },
-    { label: 'Juega en el navegador', cells: [true, 'Solo app', 'Solo app'] },
-    { label: 'Sin anuncios entre rondas', cells: [true, false, false] },
+    { label: 'Precio', cells: ['Gratis, con anuncios', 'Gratis, con anuncios y compras', 'Gratis, con anuncios y compras'] },
+    { label: 'Se abre sin instalar la app', cells: [true, false, false] },
+    { label: 'Cómo se juega', cells: ['Una cuadrícula para toda la sala', 'Tablero y atril', 'Tablero y atril'] },
+    { label: 'Modos de juego', cells: ['Clásico, Caza de palabras, Blast y Rueda', 'Scrabble, Duels, Word Search y otros', 'Clásico y Adivina la palabra'] },
   ],
 };
 
@@ -85,7 +82,7 @@ export const FAQS = [
   },
   {
     q: '¿Dónde jugar scrabble online español multijugador gratis?',
-    a: 'En LexiClash. Abre el navegador, pulsa Crear sala y comparte el enlace: hasta 50 jugadores en la misma cuadrícula, en tiempo real, sin turnos ni app. A diferencia de Minijuegos o JuegoSpot (solo contra la IA), aquí el multijugador es con amigos de verdad. Diccionario español medido, 100% gratis.',
+    a: 'En LexiClash. Abre el navegador, pulsa Crear sala y comparte el enlace: hasta 50 jugadores en la misma cuadrícula, en tiempo real, sin turnos ni app. Juegas con quien invites, y si falta gente pueden entrar bots, que llevan su etiqueta. Gratis, con anuncios entre partidas y nunca durante una ronda multijugador.',
   },
   {
     q: '¿Cómo puedo jugar al Scrabble online en español, gratis y con varios jugadores?',
@@ -93,7 +90,7 @@ export const FAQS = [
   },
   {
     q: '¿LexiClash es como Scrabble o Apalabrados pero online?',
-    a: `Es la misma familia, pero sin la espera. LexiClash combina la profundidad estratégica de Scrabble, la velocidad de Boggle y el formato social de Apalabrados — con la diferencia de que todos juegan a la vez, en tiempo real, con más de ${ES_DICT_FLOOR} palabras en español.`,
+    a: `Es la misma familia: formar palabras y ganar puntos. En LexiClash no hay atril ni tablero de fichas: todos buscan a la vez en la misma cuadrícula, en tiempo real, con más de ${ES_DICT_FLOOR} palabras en español.`,
   },
   {
     q: '¿Puedo jugar Scrabble online con amigos sin registrarme?',
@@ -105,7 +102,7 @@ export const FAQS = [
   },
   {
     q: '¿Qué modos de juego multijugador hay?',
-    a: 'Salas multijugador en tiempo real, desafíos diarios, Caza de palabras, Blast, Rueda de palabras, batallas de jefes y más. Cada modo tiene reglas y puntuación únicas.',
+    a: 'Clásico, Caza de palabras, Blast y Rueda de palabras, entre otros. Cada modo tiene sus reglas. Aparte hay desafíos diarios y un modo Aventura para jugar solo.',
   },
   {
     q: '¿Dónde puedo jugar Scrabble en línea gratis en español?',
@@ -121,11 +118,11 @@ export const FAQS = [
   },
   {
     q: '¿Se puede descargar Scrabble en español gratis para PC?',
-    a: 'No hay una descarga oficial gratuita de Scrabble para PC: Scrabble GO es solo móvil (unos 195 MB en Android, 288.7 MB en iPhone, con anuncios y compras dentro de la app) y jugarla en el ordenador exige un emulador como BlueStacks. LexiClash es la alternativa sin descarga: se abre en el navegador del PC, es gratis, no pide registro y trae un diccionario de español con salas multijugador en tiempo real de 2 a 50 jugadores.',
+    a: 'Scrabble GO, la app de Scopely con el tablero oficial, está en Google Play y en App Store (307,8 MB en iPhone), con anuncios y compras dentro de la app. Si lo que quieres es jugar a las palabras en el PC sin instalar nada, LexiClash es una alternativa: se abre en el navegador del PC, es gratis, no pide registro y trae un diccionario de español con salas multijugador en tiempo real de 2 a 50 jugadores.',
   },
   {
     q: '¿Cuál es la mejor alternativa a Scrabble online en español?',
-    a: `LexiClash es la alternativa a Scrabble online en español más completa de 2026: gratis, sin descargas, multijugador en tiempo real, 8 modos de juego y diccionario español de más de ${ES_DICT_FLOOR} palabras. A diferencia de las apps oficiales, no hay anuncios entre rondas, no hay bots disfrazados de jugadores reales y nunca se paga por ganar.`,
+    a: `Depende de lo que busques. Si quieres el tablero oficial, la app es Scrabble GO. Si prefieres jugar con varios amigos a la vez y sin instalar nada, prueba LexiClash: gratis, en el navegador, en tiempo real y con un diccionario español de más de ${ES_DICT_FLOOR} palabras. Lleva anuncios entre partidas, nunca durante una ronda multijugador. Los bots llevan su etiqueta y no se puede pagar por ganar.`,
   },
   {
     q: '¿Cómo se validan las palabras en español?',
@@ -133,7 +130,7 @@ export const FAQS = [
   },
   {
     q: '¿Qué juegos son parecidos a Scrabble online en español?',
-    a: 'Apalabrados y Words With Friends son por turnos (esperas horas). El Scrabble oficial es app + registro. Wordle es un puzzle diario en solitario. LexiClash es la partida multijugador en tiempo real: misma cuadrícula, 2–50 jugadores, rondas de 60 segundos, en el navegador.',
+    a: 'Scrabble GO y Apalabrados usan tablero y atril, y Words With Friends también es un juego de tablero. Ruzzle se juega en una cuadrícula de 4×4 con rondas de dos minutos. En LexiClash toda la sala juega en tiempo real: misma cuadrícula, 2–50 jugadores, rondas de 60 segundos, en el navegador.',
   },
   {
     q: '¿Puedo jugar con fichas y atril contra el ordenador?',
@@ -145,7 +142,7 @@ export const FAQS = [
   },
   {
     q: '¿Hay niveles de dificultad?',
-    a: 'Contra amigos, no: el tablero es el mismo para todos. Si juegas solo, elige bots (fácil / medio / difícil). A diferencia de Minijuegos o Locura de Letras, el rival no es una IA de Scrabble 15×15 — son buscadores de palabras en la misma rejilla.',
+    a: 'Contra amigos, no: el tablero es el mismo para todos. Si juegas solo, elige bots (fácil / medio / difícil). Buscan palabras en la misma rejilla que tú.',
   },
   {
     q: '¿Cuándo termina la partida?',
@@ -153,7 +150,7 @@ export const FAQS = [
   },
   {
     q: '¿Puedo desafiar una palabra colocada por otro jugador?',
-    a: 'No hay desafío ni árbitro. Cada palabra se comprueba al instante contra el mismo diccionario español, también si la juega un bot. Si está, cuenta para quien la envió. Si no está, 0 puntos. En Locura de Letras la computadora tampoco se puede desafiar; aquí la regla es la misma para humanos y bots.',
+    a: 'No hay desafío ni árbitro. Cada palabra se comprueba al instante contra el mismo diccionario español, también si la juega un bot. Si está, cuenta para quien la envió. Si no está, 0 puntos. La regla es la misma para humanos y bots.',
   },
   {
     q: '¿Cómo se reparten las letras?',
@@ -165,14 +162,14 @@ export const FAQS = [
   },
 ];
 
-/** Classic-mode length scoring (also documented on /es/rules). */
+/** Classic-mode length scoring: BASE_SCORES in shared/utils/scoring.ts. */
 export const LENGTH_SCORES: { letters: string; points: number }[] = [
-  { letters: '3', points: 1 },
-  { letters: '4', points: 1 },
-  { letters: '5', points: 2 },
-  { letters: '6', points: 3 },
-  { letters: '7', points: 5 },
-  { letters: '8+', points: 11 },
+  { letters: '3', points: 10 },
+  { letters: '4', points: 20 },
+  { letters: '5', points: 50 },
+  { letters: '6', points: 100 },
+  { letters: '7', points: 200 },
+  { letters: '8+', points: 500 },
 ];
 
 /**
@@ -192,31 +189,31 @@ export const EXAMPLE_GRID: string[][] = [
 ];
 
 export const EXAMPLE_WORDS: { word: string; letters: number; points: number; path: string }[] = [
-  { word: 'CASA', letters: 4, points: 1, path: 'fila 1' },
-  { word: 'CARO', letters: 4, points: 1, path: 'C–A–R–O' },
-  { word: 'ARTE', letters: 4, points: 1, path: 'A–R–T–E' },
-  { word: 'CARTA', letters: 5, points: 2, path: 'C–A–R–T–A' },
-  { word: 'CARTAS', letters: 6, points: 3, path: 'C–A–R–T–A–S' },
-  { word: 'TELA', letters: 4, points: 1, path: 'T–E–L–A' },
-  { word: 'RATA', letters: 4, points: 1, path: 'R–A–T–A' },
-  { word: 'ASA', letters: 3, points: 1, path: 'A–S–A' },
+  { word: 'CASA', letters: 4, points: 20, path: 'fila 1' },
+  { word: 'CARO', letters: 4, points: 20, path: 'C–A–R–O' },
+  { word: 'ARTE', letters: 4, points: 20, path: 'A–R–T–E' },
+  { word: 'CARTA', letters: 5, points: 50, path: 'C–A–R–T–A' },
+  { word: 'CARTAS', letters: 6, points: 100, path: 'C–A–R–T–A–S' },
+  { word: 'TELA', letters: 4, points: 20, path: 'T–E–L–A' },
+  { word: 'RATA', letters: 4, points: 20, path: 'R–A–T–A' },
+  { word: 'ASA', letters: 3, points: 10, path: 'A–S–A' },
 ];
 
 export const EXAMPLE_TOTAL_POINTS = EXAMPLE_WORDS.reduce((n, w) => n + w.points, 0);
 
 export const TIPS: { title: string; body: string }[] = [
   { title: 'Empieza por el centro', body: 'Las letras del medio tocan a más vecinas. Una R o una A central abre CASA, CARO y ARTE en la misma ronda.' },
-  { title: 'Las de 3 letras pagan el combo', body: 'ASA, ORA, TES: 1 punto cada una, pero encadenadas en 5 segundos suben el multiplicador. No las desprecies.' },
-  { title: 'Una letra extra cambia el tramo', body: 'CARTA vale 2; añade la S adyacente y CARTAS vale 3. Revisa siempre si la palabra sigue un paso más.' },
-  { title: 'No esperes turno', body: 'En Scrabble online clásico tu rival piensa 2 minutos. Aquí los 8 jugadores buscan a la vez y el reloj corre igual para todos: 60 segundos por defecto.' },
+  { title: 'Las de 3 letras pagan el combo', body: 'ASA, ORA, TES: 10 puntos cada una, pero encadenadas seguidas suben el combo, que suma puntos extra. No las desprecies.' },
+  { title: 'Una letra extra cambia el tramo', body: 'CARTA vale 50; añade la S adyacente y CARTAS vale 100. Revisa siempre si la palabra sigue un paso más.' },
+  { title: 'No esperes turno', body: 'En una partida por turnos esperas a que el otro juegue. Aquí toda la sala busca a la vez y el reloj corre igual para todos: 60 segundos por defecto.' },
 ];
 
 export const SIMILAR_GAMES: { name: string; vs: string }[] = [
-  { name: 'Scrabble (app oficial)', vs: 'Por turnos, registro, tablero 15×15. LexiClash: misma sala, todos a la vez, rondas de 60 segundos.' },
-  { name: 'Apalabrados', vs: 'Asíncrono con amigos. LexiClash no te deja esperando el próximo movimiento.' },
+  { name: 'Scrabble GO', vs: 'Tablero oficial, fichas y atril, en una app. LexiClash: una cuadrícula para toda la sala, rondas de 60 segundos.' },
+  { name: 'Apalabrados', vs: 'Tablero con atril de 7 fichas y casillas que multiplican. En LexiClash todos buscan palabras a la vez.' },
   { name: 'Wordle en español', vs: 'Una palabra oculta al día y juegas solo. LexiClash también tiene reto diario, y además salas de 2 a 50 personas.' },
-  { name: 'Boggle', vs: 'Misma idea de cuadrícula; LexiClash añade puntuación en vivo, 8 modos y 6 idiomas.' },
-  { name: 'Ruzzle', vs: 'También es tipo Boggle, pero cada uno juega su tablero por turnos. En LexiClash toda la sala juega el mismo tablero a la vez.' },
+  { name: 'Boggle', vs: 'Misma idea de cuadrícula; LexiClash añade marcador en vivo, varios modos y 6 idiomas.' },
+  { name: 'Ruzzle', vs: 'Cuadrícula de 4×4 y rondas de dos minutos contra un amigo o un rival, en una app. En LexiClash caben hasta 50 en la misma sala, desde el navegador.' },
 ];
 
 /** FISE-style Spanish Scrabble tile values vs LexiClash (length only). Public bag. */

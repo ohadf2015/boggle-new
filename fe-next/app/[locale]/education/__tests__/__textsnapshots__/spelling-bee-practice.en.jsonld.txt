@@ -101,7 +101,7 @@
       "name": "Can I practice 1v1 with another spelling-bee competitor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Use Vocabulary Duels mode to pair two students head-to-head on the same letter grid. First to a target score wins. Excellent simulation of competitive pressure for serious spelling-bee competitors training together."
+        "text": "Yes. Use Vocabulary Duels mode to pair two students head-to-head on the same letter grid. The higher score wins. It is good practice for spelling under competitive pressure."
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "How often should a spelling-bee competitor practice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Research on retrieval practice (Roediger & Karpicke 2006) and spaced repetition (Cepeda et al. 2008) suggests 10-15 minute sessions, 4-5 days per week, distributed over weeks rather than crammed in days. LexiClash sessions are designed to fit that pattern: 5-10 minute multiplayer rounds + 2-3 minute solo drills."
+        "text": "Short and regular works well: 10-15 minutes, 4-5 days a week is our suggestion, not a rule from a study. Research does support testing yourself (Roediger & Karpicke 2006, doi 10.1111/j.1467-9280.2006.01693.x) and spacing practice out (Cepeda et al. 2008, doi 10.1111/j.1467-9280.2008.02209.x). A session can be 5-10 minute multiplayer rounds + 2-3 minute solo drills."
       }
     },
     {

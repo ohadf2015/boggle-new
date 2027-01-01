@@ -130,8 +130,8 @@ The real answer is that Boggle and Scrabble aren't competitors. They're compleme
     title: 'בוגל מול סקראבל: ההשוואה הכנה שאף אחד לא ביקש',
     subtitle: 'שני ענקי משחקי המילים. אחד כאוטי, אחד אסטרטגי. מי מנצח בערב משחקים?',
     category: 'השוואות',
-    readTime: '12 דקות קריאה',
-    authorName: 'נרד המילים',
+    readTime: '6 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'בונה את LexiClash, משחק מילים על לוח אותיות, ויש לו דעות נחרצות על שתי הקלאסיקות האלה.',
     sections: [
       {
@@ -247,8 +247,8 @@ Words With Friends דומה מאוד לסקראבל עם לוח אחר, וגם �
     title: 'Boggle vs Scrabble: Den ärliga uppgörelsen ingen bad om',
     subtitle: 'Två ordspelsgiganter. En kaotisk, en strategisk. Vilken förtjänar din fredagskväll?',
     category: 'Jämförelser',
-    readTime: '12 min läsning',
-    authorName: 'Ordnörden',
+    readTime: '7 min läsning',
+    authorName: 'Ohad Fisher',
     authorBio: 'Bygger LexiClash, ett ordspel på ett bokstavsrutnät, och har starka åsikter om båda klassikerna.',
     sections: [
       {
@@ -365,7 +365,7 @@ Det kan vara trevlig övning på ord du redan har mött, eftersom du måste tän
     subtitle: '言葉ゲーム界の二大巨頭。一方はカオス、もう一方は戦略。金曜の夜にふさわしいのは？',
     category: '比較',
     readTime: '12分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: '文字グリッドのワードゲーム「LexiClash」を開発中。この二つの名作にはどちらも強い意見あり。',
     sections: [
       {
@@ -483,8 +483,8 @@ LexiClashを作っているのは私なので、ひいき目があります。�
     title: 'Boggle vs Scrabble: La Comparación Honesta Que Nadie Pidió',
     subtitle: 'Dos titanes de los juegos de palabras. Uno caótico, otro estratégico. ¿Cuál merece tu viernes por la noche?',
     category: 'Comparativas',
-    readTime: '12 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    readTime: '8 min de lectura',
+    authorName: 'Ohad Fisher',
     authorBio: 'Desarrolla LexiClash, un juego de palabras sobre una cuadrícula de letras, y tiene opiniones firmes sobre estos dos clásicos.',
     sections: [
       {

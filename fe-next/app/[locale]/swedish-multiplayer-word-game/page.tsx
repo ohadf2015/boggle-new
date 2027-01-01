@@ -103,7 +103,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
     },
     {
       q: 'Vad skiljer LexiClash från andra ordspel?',
-      a: 'I Alfapet och Wordfeud väntar du på din tur. Här spelar alla samtidigt på samma rutnät, ser poängen direkt och kör en ny runda när klockan har gått. Har du spelat Ruzzle känner du igen idén, fast här tävlar hela rummet på samma bräde.',
+      a: 'Du väntar inte på din tur. Alla spelar samtidigt på samma rutnät, ser poängen direkt och kör en ny runda när klockan har gått. Har du spelat Ruzzle känner du igen idén, fast här tävlar hela rummet på samma bräde.',
     },
     {
       q: 'Kan jag spela med vänner online gratis?',

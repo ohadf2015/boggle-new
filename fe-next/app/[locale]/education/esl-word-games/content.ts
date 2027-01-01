@@ -175,7 +175,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: 'When a student arcade is the better tool',
       body:
-        'This page is built for one case: a teacher running a round for a room. If what you want instead is a learner browsing dozens of self-serve games alone at home, a library site like 7ESL\'s word-games collection is the better fit — it is broader than we are, and it is meant for that. Come back here when you need the whole class on one board with the controls in your hand.',
+        'This page is built for one case: a teacher running a round for a room. If what you want instead is a learner browsing dozens of self-serve games alone at home, a library site like 7ESL\'s word-games collection may suit you better. Come back here when you need the whole class on one board with the controls in your hand.',
       href: 'https://7esl.com/word-games/',
       cta: '7ESL word games',
     },
@@ -214,7 +214,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'How do word games help English language learners?',
-        a: 'Word games reinforce spelling, vocabulary recognition, and rapid recall under pressure—skills that transfer directly to fluency. Multiplayer competition increases engagement and retention, especially for teens.',
+        a: 'Word games give learners practice in spelling, recognising words, and recalling them quickly. A live round also gives the whole class a reason to join in. They work best next to speaking and reading, not in place of them.',
       },
       {
         q: 'Can I scaffold games for different proficiency levels?',
@@ -222,7 +222,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Does LexiClash support adult ESL/EFL?',
-        a: 'Absolutely. Adult learners and university ESL/EFL programs use LexiClash for conversation-starter icebreakers and vocabulary retention activities.',
+        a: 'Yes. You choose the word list, so a round can use workplace, travel, or academic words, and it works as an icebreaker or a quick vocabulary review.',
       },
       {
         q: 'What ages are these vocabulary games for?',
@@ -325,7 +325,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: 'מתי ארקייד לתלמידים עדיף',
       body:
-        'הדף הזה בנוי למקרה אחד: מורה שמריץ סיבוב לכיתה שלמה. אם מה שאתם מחפשים זה לומד שמדפדף לבד בבית בעשרות משחקים בשירות עצמי, אתר ספרייה כמו אוסף משחקי המילים של 7ESL מתאים יותר — הוא רחב יותר מאיתנו, והוא נועד בדיוק לזה. חזרו לכאן כשצריך את כל הכיתה על לוח אחד והשליטה בידיים שלכם.',
+        'הדף הזה בנוי למקרה אחד: מורה שמריץ סיבוב לכיתה שלמה. אם מה שאתם מחפשים זה לומד שמדפדף לבד בבית בעשרות משחקים בשירות עצמי, אתר ספרייה כמו אוסף משחקי המילים של 7ESL יכול להתאים לכם יותר. חזרו לכאן כשצריך את כל הכיתה על לוח אחד והשליטה בידיים שלכם.',
       href: 'https://7esl.com/word-games/',
       cta: 'משחקי המילים של 7ESL',
     },
@@ -364,7 +364,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'איך משחקי מילים עוזרים בלימוד?',
-        a: 'משחקים מחזקים איות, זיכרון מילים ומהירות תחת לחץ — וכל אלה הופכים בהמשך לשטף בדיבור. התחרות מגבירה את העניין, במיוחד אצל בני נוער.',
+        a: 'במשחקי מילים מתרגלים איות, זיהוי מילים ושליפה מהירה, וסבב חי נותן לכל הכיתה סיבה להשתתף. הם עובדים הכי טוב לצד דיבור וקריאה.',
       },
       {
         q: 'אפשר להתאים לרמות אחרות?',
@@ -372,7 +372,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'מתאים גם ללומדים מבוגרים?',
-        a: 'בהחלט. גם לומדים מבוגרים ותוכניות אקדמיות משתמשים ב-LexiClash לתרגול מילים ומשחק.',
+        a: 'כן. אתם בוחרים את רשימת המילים, כך שאפשר לשחק עם מילים לעבודה, לנסיעות או ללימודים אקדמיים.',
       },
       {
         q: 'אפשר להשתמש בתוכנית דו-לשונית?',
@@ -467,7 +467,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: 'Cuándo conviene más un arcade para estudiantes',
       body:
-        'Esta página está hecha para un caso: una docente que dirige una ronda para toda el aula. Si lo que quieres es que alguien navegue solo en casa por decenas de juegos de autoservicio, una biblioteca como la colección de juegos de palabras de 7ESL encaja mejor: es más amplia que nosotros y está pensada para eso. Vuelve aquí cuando necesites a toda la clase en un tablero y los controles en tu mano.',
+        'Esta página está hecha para un caso: una docente que dirige una ronda para toda el aula. Si lo que quieres es que alguien navegue solo en casa por decenas de juegos de autoservicio, quizá te encaje mejor una biblioteca como la colección de juegos de palabras de 7ESL. Vuelve aquí cuando necesites a toda la clase en un tablero y los controles en tu mano.',
       href: 'https://7esl.com/word-games/',
       cta: 'Juegos de palabras de 7ESL',
     },
@@ -506,7 +506,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Cómo ayudan los juegos?',
-        a: 'Refuerzan ortografía, vocabulario, velocidad bajo presión — todo suma a fluidez. La competencia multiplayer engancha, especialmente con adolescentes.',
+        a: 'Sirven para practicar ortografía, reconocer palabras y recordarlas rápido, y una ronda en vivo da a toda la clase un motivo para participar. Funcionan mejor junto con la conversación y la lectura.',
       },
       {
         q: '¿Puedo diferenciar por nivel?',
@@ -514,7 +514,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Funciona para adultos?',
-        a: 'Sí. Adultos y programas universitarios usan LexiClash para rompehielos y retención.',
+        a: 'Sí. Tú eliges la lista, así que una ronda puede usar palabras de trabajo, viajes o estudios.',
       },
       {
         q: '¿En programas bilingües?',
@@ -636,7 +636,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: 'När en elevarkad är det bättre verktyget',
       body:
-        'Den här sidan är byggd för ett fall: en lärare som kör en runda för ett helt klassrum. Om du i stället vill att en elev ska bläddra ensam hemma bland dussintals självbetjäningsspel passar en biblioteksajt som 7ESL:s ordspelssamling bättre — den är bredare än vi är, och den är gjord för det. Kom tillbaka hit när du behöver hela klassen på ett bräde med kontrollerna hos dig.',
+        'Den här sidan är byggd för ett fall: en lärare som kör en runda för ett helt klassrum. Om du i stället vill att en elev ska bläddra ensam hemma bland dussintals självbetjäningsspel kan en biblioteksajt som 7ESL:s ordspelssamling passa bättre. Kom tillbaka hit när du behöver hela klassen på ett bräde med kontrollerna hos dig.',
       href: 'https://7esl.com/word-games/',
       cta: '7ESL:s ordspel',
     },
@@ -675,7 +675,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Hur hjälper ordspel?',
-        a: 'Stärker stavning, ordförråd, snabbhet under tryck — allt som hjälper till flyt. Flerspelar engagerar, speciellt tonåringar.',
+        a: 'Eleverna tränar stavning, ordigenkänning och att plocka fram ord snabbt, och en liverunda ger hela klassen en anledning att vara med. De fungerar bäst tillsammans med tal och läsning.',
       },
       {
         q: 'Kan jag anpassa för olika nivåer?',
@@ -683,7 +683,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Fungerar för vuxna?',
-        a: 'Absolut. Vuxna och universitet använder LexiClash för ordförrådsuppgifter.',
+        a: 'Ja. Du väljer ordlistan, så en runda kan handla om jobb, resor eller akademiska ord.',
       },
       {
         q: 'Tvåspråkiga program?',
@@ -778,7 +778,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: '生徒向けアーケードのほうが合う場合',
       body:
-        'このページは一つの場面のために作られています。先生が教室全体に向けて1ラウンドを回す場面です。もし必要なのが、学習者が家で一人で何十もの自習用ゲームを見て回ることなら、7ESLの単語ゲーム集のようなライブラリ型のサイトのほうが向いています。あちらは私たちより幅広く、そのために作られています。クラス全員を一つの盤に集め、操作を手元に置きたくなったら戻ってきてください。',
+        'このページは一つの場面のために作られています。先生が教室全体に向けて1ラウンドを回す場面です。もし必要なのが、学習者が家で一人で何十もの自習用ゲームを見て回ることなら、7ESLの単語ゲーム集のようなライブラリ型のサイトのほうが合うかもしれません。クラス全員を一つの盤に集め、操作を手元に置きたくなったら戻ってきてください。',
       href: 'https://7esl.com/word-games/',
       cta: '7ESLの単語ゲーム',
     },
@@ -817,7 +817,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'どう役立つ？',
-        a: 'スペリング、語彙、プレッシャー下での速度を鍛える — すべて流暢性に繋がる。マルチプレイヤーが十代を引き込む。',
+        a: 'スペリング、単語の認識、すばやく思い出す練習になります。ライブラウンドならクラス全員が参加できます。会話や読解と組み合わせるのがおすすめです。',
       },
       {
         q: 'レベル別にカスタマイズできる？',
@@ -825,7 +825,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '大人にも対応？',
-        a: 'もちろん。大人と大学プログラムが語彙練習に使用。',
+        a: 'はい。単語リストは自分で選べるので、仕事、旅行、大学の授業で使う単語で遊べます。',
       },
       {
         q: 'バイリンガルプログラムで使える？',
@@ -920,7 +920,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     arcadeNote: {
       heading: 'Когда лучше подойдёт ученическая аркада',
       body:
-        'Эта страница сделана под один случай: учитель проводит раунд для всего класса. Если же вам нужно, чтобы ученик дома сам листал десятки самостоятельных игр, лучше подойдёт библиотека вроде коллекции словесных игр 7ESL — она шире нашей и создана именно для этого. Возвращайтесь сюда, когда нужен весь класс на одной доске, а управление — у вас.',
+        'Эта страница сделана под один случай: учитель проводит раунд для всего класса. Если же вам нужно, чтобы ученик дома сам листал десятки самостоятельных игр, вам может больше подойти библиотека вроде коллекции словесных игр 7ESL. Возвращайтесь сюда, когда нужен весь класс на одной доске, а управление — у вас.',
       href: 'https://7esl.com/word-games/',
       cta: 'Словесные игры 7ESL',
     },
@@ -928,7 +928,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     features: [
       { icon: '🌍', text: 'Шесть встроенных словарей: Английский, Испанский, Иврит (RTL), Шведский, Японский, Русский' },
       { icon: '⚡', text: 'Без регистрации учеников — код из 6 символов в любом браузере' },
-      { icon: '👥', text: 'Живой многопользовательский режим до 30 учащихся; парные поединки 1на1' },
+      { icon: '👥', text: 'Живой многопользовательский режим до 50 учащихся; парные поединки 1на1' },
       { icon: '📈', text: 'Точность по каждому ученику + трудные слова для всего класса' },
       { icon: '🎯', text: `${P.modes} живых режимов для класса: от словарной викторины и битвы с боссом до Word Hunt и Wheel Rush` },
       { icon: '📱', text: 'Работает на любом телефоне, планшете, Chromebook или веб-браузере' },
@@ -959,7 +959,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Как словесные игры помогают учащимся?',
-        a: 'Словесные игры развивают орфографию, распознавание словарного запаса и быстрый вспомнил под давлением — навыки, которые напрямую переходят в беглость. Многопользовательская конкуренция повышает вовлеченность и запоминание, особенно для подростков.',
+        a: 'Словесные игры дают практику в орфографии, узнавании слов и быстром вспоминании, а живой раунд вовлекает весь класс. Лучше всего они работают вместе с разговором и чтением.',
       },
       {
         q: 'Могу ли я адаптировать игры для разных уровней?',
@@ -967,7 +967,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Подходит ли LexiClash для взрослых учащихся ESL/EFL?',
-        a: 'Абсолютно. Взрослые учащиеся и университетские программы ESL/EFL используют LexiClash для ледокольных игр и закрепления словарного запаса.',
+        a: 'Да. Список слов выбираете вы, поэтому раунд может быть о работе, поездках или учёбе.',
       },
       {
         q: 'Могу ли я использовать LexiClash в двуязычной программе?',

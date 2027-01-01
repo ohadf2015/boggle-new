@@ -87,7 +87,7 @@
       "name": "Skyndar de sig genom huvudarbetet bara för att få spela?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vissa gör det, till en början. Sätt tydliga regler: \"Du måste göra arbetet ordentligt innan du spelar.\" Använd en checklista så de vet vad \"klar\" betyder. Efter en vecka blir det normalt. De flesta lärare säger att spelet faktiskt motiverar elever som arbetar långsammare eftersom de ser kamrater spela."
+        "text": "Vissa gör det, till en början. Sätt tydliga regler: \"Du måste göra arbetet ordentligt innan du spelar.\" Använd en checklista så de vet vad \"klar\" betyder. Efter en vecka blir det normalt."
       }
     },
     {

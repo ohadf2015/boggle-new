@@ -47,27 +47,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Flocabulary?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Flocabulary is also a paid product (individual and school plans, billed annually).' },
-  { q: 'How is LexiClash different from Flocabulary?', a: 'Flocabulary teaches vocabulary through hip-hop videos plus follow-up activities like vocab cards and Lyric Lab — students mostly watch and respond. LexiClash is an active word game: students find and form words on Boggle-style grids, anagrams, and wheels in live rounds. Different cognitive load — production and recall under time pressure rather than reception.' },
-  { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code shown by the teacher — no email or signup. Flocabulary student access is tied to class rosters and accounts.' },
-  { q: 'Is LexiClash good for ESL / English language learners?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Flocabulary is English-content-first (its songs and lessons are in English).' },
-  { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit and use them in duels, whole-class games, or practice. Flocabulary centers on its produced song-and-lesson library; custom word lists feed its activities differently.' },
-  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, whole-class multiplayer for up to 50 students, plus 1v1 vocabulary duels. Flocabulary has interactive activities but is not built around live head-to-head multiplayer.' },
+  { q: 'Is LexiClash a free alternative to Flocabulary?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Flocabulary is also a paid product with a free trial: its Lite teacher plan is listed at $11.50 a month billed annually, and school plans are priced on request (flocabulary.com/plans, checked January 1, 2027).' },
+  { q: 'How is LexiClash different from Flocabulary?', a: 'Flocabulary teaches vocabulary through hip-hop videos plus five activities per lesson: Vocab Cards, Vocab Game, Read and Respond, Quiz and Lyric Lab. LexiClash is a word game: students find and form words on Boggle-style grids, anagrams, and wheels in live rounds. One starts from a video lesson, the other from a timed game.' },
+  { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code shown by the teacher — no email or signup. On Flocabulary Lite, students can use a Class Login for videos and some activities, but their results are not saved. Student accounts come with its school plans.' },
+  { q: 'Is LexiClash good for ESL / English language learners?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Flocabulary teaches mainly in English and also has Flocabulary Español, a Spanish collection for K-8.' },
+  { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit and use them in duels, whole-class games, or practice. Flocabulary centers on its own library of video lessons.' },
+  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, whole-class multiplayer for up to 50 students, plus 1v1 vocabulary duels. Flocabulary’s plans page lists lesson activities for each video, including a Vocab Game.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Price for class use', '7 days free, then $9/mo', 'Paid annual subscription'],
-  ['No student signup', '✓ 6-character join code', '✗ Roster / account access'],
+  ['Price for class use', '7 days free, then $9/mo', 'Lite: $11.50/mo billed annually; school plans on request'],
+  ['No student signup', '✓ 6-character join code', 'Class Login on Lite (results not saved)'],
   ['Core format', 'Active word-formation games', 'Hip-hop videos + activities'],
-  ['Student action', 'Produce & form words', 'Watch, then respond'],
-  ['Live whole-class multiplayer', '✓ Up to 50', '✗ (interactive lessons, not live PvP)'],
-  ['1v1 duels with student pairing', '✓', '✗'],
+  ['Student action', 'Produce & form words', 'Watch, then do activities or write lyrics'],
+  ['Live whole-class multiplayer', '✓ Up to 50', 'Five activities per lesson'],
+  ['1v1 vocabulary duels', '✓', 'Vocab Game in each lesson'],
   ['Vocabulary / spelling focus', '✓ Word game core', '✓ Vocabulary-first content'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'English content-first'],
-  ['Custom curriculum word lists', '✓', 'Within its activity model'],
-  ['Class analytics dashboard', '✓ Teacher Pro', '✓ (paid)'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'English, plus Flocabulary Español (K-8)'],
+  ['Custom curriculum word lists', '✓', 'Library of 750+ lessons on Lite'],
+  ['Class analytics dashboard', '✓ Teacher Pro', '✓ School and district plans'],
   ['Best for', 'Active recall + review games', 'Vocabulary introduction via video'],
-  ['Setup time', 'Under 60 seconds', 'Pick a lesson / assign'],
+  ['To start', 'Pick or paste a word list, share the code', 'Pick a lesson, play or assign it'],
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -98,7 +98,7 @@ export default async function Page({ params }: PageProps) {
       <LandingHero
         eyebrow="LexiClash vs Flocabulary"
         title="Flocabulary plays the song. LexiClash makes students play the words."
-        lead="Flocabulary nailed vocabulary hooks — its hip-hop videos make terms stick, and students enjoy them."
+        lead="Flocabulary teaches vocabulary through 700+ hip-hop videos, each with its own activities."
         actions={
           <>
             <LandingButton href={`/${locale}/education/classroom-game`}>Try LexiClash Free</LandingButton>
@@ -111,10 +111,10 @@ export default async function Page({ params }: PageProps) {
         artTone="yellow"
         more={
           <p>
-            But it&apos;s a reception-first model: watch the song, then do the activity. For teachers who want{' '}
-            <strong>active recall and review</strong> on a zero budget, LexiClash flips it. Students form and spell real
-            words on Boggle-style grids, anagrams, and wheels in live rounds — no subscription, no student signup, six
-            languages. Many teachers introduce words with Flocabulary and <em>review</em> them with LexiClash.
+            A lesson starts with the song, then moves to the activities. For{' '}
+            <strong>active recall and review</strong>, LexiClash starts with the game. Students form and spell real
+            words on Boggle-style grids, anagrams, and wheels in live rounds, with no student signup, in six
+            languages. You can introduce words with Flocabulary and <em>review</em> them with LexiClash.
           </p>
         }
       >
@@ -129,19 +129,19 @@ export default async function Page({ params }: PageProps) {
         <CompareTable
           columns={['Feature', 'LexiClash', 'Flocabulary']}
           rows={compareRows.map((row) => [...row])}
-          caption="Flocabulary plan details and pricing as of 2026 — check flocabulary.com for current individual and school plans."
+          caption="Flocabulary plan details from flocabulary.com/plans, checked January 1, 2027. See that page for current prices."
         />
       </Section>
 
       <Section title="When LexiClash beats Flocabulary">
         <TileGrid
           items={[
-            { title: 'Pay by the month', desc: 'Flocabulary is a paid annual plan. LexiClash is 7 days free with a card, then $9 a month, and you can cancel anytime. Students always play free.' },
-            { title: 'Active recall, not reception', desc: 'Watching a song builds recognition. Forming and spelling words under time pressure builds production and retrieval — the harder, stickier skill.' },
+            { title: 'Pay by the month', desc: 'Flocabulary Lite is billed once a year. LexiClash is 7 days free with a card, then $9 a month, and you can cancel anytime. Students always play free.' },
+            { title: 'Active recall', desc: 'Students have to form and spell the words themselves, against the clock, in every round.' },
             { title: 'No student accounts', desc: 'A 6-character join code means any class plays instantly, including students without emails or rostered logins.' },
-            { title: 'Live multiplayer + duels', desc: 'Whole-class real-time games and 1v1 vocabulary duels add competitive energy Flocabulary’s lesson model doesn’t.' },
-            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash validates real words in EN/HE/ES/SV/JA/RU. Flocabulary content is English-first.' },
-            { title: 'Instant setup', desc: 'Pick a list, project the code, go. No lesson to assign, no roster to manage.' },
+            { title: 'Live multiplayer + duels', desc: 'Whole-class real-time games and 1v1 vocabulary duels put students up against each other on the same list.' },
+            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash validates real words in EN/HE/ES/SV/JA/RU.' },
+            { title: 'Little to set up', desc: 'Pick a list, project the code, and students join. They need no roster or login.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
       </Section>
@@ -150,8 +150,8 @@ export default async function Page({ params }: PageProps) {
         <Prose paper>
           <p>
             LexiClash doesn&apos;t teach new vocabulary the way Flocabulary does. If you want to <em>introduce</em> a unit&apos;s words
-            with memorable, standards-aligned songs and structured lessons, Flocabulary&apos;s produced content is excellent and
-            hard to replicate. LexiClash shines at the next step: turning those words into fast, competitive review that students
+            with memorable, standards-aligned songs and structured lessons, Flocabulary&apos;s produced content is the
+            better tool. LexiClash covers the next step: turning those words into fast, competitive review that students
             actually play. The two pair naturally — introduce with Flocabulary, review with LexiClash.
           </p>
         </Prose>

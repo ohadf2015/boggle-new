@@ -111,7 +111,7 @@ So use the app to understand how the language works, and use games, books and pe
     heading: 'אפליקציות שפה מול משחקי מילים: במה כל אחד טוב',
     subtitle: 'אפליקציות שפה ומשחקי מילים מאמנים דברים שונים. במה המחקר תומך, איפה הוא נגמר, ואיך משלבים בין השניים.',
     category: 'לימוד שפות',
-    readTime: '9 דקות קריאה',
+    readTime: '4 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
@@ -182,7 +182,7 @@ So use the app to understand how the language works, and use games, books and pe
     heading: 'AI-språkappar och ordspel: vad är de bra på?',
     subtitle: 'Språkappar och ordspel tränar olika saker. Det här har stöd i forskningen, det här vet vi inte, och så kan du kombinera dem.',
     category: 'Språkinlärning',
-    readTime: '9 min läsning',
+    readTime: '5 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
@@ -253,7 +253,7 @@ Det spelar roll eftersom språk tar lång tid att lära sig, och den bästa meto
     heading: 'AI語学アプリと単語ゲーム：それぞれの得意分野',
     subtitle: '語学アプリと単語ゲームでは、鍛えられる力が違います。研究で分かっていること、まだ分からないこと、そして二つの組み合わせ方をまとめました。',
     category: '語学学習',
-    readTime: '9分で読める',
+    readTime: '5分で読める',
     authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
@@ -324,7 +324,7 @@ Det spelar roll eftersom språk tar lång tid att lära sig, och den bästa meto
     heading: 'Apps de idiomas con IA y juegos de palabras: para qué sirve cada uno',
     subtitle: 'Las apps de idiomas y los juegos de palabras entrenan cosas distintas. Qué respalda la investigación, hasta dónde llega y cómo combinar las dos cosas.',
     category: 'Aprendizaje de idiomas',
-    readTime: '9 min de lectura',
+    readTime: '5 min de lectura',
     authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [

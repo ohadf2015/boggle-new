@@ -42,7 +42,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
       {
         content: `Netflix added a word game. At first glance, that sounds boring: streaming service adds puzzle, cool, fine.
 
-But I make word games, so I care. In April 2026 a [new version of Scattergories joined Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/), the company's collection of daily puzzles. That came after [Boggle Party, a word game for up to eight players on the TV](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), with phones as controllers.
+But I make word games, so I care. In 2026 a [daily version of Scattergories joined Netflix Puzzled](https://www.netflix.com/tudum/puzzled/scattergories), the company's collection of daily puzzles. That came after [Boggle Party, a word game for up to eight players on the TV](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), with phones as controllers.
 
 So the company you open for films and series now also wants to be where you do your daily puzzle. Here's how I think we got here. A lot of what follows is my own reading, and I'll say where it's more than that.`,
         image: { src: '/images/blog/netflix-word-games.jpg', alt: 'Neo-brutalist illustration of word games taking over a TV screen' },
@@ -128,7 +128,7 @@ Time to go play.`,
     subtitle:
       'ענקיות סטרימינג, התמכרות לחידה היומית, גל אימוני המוח וטיקטוק שהפך פתרון חידות לספורט צפייה. למה כל מסך בבית רוצה פתאום שתאייתו.',
     category: 'טרנדים',
-    readTime: '9 דקות קריאה',
+    readTime: '4 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio:
       'אני בונה את LexiClash, משחק מילים, אז יש לי עניין אישי בנושא. ההטיה מוצהרת.',
@@ -138,7 +138,7 @@ Time to go play.`,
 
 נשמע משעמם? הגיוני. שירות סטרימינג מוסיף עוד חידה קטנה. אז מה.
 
-אבל אני מפתח משחקי מילים, אז אותי זה מעניין. באפריל 2026 [גרסה חדשה של Scattergories הצטרפה ל-Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/), אוסף החידות היומיות של החברה. לפני כן הגיע [Boggle Party, משחק מילים על מסך הטלוויזיה לעד שמונה שחקנים](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), שבו הטלפון משמש כשלט.
+אבל אני מפתח משחקי מילים, אז אותי זה מעניין. ב-2026 [גרסה יומית של Scattergories הצטרפה ל-Netflix Puzzled](https://www.netflix.com/tudum/puzzled/scattergories), אוסף החידות היומיות של החברה. לפני כן הגיע [Boggle Party, משחק מילים על מסך הטלוויזיה לעד שמונה שחקנים](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), שבו הטלפון משמש כשלט.
 
 כלומר, החברה שפותחים בשביל סרטים וסדרות רוצה להיות גם המקום של החידה היומית. הנה איך לדעתי הגענו לכאן. הרבה ממה שכתוב כאן הוא פרשנות שלי, וכשיש מקור אני מקשר אליו.`,
         image: { src: HERO, alt: 'איור ניאו־ברוטליסטי של משחקי מילים שמשתלטים על מסך טלוויזיה' },
@@ -229,7 +229,7 @@ Time to go play.`,
     subtitle:
       'Streamingjättar, daglig pusselbesatthet, hjärnträningsboom och en TikTok-driven social loop. Varför varenda skärm du äger plötsligt vill att du stavar.',
     category: 'Trender',
-    readTime: '9 min läsning',
+    readTime: '5 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Bygger ordspelet LexiClash och har därför ett eget intresse i ämnet. Partiskhet erkänd.',
     sections: [
@@ -238,7 +238,7 @@ Time to go play.`,
 
 Låter trist, jag fattar. Streamingtjänst lägger till litet pussel. Vem bryr sig.
 
-Men jag gör ordspel, så jag bryr mig. I april 2026 fick [Netflix Puzzled en ny version av Scattergories](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). Puzzled är företagets samling av dagliga pussel. Innan dess kom [Boggle Party, ett ordspel på tv:n för upp till åtta spelare](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv) där mobilen är handkontroll.
+Men jag gör ordspel, så jag bryr mig. 2026 fick [Netflix Puzzled en daglig version av Scattergories](https://www.netflix.com/tudum/puzzled/scattergories). Puzzled är företagets samling av dagliga pussel. Innan dess kom [Boggle Party, ett ordspel på tv:n för upp till åtta spelare](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv) där mobilen är handkontroll.
 
 Företaget du öppnar för filmer och serier vill alltså också vara platsen för ditt dagliga pussel. Så här tror jag att vi hamnade här. Mycket av det som följer är min egen tolkning, och där det finns en källa länkar jag till den.`,
         image: { src: HERO, alt: 'Neo-brutalistisk illustration av ordspel som tar över en TV-skärm' },
@@ -329,7 +329,7 @@ Dags att spela.`,
     subtitle:
       'ストリーミング大手、デイリーパズル中毒、脳トレブーム、TikTok型ソーシャルループ。なぜ身の回りの画面が急に「言葉を綴って」と言い始めたのか。',
     category: 'トレンド',
-    readTime: '9分で読める',
+    readTime: '6分で読める',
     authorName: 'オハド・フィッシャー',
     authorBio: 'ワードゲーム「LexiClash」を開発中。つまりこの話題の当事者です。バイアスは認めます。',
     sections: [
@@ -338,7 +338,7 @@ Dags att spela.`,
 
 一見、退屈なニュースだ。配信サービスがパズルを足した。ふーん、で終わる話。
 
-でも僕はワードゲームを作る側なので、気になる。2026年4月、同社のデイリーパズル集[「Netflix Puzzled」に新しいScattergoriesが加わった](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/)。その前には、スマホをコントローラーにして[最大8人でテレビで遊ぶワードゲーム「Boggle Party」](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv)も出ている。
+でも僕はワードゲームを作る側なので、気になる。2026年、同社のデイリーパズル集[「Netflix Puzzled」に日替わりのScattergoriesが加わった](https://www.netflix.com/tudum/puzzled/scattergories)。その前には、スマホをコントローラーにして[最大8人でテレビで遊ぶワードゲーム「Boggle Party」](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv)も出ている。
 
 映画やドラマを見るために開くサービスが、毎日のパズルの場所にもなろうとしているわけだ。なぜそうなったのか、僕の考えを書いてみる。以下の多くは個人的な見方で、出典があるところにはリンクを付けた。`,
         image: { src: HERO, alt: 'TV画面を支配するワードゲームのネオブルータリストイラスト' },
@@ -439,7 +439,7 @@ LexiClashのリアルタイム対戦やターン制のWords With Friendsのよ�
 
 Suena aburrido al principio, lo sé. Un servicio de streaming añade un pequeño puzzle. Pues vale. ¿A quién le importa?
 
-A mí, porque hago juegos de palabras. En abril de 2026, [una nueva versión de Scattergories se sumó a Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/), la colección de puzzles diarios de la compañía. Antes había llegado [Boggle Party, un juego de palabras en la tele para hasta ocho jugadores](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), con el móvil como mando.
+A mí, porque hago juegos de palabras. En 2026, [una versión diaria de Scattergories se sumó a Netflix Puzzled](https://www.netflix.com/tudum/puzzled/scattergories), la colección de puzzles diarios de la compañía. Antes había llegado [Boggle Party, un juego de palabras en la tele para hasta ocho jugadores](https://about.netflix.com/en/news/level-up-your-holidays-with-party-games-coming-to-netflix-on-tv), con el móvil como mando.
 
 O sea que la empresa que abres para ver películas y series también quiere ser el lugar de tu puzzle diario. Así es como creo que llegamos hasta aquí. Buena parte de lo que sigue es mi propia lectura, y donde hay una fuente, la enlazo.`,
         image: { src: HERO, alt: 'Ilustración neo-brutalista de juegos de palabras tomando una pantalla de TV' },

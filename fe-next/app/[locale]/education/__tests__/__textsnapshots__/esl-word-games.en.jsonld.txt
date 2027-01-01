@@ -102,7 +102,7 @@
       "name": "How do word games help English language learners?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Word games reinforce spelling, vocabulary recognition, and rapid recall under pressure—skills that transfer directly to fluency. Multiplayer competition increases engagement and retention, especially for teens."
+        "text": "Word games give learners practice in spelling, recognising words, and recalling them quickly. A live round also gives the whole class a reason to join in. They work best next to speaking and reading, not in place of them."
       }
     },
     {
@@ -118,7 +118,7 @@
       "name": "Does LexiClash support adult ESL/EFL?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. Adult learners and university ESL/EFL programs use LexiClash for conversation-starter icebreakers and vocabulary retention activities."
+        "text": "Yes. You choose the word list, so a round can use workplace, travel, or academic words, and it works as an icebreaker or a quick vocabulary review."
       }
     },
     {

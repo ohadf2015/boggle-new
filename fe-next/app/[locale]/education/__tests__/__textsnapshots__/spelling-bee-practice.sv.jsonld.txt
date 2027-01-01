@@ -101,7 +101,7 @@
       "name": "Kan jag träna 1v1 med en annan stavningstävlingsmonstrant?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Använd ordförrådsduellläge för att para två elever ansikte mot ansikte på samma bokstavsnät. Först till målsiffra vinner. Utmärkt simulering av tävlingstryck för seriösa stavningsdelagare som tränar tillsammans."
+        "text": "Ja. Använd ordförrådsduellläge för att para två elever ansikte mot ansikte på samma bokstavsnät. Högst poäng vinner. Bra träning i att stava under tävlingspress."
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "Hur ofta bör en stavningsdetagare träna?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Forskning om retrieval practice (Roediger & Karpicke 2006) och spaced repetition (Cepeda et al. 2008) föreslår 10–15 minuters pass, 4–5 dagar per vecka, fördelat över veckor snarare än pakrat på dagar. LexiClash-pass är designade för att passa det mönstret: 5–10 minuters multiplayer-omgångar + 2–3 minuters soloträning."
+        "text": "Kort och regelbundet fungerar bra: 10–15 minuter, 4–5 dagar i veckan är vårt förslag. Forskning stöder att man testar sig själv (Roediger & Karpicke 2006, doi 10.1111/j.1467-9280.2006.01693.x) och sprider ut övningen (Cepeda et al. 2008, doi 10.1111/j.1467-9280.2008.02209.x). Ett pass kan vara 5–10 minuters multiplayer-omgångar + 2–3 minuters soloträning."
       }
     },
     {

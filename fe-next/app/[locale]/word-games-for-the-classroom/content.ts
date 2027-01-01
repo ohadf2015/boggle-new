@@ -34,7 +34,7 @@ const en: LocaleContent = {
   twitterTitle: 'Word Games for the Classroom — Free',
   twitterDescription: 'Live multiplayer word games. No login, no download. 7 days free.',
   heroTitle: 'Word games for the classroom — no login, no download, no prep.',
-  intro: 'Most classroom games want student accounts, an app install, or both. LexiClash wants a 6-character code. Project it, students type it on any device, and the whole class is playing a live word game in seconds — browser-based, nothing to install. Word-formation gameplay (find and spell real words on Boggle-style grids, anagrams, and wheels) makes it perfect for vocabulary review, spelling, and brain breaks. Bring your own word list or use a built-in one for true zero prep. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
+  intro: 'Many classroom games want student accounts, an app install, or both. LexiClash wants a 6-character code. Project it, students type it on any device, and the whole class is playing a live word game in seconds — browser-based, nothing to install. Word-formation gameplay (find and spell real words on Boggle-style grids, anagrams, and wheels) makes it perfect for vocabulary review, spelling, and brain breaks. Bring your own word list or use a built-in one for true zero prep. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
   geoQuestion: 'How do teachers run word games for the classroom with no student login?',
   spellingListAnswer: {
     question: 'How do I turn this week\'s spelling list into a game the whole class plays together?',
@@ -51,11 +51,11 @@ const en: LocaleContent = {
   fits: [
     {
       title: 'Play in under a minute',
-      desc: 'No account signup, no app install, no approval workflow. Generate a code, project it, students join and play instantly.'
+      desc: 'No student signup and no app install. Generate a code, project it, students join and play instantly.'
     },
     {
       title: 'On any device',
-      desc: 'Phones, tablets, laptops, or a mix in one room. No WiFi needed—works on hot spot, school network, or home internet.'
+      desc: 'Phones, tablets, laptops, or a mix in one room. It needs an internet connection: school network, hotspot, or home internet.'
     },
     {
       title: 'Build from your own words',
@@ -71,7 +71,7 @@ const en: LocaleContent = {
     },
     {
       title: 'Works on old tech',
-      desc: 'No GPU required, no fancy graphics. Runs smooth on any school browser from the last 10 years.'
+      desc: 'Nothing to install. It runs in an up-to-date browser, Chromebooks included.'
     }
   ],
   stepsTitle: 'Live in three steps',
@@ -113,7 +113,7 @@ const en: LocaleContent = {
     },
     {
       q: 'Will it work on our school WiFi?',
-      a: 'Almost certainly. It\'s a standard web app (no WebGL, no peer-to-peer). If your school allows YouTube or Google Classroom, LexiClash works.'
+      a: 'That depends on your school\'s filter. It is a website, so open lexiclash.live on a school device before the lesson. If it is blocked, ask IT to allow it.'
     }
   ],
   moreTitle: 'More for teachers',
@@ -145,7 +145,7 @@ const sv: LocaleContent = {
   twitterTitle: 'Ordspel för klassrummet — Gratis',
   twitterDescription: 'Ordspel i realtid. Ingen inloggning, ingen nedladdning. 7 dagar gratis.',
   heroTitle: 'Ordspel för klassrummet — ingen inloggning, ingen nedladdning, ingen förberedelse.',
-  intro: 'De flesta klassrumsspel kräver elevkonton, en app eller både och. LexiClash behöver bara en kod på sex tecken. Visa den på projektorn, eleverna skriver in den på sin enhet och hela klassen spelar samma ordspel inom en minut, i webbläsaren och utan installation. Eleverna hittar och stavar riktiga ord på bokstavsbräden, i anagram och på bokstavshjul, så spelet passar för ordförråd, stavning och korta pauser. Använd en egen ordlista eller en av de inbyggda. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
+  intro: 'Många klassrumsspel kräver elevkonton, en app eller både och. LexiClash behöver bara en kod på sex tecken. Visa den på projektorn, eleverna skriver in den på sin enhet och hela klassen spelar samma ordspel inom en minut, i webbläsaren och utan installation. Eleverna hittar och stavar riktiga ord på bokstavsbräden, i anagram och på bokstavshjul, så spelet passar för ordförråd, stavning och korta pauser. Använd en egen ordlista eller en av de inbyggda. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
   geoQuestion: 'Hur kör lärare ordspel i klassrummet utan elevinloggning?',
   ctaStart: 'Prova ett klasspel',
   ctaCduel: 'Kör en duell 1 mot 1',
@@ -154,7 +154,7 @@ const sv: LocaleContent = {
   fits: [
     {
       title: 'Igång på under en minut',
-      desc: 'Inga konton, ingen app att installera och inget som behöver godkännas. Skapa en kod, visa den, och eleverna går med direkt.'
+      desc: 'Inga elevkonton och ingen app att installera. Skapa en kod, visa den, och eleverna går med direkt.'
     },
     {
       title: 'På vilken enhet som helst',
@@ -174,7 +174,7 @@ const sv: LocaleContent = {
     },
     {
       title: 'Fungerar på äldre datorer',
-      desc: 'Inget grafikkort behövs. Spelet körs i en vanlig webbläsare, även på skolans äldre datorer.'
+      desc: 'Inget att installera. Spelet körs i en uppdaterad webbläsare, även på Chromebooks.'
     }
   ],
   stepsTitle: 'Igång i tre steg',
@@ -216,7 +216,7 @@ const sv: LocaleContent = {
     },
     {
       q: 'Fungerar det på skolans wifi?',
-      a: 'Nästan alltid. Det är en vanlig webbapp. Om skolan släpper igenom YouTube eller Google Classroom fungerar LexiClash också.'
+      a: 'Det beror på skolans filter. Det är en vanlig webbplats, så öppna lexiclash.live på en skolenhet före lektionen. Är den blockerad, be IT att tillåta den.'
     }
   ],
   moreTitle: 'Mer för lärare',
@@ -248,7 +248,7 @@ const ja: LocaleContent = {
   twitterTitle: 'クラスルーム向けワードゲーム — 無料',
   twitterDescription: 'ライブマルチプレイヤーワードゲーム。ログイン不要、ダウンロード不要。7日間無料。',
   heroTitle: 'クラスルーム向けワードゲーム — ログイン不要、ダウンロード不要、準備不要。',
-  intro: 'ほとんどの教室ゲームには学生アカウント、アプリのインストール、またはその両方が必要です。LexiClashが必要なのは6文字のコードだけです。それを投影し、学生がどのデバイスからでも入力すると、クラス全体が数秒でライブワードゲームをプレイしています — ブラウザベース、何もインストールする必要がありません。単語形成ゲームプレイ（ボグル風グリッド、アナグラム、ホイール上の実在する単語を見つけて綴る）は、語彙復習、綴り、そして脳トレに最適です。独自の単語リストを持参するか、組み込みのリストを使用して真のゼロ準備を実現できます。生徒はいつでも無料。先生はカード登録で7日間無料、その後は月$9。',
+  intro: '多くの教室ゲームには学生アカウント、アプリのインストール、またはその両方が必要です。LexiClashが必要なのは6文字のコードだけです。それを投影し、学生がどのデバイスからでも入力すると、クラス全体が数秒でライブワードゲームをプレイしています — ブラウザベース、何もインストールする必要がありません。単語形成ゲームプレイ（ボグル風グリッド、アナグラム、ホイール上の実在する単語を見つけて綴る）は、語彙復習、綴り、そして脳トレに最適です。独自の単語リストを持参するか、組み込みのリストを使用して真のゼロ準備を実現できます。生徒はいつでも無料。先生はカード登録で7日間無料、その後は月$9。',
   geoQuestion: '生徒アカウントなしで教室向けワードゲームを始めるには？',
   ctaStart: 'クラスゲームを試す',
   ctaCduel: '1対1デュエルを実行',
@@ -257,11 +257,11 @@ const ja: LocaleContent = {
   fits: [
     {
       title: '1分以内でプレイ',
-      desc: 'アカウント登録なし、アプリのインストールなし、承認フローなし。コードを生成し、投影し、学生は即座に参加してプレイします。'
+      desc: '生徒のアカウント登録も、アプリのインストールも不要。コードを生成し、投影し、学生は即座に参加してプレイします。'
     },
     {
       title: 'どのデバイスでも',
-      desc: '1つの部屋でスマートフォン、タブレット、ノートパソコン、または混合。WiFi不要 — ホットスポット、学校ネットワーク、ホームインターネットで動作。'
+      desc: '1つの部屋でスマートフォン、タブレット、ノートパソコン、または混合。インターネット接続が必要です（学校のネットワーク、テザリング、自宅の回線）。'
     },
     {
       title: '独自の単語から構築',
@@ -277,7 +277,7 @@ const ja: LocaleContent = {
     },
     {
       title: '古いテクノロジーで動作',
-      desc: 'GPU不要、派手なグラフィックス不要。過去10年間のあらゆる学校ブラウザでスムーズに実行します。'
+      desc: 'インストール不要。Chromebookを含め、最新のブラウザで動きます。'
     }
   ],
   stepsTitle: '3つのステップでライブ',
@@ -319,7 +319,7 @@ const ja: LocaleContent = {
     },
     {
       q: '学校のWiFiで動作しますか？',
-      a: 'ほぼ確実に。これは標準的なWebアプリです（WebGL、ピアツーピアなし）。学校がYouTubeまたはGoogleクラスルームを許可している場合、LexiClashは動作します。'
+      a: '学校のフィルターによります。普通のウェブサイトなので、授業の前に学校の端末で lexiclash.live を開いて確認してください。ブロックされていたら、IT担当に許可を依頼してください。'
     }
   ],
   moreTitle: '教師向けの詳細',
@@ -351,7 +351,7 @@ const es: LocaleContent = {
   twitterTitle: 'Juegos de palabras para el aula — Gratis',
   twitterDescription: 'Juegos de palabras multijugador en vivo. Sin inicio de sesion, sin descargas. 7 días gratis.',
   heroTitle: 'Juegos de palabras para el aula — sin inicio de sesión, sin descargas, sin preparación.',
-  intro: 'La mayoría de los juegos de aula requieren cuentas de estudiantes, una instalación de aplicación, o ambos. LexiClash solo necesita un código de 6 caracteres. Proyéctalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase está jugando un juego de palabras en vivo en segundos — basado en navegador, nada que instalar. La mecánica de juego de formación de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografía y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparación realmente cero. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
+  intro: 'Muchos juegos de aula requieren cuentas de estudiantes, una instalación de aplicación, o ambos. LexiClash solo necesita un código de 6 caracteres. Proyéctalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase está jugando un juego de palabras en vivo en segundos — basado en navegador, nada que instalar. La mecánica de juego de formación de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografía y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparación realmente cero. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
   geoQuestion: '¿Cómo se juegan juegos de palabras en el aula sin cuentas de estudiantes?',
   ctaStart: 'Prueba una partida de clase',
   ctaCduel: 'Ejecutar un duelo 1v1',
@@ -360,11 +360,11 @@ const es: LocaleContent = {
   fits: [
     {
       title: 'Juega en menos de un minuto',
-      desc: 'Sin registro de cuenta, sin instalación de aplicación, sin flujo de aprobación. Genera un código, proyéctalo, los estudiantes se unen e inmediatamente juegan.'
+      desc: 'Sin cuentas de alumnos y sin instalar ninguna aplicación. Genera un código, proyéctalo, los estudiantes se unen e inmediatamente juegan.'
     },
     {
       title: 'En cualquier dispositivo',
-      desc: 'Teléfonos, tabletas, laptops o una mezcla en una sala. Sin WiFi necesario — funciona en punto de acceso, red escolar, o internet en casa.'
+      desc: 'Teléfonos, tabletas, laptops o una mezcla en una sala. Necesita conexión a internet: red escolar, punto de acceso o internet en casa.'
     },
     {
       title: 'Construye con tus propias palabras',
@@ -380,7 +380,7 @@ const es: LocaleContent = {
     },
     {
       title: 'Funciona en tecnologia antigua',
-      desc: 'Sin GPU requerida, sin gráficos sofisticados. Se ejecuta sin problemas en cualquier navegador escolar de los últimos 10 años.'
+      desc: 'No hay nada que instalar. Funciona en un navegador actualizado, también en Chromebooks.'
     }
   ],
   stepsTitle: 'En vivo en tres pasos',
@@ -422,7 +422,7 @@ const es: LocaleContent = {
     },
     {
       q: '¿Funcionará en nuestro WiFi escolar?',
-      a: 'Casi con seguridad. Es una aplicación web estándar (sin WebGL, sin peer-to-peer). Si tu escuela permite YouTube o Google Classroom, LexiClash funciona.'
+      a: 'Depende del filtro del centro. Es un sitio web, así que abre lexiclash.live en un dispositivo escolar antes de la clase. Si está bloqueado, pide a TI que lo permita.'
     }
   ],
   moreTitle: 'Más para maestros',
@@ -454,7 +454,7 @@ const he: LocaleContent = {
   twitterTitle: 'משחקי מילים לכיתה — חינם',
   twitterDescription: 'משחקי מילים מולטיפלייר בחיים. ללא התחברות, ללא הורדה. 7 ימים חינם.',
   heroTitle: 'משחקי מילים לכיתה — ללא התחברות, ללא הורדה, ללא הכנה.',
-  intro: 'רוב משחקי הכיתה דורשים חשבונות תלמידים, התקנת אפליקציה, או שניהם. LexiClash צריך רק קוד בן 6 תווים. הקרן אותו, תלמידים מקלידים אותו בכל מכשיר, וכל הכיתה משחקת משחק מילים חי בשניות — מבוסס דפדפן, אין צורך להתקין. מכניקת משחק יצירת מילים (מצא ואיית מילים אמיתיות ברשתות בסגנון בוגל, אנגרמות וגלגלים) הופכת אותו למושלם לחזרה על אוצר מילים, איות והפסקות למוח. הביא את רשימת המילים שלך או השתמש באחת מובנית לאפס הכנה אמיתי. תלמידים תמיד משחקים בחינם. מורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
+  intro: 'הרבה משחקי כיתה דורשים חשבונות תלמידים, התקנת אפליקציה, או שניהם. LexiClash צריך רק קוד בן 6 תווים. הקרן אותו, תלמידים מקלידים אותו בכל מכשיר, וכל הכיתה משחקת משחק מילים חי בשניות — מבוסס דפדפן, אין צורך להתקין. מכניקת משחק יצירת מילים (מצא ואיית מילים אמיתיות ברשתות בסגנון בוגל, אנגרמות וגלגלים) הופכת אותו למושלם לחזרה על אוצר מילים, איות והפסקות למוח. הביא את רשימת המילים שלך או השתמש באחת מובנית לאפס הכנה אמיתי. תלמידים תמיד משחקים בחינם. מורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   geoQuestion: 'איך מריצים משחקי מילים בכיתה בלי חשבונות לתלמידים?',
   ctaStart: 'נסו משחק כיתתי',
   ctaCduel: 'הפעל דו-קרב 1 על 1',
@@ -463,11 +463,11 @@ const he: LocaleContent = {
   fits: [
     {
       title: 'שחק בפחות מדקה',
-      desc: 'ללא הרשמה לחשבון, ללא התקנת אפליקציה, ללא זרימת אישור. צור קוד, הקרן אותו, תלמידים מצטרפים ומשחקים מיד.'
+      desc: 'ללא הרשמה לתלמידים וללא התקנת אפליקציה. צור קוד, הקרן אותו, תלמידים מצטרפים ומשחקים מיד.'
     },
     {
       title: 'בכל מכשיר',
-      desc: 'טלפונים, טאבלטים, למטופים או תערובת בחדר אחד. אין צורך ב-WiFi — עובד בחיבור חם, רשת בית ספר או אינטרנט ביתי.'
+      desc: 'טלפונים, טאבלטים, למטופים או תערובת בחדר אחד. צריך חיבור לאינטרנט: רשת בית הספר, נקודה חמה או אינטרנט ביתי.'
     },
     {
       title: 'בנה מהמילים שלך',
@@ -483,7 +483,7 @@ const he: LocaleContent = {
     },
     {
       title: 'עובד בטכנולוגיה ישנה',
-      desc: 'לא נדרש GPU, אין גרפיקה מופנקת. פועל בצורה חלקה בכל דפדפן בית ספר מהעשר השנים האחרונות.'
+      desc: 'אין מה להתקין. רץ בדפדפן מעודכן, גם ב-Chromebook.'
     }
   ],
   stepsTitle: 'חי בשלושה שלבים',
@@ -525,7 +525,7 @@ const he: LocaleContent = {
     },
     {
       q: 'האם זה יעבוד ב-WiFi של בית הספר שלנו?',
-      a: 'כמעט בוודאות. זו אפליקציה ווב סטנדרטית (ללא WebGL, ללא peer-to-peer). אם בית הספר שלך מאפשר YouTube או Google Classroom, LexiClash עובד.'
+      a: 'זה תלוי בסינון של בית הספר. זה אתר רגיל, אז כדאי לפתוח את lexiclash.live במכשיר של בית הספר לפני השיעור. אם הוא חסום, בקשו מצוות המחשוב לאשר אותו.'
     }
   ],
   moreTitle: 'עוד למורים',
@@ -557,7 +557,7 @@ const ru: LocaleContent = {
   twitterTitle: 'Словесные игры для класса — Бесплатно',
   twitterDescription: 'Живые многопользовательские словесные игры. Без входа, без загрузки. 7 дней бесплатно.',
   heroTitle: 'Словесные игры для класса — без входа, без загрузки, без подготовки.',
-  intro: 'Большинство классных игр требуют учетные записи учеников, установку приложения или оба варианта. LexiClash требует только код из 6 символов. Проецируйте его, ученики вводят его на любом устройстве, и весь класс играет в живую словесную игру за считанные секунды — в браузере, ничего не надо устанавливать. Механика словообразования (ищите и пишите реальные слова на сетках в стиле Богла, анаграммы и колеса) идеальны для повторения словарного запаса, орфографии и пауз в мозгу. Принесите свой собственный список слов или используйте встроенный для истинной нулевой подготовки. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
+  intro: 'Многие классные игры требуют учетные записи учеников, установку приложения или оба варианта. LexiClash требует только код из 6 символов. Проецируйте его, ученики вводят его на любом устройстве, и весь класс играет в живую словесную игру за считанные секунды — в браузере, ничего не надо устанавливать. Механика словообразования (ищите и пишите реальные слова на сетках в стиле Богла, анаграммы и колеса) идеальны для повторения словарного запаса, орфографии и пауз в мозгу. Принесите свой собственный список слов или используйте встроенный для истинной нулевой подготовки. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
   geoQuestion: 'Как провести словесные игры в классе без аккаунтов учеников?',
   ctaStart: 'Попробовать игру для класса',
   ctaCduel: 'Запустить поединок 1v1',
@@ -566,11 +566,11 @@ const ru: LocaleContent = {
   fits: [
     {
       title: 'Играйте менее чем за минуту',
-      desc: 'Без регистрации учетной записи, без установки приложения, без рабочего процесса утверждения. Создайте код, проецируйте его, ученики присоединяются и сразу же играют.'
+      desc: 'Без аккаунтов для учеников и без установки приложения. Создайте код, проецируйте его, ученики присоединяются и сразу же играют.'
     },
     {
       title: 'На любом устройстве',
-      desc: 'Телефоны, планшеты, ноутбуки или микс в одном помещении. WiFi не требуется — работает через горячую точку, школьную сеть или домашний интернет.'
+      desc: 'Телефоны, планшеты, ноутбуки или микс в одном помещении. Нужен интернет: школьная сеть, точка доступа с телефона или домашний интернет.'
     },
     {
       title: 'Создавайте из своих слов',
@@ -586,7 +586,7 @@ const ru: LocaleContent = {
     },
     {
       title: 'Работает на старых технологиях',
-      desc: 'Не требуется GPU, никакой причудливой графики. Плавно работает в любом школьном браузере последних 10 лет.'
+      desc: 'Ничего не нужно устанавливать. Работает в обновлённом браузере, в том числе на Chromebook.'
     }
   ],
   stepsTitle: 'В прямом эфире за три этапа',
@@ -628,7 +628,7 @@ const ru: LocaleContent = {
     },
     {
       q: 'Будет ли работать на школьном WiFi?',
-      a: 'Почти наверняка. Это стандартное веб-приложение (без WebGL, без peer-to-peer). Если ваша школа разрешает YouTube или Google Classroom, LexiClash работает.'
+      a: 'Это зависит от школьного фильтра. Это обычный сайт, поэтому откройте lexiclash.live на школьном устройстве до урока. Если он заблокирован, попросите IT-отдел его разрешить.'
     }
   ],
   moreTitle: 'Больше для учителей',

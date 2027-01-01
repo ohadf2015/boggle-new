@@ -47,28 +47,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Quizlet?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Quizlet has a free tier and locks key features (offline mode, ad-free, custom images, advanced study modes) behind Quizlet Plus ($35.99/year).' },
-  { q: 'Do students need to create accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code displayed by the teacher. Quizlet requires an account (or parental consent for under-13 students) and an email address per student.' },
-  { q: 'Is LexiClash like Quizlet?', a: 'Different category. Quizlet is flashcard-based — students drill term-definition pairs. LexiClash is a word-formation game — students search for words on Boggle-style grids, anagrams, and word wheels. Better for spelling, recall, and pattern recognition than memorization-focused flashcards.' },
-  { q: 'Can teachers use their own word lists?', a: 'Yes on both platforms. LexiClash teachers upload custom vocabulary lists from any unit or curriculum and use them in 1v1 duels, whole-class games, or assigned practice. No import format restrictions.' },
-  { q: 'Which is better for ESL or English language learners?', a: 'LexiClash has built-in dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian — useful for ESL, Hebrew immersion, and bilingual programs. Quizlet supports many languages for user-generated decks but the platform UI is English-first and doesn’t have multilingual classroom multiplayer.' },
-  { q: 'Does LexiClash have multiplayer like Quizlet Live?', a: 'Yes — but with key differences. LexiClash multiplayer is real-time and requires zero student accounts (6-character join code). Quizlet Live requires student accounts and is gated behind Quizlet Plus for full features.' },
-  { q: 'How do I track student progress?', a: 'LexiClash teacher dashboard shows per-student accuracy, missed words, and class-wide patterns (which words tripped the most students). Quizlet has its own analytics but key views (mastery tracking, individual progress reports) are paid features.' },
+  { q: 'Is LexiClash a free alternative to Quizlet?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Quizlet is free to start, with a paid Quizlet Plus subscription for more features; quizlet.com has the current prices.' },
+  { q: 'Do students need to create accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code displayed by the teacher. On Quizlet, the help center says joining a class needs an account or a login (help.quizlet.com, checked January 1, 2027).' },
+  { q: 'Is LexiClash like Quizlet?', a: 'Different category. Quizlet is built around study sets: flashcards, Learn, practice tests and study guides. LexiClash is a word-formation game: students search for words on Boggle-style grids, anagrams, and word wheels. Pick Quizlet for learning definitions, and LexiClash for spelling and finding words against the clock.' },
+  { q: 'Can teachers use their own word lists?', a: 'Yes on both platforms. LexiClash teachers upload custom vocabulary lists from any unit or curriculum and use them in 1v1 duels, whole-class games, or assigned practice. Lists can be typed in, pasted, or uploaded as a text, CSV or TSV file.' },
+  { q: 'Which is better for ESL or English language learners?', a: 'LexiClash has built-in dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian — useful for ESL, Hebrew immersion, and bilingual programs. Quizlet’s app is listed in English and 16 other languages, which covers a lot of language classes. The difference is the activity: LexiClash checks each word a student builds against a dictionary in the game’s language.' },
+  { q: 'Does LexiClash have multiplayer like Quizlet Live?', a: 'Yes. A LexiClash class game is live for up to 50 students, who join with a 6-character code and no account. Quizlet has its own class game, Quizlet Live. In LexiClash the game itself is building words from letters.' },
+  { q: 'How do I track student progress?', a: 'The LexiClash teacher dashboard, part of Teacher Pro, shows per-student accuracy, missed words, and which words tripped the most students. Quizlet has its own teacher tools; quizlet.com lists what each plan includes.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Price', '7 days free, then $9/mo', 'Free tier with ads; Quizlet Plus $36/yr'],
-  ['No student signup', '✓ 6-character join code', '✗ Account required'],
-  ['Game type', 'Word-formation (Boggle/Wheel/Anagram)', 'Flashcards + multiple-choice'],
-  ['Live whole-class multiplayer', '✓', '✓ Quizlet Plus'],
-  ['1v1 duels with student pairing', '✓', '✗'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'User-generated decks only'],
+  ['Price', '7 days free, then $9/mo', 'Free to start; Quizlet Plus is a paid subscription'],
+  ['No student signup', '✓ 6-character join code', 'Account needed to join a class'],
+  ['Game type', 'Word-formation (Boggle/Wheel/Anagram)', 'Flashcards, Learn, practice tests'],
+  ['Live whole-class multiplayer', '✓ Up to 50', '✓ Quizlet Live'],
+  ['Other ways to play', '1v1 duels, homework', 'Solo study modes'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'App in 17 languages'],
   ['Custom curriculum word lists', '✓', '✓'],
-  ['Class analytics dashboard', '✓ Teacher Pro', 'Limited free; paid for full'],
-  ['Ads in classroom mode', '✗ None', 'Free tier shows ads'],
-  ['Mobile + browser', 'Browser-only (works on any device)', 'iOS/Android apps + web'],
+  ['Class analytics dashboard', '✓ Teacher Pro', 'See quizlet.com for what each plan includes'],
+  ['Ads in class games', 'None', 'See quizlet.com'],
+  ['Mobile + browser', 'Any browser, plus an Android app', 'iOS/Android apps + web'],
   ['Best for', 'Spelling, recall, pattern recognition', 'Term-definition memorization'],
-  ['Setup time', 'Under 60 seconds', '5-10 minutes (deck creation)'],
+  ['To start a game', 'Pick a built-in list or paste your own', 'Pick or create a study set'],
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -98,8 +98,8 @@ export default async function Page({ params }: PageProps) {
 
       <LandingHero
         eyebrow="LexiClash vs Quizlet"
-        title="Quizlet's great. LexiClash is what classrooms use when the budget is zero."
-        lead="Quizlet built the modern flashcard standard, and millions of students use it every day."
+        title="Quizlet's great. LexiClash is for when the class should build words."
+        lead="Quizlet is a strong study tool: flashcards, practice tests and study guides built from your own sets."
         actions={
           <>
             <LandingButton href={`/${locale}/education/classroom-game`}>Try LexiClash Free</LandingButton>
@@ -112,10 +112,9 @@ export default async function Page({ params }: PageProps) {
         artTone="cyan"
         more={
           <p>
-            But for teachers running classroom vocabulary review with no budget, no IT permissions, and no time to set up
-            student accounts, LexiClash is built differently. Word-formation gameplay (not flashcards), no student signup
-            (6-character join code), live whole-class multiplayer, and six languages with native
-            dictionaries. Same vocabulary goal, opposite philosophy.
+            For live vocabulary review without setting up student accounts, LexiClash takes a different route. Students
+            build words on a grid, join with a 6-character code, and play together in one live game. It works in six
+            languages with native dictionaries. Same vocabulary goal, a different kind of practice.
           </p>
         }
       >
@@ -130,7 +129,7 @@ export default async function Page({ params }: PageProps) {
         <CompareTable
           columns={['Feature', 'LexiClash', 'Quizlet']}
           rows={compareRows.map((row) => [...row])}
-          caption="Quizlet pricing as of 2026: free tier with ads + Quizlet Plus $35.99/year for ad-free + offline + advanced features."
+          caption="Quizlet details from its help center and App Store listing, checked January 1, 2027. See quizlet.com for current prices and plan features."
         />
       </Section>
 
@@ -139,11 +138,11 @@ export default async function Page({ params }: PageProps) {
           variant="paper"
           items={[
             { title: 'No student accounts required', desc: 'Students don’t need an email or a password. They type a 6-character join code and a display name, and play.' },
-            { title: 'Spelling + word-pattern practice', desc: 'Flashcards drill memorization. Word-formation games drill spelling, letter patterns, and recall under time pressure — different cognitive skills, both useful.' },
-            { title: 'Whole-class multiplayer', desc: 'Quizlet Live full features need Quizlet Plus. A LexiClash class game supports up to 50 students: 7 days free with a card, then $9 a month.' },
-            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash has full dictionaries in EN/HE/ES/SV/JA/RU. Quizlet relies on user-generated decks for non-English content.' },
-            { title: 'No ads in classroom', desc: 'Quizlet free tier shows ads to students during sessions. LexiClash classroom mode is ad-free.' },
-            { title: 'Faster setup', desc: 'Quizlet decks take 5-10 minutes to create. LexiClash word lists upload in under a minute, and most teachers use one of the built-in lists for instant play.' },
+            { title: 'Spelling + word-pattern practice', desc: 'Flashcards are made for memorizing definitions. Word-formation games have students spell, spot letter patterns and recall words against the clock. Both are useful.' },
+            { title: 'Whole-class multiplayer', desc: 'A LexiClash class game supports up to 50 students: 7 days free with a card, then $9 a month.' },
+            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash has full dictionaries in EN/HE/ES/SV/JA/RU. Every word a student builds is checked against the dictionary for that language.' },
+            { title: 'No ads in class games', desc: 'Students never see an ad in a LexiClash class game, during the trial or after it.' },
+            { title: 'Little to set up', desc: 'Pick one of the built-in word lists, or paste this week’s words, then share the code. There are no term and definition pairs to write.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
       </Section>
@@ -154,7 +153,7 @@ export default async function Page({ params }: PageProps) {
             LexiClash isn&apos;t trying to replace Quizlet. If your students need term-definition memorization (foreign language vocabulary
             paired with translations, science terminology, anatomy memorization), Quizlet&apos;s flashcard system is the right tool.
             LexiClash shines for spelling practice, vocabulary recall under time pressure, ESL word-pattern drilling, and
-            classroom-wide engagement. Many teachers use both: Quizlet for term-definition, LexiClash for review games.
+            whole-class games. The two fit together well: Quizlet for term-definition, LexiClash for review games.
           </p>
         </Prose>
       </Section>

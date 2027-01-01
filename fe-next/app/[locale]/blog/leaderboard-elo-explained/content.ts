@@ -22,7 +22,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
     title: 'How the LexiClash Leaderboard Actually Works: ELO, Tiers, and Seasons Explained',
     subtitle: 'What happens to your rating after a ranked game, taken from the code that calculates it.',
     category: 'Guide',
-    readTime: '9 min read',
+    readTime: '6 min read',
     authorName: 'Ohad Fisher',
     authorBio: 'I build LexiClash, ranked play and the rating system included.',
     sections: [

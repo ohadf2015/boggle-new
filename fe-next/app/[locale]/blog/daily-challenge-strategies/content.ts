@@ -327,7 +327,7 @@ Some days you'll crush it. Some days the board will crush you. Both are fine.`,
     subtitle: 'Taktik från tävlings-Scrabble, lite psykologi och en matematik-youtubers syn på Wordle. Sådant du kan använda redan i dagens utmaning.',
     category: 'Strategi',
     readTime: '12 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
@@ -482,7 +482,7 @@ Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det
     subtitle: '競技スクラブルの戦術、少しの心理学、そして数学系YouTuberのWordleの考え方。今日のチャレンジですぐに使えるものを集めました。',
     category: '戦略',
     readTime: '読了時間：12分',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
@@ -792,7 +792,7 @@ Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det
     subtitle: 'Tácticas de Scrabble competitivo, un poco de psicología y la mirada de un youtuber de matemáticas sobre Wordle. Cosas que puedes usar en el desafío de hoy.',
     category: 'Estrategia',
     readTime: '12 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {

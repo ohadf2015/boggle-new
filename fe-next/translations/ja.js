@@ -4598,7 +4598,7 @@ const ja = {
     "language": "Japanese",
     "showcase3d": {
       "title": "日本語の単語ゲーム | LexiClash 無料マルチプレイ オンライン",
-      "description": "日本語のオンライン単語ゲームをリアルタイムで最大4人でプレイ。コンボを構築し、グローバルランキングを登り、無料でプレイ — ダウンロード不要、登録不要、ブラウザで。"
+      "description": "日本語のオンライン単語ゲームをリアルタイムで最大50人でプレイ。コンボを構築し、グローバルランキングを登り、無料でプレイ — ダウンロード不要、登録不要、ブラウザで。"
     },
     "leaderboard": {
       "title": "単語ゲームランキング｜トッププレイヤーをライブで | LexiClash",
@@ -4701,7 +4701,7 @@ const ja = {
     },
     "brain": {
       "title": "ブレインジム - ワードゲーム脳トレ＆認知ドリル",
-      "description": "LexiClashのワードドリルで脳を鍛えよう！ライトニングラウンド、メモリーハント、パターンスイッチャー。ブレインスコアを追跡。",
+      "description": "LexiClashのワードドリルで脳を鍛えよう！ライトニングラウンド、メモリーハント、コンボマスター、レアジェム。ブレインスコアを追跡。",
       "ogTitle": "ブレインジム - ワードゲーム脳トレ",
       "ogDescription": "認知ワードドリルで頭を鍛えよう。上達を追跡！"
     },
@@ -4949,7 +4949,7 @@ const ja = {
     },
     "educationHub": {
       "title": "教室向け無料語彙ゲーム — 生徒のログイン不要",
-      "description": "教室で使える無料の単語・語彙ゲーム。生徒のアカウント不要、広告なし、ダウンロードなし。自分の単語リストを使い、クラス全体でマルチプレイ、6言語対応。",
+      "description": "教室で使える単語・語彙ゲーム。生徒は無料でアカウント不要、クラスのゲームに広告なし。先生はカード登録で7日間無料、その後は月$9。",
       "ogTitle": "教室向け無料語彙ゲーム",
       "ogDescription": "生徒のログイン不要、広告なし — 自分の単語リストでクラス全体の単語ゲーム、6言語対応。"
     },
@@ -6907,7 +6907,7 @@ const ja = {
       "playPractice": "練習",
       "playMultiplayer": "対戦",
       "demoCaption": "遊び方",
-      "freeBadge": "ずっと無料",
+      "freeBadge": "無料",
       "tutorial": {
         "tag": "ステップ 1 · 遊び方",
         "heading": "なぞって",
@@ -7562,11 +7562,11 @@ const ja = {
     "tryDailyChallenge": "デイリーチャレンジに挑戦",
     "tryDailyChallengeDesc": "みんな同じパズル。あなたは何位？",
     "goMultiplayer": "フレンドと対戦",
-    "goMultiplayerDesc": "生身の相手と本気の勝負。勝てば自慢できる",
+    "goMultiplayerDesc": "ライブの部屋で、友達とも、公開マッチでも",
     "goMultiplayerFromDaily": "1回で終わり？",
-    "goMultiplayerFromDailyDesc": "対戦は無制限。生身の相手と、明日を待たずに勝負",
+    "goMultiplayerFromDailyDesc": "対戦は無制限。ほかのプレイヤーと、明日を待たずに勝負",
     "goMultiplayerFromBots": "本物の相手と対戦",
-    "goMultiplayerFromBotsDesc": "ボットは練習用。本物のプレイヤーが待ってるよ",
+    "goMultiplayerFromBotsDesc": "ボットは練習用。次はライブの部屋で遊ぼう",
     "brainTraining": "脳トレーニング",
     "brainTrainingDesc": "頭の体操でレベルアップ"
   },
@@ -10191,7 +10191,7 @@ const ja = {
       "communityContent": "LexiClashのプレイヤーは40カ国以上、6言語にわたります。グローバルリーダーボードで競い合い、デイリーチャレンジの結果を共有し、新しいワード戦略を発見するコミュニティに参加しましょう。ヒント、アップデート、コミュニティハイライトはInstagram @lexi.clashをフォロー。",
       "showcase3d": {
         "title": "LexiClash：単語の世界へ | 無料マルチプレイ単語ゲーム",
-        "description": "盤面で単語を引き、コンボを繋いで、1v3のリアルタイム戦で全員を倒す。王座を手にしろ。"
+        "description": "盤面で単語を引き、コンボを繋いで、リアルタイム戦で全員を倒す。王座を手にしろ。"
       }
     },
     "firstTimer": {
@@ -11251,7 +11251,7 @@ const ja = {
         },
         {
           "q": "無料ですか？",
-          "a": "はい、完全無料です。ダウンロード不要、登録不要、広告なし。どのデバイスのブラウザでもプレイできます。"
+          "a": "はい、完全無料です。ダウンロード不要、登録不要。どのデバイスのブラウザでもプレイできます。"
         },
         {
           "q": "世界記録は見られますか？",
@@ -12670,20 +12670,7 @@ const ja = {
       "advanced": "上級者",
       "expert": "エキスパート",
       "master": "マスター"
-    },
-    "tips": {
-      "tip1": "3週間の単語トレーニングで思考が15%速く。",
-      "tip2": "単語パズルは脳トレアプリより記憶に効く。デューク大が78週間追跡。",
-      "tip3": "ちょっとの単語遊びで集中力の脳内物質が2.3%アップ。",
-      "tip4": "16件の研究が一致。脳トレは効く。",
-      "tip5": "脳の健康の約半分は自分次第。使い続けよう。",
-      "source1": "NIH",
-      "source2": "デューク大学",
-      "source3": "脳化学研究",
-      "source4": "NIHメタ分析",
-      "source5": "National Geographic"
-    },
-    "sourceLabel": "出典"
+    }
   },
   "levelUp": {
     "title": "レベルアップ!",
@@ -15957,7 +15944,7 @@ const ja = {
       "trialPreview": "Proプレビュー：このページはあと{{days}}日間開けます。その後はProが必要です。",
       "trialPreviewCta": "Proで使い続ける",
       "trialEnded": "Proプレビューは終了しました。クラスとゲームの記録はそのまま残っています。Proにすると、このページがまた使えます。",
-      "freeKeeps": "無料プランでも、教室向けゲーム{{modes}}種類、自分の単語リスト、広告なしの環境はそのまま使えます。",
+      "freeKeeps": "生徒はいつでも無料、広告なしで遊べます。教室向けゲーム{{modes}}種類と自分の単語リストは、カード登録で7日間無料で試せます。",
       "cta": "Proで使えるようにする（月額 {{price}}）"
     },
     "digest": {
@@ -18425,7 +18412,7 @@ const ja = {
         }
       },
       "modes": {
-        "title": "6つのモードを1つのプラットフォームで。毎日違う遊び方ができます",
+        "title": "複数のモードを1つのプラットフォームで。日替わりで使い分けられます",
         "teaches": "身につく力",
         "classroom_game": {
           "tag": "ライブ",
@@ -18508,7 +18495,7 @@ const ja = {
         },
         "q6": {
           "q": "Kahoot・Quizlet・Wordwallと、何が違うのですか？",
-          "a": "ネイティブな多言語対応、生徒への広告ゼロの約束、1つで6つのモード、各国の実際の言葉。"
+          "a": "ネイティブな多言語対応、生徒には広告なし、1つで複数のモード、言語ごとの辞書。"
         },
         "q7": {
           "q": "生徒の成績が見られますか？",
@@ -18646,7 +18633,7 @@ const ja = {
         "title": "Gimkit Basic：Pro Exclusiveモードは5名まで。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
         "lede": "Gimkitのヘルプ（プレイヤー上限）によると、Gimkit BasicメンバーのPro Exclusiveモードは5名まで。LexiClashなら、5席の枠に縛られず最大50人でライブゲームを遊べます。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "gimkitTitle": "Gimkit Basic：Pro Exclusiveモードは5名まで",
-        "gimkitBody": "注目モード：Basicで無制限。Pro Exclusiveモード：アップグレードするまで5名まで。クラス全員でそのモードを使いたくても同じです。",
+        "gimkitBody": "注目モード：Basicで無制限。Pro Exclusiveモード：アップグレードするまで5名まで。クラス全員でそのモードを使いたくても同じです。（2027年1月時点）",
         "lexiTitle": "LexiClash：7日間無料、その後は月$9",
         "lexiBody": "ライブの単語ゲームに最大50人。公開している上限はこれだけで、5席に縮むモードはありません。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Gimkit help:",
@@ -18659,16 +18646,16 @@ const ja = {
     "vsMentimeter": {
       "free50": {
         "eyebrow": "上限と料金：正直な比較",
-        "title": "Mentimeter Free: 月50プレイヤー参加。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
-        "lede": "Mentimeterのヘルプは月あたり最大50プレイヤー参加と公開し、料金表は Participants per month: 50 と記載。カウンターはアカウント作成日にリセットされ、50超の1回のプレゼンには8時間の猶予があります。無料マーケ文言は Unlimited participants once per month。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
+        "title": "Mentimeter Free: 2026年11月4日より前に作成したアカウントは月50人の参加者。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Mentimeterのヘルプ（2026年11月13日付）には、2種類の無料プランが書かれています。2026年11月4日より前に作成したアカウントは参加者が月50人が上限で、カウンターはアカウント作成日にリセットされます。それより後に作成したアカウントは参加者数の上限がない代わりに、終了後に見られる結果の数が限られます。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "mentiTitle": "Mentimeter Free（無料）— 公開上限",
-        "mentiBody": "Help: 月50プレイヤー参加。料金表 Free: Participants per month: 50。アカウント作成日にリセット。50超の1回は8時間猶予。",
+        "mentiBody": "2026年11月4日より前のアカウント：参加者は月50人が上限。月に1回は50人を超えても8時間続けられます。新しいアカウント：参加者数の上限なし、終了後の結果表示に制限あり。",
         "lexiTitle": "LexiClash：7日間無料、その後は月$9",
         "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。月ごとの参加者カウンターはありません。",
         "citePrefix": "Mentimeter:",
-        "citeHelpLabel": "Help — Free account（月50）",
-        "citePlansLabel": "plans?view=standard（表: 50）",
-        "citeSuffix": " — 月50プレイヤー参加; アカウント作成日にリセット; 8時間猶予。",
+        "citeHelpLabel": "ヘルプ：無料アカウントに含まれるもの",
+        "citePlansLabel": "プランのページ",
+        "citeSuffix": "（ヘルプ記事は2026年11月13日付、2027年1月確認）",
         "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
@@ -18676,15 +18663,15 @@ const ja = {
       "starter5": {
         "eyebrow": "上限と料金：正直な比較",
         "title": "Wooclap Starter: アクティブ設問5 / 30日。LexiClash: アクティブ設問メーターなし、7日間無料のあと月$9。",
-        "lede": "Wooclapヘルプ（2026年6月2日）は Starter 無料で最大5のアクティブ設問、30日で5超はアップグレードと公開。アクティブ＝ユニーク参加者からの3+回答。料金ページは 5 questions per month と Unlimited participants（最大1000）。LexiClashにアクティブ設問メーターはありません。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
+        "lede": "Wooclapのヘルプ（2026年11月18日付）によると、Starterはアクティブ設問5つまで無料で、30日間に5つを超えるとアップグレードを案内されます。アクティブとは、別々の参加者から3件以上の回答があった設問のことです。教育向け料金ページの記載は 5 questions per month と Unlimited participants です。LexiClashにアクティブ設問メーターはありません。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "wooTitle": "Wooclap Starter（無料）— 公開上限",
-        "wooBody": "Help: 最大5アクティブ設問; 30日で5超→アップグレード。アクティブ＝ユニーク参加者3+回答。Pricing: 5 questions per month; Unlimited participants; 最大1000。",
+        "wooBody": "ヘルプ：アクティブ設問は5つまで。30日間に5つを超えるとアップグレードの案内。アクティブ＝別々の参加者から3件以上の回答。料金：月5問、参加者数は全プランで無制限。",
         "lexiTitle": "LexiClash：7日間無料、その後は月$9",
         "lexiBody": "5アクティブ/30日の設問クォータなしのクラス語彙ゲーム。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help — pricing（5アクティブ / 30d）",
         "citePlansLabel": "pricing-education（5 questions/month）",
-        "citeSuffix": " — Starter: アクティブ設問5 / 30日; アクティブ＝ユニーク3+回答; 最大1000参加者。",
+        "citeSuffix": "（Starter：アクティブ設問5つ／30日、参加者数は無制限、2027年1月時点）",
         "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
@@ -18707,16 +18694,16 @@ const ja = {
     "vsClassPoint": {
       "basicFree": {
         "eyebrow": "上限と料金：正直な比較",
-        "title": "ClassPoint Basic Free: Max-25-class-size / PPTあたり5問。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
-        "lede": "ClassPointの料金は Basic Free: Max-25-class-size・PPTあたり5問・5種の質問・3つのDraggable・保存クラス3。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
+        "title": "ClassPoint Basic Free: クラスの上限25名、1プレゼンにつき5アクティビティ。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "2027年1月時点で、ClassPointの料金ページのBasic Freeは、クラスの上限25名、1プレゼンにつき5アクティビティ、5種類のアクティビティ、保存できるクラス3つです。ドラッグできるオブジェクトは無制限です。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "cpTitle": "ClassPoint Basic Free：公開上限",
-        "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 types · 3 Draggable · 3 saved classes。",
+        "cpBody": "クラスの上限25名 · 1プレゼンにつき5アクティビティ · 5種類 · 保存クラス3つ · ドラッグできるオブジェクトは無制限。（2027年1月時点）",
         "lexiTitle": "LexiClash：7日間無料、その後は月$9",
-        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。Max-25 / 5問/PPTの上限なし。",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。25名の上限も、1プレゼンあたりのアクティビティ数の制限もありません。",
         "citePrefix": "ClassPoint:",
-        "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
+        "citePlansLabel": "classpoint.io/pricing（Basic Free）",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
-        "citeSuffix": " — Basic Free: Max-25-class-size · 5 Questions per PPT。",
+        "citeSuffix": "（クラスの上限25名、1プレゼンにつき5アクティビティ）",
         "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
@@ -18770,23 +18757,23 @@ const ja = {
     "vsBlooket": {
       "gapsSet": {
         "eyebrow": "レポートのあと：正直な比較",
-        "title": "Blooket: Incorrect%で並べ替え、「Gaps Set」を手作業で再構築。LexiClash: miss → Liveディープリンク。",
-        "lede": "Blooketの Opportunities for Growth / Incorrect% フローは、結局宿題セットの手作業再構築で終わります。LexiClashは同じmissリストを reteach Live への自動ディープリンク（#1124）にします。新しいセットを書く必要はありません。",
-        "blooketTitle": "Blooket：手動の「Gaps Set」",
-        "blooketBody": "Questionsレポートを Incorrect% で並べ替え、Opportunities for Growth（Plus）を確認し、上位のmissをメモしてから Edit / Question Bank で「Gaps Set」を作り、宿題や集中復習として出します。診断は速いですが、reteachセットは手作業です。",
-        "lexiTitle": "LexiClash：miss-gapからの自動ディープリンク（#1124）",
-        "lexiBody": "前回レッスンのmissチップと教師の進捗には、すでに Unplugged / 2分 reteach Live のディープリンクがあります。ワンクリックでmiss単語をLiveに渡せます。「Gaps Set」も Question Bank も不要です。",
-        "citePrefix": "Blooket教師ガイド:",
-        "citeLabel": "Identify knowledge gaps in Blooket reports",
-        "citeSuffix": " — Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
-        "cta": "セットを作り直さずに miss-gap → Live を試す"
+        "title": "Blooket Plus: Incorrect %で並べ替えて新しいセットを作成。LexiClash: 間違えた単語から復習のライブゲームへ。",
+        "lede": "Blooket PlusではレポートをIncorrect %で並べ替えられ、Blooketは間違いの多かった問題で新しいセットを作ることを勧めています。LexiClashでは、クラスが間違えた単語から復習のライブゲームを開けるので、新しいセットを書く必要はありません。",
+        "blooketTitle": "Blooket Plus：間違えた問題で新しいセット",
+        "blooketBody": "レポートの問題一覧をIncorrect %で並べ替え、Question Bankを使うか元のセットをコピーして編集し、新しいセットを作ります。BlooketはこれをPlusの機能としています。（2027年1月時点）",
+        "lexiTitle": "LexiClash：間違えた単語で復習ゲーム",
+        "lexiBody": "クラスゲームのあと、先生には間違えた単語と復習のライブゲームへのリンクが表示されます。ワンクリックで次のゲームに単語が入ります。",
+        "citePrefix": "Blooketのヘルプ：",
+        "citeLabel": "How to Identify Opportunities for Further Review",
+        "citeSuffix": "（Blooket Plusの機能）",
+        "cta": "ライブのクラスゲームを試す"
       },
       "freeTier": {
         "eyebrow": "上限と料金：正直な比較",
         "title": "Blooket Starter: ライブ最大60プレイヤー + 宿題14日。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
         "lede": "Blooketのヘルプとアップグレードページは、Starter無料でライブ最大60プレイヤー・宿題期限最大14日（Plusは300プレイヤー / 365日）と公開しています。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "blooketTitle": "Blooket Starter（無料）— 公開上限",
-        "blooketBody": "無料ライブは最大60プレイヤー。Plusは最大300プレイヤー。宿題期限はStarter最大14日、Plus最大365日。",
+        "blooketBody": "無料ライブは最大60プレイヤー。Plusは最大300プレイヤー（Racingとチーム戦を除く）。宿題期限はStarter最大14日、Plus最大365日。（2027年1月時点）",
         "lexiTitle": "LexiClash：7日間無料、その後は月$9",
         "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Blooket help / upgrade:",
@@ -21932,9 +21919,9 @@ const ja = {
     "cap0Title": "言葉をなぞる",
     "cap0Body": "ボード上をドラッグすると、文字が光っていく。",
     "cap1Title": "コンボをつなぐ",
-    "cap1Body": "言葉を続けてつなげると、スコア倍率が爆発。",
+    "cap1Body": "言葉を続けてつなげると、ボーナス得点。",
     "cap2Title": "全員に勝つ",
-    "cap2Body": "ライブボードでライバル3人に勝とう。",
+    "cap2Body": "ライブボードで部屋の全員に勝とう。",
     "cap3Title": "王冠をつかむ",
     "cap3Body": "ランキング1位に立って、勝利を叫ぼう。",
     "scrollHint": "スクロールしてプレイ",
@@ -21949,9 +21936,9 @@ const ja = {
     "mode1Tag": "デイリー · ソロ",
     "mode1": "1つのボード。1回の挑戦。",
     "mode1Body": "全員が同じデイリーボードに挑戦。日付が変わる前に世界ランキングを駆け上がろう。",
-    "mode2Tag": "最大1v3",
+    "mode2Tag": "2〜50人",
     "mode2": "リアルタイムパーティー戦",
-    "mode2Body": "4人、1つのライブボード、容赦なし。最高スコアが勝つ。",
+    "mode2Body": "1つの部屋、1つのライブボード、容赦なし。最高スコアが勝つ。",
     "mode3Tag": "6言語",
     "mode3": "あなたの言語でプレイ",
     "mode3Body": "日本語、英語、スウェーデン語、ヘブライ語、スペイン語。あなたの言葉、あなたの土俵。",
@@ -21960,9 +21947,9 @@ const ja = {
     "floatCta": "無料でプレイ",
     "faqTitle": "よくある質問",
     "faqQ1": "LexiClashは無料ですか?",
-    "faqA1": "はい。LexiClashは無料のオンライン単語ゲームで、ブラウザでそのままプレイできます。ダウンロードもサインアップも不要。ページを開けばすぐラウンドが始まります。",
+    "faqA1": "はい。LexiClashは広告で運営する無料のオンライン単語ゲームで、ブラウザでそのままプレイできます。ダウンロードもサインアップも不要。ページを開けばすぐラウンドが始まります。",
     "faqQ2": "友達とマルチプレイで単語バトルできますか?",
-    "faqA2": "はい。最大4人がリアルタイムで1つのライブボードを競う1v3単語バトルに参加できます。順番待ちのターン制より、ずっとテンポよく遊べます。",
+    "faqA2": "はい。部屋を作ってリンクを送れば、最大50人がリアルタイムで1つのライブボードを競えます。順番待ちのターン制より、ずっとテンポよく遊べます。",
     "faqQ3": "スクラブルのようなものですか?",
     "faqA3": "言葉好きなのは同じで、ずっと速い。順番にタイルを置く代わりに、時間内にライブボードの文字をなぞります。無料で遊べるスクラブル代わりの対戦ゲームです。",
     "faqQ4": "何言語でプレイできますか?",
@@ -22288,7 +22275,7 @@ const ja = {
   "supporter": {
     "card": {
       "title": "LexiClashを楽しんでいますか？",
-      "body": "LexiClashを無料・広告なしで維持するためにご支援ください。サポータープランは近日公開予定です。",
+      "body": "LexiClashを無料で維持するためにご支援ください。サポータープランは近日公開予定です。",
       "cta": "興味があります",
       "thanks": "リストに追加しました。サポータープランが始まったらお知らせします。"
     }

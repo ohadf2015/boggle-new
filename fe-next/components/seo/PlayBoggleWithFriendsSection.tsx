@@ -4,12 +4,12 @@ import { CompareTable, LandingButton, Mark, Prose, Section, Steps } from '@/comp
  * Answer-first block for the "play boggle online with others" /
  * "boggle with friends online" cluster. Facts are the live lobby, not copy:
  * InviteCard (QR of the join URL, room code, one share button),
- * ROOM_CODE_LENGTH = 4, MAX_PLAYERS_PER_ROOM = 50, MAX_BOTS_PER_ROOM = 3,
+ * generateGameCode() makes 6 characters, MAX_PLAYERS_PER_ROOM = 50, MAX_BOTS_PER_ROOM = 3,
  * ALL_GAME_MODES in backend/modules/gameModeSelector.ts.
  * Admin-gated modes that are not in that rotation are omitted on purpose.
  */
 export const FRIENDS_ANSWER =
-  'LexiClash is a free Boggle-style game you can play online with friends. Open Multiplayer and create a room. The lobby shows a 4-letter room code, a QR of the join link, and a share button. Friends open that link in any browser, or type the code, and join the same live grid. No download and no account.';
+  'LexiClash is a free Boggle-style game you can play online with friends. Open Multiplayer and create a room. The lobby shows a 6-character room code, a QR of the join link, and a share button. Friends open that link in any browser, or type the code, and join the same live grid. No download and no account.';
 
 export const FRIENDS_MODES: ReadonlyArray<{
   mode: string;
@@ -45,7 +45,7 @@ const STEPS = [
   },
   {
     title: 'Share the code, the QR, or the link',
-    body: 'The lobby shows a 4-letter room code, a QR of the join link, and one share button. Read the code across the room, let someone scan the QR, or send the link.',
+    body: 'The lobby shows a 6-character room code, a QR of the join link, and one share button. Read the code across the room, let someone scan the QR, or send the link.',
   },
   {
     title: 'They join from any browser',

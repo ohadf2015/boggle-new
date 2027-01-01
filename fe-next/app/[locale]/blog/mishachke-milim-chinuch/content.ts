@@ -24,8 +24,8 @@ export const contentByLocale: Record<string, LocaleContent> = {
     heading: 'משחקי מילים בכיתה: שלוש דרכים לנסות בשיעור עברית',
     subtitle: 'שלוש דרכים להכניס משחק מילים קצר לשיעור עברית, מה המחקר אומר על משחקים ולמידה, ומה כדאי לא לעשות.',
     category: 'חינוך',
-    readTime: '10 דקות קריאה',
-    authorName: 'נרד המילים',
+    readTime: '6 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'אני בונה את LexiClash, משחק מילים שאפשר לשחק גם בכיתה, וכותב כאן על משחקים ושפה.',
     sections: [
       {

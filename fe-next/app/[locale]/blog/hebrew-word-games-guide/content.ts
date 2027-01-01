@@ -253,7 +253,7 @@ One last example, because it shows how the system can fool you. The Hebrew for "
     title: 'Att Spela Ordspel på Hebreiska: Det Vackra Kaoset med Höger-till-Vänster',
     subtitle: 'Rotsystem, saknade vokaler och varför att designa ett ordspel för hebreiska är som att lösa ett pussel inuti ett pussel.',
     category: 'Språk',
-    readTime: '12 min läsning',
+    readTime: '6 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Bygger LexiClash, spelar det på mer än ett språk och blir fortfarande lycklig varje gång tre slumpmässiga bokstäver visar sig vara en rot.',
     sections: [
@@ -352,7 +352,7 @@ Om ett spel godkänner slang beror på dess ordlista. Prova, det kostar bara nå
     title: 'ヘブライ語でワードゲーム：右から左への美しいカオス',
     subtitle: '語根のしくみ、書かれない母音、そしてヘブライ語のワードゲーム作りが「パズルの中のパズル」である理由。',
     category: '言語',
-    readTime: '12分で読めます',
+    readTime: '7分で読めます',
     authorName: 'Ohad Fisher',
     authorBio: 'LexiClashを作り、複数の言語で遊んでいる人。ランダムに見えた3文字が語根だと気づくたびに、今でもうれしくなる。',
     sections: [
@@ -451,7 +451,7 @@ yad（手）、yam（海）、dag（魚）のような短い単語を集めて�
     title: 'Jugar Juegos de Palabras en Hebreo: El Hermoso Caos de Derecha a Izquierda',
     subtitle: 'Sistemas de raíces, vocales ausentes y por qué diseñar un juego de palabras para hebreo es como resolver un rompecabezas dentro de otro.',
     category: 'Idioma',
-    readTime: '12 min de lectura',
+    readTime: '6 min de lectura',
     authorName: 'Ohad Fisher',
     authorBio: 'Hace LexiClash, lo juega en más de un idioma y todavía se emociona cada vez que tres letras al azar resultan ser una raíz.',
     sections: [

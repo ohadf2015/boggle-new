@@ -320,7 +320,7 @@ const content: Record<Locale, ToolContent> = {
     letterWords: '文字の単語',
     ctaTitle: 'もっと速く単語を見つける練習をしよう',
     ctaButton: 'LexiClashを無料でプレイ',
-    ctaDescription: 'リアルタイムのワードバトルで友達に挑戦。脳を鍛えよう！',
+    ctaDescription: 'リアルタイムのワードバトルで友達に挑戦しよう。',
     fullDictionaryNote: '長い単語から順に最大500語を表示。LexiClashのゲームと同じ辞書で判定しています。',
     howToTitle: 'アナグラム解析ツールの使い方',
     howToSteps: [

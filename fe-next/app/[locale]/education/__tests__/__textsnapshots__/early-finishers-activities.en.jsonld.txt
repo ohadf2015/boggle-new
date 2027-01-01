@@ -87,7 +87,7 @@
       "name": "Will they rush through their main work just to get to the game?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Some will, at first. Set clear rules: \"You must finish the work properly before you play.\" Use a checklist so they know what \"finished\" means. After a week, it becomes normal. Most teachers say the game actually motivates slower workers because they see peers playing."
+        "text": "Some will, at first. Set clear rules: \"You must finish the work properly before you play.\" Use a checklist so they know what \"finished\" means. After a week, it becomes normal."
       }
     },
     {

@@ -14,12 +14,6 @@ const OLD_COUNT = new RegExp(
   'iu',
 );
 
-/** Meta descriptions whose 28-day measuring window ends on 2027-01-01. Remove each entry with its fix. */
-const FROZEN: Record<string, number> = {
-  'app/[locale]/lexiclash-vs-apalabrados/page.tsx': 3,
-  'app/[locale]/lexiclash-vs-wordfeud/page.tsx': 3,
-};
-
 const files = execFileSync('git', ['ls-files', 'app', 'components', 'lib', 'translations', 'public/*.txt'], { encoding: 'utf8' })
   .split('\n')
   .filter((f) => /\.(tsx?|js|txt)$/.test(f) && !/__tests__|\.test\./.test(f));
@@ -32,7 +26,7 @@ describe('room player count in copy', () => {
       if (hits) found[file] = hits;
     }
     expect(files.length).toBeGreaterThan(1000);
-    expect(found).toEqual(FROZEN);
+    expect(found).toEqual({});
   });
 
   it.each(['en', 'he', 'sv', 'ja', 'es', 'ru'])('%s translations name the limit the server enforces', (locale) => {

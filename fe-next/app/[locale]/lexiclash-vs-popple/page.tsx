@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'LexiClash vs Popple — Which Grid Word Game Wins? | LexiClash',
-    description: 'LexiClash vs Popple compared: 30+ game modes vs single-grid format, multiplayer rooms with friends, 6 languages, brain training, adventure RPG. Which word game fits your play style?',
+    description: 'LexiClash vs Popple compared: both are live word games on a letter grid. One has attacks, the other has bigger rooms, six languages and a solo adventure. See which fits you.',
     keywords: 'lexiclash vs popple, popple alternative, real-time multiplayer word game, grid word puzzle, word games like popple, free multiplayer word game, best word game 2026, popple vs lexiclash',
     openGraph: {
       title: 'LexiClash vs Popple — Which Word Game Wins in 2026?',
-      description: 'Grid swipe vs letter-finding. Compare multiplayer, modes, languages, and why serious word gamers choose LexiClash.',
+      description: 'Two live word games on a letter grid. Compare multiplayer, modes, languages and price.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Popple — Which Is Better?',
-      description: 'Grid swipe vs letter-finding, 30+ modes vs single format. Full comparison inside.',
+      description: 'Two live word games on a letter grid. Full comparison inside.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages: {
         'x-default': `${BASE_URL}/en/lexiclash-vs-popple`,
         en: `${BASE_URL}/en/lexiclash-vs-popple`,
-        he: `${BASE_URL}/he/lexiclash-vs-popple`,
       },
     },
     robots: { index: isEnglish, follow: true },
@@ -52,27 +51,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'How is LexiClash different from Popple?',
-    a: 'Popple is a mobile-first grid swipe puzzle: you trace words on a 4×4 to 6×6 grid by swiping your finger, rack up combos and multipliers, and strategically use attacks (fog, tornado, freeze, mirror) against opponents. LexiClash is letter-finding on a shared board: you race to connect adjacent letters, find unlimited words per round, same simultaneous vibe. Popple is tactical sabotage + multiplier strategy. LexiClash is scanning + pattern recognition. Both are real-time competitive, completely different mechanics.',
+    a: 'They start from the same idea: trace words through neighbouring letters on a grid before time runs out. In Popple the grid is 4×4 to 6×6, fast finds build a combo multiplier, and you can hit opponents with attacks (fog, tornado, freeze, mirror). LexiClash multiplayer uses 5×5 to 7×7 grids and has no attacks. It also has other kinds of games around it, such as an adventure and daily word puzzles.',
   },
   {
     q: 'Does LexiClash have attack systems like Popple?',
-    a: 'No. Popple\'s attack/sabotage system (fog, tornado, freeze, mirror) is core to its identity and makes it unique. LexiClash doesn\'t include attacks — it focuses on finding as many words as you can and racing other players. Both are multiplayer-competitive, but LexiClash\'s energy comes from speed and volume, not strategic sabotage.',
+    a: 'No. Popple lets you send fog, tornado, freeze or mirror effects at the other players. In LexiClash nobody can touch your board. You win by finding more and longer words than everyone else.',
   },
   {
     q: 'Can you play LexiClash on mobile?',
-    a: 'Yes, web + Android (coming soon: iOS). Popple is iOS + Android + web. Both work on phones and tablets. LexiClash runs in your browser; Popple has native apps. LexiClash also works on desktop and TV, which Popple isn\'t optimized for.',
+    a: 'Yes. Both run in the browser on phones, tablets and computers, with nothing to install. LexiClash also has an Android app and a TV mode for showing a room on a big screen.',
   },
   {
     q: 'What about game modes and solo play?',
-    a: 'Popple is multiplayer-first with a single-grid format and a focus on competitive matchmaking. LexiClash has 30+ game modes: multiplayer (real-time, friends or matchmaking), adventure campaigns with 100+ levels and boss fights, five brain-training drill modes, daily challenges with global leaderboards, and solo classic games. If you want depth and variety, LexiClash has it. If you love Popple\'s focused multiplayer swipe-and-sabotage, that\'s its sweet spot.',
+    a: 'Popple has three: unlimited solo practice, a daily challenge with a leaderboard for each grid size, and multiplayer. LexiClash has multiplayer with friends or through matchmaking, an adventure with 70 levels and boss fights, four brain-training drills, daily challenges with leaderboards, and solo classic games. If you want one game with attacks, pick Popple. If you like switching between kinds of word games, pick LexiClash.',
   },
   {
     q: 'Is LexiClash free like Popple?',
-    a: 'Yes. LexiClash is completely free with rewarded-ad boosts (watch a short ad to unlock a power-up or reward). Popple is free with optional premium account + gem shop. Both are free to start; neither forces you to pay.',
+    a: 'Yes. LexiClash is free and paid for by ads, which can show on menus and results screens or between games, not during a multiplayer round. Popple calls itself completely free to play in the browser, and its shop takes gems you earn for avatar frames and streak freezes.',
   },
   {
     q: 'What about languages and accessibility?',
-    a: 'LexiClash: 6 languages (English, Hebrew with full RTL support, Swedish, Japanese, Spanish, Russian), with high-contrast and larger-text settings. Popple is English-only. If you play in Hebrew or other languages, LexiClash is the only choice. LexiClash also fully supports reduced-motion preferences (important for people sensitive to animations).',
+    a: 'LexiClash: 6 languages (English, Hebrew with full RTL support, Swedish, Japanese, Spanish, Russian), with high-contrast and larger-text settings. Popple checks words against an English word list of 172,727 words. If you want to play in Hebrew or another of those languages, pick LexiClash. It also respects the reduced-motion setting on your device.',
   },
 ];
 
@@ -100,7 +99,7 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
       <LandingHero
         eyebrow="LexiClash vs Popple"
         title="LexiClash vs Popple — Grid Swipe vs Letter Hunt"
-        lead="Both are real-time competitive multiplayer word games. Both are tactile, fast-paced, and weirdly addictive."
+        lead="Both are real-time competitive multiplayer word games. In both, you trace words on a letter grid against the clock."
         actions={
           <>
             <LandingButton href={`/${locale}/multiplayer`}>Try LexiClash Free</LandingButton>
@@ -111,29 +110,29 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
         artTone="cyan"
         more={
           <p>
-            But they play very differently. Popple puts you on a grid and you swipe words, rack up combos, and strategically attack your opponents with fog, tornado, freeze, and mirror effects. LexiClash drops you on a shared grid and asks you to find words by connecting adjacent letters, race everyone else simultaneously. Same vibe of real-time tension, wildly different playbooks. Here&apos;s the full breakdown so you can pick your game.
+            The big difference is what happens between players. In Popple you can attack opponents with fog, tornado, freeze, and mirror effects. In LexiClash everyone races on the same board and nobody can interfere. We make LexiClash. What we say about Popple comes from its own site, checked January 1, 2027.
           </p>
         }
       >
         <LinkPills items={[{ href: `/${locale}/brain`, label: 'Brain Drills' }]} />
       </LandingHero>
 
-      <Section title="The Honest Comparison">
+      <Section title="Side by Side">
         <CompareTable
           columns={['Feature', 'LexiClash', 'Popple']}
           rows={[
-            ['Game type', 'Grid letter-finding, simultaneous', 'Grid swipe puzzle, simultaneous'],
-            ['Tactile input', 'Click/tap adjacent letters', 'Finger swipe on grid'],
-            ['Core mechanic', 'Find unlimited words per round', 'Swipe words, rack combos & multipliers'],
-            ['Attack system', 'No (pure word-finding)', 'Yes (fog, tornado, freeze, mirror)'],
-            ['Game modes', '30+', '1 main mode + daily'],
-            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, 1v1 or teams'],
-            ['Solo gameplay', 'Extensive (adventure, drills, daily)', 'Minimal (daily streak only)'],
-            ['Languages', '5 (EN, HE, SV, JA, ES)', '1 (English)'],
+            ['Game type', 'Words on a letter grid, everyone at once', 'Words on a letter grid, everyone at once'],
+            ['Input', 'Swipe, drag or keyboard', 'Swipe or drag'],
+            ['Grid sizes', '5×5, 6×6 or 7×7 in multiplayer', '4×4, 5×5 or 6×6'],
+            ['Attack system', 'No', 'Yes (fog, tornado, freeze, mirror)'],
+            ['Game modes', 'Multiplayer, daily puzzles, adventure, Blast, drills', 'Practice, daily challenge, multiplayer'],
+            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, up to 10 players'],
+            ['Solo gameplay', 'Adventure, drills, daily puzzles', 'Unlimited practice, daily challenge'],
+            ['Languages', '6 (EN, HE, SV, JA, ES, RU)', 'English word list'],
             ['RTL support', 'Yes (Hebrew)', 'No'],
-            ['Platforms', 'Web + Android', 'iOS + Android + Web'],
-            ['No download needed', 'Yes (browser only)', 'Yes + app available'],
-            ['Free to play', 'Completely', 'Free with cosmetic/premium options'],
+            ['Platforms', 'Web + Android app', 'Web'],
+            ['No download needed', 'Yes', 'Yes'],
+            ['Free to play', 'Yes, with ads', 'Yes, with a gem shop'],
             ['Accessibility settings', 'Reduced motion, high contrast, larger text', 'Not checked'],
           ]}
         />
@@ -143,12 +142,12 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { title: 'Adventure Campaign', body: '100+ levels across 10 worlds with boss battles, upgrades, and loot. A full story mode that turns word hunting into a journey.' },
-            { title: 'Brain Training Drills', body: '5 dedicated modes (Memory Hunt, Combo Master, etc.) that sharpen specific cognitive skills. Gameplay designed around learning, not just winning.' },
-            { title: 'Multilingual & RTL', body: 'English, Hebrew (full RTL), Swedish, Japanese, Spanish, Russian. Play word games in your language. Hebrew speakers especially — this is the only option.' },
-            { title: 'Unlimited Game Modes', body: '30+ modes including Connections, Wordle-style daily, Blast (action), Party games, and more. Same core skill set, wildly different experiences.' },
-            { title: 'Global Leaderboards', body: 'Daily challenges with worldwide rankings. Integrated into adventure progression and multiple game types.' },
-            { title: 'No App Required', body: 'Runs in your browser. Open a link, play immediately. Popple has apps, which is nice, but a web game is always faster to jump into.' },
+            { title: 'Adventure Campaign', body: '70 levels across 10 worlds. Every word you spell is a hit, and each world ends in a boss battle.' },
+            { title: 'Brain Training Drills', body: 'Four short drills, such as Memory Hunt and Combo Master, for practicing one skill at a time.' },
+            { title: 'Multilingual & RTL', body: 'English, Hebrew (full RTL), Swedish, Japanese, Spanish, Russian. Each language has its own dictionary, and Hebrew is laid out right to left.' },
+            { title: 'More Kinds of Games', body: 'Connections, a Wordle-style daily, Blast and party games. All of them are about words, and each plays differently.' },
+            { title: 'Bigger Rooms', body: 'One LexiClash room holds up to 50 players, so a whole party can join from one link. A Popple game takes up to ten.' },
+            { title: 'Ranked Matches', body: 'Play ranked games with an ELO-style rating, then check the monthly season or the all-time leaderboard.' },
           ]}
         />
       </Section>
@@ -160,21 +159,21 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
             {
               tone: 'cyan',
               title: 'Popple (Swipe Model)',
-              body: "You get a grid (4×4 to 6×6). Your job: swipe words with your finger, rack up combo multipliers with consecutive words, and strategically deploy attacks (fog to obscure opponent grid, tornado to shuffle, freeze to lock input, mirror to flip view). Think Scrabble-meets-strategy-game. The sabotage system is what makes Popple unique — you're not just finding words, you're also managing what your opponent can do.",
+              body: "You get a grid (4×4 to 6×6). Your job: swipe words with your finger, find them quickly to build a combo multiplier, and send attacks that briefly scramble the other players' view: fog, tornado, freeze or mirror. Bigger grids ask for longer words, at least four letters on 5×5 and five on 6×6. You have to watch the board and the other players at once.",
             },
             {
               tone: 'pink',
               title: 'LexiClash (Hunt Model)',
-              body: "You get a grid of random letters. Your job: find as many words as possible by tapping or swiping to connect adjacent letters. No limit on how many you can make. It's scanning + pattern recognition + speed. Less chess-like than Popple, more arcade-like. Anyone can find something, but finding everything (and finding it fast) takes practice.",
+              body: "You get a grid of random letters. Your job: find as many words as possible by tapping or swiping to connect adjacent letters. No limit on how many you can make. The host sets the grid size, the timer and the shortest word that counts, from two to four letters. Anyone can find something, but finding everything (and finding it fast) takes practice.",
             },
           ]}
         />
       </Section>
 
-      <Section title="Why Popple Is Brilliant">
+      <Section title="What Popple Does Well">
         <Prose paper>
           <p>
-            Popple&apos;s attack system is genuinely clever. Fog, tornado, freeze, mirror — they&apos;re not random power-ups, they&apos;re tactical choices that add a whole strategic layer. You have to think: do I use my attack now to disrupt them mid-round, or save it for the final turn? Do I go for a combo multiplier or play safe? That decision-making is what makes Popple special. If you love the tactile swipe input + the head-to-head puzzle of managing attacks, Popple is exactly what you need.
+            Attacks give Popple a layer of choices that LexiClash doesn&apos;t have. Do you send fog now, or keep it for the last seconds? Do you chase the combo or look for one long word? It also lets you practice alone for as long as you like, with your own grid size and timer, and it explains its rules clearly in a set of guides. If you want to mess with your friends&apos; boards, play Popple.
           </p>
         </Prose>
       </Section>
@@ -188,7 +187,7 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
           variant="paper"
           items={[
             { href: `/${locale}/lexiclash-vs-wordle`, title: 'LexiClash vs Wordle', body: 'Unlimited vs 1 puzzle/day' },
-            { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'No interruptions, no bots' },
+            { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'Live rounds, no pay-to-win' },
             { href: `/${locale}/lexiclash-vs-puzzly-words`, title: 'LexiClash vs Puzzly Words', body: 'Grid vs Rack gameplay' },
           ]}
         />
@@ -200,13 +199,13 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
         body={
           <div className="flex flex-col gap-3">
             <p>
-              Popple is a fantastic game. If you love the tactile swipe input, the combo strategy, and especially the attack system (fog, tornado, freeze, mirror), that&apos;s your game. Period. The sabotage mechanic is genuinely unique and excellent.
+              If attacks sound like fun (fog, tornado, freeze, mirror), play Popple. You get a word grid, combos and a way to get in your friends&apos; way.
             </p>
             <p>
-              LexiClash is for people who want more: the same multiplayer rush, but also story campaigns, brain training, daily challenges, six languages, party games, and the freedom to play as much as they want. It&apos;s bigger, deeper, and weird in the best way.
+              If you want a bigger room, another language, or something different to play alone, pick LexiClash. It has an adventure, brain drills, daily challenges, party games and six languages.
             </p>
             <p>
-              Both are free. Both are real multiplayer. You honestly can&apos;t go wrong. But if you&apos;re scrolling this page, you probably want to see what LexiClash offers beyond the single-grid puzzle format. Here&apos;s your shot.
+              Both are free and open in a browser without an account, so try a round of each with the same friends.
             </p>
           </div>
         }

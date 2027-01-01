@@ -52,15 +52,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 type Tool = 'lexi' | 'wordwall' | 'kahoot' | 'quizlet';
 const rows: { label: string; marks: Record<Tool, boolean> }[] = [
   { label: 'מנוע ילידי לשש שפות (עברית RTL, יפנית IME)', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
-  { label: 'משחקי בניית-מילים לאוצר מילים', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
-  { label: 'משחק רב-משתתפים חי לכל הכיתה', marks: { lexi: true, wordwall: false, kahoot: true, quizlet: false } },
-  { label: 'ללא חשבון לתלמיד — מצטרפים בקוד', marks: { lexi: true, wordwall: true, kahoot: true, quizlet: false } },
-  { label: 'ללא פרסומות לתלמידים', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
-  { label: 'אימוני מוח וקוגניציה', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
+  { label: 'משחקי מילים (למשל אנגרמה)', marks: { lexi: true, wordwall: true, kahoot: false, quizlet: false } },
+  { label: 'משחק רב-משתתפים חי לכל הכיתה', marks: { lexi: true, wordwall: false, kahoot: true, quizlet: true } },
+  { label: 'משחק כיתתי שמצטרפים אליו בקוד', marks: { lexi: true, wordwall: false, kahoot: true, quizlet: false } },
   { label: 'תוכנית חינמית למורים', marks: { lexi: false, wordwall: true, kahoot: true, quizlet: true } },
   { label: 'מגוון רחב של תבניות פעילות', marks: { lexi: false, wordwall: true, kahoot: false, quizlet: false } },
   { label: 'דפי עבודה להדפסה', marks: { lexi: false, wordwall: true, kahoot: false, quizlet: false } },
-  { label: 'ספריית תוכן קהילתית ענקית', marks: { lexi: false, wordwall: true, kahoot: true, quizlet: true } },
+  { label: 'ספרייה גדולה של תוכן שיצרו מורים', marks: { lexi: false, wordwall: true, kahoot: true, quizlet: false } },
 ];
 
 const cols: { key: Tool; name: string; highlight?: boolean }[] = [
@@ -71,17 +69,17 @@ const cols: { key: Tool; name: string; highlight?: boolean }[] = [
 ];
 
 const verdicts: { name: string; tone: LandingTone; when: string }[] = [
-  { name: 'LexiClash', tone: 'lime', when: 'כשרוצים משחק אוצר מילים תחרותי וחי לכל הכיתה — בעברית מלאה (RTL), בלי חשבונות לתלמידים ובלי פרסומות. מעלים רשימת מילים משלכם ומשחקים תוך דקה, בלי הכנה.' },
-  { name: 'Wordwall', tone: 'cyan', when: 'כשצריך מגוון רחב של תבניות פעילות (התאמה, גרירה, חיפוש מילים) או דפי עבודה להדפסה. ספריית הקהילה עצומה — אבל את כל משחק בונים לבד מראש.' },
+  { name: 'LexiClash', tone: 'lime', when: 'כשרוצים משחק אוצר מילים תחרותי וחי לכל הכיתה — בעברית מלאה (RTL), בלי חשבונות לתלמידים ובלי פרסומות. בוחרים רשימת מילים מובנית או מדביקים רשימה משלכם, ומשתפים קוד.' },
+  { name: 'Wordwall', tone: 'cyan', when: 'כשצריך מגוון רחב של תבניות פעילות (התאמה, גרירה, חיפוש מילים) או דפי עבודה להדפסה. אפשר לבנות פעילות לבד או לבחור מתוך ספרייה של מיליוני פעילויות מוכנות.' },
   { name: 'Kahoot', tone: 'pink', when: 'כשרוצים אנרגיית "שעשועון" מהירה לחזרה בשאלות רב-ברירה. מוכר, קליל ומלא חיים — אבל המיקוד הוא בחידון, לא במשחק בניית מילים לאוצר מילים.' },
-  { name: 'Quizlet', tone: 'purple', when: 'כשצריך ספריית כרטיסיות אדירה ולמידה עצמית לקראת מבחן. חזק לשינון אישי — אבל Quizlet Live דורש חשבונות, והגרסה החינמית כוללת פרסומות.' },
+  { name: 'Quizlet', tone: 'purple', when: 'כשצריך כרטיסיות, מבחני תרגול ולמידה עצמית לקראת מבחן. יש גם Quizlet Live למשחק בכיתה. כדי להצטרף לכיתה ב-Quizlet צריך חשבון.' },
 ];
 
 const faqs = [
-  { q: 'מה ההבדל בין LexiClash ל-Wordwall?', a: 'Wordwall הוא בונה-פעילויות: המורה בונה משחק מתבנית (התאמה, גרירה, חיפוש מילים) ומשתף אותו. LexiClash הוא משחק אוצר מילים מוכן לשחק: מעלים רשימת מילים וכל הכיתה משחקת יחד בזמן אמת, בלי הכנה. Wordwall מנצח במגוון התבניות ובדפי העבודה להדפסה; LexiClash מנצח במשחק התחרותי החי, בעברית מלאה ובלי חשבונות לתלמידים.' },
-  { q: 'LexiClash או Kahoot — מה עדיף לאוצר מילים?', a: 'Kahoot מצוין לחזרה מהירה בשאלות רב-ברירה ולאנרגיית שעשועון, אבל הוא חידון — לא משחק בניית מילים. LexiClash בנוי סביב אוצר מילים: התלמידים מרכיבים מילים על לוח אותיות, גלגל או אנגרמה, וכך מתאמנים על איות, שליפה וזיהוי דפוסים — לא רק על בחירת תשובה מוכנה. שניהם בלי חשבון לתלמיד. ל-Kahoot יש תוכנית חינמית; ב-LexiClash מורים מקבלים 7 ימים חינם, ואז $9 לחודש.' },
-  { q: 'יש חלופה ל-Quizlet בעברית בלי חשבונות לתלמידים?', a: 'כן. Quizlet Live דורש שהתלמידים יפתחו חשבונות, והגרסה החינמית כוללת פרסומות. ב-LexiClash התלמידים מצטרפים בקוד בן 6 תווים בלי הרשמה ובלי פרסומות, ומשחקים משחק אוצר מילים חי במקום כרטיסיות. רשימת מילים קיימת אפשר פשוט להדביק לייבוא מהיר.' },
-  { q: 'מה הכלי הכי טוב למשחקי אוצר מילים לכיתה בעברית?', a: 'אין כלי אחד שמנצח בהכול. ל-LexiClash היתרון כשרוצים משחק אוצר מילים תחרותי וחי לכל הכיתה בעברית מלאה (RTL), בלי חשבונות לתלמידים ובלי פרסומות. Wordwall עדיף למגוון תבניות ולדפי עבודה להדפסה, Kahoot לחזרה בשאלות רב-ברירה, ו-Quizlet לשינון עצמי עם ספריית כרטיסיות גדולה.' },
+  { q: 'מה ההבדל בין LexiClash ל-Wordwall?', a: 'Wordwall הוא בונה-פעילויות: המורה בונה פעילות מתבנית (התאמה, גרירה, חיפוש מילים) או בוחר פעילות מוכנה, ומשתף אותה. LexiClash הוא משחק אוצר מילים מוכן לשחק: בוחרים או מדביקים רשימת מילים וכל הכיתה משחקת יחד בזמן אמת. Wordwall מנצח במגוון התבניות ובדפי העבודה להדפסה; LexiClash מנצח במשחק התחרותי החי, בעברית מלאה ובלי חשבונות לתלמידים.' },
+  { q: 'LexiClash או Kahoot — מה עדיף לאוצר מילים?', a: 'Kahoot מצוין לחזרה מהירה בשאלות רב-ברירה ולאנרגיית שעשועון, אבל הוא חידון ולא משחק בניית מילים. LexiClash בנוי סביב אוצר מילים: התלמידים מרכיבים מילים על לוח אותיות, גלגל או אנגרמה, וכך מתאמנים על איות, שליפה וזיהוי דפוסים. שניהם בלי חשבון לתלמיד. ל-Kahoot יש תוכנית חינמית; ב-LexiClash מורים מקבלים 7 ימים חינם, ואז $9 לחודש.' },
+  { q: 'יש חלופה ל-Quizlet בעברית בלי חשבונות לתלמידים?', a: 'כן. כדי להצטרף לכיתה ב-Quizlet התלמידים צריכים חשבון. ב-LexiClash התלמידים מצטרפים בקוד בן 6 תווים בלי הרשמה ובלי פרסומות, ומשחקים משחק אוצר מילים חי במקום כרטיסיות. רשימת מילים קיימת אפשר פשוט להדביק לייבוא מהיר.' },
+  { q: 'מה הכלי הכי טוב למשחקי אוצר מילים לכיתה בעברית?', a: 'אין כלי אחד שמנצח בהכול. ל-LexiClash היתרון כשרוצים משחק אוצר מילים תחרותי וחי לכל הכיתה בעברית מלאה (RTL), בלי חשבונות לתלמידים ובלי פרסומות. Wordwall עדיף למגוון תבניות ולדפי עבודה להדפסה, Kahoot לחזרה בשאלות רב-ברירה, ו-Quizlet לשינון עצמי עם כרטיסיות.' },
   { q: 'האם LexiClash בחינם?', a: 'חלקית. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. אפשר לשחק משחק כיתה לדוגמה עוד לפני שמוסיפים כרטיס.' },
   { q: 'צריך להתקין אפליקציה או לפתוח חשבונות?', a: 'לא. LexiClash עובד בכל דפדפן — מחשב, טאבלט או טלפון. המורה פותח חשבון; התלמידים מצטרפים בקוד בלי הרשמה ובלי הורדה.' },
 ];
@@ -107,11 +105,11 @@ export default async function Page({ params }: PageProps) {
     ],
   };
 
-  const cell = (on: boolean) =>
+  const cell = (on: boolean, tool: Tool) =>
     on ? (
       <span className="grid h-7 w-7 place-items-center rounded border-2 border-neo-black bg-neo-lime font-black text-neo-navy shadow-hard-sm" aria-label="כן">✓</span>
     ) : (
-      <span className="grid h-7 w-7 place-items-center rounded border-2 border-neo-black/30 text-lg text-neo-gray-200/40" aria-label="לא">—</span>
+      <span className="grid h-7 w-7 place-items-center rounded border-2 border-neo-black/30 text-lg text-neo-gray-200/40" aria-label={tool === 'lexi' ? 'לא' : 'לא צוין'}>—</span>
     );
 
   return (
@@ -156,8 +154,8 @@ export default async function Page({ params }: PageProps) {
           <CompareTable
             columns={[' ', ...cols.map((c) => c.name)]}
             highlight={cols.findIndex((c) => c.highlight) + 1}
-            rows={rows.map((r) => [r.label, ...cols.map((c) => <span key={c.key} className="flex justify-center">{cell(r.marks[c.key])}</span>)])}
-            caption="נכון ליוני 2026. כלים מתעדכנים — שווה לבדוק את האתר של כל מוצר."
+            rows={rows.map((r) => [r.label, ...cols.map((c) => <span key={c.key} className="flex justify-center">{cell(r.marks[c.key], c.key)}</span>)])}
+            caption="נבדק ב-1 בינואר 2027. אצל הכלים האחרים, הסימן — פירושו שלא מצאנו את זה בעמודים הרשמיים שבדקנו. כלים מתעדכנים, אז שווה לבדוק את האתר של כל מוצר."
           />
         </Section>
 
@@ -175,8 +173,8 @@ export default async function Page({ params }: PageProps) {
 
         <CtaBand
           tone="cyan"
-          title="הדרך היחידה לדעת — לשחק סיבוב אחד."
-          body="בוחרים רשימת מילים, מציגים קוד לכיתה, ומשחקים. חמש דקות, בלי הרשמה לתלמידים."
+          title="הכי פשוט לבדוק: לשחק סיבוב אחד."
+          body="בוחרים רשימת מילים, מציגים קוד לכיתה, ומשחקים. בלי הרשמה לתלמידים."
           actions={
             <>
               <LandingButton href={`/${locale}/education/classroom-game`}>▶ התחילו משחק כיתתי</LandingButton>

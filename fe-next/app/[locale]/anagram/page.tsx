@@ -27,15 +27,15 @@ const anagramSeoContent: Record<string, {
   en: {
     title: 'Free Anagram Finder & Decoder — Every Word From Any Letters',
     description:
-      'The LexiClash anagram finder lists every valid word you can spell from a pool of letters. Type in 2-10 letters and instantly get a grouped, alphabetized list of every legal English word — sorted by length, with the LexiClash points each word scores. The solver runs on the same competitive dictionary that powers LexiClash multiplayer matches, so the words it returns are the words that count in real tournament play. No signup, no install, no ad-wall — just paste your letters into the URL and read the result.',
+      'The LexiClash anagram finder lists every valid word you can spell from a pool of letters. Type in 2-10 letters and instantly get a grouped, alphabetized list of every legal English word — sorted by length, with the LexiClash points each word scores. The solver runs on the same dictionary as LexiClash multiplayer matches, so the words it returns are words you can play there. No signup, no install: just paste your letters into the URL and read the result.',
     features: [
-      'Finds every valid word from any 2-10 letter pool instantly, with no ads to skip',
+      'Finds every valid word from any 2-10 letter pool instantly',
       'Groups results by length so you can scan long, high-scoring plays first',
-      'Same competitive dictionary as LexiClash multiplayer — words returned are tournament-legal',
+      'Same dictionary as LexiClash multiplayer',
       'Tap any word to open its page with the LexiClash points it scores',
       'Works for crossword help, Scrabble racks, Words With Friends bingo finder, and Boggle path planning',
       'Mobile-friendly URL-driven interface — bookmark frequent rack patterns for one-tap reuse',
-      'Always free to play, no signup, runs entirely in your browser with zero data sent to third parties',
+      'Free, with no signup',
     ],
     faq: [
       {
@@ -49,9 +49,9 @@ const anagramSeoContent: Record<string, {
           'You can use it for both to see which words your letters make. It checks the LexiClash English dictionary, which is larger than the official Scrabble lists, so double-check a rare word against your game\'s own dictionary before you play it.',
       },
       {
-        question: 'How is this different from other free anagram tools online?',
+        question: 'What does this anagram solver do differently?',
         answer:
-          'Most free anagram solvers either bury results behind ad clicks, limit you to short letter pools, or use thin word lists that miss the 7- and 8-letter bingos that win games. LexiClash is ad-free for the solver itself, supports up to 10 letters, returns every valid word in one pass, and links each word to its full dictionary entry. The solver is also the same one used to validate words in LexiClash multiplayer matches — so what you find here is what scores in a real game.',
+          'It takes up to 10 letters, returns every valid word in one pass, and links each word to its own page with the LexiClash points it scores. It uses the same dictionary as LexiClash multiplayer matches, so a word you find here is a word you can play in the game.',
       },
       {
         question: 'Can the anagram solver help with crossword puzzles?',
@@ -61,7 +61,7 @@ const anagramSeoContent: Record<string, {
       {
         question: 'Why are some words missing from the results?',
         answer:
-          'The solver uses a competitive tournament dictionary, which is stricter than a regular reading dictionary. Proper nouns (names, places, brands), abbreviations, hyphenated words, and most very recent slang are excluded because they\'re not legal in tournament play. If you see a word you expect missing, it\'s usually because it falls into one of those categories.',
+          'The solver uses the LexiClash game dictionary, which is built for play. Proper nouns (names, places, brands), abbreviations, hyphenated words, and most very recent slang are left out. If a word you expect is missing, it usually falls into one of those categories.',
       },
       {
         question: 'What are the best 7-letter words for Scrabble bingos?',
@@ -73,41 +73,41 @@ const anagramSeoContent: Record<string, {
   he: {
     title: 'פותר אנגרמות חינם — מצאו כל מילה מכל אותיות',
     description:
-      'פותר האנגרמות של LexiClash מוצא כל מילה תקפה שאפשר לאיית מאוסף אותיות. הקלידו 2-10 אותיות וקבלו מיד רשימה אלפביתית מקובצת של כל מילה אנגלית חוקית — ממוינת לפי אורך, ומקושרת להגדרות. הפותר רץ על אותו מילון תחרותי שמפעיל את משחקי LexiClash, כך שהמילים שמתקבלות הן המילים שסופרות במשחק אמיתי. ללא הרשמה, ללא הורדה.',
+      'פותר האנגרמות של LexiClash מוצא כל מילה תקפה שאפשר לאיית מאוסף אותיות. הקלידו 2-10 אותיות וקבלו מיד רשימה אלפביתית מקובצת של כל מילה אנגלית חוקית — ממוינת לפי אורך, ומקושרת להגדרות. הפותר משתמש באותו מילון של משחקי LexiClash, כך שכל מילה שמתקבלת תקפה גם במשחק. ללא הרשמה, ללא הורדה.',
     features: [
-      'מוצא כל מילה תקפה מ-2-10 אותיות תוך פחות מ-100ms',
+      'מוצא כל מילה תקפה מ-2-10 אותיות בבת אחת',
       'מקבץ תוצאות לפי אורך — מילים ארוכות ובעלות ניקוד גבוה מוצגות ראשונות',
-      'אותו מילון תחרותי כמו LexiClash מרובה משתתפים',
-      'לחצו על כל מילה לראות הגדרה, אטימולוגיה וניקוד Scrabble',
+      'אותו מילון כמו ב-LexiClash מרובה משתתפים',
+      'לחצו על מילה כדי לפתוח את הדף שלה עם הניקוד ב-LexiClash',
       'מתאים לעזרה בתשבצים, לוחות Scrabble ופאזלים של מילים',
     ],
     faq: [
       {
         question: 'איך פותר האנגרמות עובד?',
         answer:
-          'הזינו אוסף אותיות (למשל "listen") ב-URL — /anagram/listen — והפותר מחזיר כל מילה אנגלית תקפה שאפשר לאיית באותן אותיות או בתת-קבוצה שלהן. הוא בודק מול מילון תחרותי של 280,000 מילים ומקבץ את התוצאות לפי אורך.',
+          `הזינו אוסף אותיות (למשל "listen") ב-URL — /anagram/listen — והפותר מחזיר כל מילה אנגלית תקפה שאפשר לאיית באותן אותיות או בתת-קבוצה שלהן. הוא בודק מול מילון של ${dictionaryFloor('en', 'he')} מילים ומקבץ את התוצאות לפי אורך.`,
       },
       {
         question: 'האם זה כלי Scrabble או Words With Friends?',
         answer:
-          'שניהם. LexiClash משתמש במילון תחרותי שתואם ל-TWL (רשימת מילים לטורנירים) המשמשת במשחק Scrabble רשמי. כל מילה שמוחזרת חוקית בשני המשחקים.',
+          'אפשר להיעזר בו בשניהם כדי לראות אילו מילים יוצאות מהאותיות. הוא בודק מול המילון האנגלי של LexiClash, שגדול מהרשימות הרשמיות של Scrabble, אז כדאי לבדוק מילה נדירה במילון של המשחק שלכם לפני שמניחים אותה.',
       },
       {
-        question: 'מה ההבדל בין הכלי הזה לכלי אנגרמה אחרים?',
+        question: 'מה מיוחד בכלי האנגרמות הזה?',
         answer:
-          'רוב הכלים החינמיים מסתירים תוצאות מאחורי פרסומות, מגבילים אותיות, או משתמשים ברשימות מילים דקות. LexiClash ללא פרסומות בפותר עצמו, תומך עד 10 אותיות, ומחזיר כל מילה תקפה במעבר אחד.',
+          'הוא מקבל עד 10 אותיות, מחזיר את כל המילים התקפות בבת אחת ומקשר כל מילה לדף שלה עם הניקוד ב-LexiClash. זה אותו מילון של המשחקים מרובי המשתתפים.',
       },
     ],
   },
   sv: {
     title: 'Gratis Anagramlösare — Hitta Varje Ord Från Vilka Bokstäver Som Helst',
     description:
-      'LexiClash anagramlösare hittar varje giltigt ord du kan stava från en pool av bokstäver. Skriv in 2-10 bokstäver och få omedelbart en grupperad, alfabetisk lista över varje lagligt engelskt ord. Anagramlösaren körs på samma tävlingsordbok som driver LexiClash multiplayer-matcher. Ingen registrering, ingen installation.',
+      'LexiClash anagramlösare hittar varje giltigt ord du kan stava från en pool av bokstäver. Skriv in 2-10 bokstäver och få omedelbart en grupperad, alfabetisk lista över varje lagligt engelskt ord. Anagramlösaren använder samma ordbok som LexiClash multiplayer-matcher. Ingen registrering, ingen installation.',
     features: [
-      'Hittar varje giltigt ord från 2-10 bokstäver på under 100ms',
+      'Hittar varje giltigt ord från 2-10 bokstäver direkt',
       'Grupperar resultat efter längd så långa, högpoängande ord visas först',
-      'Samma tävlingsordbok som LexiClash multiplayer',
-      'Klicka på valfritt ord för definition och Scrabble-poäng',
+      'Samma ordbok som LexiClash multiplayer',
+      'Klicka på ett ord för att öppna ordets sida med LexiClash-poäng',
       'Fungerar för korsordsord, Scrabble-ställ och Words With Friends bingo',
     ],
     faq: [
@@ -119,92 +119,92 @@ const anagramSeoContent: Record<string, {
       {
         question: 'Är detta ett Scrabble-ordfinnare eller Words With Friends-lösare?',
         answer:
-          'Båda. LexiClash använder en tävlingsordbok som matchar TWL (Tournament Word List) som används i officiellt Scrabble-spel.',
+          'Du kan använda det till båda för att se vilka ord bokstäverna räcker till. Det söker i LexiClash engelska ordbok, som är större än de officiella Scrabble-listorna, så kontrollera ovanliga ord i ditt eget spels ordbok innan du lägger dem.',
       },
     ],
   },
   ja: {
     title: '無料アナグラムソルバー — どんな文字からでもすべての単語を見つける',
     description:
-      'LexiClashアナグラムソルバーは、文字プールから綴れるすべての有効な単語を見つけます。2〜10文字を入力すると、長さでグループ化されアルファベット順に並べられたすべての英単語のリストが即座に表示されます。LexiClashマルチプレイヤーマッチを支える同じ競技辞書で動作します。登録不要、インストール不要。',
+      'LexiClashアナグラムソルバーは、文字プールから綴れるすべての有効な単語を見つけます。2〜10文字を入力すると、長さでグループ化されアルファベット順に並べられたすべての英単語のリストが即座に表示されます。LexiClashのマルチプレイヤーマッチと同じ辞書を使っています。登録不要、インストール不要。',
     features: [
-      '2〜10文字のプールから100ms以内にすべての有効な単語を検索',
+      '2〜10文字のプールからすべての有効な単語を一度に検索',
       '長さでグループ化 — 長く高得点な単語を先頭に表示',
-      'LexiClashマルチプレイヤーと同じ競技辞書',
-      '単語をタップして定義、語源、Scrabbleポイントを表示',
+      'LexiClashマルチプレイヤーと同じ辞書',
+      '単語をタップするとLexiClashでの得点が載ったページを表示',
       'クロスワード、Scrabble、Words With Friendsに対応',
     ],
     faq: [
       {
         question: 'アナグラムソルバーはどう動作しますか？',
         answer:
-          '文字プール（例：「listen」）をURLに入力すると — /anagram/listen — ソルバーはそれらの文字または部分集合で綴れるすべての有効な英単語を返します。280,000語の競技辞書と照合します。',
+          `文字プール（例：「listen」）をURLに入力すると — /anagram/listen — ソルバーはそれらの文字または部分集合で綴れるすべての有効な英単語を返します。${dictionaryFloor('en', 'ja')}語の辞書と照合します。`,
       },
       {
         question: 'これはScrabbleやWords With Friendsのツールですか？',
         answer:
-          '両方です。LexiClashは公式Scrabbleプレイで使用されるTWL（トーナメントワードリスト）に一致する競技辞書を使用します。',
+          'どちらにも使え、手持ちの文字で作れる単語がわかります。照合するのはLexiClashの英語辞書で、Scrabbleの公式リストより収録語が多いため、珍しい単語は使う前にそのゲームの辞書で確認してください。',
       },
     ],
   },
   es: {
     title: 'Solucionador de Anagramas Gratis — Encuentra Cada Palabra de Cualquier Letras',
     description:
-      'El solucionador de anagramas de LexiClash encuentra cada palabra válida que puedes escribir con un conjunto de letras. Escribe 2-10 letras y obtén instantáneamente una lista agrupada y alfabetizada de cada palabra inglesa legal — ordenada por longitud, puntuada para compatibilidad con Scrabble y Words With Friends, y enlazada a definiciones. El solucionador funciona con el mismo diccionario competitivo que potencia las partidas multijugador de LexiClash. Sin registro, sin instalación, sin muros publicitarios.',
+      'El solucionador de anagramas de LexiClash encuentra cada palabra válida que puedes escribir con un conjunto de letras. Escribe 2-10 letras y obtén instantáneamente una lista agrupada y alfabetizada de cada palabra inglesa legal — ordenada por longitud y con los puntos que vale cada palabra en LexiClash. El solucionador usa el mismo diccionario que las partidas multijugador de LexiClash. Sin registro y sin instalación.',
     features: [
-      'Encuentra cada palabra válida de 2-10 letras en menos de 100ms',
+      'Encuentra cada palabra válida de 2-10 letras al instante',
       'Agrupa resultados por longitud — palabras largas y de alta puntuación primero',
-      'Mismo diccionario competitivo que LexiClash multijugador',
-      'Toca cualquier palabra para ver definición, etimología y puntuación Scrabble',
+      'Mismo diccionario que LexiClash multijugador',
+      'Toca cualquier palabra para abrir su página con los puntos que vale en LexiClash',
       'Útil para crucigramas, atriles de Scrabble y bingos de Words With Friends',
-      'Gratis para jugar siempre, sin registro, funciona completamente en tu navegador',
+      'Gratis y sin registro',
     ],
     faq: [
       {
         question: '¿Cómo funciona el solucionador de anagramas?',
         answer:
-          'Introduces un conjunto de letras (ej. "listen") en la URL — /anagram/listen — y el solucionador devuelve cada palabra inglesa válida que puede escribirse con esas letras exactas o un subconjunto. Verifica contra un diccionario competitivo de 280,000 palabras.',
+          `Introduces un conjunto de letras (ej. "listen") en la URL — /anagram/listen — y el solucionador devuelve cada palabra inglesa válida que puede escribirse con esas letras exactas o un subconjunto. Verifica contra un diccionario de ${dictionaryFloor('en', 'es')} palabras.`,
       },
       {
         question: '¿Es un buscador de palabras Scrabble o un solucionador de Words With Friends?',
         answer:
-          'Ambos. LexiClash usa un diccionario competitivo que coincide con la TWL (Tournament Word List) usada en el juego Scrabble oficial en Norteamérica.',
+          'Te sirve para los dos, para ver qué palabras salen de tus letras. Consulta el diccionario inglés de LexiClash, que es más grande que las listas oficiales de Scrabble, así que comprueba una palabra rara en el diccionario de tu juego antes de ponerla.',
       },
       {
-        question: '¿Cómo es diferente este solucionador de otros gratuitos?',
+        question: '¿Qué ofrece este solucionador de anagramas?',
         answer:
-          'La mayoría de los solucionadores gratuitos esconden resultados detrás de clics en anuncios, limitan a letras cortas o usan listas de palabras delgadas. LexiClash no tiene anuncios en el solucionador, admite hasta 10 letras y devuelve cada palabra válida en una sola pasada.',
+          'Admite hasta 10 letras, devuelve todas las palabras válidas de una vez y enlaza cada una a su página con los puntos que vale en LexiClash. Usa el mismo diccionario que las partidas multijugador.',
       },
     ],
   },
   ru: {
     title: 'Бесплатный решатель анаграмм — найдите каждое слово из любых букв',
     description:
-      'Решатель анаграмм LexiClash находит каждое допустимое слово, которое можно составить из набора букв. Введите 2-10 букв и получите мгновенно сгруппированный и отсортированный список каждого допустимого английского слова — отсортированного по длине, оценено для совместимости Scrabble и Words With Friends и связано с определениями. Решатель работает на том же конкурентном словаре, который питает матчи LexiClash мультиплеер. Без регистрации, без установки, без стены объявлений.',
+      'Решатель анаграмм LexiClash находит каждое допустимое слово, которое можно составить из набора букв. Введите 2-10 букв и получите мгновенно сгруппированный и отсортированный список каждого допустимого английского слова — отсортированного по длине, с очками, которые слово приносит в LexiClash. Решатель использует тот же словарь, что и мультиплеер LexiClash. Без регистрации и без установки.',
     features: [
-      'Находит каждое допустимое слово из 2-10 букв менее чем за 100ms — без ожидания, без объявлений для пропуска',
+      'Находит каждое допустимое слово из 2-10 букв сразу',
       'Группирует результаты по длине, чтобы вы могли сначала сканировать длинные, высокооценённые ходы',
-      'Тот же конкурентный словарь, что и мультиплеер LexiClash — слова, которые возвращаются, являются допустимыми в турнирах',
-      'Нажмите на любое слово, чтобы увидеть его определение, этимологию и стоимость Scrabble / Words With Friends',
+      'Тот же словарь, что и в мультиплеере LexiClash',
+      'Нажмите на любое слово, чтобы открыть его страницу с очками в LexiClash',
       'Работает для помощи в кроссворде, стеллажей Scrabble, поиска бинго Words With Friends и планирования пути Boggle',
       'Удобный интерфейс, управляемый URL — добавьте в закладки частые комбинации букв для повторного использования в один клик',
-      'Бесплатно навсегда, без регистрации, работает полностью в вашем браузере без отправки данных третьим лицам',
+      'Бесплатно и без регистрации',
     ],
     faq: [
       {
         question: 'Как работает решатель анаграмм?',
         answer:
-          'Вы вводите набор букв (например "listen") в URL — /anagram/listen — и решатель возвращает каждое допустимое английское слово, которое можно составить, используя эти точные буквы или их подмножество. Он проверяет по конкурентному словарю из 280,000 слов, а затем группирует результаты по длине, так что длинные, высокооценённые слова появляются первыми. Весь процесс работает локально в вашем браузере менее чем за 100ms.',
+          `Вы вводите набор букв (например "listen") в URL — /anagram/listen — и решатель возвращает каждое допустимое английское слово, которое можно составить, используя эти точные буквы или их подмножество. Он проверяет по словарю, в котором ${dictionaryFloor('en', 'ru')} слов, и группирует результаты по длине, так что длинные слова идут первыми.`,
       },
       {
         question: 'Это поиск слов Scrabble или решатель Words With Friends?',
         answer:
-          'И то, и другое. LexiClash использует конкурентный словарь, который совпадает с TWL (Tournament Word List), используемым в официальной игре Scrabble в Северной Америке, с добавлениями SOWPODS для международных правил. Каждое возвращаемое слово допустимо как в Scrabble, так и в Words With Friends.',
+          'Подойдёт для обеих игр, чтобы увидеть, какие слова складываются из ваших букв. Проверка идёт по английскому словарю LexiClash, он больше официальных списков Scrabble, поэтому редкое слово лучше сверить со словарём вашей игры, прежде чем его выкладывать.',
       },
       {
-        question: 'Чем этот решатель отличается от других бесплатных инструментов в интернете?',
+        question: 'Что умеет этот решатель анаграмм?',
         answer:
-          'Большинство бесплатных решателей анаграмм либо скрывают результаты за клики на объявления, ограничивают вас короткими наборами букв, либо используют тонкие списки слов, которые упускают 7- и 8-буквенные бинго, которые выигрывают игры. LexiClash не имеет объявлений в самом решателе, поддерживает до 10 букв и возвращает каждое допустимое слово за один проход.',
+          'Он принимает до 10 букв, сразу возвращает все допустимые слова и ведёт на страницу каждого слова с его очками в LexiClash. Словарь тот же, что и в мультиплеере.',
       },
       {
         question: 'Может ли решатель анаграмм помочь с кроссвордами?',
@@ -214,7 +214,7 @@ const anagramSeoContent: Record<string, {
       {
         question: 'Почему в результатах отсутствуют некоторые слова?',
         answer:
-          'Решатель использует конкурентный турнирный словарь, который строже обычного словаря для чтения. Собственные имена (имена, места, бренды), сокращения, дефисные слова и большинство очень свежего сленга исключены, потому что они не допустимы в турнирной игре.',
+          'Решатель использует игровой словарь LexiClash. Имена собственные (люди, места, бренды), сокращения, слова через дефис и почти весь совсем свежий сленг в него не входят.',
       },
       {
         question: 'Какие лучшие 7-буквенные слова для бинго Scrabble?',

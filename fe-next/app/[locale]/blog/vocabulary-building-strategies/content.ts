@@ -127,8 +127,8 @@ Word games keep the routine from feeling like homework. The notebook is the part
     heading: 'תוכנית של 30 יום ללימוד מילים חדשות',
     subtitle: 'חזרה מרווחת, שליפה אקטיבית, קיצורי דרך עם שורשים ומשפחות מילים, ושגרה יומית שאפשר להתמיד בה. לא צריך אפליקציית כרטיסיות.',
     category: 'למידה',
-    readTime: 'קריאה של 12 דקות',
-    authorName: 'חנון המילים',
+    readTime: 'קריאה של 6 דקות',
+    authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
@@ -235,7 +235,7 @@ Word games keep the routine from feeling like homework. The notebook is the part
     subtitle: 'Utspridd repetition, aktiv framplockning, knep med orddelar och dagliga rutiner som faktiskt håller. Du behöver ingen flashcard-app.',
     category: 'Lärande',
     readTime: '8 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
@@ -325,8 +325,8 @@ Välj sedan en takt som håller. Tre nya ord om dagen blir ungefär 90 på en m�
     heading: '新しい単語を覚える30日計画',
     subtitle: '間隔反復、能動的想起、形態素ハック、そして本当に定着する日課。フラッシュカードアプリ不要。',
     category: '学習',
-    readTime: '12分で読めます',
-    authorName: 'ワードオタク',
+    readTime: '7分で読めます',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
@@ -434,8 +434,8 @@ Välj sedan en takt som håller. Tre nya ord om dagen blir ungefär 90 på en m�
     heading: 'Un plan de 30 días para aprender palabras nuevas',
     subtitle: 'Repetición espaciada, recuerdo activo, trucos de morfología y rutinas diarias que de verdad se mantienen. Sin apps de tarjetas.',
     category: 'Aprendizaje',
-    readTime: '12 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    readTime: '7 min de lectura',
+    authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
@@ -543,7 +543,7 @@ Después elige un ritmo que puedas mantener. Tres palabras al día son unas 90 a
     heading: 'План на 30 дней: как учить новые слова',
     subtitle: 'Интервальное повторение, активное припоминание, морфологические трюки и ежедневные привычки, которые действительно работают. Без приложений-карточек.',
     category: 'Обучение',
-    readTime: '14 минут чтения',
+    readTime: '6 минут чтения',
     authorName: 'Ohad Fisher',
     authorBio: 'Основатель LexiClash. Пишет об играх в слова, словарном запасе и изучении языков.',
     sections: [

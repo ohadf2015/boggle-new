@@ -61,12 +61,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 /** Growth Radar rec 5893 — H2 + FAQPage Question must match this query verbatim. */
 const SCRABLE_ON_LINE_QUESTION = 'scrable on line';
 const SCRABLE_ON_LINE_ANSWER =
-  'Looking for scrable on line? That query is a common misspelling of Scrabble online. LexiClash is a free browser word game: same letter-grid strategy, played live instead of in turns. Two to twenty players share one board for two to three minutes, and nothing installs. Open a room, send the link, play on any phone or laptop.';
+  'Looking for scrable on line? That query is a common misspelling of Scrabble online. LexiClash is a free browser word game: words from a letter grid, played live instead of in turns. Two to fifty players share one board for one to three minutes, and nothing installs. Open a room, send the link, play on any phone or laptop.';
 
 /** Growth Radar rec 11099 — Bing grounds this query but cited other domains. Answer must quote standalone. */
 const NOT_ON_POGO_QUESTION = 'Where can I play Scrabble online, not on Pogo?';
 const NOT_ON_POGO_ANSWER =
-  'LexiClash is a free Scrabble-style word game that runs in any browser, with no Pogo account, no Club Pogo subscription and nothing to download. Two to twenty players share one grid, and a round takes about three minutes. For official Scrabble rules, use the Scrabble GO app; Woogles.io hosts the classic crossword board game in a browser.';
+  'LexiClash is a free Scrabble-style word game that runs in any browser, with no Pogo account, no Club Pogo subscription and nothing to download. Two to fifty players share one grid, and a round takes one to three minutes. For official Scrabble rules, use the Scrabble GO app; Woogles.io hosts the classic crossword board game in a browser.';
 
 const faqs = [
   {
@@ -79,11 +79,11 @@ const faqs = [
   },
   {
     q: 'What is the best free Scrabble alternative online?',
-    a: `LexiClash is the best free Scrabble alternative online if you want real-time multiplayer instead of turn-based: 2-${MAX_PLAYERS_PER_ROOM} players share one letter grid simultaneously, the match wraps in 2-3 minutes, and there's no app install or signup. Scrabble GO still owns official rules and the brand; LexiClash trades that for speed, group size, and zero ads mid-match.`,
+    a: `If you want live rounds instead of turns, try LexiClash, the game we make. 2-${MAX_PLAYERS_PER_ROOM} players share one letter grid, a round takes 1-3 minutes, and there's no app install or signup. It isn't Scrabble, though: there is no board and there are no tiles to place. For the official game, use Scrabble GO. For live Scrabble in a browser, try the Internet Scrabble Club.`,
   },
   {
     q: 'How is LexiClash different from official Scrabble?',
-    a: 'Official Scrabble (and Scrabble GO) is turn-based on a 15×15 board where players place tiles for letter-multiplier scores. LexiClash uses a smaller letter grid where every player searches for valid words at the same time, scored by length and uniqueness. Both are word-strategy games — LexiClash is built for real-time group play, Scrabble for one-on-one tile placement.',
+    a: 'Official Scrabble (and Scrabble GO) is played in turns on a 15×15 board where players place tiles for letter-multiplier scores. LexiClash uses a smaller letter grid where every player searches for valid words at the same time, and longer words score more. In a small room, a word nobody else found is worth extra. LexiClash suits a live group, and Scrabble suits careful tile placement.',
   },
   {
     q: 'Is there a free online Scrabble alternative with no download?',
@@ -112,10 +112,10 @@ const videoGameJsonLd = JSON.stringify({
   name: 'LexiClash',
   alternateName: ['LexiClash Word Battle', 'LexiClash Scrabble Alternative'],
   url: PAGE_URL,
-  description: `A free real-time multiplayer word game and Scrabble alternative. 2-${MAX_PLAYERS_PER_ROOM} players share one letter grid simultaneously, search for valid words, scored by length and uniqueness. Browser-based, no download, no signup.`,
+  description: `A free real-time multiplayer word game and Scrabble alternative. 2-${MAX_PLAYERS_PER_ROOM} players share one letter grid simultaneously, search for valid words, and longer words score more. Browser-based, no download, no signup.`,
   image: `${BASE_URL}/og-image-en.webp`,
   genre: ['Word Game', 'Puzzle', 'Multiplayer', 'Strategy', 'Casual'],
-  gamePlatform: ['Web Browser', 'iOS', 'Android', 'PWA'],
+  gamePlatform: ['Web Browser', 'Android', 'PWA'],
   playMode: ['MultiPlayer', 'SinglePlayer'],
   numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: MAX_PLAYERS_PER_ROOM },
   applicationCategory: 'GameApplication',
@@ -135,7 +135,7 @@ const howToJsonLd = JSON.stringify({
     { '@type': 'HowToStep', name: 'Open LexiClash multiplayer', text: 'Visit lexiclash.live/en/multiplayer in any browser.', url: `${BASE_URL}/en/multiplayer` },
     { '@type': 'HowToStep', name: 'Create or join a room', text: `Create a room to get a code, or paste a friend's code. Share the link or QR with up to ${MAX_PLAYERS_PER_ROOM} players.` },
     { '@type': 'HowToStep', name: 'Find words simultaneously', text: 'Everyone plays the same letter grid at once. Connect adjacent letters to form valid words.' },
-    { '@type': 'HowToStep', name: 'Highest score wins', text: 'After 2-3 minutes, the highest scorer wins. Longer words and unique finds score more points.' },
+    { '@type': 'HowToStep', name: 'Highest score wins', text: 'After 1-3 minutes, the highest scorer wins. Longer words score more points.' },
   ],
 });
 
@@ -150,15 +150,15 @@ const breadcrumbJsonLd = JSON.stringify({
 });
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Gameplay style', 'Real-time (everyone plays at once)', 'Turn-based tile placement'],
-  ['Avg match duration', '2-3 minutes', '15-30 min per game'],
-  ['Players per room', `2-${MAX_PLAYERS_PER_ROOM}`, '2-4'],
+  ['Gameplay style', 'Real-time (everyone plays at once)', 'Turn-based tile placement, plus fast 1v1 Duels'],
+  ['Length', '1-3 minutes a round', 'Take turns at your own pace'],
+  ['Players per room', `2-${MAX_PLAYERS_PER_ROOM}`, 'Head-to-head'],
   ['Browser play', 'Yes (no install)', 'No (app required)'],
-  ['Mid-game ads', 'None', 'Frequent in Scrabble GO'],
-  ['Sign-up required', 'No', 'Yes (Scopely account)'],
-  ['Languages', '6 (EN · ES · SV · JA · HE · RU)', '1 (English primary)'],
-  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Limited events'],
-  ['Pay-to-win mechanics', 'None', 'Boosts buy advantages'],
+  ['Ads', 'Yes, but not during a multiplayer round', 'Yes, none with a Scrabble Club subscription'],
+  ['Price', 'Free', 'Free, with in-app purchases'],
+  ['Languages', '6 (EN · ES · SV · JA · HE · RU)', 'See its store page'],
+  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Weekly challenges and timed events'],
+  ['Boosts', 'None for sale', 'Hint, Upgrade, Word Spy and Vortex'],
 ];
 
 const ANSWER_CARD = 'flex flex-col items-start gap-4 rounded-neo-lg border-3 border-neo-black bg-neo-cream p-6 text-neo-black shadow-hard-xl sm:p-8';
@@ -184,7 +184,7 @@ export default async function ScrabbleAlternativeOnlinePage({ params }: PageProp
         }
         lead={
           <>
-            LexiClash is a free, browser-based <strong className="font-bold text-neo-white">Scrabble alternative</strong>: same word-strategy depth, none of the turn-waiting. 2-{MAX_PLAYERS_PER_ROOM} players share one letter grid simultaneously, the match wraps in 2-3 minutes, and nothing ever installs. No signup, no app store, no pay-to-win.
+            LexiClash is a free, browser-based <strong className="font-bold text-neo-white">Scrabble alternative</strong>: a game about finding words, without waiting for turns. 2-{MAX_PLAYERS_PER_ROOM} players share one letter grid simultaneously, a round takes 1-3 minutes, and there is nothing to install. No signup, no app store, no pay-to-win.
           </>
         }
         actions={
@@ -220,7 +220,7 @@ export default async function ScrabbleAlternativeOnlinePage({ params }: PageProp
         <CompareTable
           columns={['Feature', 'LexiClash', 'Scrabble GO']}
           rows={compareRows.map((r) => [...r])}
-          caption="Comparison reflects publicly available product details as of 2026. LexiClash is an independent word game; Scrabble® is a trademark of Hasbro / Mattel."
+          caption="We make LexiClash. The Scrabble GO column comes from its app-store pages, checked January 1, 2027. Scrabble® is a trademark of Hasbro / Mattel."
         />
       </Section>
 
@@ -229,9 +229,9 @@ export default async function ScrabbleAlternativeOnlinePage({ params }: PageProp
           columns={4}
           items={[
             { title: 'No turn waiting', body: 'Async Scrabble is great for one move per day. Real-time is great for game night. Pick the right tool.' },
-            { title: 'Group-scale built in', body: 'Scrabble caps at 4 players. LexiClash goes to 20+ in one room — parties, classrooms, family nights.' },
-            { title: 'Browser, not app', body: 'Send a URL. Friends join from any device — phone, laptop, tablet. No app store gate, no IT approval at work.' },
-            { title: '6 languages with full dictionaries', body: 'English, Spanish, Swedish, Japanese, Hebrew (RTL), Russian. Each with 10,000+ valid words verified against native dictionaries.' },
+            { title: 'Group-scale built in', body: 'A Scrabble board seats up to 4 players. One LexiClash room holds up to 50, enough for a party or a class.' },
+            { title: 'Browser, not app', body: 'Send a URL. Friends join from any device — phone, laptop, tablet. There is no app store in between.' },
+            { title: '6 languages with full dictionaries', body: 'English, Spanish, Swedish, Japanese, Hebrew (RTL) and Russian. Each language has its own word list and its own letter mix.' },
           ]}
         />
       </Section>
@@ -243,7 +243,7 @@ export default async function ScrabbleAlternativeOnlinePage({ params }: PageProp
       <CtaBand
         tone="lime"
         title="Ready to play a real-time Scrabble alternative?"
-        body={`One link, 2-${MAX_PLAYERS_PER_ROOM} friends, 2 minutes per match. Always free to play.`}
+        body={`One link, 2-${MAX_PLAYERS_PER_ROOM} friends, a few minutes per round. Free to play.`}
         actions={<LandingButton href="/en/multiplayer" variant="dark">Start a free room →</LandingButton>}
         art={LANDING_ART.trophy('')}
       />

@@ -173,7 +173,7 @@ Lexica is an open source Android app with no ads, purchases or tracking. Boards 
       {
         slug: 'games-like-boggle-party',
         title: 'Games like Boggle for a party',
-        content: `For a group in the same room, the easiest setup is a LexiClash room. The host opens Multiplayer and creates a room. The lobby shows a 4-letter room code, a QR code of the join link and a share button. Everyone else scans the QR or types the code on their own phone and lands on the same live grid. Guests don't need an account, a room holds up to 50 players, and a small group can add up to three bots.
+        content: `For a group in the same room, the easiest setup is a LexiClash room. The host opens Multiplayer and creates a room. The lobby shows a 6-character room code, a QR code of the join link and a share button. Everyone else scans the QR or types the code on their own phone and lands on the same live grid. Guests don't need an account, a room holds up to 50 players, and a small group can add up to three bots.
 
 Classic follows Boggle rules: connect neighbouring letters, diagonals included, and use each tile once per word. Blast adds tile bonuses that clear tiles as you score. Word Hunt is a race to one target word with letter feedback after every guess. Wheel Rush puts everyone on the same letter wheel, and the first person to find a word gets a bonus.`,
       },
@@ -215,8 +215,8 @@ Now go and find a few words.`,
     heading: 'שש חלופות לבוגל, ולמי כל אחת מתאימה',
     subtitle: 'דעה כנה (ומעט מטורפת) על שישה משחקי מילים ב-2026.',
     category: 'ביקורות',
-    readTime: '10 דקות קריאה',
-    authorName: 'חנון המילים',
+    readTime: '6 דקות קריאה',
+    authorName: 'אוהד פישר',
     authorBio: 'בונה את LexiClash, משחק מילים על לוח אותיות, ויש לו דעות נחרצות על האחרים.',
     sections: [
       {
@@ -366,7 +366,7 @@ LexiClash זה מה שקורה כשמישהו מסתכל על באגל ואומ�
     subtitle: 'Min ärliga (och lite galna) åsikt om sex ordspel 2026.',
     category: 'Recensioner',
     readTime: '10 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Bygger LexiClash, ett ordspel på ett bokstavsrutnät, och har starka åsikter om de andra.',
     sections: [
       {
@@ -516,7 +516,7 @@ Gå och hitta några ord nu.`,
     subtitle: '2026年のワードゲーム6本について、本音の意見。忖度なし。',
     category: 'レビュー',
     readTime: '10分で読める',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: '文字グリッドのワードゲーム「LexiClash」を開発中。ほかのゲームにもいろいろ意見がある。',
     sections: [
       {

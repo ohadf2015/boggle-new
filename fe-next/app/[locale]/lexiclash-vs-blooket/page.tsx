@@ -48,28 +48,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Blooket?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Blooket has a free plan and gates higher player caps, hosting history, and some game modes behind Blooket Plus (a paid subscription).' },
-  { q: 'Do students need accounts to play LexiClash?', a: 'No. Students join with a 6-character code shown by the teacher — no email, no signup. Blooket lets students join a live game with a code too, but creating sets, saving stats, and homework assignments are tied to teacher (and sometimes student) accounts.' },
-  { q: 'What is the difference between LexiClash and Blooket?', a: 'Blooket is a build-your-own quiz platform — you write question-and-answer sets, then students play them through arcade-style game modes. LexiClash is a ready-to-play word game: students find words on Boggle-style grids, anagrams, and word wheels. No question-writing required, and it is purpose-built for vocabulary and spelling, not generic trivia.' },
-  { q: 'Can I use Blooket for vocabulary practice?', a: 'You can, but you have to author every term-definition question yourself, and the gameplay rewards fast clicking on multiple-choice answers rather than actually producing words. LexiClash drills spelling, recall, and letter patterns directly through word-formation gameplay — closer to the skill you are teaching.' },
-  { q: 'Does LexiClash work for ESL and multilingual classrooms?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian, with difficulty the teacher sets. Blooket content is whatever you type in — it has no built-in multilingual word validation.' },
-  { q: 'How fast can I start a game compared to Blooket?', a: 'LexiClash is under 60 seconds: pick a built-in or custom word list, project the join code, students play. Blooket requires you to find or build a question set first, which can take 5–15 minutes per topic unless you reuse the community library.' },
-  { q: 'How do Blooket and LexiClash differ after a knowledge-gap report?', a: 'Blooket teachers sort Incorrect% (and Plus Opportunities for Growth), then manually rebuild a 「Gaps Set」 for homework — the documented Workflow 2 on blooketapp.com. LexiClash already deep-links class-level miss gaps into Unplugged / 3-min reteach Live (#1124), so the reteach starts without a new set rebuild.' },
+  { q: 'Is LexiClash a free alternative to Blooket?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Blooket has a free Starter plan with up to 60 players per game. Blooket Plus, at $4.99 a month billed yearly, raises that to 300 and adds exclusive modes and enhanced reports (checked January 1, 2027).' },
+  { q: 'Do students need accounts to play LexiClash?', a: 'No. Students join with a 6-character code shown by the teacher, with no email and no signup. Blooket works the same way for students: they can join by Game ID, QR code or link without an account, and only the teacher needs one.' },
+  { q: 'What is the difference between LexiClash and Blooket?', a: 'Blooket is a quiz platform: you pick a question set from its library or make your own, then students play it in arcade-style game modes. LexiClash is a ready-to-play word game: students find words on Boggle-style grids, anagrams, and word wheels. There are no questions to write, and it is built for vocabulary and spelling.' },
+  { q: 'Can I use Blooket for vocabulary practice?', a: 'Yes. Use a vocabulary set from the Blooket library or write your own, and students answer questions about the words. LexiClash practices something else: students spell and build the words themselves from letters.' },
+  { q: 'Does LexiClash work for ESL and multilingual classrooms?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian, with difficulty the teacher sets. On Blooket the language comes from the question set you choose or write.' },
+  { q: 'How fast can I start a game compared to Blooket?', a: 'Both are quick if the material is ready. On LexiClash you pick a built-in list or paste your own, project the join code, and students play. On Blooket you pick a set from the library and host it; writing your own set takes longer.' },
+  { q: 'How do Blooket and LexiClash differ after a knowledge-gap report?', a: 'With Blooket Plus you can sort a report by Incorrect %, and its help center suggests making a new set from the questions most often answered incorrectly, using the Question Bank or a copy of the original set. LexiClash links the words a class missed straight to a live reteach game, so there is no new set to make.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Price for class use', '7 days free, then $9/mo', 'Starter free: ≤60 live · homework ≤14d (Plus: 300 / 365d)'],
-  ['No student signup', '✓ 6-character join code', '✓ Join code (accounts for full features)'],
-  ['Game type', 'Word-formation (Boggle/Wheel/Anagram)', 'Trivia quiz + arcade game modes'],
-  ['Content setup', 'Built-in or upload word list', 'Write your own question sets'],
-  ['Vocabulary / spelling focus', '✓ Purpose-built', 'Generic — depends on your questions'],
+  ['Price for class use', '7 days free, then $9/mo', 'Starter free; Plus $4.99/mo billed yearly'],
+  ['No student signup', '✓ 6-character join code', '✓ Game ID, QR code or link'],
+  ['Game type', 'Word-formation (Boggle/Wheel/Anagram)', 'Quiz questions + arcade game modes'],
+  ['Content setup', 'Built-in or upload word list', 'Library sets or write your own'],
+  ['Vocabulary / spelling focus', '✓ Purpose-built', 'Any subject, depends on the set'],
   ['Live whole-class multiplayer', '✓ Up to 50', 'Starter ≤60 · Plus ≤300'],
-  ['1v1 duels with student pairing', '✓', '✗'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'No built-in language validation'],
-  ['Class analytics dashboard', '✓ Teacher Pro', 'Reports (some gated on Plus)'],
-  ['After-report reteach from misses', '✓ Auto miss-gap → Live deep-link (#1124)', 'Manual 「Gaps Set」 rebuild (Incorrect% / Opportunities for Growth)'],
+  ['Other ways to play', '1v1 duels, homework', 'Homework up to 14 days (Plus: 365)'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'Depends on the question set'],
+  ['Class analytics dashboard', '✓ Teacher Pro', 'Reports; enhanced reports on Plus'],
+  ['After-report reteach from misses', '✓ Missed words open a live game', 'Plus: new set from the most-missed questions (sort by Incorrect %)'],
   ['Best for', 'Word + vocabulary review games', 'Any-subject quiz review shows'],
-  ['Setup time', 'Under 60 seconds', '5–15 minutes (build a set)'],
+  ['To start a game', 'Pick or paste a word list', 'Pick or make a question set'],
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -99,8 +99,8 @@ export default async function Page({ params }: PageProps) {
 
       <LandingHero
         eyebrow="LexiClash vs Blooket"
-        title="Blooket makes you build the game. LexiClash already is one."
-        lead="Blooket turned quiz review into an arcade, and students love the game modes."
+        title="Blooket turns quiz sets into arcade games. LexiClash turns letters into words."
+        lead="Blooket turns quiz review into an arcade, with a library of question sets and a long list of game modes."
         actions={
           <>
             <LandingButton href={`/${locale}/education/classroom-game`}>Try LexiClash Free</LandingButton>
@@ -113,11 +113,10 @@ export default async function Page({ params }: PageProps) {
         artTone="pink"
         more={
           <p>
-            But every Blooket session starts the same way: you write a question set. For teachers running{' '}
-            <strong>vocabulary and word review</strong>, that&apos;s a lot of authoring for a game that still rewards
-            multiple-choice clicking over actually producing words. LexiClash is the opposite — pre-built word-formation
-            gameplay (Boggle grids, anagrams, word wheels), no question-writing, no student signup, six languages. Same
-            competitive energy, zero prep.
+            Every Blooket game runs on a question set, from its library or your own. For{' '}
+            <strong>vocabulary and word review</strong>, LexiClash works from a word list instead. Students spell and
+            build the words in ready-made games (Boggle grids, anagrams, word wheels), with no questions to write, no
+            student signup, and six languages.
           </p>
         }
       >
@@ -132,7 +131,7 @@ export default async function Page({ params }: PageProps) {
         <CompareTable
           columns={['Feature', 'LexiClash', 'Blooket']}
           rows={compareRows.map((row) => [...row])}
-          caption="Blooket plan features and pricing as of 2026 — check blooket.com for current Blooket Plus tiers."
+          caption="Blooket plan features and prices from its upgrade page and help center, checked January 1, 2027. Check blooket.com for current prices."
         />
       </Section>
 
@@ -145,13 +144,13 @@ export default async function Page({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { title: 'No question sets to write', desc: 'Blooket needs a finished question set before anyone plays. LexiClash uses built-in word lists or a one-minute custom upload — no authoring step at all.' },
-            { title: 'Actually practices words', desc: 'Blooket gameplay rewards fast multiple-choice clicking. LexiClash makes students spell and form words under time pressure — the skill you are actually teaching.' },
-            { title: 'Purpose-built for vocabulary', desc: 'Blooket is subject-agnostic trivia. LexiClash is a word game with real dictionaries, so every round reinforces spelling, recall, and letter patterns.' },
-            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash validates real words in EN/HE/ES/SV/JA/RU. Blooket only knows the answers you typed.' },
-            { title: 'One plan, everything in it', desc: 'Blooket has a free plan and gates higher player caps and some modes/reports on Blooket Plus. LexiClash has one teacher plan: 7 days free with a card, then $9 a month, with every mode, reports, and up to 50 students per class game.' },
-            { title: 'Faster to live', desc: 'Reuse-a-set still means finding the right Blooket set. LexiClash goes from idea to join code in under a minute.' },
-            { title: 'Miss gaps → Live without a 「Gaps Set」', desc: 'Blooket’s Incorrect% / Opportunities for Growth path still asks you to rebuild a 「Gaps Set」 for homework. LexiClash deep-links the same class misses into reteach Live (#1124) — no Question Bank hop.' },
+            { title: 'No question sets to write', desc: 'LexiClash runs on a word list. Use a built-in one, or paste this week’s words, and the game is ready.' },
+            { title: 'Actually practices words', desc: 'Blooket players answer questions about the words. LexiClash players spell and form them, against the clock.' },
+            { title: 'Purpose-built for vocabulary', desc: 'Blooket covers any subject. LexiClash is a word game with real dictionaries, so every round reinforces spelling, recall, and letter patterns.' },
+            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash validates real words in EN/HE/ES/SV/JA/RU.' },
+            { title: 'One plan, everything in it', desc: 'Blooket has a free plan, and Plus adds higher player caps, exclusive modes and enhanced reports. LexiClash has one teacher plan: 7 days free with a card, then $9 a month, with every mode, reports, and up to 50 students per class game.' },
+            { title: 'Little to set up', desc: 'Pick a list, project the join code, and students are in. There is no set to choose or check first.' },
+            { title: 'Missed words become the next game', desc: 'After a lesson, LexiClash links the words the class missed to a live reteach game. On Blooket Plus you can make a new set from the questions most often answered incorrectly.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
       </Section>
@@ -161,8 +160,8 @@ export default async function Page({ params }: PageProps) {
           <p>
             LexiClash isn&apos;t a Blooket replacement for every subject. If you teach science, history, or math and want
             game-show review across any content you write, Blooket&apos;s mode variety and community set library are excellent.
-            LexiClash is laser-focused: vocabulary, spelling, and word-pattern practice for ELA and language classes. Plenty of
-            teachers run Blooket for general review and LexiClash for word work.
+            LexiClash sticks to one thing: vocabulary, spelling, and word-pattern practice for ELA and language classes. You can
+            run Blooket for general review and LexiClash for word work.
           </p>
         </Prose>
       </Section>

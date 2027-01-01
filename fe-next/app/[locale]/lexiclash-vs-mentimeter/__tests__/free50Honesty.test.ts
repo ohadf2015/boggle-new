@@ -14,6 +14,7 @@ describe('lexiclash-vs-mentimeter Free 50/month honesty wiring', () => {
     expect(page).not.toMatch(/https:\/\/([a-z.]*\.)?lexiclash\.com/);
     expect(page).toMatch(/Unlimited participants once per month/);
     expect(page).toMatch(/account-creation date|8-hour grace/);
+    expect(page).toMatch(/Accounts from before 4 November 2026/);
   });
 
   it('JA/ES CTA i18n has LexiClash 50 only — no Mentimeter counter copy', () => {
@@ -29,6 +30,18 @@ describe('lexiclash-vs-mentimeter Free 50/month honesty wiring', () => {
       const line = src.slice(cta, src.indexOf('\n', cta));
       expect(line).toMatch(/50/);
       expect(line).not.toMatch(/8-hour|Unlimited participants once|account-creation|1258367/);
+    }
+  });
+
+  it('strip copy in every locale carries no outdated competitor limit', () => {
+    for (const loc of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
+      const src = readFileSync(join(__dirname, `../../../../translations/${loc}.js`), 'utf8');
+      const at = src.indexOf('"free50": {');
+      expect(at).toBeGreaterThan(-1);
+      const block = src.slice(at, src.indexOf('}', at));
+      const title = block.split('\n').find((l) => l.includes('"title"')) ?? '';
+      expect(title).toMatch(/2026/);
+      expect(block).not.toMatch(/Participants per month: 50/);
     }
   });
 });

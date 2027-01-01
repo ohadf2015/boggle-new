@@ -51,12 +51,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash free and no-login like Freerice?', a: 'For students, yes: they always play free and join classroom games with a 6-character code, no signup. For the teacher, Freerice is free, while LexiClash class tools are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. The other difference is what happens after you join: Freerice is a solo multiple-choice vocabulary quiz, while LexiClash is live word-formation multiplayer with a teacher dashboard.' },
-  { q: 'What is the main difference between LexiClash and Freerice?', a: 'Freerice is a solo game — you answer multiple-choice vocabulary questions, and the World Food Programme donates rice for correct answers. LexiClash is a real-time classroom game: students form and spell words on Boggle-style grids and wheels, competing live against the whole class or 1v1. Freerice is great for solo practice with a charitable hook; LexiClash is built for whole-class engagement and teacher visibility.' },
-  { q: 'Can teachers track progress on LexiClash?', a: 'Yes — LexiClash has a teacher dashboard showing per-student accuracy, missed words, and class-wide patterns. Freerice is anonymous and solo by design, with no class roster or per-student reporting.' },
-  { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit. Freerice draws from its own fixed question banks; you choose a category, not your own list.' },
-  { q: 'Does LexiClash support multiple languages?', a: 'Yes — native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Freerice also offers several language and subject categories, but as solo quizzes rather than multiplayer word games.' },
-  { q: 'Should I use both Freerice and LexiClash?', a: 'They serve different moments. Freerice is a calm, solo, do-good activity — good for early finishers or independent practice. LexiClash is the loud, competitive, whole-class review game. Using both gives you a solo option and a multiplayer option, both free and login-free for students.' },
+  { q: 'Is LexiClash free and no-login like Freerice?', a: 'For students, yes: they always play free and join classroom games with a 6-character code, no signup. For the teacher, Freerice is free, while LexiClash class tools are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. The other difference is what happens after you join: Freerice is a multiple-choice quiz you can play on your own or in a group, while LexiClash is a live word-formation game with a teacher dashboard.' },
+  { q: 'What is the main difference between LexiClash and Freerice?', a: 'On Freerice you answer multiple-choice questions, and each correct answer raises the equivalent of 10 grains of rice, paid by sponsors to the World Food Programme. LexiClash is a real-time classroom game: students form and spell words on Boggle-style grids and wheels, competing live against the whole class or 1v1. Freerice is great for quiet practice that helps a good cause; LexiClash is built for a live class game with results the teacher can read.' },
+  { q: 'Can teachers track progress on LexiClash?', a: 'Yes. LexiClash has a teacher dashboard, part of Teacher Pro, showing per-student accuracy, missed words, and class-wide patterns. Freerice lets you create a group and host a competition; its site says it cannot individually verify players.' },
+  { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit. On Freerice you choose a category, such as English Vocabulary, and answer its questions.' },
+  { q: 'Does LexiClash support multiple languages?', a: 'Yes — native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Freerice also offers several language and subject categories, but as multiple-choice quizzes.' },
+  { q: 'Should I use both Freerice and LexiClash?', a: 'They serve different moments. Freerice is a calm, do-good activity — good for early finishers or independent practice. LexiClash is the loud, competitive, whole-class review game. Using both gives you a quiet option and a loud one, and students can play either without logging in.' },
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -95,11 +95,11 @@ export default async function Page({ params }: PageProps) {
 
       <LandingHero
         eyebrow="LexiClash vs Freerice"
-        title="Freerice is solo and quiet. LexiClash is the whole class, live."
+        title="Freerice is the quiet quiz. LexiClash is the whole class, live."
         lead={
           <>
-            Freerice is a lovely idea — answer vocabulary questions, the World Food Programme donates rice, and it&apos;s free
-            with no login.
+            Freerice is a lovely idea: answer questions, and sponsors pay the World Food Programme for each correct answer.
+            It&apos;s free, and you can play without logging in.
           </>
         }
         actions={
@@ -114,10 +114,10 @@ export default async function Page({ params }: PageProps) {
         artTone="lime"
         more={
           <p>
-            But it&apos;s a <strong>solo, multiple-choice</strong> quiz with no teacher view. LexiClash keeps it free
-            and login-free for students and adds what a classroom needs: live whole-class multiplayer and 1v1 duels, word-formation gameplay
+            It is a <strong>multiple-choice</strong> quiz. LexiClash is also free
+            and login-free for students, and adds live whole-class multiplayer and 1v1 duels, word-formation gameplay
             (spell and build real words, not pick a definition), custom word lists, a teacher dashboard, and six languages.
-            Different jobs — keep Freerice for solo do-good practice, run LexiClash for the live review game.
+            Different jobs: keep Freerice for quiet do-good practice, and run LexiClash for the live review game.
           </p>
         }
       >
@@ -132,7 +132,7 @@ export default async function Page({ params }: PageProps) {
         <CompareTable
           columns={[featureLabel, 'LexiClash', 'Freerice']}
           rows={rows.map((row) => [...row])}
-          caption="Freerice is operated by the UN World Food Programme; features as of 2026 — see freerice.com."
+          caption="Freerice supports the UN World Food Programme. Details from freerice.com, checked January 1, 2027."
         />
       </Section>
 
@@ -141,10 +141,10 @@ export default async function Page({ params }: PageProps) {
           columns={2}
           variant="paper"
           items={[
-            { title: 'Live multiplayer, not solo', desc: 'Freerice is one student, one screen. LexiClash is the whole class playing the same word list at once, plus 1v1 duels.' },
-            { title: 'Teacher visibility', desc: 'Freerice is anonymous. LexiClash shows per-student accuracy, missed words, and which words tripped the whole class.' },
-            { title: 'Your own word lists', desc: 'Freerice uses fixed question banks. LexiClash plays this week’s unit vocabulary — upload it in under a minute.' },
-            { title: 'Word formation, not multiple choice', desc: 'Freerice asks you to pick a definition. LexiClash makes students spell and build real words — active production, not recognition.' },
+            { title: 'Everyone in one live game', desc: 'Freerice players answer their own questions. LexiClash is the whole class playing the same word list at once, plus 1v1 duels.' },
+            { title: 'Teacher visibility', desc: 'With Teacher Pro, LexiClash shows per-student accuracy, missed words, and which words tripped the whole class.' },
+            { title: 'Your own word lists', desc: 'Freerice has you pick a category. LexiClash plays this week’s unit vocabulary, pasted or uploaded.' },
+            { title: 'Word formation, not multiple choice', desc: 'Freerice asks you to pick an answer. LexiClash makes students spell and build real words.' },
             { title: '6 native-dictionary languages', desc: 'EN/HE/ES/SV/JA/RU word validation with difficulty the teacher sets for ESL and bilingual classes.' },
             { title: 'Still free for students, still no login', desc: 'Students start as easily as on Freerice, and you add classroom structure on top: 7 days free with a card, then $9 a month.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
@@ -154,10 +154,10 @@ export default async function Page({ params }: PageProps) {
       <Section title="When Freerice still wins">
         <Prose paper>
           <p>
-            Freerice has something LexiClash doesn&apos;t: every correct answer funds real food aid through the World Food
+            Freerice has something LexiClash doesn&apos;t: correct answers turn into sponsor money for the World Food
             Programme. For a calm, independent, feel-good activity — early finishers, a quiet vocabulary warm-up, or a service
             tie-in — Freerice is hard to beat. LexiClash is the opposite energy: loud, fast, whole-class review. Use Freerice
-            for solo practice with purpose, and LexiClash when you want the room competing.
+            for quiet practice with purpose, and LexiClash when you want the room competing.
           </p>
         </Prose>
       </Section>
@@ -170,7 +170,7 @@ export default async function Page({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { href: `/${locale}/lexiclash-vs-blooket`, title: 'LexiClash vs Blooket', body: 'Pre-built word games vs build-a-quiz' },
+            { href: `/${locale}/lexiclash-vs-blooket`, title: 'LexiClash vs Blooket', body: 'Word games vs quiz sets in arcade modes.' },
             { href: `/${locale}/lexiclash-vs-quizlet`, title: 'LexiClash vs Quizlet', body: 'Word games vs flashcards.' },
             { href: `/${locale}/education`, title: 'Education Hub', body: 'All classroom word games' },
           ]}

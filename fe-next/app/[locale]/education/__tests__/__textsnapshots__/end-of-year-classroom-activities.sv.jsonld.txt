@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities#resource",
   "name": "Aktiviteter sista veckan — Ordspel",
-  "description": "Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.",
+  "description": "Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, korsord eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.",
   "url": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities",
   "inLanguage": "sv",
   "learningResourceType": "Activity",
@@ -87,7 +87,7 @@
       "name": "Vilket spel är bäst för sista veckan av skolan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Boggle och Connections-pussel fungerar bäst: snabbt tempo, ingen vinnare eller förlorare (bara \"hittade du orden?\") och varje elev spelar samtidigt. Ordhjul är utmärkt för snabbhet och lätt tävling."
+        "text": "Boggle och korsord fungerar bäst: snabbt tempo, ingen vinnare eller förlorare (bara \"hittade du orden?\") och varje elev spelar samtidigt. Ordhjul är utmärkt för snabbhet och lätt tävling."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Hur många elever kan spela samtidigt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hela klassrummet. Vilket antal elever som helst kan ansluta till ett spel och spela live tillsammans."
+        "text": "Hela klassrummet. Ett spel rymmer 50 spelare som alla spelar live tillsammans."
       }
     },
     {
@@ -127,7 +127,7 @@
       "name": "Lär spelen läsning eller ordkunskap?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Ordletande bygger mönsterigenkänning och stavning. Connections lär kategorisering och samband. Båda förstärker aktiv ordkunskap utan arbetsblad."
+        "text": "Ja. Ordletande bygger mönsterigenkänning och stavning. Korsord tränar betydelser. Båda förstärker aktiv ordkunskap utan arbetsblad."
       }
     },
     {

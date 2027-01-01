@@ -81,7 +81,7 @@ const toolsSeoContent: Record<string, {
     ],
     faq: [
       { question: 'How does the Word Solver work?', answer: 'Enter your available letters and the solver checks all possible combinations against our dictionary. Results are grouped by length and sorted by score.' },
-      { question: 'Can I use the tools for Scrabble or other word games?', answer: 'Yes — the Word Solver uses a standard dictionary that covers Scrabble, Boggle, Words With Friends, and LexiClash valid words.' },
+      { question: 'Can I use the tools for Scrabble or other word games?', answer: 'Yes. The Word Solver checks the LexiClash dictionary, so most words carry over, but each game has its own word list and may differ on a few.' },
       { question: 'Are the tools free?', answer: 'All word tools on LexiClash are completely free to use with no account required.' },
     ],
   },
@@ -124,7 +124,7 @@ const toolsSeoContent: Record<string, {
     ],
     faq: [
       { question: 'Как работает Решатель слов?', answer: 'Введите доступные вам буквы, и решатель проверит все возможные комбинации по нашему словарю. Результаты сгруппированы по длине и отсортированы по оценке.' },
-      { question: 'Могу ли я использовать эти инструменты для Scrabble или других словесных игр?', answer: 'Да — Решатель слов использует стандартный словарь, который охватывает допустимые слова Scrabble, Boggle, Words With Friends и LexiClash.' },
+      { question: 'Могу ли я использовать эти инструменты для Scrabble или других словесных игр?', answer: 'Да. Решатель слов проверяет слова по словарю LexiClash. Большинство слов подойдёт, но у каждой игры свой список, и некоторые слова могут отличаться.' },
       { question: 'Инструменты бесплатны?', answer: 'Все инструменты слов на LexiClash полностью бесплатны и не требуют учетной записи.' },
     ],
   },

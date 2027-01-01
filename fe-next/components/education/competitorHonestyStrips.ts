@@ -77,7 +77,7 @@ export const HONESTY_STRIPS = {
     citePrefixKey: 'education.vsBlooket.gapsSet.citePrefix',
     links: [
       {
-        href: 'https://blooketapp.com/identify-knowledge-gaps-in-blooket-reports',
+        href: 'https://help.blooket.com/hc/en-us/articles/16181721206935-How-to-Identify-Opportunities-for-Further-Review-Blooket-Reports',
         testId: 'blooket-gaps-set-evidence-link',
         labelKey: 'education.vsBlooket.gapsSet.citeLabel',
       },

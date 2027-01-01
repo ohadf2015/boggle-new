@@ -28,13 +28,13 @@ export function ComparisonTable() {
   return (
     <Section
       title="LexiClash vs Scrabble vs Apalabrados"
-      intro="Por qué LexiClash es la alternativa a Scrabble online en español más completa de 2026."
+      intro="Qué cambia entre los tres, según sus fichas de Google Play (1 ene 2027)."
     >
       <CompareTable
         columns={[<span key="c" className="sr-only">Característica</span>, ...COMPARISON.columns]}
         rows={COMPARISON.rows.map((row) => [row.label, ...row.cells.map((c, i) => <Cell key={i} value={c} />)])}
         captionHidden
-        caption="Comparación de LexiClash con Scrabble y Apalabrados online: precio, registro, multijugador en tiempo real, modos de juego y anuncios."
+        caption="Comparación de LexiClash con Scrabble y Apalabrados online: precio, instalación, forma de jugar y modos."
       />
     </Section>
   );

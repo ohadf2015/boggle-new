@@ -136,7 +136,7 @@ const EN: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: 'You see names and faces at the same time—your brain ties them together automatically.',
+          text: 'You see names and faces at the same time, which makes them easier to connect.',
         },
         {
           icon: 'clock',
@@ -313,7 +313,7 @@ const HE: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: 'אתה רואה שמות ופנים בו זמנית—המוח שלך קושר אותם באופן אוטומטי.',
+          text: 'אתה רואה שמות ופנים בו זמנית, וככה קל יותר לחבר ביניהם.',
         },
         {
           icon: 'clock',
@@ -505,7 +505,7 @@ const ES: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: 'Ves nombres y caras al mismo tiempo—tu cerebro los conecta automáticamente.',
+          text: 'Ves nombres y caras al mismo tiempo, así es más fácil relacionarlos.',
         },
         {
           icon: 'clock',
@@ -699,7 +699,7 @@ const SV: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: 'Du ser namn och ansikten samtidigt—din hjärna kopplar dem automatiskt.',
+          text: 'Du ser namn och ansikten samtidigt, så blir det lättare att koppla ihop dem.',
         },
         {
           icon: 'clock',
@@ -889,7 +889,7 @@ const JA: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: '名前と顔を同時に見る—あなたの脳は自動的にそれらを結びつけます。',
+          text: '名前と顔を同時に見るので、結びつけやすくなります。',
         },
         {
           icon: 'clock',
@@ -1080,7 +1080,7 @@ const RU: EducationLandingContent = {
         },
         {
           icon: 'monitor',
-          text: 'Вы видите имена и лица одновременно—ваш мозг автоматически их связывает.',
+          text: 'Вы видите имена и лица одновременно, так их проще связать.',
         },
         {
           icon: 'clock',

@@ -1,7 +1,7 @@
 /**
  * Brain Translation Keys Test
  *
- * Verifies that all brain.tiers and brain.tips translation keys exist
+ * Verifies that all brain.tiers translation keys exist
  * in all supported language files.
  */
 
@@ -14,13 +14,9 @@ const { es } = require('../translations/es.js');
 // Required tier keys based on BrainTier type in shared/types/cognitive.ts
 const REQUIRED_TIERS = ['novice', 'apprentice', 'intermediate', 'advanced', 'expert', 'master'];
 
-// Required tip keys based on ScientificTipsCarousel.tsx TIPS array
-const REQUIRED_TIPS = ['tip1', 'tip2', 'tip3', 'tip4', 'tip5'];
-
 interface TranslationFile {
   brain?: {
     tiers?: Record<string, string>;
-    tips?: Record<string, string>;
   };
 }
 
@@ -43,21 +39,6 @@ describe('Brain translation keys', () => {
           expect(translations.brain?.tiers?.[tier]).toBeDefined();
           expect(typeof translations.brain?.tiers?.[tier]).toBe('string');
           expect(translations.brain?.tiers?.[tier]?.length).toBeGreaterThan(0);
-        });
-      });
-    });
-  });
-
-  describe('brain.tips', () => {
-    languages.forEach(({ name, translations }) => {
-      it(`${name}.js should have all tip translations`, () => {
-        expect(translations.brain).toBeDefined();
-        expect(translations.brain?.tips).toBeDefined();
-
-        REQUIRED_TIPS.forEach((tip) => {
-          expect(translations.brain?.tips?.[tip]).toBeDefined();
-          expect(typeof translations.brain?.tips?.[tip]).toBe('string');
-          expect(translations.brain?.tips?.[tip]?.length).toBeGreaterThan(0);
         });
       });
     });

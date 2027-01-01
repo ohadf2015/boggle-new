@@ -52,7 +52,7 @@ const EN: WordCraftLandingContent = {
   heroH1: 'Build words. Claim turf.',
   heroHighlight: 'Crush your friends.',
   heroSubtitle:
-    'WordCraft is the word game you can actually win. Drop letter tiles onto the grid, capture colored territory, and out-think a bot that finally plays fair — then send one link and battle a friend on the exact same board. Free, instant, and ready for your phone or the big party screen.',
+    'WordCraft is the word game you can actually win. Drop letter tiles onto the grid, capture colored territory, and out-think a bot you can set to easy — then send one link and battle a friend on the exact same board. Free, instant, and ready for your phone or the big party screen.',
   playCta: 'Play free now',
   secondaryCta: 'How it works',
   stepsTitle: 'Easy to start, hard to put down',
@@ -70,7 +70,7 @@ const EN: WordCraftLandingContent = {
     { emoji: '📱', title: 'Phone or party screen', body: 'Plays great solo on a phone and looks great cast to a TV for pass-and-play with the room.' },
     { emoji: '⚡', title: 'Zero setup', body: 'No download, no sign-up wall. Open it and you’re placing tiles in seconds.' },
   ],
-  duelTitle: 'Same board. No backend. Pure bragging rights.',
+  duelTitle: 'Same board. One link. Pure bragging rights.',
   duelBody:
     'Finish a game, tap Challenge a Friend, and WordCraft bakes your exact board — size, tiles and all — into a single shareable link. Your friend plays the identical puzzle and the game shows you who actually won. It’s Wordle-share energy for a full word battle.',
   duelCta: 'Start a game to challenge a friend',

@@ -4604,7 +4604,7 @@ const es = {
     },
     "showcase3d": {
       "title": "Juego de palabras en español | LexiClash multijugador gratis en línea",
-      "description": "Juego de palabras en español en línea en tiempo real con hasta 4 jugadores. Construye combos, sube en la clasificación global y juega gratis — sin descargas ni registros en el navegador."
+      "description": "Juego de palabras en español en línea en tiempo real con hasta 50 jugadores. Construye combos, sube en la clasificación global y juega gratis — sin descargas ni registros en el navegador."
     },
     "leaderboard": {
       "title": "Ranking del juego de palabras — Top en vivo | LexiClash",
@@ -4707,7 +4707,7 @@ const es = {
     },
     "brain": {
       "title": "Gimnasio Mental - Entrenamiento Cerebral con Juegos de Palabras",
-      "description": "¡Entrena tu cerebro con ejercicios de palabras en LexiClash! Rondas relámpago, caza de memoria, cambio de patrones y gemas raras. Sigue tu Puntuación Cerebral.",
+      "description": "¡Entrena tu cerebro con ejercicios de palabras en LexiClash! Rondas relámpago, caza de memoria, maestro de combos y gemas raras. Sigue tu Puntuación Cerebral.",
       "ogTitle": "Gimnasio Mental - Entrenamiento con Palabras",
       "ogDescription": "Agudiza tu mente con ejercicios cognitivos de palabras. ¡Sigue tu progreso!"
     },
@@ -4955,7 +4955,7 @@ const es = {
     },
     "educationHub": {
       "title": "Juegos de vocabulario gratis para el aula — sin cuentas de estudiantes",
-      "description": "Juegos de palabras y vocabulario gratis para tu clase — sin cuentas de estudiantes, sin anuncios, sin descargas. Usa tus propias listas de palabras, juega multijugador con toda la clase, en 6 idiomas.",
+      "description": "Juegos de palabras y vocabulario para tu clase. Gratis para los alumnos, sin cuentas y sin anuncios en los juegos de clase. Docentes: 7 días gratis con tarjeta, después $9 al mes.",
       "ogTitle": "Juegos de vocabulario gratis para el aula",
       "ogDescription": "Sin cuentas de estudiantes, sin anuncios — usa tus listas de palabras y juega con toda la clase en 6 idiomas."
     },
@@ -7344,11 +7344,11 @@ const es = {
     "tryDailyChallenge": "Prueba el Desafío Diario",
     "tryDailyChallengeDesc": "El mismo puzzle para todos. ¿En qué puesto quedas?",
     "goMultiplayer": "Contra amigos",
-    "goMultiplayerDesc": "Humanos reales, competencia real, presume de verdad",
+    "goMultiplayerDesc": "Salas en vivo, con amigos o partidas abiertas",
     "goMultiplayerFromDaily": "¿Solo una partida?",
-    "goMultiplayerFromDailyDesc": "Partidas ilimitadas con rivales reales, sin esperar hasta mañana",
+    "goMultiplayerFromDailyDesc": "Partidas ilimitadas contra otros jugadores, sin esperar hasta mañana",
     "goMultiplayerFromBots": "Juega contra rivales reales",
-    "goMultiplayerFromBotsDesc": "Los bots eran solo práctica: hay jugadores reales esperando",
+    "goMultiplayerFromBotsDesc": "Los bots eran solo práctica. Prueba ahora una sala en vivo",
     "brainTraining": "Gym Cerebral",
     "brainTrainingDesc": "Entrena tu cerebro con ejercicios enfocados"
   },
@@ -9139,7 +9139,7 @@ const es = {
       "playPractice": "Práctica",
       "playMultiplayer": "Multijugador",
       "demoCaption": "Cómo jugar",
-      "freeBadge": "Gratis para siempre",
+      "freeBadge": "Gratis",
       "tutorial": {
         "tag": "Paso 1 · Cómo jugar",
         "heading": "Desliza",
@@ -10133,7 +10133,7 @@ const es = {
     "seo": {
       "showcase3d": {
         "title": "LexiClash: un mundo de palabras | Juego multijugador gratis",
-        "description": "Entra en un mundo de palabras: traza palabras en el tablero, encadena combos, gana a la sala en batallas 1v3 en tiempo real y llévate la corona. Gratis, en el navegador, 6 idiomas, sin descargas."
+        "description": "Entra en un mundo de palabras: traza palabras en el tablero, encadena combos, gana a la sala en batallas en tiempo real y llévate la corona. Gratis, en el navegador, 6 idiomas, sin descargas."
       },
       "stepLabel": "Paso",
       "whatIsTitle": "¿Qué es LexiClash?",
@@ -11220,7 +11220,7 @@ const es = {
         },
         {
           "q": "¿Es gratis?",
-          "a": "Sí, completamente gratis. Sin descargas, sin registro, sin anuncios. Juega en el navegador de cualquier dispositivo."
+          "a": "Sí, completamente gratis. Sin descargas, sin registro. Juega en el navegador de cualquier dispositivo."
         },
         {
           "q": "¿Puedo ver el récord mundial?",
@@ -12635,20 +12635,7 @@ const es = {
       "advanced": "Avanzado",
       "expert": "Experto",
       "master": "Maestro"
-    },
-    "tips": {
-      "tip1": "Tres semanas entrenando palabras: piensas 15% más rápido.",
-      "tip2": "Los crucigramas le ganan a las apps para cuidar la memoria (Duke, 78 semanas).",
-      "tip3": "Un poco de juego con palabras sube tu químico del enfoque 2,3%.",
-      "tip4": "16 estudios, una conclusión: entrenar la mente funciona.",
-      "tip5": "Casi la mitad de la salud cerebral está en tus manos. Mantenla activa.",
-      "source1": "NIH",
-      "source2": "Duke University",
-      "source3": "Investigación química cerebral",
-      "source4": "Metaanálisis NIH",
-      "source5": "National Geographic"
-    },
-    "sourceLabel": "Fuente"
+    }
   },
   "levelUp": {
     "title": "¡Subiste de nivel!",
@@ -15914,7 +15901,7 @@ const es = {
       "trialPreview": "Vista previa de Pro: esta página está abierta {{days}} días más. Después requiere Pro.",
       "trialPreviewCta": "Quedarme con Pro",
       "trialEnded": "Tu vista previa de Pro terminó. Tus clases y el historial de partidas siguen guardados. Con Pro, esta página se vuelve a abrir.",
-      "freeKeeps": "Gratis sigues teniendo los {{modes}} modos de juego en clase, tus propias listas de palabras y cero anuncios para tus alumnos.",
+      "freeKeeps": "Tus alumnos siempre juegan gratis y sin anuncios. Prueba {{modes}} modos de juego en clase y tus propias listas de palabras gratis durante 7 días con tarjeta.",
       "cta": "Desbloquéalo con Pro: {{price}}/mes"
     },
     "digest": {
@@ -18382,7 +18369,7 @@ const es = {
         }
       },
       "modes": {
-        "title": "6 modos en una plataforma: rota para mantener el interés",
+        "title": "Varios modos en una plataforma: rota para mantener el interés",
         "teaches": "Desarrolla",
         "classroom_game": {
           "tag": "En vivo",
@@ -18465,7 +18452,7 @@ const es = {
         },
         "q6": {
           "q": "¿En qué se diferencia de Kahoot o Quizlet?",
-          "a": "6 modos de juego (no solo quizzes). Multijugador en vivo + asíncronos. Nativo multiidioma. Cero anuncios."
+          "a": "Varios modos de juego (no solo quizzes). Multijugador en vivo + asíncronos. Un diccionario para cada idioma. Sin anuncios para el alumnado."
         },
         "q7": {
           "q": "¿Puedo ver el progreso individual de cada alumno?",
@@ -18603,7 +18590,7 @@ const es = {
         "title": "Gimkit Basic: los modos Pro Exclusive se limitan a 5 jugadores. LexiClash: toda la clase en cualquier modo, 7 días gratis y luego $9/mes.",
         "lede": "Según la ayuda de Gimkit sobre el máximo de jugadores, los modos Pro Exclusive se limitan a 5 jugadores para los miembros de Gimkit Basic. En LexiClash juega toda la clase (hasta 50) en cualquier modo. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "gimkitTitle": "Gimkit Basic: modos Pro Exclusive, hasta 5 jugadores",
-        "gimkitBody": "Modos destacados: sin límite en Basic. Modos Pro Exclusive: hasta 5 jugadores hasta que mejores tu plan, aunque toda la clase necesite ese modo.",
+        "gimkitBody": "Modos destacados: sin límite en Basic. Modos Pro Exclusive: hasta 5 jugadores hasta que mejores tu plan, aunque toda la clase necesite ese modo. Datos de enero de 2027.",
         "lexiTitle": "LexiClash: toda la clase en cualquier modo",
         "lexiBody": "Hasta 50 alumnos en una partida en vivo de formar palabras. Sin modos que se reduzcan a cinco lugares. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Gimkit help:",
@@ -18616,16 +18603,16 @@ const es = {
     "vsMentimeter": {
       "free50": {
         "eyebrow": "Límites y precio: comparación honesta",
-        "title": "Mentimeter Free: 50 participantes/mes. LexiClash: hasta 50 en cada partida en vivo, 7 días gratis y luego $9/mes.",
-        "lede": "La ayuda de Mentimeter publica hasta 50 participantes por mes; la tabla de precios lista Participants per month: 50. El contador se reinicia en la fecha de creación de la cuenta, con 8 horas de gracia para una presentación que supere 50. Los bullets de marketing Free dicen Unlimited participants once per month. En LexiClash juegan hasta 50 estudiantes en cada partida en vivo, sin contador mensual de participantes. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
+        "title": "Mentimeter Free: 50 participantes al mes en cuentas anteriores al 4 de noviembre de 2026. LexiClash: hasta 50 en cada partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "La ayuda de Mentimeter (13 de noviembre de 2026) describe dos planes gratuitos. Las cuentas creadas antes del 4 de noviembre de 2026 admiten hasta 50 participantes al mes, y el contador se reinicia en la fecha de creación de la cuenta. Las cuentas creadas después no tienen límite de participantes, pero solo muestran un número limitado de resultados tras la sesión. En LexiClash juegan hasta 50 estudiantes en cada partida en vivo, sin contador mensual de participantes. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "mentiTitle": "Mentimeter Free (gratis): límites publicados",
-        "mentiBody": "Help: hasta 50 participantes por mes. Tabla Free: Participants per month: 50. Reinicio en la fecha de creación de la cuenta; 8 horas de gracia.",
+        "mentiBody": "Cuentas anteriores al 4 de noviembre de 2026: hasta 50 participantes al mes; una vez al mes una sesión puede superar los 50 y seguir 8 horas. Cuentas más nuevas: sin límite de participantes, con resultados limitados tras la sesión.",
         "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
         "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin contador mensual de participantes. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Mentimeter:",
-        "citeHelpLabel": "Help — Free account (50/mes)",
-        "citePlansLabel": "plans?view=standard (tabla: 50)",
-        "citeSuffix": " — 50 participantes por mes; reinicio en fecha de creación; 8 horas de gracia.",
+        "citeHelpLabel": "Ayuda: qué incluye la cuenta gratuita",
+        "citePlansLabel": "Página de planes",
+        "citeSuffix": " (artículo de ayuda del 13 de noviembre de 2026; consultado en enero de 2027).",
         "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
@@ -18633,15 +18620,15 @@ const es = {
       "starter5": {
         "eyebrow": "Límites y precio: comparación honesta",
         "title": "Wooclap Starter: 5 preguntas activas / 30d. LexiClash: sin medidor de preguntas activas, 7 días gratis y luego $9/mes.",
-        "lede": "La ayuda de Wooclap (2 jun 2026) publica Starter gratis hasta 5 preguntas activas; más de 5 activas en 30 días pide upgrade. Activa = 3+ respuestas de participantes únicos. La página de precios lista 5 questions per month y Unlimited participants (hasta 1000). LexiClash no tiene medidor de preguntas activas. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
+        "lede": "Según la ayuda de Wooclap (18 de noviembre de 2026), Starter es gratis hasta 5 preguntas activas; con más de 5 activas en 30 días se invita a mejorar el plan. Activa = 3+ respuestas de participantes únicos. La página de precios para educación indica 5 questions per month y Unlimited participants. LexiClash no tiene medidor de preguntas activas. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "wooTitle": "Wooclap Starter (gratis): límites publicados",
-        "wooBody": "Help: hasta 5 preguntas activas; >5 activas en 30 días → upgrade. Activa = 3+ respuestas de participantes únicos. Pricing: 5 questions per month; Unlimited participants; hasta 1000.",
+        "wooBody": "Ayuda: hasta 5 preguntas activas; con más de 5 en 30 días se invita a mejorar el plan. Activa = 3+ respuestas de participantes únicos. Precios: 5 preguntas al mes, participantes ilimitados en todos los planes.",
         "lexiTitle": "LexiClash: juegos de clase sin medidor de preguntas activas",
         "lexiBody": "Juegos de vocabulario en clase sin cuota de 5 preguntas activas / 30 días. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help — pricing (5 activas / 30d)",
         "citePlansLabel": "pricing-education (5 questions/month)",
-        "citeSuffix": " — Starter: 5 preguntas activas / 30 días; activa = 3+ respuestas únicas; hasta 1000 participantes.",
+        "citeSuffix": " (Starter: 5 preguntas activas / 30 días; participantes ilimitados; enero de 2027).",
         "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
@@ -18664,16 +18651,16 @@ const es = {
     "vsClassPoint": {
       "basicFree": {
         "eyebrow": "Límites y precio: comparación honesta",
-        "title": "ClassPoint Basic Free: Max-25-class-size / 5 preguntas por PPT. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
-        "lede": "ClassPoint publica Basic Free: Max-25-class-size, 5 preguntas por PPT, 5 tipos, 3 objetos arrastrables, 3 clases guardadas. En LexiClash juegan hasta 50 estudiantes en una partida en vivo, sin techo de 5 preguntas por PowerPoint. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
+        "title": "ClassPoint Basic Free: 25 plazas por clase y 5 actividades por presentación. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "En enero de 2027, la página de precios de ClassPoint indica para Basic Free 25 plazas por clase, 5 actividades por presentación, 5 tipos de actividad y 3 clases guardadas. Los objetos arrastrables son ilimitados. En LexiClash juegan hasta 50 estudiantes en una partida en vivo, sin límite de actividades por presentación. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "cpTitle": "ClassPoint Basic Free: límites publicados",
-        "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 tipos · 3 Draggable · 3 saved classes.",
+        "cpBody": "25 plazas por clase · 5 actividades por presentación · 5 tipos de actividad · 3 clases guardadas · objetos arrastrables ilimitados. Datos de enero de 2027.",
         "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
-        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin techo Max-25 / 5 preguntas por PPT. 7 días gratis con tarjeta y luego $9/mes.",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin el límite de 25 por clase y sin límite de actividades por presentación. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "ClassPoint:",
-        "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
+        "citePlansLabel": "classpoint.io/pricing (Basic Free)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
-        "citeSuffix": " — Basic Free: Max-25-class-size · 5 Questions per PPT.",
+        "citeSuffix": " (25 plazas por clase, 5 actividades por presentación).",
         "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
@@ -18727,23 +18714,23 @@ const es = {
     "vsBlooket": {
       "gapsSet": {
         "eyebrow": "Después del informe: comparación honesta",
-        "title": "Blooket: ordenar Incorrect%, reconstruir un 「Gaps Set」. LexiClash: miss → deep-link a Live.",
-        "lede": "El flujo Opportunities for Growth / Incorrect% de Blooket sigue terminando en un set de deberes hecho a mano. LexiClash convierte la misma lista de misses en un deep-link automático a reteach Live (#1124). Sin escribir un set nuevo.",
-        "blooketTitle": "Blooket: 「Gaps Set」 manual",
-        "blooketBody": "Ordena el informe de Questions por Incorrect%, revisa Opportunities for Growth (Plus), anota los misses y abre Edit / Question Bank para reconstruir un 「Gaps Set」 de deberes o repaso. El diagnóstico es rápido; el set de reteach se sigue armando a mano.",
-        "lexiTitle": "LexiClash: deep-link automático desde miss-gap (#1124)",
-        "lexiBody": "Los chips de misses de la última lección y el progreso del profesor ya llevan deep-links a Unplugged / reteach Live de 2 min. Un clic carga las palabras falladas en Live. Sin reconstruir un 「Gaps Set」, sin pasar por Question Bank.",
-        "citePrefix": "Guía docente de Blooket:",
-        "citeLabel": "Identify knowledge gaps in Blooket reports",
-        "citeSuffix": " — Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
-        "cta": "Probar miss-gap → Live sin reconstruir un set"
+        "title": "Blooket Plus: ordenar por Incorrect % y crear un set nuevo. LexiClash: las palabras falladas abren un repaso en vivo.",
+        "lede": "En Blooket Plus puedes ordenar un informe por Incorrect %, y Blooket sugiere crear un set nuevo con las preguntas más falladas. LexiClash enlaza las palabras que falló la clase con una partida de repaso en vivo, sin escribir un set nuevo.",
+        "blooketTitle": "Blooket Plus: un set nuevo con las preguntas falladas",
+        "blooketBody": "Ordena las preguntas del informe por Incorrect % y crea un set nuevo con Question Bank o copiando y editando el anterior. Blooket lo indica como función de Plus. Datos de enero de 2027.",
+        "lexiTitle": "LexiClash: un repaso con las palabras falladas",
+        "lexiBody": "Después de una partida de clase, el docente ve las palabras falladas con un enlace a un repaso en vivo. Un clic las carga en la siguiente partida.",
+        "citePrefix": "Ayuda de Blooket:",
+        "citeLabel": "How to Identify Opportunities for Further Review",
+        "citeSuffix": " (función de Blooket Plus).",
+        "cta": "Prueba una partida de clase en vivo"
       },
       "freeTier": {
         "eyebrow": "Límites y precio: comparación honesta",
         "title": "Blooket Starter: ≤60 jugadores en vivo + tarea 14 días, gratis. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
         "lede": "La ayuda y la página de upgrade de Blooket publican en Starter gratis hasta 60 jugadores en vivo y plazos de tarea de hasta 14 días (Plus sube a 300 / 365 días). En LexiClash juegan hasta 50 estudiantes en una partida en vivo y las palabras falladas se convierten en un repaso. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "blooketTitle": "Blooket Starter (gratis): límites publicados",
-        "blooketBody": "Hasta 60 personas en vivo en gratis; Plus sube a 300 (excepto Racing y modos de equipo). Tareas: hasta 14 días en Starter, hasta 365 en Plus.",
+        "blooketBody": "Hasta 60 personas en vivo en gratis; Plus sube a 300 (excepto Racing y modos de equipo). Tareas: hasta 14 días en Starter, hasta 365 en Plus. Datos de enero de 2027.",
         "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
         "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Ayuda / upgrade de Blooket:",
@@ -22053,9 +22040,9 @@ const es = {
     "cap0Title": "Traza la palabra",
     "cap0Body": "Arrastra por el tablero: las letras se iluminan a tu paso.",
     "cap1Title": "Encadena combos",
-    "cap1Body": "Una palabra tras otra y el multiplicador se dispara.",
+    "cap1Body": "Una palabra tras otra te da puntos extra.",
     "cap2Title": "Domina la sala",
-    "cap2Body": "Vence a tres rivales en un tablero en vivo.",
+    "cap2Body": "Supera a toda la sala en un tablero en vivo.",
     "cap3Title": "Toma la corona",
     "cap3Body": "Llega a la cima y que se note.",
     "scrollHint": "Desplázate para jugar",
@@ -22070,9 +22057,9 @@ const es = {
     "mode1Tag": "Diario · Solo",
     "mode1": "Un tablero. Un turno.",
     "mode1Body": "El mismo tablero diario para todos en el mundo. Sube en la clasificación global antes de medianoche.",
-    "mode2Tag": "Hasta 1v3",
+    "mode2Tag": "2–50 jugadores",
     "mode2": "Duelos en tiempo real",
-    "mode2Body": "Cuatro jugadores, un tablero vivo, sin clemencia. El tablero más ruidoso gana.",
+    "mode2Body": "Una sala, un tablero vivo, sin clemencia. Gana la puntuación más alta.",
     "mode3Tag": "6 idiomas",
     "mode3": "Juega en tu idioma",
     "mode3Body": "Español, inglés, sueco, hebreo, japonés: tus palabras, tu terreno.",
@@ -22081,9 +22068,9 @@ const es = {
     "floatCta": "Juega gratis",
     "faqTitle": "Preguntas frecuentes",
     "faqQ1": "¿Es LexiClash gratuito?",
-    "faqA1": "Sí. LexiClash es un juego de palabras gratuito que se juega directo en el navegador. Sin descargas ni registro: abre la página y ya estás en una ronda.",
+    "faqA1": "Sí. LexiClash es un juego de palabras gratuito que se juega directo en el navegador y se paga con anuncios. Sin descargas ni registro: abre la página y ya estás en una ronda.",
     "faqQ2": "¿Puedo jugar batallas de palabras multijugador con amigos?",
-    "faqA2": "Sí. Entra en batallas de palabras 1v3 en tiempo real: hasta cuatro jugadores compiten en un mismo tablero vivo, sin turnos lentos.",
+    "faqA2": "Sí. Abre una sala, manda el enlace y hasta 50 jugadores compiten en un mismo tablero vivo, sin turnos lentos.",
     "faqQ3": "¿Es como Scrabble?",
     "faqA3": "El mismo amor por las palabras, pero mucho más rápido. En vez de colocar fichas por turnos, trazas palabras en un tablero vivo contra el reloj. Una alternativa a Scrabble rápida y competitiva, gratis y en línea.",
     "faqQ4": "¿En qué idiomas puedo jugar?",
@@ -22091,7 +22078,7 @@ const es = {
     "faqQ5": "¿Necesito descargar o registrarme?",
     "faqA5": "No. LexiClash funciona en cualquier navegador moderno, en teléfono, tableta o TV. No hace falta instalar nada ni crear una cuenta para empezar.",
     "faqQ6": "¿Hay tablas de clasificación competitivas?",
-    "faqA6": "Sí: desafíos diarios y tablas de clasificación globales. Sube en el ranking diario, encadena combos y llega a la cima de uno de los mejores juegos de palabras competitivos y gratuitos en línea."
+    "faqA6": "Sí: desafíos diarios y tablas de clasificación globales. Sube en el ranking diario, encadena combos y busca lo más alto de la tabla."
   },
   "mascotCelebration": {
     "titleChampion": "¡CAMPEÓN!",
@@ -22301,7 +22288,7 @@ const es = {
   "supporter": {
     "card": {
       "title": "¿Disfrutando de LexiClash?",
-      "body": "Ayuda a mantener LexiClash gratis y sin anuncios. Los planes de apoyo vienen pronto.",
+      "body": "Ayuda a mantener LexiClash gratis. Los planes de apoyo vienen pronto.",
       "cta": "Me interesa",
       "thanks": "Estás en la lista. Te avisaremos cuando lancemos los planes de apoyo."
     }

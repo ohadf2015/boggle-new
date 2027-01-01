@@ -102,7 +102,7 @@
       "name": "¿Cómo ayudan los juegos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Refuerzan ortografía, vocabulario, velocidad bajo presión — todo suma a fluidez. La competencia multiplayer engancha, especialmente con adolescentes."
+        "text": "Sirven para practicar ortografía, reconocer palabras y recordarlas rápido, y una ronda en vivo da a toda la clase un motivo para participar. Funcionan mejor junto con la conversación y la lectura."
       }
     },
     {
@@ -118,7 +118,7 @@
       "name": "¿Funciona para adultos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Adultos y programas universitarios usan LexiClash para rompehielos y retención."
+        "text": "Sí. Tú eliges la lista, así que una ronda puede usar palabras de trabajo, viajes o estudios."
       }
     },
     {

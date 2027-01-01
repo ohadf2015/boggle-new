@@ -23,11 +23,10 @@ interface PageProps {
 
 const BASE_URL = 'https://www.lexiclash.live';
 
-/** Differentiator before brand; ≤60 chars. SERP neighbors (WordHoot, WordDuel) sell Wordle-vs-friends — we sell free ranked vs real players, no download. */
-const EN_TITLE = 'Free ranked word games vs real players | LexiClash';
+const EN_TITLE = 'Free ranked word games with live matches | LexiClash';
 /** Answer in the first 120 chars. */
 const EN_DESCRIPTION =
-  'Play competitive word games free — live ranked matches vs real players, global leaderboard, no download. Open your browser and start a match in seconds.';
+  'Play competitive word games free — live ranked matches, global leaderboard, no download. Open your browser and start a match in seconds.';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -68,7 +67,7 @@ const tierStart = (id: LeaderboardTierId) => tierById(id).minScore.toLocaleStrin
 const faqs = [
   {
     q: 'What are the best competitive word games with global leaderboards?',
-    a: 'LexiClash is a free, browser-based competitive word game with a worldwide leaderboard, real-time multiplayer battles for 2-50 players, and ranked daily challenges where everyone solves the same puzzle. NYT Spelling Bee and Wordle have informal score-sharing, but LexiClash is built around live competition and persistent rankings — no download, no pay-to-win.',
+    a: 'LexiClash is a free, browser-based competitive word game with a worldwide leaderboard, real-time multiplayer battles for 2-50 players, and ranked daily challenges where everyone solves the same puzzle. It is built around live rounds and rankings that persist, with no download and no pay-to-win. Bots can fill empty seats, and they are labelled.',
   },
   {
     q: 'Which online puzzle games have an active leaderboard or competitive element?',
@@ -96,7 +95,7 @@ const faqs = [
   },
   {
     q: 'Which browser word games are best for building vocabulary over time?',
-    a: 'Competitive play builds vocabulary as a side effect — every ranked match and daily challenge scores real dictionary words, so repeat players pick up new words under time pressure. If you want vocabulary practice as the main goal rather than the leaderboard, LexiClash also runs a dedicated ESL and classroom vocabulary mode with themed word lists and no ranking pressure.',
+    a: 'Every ranked match and daily challenge scores dictionary words, so you can meet words you did not know as you play. If you want vocabulary practice as the main goal rather than the leaderboard, LexiClash also runs a dedicated ESL and classroom vocabulary mode with themed word lists and no ranking pressure.',
   },
 ];
 
@@ -139,10 +138,9 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
         title="The Best Competitive Word Games with Global Leaderboards"
         lead={
           <span data-speakable="true">
-            Play competitive word games free — live ranked matches vs real players, a global
-            leaderboard, and no download. Most word games are solitary. LexiClash is the other way
-            around: real-time grid battles and ranked daily puzzles where everyone gets the same board.
-            No pay-to-win. Start a match in your browser now.
+            Play competitive word games free — live ranked matches, a global
+            leaderboard, and no download. You get real-time grid battles and ranked daily puzzles where everyone gets the same board.
+            No pay-to-win, and bots are labelled. Start a match in your browser now.
           </span>
         }
         actions={
@@ -165,9 +163,9 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
         <TileGrid
           columns={4}
           items={[
-            { title: 'Real-time, not turn-based', body: 'Everyone races the same grid at once. No four-day waits between turns: a round lasts 1 minute unless the host picks a longer one.' },
+            { title: 'Real-time, not turn-based', body: 'Everyone races the same grid at once. Nobody waits for a turn: a round lasts 1 minute unless the host picks a longer one.' },
             { title: 'A leaderboard that persists', body: 'Daily and seasonal global rankings. Your score is comparable because everyone solved the identical puzzle.' },
-            { title: 'No pay-to-win', body: 'No bought power-ups freezing the clock or revealing words. Skill decides the match, not your wallet.' },
+            { title: 'No pay-to-win', body: 'Nothing that helps you win a match is for sale. Coins are earned by playing, not bought.' },
             { title: 'Same puzzle for everyone', body: 'Ranked daily challenges hand every player the exact same board, so the leaderboard reflects real skill.' },
           ]}
         />
@@ -262,7 +260,7 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
           variant="paper"
           items={[
             { href: `/${locale}/blog/most-popular-word-games-2026`, title: 'Most Popular Word Games 2026', body: 'The games everyone is playing — and why' },
-            { href: `/${locale}/best-online-word-games`, title: 'Best Online Word Games', body: '9 honest picks, no download' },
+            { href: `/${locale}/best-online-word-games`, title: 'Best Online Word Games', body: 'Nine picks, no download' },
             { href: `/${locale}/free-multiplayer-word-game`, title: 'Multiplayer Word Game Online', body: 'Real-time, browser-based, free' },
             { href: `/${locale}/education/esl-word-games`, title: 'Vocabulary Games for the Classroom', body: 'ESL & classroom vocabulary practice mode' },
             { href: `/${locale}/play-boggle-online-free`, title: 'Boggle Online', body: 'Free, 2 to 50 players on one board' },

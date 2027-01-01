@@ -101,7 +101,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: 'Can I use my own vocabulary words?',
-        a: 'Yes. Upload your unit or curriculum word list in under a minute and play it in whole-class games, 1v1 duels, or assigned practice. No import-format restrictions.'
+        a: 'Yes. Upload your unit or curriculum word list in under a minute and play it in whole-class games, 1v1 duels, or assigned practice. Type it, paste it, or import a CSV, TSV, or TXT file.'
       },
       {
         q: 'Is it a good fit for 6th, 7th, and 8th grade?',
@@ -196,7 +196,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: 'האם אני יכול להשתמש במילים אוצר המילים שלי?',
-        a: 'כן. אפשר להעלות את רשימת המילים של היחידה או של התוכנית בפחות מדקה, ולשחק בה כל הכיתה יחד, בדו-קרבות אחד על אחד או כתרגול שהמורה מקצה. בלי הגבלות על פורמט הייבוא.'
+        a: 'כן. אפשר להעלות את רשימת המילים של היחידה או של התוכנית בפחות מדקה, ולשחק בה כל הכיתה יחד, בדו-קרבות אחד על אחד או כתרגול שהמורה מקצה. אפשר להקליד, להדביק או לייבא קובץ CSV, TSV או TXT.'
       },
       {
         q: 'האם זה התאמה טובה לכיתה 6, 7 ו-8?',
@@ -291,7 +291,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: 'Kan jag använda mina egna ordförrådsord?',
-        a: 'Ja. Ladda upp din enhet eller läroplanets ordlista på under en minut och spela den i hel-klass-spel, 1v1-dueller eller tilldelad träning. Inga begränsningar för importformat.'
+        a: 'Ja. Ladda upp din enhet eller läroplanets ordlista på under en minut och spela den i hel-klass-spel, 1v1-dueller eller tilldelad träning. Skriv in den, klistra in den eller importera en CSV-, TSV- eller TXT-fil.'
       },
       {
         q: 'Är det en bra passform för årskurs 6, 7 och 8?',
@@ -386,7 +386,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: '自分の語彙を使用できますか？',
-        a: 'Yes. Upload your unit or curriculum word list in under a minute and play it in whole-class games, 1v1 duels, or assigned practice. No import-format restrictions.'
+        a: 'Yes. Upload your unit or curriculum word list in under a minute and play it in whole-class games, 1v1 duels, or assigned practice. Type it, paste it, or import a CSV, TSV, or TXT file.'
       },
       {
         q: '6年生、7年生、8年生に適していますか？',
@@ -481,7 +481,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: '¿Puedo usar mis propias palabras de vocabulario?',
-        a: 'Sí. Carga tu unidad o lista de palabras del plan de estudios en menos de un minuto y juégala en juegos de clase completa, duelos 1v1 o práctica asignada. Sin restricciones de formato de importación.'
+        a: 'Sí. Carga tu unidad o lista de palabras del plan de estudios en menos de un minuto y juégala en juegos de clase completa, duelos 1v1 o práctica asignada. Escríbela, pégala o importa un archivo CSV, TSV o TXT.'
       },
       {
         q: '¿Es un buen ajuste para 6º, 7º y 8º grado?',
@@ -576,7 +576,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
       },
       {
         q: 'Могу ли я использовать свои собственные словарные слова?',
-        a: 'Да. Загрузите список слов вашего модуля или учебного плана менее чем за минуту и играйте его в играх для целого класса, дуэлях 1v1 или назначенной практике. Никаких ограничений на формат импорта.'
+        a: 'Да. Загрузите список слов вашего модуля или учебного плана менее чем за минуту и играйте его в играх для целого класса, дуэлях 1v1 или назначенной практике. Введите его, вставьте или импортируйте файл CSV, TSV или TXT.'
       },
       {
         q: 'Это хорошее соответствие для 6-го, 7-го и 8-го класса?',

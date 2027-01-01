@@ -44,7 +44,7 @@ const EN: EducationLandingContent = {
   answer: {
     question: 'Is there a free online game like Boggle for kids?',
     answer:
-      'Yes. LexiClash is a free online Boggle-style word game kids play in any browser — no downloads, no kid accounts, no email addresses. A parent or teacher hosts the game and shares a 6-character code; kids type it in and hunt for words on the same letter grid. Rounds last 60–90 seconds, which suits young attention spans, and every word found is real spelling and vocabulary practice for ages 6 and up.',
+      'Yes. LexiClash is a free online Boggle-style word game kids play in any browser — no downloads, no kid accounts, no email addresses. A parent or teacher hosts the game and shares a room code; kids type it in and hunt for words on the same letter grid. Rounds last 60–90 seconds, which suits young attention spans, and every word found is real spelling and vocabulary practice for ages 6 and up.',
   },
   sections: [
     {
@@ -74,7 +74,7 @@ const EN: EducationLandingContent = {
           step: 'Step 2',
           focus: 'Kids join with a code',
           activity:
-            'A 6-character code appears on the screen. Kids open LexiClash in a browser on any phone, tablet or Chromebook and type it in. That is the only “signup” that exists.',
+            'A room code appears on the screen. Kids open LexiClash in a browser on any phone, tablet or Chromebook and type it in. That is the only “signup” that exists.',
         },
         {
           step: 'Step 3',
@@ -94,8 +94,8 @@ const EN: EducationLandingContent = {
       kind: 'features',
       title: 'Why grown-ups pick LexiClash for kids’ word play',
       items: [
-        { icon: 'lock', text: 'Kids never create an account and never share an email. The code on the host screen is the only way into the game.' },
-        { icon: 'users', text: 'Only players with the code join the round — a hosted game is your kids and their friends, not strangers from the internet.' },
+        { icon: 'lock', text: 'Kids never create an account and never share an email. In a private room, the code or link is the only way in.' },
+        { icon: 'users', text: 'Choose Private when you create the room and only players with the code or link can join. Public rooms are listed for anyone. Bots can fill empty seats and are labelled.' },
         { icon: 'timer', text: '60–90 second rounds match young attention spans. Boredom never gets a foothold.' },
         { icon: 'book', text: 'Every round is stealth practice: spelling, vocabulary and reading speed wrapped in a game kids ask to replay.' },
         { icon: 'globe', text: 'Six languages — English, Hebrew, Spanish, Swedish, Japanese and Russian — for bilingual homes and language classes.' },
@@ -141,7 +141,7 @@ const EN: EducationLandingContent = {
   faqs: [
     {
       q: 'Is LexiClash safe for kids?',
-      a: 'Kids join a hosted game only by typing the 6-character code the grown-up shares, so the players in a round are exactly the people you invited. Kids never create accounts, never enter an email, and never see a signup form.',
+      a: 'Create the room as Private. Then only people with the code or link you share can join. Public rooms are listed, so anyone can enter them. Kids never create accounts, never enter an email, and never see a signup form.',
     },
     {
       q: 'Is this Boggle-style game free for kids?',
@@ -198,7 +198,7 @@ const HE: EducationLandingContent = {
   answer: {
     question: 'יש משחק אונליין חינמי בסגנון בוגל לילדים?',
     answer:
-      'כן. LexiClash הוא משחק מילים חינמי בסגנון בוגל שילדים משחקים בכל דפדפן — בלי הורדות, בלי חשבונות לילדים, בלי כתובות מייל. הורה או מורה מארח את המשחק ומשתף קוד בן 6 תווים; הילדים מקלידים אותו ומחפשים מילים על אותו לוח אותיות. סבב נמשך 60–90 שניות, מה שמתאים לטווח הקשב של ילדים, וכל מילה שנמצאת היא תרגול איות ואוצר מילים אמיתי מגיל 6 ומעלה.',
+      'כן. LexiClash הוא משחק מילים חינמי בסגנון בוגל שילדים משחקים בכל דפדפן — בלי הורדות, בלי חשבונות לילדים, בלי כתובות מייל. הורה או מורה מארח את המשחק ומשתף את קוד החדר; הילדים מקלידים אותו ומחפשים מילים על אותו לוח אותיות. סבב נמשך 60–90 שניות, מה שמתאים לטווח הקשב של ילדים, וכל מילה שנמצאת היא תרגול איות ואוצר מילים אמיתי מגיל 6 ומעלה.',
   },
   sections: [
     {
@@ -228,7 +228,7 @@ const HE: EducationLandingContent = {
           step: 'צעד 2',
           focus: 'הילדים מצטרפים עם קוד',
           activity:
-            'קוד בן 6 תווים מופיע על המסך. הילדים פותחים את LexiClash בדפדפן בכל טלפון, טאבלט או צ׳רומבוק ומקלידים אותו. זו ״ההרשמה״ היחידה שקיימת.',
+            'קוד החדר מופיע על המסך. הילדים פותחים את LexiClash בדפדפן בכל טלפון, טאבלט או צ׳רומבוק ומקלידים אותו. זו ״ההרשמה״ היחידה שקיימת.',
         },
         {
           step: 'צעד 3',
@@ -248,8 +248,8 @@ const HE: EducationLandingContent = {
       kind: 'features',
       title: 'למה מבוגרים בוחרים ב-LexiClash למשחק מילים לילדים',
       items: [
-        { icon: 'lock', text: 'ילדים אף פעם לא פותחים חשבון ולא משאירים מייל. הקוד על מסך המארח הוא הדרך היחידה להיכנס למשחק.' },
-        { icon: 'users', text: 'רק שחקנים עם הקוד מצטרפים לסבב — משחק מאורח הוא הילדים שלכם והחברים שלהם, לא זרים מהאינטרנט.' },
+        { icon: 'lock', text: 'ילדים אף פעם לא פותחים חשבון ולא משאירים מייל. בחדר פרטי, הקוד או הקישור הם הדרך היחידה להיכנס.' },
+        { icon: 'users', text: 'בחרו חדר פרטי כשאתם פותחים אותו, ורק מי שיש לו את הקוד או הקישור יוכל להצטרף. חדר ציבורי פתוח לכולם. בוטים יכולים למלא מקומות פנויים, והם מסומנים.' },
         { icon: 'timer', text: 'סבבים של 60–90 שניות מתאימים לטווח הקשב של ילדים. לשעמום אין סיכוי.' },
         { icon: 'book', text: 'כל סבב הוא תרגול במסווה: איות, אוצר מילים ומהירות קריאה עטופים במשחק שילדים מבקשים לשחק שוב.' },
         { icon: 'globe', text: 'שש שפות — עברית, אנגלית, ספרדית, שוודית, יפנית ורוסית — לבתים דו-לשוניים ולשיעורי שפה.' },
@@ -295,7 +295,7 @@ const HE: EducationLandingContent = {
   faqs: [
     {
       q: 'האם LexiClash בטוח לילדים?',
-      a: 'ילדים מצטרפים למשחק מאורח רק על ידי הקלדת הקוד בן 6 התווים שהמבוגר משתף, כך שהשחקנים בסבב הם בדיוק מי שהזמנתם. ילדים אף פעם לא פותחים חשבונות, לא מזינים מייל ולא רואים טופס הרשמה.',
+      a: 'פתחו את החדר כפרטי, ואז רק מי שקיבל מכם את הקוד או הקישור יכול להצטרף. חדרים ציבוריים מופיעים ברשימה וכל אחד יכול להיכנס. ילדים אף פעם לא פותחים חשבונות, לא מזינים מייל ולא רואים טופס הרשמה.',
     },
     {
       q: 'האם המשחק הזה, בסגנון בוגל, חינם לילדים?',
@@ -352,7 +352,7 @@ const ES: EducationLandingContent = {
   answer: {
     question: '¿Existe un juego online gratis estilo Boggle para niños?',
     answer:
-      'Sí. LexiClash es un juego de palabras online gratis estilo Boggle que los niños juegan en cualquier navegador — sin descargas, sin cuentas de niños, sin correos electrónicos. Un padre o docente organiza el juego y comparte un código de 6 caracteres; los niños lo escriben y buscan palabras en la misma cuadrícula de letras. Las rondas duran 60–90 segundos, ideal para la atención infantil, y cada palabra encontrada es práctica real de ortografía y vocabulario desde los 6 años.',
+      'Sí. LexiClash es un juego de palabras online gratis estilo Boggle que los niños juegan en cualquier navegador — sin descargas, sin cuentas de niños, sin correos electrónicos. Un padre o docente organiza el juego y comparte el código de la sala; los niños lo escriben y buscan palabras en la misma cuadrícula de letras. Las rondas duran 60–90 segundos, ideal para la atención infantil, y cada palabra encontrada es práctica real de ortografía y vocabulario desde los 6 años.',
   },
   sections: [
     {
@@ -382,7 +382,7 @@ const ES: EducationLandingContent = {
           step: 'Paso 2',
           focus: 'Los niños se unen con un código',
           activity:
-            'Un código de 6 caracteres aparece en la pantalla. Los niños abren LexiClash en un navegador en cualquier teléfono, tableta o Chromebook y lo escriben. Es el único “registro” que existe.',
+            'El código de la sala aparece en la pantalla. Los niños abren LexiClash en un navegador en cualquier teléfono, tableta o Chromebook y lo escriben. Es el único “registro” que existe.',
         },
         {
           step: 'Paso 3',
@@ -402,8 +402,8 @@ const ES: EducationLandingContent = {
       kind: 'features',
       title: 'Por qué los adultos eligen LexiClash para el juego de palabras de los niños',
       items: [
-        { icon: 'lock', text: 'Los niños nunca crean una cuenta ni comparten un correo. El código en la pantalla del organizador es la única entrada al juego.' },
-        { icon: 'users', text: 'Solo se unen los jugadores con el código — un juego organizado son tus hijos y sus amigos, no desconocidos de internet.' },
+        { icon: 'lock', text: 'Los niños nunca crean una cuenta ni comparten un correo. En una sala privada, el código o el enlace son la única entrada.' },
+        { icon: 'users', text: 'Elige Privada al crear la sala y solo podrán entrar quienes tengan el código o el enlace. Las salas públicas las ve cualquiera. Los bots pueden ocupar plazas vacías y llevan etiqueta.' },
         { icon: 'timer', text: 'Las rondas de 60–90 segundos se ajustan a la atención infantil. El aburrimiento nunca llega.' },
         { icon: 'book', text: 'Cada ronda es práctica disfrazada: ortografía, vocabulario y velocidad lectora envueltos en un juego que los niños piden repetir.' },
         { icon: 'globe', text: 'Seis idiomas — inglés, hebreo, español, sueco, japonés y ruso — para hogares bilingües y clases de idiomas.' },
@@ -449,7 +449,7 @@ const ES: EducationLandingContent = {
   faqs: [
     {
       q: '¿Es LexiClash seguro para los niños?',
-      a: 'Los niños se unen a un juego organizado solo escribiendo el código de 6 caracteres que comparte el adulto, así que los jugadores de una ronda son exactamente las personas que invitaste. Los niños nunca crean cuentas, nunca ingresan un correo y nunca ven un formulario de registro.',
+      a: 'Crea la sala como Privada. Así solo entran quienes tengan el código o el enlace que compartas. Las salas públicas aparecen en la lista y puede entrar cualquiera. Los niños nunca crean cuentas, nunca ingresan un correo y nunca ven un formulario de registro.',
     },
     {
       q: '¿Es gratis este juego estilo Boggle para niños?',
@@ -506,7 +506,7 @@ const SV: EducationLandingContent = {
   answer: {
     question: 'Finns det ett gratis Boggle-liknande spel online för barn?',
     answer:
-      'Ja. LexiClash är ett gratis Boggle-liknande ordspel online som barn spelar i valfri webbläsare — inga nedladdningar, inga barnkonton, inga e-postadresser. En förälder eller lärare är värd för spelet och delar en 6-teckenskod; barnen skriver in den och letar ord på samma bokstavsrutnät. Rundorna tar 60–90 sekunder, vilket passar barns koncentrationsspann, och varje ord som hittas är riktig stavnings- och ordförrådsträning från 6 år och uppåt.',
+      'Ja. LexiClash är ett gratis Boggle-liknande ordspel online som barn spelar i valfri webbläsare — inga nedladdningar, inga barnkonton, inga e-postadresser. En förälder eller lärare är värd för spelet och delar en rumskod; barnen skriver in den och letar ord på samma bokstavsrutnät. Rundorna tar 60–90 sekunder, vilket passar barns koncentrationsspann, och varje ord som hittas är riktig stavnings- och ordförrådsträning från 6 år och uppåt.',
   },
   sections: [
     {
@@ -536,7 +536,7 @@ const SV: EducationLandingContent = {
           step: 'Steg 2',
           focus: 'Barnen ansluter med en kod',
           activity:
-            'En 6-teckenskod visas på skärmen. Barnen öppnar LexiClash i en webbläsare på valfri telefon, surfplatta eller Chromebook och skriver in den. Det är den enda ”registrering” som finns.',
+            'En rumskod visas på skärmen. Barnen öppnar LexiClash i en webbläsare på valfri telefon, surfplatta eller Chromebook och skriver in den. Det är den enda ”registrering” som finns.',
         },
         {
           step: 'Steg 3',
@@ -556,8 +556,8 @@ const SV: EducationLandingContent = {
       kind: 'features',
       title: 'Därför väljer vuxna LexiClash för barns ordlek',
       items: [
-        { icon: 'lock', text: 'Barn skapar aldrig ett konto och delar aldrig en e-postadress. Koden på värdens skärm är den enda vägen in i spelet.' },
-        { icon: 'users', text: 'Bara spelare med koden ansluter till rundan — ett värdlett spel är dina barn och deras vänner, inte främlingar från internet.' },
+        { icon: 'lock', text: 'Barn skapar aldrig ett konto och delar aldrig en e-postadress. I ett privat rum är koden eller länken enda vägen in.' },
+        { icon: 'users', text: 'Välj Privat när du skapar rummet, så kan bara spelare med koden eller länken gå med. Offentliga rum syns för alla. Bottar kan fylla tomma platser och är märkta.' },
         { icon: 'timer', text: 'Rundor på 60–90 sekunder matchar barns koncentrationsspann. Tristessen får aldrig fäste.' },
         { icon: 'book', text: 'Varje runda är förklädd träning: stavning, ordförråd och läshastighet insvepta i ett spel barn ber att få spela igen.' },
         { icon: 'globe', text: 'Sex språk — engelska, hebreiska, spanska, svenska, japanska och ryska — för tvåspråkiga hem och språklektioner.' },
@@ -603,7 +603,7 @@ const SV: EducationLandingContent = {
   faqs: [
     {
       q: 'Är LexiClash säkert för barn?',
-      a: 'Barn ansluter till ett värdlett spel bara genom att skriva in den 6-teckenskod som den vuxne delar, så spelarna i en runda är exakt de personer du bjudit in. Barn skapar aldrig konton, anger aldrig en e-postadress och ser aldrig ett registreringsformulär.',
+      a: 'Skapa rummet som Privat. Då kan bara de som fått koden eller länken av dig gå med. Offentliga rum syns i listan och är öppna för alla. Barn skapar aldrig konton, anger aldrig en e-postadress och ser aldrig ett registreringsformulär.',
     },
     {
       q: 'Är det här Boggle-liknande spelet gratis för barn?',
@@ -659,7 +659,7 @@ const JA: EducationLandingContent = {
   answer: {
     question: '子ども向けの無料のBoggle風オンラインゲームはありますか？',
     answer:
-      'はい。LexiClashは子どもがどのブラウザでも遊べる無料のBoggle風単語ゲームです — ダウンロード不要、子どものアカウント不要、メールアドレスも不要。親や先生がゲームをホストして6文字のコードを共有すれば、子どもはそれを入力して同じ文字グリッドで言葉を探します。1ラウンドは60〜90秒で子どもの集中力にぴったり。見つけた言葉はすべて、6歳からの本物のスペリングと語彙の練習になります。',
+      'はい。LexiClashは子どもがどのブラウザでも遊べる無料のBoggle風単語ゲームです — ダウンロード不要、子どものアカウント不要、メールアドレスも不要。親や先生がゲームをホストしてルームコードを共有すれば、子どもはそれを入力して同じ文字グリッドで言葉を探します。1ラウンドは60〜90秒で子どもの集中力にぴったり。見つけた言葉はすべて、6歳からの本物のスペリングと語彙の練習になります。',
   },
   sections: [
     {
@@ -689,7 +689,7 @@ const JA: EducationLandingContent = {
           step: 'ステップ2',
           focus: '子どもはコードで参加',
           activity:
-            '画面に6文字のコードが表示されます。子どもはスマホ・タブレット・ChromebookのブラウザでLexiClashを開いて入力するだけ。これが唯一の「登録」です。',
+            '画面にルームコードが表示されます。子どもはスマホ・タブレット・ChromebookのブラウザでLexiClashを開いて入力するだけ。これが唯一の「登録」です。',
         },
         {
           step: 'ステップ3',
@@ -709,8 +709,8 @@ const JA: EducationLandingContent = {
       kind: 'features',
       title: '大人が子どもの言葉遊びにLexiClashを選ぶ理由',
       items: [
-        { icon: 'lock', text: '子どもはアカウントを作らず、メールも入力しません。ホスト画面のコードだけがゲームへの入り口です。' },
-        { icon: 'users', text: 'コードを持つ人だけがラウンドに参加 — ホスト型ゲームにいるのはお子さまとその友達で、ネットの見知らぬ人ではありません。' },
+        { icon: 'lock', text: '子どもはアカウントを作らず、メールも入力しません。プライベートルームには、コードかリンクでしか入れません。' },
+        { icon: 'users', text: 'ルームを作るときに「プライベート」を選ぶと、コードかリンクを持つ人だけが参加できます。公開ルームは誰でも入れます。空席にはボットが入ることがあり、ボットと表示されます。' },
         { icon: 'timer', text: '60〜90秒のラウンドは子どもの集中力にぴったり。退屈する暇がありません。' },
         { icon: 'book', text: '毎ラウンドがこっそり練習：スペリング・語彙・読む速さが、子どもが「もう一回」とねだるゲームに包まれています。' },
         { icon: 'globe', text: '6言語対応 — 英語・ヘブライ語・スペイン語・スウェーデン語・日本語・ロシア語。バイリンガルの家庭や語学の授業に。' },
@@ -756,7 +756,7 @@ const JA: EducationLandingContent = {
   faqs: [
     {
       q: 'LexiClashは子どもに安全ですか？',
-      a: '子どもがホスト型ゲームに参加できるのは、大人が共有した6文字のコードを入力した場合だけです。つまりラウンドにいるのは、あなたが招待した人だけ。子どもはアカウントを作らず、メールを入力せず、登録フォームを見ることもありません。',
+      a: 'ルームを「プライベート」で作ってください。共有したコードかリンクを持つ人だけが参加できます。公開ルームは一覧に表示され、誰でも入れます。子どもはアカウントを作らず、メールを入力せず、登録フォームを見ることもありません。',
     },
     {
       q: 'このBoggle風ゲームは子どもも無料で遊べますか？',
@@ -812,7 +812,7 @@ const RU: EducationLandingContent = {
   answer: {
     question: 'Есть ли бесплатная онлайн-игра в стиле Боггла для детей?',
     answer:
-      'Да. LexiClash — бесплатная словесная игра в стиле Боггла, в которую дети играют в любом браузере: без скачиваний, без детских аккаунтов, без электронной почты. Родитель или учитель создаёт игру и делится кодом из 6 символов; дети вводят его и ищут слова на том же поле букв. Раунд длится 60–90 секунд, что подходит детскому вниманию, а каждое найденное слово — настоящая практика орфографии и словарного запаса с 6 лет.',
+      'Да. LexiClash — бесплатная словесная игра в стиле Боггла, в которую дети играют в любом браузере: без скачиваний, без детских аккаунтов, без электронной почты. Родитель или учитель создаёт игру и делится кодом комнаты; дети вводят его и ищут слова на том же поле букв. Раунд длится 60–90 секунд, что подходит детскому вниманию, а каждое найденное слово — настоящая практика орфографии и словарного запаса с 6 лет.',
   },
   sections: [
     {
@@ -842,7 +842,7 @@ const RU: EducationLandingContent = {
           step: 'Шаг 2',
           focus: 'Дети заходят по коду',
           activity:
-            'На экране появляется код из 6 символов. Дети открывают LexiClash в браузере на любом телефоне, планшете или хромбуке и вводят его. Это единственная «регистрация», которая существует.',
+            'На экране появляется код комнаты. Дети открывают LexiClash в браузере на любом телефоне, планшете или хромбуке и вводят его. Это единственная «регистрация», которая существует.',
         },
         {
           step: 'Шаг 3',
@@ -862,8 +862,8 @@ const RU: EducationLandingContent = {
       kind: 'features',
       title: 'Почему взрослые выбирают LexiClash для детской игры в слова',
       items: [
-        { icon: 'lock', text: 'Дети никогда не создают аккаунт и не оставляют почту. Код на экране ведущего — единственный вход в игру.' },
-        { icon: 'users', text: 'В раунд заходят только игроки с кодом — в созданной вами игре ваши дети и их друзья, а не незнакомцы из интернета.' },
+        { icon: 'lock', text: 'Дети никогда не создают аккаунт и не оставляют почту. В закрытую комнату можно войти только по коду или ссылке.' },
+        { icon: 'users', text: 'Выберите закрытую комнату при создании, и войти смогут только те, у кого есть код или ссылка. Открытые комнаты видны всем. Боты могут занять свободные места, они подписаны.' },
         { icon: 'timer', text: 'Раунды по 60–90 секунд подходят детскому вниманию. Скука не успевает начаться.' },
         { icon: 'book', text: 'Каждый раунд — замаскированная практика: орфография, словарный запас и скорость чтения в игре, в которую дети просят сыграть снова.' },
         { icon: 'globe', text: 'Шесть языков — английский, иврит, испанский, шведский, японский и русский — для двуязычных семей и уроков языка.' },
@@ -909,7 +909,7 @@ const RU: EducationLandingContent = {
   faqs: [
     {
       q: 'Безопасен ли LexiClash для детей?',
-      a: 'Дети заходят в созданную игру только введя код из 6 символов, которым поделился взрослый, поэтому игроки раунда — ровно те, кого вы пригласили. Дети никогда не создают аккаунты, не вводят почту и не видят форм регистрации.',
+      a: 'Создайте закрытую комнату. Тогда войти смогут только те, кому вы дали код или ссылку. Открытые комнаты видны в списке, и туда может зайти любой. Дети никогда не создают аккаунты, не вводят почту и не видят форм регистрации.',
     },
     {
       q: 'Бесплатна ли эта игра в стиле Боггла для детей?',

@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: 'How is WordCraft different from Scrabble?',
-    a: 'WordCraft keeps the tile-and-word core but adds a territory layer (claim and capture cells), a heat/overdrive momentum system that rewards streaks, and extra modes: roguelike Card runs with power-ups, a Gem Hunt collection mode, and pass-and-play for two players on one device.',
+    a: 'WordCraft keeps the tile-and-word core but adds a territory layer (claim and capture cells), and extra modes: roguelike Card runs with power-ups, a Gem Hunt collection mode, and pass-and-play for two players on one device.',
   },
   {
     q: 'Can I play WordCraft with a friend?',
@@ -104,7 +104,7 @@ const modes = [
   {
     name: 'Territory',
     tag: 'The signature twist',
-    desc: 'Build words, claim the cells you play, and capture rivals by crossing their tiles. Ride the heat meter into overdrive.',
+    desc: 'Build words, claim the cells you play, and capture rivals by crossing their tiles.',
     href: 'word-craft',
     tone: 'purple' as LandingTone,
   },
@@ -235,8 +235,7 @@ export default async function WordCraftGameLandingPage({ params }: PageProps) {
         <CheckList
           items={[
             'Scrabble-deep word play with a fresh territory twist',
-            'Heat & overdrive momentum that rewards streaks',
-            'Roguelike Card runs — draft power-ups between rounds',
+                'Roguelike Card runs — draft power-ups between rounds',
             'Gem Hunt collection mode for combo hunters',
             'Pass-and-play turn-based on one device',
             'Plays in 6 languages, including Hebrew (RTL)',

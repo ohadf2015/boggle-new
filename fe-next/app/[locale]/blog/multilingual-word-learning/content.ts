@@ -297,7 +297,7 @@ One last opinion: English should borrow "lagom," the Swedish word for not too mu
     subtitle: 'Om kodväxling, falska vänner och mannen som vann franska Scrabble-VM utan att prata franska.',
     category: 'Kognitiv vetenskap',
     readTime: '10 min läsning',
-    authorName: 'Ordnörden',
+    authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
@@ -453,7 +453,7 @@ En sista åsikt: engelskan borde låna in "fika". Det är ett fantastiskt ord, o
     subtitle: 'コードスイッチング、偽りの友、そしてフランス語を話さずにフランス語スクラブル世界選手権を制した男の話。',
     category: '認知科学',
     readTime: '読了時間：10分',
-    authorName: 'ワードオタク',
+    authorName: 'オハド・フィッシャー',
     authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
@@ -779,7 +779,7 @@ En sista åsikt: engelskan borde låna in "fika". Det är ett fantastiskt ord, o
     subtitle: 'Sobre el cambio de código, los falsos amigos, y el tipo que ganó el Scrabble francés sin hablar francés.',
     category: 'Ciencia Cognitiva',
     readTime: '10 min de lectura',
-    authorName: 'El Nerd de las Palabras',
+    authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {

@@ -20,7 +20,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
     title: 'Why Spelling Bees Work: The Memory Science Behind Elite Vocabulary',
     subtitle: 'A 12-year-old won $50,000 in 2024 by spelling words most adults never use. Here is what memory research says about learning words that well, and how you can borrow it.',
     category: 'Education',
-    readTime: '7 min read',
+    readTime: '4 min read',
     authorName: 'Ohad Fisher',
     authorBio: 'Founder of LexiClash. Writes about word games and vocabulary, and would probably misspell "chrysanthemum" on national television.',
     sections: [
@@ -78,7 +78,7 @@ A suggestion for teachers: try a short timed word game before the Friday vocabul
     title: 'למה חידוני איות עובדים: מדע הזיכרון מאחורי אוצר מילים ברמה עילית',
     subtitle: 'ילד בן 12 זכה ב-2024 ב-50,000 דולר על איות מילים שרוב המבוגרים לא משתמשים בהן. מה מחקרי הזיכרון אומרים על למידה כזאת, ומה אפשר לאמץ ממנה?',
     category: 'חינוך',
-    readTime: '7 דקות קריאה',
+    readTime: '2 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל אוצר מילים, וכנראה היה טועה באיות של "כריזנטמה" בשידור חי.',
     sections: [
@@ -118,7 +118,7 @@ A suggestion for teachers: try a short timed word game before the Friday vocabul
     title: 'Varför stavningstävlingar fungerar: Minnesforskning om ordförråd på elitnivå',
     subtitle: 'En 12-åring vann 50 000 dollar 2024 på att stava ord som de flesta vuxna aldrig använder. Vad säger minnesforskningen om att lära sig ord så väl, och vad kan vi andra låna?',
     category: 'Utbildning',
-    readTime: '7 min läsning',
+    readTime: '3 min läsning',
     authorName: 'Ohad Fisher',
     authorBio: 'Grundare av LexiClash. Skriver om ordspel och ordförråd och skulle förmodligen stava fel på "krysantemum" i direktsänd tv.',
     sections: [
@@ -158,7 +158,7 @@ Tips till lärare: prova ett kort ordspel på tid före fredagens glosförhör o
     title: 'スペリングビーはなぜ効果的か：エリート語彙力の背後にある記憶科学',
     subtitle: '2024年、12歳の少年が、大人でもまず使わない単語を綴って5万ドルを獲得しました。ここまで単語を身につける方法について、記憶の研究は何を教えてくれるのでしょうか。',
     category: '教育',
-    readTime: '7分で読める',
+    readTime: '3分で読める',
     authorName: 'Ohad Fisher',
     authorBio: 'LexiClashの創設者。ワードゲームと語彙について執筆。全国放送で「chrysanthemum（キク）」を綴れと言われたら、たぶん間違えます。',
     sections: [
@@ -198,7 +198,7 @@ Tips till lärare: prova ett kort ordspel på tid före fredagens glosförhör o
     title: 'Por Qué Funcionan los Concursos de Ortografía: La Ciencia del Vocabulario de Élite',
     subtitle: 'En 2024, un niño de 12 años ganó 50.000 dólares deletreando palabras que la mayoría de los adultos nunca usa. ¿Qué dice la investigación sobre cómo se memorizan palabras así, y qué podemos copiar?',
     category: 'Educación',
-    readTime: '7 min de lectura',
+    readTime: '3 min de lectura',
     authorName: 'Ohad Fisher',
     authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras y vocabulario, y seguramente se equivocaría al deletrear "crisantemo" en la televisión nacional.',
     sections: [

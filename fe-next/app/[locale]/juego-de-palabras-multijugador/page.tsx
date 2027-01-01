@@ -153,8 +153,7 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
         <Section title="Scrabble español online gratis sin registrarse" className="lg:pt-6">
           <Prose>
             <p>
-              Locura de Letras, Minijuegos y sopa-de-letras te ponen contra la máquina dentro de un iframe.
-              Aquí no: pulsas Crear sala, pegas el enlace en WhatsApp y tus amigos juegan la misma cuadrícula,
+              Aquí juegas con quien tú invites: pulsas Crear sala, pegas el enlace en WhatsApp y tus amigos juegan la misma cuadrícula,
               sin registrarse. No hay campo de email ni contraseña. Si no tienes un nombre guardado, un apodo
               basta — eso no crea una cuenta.
             </p>
@@ -174,31 +173,27 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
           <Prose>
             <p>
-              Si llegaste buscando &quot;descargar scrabble en español gratis para pc&quot;, la respuesta honesta
-              es corta: no existe una descarga oficial gratuita de Scrabble para PC en español. Scrabble GO,
-              la app oficial (Scopely), es solo móvil — el APK de Android pesa unos 195 MB y la versión de
-              iPhone 288.7 MB, con anuncios y compras dentro de la app. Para jugarla en el ordenador, las
-              páginas de descargas te mandan instalar un emulador como BlueStacks: dos instalaciones, una
-              cuenta de Google y varios cientos de MB antes de la primera partida.
+              Si llegaste buscando &quot;descargar scrabble en español gratis para pc&quot;, esto es lo que hemos
+              comprobado: Scrabble GO, la app de Scopely con el tablero oficial, está en Google Play y en App
+              Store. Es gratis, con anuncios y compras dentro de la app, y en iPhone ocupa 307,8 MB.
             </p>
             <p>
-              LexiClash es la alternativa que se salta todo eso: se juega en el navegador del PC (y del móvil
-              y la tablet), gratis, sin descargar nada, sin emulador y sin registro. Diccionario de más de{' '}
+              LexiClash es otra opción si no quieres instalar nada: se juega en el navegador del PC (y del móvil
+              y la tablet), gratis y sin registro. Diccionario de más de{' '}
               {ES_DICT_FLOOR} palabras en español con variantes de España y Latinoamérica, salas de 2 a 50
               jugadores en tiempo real y rondas de 60 segundos. Abre lexiclash.live, pulsa Crear sala y
               comparte el enlace — eso es toda la &quot;instalación&quot;.
             </p>
           </Prose>
           <CompareTable
-            columns={[<span key="c" className="sr-only">Característica</span>, 'LexiClash', 'Scrabble GO en PC']}
+            columns={[<span key="c" className="sr-only">Característica</span>, 'LexiClash', 'Scrabble GO']}
             rows={[
-              ['Precio', '$0, sin compras dentro del juego', 'Gratis, con anuncios y compras en la app'],
-              ['Descarga en PC', 'Ninguna — navegador', 'Emulador (p. ej. BlueStacks) + la app de ~195 MB'],
-              ['Registro', 'No — un apodo basta', 'Cuenta de Google / Scopely'],
-              ['Idioma español', `Diccionario de +${ES_DICT_FLOOR} palabras`, 'Sí, entre 35 idiomas (listado de App Store)'],
-              ['Multijugador', '2-50 en la misma sala, en tiempo real', 'Por turnos, 1 contra 1'],
+              ['Precio', '$0, con anuncios y sin compras', 'Gratis, con anuncios y compras en la app'],
+              ['Descarga', 'Ninguna: se abre en el navegador', 'App de Google Play o App Store (307,8 MB en iPhone)'],
+              ['Idiomas', `6, con más de ${ES_DICT_FLOOR} palabras en español`, '34, según App Store'],
+              ['Cómo se juega', '2-50 en la misma cuadrícula, en tiempo real', 'Tablero oficial con fichas, más otros modos de palabras'],
             ]}
-            caption="Cifras leídas de los listados públicos el 27 oct 2026: App Store (id 1215933788, 288.7 MB, 4.6 de 304 k valoraciones) y el APK de Android (~195 MB) vía Softonic. LexiClash no cobra nada de eso porque no hay nada que descargar."
+            caption="Datos de Scrabble GO leídos el 1 ene 2027 en sus fichas de App Store (id 1215933788) y Google Play."
           />
         </div>
       </Section>
@@ -213,14 +208,12 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
       <Section title="Scrabble Online Gratis en Español: La Alternativa Multijugador">
         <Prose>
             <p>
-              LexiClash nació de una frustración simple: intentar jugar al Scrabble online en español con
-              amigos y toparse con apps que exigen registro, interrumpen con anuncios y te hacen esperar
-              turnos eternos. Aquí funciona al revés — abres el navegador, creas una sala y en 10 segundos
-              todos compiten en tiempo real sobre el mismo tablero. Tiene algo de la estrategia del Scrabble, la
-              velocidad del Boggle y el pique con amigos de Apalabrados, pero sin esperas.
+              Si quieres jugar a algo parecido al Scrabble online en español con amigos, abres el navegador, creas
+              una sala y todos compiten en tiempo real sobre el mismo tablero. Comparte con el Scrabble el gusto
+              por formar palabras y con el Boggle la búsqueda contrarreloj, y aquí nadie espera su turno.
             </p>
             <p>
-              Juega con amigos, familia o rivales de todo el mundo hispanohablante. Una ronda rápida de
+              Juega con amigos, con la familia o con otros jugadores. Si falta gente pueden entrar bots, que llevan su etiqueta. Una ronda rápida de
               60 segundos o una sesión competitiva más larga — tú pones el ritmo. Y como todo ocurre en el
               navegador, da igual quién juega desde el móvil y quién desde el ordenador.
             </p>
@@ -229,11 +222,11 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
               <Link href={`/${locale}/leaderboard`}>
               clasificaciones globales
               </Link>
-              , obtén logros y desbloquea modos especiales. Las batallas de jefes añaden un giro PvE donde colaboras contra oponentes de IA. Los{' '}
+               y obtén logros. Si juegas solo, el modo Aventura tiene 70 niveles con jefes. Los{' '}
               <Link href={`/${locale}/daily`}>
               desafíos diarios
               </Link>{' '}
-              traen rompecabezas nuevos cada día con recompensas exclusivas.
+              traen rompecabezas nuevos cada día.
             </p>
             <p>
               Para jugar scrabble español online gratis sin registrarse, abre LexiClash en tu navegador, pulsa Crear sala y comparte el enlace. No pide email ni cuenta. Funciona como juego de palabras gratis online en español sin instalación. Compite en{' '}

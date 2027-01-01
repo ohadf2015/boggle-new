@@ -34,7 +34,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'What is a good game like Boggle for a party?',
-      answer: 'LexiClash works well for a group in one room. The host creates a room, everyone joins from their own phone with the 4-letter code or the QR code, and up to 50 people play the same live grid. Nobody needs to download anything or make an account to join.',
+      answer: 'LexiClash works well for a group in one room. The host creates a room, everyone joins from their own phone with the 6-character code or the QR code, and up to 50 people play the same live grid. Nobody needs to download anything or make an account to join.',
     },
     {
       question: 'What is the best Boggle app?',

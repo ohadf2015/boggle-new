@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-const stickerBadges = ['NO DOWNLOAD', 'NO SIGNUP', 'NO ADS HELL', 'PLAY IN 5s', '6 LANGUAGES', 'REAL-TIME', 'INSTANT FUN'];
+const stickerBadges = ['NO DOWNLOAD', 'NO SIGNUP', 'NO PAY-TO-WIN', 'PLAY IN 5s', '6 LANGUAGES', 'REAL-TIME', 'INSTANT FUN'];
 
 const modes = [
   { href: 'quick-play', tone: 'lime', label: 'Solo', title: 'BEAT THE BOTS', desc: 'You vs sneaky AI rivals. Three difficulty tiers — pick your pain.', mascot: '/mascot/play.webp', cta: 'Play Solo Free' },
@@ -86,11 +86,11 @@ const stats = [
   { value: '5×5-7×7', label: 'Grid Sizes' },
   { value: '6', label: 'Languages' },
   { value: '50', label: 'Max Players' },
-  { value: '8', label: 'Game Modes' },
+  { value: '70', label: 'Adventure Levels' },
 ];
 
 const features = [
-  'Free online — no download, no signup, no ads-hell',
+  'Free online — no download, no signup, no pay-to-win',
   'Solo mode vs AI bots at three sass levels',
   'Real-time multiplayer with 2–50 players',
   'Three grid sizes: 5×5, 6×6, 7×7',
@@ -103,14 +103,11 @@ const features = [
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string, string]> = [
-  ['Free to play', '✓', '✗ board game', '✓ with ads'],
-  ['No download', '✓', '✗', '✗ app required'],
-  ['Real-time MP', '✓', '✓ in person', '✗ turn-based'],
-  ['Online with friends', '✓', '✗', '✓'],
-  ['Daily challenges', '✓', '✗', '✗'],
-  ['Multi-language', '6 langs', '✗', '✗'],
-  ['Boss battles', '✓', '✗', '✗'],
-  ['Grid sizes', '5×5 · 6×6 · 7×7', '4×4 only', 'N/A'],
+  ['What it is', 'Browser game', 'Board game', 'App'],
+  ['Price', 'Free, with ads', 'You buy the set', 'Free, with ads and in-app purchases'],
+  ['How you play', 'Everyone searches one live grid', 'Shake the tray and race a timer', 'Tiles on a crossword-style board'],
+  ['Players', '2–50 in one room', 'Around one table', 'Friends, family or a Smart Match opponent'],
+  ['On your own', 'Bots, daily puzzles, Adventure', 'You and the timer', 'Solo Challenge against WordMasters'],
 ];
 
 const LINK_LINE = 'font-neo-body text-sm leading-relaxed text-neo-white';
@@ -186,9 +183,9 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
         <div className="flex flex-col gap-2">
           <span className="text-xs font-bold uppercase tracking-wide">★ Looking for Words With Friends? ★</span>
           <h3 className="font-neo-display text-2xl font-bold leading-tight">
-            The free Words With Friends alternative — but real-time.
+            A free Words With Friends alternative, in real time.
           </h3>
-          <p className="max-w-xl">2-50 friends play the same grid simultaneously. Match takes 2-3 min, not 3 days. No download.</p>
+          <p className="max-w-xl">2-50 friends play the same grid simultaneously. A round takes 1 to 3 minutes. No download.</p>
         </div>
         <span className="shrink-0 rounded-neo-lg border-3 border-neo-black bg-neo-cream px-5 py-2.5 font-neo-display font-bold shadow-hard-lg">
           Compare →
@@ -246,7 +243,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
           <span className="text-xs font-bold uppercase tracking-wide">★ MULTIPLAYER ★</span>
           <h2 className="font-neo-display text-2xl font-bold leading-tight sm:text-3xl">The party starts when friends join.</h2>
           <p className="leading-relaxed">
-            Play LexiClash online with up to 50 people at once. Spin up a room in 3 seconds, share a 4-letter code or
+            Play LexiClash online with up to 50 people at once. Spin up a room in 3 seconds, share a 6-character code or
             QR, 20 people on phones, one TV in the middle — chaos in six languages. Real-time scoring, combo
             streaks, the works.
           </p>
@@ -266,9 +263,8 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
       <Section title="A Boggle-style game for the classroom.">
         <Prose>
           <p>
-            Teachers use LexiClash as a free Boggle-style classroom game — no accounts, no downloads, no setup. Spin up a
-            room in seconds, share the link or QR code, and up to 50 students compete live on the same word grid. Great
-            for vocabulary practice, spelling drills, and ESL classes. Run{' '}
+            LexiClash also works as a Boggle-style classroom game: share the link or QR code, and up to 50 students
+            play live on the same word grid, for vocabulary practice, spelling drills, and ESL classes. Students join a class game free, with no account. A teacher can look around and try a sample game, then starts a 7-day Teacher Pro trial with a card before the first class. After that it is $9 a month. Run{' '}
             <Link href={`/${locale}/education/esl-word-games`}>vocabulary games for the classroom</Link>, see the{' '}
             <Link href={`/${locale}/education/boggle-for-the-classroom`}>Boggle-style classroom game guide</Link> or check
             out <Link href={`/${locale}/education/for-schools`}>LexiClash for Schools</Link>.
@@ -280,35 +276,34 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
 
       <Section
         title="Is there a free Boggle app?"
-        intro="Yes. Boggle With Friends is the official free app — ads, in-app purchases, and a download. LexiClash is a separate Boggle-style game and not an app: $0, no install, no token packs. Open the browser, the grid starts. Store figures below were read from the public listings on 25 Oct 2026, not from our analytics."
+        intro="Yes. Boggle With Friends is the official free app — ads, in-app purchases, and a download. LexiClash is a separate Boggle-style game you can play in the browser: free, with ads, no install and nothing to buy. The store figures below were read from the public listings on 1 Jan 2027."
       >
         <h3 className={H3}>LexiClash and the Boggle app, compared</h3>
         <CompareTable
           columns={['', 'LexiClash', 'Boggle With Friends, Android', 'Boggle With Friends, iPhone']}
           rows={[
-            ['Price', '$0, no in-app purchases', 'Free, ads + in-app purchases', 'Free, in-app purchases from US$0.99'],
-            ['Download', 'None — browser', 'Required. 1M+ installs', 'Required. 316.7 MB'],
-            ['Rating', 'Not a store app', '3.8★ from 26.8K reviews', '4.5 from 45K ratings'],
-            ['Age', 'No store rating', 'Everyone', '4+'],
+            ['Price', 'Free, ads, no in-app purchases', 'Free, ads + in-app purchases', 'Free, in-app purchases from US$0.99'],
+            ['Download', 'None in the browser', 'Required. 1M+ installs', 'Required. 499.5 MB'],
+            ['Rating', 'No rating yet', '3.8★ from 26.8K reviews', '4.5 from 45K ratings'],
+            ['Age', 'Everyone (Android app)', 'Everyone', '4+'],
             ['Offline', 'A room needs a connection', 'Listing says offline 24/7', 'Same listing: offline 24/7'],
-            ['Players', '2–50 on one grid, live', 'Match, friends, tournaments', 'Same, plus a #92 Word chart rank'],
+            ['Players', '2–50 on one grid, live', 'Match, friends, tournaments', 'Same, plus a #79 Word chart rank'],
             ['Languages', '6: EN, HE, SV, JA, ES, RU', '9, including EN', 'EN + 8 more'],
-            ['Round', '2–3 min', '2 min', '2 min'],
-            ['Updated', 'Live in the browser', '21 Sep 2026', 'Listing current 25 Oct 2026'],
+            ['Round', '1–3 min', '2 min', '2 min'],
           ]}
-          caption="Android: Google Play, com.zynga.boggle. iPhone: App Store id 1197041040. Token packs on that listing start at the Small Token Package, US$0.99. A Large Mega Freeze pack on the same listing is US$19.99. LexiClash charges neither."
+          caption="Android: Google Play, com.zynga.boggle. iPhone: App Store id 1197041040. Token packs on that listing start at the Small Token Package, US$0.99. A Large Mega Freeze pack on the same listing is US$19.99. LexiClash sells neither."
         />
         <Prose className="pt-4">
           <h3>Play offline, or skip the install</h3>
           <p>
-            The store pages lead with offline play, daily prizes, and power-ups. Those are real: the listing
-            says you can play Boggle With Friends offline, and the prizes are how the free app sells tokens.
+            The Boggle With Friends listing says you can play it offline, so pick that one for a flight.
             LexiClash does not do offline rooms. A match needs a connection, because everyone is on the same
-            grid at once. What you skip is the 316.7 MB install, the ads, and the token pack.
+            grid at once. What you skip is the install and the token packs. LexiClash has ads too: they can
+            show on menus and between games, never during a multiplayer round.
           </p>
           <h3>A free round, scored — our points, not the classic 1</h3>
           <p>
-            Browser Boggle sites publish the classic table: 3–4 letters score 1, 5 scores 2, 6 scores 3,
+            The classic Boggle table is: 3–4 letters score 1, 5 scores 2, 6 scores 3,
             7 scores 5, 8+ scores 11. LexiClash does not use that table. Base points, before any combo, are
             3 letters = 10, 4 = 20, 5 = 50, 6 = 100, 7 = 200, 8 or more = 500. Here is one 4×4 you can trace.
             Letters touch horizontally, vertically, or diagonally. No tile is reused inside a word.
@@ -335,7 +330,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
               ['PINE', 'P diagonal to I, diagonal to N, back to E', '20', '1'],
               ['Four words, same board', '', '70', '4'],
             ]}
-            caption="70 versus 4 is the gap the store listings never show. Combos add more on top of the 70; the classic column stays at 1 point per 3–4 letter word. That scoring table is the one the game uses."
+            caption="Combos add more on top of the 70; the classic column stays at 1 point per 3–4 letter word. That scoring table is the one the game uses."
           />
         </div>
       </Section>
@@ -344,7 +339,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
         <CheckList items={features} />
       </Section>
 
-      <Section title="LexiClash vs The World." intro="Where Boggle and Words With Friends fall short, LexiClash struts.">
+      <Section title="LexiClash, Boggle and Words With Friends." intro="Three ways to play with letters. Words With Friends facts are from its store listings, read 1 Jan 2027.">
         <CompareTable columns={['Feature', 'LexiClash', 'Boggle', 'WWF']} rows={compareRows.map((r) => [...r])} />
       </Section>
 
@@ -370,7 +365,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
           items={[
             { href: 'daily-word-wheel', tag: 'DAILY', title: 'Daily Word Wheel', desc: 'New letter puzzle every day' },
             { href: 'lexiclash-vs-wordle', tag: 'VS', title: 'LexiClash vs Wordle', desc: 'Unlimited play vs 1 puzzle/day' },
-            { href: 'lexiclash-vs-scrabble', tag: 'VS', title: 'LexiClash vs Scrabble GO', desc: 'No pay-to-win, real players' },
+            { href: 'lexiclash-vs-scrabble', tag: 'VS', title: 'LexiClash vs Scrabble GO', desc: 'Live rounds, no pay-to-win' },
             { href: 'best-online-word-games', tag: 'GUIDE', title: 'Best Word Games 2026', desc: 'Complete comparison guide' },
           ].map((c) => ({
             href: `/${locale}/${c.href}`,

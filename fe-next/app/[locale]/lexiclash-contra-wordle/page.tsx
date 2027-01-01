@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: '¿En qué se diferencia LexiClash de Wordle?',
-    a: 'Wordle te da una sola palabra por día y juegas solo. LexiClash es completamente diferente: buscas palabras en una grilla de letras conectadas, puedes jugar cuantas veces quieras, y lo mejor — puedes competir contra amigos en tiempo real. Imagina Boggle + Wordle + Mario Party, todo en uno.',
+    a: 'Wordle te da una sola palabra por día y juegas solo. En LexiClash buscas palabras en una grilla de letras conectadas, juegas cuantas veces quieras y puedes competir contra amigos en tiempo real. Se parece más a Boggle que a Wordle, aunque también tiene un desafío diario.',
   },
   {
     q: '¿LexiClash funciona en español?',
@@ -68,15 +68,15 @@ const faqs = [
   },
   {
     q: '¿Puedo jugar LexiClash gratis y sin descargar nada?',
-    a: 'Totalmente. LexiClash es gratis, se juega directo en el navegador y no necesitas crear cuenta. Abre lexiclash.live desde tu celular, tablet o computadora y empieza a jugar al instante. Sin apps, sin registro, sin vueltas.',
+    a: 'Totalmente. LexiClash es gratis, se juega directo en el navegador y no necesitas crear cuenta. Abre lexiclash.live desde tu celular, tablet o computadora y empieza a jugar al instante. Lo pagan los anuncios, que salen en menús, resultados y entre partidas, pero no durante una ronda multijugador.',
   },
   {
     q: '¿Qué modos de juego tiene LexiClash?',
-    a: `Tiene de todo: modo solo contra bots con IA, multijugador en tiempo real con hasta ${MAX_PLAYERS_PER_ROOM} jugadores, desafío diario donde todo el mundo juega el mismo tablero, modo aventura con jefes y upgrades, y entrenamientos para mejorar tu vocabulario. Mucho más que adivinar una palabra de 5 letras.`,
+    a: `Tiene de todo: modo solo contra bots, multijugador en tiempo real con hasta ${MAX_PLAYERS_PER_ROOM} jugadores, desafío diario donde todo el mundo juega el mismo tablero, modo aventura con 70 niveles y jefes, y cuatro ejercicios cortos para practicar por tu cuenta. En las salas también pueden entrar bots si falta gente, y aparecen marcados como bots.`,
   },
   {
     q: '¿LexiClash es mejor que Wordle para practicar vocabulario?',
-    a: 'Para expandir vocabulario, sí. Wordle te expone a una palabra por día. En LexiClash encontrás decenas de palabras por partida, aprendes combinaciones nuevas y el sistema de combos te premia por encontrar palabras rápido. Es como un gym para tu cerebro lingüístico.',
+    a: 'Depende de lo que busques. Wordle te hace pensar a fondo en una palabra al día. En LexiClash buscas muchas palabras por ronda, así que practicas recordar las que ya conoces, y los combos te premian por encontrarlas rápido.',
   },
 ];
 
@@ -107,7 +107,7 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
 
       <LandingHero
         eyebrow="LexiClash vs Wordle"
-        title="LexiClash vs Wordle — ¿Por Qué Cambiarte a Algo Mejor?"
+        title="LexiClash vs Wordle — ¿En Qué Se Diferencian?"
         lead="Ya te sabes la rutina: abres Wordle, adivinas la palabra en 4 intentos, compartes tu cuadradito verde en Twitter y... ya."
         actions={
           <>
@@ -120,8 +120,8 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
         more={
           <p>
             Hasta mañana. ¿Y si te dijéramos que hay un juego de palabras que puedes jugar cuando quieras, contra tus
-            amigos en tiempo real, con combos, jefes y desafíos diarios? Eso es LexiClash — la alternativa a Wordle que no
-            sabías que necesitabas.
+            amigos en tiempo real, con combos, jefes y desafíos diarios? Eso es LexiClash, el juego que hacemos nosotros.
+            Aquí lo comparamos con Wordle.
           </p>
         }
       >
@@ -134,29 +134,29 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
           rows={[
             ['Partidas por día', 'Ilimitadas', '1 por día'],
             ['Multijugador', `✓ Tiempo real (2-${MAX_PLAYERS_PER_ROOM} jugadores)`, '✗ Solo individual'],
-            ['Precio', 'Gratis, sin anuncios molestos', 'Gratis (con anuncios en NYT)'],
+            ['Precio', 'Gratis, con anuncios (no durante una ronda multijugador)', 'Gratis; la suscripción añade extras'],
             ['Mecánica', 'Conectar letras en grilla', 'Adivinar palabra de 5 letras'],
             ['Desafío diario', '✓ Mismo tablero para todos', '✓ Misma palabra para todos'],
-            ['Modo aventura', '✓ Jefes, upgrades, misiones', '✗'],
-            ['Idiomas', '5 (ES, EN, HE, SV, JA)', '37+ (solo texto)'],
-            ['Tamaños de grilla', '4×4, 5×5, 6×6', 'N/A (5 letras fijas)'],
-            ['Sistema de combos', '✓ Puntos extra por velocidad', '✗'],
+            ['Modo aventura', '✓ 70 niveles y jefes', '✗'],
+            ['Idiomas', '6 (ES, EN, HE, SV, JA, RU)', 'Inglés'],
+            ['Tamaños de grilla', '5×5, 6×6 y 7×7 en multijugador', 'N/A (5 letras fijas)'],
+            ['Sistema de combos', '✓ Puntos extra por encadenar palabras', '✗'],
             ['Sin descarga', '✓ Directo en el navegador', '✓ Directo en el navegador'],
           ]}
         />
       </Section>
 
-      <Section title="¿Por Qué LexiClash Es la Mejor Alternativa a Wordle?">
+      <Section title="¿Qué Te Ofrece LexiClash Como Alternativa a Wordle?">
         <CheckList
           items={[
             'Juega cuantas veces quieras — sin esperar al día siguiente',
             'Multijugador en tiempo real: reta a tus amigos al instante',
             'Sistema de combos que premia la velocidad y consistencia',
-            'Modo aventura con jefes, upgrades y progresión tipo RPG',
-            'Desafío diario global — compite contra el mundo entero',
-            'Grillas de 4×4, 5×5 y 6×6 para todos los niveles',
+            'Modo aventura con 70 niveles, 10 mundos y un jefe en cada uno',
+            'Desafío diario con el mismo tablero y clasificación para todos',
+            'Grillas de 5×5, 6×6 y 7×7 en multijugador',
             'Funciona en celular, tablet y computadora sin descargar nada',
-            'Disponible en español latino con diccionario completo',
+            'En español, con su propia lista de palabras',
           ]}
         />
       </Section>
@@ -178,18 +178,17 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
 
       <CtaBand
         tone="pink"
-        title="Deja Wordle. Prueba Algo Mejor."
+        title="Termina Tu Wordle y Sigue Jugando."
         body={
           <div className="flex flex-col gap-3">
             <p>
-              Wordle está bien para un ratito, pero si de verdad te gustan los juegos de palabras, te vas a quedar con ganas
-              de más. LexiClash te da partidas ilimitadas, competencia real contra otros jugadores y un sistema de progresión
-              que engancha. Todo gratis, todo en tu navegador, todo en español.
+              Wordle es perfecto para un ratito al día. Si después te quedas con ganas de más, LexiClash te da partidas
+              ilimitadas, salas para jugar con otras personas y una aventura para jugar solo. Es gratis, funciona en tu
+              navegador y está en español.
             </p>
             <p>
               Ya sea que busques una alternativa a Wordle en español, un juego de palabras online para jugar con amigos, o
-              simplemente algo más intenso que adivinar 5 letras — LexiClash es tu respuesta. Dale, que la primera partida es
-              en 30 segundos.
+              simplemente algo más movido que adivinar 5 letras, prueba una ronda de LexiClash. No hace falta registrarse.
             </p>
           </div>
         }
