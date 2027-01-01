@@ -1,3 +1,4 @@
+import { csvCell } from '@/lib/admin/csvCell';
 import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 
 export async function GET(req: Request) {
@@ -24,7 +25,7 @@ export async function GET(req: Request) {
       headers
         .map((hd) => {
           const v = hd === 'interests' && Array.isArray(r[hd]) ? r[hd].join('; ') : r[hd];
-          return `"${String(v ?? '').replace(/"/g, '""')}"`;
+          return csvCell(v);
         })
         .join(',')
     )
