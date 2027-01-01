@@ -3,6 +3,7 @@ import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { getSupabaseAdmin } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
+import { rivalDeps } from '@/lib/rivals/rivalDeps';
 import { shownPlayerName } from '@/lib/friendlyPlayerName';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
@@ -27,14 +28,17 @@ export async function GET(request: NextRequest) {
       .select('player_id, best_height_m, best_floors, highest_biome')
       .gt('best_height_m', 0)
       .order('best_height_m', { ascending: false })
-      .limit(TOP_N);
+      .limit(TOP_N * 2);
 
     if (error) {
       captureApiError(error as unknown as Error, 'word-tower-leaderboard');
       return NextResponse.json({ error: 'failed to load' }, { status: 500 });
     }
 
-    const ids = (rows ?? []).map((r) => r.player_id);
+    const others = (rows ?? []).map((r) => r.player_id).filter((id) => id !== user.id);
+    const left = new Set(others.length > 0 ? await rivalDeps(supabase).excludedIds(user.id, others) : []);
+    const listed = (rows ?? []).filter((r) => !left.has(r.player_id)).slice(0, TOP_N);
+    const ids = listed.map((r) => r.player_id);
     const profileMap = new Map<string, { username?: string; display_name?: string; avatar_config?: CustomAvatarConfig | null }>();
     if (ids.length > 0) {
       const { data: profiles } = await supabase
@@ -46,7 +50,7 @@ export async function GET(request: NextRequest) {
 
     const lang = new URL(request.url).searchParams.get('lang') || 'en';
     const taken = new Set<string>();
-    const leaderboard = (rows ?? []).map((r, i) => {
+    const leaderboard = listed.map((r, i) => {
       const p = profileMap.get(r.player_id);
       return {
         rank: i + 1,

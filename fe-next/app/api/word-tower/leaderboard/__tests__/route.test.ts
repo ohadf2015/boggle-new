@@ -23,6 +23,9 @@ vi.mock('@/lib/email', () => ({
   getSupabaseAdmin: vi.fn(),
 }));
 
+const excluded = vi.hoisted(() => vi.fn(async () => [] as string[]));
+vi.mock('@/lib/rivals/rivalDeps', () => ({ rivalDeps: () => ({ excludedIds: excluded }) }));
+
 vi.mock('@/utils/sentry', () => ({
   captureApiError: vi.fn(),
 }));
@@ -98,5 +101,20 @@ describe('GET /api/word-tower/leaderboard', () => {
     expect(res.status).toBe(500);
     // Error responses should not have cache headers
     expect(res.headers.get?.('Cache-Control')).toBeUndefined();
+  });
+
+  it('leaves out players the rival rules keep away, never the caller', async () => {
+    const rows = ['kid', USER_ID, 'b'].map((id, i) => ({ player_id: id, best_height_m: 30 - i, best_floors: 1, highest_biome: 'city' }));
+    excluded.mockResolvedValueOnce(['kid']);
+    mockGetSupabaseAdmin.mockReturnValueOnce({
+      from: (table: string) => ({
+        select: () => (table === 'profiles'
+          ? { in: async () => ({ data: [], error: null }) }
+          : { gt: () => ({ order: () => ({ limit: async () => ({ data: rows, error: null }) }) }) }),
+      }),
+    });
+    const { leaderboard } = await (await GET(req())).json() as { leaderboard: { playerId: string; rank: number }[] };
+    expect(leaderboard.map((r) => [r.playerId, r.rank])).toEqual([[USER_ID, 1], ['b', 2]]);
+    expect(excluded).toHaveBeenCalledWith(USER_ID, ['kid', 'b']);
   });
 });
