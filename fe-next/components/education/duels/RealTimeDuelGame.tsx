@@ -38,7 +38,6 @@ import type {
   OpponentDisconnectedData,
   DuelCompletedData,
 } from '@/hooks/useDuelSocket.types';
-import { awardGameCoins } from '@/utils/coinManager';
 import {
   duelSeriesKey,
   readDuelSeries,
@@ -121,7 +120,6 @@ export function RealTimeDuelGame({
   const [gracePeriodSeconds, setGracePeriodSeconds] = useState(30);
   const [showForfeitDialog, setShowForfeitDialog] = useState(false);
   const [result, setResult] = useState<DuelCompletedData | null>(null);
-  const [coinsAwarded, setCoinsAwarded] = useState(0);
   const [series, setSeries] = useState<DuelSeries>(EMPTY_SERIES);
 
   /**
@@ -168,7 +166,6 @@ export function RealTimeDuelGame({
     setMyScore(0);
     setOpponentScore(0);
     setOpponentStreak(0);
-    setCoinsAwarded(0);
     setIsDisconnected(false);
     setStartTime('');
     combo.reset();
@@ -276,13 +273,6 @@ export function RealTimeDuelGame({
 
       const isWinner = data.winnerId === studentId;
       const isDraw = data.winnerId === null;
-      const finalScore = isWinner
-        ? Math.max(data.challengerScore, data.opponentScore)
-        : Math.min(data.challengerScore, data.opponentScore);
-
-      const award = awardGameCoins(duelId, 'multiplayer', finalScore, isWinner ? 1 : 2, 2);
-      setCoinsAwarded(award?.awarded ?? 0);
-
       if (seriesKey) {
         setSeries(recordDuelSeriesResult(seriesKey, isDraw ? 'draw' : isWinner ? 'win' : 'loss'));
       }
@@ -401,7 +391,6 @@ export function RealTimeDuelGame({
           myName={t('duels.you')}
           opponentName={opponentName}
           xp={xp}
-          coins={coinsAwarded}
           peakStreak={peakStreakRef.current}
           series={series}
           seriesStatus={status}

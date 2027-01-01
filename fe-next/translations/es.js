@@ -17917,7 +17917,6 @@ const es = {
       "revealDraw": "¡Empate!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Mejor cadena {{count}}",
-      "coinsEarned": "{{count}} monedas",
       "backToLobby": "Sala",
       "newSeries": "Nueva serie",
       "seriesWon": "Serie ganada",

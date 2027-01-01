@@ -235,6 +235,12 @@ export function BlastView() {
     if (resultsData.sessionCoins !== undefined) {
       mergedResults.sessionCoins = resultsData.sessionCoins + totalWaveRewardCoins(waveHistory);
     }
+
+    // A run only ends on a failed wave, so it saves when it earned something: a cleared wave or the ad continue.
+    const passedWave = (mergedResults.clearPercentage ?? 0) >= getWavePassPct(currentWave);
+    const adWatched = mergedResults.adContinueUsed === true;
+    const runCounts = passedWave || adWatched || mergedResults.wavesCompleted >= 1;
+    if (!runCounts) mergedResults.sessionCoins = undefined;
     setResults(mergedResults);
     setPhase('results');
 
@@ -247,10 +253,7 @@ export function BlastView() {
 
     recordLocalBest(config.difficulty ?? 'medium', mergedResults.finalScore);
 
-    // A run only ends on a failed wave, so it saves when it earned something: a cleared wave or the ad continue.
-    const passedWave = (mergedResults.clearPercentage ?? 0) >= getWavePassPct(currentWave);
-    const adWatched = mergedResults.adContinueUsed === true;
-    if (passedWave || adWatched || mergedResults.wavesCompleted >= 1) {
+    if (runCounts) {
       saveBlastResult(mergedResults, config.difficulty ?? 'medium', language).then(
         (patch) => {
           if (!patch) return;

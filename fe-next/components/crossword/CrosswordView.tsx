@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCheck, Eye, List, RotateCcw, Lightbulb } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useHideNavigation } from '@/contexts/NavigationContext';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
@@ -147,6 +148,7 @@ export function CrosswordView({
   const dailyModifier = useMemo(() => pickDailyModifier('crossword', today), [today]);
   const [soloAward, setSoloAward] = useState<{ awarded: number; bonus: number; claimed: boolean } | null>(null);
   const soloAwardedRef = useRef(false);
+  const { user, loading: authLoading } = useAuth();
   useEffect(() => {
     if (!solved) { soloAwardedRef.current = false; return; }
     if (soloAwardedRef.current) return;
@@ -332,7 +334,8 @@ export function CrosswordView({
           elapsedMs={elapsedMs}
           wordsTotal={stats.wordsTotal}
           hintsUsed={hintsUsed}
-          soloAward={soloAward}
+          // Only a guest's balance lives on the device; an account is not paid for this.
+          soloAward={soloAward && (user || authLoading) ? { ...soloAward, awarded: null, bonus: 0 } : soloAward}
           dailyModifier={dailyModifier}
           onNewPuzzle={onNewPuzzle}
           onReset={reset}

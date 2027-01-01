@@ -172,6 +172,7 @@ describe('BlastView — save gate', () => {
     failWave();
     expect(saveBlastResult).not.toHaveBeenCalled();
     expect(creditCoins).not.toHaveBeenCalled();
+    expect(screen.getByTestId('mock-blast-results').dataset.coins).toBeUndefined();
   });
 
   it('remembers the run score on the device for a guest best, even when nothing saves', () => {

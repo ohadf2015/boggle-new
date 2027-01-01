@@ -146,7 +146,6 @@ export function DuelPreview() {
       myName="Maya"
       opponentName="Leo"
       xp={45}
-      coins={12}
       peakStreak={4}
       series={{ mine: 1, theirs: 1, games: 2 }}
       seriesStatus="open"

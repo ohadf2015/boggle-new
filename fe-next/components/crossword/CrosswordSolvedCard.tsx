@@ -13,7 +13,7 @@ export interface CrosswordSolvedCardProps {
   elapsedMs: number;
   wordsTotal: number;
   hintsUsed: number;
-  soloAward: { awarded: number; bonus: number; claimed: boolean } | null;
+  soloAward: { awarded: number | null; bonus: number; claimed: boolean } | null;
   dailyModifier: Parameters<typeof SoloRewardCard>[0]['modifier'];
   onNewPuzzle?: (difficulty?: Difficulty) => void;
   onReset: () => void;

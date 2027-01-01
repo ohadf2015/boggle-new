@@ -17853,7 +17853,6 @@ const he = {
       "revealDraw": "תיקו!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "שרשרת שיא {{count}}",
-      "coinsEarned": "{{count}} מטבעות",
       "backToLobby": "ללובי",
       "newSeries": "סדרה חדשה",
       "seriesWon": "ניצחתם בסדרה",

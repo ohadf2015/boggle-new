@@ -5904,7 +5904,6 @@ const ru = {
       "revealDraw": "Ничья!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Лучшая цепочка {{count}}",
-      "coinsEarned": "{{count}} монет",
       "backToLobby": "В лобби",
       "newSeries": "Новая серия",
       "seriesWon": "Серия выиграна",

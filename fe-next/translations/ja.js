@@ -17960,7 +17960,6 @@ const ja = {
       "revealDraw": "引き分け！",
       "xpEarned": "+{{count}} XP",
       "bestChain": "最高連鎖 {{count}}",
-      "coinsEarned": "{{count}} コイン",
       "backToLobby": "ロビーへ",
       "newSeries": "新しいシリーズ",
       "seriesWon": "シリーズ制覇",

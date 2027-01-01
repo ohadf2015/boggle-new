@@ -8,6 +8,9 @@ import { renderHook, act } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 
 const mockTrackGrowthEvent = vi.fn();
+const comboMilestone = vi.hoisted(() => ({ run: (_level: number) => {} }));
+const signedIn = vi.hoisted(() => ({ user: null as { id: string } | null }));
+vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => signedIn }));
 vi.mock('@/utils/growthTracking', () => ({
   trackGrowthEvent: (...args: unknown[]) => mockTrackGrowthEvent(...args),
   trackGameStart: vi.fn(),
@@ -28,7 +31,7 @@ vi.mock('@/contexts/SoundEffectsContext', () => ({
 }));
 vi.mock('@/hooks/useGameMusic', () => ({ useGameMusic: () => ({ startMusic: vi.fn(), stopMusic: vi.fn() }) }));
 vi.mock('@/hooks/useEarthquakeFireRound', () => ({ useEarthquakeFireRound: () => ({ fireRoundActive: false, fireRoundRemaining: 0, earthquakeState: null, startFireRound: vi.fn() }) }));
-vi.mock('@/hooks/useComboSystem', () => ({ useComboSystem: () => ({ combo: { comboLevel: 0, comboTimeRemaining: 0, isDangerState: false, maxCombo: 0 }, comboCoinReward: null, recordComboWord: vi.fn(), resetCombo: vi.fn(), handleCoinAnimationComplete: vi.fn() }) }));
+vi.mock('@/hooks/useComboSystem', () => ({ useComboSystem: (o: { onComboMilestone: (n: number) => void }) => { comboMilestone.run = o.onComboMilestone; return ({ combo: { comboLevel: 0, comboTimeRemaining: 0, isDangerState: false, maxCombo: 0 }, comboCoinReward: null, recordComboWord: vi.fn(), resetCombo: vi.fn(), handleCoinAnimationComplete: vi.fn() }); } }));
 vi.mock('@/hooks/useDevicePerformance', () => ({ useDevicePerformance: () => ({ tier: 'high' }) }));
 vi.mock('@/hooks/useGameTimer', () => ({ useGameTimer: () => ({ timer: { remainingTime: 120 }, startTimer: vi.fn(), pauseTimer: vi.fn(), resumeTimer: vi.fn() }) }));
 vi.mock('@/hooks/useWordPace', () => ({ useWordPace: () => ({ recordWord: vi.fn(), pace: 0 }) }));
@@ -74,7 +77,7 @@ vi.mock('@/lib/boardSelection', () => ({ pickRichestBoardClient: vi.fn().mockRes
 vi.mock('@/utils/wordPathFinder', () => ({ selectRandomRevealWord: vi.fn(), getRevealableWordCount: () => 0 }));
 vi.mock('@/utils/clientWordValidator', () => ({ validateWordLocally: vi.fn(), isWordOnBoard: vi.fn() }));
 vi.mock('@/components/NeoToast', () => ({ wordErrorToast: vi.fn() }));
-vi.mock('@/utils/coinManager', () => ({ awardComboCoins: vi.fn() }));
+vi.mock('@/utils/coinManager', () => ({ awardComboCoins: vi.fn(() => 5) }));
 vi.mock('@/utils/haptics', () => ({ hapticForWordScore: vi.fn(), hapticError: vi.fn() }));
 vi.mock('@/utils/invalidWordTracker', () => ({ recordNotInDictionary: vi.fn() }));
 vi.mock('@/utils/utils', () => ({ generateRandomTable: () => [] }));
@@ -128,5 +131,24 @@ describe('useSinglePlayerCore quit tracking', () => {
       'game_abandon_attempted',
       expect.anything(),
     );
+  });
+});
+
+describe('combo coins on the board', () => {
+  const comboCoins = (user: { id: string } | null) => {
+    signedIn.user = user;
+    const { result } = renderHook(() =>
+      useSinglePlayerCore({ settings: baseSettings, targetHighScore: null, onGameEnd: vi.fn(), onQuit: vi.fn() })
+    );
+    act(() => comboMilestone.run(5));
+    return result.current.comboCoinReward;
+  };
+
+  it('fly for a guest, whose balance is on the device', () => {
+    expect(comboCoins(null)).toBe(5);
+  });
+
+  it('stay away for an account, which is not paid for combos', () => {
+    expect(comboCoins({ id: 'u1' })).toBeNull();
   });
 });

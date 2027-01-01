@@ -16169,7 +16169,6 @@ const en = {
       "revealDraw": "Dead heat!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Best chain {{count}}",
-      "coinsEarned": "{{count}} coins earned",
       "backToLobby": "Lobby",
       "newSeries": "New series",
       "seriesWon": "Series won",

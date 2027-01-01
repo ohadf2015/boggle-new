@@ -7,8 +7,6 @@ import React from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react';
 import { RealTimeDuelGame } from '../RealTimeDuelGame';
 
-const { mockAwardGameCoins } = vi.hoisted(() => ({ mockAwardGameCoins: vi.fn() }));
-vi.mock('@/utils/coinManager', () => ({ awardGameCoins: mockAwardGameCoins }));
 vi.mock('@/utils/confettiUtils', () => ({ fireVictoryConfetti: vi.fn() }));
 vi.mock('@/hooks/useSafeTimeout', () => ({ useInterval: vi.fn() }));
 
@@ -152,7 +150,6 @@ describe('RealTimeDuelGame — payoff', () => {
   });
 
   it('lands on the reveal screen, not a silent trophy badge', async () => {
-    mockAwardGameCoins.mockReturnValue({ awarded: 42, breakdown: {} });
     render(<RealTimeDuelGame {...props} />);
     startDuel();
     await waitFor(() => screen.getByTestId('duel-swing-bar'));
@@ -167,12 +164,11 @@ describe('RealTimeDuelGame — payoff', () => {
     });
 
     await waitFor(() => expect(screen.getByTestId('duel-reveal')).toBeInTheDocument());
-    expect(screen.getByTestId('duel-coin-counter')).toBeInTheDocument();
+    expect(screen.getByTestId('duel-reveal').textContent).not.toMatch(/coin/i);
     expect(screen.getAllByTestId('duel-series-pip')).toHaveLength(3);
   });
 
   it('records the result into the best-of-3 series tally', async () => {
-    mockAwardGameCoins.mockReturnValue({ awarded: 10, breakdown: {} });
     render(<RealTimeDuelGame {...props} />);
     startDuel();
     await waitFor(() => screen.getByTestId('duel-swing-bar'));
@@ -193,7 +189,6 @@ describe('RealTimeDuelGame — payoff', () => {
   });
 
   it('records only once even if the server repeats duel:completed', async () => {
-    mockAwardGameCoins.mockReturnValue({ awarded: 10, breakdown: {} });
     render(<RealTimeDuelGame {...props} />);
     startDuel();
     await waitFor(() => screen.getByTestId('duel-swing-bar'));

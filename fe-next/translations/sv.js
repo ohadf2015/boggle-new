@@ -18273,7 +18273,6 @@ const sv = {
       "revealDraw": "Oavgjort!",
       "xpEarned": "+{{count}} XP",
       "bestChain": "Bästa kedja {{count}}",
-      "coinsEarned": "{{count}} mynt",
       "backToLobby": "Lobbyn",
       "newSeries": "Ny serie",
       "seriesWon": "Serien vunnen",
