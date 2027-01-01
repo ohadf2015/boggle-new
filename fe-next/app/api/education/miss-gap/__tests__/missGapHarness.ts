@@ -93,6 +93,7 @@ export const state = {
   callerProfile: null as { user_role: string; is_admin: boolean } | null,
   /** class_key → owning teacher, as miss_gap_class_owners stores it. */
   owners: new Map<string, string>(),
+  claimedAt: '2026-10-27T00:00:00Z',
   ownerUpserts: [] as Array<{ row: Record<string, unknown>; opts: Record<string, unknown> }>,
   ownerError: null as unknown,
   /** How many students already filed a run for the (class, due) pair being completed. */
@@ -115,6 +116,7 @@ export function resetState(): void {
   state.runFilters = [];
   state.callerProfile = null;
   state.owners = new Map();
+  state.claimedAt = '2026-10-27T00:00:00Z';
   state.ownerUpserts = [];
   state.ownerError = null;
   state.filedStudents = 2;
@@ -133,7 +135,7 @@ function ownersTable() {
         maybeSingle: async () =>
           state.ownerError
             ? { data: null, error: state.ownerError }
-            : { data: state.owners.has(key) ? { owner_id: state.owners.get(key) } : null, error: null },
+            : { data: state.owners.has(key) ? { owner_id: state.owners.get(key), claimed_at: state.claimedAt } : null, error: null },
       }),
     }),
   };
