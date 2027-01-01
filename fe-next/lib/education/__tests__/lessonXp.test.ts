@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const take = vi.hoisted(() => vi.fn(async (_user: string, _kind: string, amount: number) => amount));
-vi.mock('@/lib/economy/dailyXp', () => ({ takeDailyXp: take }));
+const pay = vi.hoisted(() => vi.fn(async (due: { amount: number }, send: (xp: number) => Promise<unknown>) => send(due.amount)));
+vi.mock('@/lib/economy/dailyXp', () => ({ payDailyXp: pay }));
 
 import { awardLessonXp } from '../lessonXp';
 
@@ -21,7 +21,7 @@ function service(rows: { lesson?: Record<string, unknown>; memberships?: unknown
 }
 
 describe('awardLessonXp', () => {
-  beforeEach(() => take.mockClear());
+  beforeEach(() => { pay.mockClear(); });
 
   it.each([
     ['a public lesson', { lesson: { is_public: true, teacher_id: 't' } }],
@@ -45,11 +45,22 @@ describe('awardLessonXp', () => {
     const { admin, rpc } = service({ lesson: { teacher_id: 't', classroom_id: 'c9' } });
     expect(await awardLessonXp(admin, round)).toEqual({ error: null });
     expect(rpc).not.toHaveBeenCalled();
-    expect(take).not.toHaveBeenCalled();
+    expect(pay).not.toHaveBeenCalled();
+  });
+
+  it('pays when the lesson cannot be read', async () => {
+    const { admin, rpc, from } = service();
+    from.mockImplementationOnce(() => {
+      const b: Record<string, unknown> = { maybeSingle: async () => ({ data: null, error: { message: 'timeout' } }) };
+      for (const m of ['select', 'eq']) b[m] = () => b;
+      return b;
+    });
+    await awardLessonXp(admin, round);
+    expect(rpc).toHaveBeenCalledTimes(1);
   });
 
   it('still counts the session once the day is full', async () => {
-    take.mockResolvedValueOnce(0);
+    pay.mockImplementationOnce(async (_due, send) => send(0));
     const { admin, rpc } = service();
     await awardLessonXp(admin, { ...round, started: true });
     expect(rpc).toHaveBeenCalledWith('award_education_xp', expect.objectContaining({ p_xp_amount: 0 }));

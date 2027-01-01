@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { takeDailyXp } from '@/lib/economy/dailyXp';
+import { payDailyXp } from '@/lib/economy/dailyXp';
 import { canStudentPracticeLesson } from './lessonAccess';
 
 async function isPublicLesson(admin: SupabaseClient, lessonId: string): Promise<boolean> {
-  const { data } = await admin.from('vocabulary_lessons').select('is_public').eq('id', lessonId).maybeSingle();
-  return data?.is_public === true;
+  const { data, error } = await admin.from('vocabulary_lessons').select('is_public').eq('id', lessonId).maybeSingle();
+  // A failed check pays: the session was opened on this lesson, and the round is already saved.
+  return Boolean(error) || data?.is_public === true;
 }
 
 /**
@@ -19,10 +20,10 @@ export async function awardLessonXp(
   const allowed =
     started || (await isPublicLesson(admin, lessonId)) || (await canStudentPracticeLesson(admin, studentId, lessonId));
   if (!allowed) return { error: null };
-  const { error } = await admin.rpc('award_education_xp', {
-    p_student_id: studentId,
-    p_xp_amount: await takeDailyXp(studentId, 'lesson', xp),
-    p_lesson_id: lessonId,
+  let error: unknown = new Error('lesson XP not sent');
+  await payDailyXp({ userId: studentId, kind: 'lesson', account: `lesson:${lessonId}`, amount: xp }, async (amount) => {
+    ({ error } = await admin.rpc('award_education_xp', { p_student_id: studentId, p_xp_amount: amount, p_lesson_id: lessonId }));
+    return error ? null : true;
   });
   return { error };
 }
