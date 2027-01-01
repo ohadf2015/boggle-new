@@ -1,6 +1,6 @@
 {
-  "title": "Juegos gratis para maestros — Sin preparación, análisis | LexiClash",
-  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.",
+  "title": "Juegos para maestros — Gratis para alumnos, sin preparación | LexiClash",
+  "description": "Juegos de palabras para el aula. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -33,7 +33,7 @@
     "es-CO": "https://www.lexiclash.live/es/education/games-for-teachers",
     "ru-RU": "https://www.lexiclash.live/ru/education/games-for-teachers"
   },
-  "ogTitle": "Juegos de palabras gratis para maestros",
+  "ogTitle": "Juegos de palabras para maestros",
   "ogDescription": "Para el maestro con 5 minutos. Elige una lista, los estudiantes juegan, el panel hace el resto.",
   "ogLocale": "es_ES",
   "ogType": "website",
@@ -43,11 +43,11 @@
       "url": "https://www.lexiclash.live/images/education-hero-es.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Juegos de palabras gratis para maestros"
+      "alt": "Juegos de palabras para maestros"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Juegos de palabras gratis para maestros",
+  "twTitle": "Juegos de palabras para maestros",
   "twDescription": "Juegos para el aula. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"

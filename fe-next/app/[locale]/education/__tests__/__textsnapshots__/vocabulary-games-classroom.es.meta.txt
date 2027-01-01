@@ -1,6 +1,6 @@
 {
-  "title": "Juegos de vocabulario gratis para el aula — Multijugador en vivo, 6 idiomas | LexiClash",
-  "description": "Juegos de vocabulario gratis para la clase. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Docentes: 7 días gratis, después $9/mes.",
+  "title": "Juegos de vocabulario para el aula, gratis para alumnos — Multijugador en vivo, 6 idiomas | LexiClash",
+  "description": "Juegos de vocabulario para la clase, gratis para los alumnos. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Docentes: 7 días gratis, después $9/mes.",
   "keywords": "vocabulary games for classroom, classroom vocabulary games, free vocabulary games, classroom word games, vocabulary games for students, vocabulary games online free, multiplayer vocabulary game, free vocabulary game for teachers, free word games for kids classroom",
   "robots": {
     "index": true,
@@ -33,8 +33,8 @@
     "es-CO": "https://www.lexiclash.live/es/education/vocabulary-games-classroom",
     "ru-RU": "https://www.lexiclash.live/ru/education/vocabulary-games-classroom"
   },
-  "ogTitle": "Juegos de vocabulario gratis para el aula",
-  "ogDescription": "Juegos de vocabulario en vivo para maestros. Desafíos para toda la clase, duelos 1v1, tus listas, 6 idiomas. Cuentas de estudiantes gratis para empezar.",
+  "ogTitle": "Juegos de vocabulario para el aula, gratis para alumnos",
+  "ogDescription": "Juegos de vocabulario en vivo para maestros. Desafíos para toda la clase, duelos 1v1, tus listas, 6 idiomas. Gratis para los alumnos, sin cuenta.",
   "ogLocale": "es_ES",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/es/education/vocabulary-games-classroom",
@@ -43,12 +43,12 @@
       "url": "https://www.lexiclash.live/images/education-hero-es.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Juegos de vocabulario gratis para el aula"
+      "alt": "Juegos de vocabulario para el aula, gratis para alumnos"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Juegos de vocabulario gratis para el aula",
-  "twDescription": "El juego de vocabulario que los maestros usan. Multijugador en vivo, duelos, tus listas, 6 idiomas — cuentas de estudiantes gratis para empezar.",
+  "twTitle": "Juegos de vocabulario para el aula, gratis para alumnos",
+  "twDescription": "Un juego de vocabulario para el aula. Multijugador en vivo, duelos, tus listas, 6 idiomas. Gratis para los alumnos, sin cuenta.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"
   ]

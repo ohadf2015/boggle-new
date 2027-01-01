@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/en/education/vocabulary-games-classroom#page",
-  "name": "Vocabulary Games Online Free for Classrooms | LexiClash",
+  "name": "Vocabulary Games Online Free for Students — Classroom Multiplayer | LexiClash",
   "description": "Vocabulary games online free for students. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.",
   "url": "https://www.lexiclash.live/en/education/vocabulary-games-classroom",
   "inLanguage": "en",
@@ -42,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/en/education/vocabulary-games-classroom#resource",
-  "name": "Vocabulary Games Online Free for Classrooms | LexiClash",
+  "name": "Vocabulary Games Online Free for Students — Classroom Multiplayer | LexiClash",
   "description": "Vocabulary games online free for students. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.",
   "url": "https://www.lexiclash.live/en/education/vocabulary-games-classroom",
   "inLanguage": "en",
@@ -144,7 +144,7 @@
   "@type": "HowTo",
   "@id": "https://www.lexiclash.live/en/education/vocabulary-games-classroom#howto",
   "name": "How to Run a Vocabulary Game in Your Classroom",
-  "description": "Three steps to a live classroom vocabulary game — under 60 seconds setup once students have their free accounts.",
+  "description": "Three steps to a live classroom vocabulary game — students join with a code and need no account.",
   "totalTime": "PT1M",
   "step": [
     {
@@ -172,7 +172,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "@id": "https://www.lexiclash.live/en/education/vocabulary-games-classroom#course",
-  "name": "Vocabulary Games Online Free for Classrooms | LexiClash",
+  "name": "Vocabulary Games Online Free for Students — Classroom Multiplayer | LexiClash",
   "description": "Vocabulary games online free for students. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.",
   "url": "https://www.lexiclash.live/en/education/vocabulary-games-classroom",
   "provider": {

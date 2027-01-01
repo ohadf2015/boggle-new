@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/sv/education/indoor-recess-games#page",
   "name": "Inomhusspel för rast när det regnar | LexiClash",
-  "description": "Strukturerad 20-minutersplan för klassuppgifter under dåligt väder. Gratis ordspel, tysta aktiviteter och schema för alla klasstorleker.",
+  "description": "Strukturerad 20-minutersplan för klassuppgifter under dåligt väder. Ordspel gratis för eleverna, tysta aktiviteter och schema för alla klasstorleker.",
   "url": "https://www.lexiclash.live/sv/education/indoor-recess-games",
   "inLanguage": "sv",
   "isPartOf": {

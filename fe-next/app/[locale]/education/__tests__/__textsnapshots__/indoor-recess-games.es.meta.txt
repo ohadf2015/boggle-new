@@ -1,6 +1,6 @@
 {
   "title": "Juegos para recreo en días lluviosos | LexiClash",
-  "description": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratuitos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
+  "description": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratis para los alumnos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
   "keywords": [
     "juegos para recreo en la lluvia",
     "actividades en días nublados para aula",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/indoor-recess-games"
   },
   "ogTitle": "Juegos para recreo en días lluviosos | LexiClash",
-  "ogDescription": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratuitos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
+  "ogDescription": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratis para los alumnos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
   "ogLocale": "es_ES",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/es/education/indoor-recess-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Juegos para recreo en días lluviosos | LexiClash",
-  "twDescription": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratuitos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
+  "twDescription": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratis para los alumnos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"
   ]

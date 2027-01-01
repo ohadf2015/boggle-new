@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/ja/education/indoor-recess-games#page",
   "name": "雨の日の室内休み時間ゲーム | LexiClash",
-  "description": "20分の構造化された室内休み時間プラン。無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
+  "description": "20分の構造化された室内休み時間プラン。生徒は無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
   "url": "https://www.lexiclash.live/ja/education/indoor-recess-games",
   "inLanguage": "ja",
   "isPartOf": {

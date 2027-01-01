@@ -1,6 +1,6 @@
 {
-  "title": "משחקי אוצר מילים חינמיים בכיתה — ריבוי משתתפים חי, 6 שפות | LexiClash",
-  "description": "משחקי אוצר מילים חינמיים לכיתה. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. למורים: 7 ימים חינם, ואז $9 לחודש.",
+  "title": "משחקי אוצר מילים לכיתה, חינם לתלמידים — ריבוי משתתפים חי, 6 שפות | LexiClash",
+  "description": "משחקי אוצר מילים לכיתה, חינם לתלמידים. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. למורים: 7 ימים חינם, ואז $9 לחודש.",
   "keywords": "vocabulary games for classroom, classroom vocabulary games, free vocabulary games, classroom word games, vocabulary games for students, vocabulary games online free, multiplayer vocabulary game, free vocabulary game for teachers, free word games for kids classroom",
   "robots": {
     "index": true,
@@ -33,8 +33,8 @@
     "es-CO": "https://www.lexiclash.live/es/education/vocabulary-games-classroom",
     "ru-RU": "https://www.lexiclash.live/ru/education/vocabulary-games-classroom"
   },
-  "ogTitle": "משחקי אוצר מילים חינמיים לכיתה",
-  "ogDescription": "משחקי ריבוי משתתפים חיים למורים. אתגרים לכיתה שלמה, דו־קרבות 1v1, רשימות מילים משלכם, 6 שפות. חשבונות תלמידים תמיד חינמיים.",
+  "ogTitle": "משחקי אוצר מילים לכיתה, חינם לתלמידים",
+  "ogDescription": "משחקי ריבוי משתתפים חיים למורים. אתגרים לכיתה שלמה, דו־קרבות 1v1, רשימות מילים משלכם, 6 שפות. חינם לתלמידים, בלי חשבון.",
   "ogLocale": "he_IL",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/he/education/vocabulary-games-classroom",
@@ -43,12 +43,12 @@
       "url": "https://www.lexiclash.live/images/education-hero-he.webp",
       "width": 1200,
       "height": 675,
-      "alt": "משחקי אוצר מילים חינמיים לכיתה"
+      "alt": "משחקי אוצר מילים לכיתה, חינם לתלמידים"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "משחקי אוצר מילים חינמיים לכיתה",
-  "twDescription": "משחק אוצר המילים שמורים באמת משתמשים בו. ריבוי משתתפים חי, דו־קרבות, הרשימות שלכם, 6 שפות — חשבונות תלמידים חינמיים תמיד.",
+  "twTitle": "משחקי אוצר מילים לכיתה, חינם לתלמידים",
+  "twDescription": "משחק אוצר מילים לכיתה. ריבוי משתתפים חי, דו־קרבות, הרשימות שלכם, 6 שפות. חינם לתלמידים, בלי חשבון.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-he.webp"
   ]

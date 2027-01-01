@@ -1,6 +1,6 @@
 {
-  "title": "Бесплатные словарные игры для класса — Живой мультиплеер, 6 языков | LexiClash",
-  "description": "Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.",
+  "title": "Словарные игры для класса, бесплатно для учеников — Живой мультиплеер, 6 языков | LexiClash",
+  "description": "Словарные игры для класса, бесплатно для учеников. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.",
   "keywords": "vocabulary games for classroom, classroom vocabulary games, free vocabulary games, classroom word games, vocabulary games for students, vocabulary games online free, multiplayer vocabulary game, free vocabulary game for teachers, free word games for kids classroom",
   "robots": {
     "index": true,
@@ -33,8 +33,8 @@
     "es-CO": "https://www.lexiclash.live/es/education/vocabulary-games-classroom",
     "ru-RU": "https://www.lexiclash.live/ru/education/vocabulary-games-classroom"
   },
-  "ogTitle": "Бесплатные словарные игры для класса",
-  "ogDescription": "Живые словарные игры для учителей. Конкурсы для целого класса, дуэли 1v1, ваши списки, 6 языков. Ученические аккаунты бесплатны.",
+  "ogTitle": "Словарные игры для класса, бесплатно для учеников",
+  "ogDescription": "Живые словарные игры для учителей. Конкурсы для целого класса, дуэли 1v1, ваши списки, 6 языков. Бесплатно для учеников, без аккаунта.",
   "ogLocale": "ru_RU",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ru/education/vocabulary-games-classroom",
@@ -43,12 +43,12 @@
       "url": "https://www.lexiclash.live/images/education-hero-en.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Бесплатные словарные игры для класса"
+      "alt": "Словарные игры для класса, бесплатно для учеников"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Бесплатные словарные игры для класса",
-  "twDescription": "Словарная игра, которую действительно используют учителя. Живой мультиплеер, дуэли, ваши списки, 6 языков — ученические аккаунты бесплатны.",
+  "twTitle": "Словарные игры для класса, бесплатно для учеников",
+  "twDescription": "Словарная игра для урока. Живой мультиплеер, дуэли, ваши списки, 6 языков. Бесплатно для учеников, без аккаунта.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"
   ]

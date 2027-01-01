@@ -1,6 +1,6 @@
 {
   "title": "雨の日の室内休み時間ゲーム | LexiClash",
-  "description": "20分の構造化された室内休み時間プラン。無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
+  "description": "20分の構造化された室内休み時間プラン。生徒は無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
   "keywords": [
     "室内休み時間のゲーム",
     "雨の日のクラス活動",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/indoor-recess-games"
   },
   "ogTitle": "雨の日の室内休み時間ゲーム | LexiClash",
-  "ogDescription": "20分の構造化された室内休み時間プラン。無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
+  "ogDescription": "20分の構造化された室内休み時間プラン。生徒は無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
   "ogLocale": "ja_JP",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ja/education/indoor-recess-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "雨の日の室内休み時間ゲーム | LexiClash",
-  "twDescription": "20分の構造化された室内休み時間プラン。無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
+  "twDescription": "20分の構造化された室内休み時間プラン。生徒は無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-ja.webp"
   ]

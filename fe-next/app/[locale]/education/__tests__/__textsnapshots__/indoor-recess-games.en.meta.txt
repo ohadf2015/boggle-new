@@ -1,6 +1,6 @@
 {
   "title": "Indoor Recess Games for Classrooms | LexiClash",
-  "description": "Structured 20-minute indoor recess activities for rainy days. Free whole-class word games, quiet play ideas, and time-blocked plans for any group size.",
+  "description": "Structured 20-minute indoor recess activities for rainy days. Whole-class word games free for students, quiet play ideas, and time-blocked plans for any group size.",
   "keywords": [
     "indoor recess games",
     "rainy day activities classroom",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/indoor-recess-games"
   },
   "ogTitle": "Indoor Recess Games for Classrooms | LexiClash",
-  "ogDescription": "Structured 20-minute indoor recess activities for rainy days. Free whole-class word games, quiet play ideas, and time-blocked plans for any group size.",
+  "ogDescription": "Structured 20-minute indoor recess activities for rainy days. Whole-class word games free for students, quiet play ideas, and time-blocked plans for any group size.",
   "ogLocale": "en_US",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/en/education/indoor-recess-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Indoor Recess Games for Classrooms | LexiClash",
-  "twDescription": "Structured 20-minute indoor recess activities for rainy days. Free whole-class word games, quiet play ideas, and time-blocked plans for any group size.",
+  "twDescription": "Structured 20-minute indoor recess activities for rainy days. Whole-class word games free for students, quiet play ideas, and time-blocked plans for any group size.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"
   ]

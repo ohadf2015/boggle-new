@@ -34,7 +34,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/esl-word-games"
   },
   "ogTitle": "Engelska ordspel för klassrummet",
-  "ogDescription": "Flerspelarordspel i realtid för elever. Gratis konton, 6 ordböcker, lärarpanel.",
+  "ogDescription": "Flerspelarordspel i realtid för elever. Gratis för elever, utan konto, 6 ordböcker, lärarpanel.",
   "ogLocale": "sv_SE",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/sv/education/esl-word-games",

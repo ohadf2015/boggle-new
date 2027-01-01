@@ -1,6 +1,6 @@
 {
-  "title": "Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash",
-  "description": "Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.",
+  "title": "Word Games for Teachers — Free for Students, Zero Prep | LexiClash",
+  "description": "Browser-based word games for the classroom: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -33,7 +33,7 @@
     "es-CO": "https://www.lexiclash.live/es/education/games-for-teachers",
     "ru-RU": "https://www.lexiclash.live/ru/education/games-for-teachers"
   },
-  "ogTitle": "Free Word Games for Teachers",
+  "ogTitle": "Word Games for Teachers",
   "ogDescription": "Built for the teacher with 5 minutes left in class. Pick a list, students log in, play.",
   "ogLocale": "en_US",
   "ogType": "website",
@@ -43,11 +43,11 @@
       "url": "https://www.lexiclash.live/images/education-hero-en.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Free Word Games for Teachers"
+      "alt": "Word Games for Teachers"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Free Word Games for Teachers",
+  "twTitle": "Word Games for Teachers",
   "twDescription": "Word games for classrooms. Pick a list, students log in, play. Dashboard tracks progress. Zero prep.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"

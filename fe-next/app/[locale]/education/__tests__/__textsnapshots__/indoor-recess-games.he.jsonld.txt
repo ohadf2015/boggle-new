@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/he/education/indoor-recess-games#page",
   "name": "משחקי הפסקה בתוך הכיתה | LexiClash",
-  "description": "תכנית מובנית של 20 דקות למשחקים בהפסקה בימים גשומים. משחקי מילים חינמיים, פעילויות שקטות, ותכנון לכל גודל כיתה.",
+  "description": "תכנית מובנית של 20 דקות למשחקים בהפסקה בימים גשומים. משחקי מילים חינם לתלמידים, פעילויות שקטות, ותכנון לכל גודל כיתה.",
   "url": "https://www.lexiclash.live/he/education/indoor-recess-games",
   "inLanguage": "he",
   "isPartOf": {

@@ -1,6 +1,6 @@
 {
-  "title": "Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash",
-  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.",
+  "title": "Ordspel för lärare — Gratis för elever, ingen förberedelse | LexiClash",
+  "description": "Ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -33,7 +33,7 @@
     "es-CO": "https://www.lexiclash.live/es/education/games-for-teachers",
     "ru-RU": "https://www.lexiclash.live/ru/education/games-for-teachers"
   },
-  "ogTitle": "Gratis ordspel för lärare",
+  "ogTitle": "Ordspel för lärare",
   "ogDescription": "För läraren med 5 minuter. Välj lista, elever spelar, panelen gör resten.",
   "ogLocale": "sv_SE",
   "ogType": "website",
@@ -43,11 +43,11 @@
       "url": "https://www.lexiclash.live/images/education-hero-sv.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Gratis ordspel för lärare"
+      "alt": "Ordspel för lärare"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Gratis ordspel för lärare",
+  "twTitle": "Ordspel för lärare",
   "twDescription": "Ordspel för klassrummet. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"

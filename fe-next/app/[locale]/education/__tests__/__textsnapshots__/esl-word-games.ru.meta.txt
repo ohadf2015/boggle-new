@@ -34,7 +34,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/esl-word-games"
   },
   "ogTitle": "Английские словесные игры для класса",
-  "ogDescription": "Живые многопользовательские игры для класса. Бесплатные учетные записи ученика, 6 словарей, панель учителя.",
+  "ogDescription": "Живые многопользовательские игры для класса. Бесплатно для учеников, без аккаунта, 6 словарей, панель учителя.",
   "ogLocale": "ru_RU",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ru/education/esl-word-games",

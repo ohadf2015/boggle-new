@@ -34,7 +34,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/esl-word-games"
   },
   "ogTitle": "משחקי מילים באנגלית לכיתה",
-  "ogDescription": "משחקי אנגלית בזמן אמת. חשבונות חינמיים, 6 מילונים, לוח מורה.",
+  "ogDescription": "משחקי אנגלית בזמן אמת. חינם לתלמידים, בלי חשבון, 6 מילונים, לוח מורה.",
   "ogLocale": "he_IL",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/he/education/esl-word-games",

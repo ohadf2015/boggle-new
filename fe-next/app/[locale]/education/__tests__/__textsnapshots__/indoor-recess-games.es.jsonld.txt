@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/es/education/indoor-recess-games#page",
   "name": "Juegos para recreo en días lluviosos | LexiClash",
-  "description": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratuitos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
+  "description": "Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratis para los alumnos, actividades silenciosas y horarios para cualquier tamaño de grupo.",
   "url": "https://www.lexiclash.live/es/education/indoor-recess-games",
   "inLanguage": "es",
   "isPartOf": {

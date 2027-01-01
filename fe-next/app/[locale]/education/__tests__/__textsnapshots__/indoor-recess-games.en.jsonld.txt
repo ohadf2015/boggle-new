@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/en/education/indoor-recess-games#page",
   "name": "Indoor Recess Games for Classrooms | LexiClash",
-  "description": "Structured 20-minute indoor recess activities for rainy days. Free whole-class word games, quiet play ideas, and time-blocked plans for any group size.",
+  "description": "Structured 20-minute indoor recess activities for rainy days. Whole-class word games free for students, quiet play ideas, and time-blocked plans for any group size.",
   "url": "https://www.lexiclash.live/en/education/indoor-recess-games",
   "inLanguage": "en",
   "isPartOf": {
