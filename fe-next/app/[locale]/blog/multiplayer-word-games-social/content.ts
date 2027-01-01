@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -21,8 +20,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'Why Playing Word Games With Friends Hits Different (The Science of Social Gaming)',
-    heading: 'Why Playing Word Games With Friends Feels Different',
+    title: 'Why Playing Word Games With Friends Feels Different',
     subtitle: 'What changes when other people join the game, what the research does and doesn\'t show, and how to start a game night of your own.',
     category: 'Social Science',
     readTime: '6 min read',
@@ -124,8 +122,7 @@ So invite some friends, open the snacks and set a timer. A seven-letter word is 
     scrabbleAlternativeCta: 'Free Multiplayer Word Game',
   },
   he: {
-    title: 'משחקי מילים עם חברים זה סיפור אחר לגמרי (המדע מסביר)',
-    heading: 'למה משחקי מילים עם חברים מרגישים אחרת',
+    title: 'למה משחקי מילים עם חברים מרגישים אחרת',
     subtitle: 'מה משתנה כשעוד אנשים מצטרפים למשחק, מה המחקר אומר על זה ומה לא, ואיך מתחילים ערב משחקים משלכם.',
     category: 'מדע חברתי',
     readTime: 'קריאה של 6 דקות',
@@ -220,8 +217,7 @@ So invite some friends, open the snacks and set a timer. A seven-letter word is 
     scrabbleAlternativeCta: 'משחק מילים בעברית רב-משתתפים',
   },
   sv: {
-    title: 'Ordspel är bättre med folk. Forskningen förklarar varför det känns så.',
-    heading: 'Varför ordspel känns annorlunda tillsammans med andra',
+    title: 'Varför ordspel känns annorlunda tillsammans med andra',
     subtitle: 'Om tävlingsinstinkt, vänligt skitsnack och vad som händer när fler sätter sig vid bordet. Och om vad forskningen faktiskt säger.',
     category: 'Samhällsvetenskap',
     readTime: '11 min läsning',
@@ -328,8 +324,7 @@ Så bjud in några kompisar, öppna chipsen och ställ en timer. Ett sjubokstavs
     scrabbleAlternativeCta: 'Spela Scrabble Online på Svenska',
   },
   ja: {
-    title: '一人で解いてる場合じゃない：誰かと遊ぶとワードゲームの脳が変わる話',
-    heading: '誰かと遊ぶワードゲームは、なぜ一人のときと違うのか',
+    title: '誰かと遊ぶワードゲームは、なぜ一人のときと違うのか',
     subtitle: 'ほかの人が加わるとゲームはどう変わるのか。研究で分かっていることと分かっていないこと、そしてゲーム会の始め方。',
     category: '社会科学',
     readTime: '11分',
@@ -436,8 +431,7 @@ Så bjud in några kompisar, öppna chipsen och ställ en timer. Ett sjubokstavs
     scrabbleAlternativeCta: '日本語ワードゲームをプレイ',
   },
   es: {
-    title: 'Juegos de palabras con amigos: por qué tu cerebro los necesita más de lo que crees',
-    heading: 'Por qué los juegos de palabras se sienten distintos con amigos',
+    title: 'Por qué los juegos de palabras se sienten distintos con amigos',
     subtitle: 'Qué cambia cuando se suma gente a la partida, qué dice y qué no dice la investigación, y cómo montar tu propia noche de juegos.',
     category: 'Ciencia Social',
     readTime: '11 min de lectura',
@@ -544,8 +538,7 @@ Así que invita a unos amigos, abre algo de picar y pon el cronómetro. Una pala
     scrabbleAlternativeCta: 'Jugar Scrabble Online en Español',
   },
   ru: {
-    title: 'Словесные игры с друзьями — совсем другое дело (вот почему)',
-    heading: 'Почему играть в слова с друзьями совсем не то же самое, что одному',
+    title: 'Почему играть в слова с друзьями совсем не то же самое, что одному',
     subtitle: 'Что меняется, когда к игре присоединяются другие люди, что об этом говорят исследования и как устроить свой вечер игр.',
     category: 'Социальная наука',
     readTime: '11 минут',

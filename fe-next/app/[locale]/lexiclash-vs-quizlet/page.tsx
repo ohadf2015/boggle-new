@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Quizlet — Free Quizlet Alternative for Classrooms (2026) | LexiClash',
+    title: 'LexiClash vs Quizlet — A Quizlet Alternative for Classrooms (2026) | LexiClash',
     description: 'LexiClash vs Quizlet compared: word-formation games vs flashcard-based learning. No student signup, multiplayer for the whole class, 6 languages. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs quizlet, quizlet alternative, free quizlet alternative, quizlet alternative free, quizlet vs lexiclash, alternatives to quizlet, free flashcard alternative, vocabulary game vs quizlet, classroom vocabulary tool, quizlet for teachers free',
     openGraph: {
-      title: 'LexiClash vs Quizlet — The Free Alternative',
-      description: 'Word-formation games beat flashcards for spelling + recall. No student signup. 6 languages. Teachers get 7 days free, then $9/mo.',
+      title: 'LexiClash vs Quizlet — A Quizlet Alternative, Free for Students',
+      description: 'Word-formation games next to flashcards, for spelling and recall. No student signup. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Quizlet — Free Alternative',
+      title: 'LexiClash vs Quizlet — Quizlet Alternative, Free for Students',
       description: 'Word games for the classroom. No signup. 6 languages. 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },

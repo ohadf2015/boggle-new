@@ -16,7 +16,7 @@ const EN: EducationLandingContent = {
   meta: {
     title: 'Indoor Recess Games for Classrooms | LexiClash',
     description:
-      'Structured 20-minute indoor recess activities for rainy days. Free whole-class word games, quiet play ideas, and time-blocked plans for any group size.',
+      'Structured 20-minute indoor recess activities for rainy days. Whole-class word games free for students, quiet play ideas, and time-blocked plans for any group size.',
     keywords: [
       'indoor recess games',
       'rainy day activities classroom',
@@ -256,7 +256,7 @@ const HE: EducationLandingContent = {
   meta: {
     title: 'משחקי הפסקה בתוך הכיתה | LexiClash',
     description:
-      'תכנית מובנית של 20 דקות למשחקים בהפסקה בימים גשומים. משחקי מילים חינמיים, פעילויות שקטות, ותכנון לכל גודל כיתה.',
+      'תכנית מובנית של 20 דקות למשחקים בהפסקה בימים גשומים. משחקי מילים חינם לתלמידים, פעילויות שקטות, ותכנון לכל גודל כיתה.',
     keywords: [
       'משחקי הפסקה בפנים',
       'פעילויות יום גשום בכיתה',
@@ -464,7 +464,7 @@ const ES: EducationLandingContent = {
   meta: {
     title: 'Juegos para recreo en días lluviosos | LexiClash',
     description:
-      'Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratuitos, actividades silenciosas y horarios para cualquier tamaño de grupo.',
+      'Plan estructurado de 20 minutos para juegos en clase cuando llueve. Juegos de palabras gratis para los alumnos, actividades silenciosas y horarios para cualquier tamaño de grupo.',
     keywords: [
       'juegos para recreo en la lluvia',
       'actividades en días nublados para aula',
@@ -677,7 +677,7 @@ const SV: EducationLandingContent = {
   meta: {
     title: 'Inomhusspel för rast när det regnar | LexiClash',
     description:
-      'Strukturerad 20-minutersplan för klassuppgifter under dåligt väder. Gratis ordspel, tysta aktiviteter och schema för alla klasstorleker.',
+      'Strukturerad 20-minutersplan för klassuppgifter under dåligt väder. Ordspel gratis för eleverna, tysta aktiviteter och schema för alla klasstorleker.',
     keywords: [
       'inomhusrast aktiviteter',
       'regndagsspel för klassrum',
@@ -890,7 +890,7 @@ const JA: EducationLandingContent = {
   meta: {
     title: '雨の日の室内休み時間ゲーム | LexiClash',
     description:
-      '20分の構造化された室内休み時間プラン。無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。',
+      '20分の構造化された室内休み時間プラン。生徒は無料の単語ゲーム、静かなアクティビティ、すべてのクラスサイズに対応。',
     keywords: [
       '室内休み時間のゲーム',
       '雨の日のクラス活動',
@@ -1099,7 +1099,7 @@ const RU: EducationLandingContent = {
   meta: {
     title: 'Игры для переменки в помещении | LexiClash',
     description:
-      'Структурированный план переменки на 20 минут для дождливых дней. Бесплатные словесные игры, тихие активности и расписание для любого размера класса.',
+      'Структурированный план переменки на 20 минут для дождливых дней. Словесные игры бесплатно для учеников, тихие активности и расписание для любого размера класса.',
     keywords: [
       'игры для переменки в помещении',
       'деятельность в дождливые дни',

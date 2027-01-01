@@ -242,7 +242,7 @@ const EN: EducationLandingContent = {
 const HE: EducationLandingContent = {
   accent: 'lime',
   meta: {
-    title: 'הפסקות מוח בכיתה | משחקי מילים חינמיים',
+    title: 'הפסקות מוח בכיתה | משחקי מילים, חינם לתלמידים',
     description:
       'משחקים מהירים לאחזור קשב בתוך 1–5 דקות. ללא הכנה, כל המכשירים, כיתה שלמה. כשהתלמידים הפסיקו להקשיב.',
     keywords: [
@@ -920,7 +920,7 @@ const SV: EducationLandingContent = {
 const JA: EducationLandingContent = {
   accent: 'lime',
   meta: {
-    title: '授業中の脳トレ休憩 | 無料オンライン単語ゲーム',
+    title: '授業中の脳トレ休憩 | オンライン単語ゲーム（生徒は無料）',
     description:
       '1～5分で集中力を取り戻す高速ゲーム。準備不要、すべてのデバイスで動作、クラス全体で一緒にプレイ。',
     keywords: [

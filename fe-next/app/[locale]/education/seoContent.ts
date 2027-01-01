@@ -18,7 +18,7 @@ export type EducationSeoEntry = {
 
 export const educationSeoContent: Record<string, EducationSeoEntry> = {
   en: {
-    title: 'Free Vocabulary Games for the Classroom — No Student Logins',
+    title: 'Vocabulary Games for the Classroom — Free for Students, No Logins',
     description: 'Free word and vocabulary games for your classroom — no student accounts and no downloads. Bring your own word lists, run whole-class multiplayer in any browser, and teach vocabulary in 6 languages including Hebrew and Japanese. Teacher Pro is free for 7 days with a card, then $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).',
     features: [
       'Classroom word games designed for student engagement and learning outcomes',
@@ -48,7 +48,7 @@ export const educationSeoContent: Record<string, EducationSeoEntry> = {
     ],
   },
   he: {
-    title: 'משחקי אוצר מילים חינמיים לכיתה — בלי חשבונות לתלמידים',
+    title: 'משחקי אוצר מילים לכיתה — חינם לתלמידים, בלי חשבונות',
     description: 'משחקי מילים ואוצר מילים חינמיים לכיתה — בלי חשבונות לתלמידים, בלי פרסומות ובלי הורדות. מביאים רשימת מילים משלכם, מריצים משחק לכל הכיתה מכל דפדפן, ומלמדים אוצר מילים ב-6 שפות, כולל עברית ויפנית. נבנה למורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
     features: [
       'משחקי מילים לכיתה שמייצרים מעורבות ומחזקים את הלמידה',
@@ -78,7 +78,7 @@ export const educationSeoContent: Record<string, EducationSeoEntry> = {
     ],
   },
   ja: {
-    title: '教室向け無料語彙ゲーム — 生徒のログイン不要',
+    title: '教室向け語彙ゲーム — 生徒は無料、ログイン不要',
     description: '教室で使える無料の単語・語彙ゲーム。生徒のアカウント不要、広告なし、ダウンロードなし。自分の単語リストを使い、どのブラウザでもクラス全体でマルチプレイ。ヘブライ語や日本語を含む6言語で語彙を教えられます。先生は7日間無料（カード登録が必要）、その後は月$9。',
     features: [
       '生徒の参加と学習成果のために設計されたクラスルームワードゲーム',
@@ -108,7 +108,7 @@ export const educationSeoContent: Record<string, EducationSeoEntry> = {
     ],
   },
   sv: {
-    title: 'Gratis ordförrådsspel för klassrummet — utan elevkonton',
+    title: 'Ordförrådsspel för klassrummet — gratis för elever, utan konton',
     description: 'Gratis ord- och ordförrådsspel för klassrummet — inga elevkonton, inga annonser och inga nedladdningar. Använd egna ordlistor, kör multiplayer för hela klassen i valfri webbläsare och undervisa ordförråd på 6 språk inklusive hebreiska och japanska. Byggt för lärare: 7 dagar gratis med kort, sedan $9/mån.',
     features: [
       'Klassrumsordspel designade för elevengagemang och inlärningsresultat',
@@ -138,7 +138,7 @@ export const educationSeoContent: Record<string, EducationSeoEntry> = {
     ],
   },
   es: {
-    title: 'Juegos de vocabulario gratis para el aula — sin cuentas de estudiantes',
+    title: 'Juegos de vocabulario para el aula — gratis para alumnos, sin cuentas',
     description: 'Juegos de palabras y vocabulario gratis para el aula — sin cuentas de estudiantes, sin anuncios y sin descargas. Usa tus propias listas de palabras, juega multijugador con toda la clase en cualquier navegador y enseña vocabulario en 6 idiomas, incluidos hebreo y japonés. Hecho para docentes: 7 días gratis con tarjeta, después $9/mes.',
     features: [
       'Juegos de palabras para el aula diseñados para la participación y el aprendizaje de los alumnos',
@@ -168,7 +168,7 @@ export const educationSeoContent: Record<string, EducationSeoEntry> = {
     ],
   },
   ru: {
-    title: 'Бесплатные игры для расширения словарного запаса в классе — без аккаунтов учащихся',
+    title: 'Словарные игры для класса — бесплатно для учеников, без аккаунтов',
     description: 'Бесплатные словесные и словарные игры для класса — без аккаунтов учащихся, без объявлений и без загрузок. Используйте свои собственные списки слов, играйте с группой в любом браузере и преподавайте словарный запас на 6 языках, включая иврит и японский. Для учителей: 7 дней бесплатно с картой, затем $9/мес.',
     features: [
       'Словесные игры для класса, разработанные для участия и результатов обучения учащихся',

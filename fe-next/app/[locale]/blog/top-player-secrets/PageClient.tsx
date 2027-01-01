@@ -49,7 +49,7 @@ export default function SecretsPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="pink"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       date="2025-08-28"
       readTime={content.readTime}

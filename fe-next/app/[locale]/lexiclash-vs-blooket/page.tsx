@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Blooket — Free Word-Game Alternative for Classrooms (2026) | LexiClash',
-    description: 'LexiClash vs Blooket compared: pre-built word-formation games vs build-your-own quiz game shows. No student signup, no question-writing, vocabulary-focused, 6 languages. Students play free; teachers get 7 days free, then $9/mo.',
+    title: 'LexiClash vs Blooket — A Word-Game Blooket Alternative for Classrooms (2026) | LexiClash',
+    description: 'LexiClash vs Blooket compared: word-formation games vs quiz games played from question sets. No student signup, no question-writing, vocabulary-focused, 6 languages. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs blooket, blooket alternative, free blooket alternative, blooket alternative free, blooket vs lexiclash, alternatives to blooket, blooket for vocabulary, classroom word game, word game like blooket, vocabulary review game',
     openGraph: {
-      title: 'LexiClash vs Blooket — The Free Word-Game Alternative',
-      description: 'Pre-built word games beat building quiz sets from scratch. No student signup. 6 languages. Teachers get 7 days free, then $9/mo.',
+      title: 'LexiClash vs Blooket — A Blooket Alternative, Free for Students',
+      description: 'Word-building games next to quiz games. No student signup. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Blooket — Free Alternative',
+      title: 'LexiClash vs Blooket — Blooket Alternative, Free for Students',
       description: 'Word games for the classroom. No signup. No question-writing. 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },

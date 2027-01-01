@@ -1,6 +1,5 @@
 export type GuideContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -28,8 +27,7 @@ const comboTable = [
 
 export const contentByLocale: Record<string, GuideContent> = {
   en: {
-    title: 'Blast Mode Mastery: Combos, Chains & High Scores',
-    heading: 'Blast Mode Strategy: Combos, Chains and High Scores',
+    title: 'Blast Mode Strategy: Combos, Chains and High Scores',
     subtitle: 'How combos, coins, gems and bombs work, and how to get more out of every move.',
     category: 'Strategy',
     readTime: '9 min read',
@@ -152,8 +150,7 @@ And be steady. A run of decent 5- and 6-letter words will usually beat one spect
     backToGuides: 'Back to Guides',
   },
   he: {
-    title: 'מצב בלאסט: איך הפסקתי לפחד מהקומבו והתחלתי לאהוב את הכאוס',
-    heading: 'אסטרטגיה למצב בלאסט: קומבו, שרשראות וניקוד גבוה',
+    title: 'אסטרטגיה למצב בלאסט: קומבו, שרשראות וניקוד גבוה',
     subtitle: 'איך עובדים הקומבו, המטבעות, אבני החן והפצצות, ואיך להוציא יותר מכל מהלך.',
     category: 'אסטרטגיה',
     readTime: '6 דקות קריאה',
@@ -264,8 +261,7 @@ And be steady. A run of decent 5- and 6-letter words will usually beat one spect
     backToGuides: 'חזרה למדריכים',
   },
   sv: {
-    title: 'Blast-läge: Kombos, Kedjor och Hur Jag Slutade Choka på Nivå 7',
-    heading: 'Strategi för Blast-läget: kombon, kedjor och höga poäng',
+    title: 'Strategi för Blast-läget: kombon, kedjor och höga poäng',
     subtitle: 'Så fungerar kombon, mynten, ädelstenarna och bomberna, och så får du ut mer av varje drag.',
     category: 'Strategi',
     readTime: '9 min läsning',
@@ -376,8 +372,7 @@ Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda 
     backToGuides: 'Tillbaka till guider',
   },
   ja: {
-    title: 'ブラストモード攻略：コンボと爆発とハイスコアの話',
-    heading: 'ブラストモード攻略：コンボ、連鎖、ハイスコア',
+    title: 'ブラストモード攻略：コンボ、連鎖、ハイスコア',
     subtitle: 'コンボ、コイン、宝石、ボムの仕組みと、1手を無駄にしない進め方をまとめました。',
     category: '攻略',
     readTime: '9分で読める',
@@ -488,8 +483,7 @@ Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda 
     backToGuides: 'ガイドに戻る',
   },
   es: {
-    title: 'Modo Blast: Combos, cadenas y cómo dejé de ser malísimo',
-    heading: 'Estrategia para el modo Blast: combos, cadenas y puntuaciones altas',
+    title: 'Estrategia para el modo Blast: combos, cadenas y puntuaciones altas',
     subtitle: 'Cómo funcionan el combo, las monedas, las gemas y las bombas, y cómo sacar más de cada movimiento.',
     category: 'Estrategia',
     readTime: '9 min de lectura',

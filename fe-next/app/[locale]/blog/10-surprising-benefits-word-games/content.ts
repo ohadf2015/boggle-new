@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,8 +19,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
 en: {
-    title: 'I Played Word Games Every Day for a Year. The Science Says My Brain Should Be Different Now.',
-    heading: 'Is It Worth Playing Word Games Every Day? What the Studies Say',
+    title: 'Is It Worth Playing Word Games Every Day? What the Studies Say',
     subtitle: 'Spoiler: the studies are more careful than the headlines.',
     category: 'Research',
     readTime: '8 min read',
@@ -141,8 +139,7 @@ So play today's board if you feel like it, look up one word you didn't know, and
     startPracticing: 'Practice',
   },
   he: {
-    title: 'שיחקתי משחקי מילים כל יום במשך שנה. הנה מה שהמדע אומר שהיה צריך לקרות.',
-    heading: 'שווה לשחק משחקי מילים כל יום? מה המחקרים אומרים',
+    title: 'שווה לשחק משחקי מילים כל יום? מה המחקרים אומרים',
     subtitle: 'ספוילר: המחקרים זהירים יותר מהכותרות.',
     category: 'מחקר',
     readTime: 'זמן קריאה: 9 דקות',
@@ -262,8 +259,7 @@ So play today's board if you feel like it, look up one word you didn't know, and
     startPracticing: 'תרגול',
   },
   sv: {
-    title: 'Jag spelade ordspel varje dag i ett år. Här är vad forskningen säger borde ha hänt.',
-    heading: 'Är det värt att spela ordspel varje dag? Vad studierna säger',
+    title: 'Är det värt att spela ordspel varje dag? Vad studierna säger',
     subtitle: 'Spoiler: studierna är försiktigare än rubrikerna.',
     category: 'Forskning',
     readTime: '9 min läsning',
@@ -383,8 +379,7 @@ Så spela dagens bräde om du har lust, slå upp ett ord du inte kunde och gå o
     startPracticing: 'Öva',
   },
   ja: {
-    title: '1年間毎日ワードゲームをプレイしてみた。科学が言うには、こうなるはずだった。',
-    heading: 'ワードゲームを毎日遊ぶ価値はある？研究が示していること',
+    title: 'ワードゲームを毎日遊ぶ価値はある？研究が示していること',
     subtitle: 'ネタバレ：研究は世間の見出しよりずっと慎重です。',
     category: '研究',
     readTime: '読了時間：9分',
@@ -504,8 +499,7 @@ Så spela dagens bräde om du har lust, slå upp ett ord du inte kunde och gå o
     startPracticing: '練習する',
   },
   es: {
-    title: 'Jugué juegos de palabras cada día durante un año. Aquí está lo que pasó realmente.',
-    heading: '¿Vale la pena jugar a juegos de palabras cada día? Lo que dicen los estudios',
+    title: '¿Vale la pena jugar a juegos de palabras cada día? Lo que dicen los estudios',
     subtitle: 'Spoiler: los estudios son más prudentes que los titulares.',
     category: 'Investigación',
     readTime: '9 min de lectura',
@@ -621,8 +615,7 @@ Así que juega el tablero de hoy si te apetece, busca una palabra que no conocí
     startPracticing: 'Practicar',
   },
   ru: {
-    title: 'Я играл в словесные игры каждый день целый год. Вот что произошло на самом деле.',
-    heading: 'Стоит ли играть в словесные игры каждый день? Что говорят исследования',
+    title: 'Стоит ли играть в словесные игры каждый день? Что говорят исследования',
     subtitle: 'Спойлер: исследования осторожнее заголовков.',
     category: 'Исследование',
     readTime: 'Время чтения: 10 минут',

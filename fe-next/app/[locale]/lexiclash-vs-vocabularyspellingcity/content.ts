@@ -36,13 +36,13 @@ export type ComparisonLocale = typeof COMPARISON_LOCALES[number];
 
 const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: LocaleContent } = {
   en: {
-    metaTitle: 'LexiClash vs VocabularySpellingCity — Free Multiplayer Alternative (2026) | LexiClash',
+    metaTitle: 'LexiClash vs VocabularySpellingCity: Free for Students, Multiplayer (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity compared: live whole-class multiplayer word games vs individual spelling drills. No student login, 6 languages, custom word lists. Students play free; teachers get 7 days free, then $9/mo.',
-    ogTitle: 'LexiClash vs VocabularySpellingCity — The Free Alternative',
+      'LexiClash vs VocabularySpellingCity compared: live whole-class multiplayer word games next to the K-5 activities now in Vocabulary A-Z. No student login, 6 languages, custom word lists. Students play free; teachers get 7 days free, then $9/mo.',
+    ogTitle: 'LexiClash vs VocabularySpellingCity: Free for Students',
     ogDescription:
-      'Live multiplayer word games beat solo spelling drills for engagement. No login. 6 languages. Teachers get 7 days free, then $9/mo.',
-    twitterTitle: 'LexiClash vs SpellingCity — Free Alternative',
+      'Live multiplayer word games for spelling and vocabulary. No student login. 6 languages. Teachers get 7 days free, then $9/mo.',
+    twitterTitle: 'LexiClash vs SpellingCity: Free for Students',
     twitterDescription: 'Multiplayer spelling + vocabulary games. No login. 6 languages. 7 days free, then $9/mo.',
     heroTitle: 'Learning A-Z invites SpellingCity teachers to Vocabulary A-Z. LexiClash plays the whole class live.',
     intro:
@@ -136,14 +136,14 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     finalCta: 'Try a Class Game',
   },
   he: {
-    metaTitle: 'LexiClash מול VocabularySpellingCity — חלופה ללא תשלום מרובה שחקנים (2026) | LexiClash',
+    metaTitle: 'LexiClash מול VocabularySpellingCity: משחק כיתתי, חינם לתלמידים (2026) | LexiClash',
     metaDescription:
-      'השוואה בין LexiClash ו-VocabularySpellingCity: משחקי מילים בחיים ולכל הכיתה מול תרגול כתיב אישי. ללא התחברות תלמיד, 6 שפות, רשימות מילים מותאמות. תלמידים משחקים בחינם; מורים מקבלים 7 ימים חינם, ואז $9 לחודש.',
-    ogTitle: 'LexiClash מול VocabularySpellingCity — החלופה החינמית',
+      'השוואה בין LexiClash ל-VocabularySpellingCity: משחקי מילים חיים לכל הכיתה, לצד הפעילויות לכיתות הגן עד ה׳ שנמצאות היום ב-Vocabulary A-Z. בלי חשבונות תלמידים, 6 שפות, רשימות מילים משלכם. תלמידים משחקים בחינם; מורים מקבלים 7 ימים חינם, ואז $9 לחודש.',
+    ogTitle: 'LexiClash מול VocabularySpellingCity: חינם לתלמידים',
     ogDescription:
-      'משחקי מילים בחיים מרובי שחקנים עוקפים תרגול כתיב בודד בהתאמה. ללא התחברות. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
-    twitterTitle: 'LexiClash מול SpellingCity — חלופה חינמית',
-    twitterDescription: 'משחקי כתיב + אוצר מילים מרובי שחקנים. ללא התחברות. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
+      'משחקי מילים חיים לכל הכיתה, לאיות ולאוצר מילים. בלי חשבונות תלמידים. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
+    twitterTitle: 'LexiClash מול SpellingCity: חינם לתלמידים',
+    twitterDescription: 'משחקי איות ואוצר מילים לכל הכיתה. בלי חשבונות תלמידים. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
     heroTitle: 'Learning A-Z מזמינה מורים של SpellingCity ל-Vocabulary A-Z. ב-LexiClash כל הכיתה משחקת יחד.',
     intro:
       'חברת Learning A-Z מזמינה היום מורים שעבדו עם VocabularySpellingCity לעבור ל-Vocabulary A-Z, שכוללת את הפעילויות המשחקיות ומוסיפה חומרי לימוד ודוחות לגן עד כיתה ה׳. LexiClash עושה משהו אחר: הופך את רשימת המילים שלכם למשחק חי לכל הכיתה, בלי חשבונות תלמידים. משחקים על לוחות אותיות בסגנון Boggle, באנגרמות ובגלגלי מילים, או בדו-קרב אחד על אחד, בשש שפות.',
@@ -236,14 +236,14 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     finalCta: 'נסו משחק כיתתי',
   },
   es: {
-    metaTitle: 'LexiClash vs VocabularySpellingCity — Alternativa gratuita multijugador (2026) | LexiClash',
+    metaTitle: 'LexiClash vs VocabularySpellingCity: multijugador y gratis para el alumnado (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity comparacion: juegos de palabras multijugador en vivo de toda la clase versus ejercicios de ortografia individual. Sin inicio de sesion de estudiante, 6 idiomas, listas de palabras personalizadas. El alumnado juega gratis; docentes, 7 días gratis y después $9/mes.',
-    ogTitle: 'LexiClash vs VocabularySpellingCity — La alternativa gratuita',
+      'LexiClash vs VocabularySpellingCity, comparación: juegos de palabras en vivo para toda la clase, junto a las actividades K-5 que ahora están en Vocabulary A-Z. Sin cuentas de estudiantes, 6 idiomas, listas propias. El alumnado juega gratis; docentes, 7 días gratis y después $9/mes.',
+    ogTitle: 'LexiClash vs VocabularySpellingCity: gratis para el alumnado',
     ogDescription:
-      'Los juegos de palabras multijugador en vivo vencen los ejercicios de ortografia en solitario para el compromiso. Sin inicio de sesion. 6 idiomas. 7 días gratis, después $9/mes.',
-    twitterTitle: 'LexiClash vs SpellingCity — Alternativa gratuita',
-    twitterDescription: 'Juegos de ortografia + vocabulario multijugador. Sin inicio de sesion. 6 idiomas. 7 días gratis, después $9/mes.',
+      'Juegos de palabras en vivo para ortografía y vocabulario. Sin cuentas de estudiantes. 6 idiomas. 7 días gratis, después $9/mes.',
+    twitterTitle: 'LexiClash vs SpellingCity: gratis para el alumnado',
+    twitterDescription: 'Juegos de ortografía y vocabulario multijugador. Sin cuentas de estudiantes. 6 idiomas. 7 días gratis, después $9/mes.',
     heroTitle: 'Learning A-Z invita a los docentes de SpellingCity a Vocabulary A-Z. Con LexiClash juega toda la clase en vivo.',
     intro:
       'Learning A-Z invita ahora a los docentes de VocabularySpellingCity a pasarse a Vocabulary A-Z, que mantiene las actividades basadas en juegos y añade materiales e informes para K-5. LexiClash hace otra cosa: convierte tu lista de palabras en una partida en vivo para toda la clase, sin cuentas de estudiantes. Se juega en cuadrículas de estilo Boggle, anagramas y ruedas, o en duelos 1v1, en seis idiomas.',
@@ -336,14 +336,14 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     finalCta: 'Prueba una partida de clase',
   },
   ru: {
-    metaTitle: 'LexiClash vs VocabularySpellingCity — бесплатная альтернатива для многопользовательской игры (2026) | LexiClash',
+    metaTitle: 'LexiClash vs VocabularySpellingCity: игра для всего класса, бесплатно для учеников (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity сравнение: живые многопользовательские словесные игры всего класса против индивидуальных упражнений по орфографии. Без входа учащегося, 6 языков, пользовательские списки слов. Ученики играют бесплатно; учителю 7 дней бесплатно, затем $9/мес.',
-    ogTitle: 'LexiClash vs VocabularySpellingCity — бесплатная альтернатива',
+      'Сравнение LexiClash и VocabularySpellingCity: живые словесные игры для всего класса и задания для K-5, которые теперь входят в Vocabulary A-Z. Без входа для учеников, 6 языков, свои списки слов. Ученики играют бесплатно; учителю 7 дней бесплатно, затем $9/мес.',
+    ogTitle: 'LexiClash vs VocabularySpellingCity: бесплатно для учеников',
     ogDescription:
-      'Живые многопользовательские словесные игры превосходят отдельные упражнения по орфографии в плане вовлечения. Без входа. 6 языков. 7 дней бесплатно, затем $9/мес.',
-    twitterTitle: 'LexiClash vs SpellingCity — бесплатная альтернатива',
-    twitterDescription: 'Многопользовательские игры орфографии + словарного запаса. Без входа. 6 языков. 7 дней бесплатно, затем $9/мес.',
+      'Живые словесные игры для правописания и лексики. Без входа для учеников. 6 языков. 7 дней бесплатно, затем $9/мес.',
+    twitterTitle: 'LexiClash vs SpellingCity: бесплатно для учеников',
+    twitterDescription: 'Многопользовательские игры на правописание и лексику. Без входа для учеников. 6 языков. 7 дней бесплатно, затем $9/мес.',
     heroTitle: 'Learning A-Z приглашает учителей SpellingCity в Vocabulary A-Z. В LexiClash весь класс играет вживую.',
     intro:
       'Learning A-Z сейчас предлагает учителям VocabularySpellingCity перейти на Vocabulary A-Z: игровые задания сохранились, а к ним добавились учебные материалы и отчёты для K-5. У LexiClash другая задача: превратить ваш список слов в живую игру для всего класса, без входа для учеников. Играть можно на полях в стиле Boggle, в анаграммы и на колесе слов или в дуэлях 1 на 1, на шести языках.',

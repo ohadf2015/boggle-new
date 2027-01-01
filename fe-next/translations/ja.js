@@ -1455,7 +1455,7 @@ const ja = {
   "eg6Land": {
     "vsGimkit": {
       "title": "LexiClash vs Gimkit Basic — Proエクスクルーシブモードは5人まで（2026） | LexiClash",
-      "description": "LexiClash vs Gimkit Basic：無料プランのGimkitではProエクスクルーシブモードが5人までに制限されます。LexiClashは最大50人のクラス全員で遊べる無料の語彙ゲームです。",
+      "description": "LexiClash vs Gimkit Basic：無料プランのGimkitではProエクスクルーシブモードが5人までに制限されます。LexiClashはどのモードも最大50人のクラス全員で遊べます。7日間無料、その後は月$9。",
       "eyebrow": "比較 · 教育向け",
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basicでは人数無制限の主要モードを遊べますが、",
@@ -4948,9 +4948,9 @@ const ja = {
       "ogDescription": "スマホからリアルタイムでパーティーワードゲームをプレイ！"
     },
     "educationHub": {
-      "title": "教室向け無料語彙ゲーム — 生徒のログイン不要",
+      "title": "教室向け語彙ゲーム — 生徒は無料、ログイン不要",
       "description": "教室で使える単語・語彙ゲーム。生徒は無料でアカウント不要、クラスのゲームに広告なし。先生はカード登録で7日間無料、その後は月$9。",
-      "ogTitle": "教室向け無料語彙ゲーム",
+      "ogTitle": "教室向け語彙ゲーム（生徒は無料）",
       "ogDescription": "生徒のログイン不要、広告なし — 自分の単語リストでクラス全体の単語ゲーム、6言語対応。"
     },
     "educationDuels": {

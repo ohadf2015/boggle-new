@@ -18,15 +18,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs ClassPoint Basic Free — 25 seats / 5 Q Honesty (2026) | LexiClash',
+    title: 'LexiClash vs ClassPoint Basic Free — 25 Students, 5 Activities (2026) | LexiClash',
     description:
-      'LexiClash vs ClassPoint Basic Free: pricing publishes Max 25 class size, 5 Questions per PPT, 5 Question types, 3 Draggable objects, 3 saved classes. LexiClash: up to 50 per class game + miss→reteach Live, 7 days free, then $9/mo.',
+      'LexiClash vs ClassPoint Basic Free: the pricing page lists a class size of 25, 5 activities per presentation, 5 activity types and 3 saved classes. LexiClash: up to 50 per class game + miss→reteach Live, 7 days free, then $9/mo.',
     keywords:
       'lexiclash vs classpoint, classpoint basic free 25, classpoint free alternative, powerpoint classroom quiz alternative, whole class vocabulary game',
     openGraph: {
-      title: 'LexiClash vs ClassPoint Basic Free — 25 seats / 5 Q honesty',
+      title: 'LexiClash vs ClassPoint Basic Free — 25 students, 5 activities',
       description:
-        'ClassPoint Basic Free: Max 25 · 5 Q/PPT. LexiClash: up to 50 per class game, 7 days free, then $9/mo.',
+        'ClassPoint Basic Free: class size 25, 5 activities per presentation. LexiClash: up to 50 per class game, 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs ClassPoint Basic Free — 25 / 5 Q honesty',
-      description: 'ClassPoint Basic Free: Max 25 · 5 Q/PPT. LexiClash: 7 days free, then $9/mo.',
+      title: 'LexiClash vs ClassPoint Basic Free — 25 students, 5 activities',
+      description: 'ClassPoint Basic Free: class size 25, 5 activities per presentation. LexiClash: 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,8 +19,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'What a Scrabble Tournament Taught Me About How Top Players Really Think',
-    heading: 'How Top Scrabble Players Think, and What You Can Borrow',
+    title: 'How Top Scrabble Players Think, and What You Can Borrow',
     subtitle: 'Chess chunking, tile tracking, and what studies say about how strong Scrabble players see words.',
     category: 'Competitive Play',
     readTime: '7 min read',
@@ -129,8 +127,7 @@ In a grid game like LexiClash there's no rack and no bag, so leaves and tile tra
     practice: 'Practice',
   },
   he: {
-    title: 'ביליתי סופ"ש בטורניר סקרבל תחרותי. לא הייתי מוכן.',
-    heading: 'איך חושבים שחקני סקרבל חזקים, ומה אפשר ללמוד מהם',
+    title: 'איך חושבים שחקני סקרבל חזקים, ומה אפשר ללמוד מהם',
     subtitle: 'מה סריקות מוח, ספירת אותיות ומחקר על שחמט מלמדים על הדרך שבה שחקני סקרבל חזקים חושבים.',
     category: 'משחק תחרותי',
     readTime: 'זמן קריאה: 10 דקות',
@@ -284,8 +281,7 @@ In a grid game like LexiClash there's no rack and no bag, so leaves and tile tra
     practice: 'תרגול',
   },
   sv: {
-    title: 'Jag Tillbringade en Helg på en Scrabble-tävling. Jag Var Inte Redo.',
-    heading: 'Så tänker skickliga Scrabble-spelare, och det här kan du låna av dem',
+    title: 'Så tänker skickliga Scrabble-spelare, och det här kan du låna av dem',
     subtitle: 'Vad hjärnavbildning, brickräkning och en gammal schackstudie säger om hur starka Scrabble-spelare tänker.',
     category: 'Tävlingsspel',
     readTime: '10 min läsning',
@@ -441,8 +437,7 @@ Det som ser ut som naturlig talang hos starka spelare har väldigt mycket övnin
     practice: 'Öva',
   },
   ja: {
-    title: '競技スクラブル大会に参加してみた。全く準備不足だった。',
-    heading: '強いスクラブルプレイヤーの考え方と、真似できる習慣',
+    title: '強いスクラブルプレイヤーの考え方と、真似できる習慣',
     subtitle: '脳の画像研究、タイルの数え方、そして古いチェスの実験から見えてくる、強いスクラブルプレイヤーの考え方。',
     category: '競技プレイ',
     readTime: '読了時間：10分',
@@ -598,8 +593,7 @@ LexiClashのような文字盤のゲームには、ラックも袋もない。�
     practice: '練習',
   },
   es: {
-    title: '¿Mis Grandes Secretos en Juegos de Palabras? Un Torneo Competitivo Me Los Arrebató en un Fin de Semana.',
-    heading: 'Cómo piensan los mejores jugadores de Scrabble y qué puedes copiarles',
+    title: 'Cómo piensan los mejores jugadores de Scrabble y qué puedes copiarles',
     subtitle: 'Qué dicen los escáneres cerebrales, el conteo de fichas y un viejo estudio de ajedrez sobre cómo piensan los buenos jugadores de Scrabble.',
     category: 'Juego Competitivo',
     readTime: '8 min de lectura',
@@ -755,8 +749,7 @@ Lo que parece talento natural en los mejores jugadores lleva muchísima práctic
     practice: 'Practicar',
   },
   ru: {
-    title: 'Я дошёл до финала турнира по Скрэбблу. Вот что было дальше.',
-    heading: 'Как думают сильные игроки в Скрэббл и чему у них можно научиться',
+    title: 'Как думают сильные игроки в Скрэббл и чему у них можно научиться',
     subtitle: 'Что снимки мозга, подсчёт фишек и старое исследование о шахматах говорят о том, как думают сильные игроки в Скрэббл.',
     category: 'Конкурентная игра',
     readTime: 'Время чтения: 10 минут',

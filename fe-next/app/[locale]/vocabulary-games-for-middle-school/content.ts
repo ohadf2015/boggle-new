@@ -33,13 +33,13 @@ export type MiddleSchoolLocale = typeof MIDDLE_SCHOOL_LOCALES[number];
 
 const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
   en: {
-    metaTitle: 'Vocabulary Games for Middle School — Free, No-Login Multiplayer (2026) | LexiClash',
+    metaTitle: 'Vocabulary Games for Middle School — Free for Students, No-Login Multiplayer (2026) | LexiClash',
     metaDescription:
       'Vocabulary games for middle school, free for students. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
-    ogTitle: 'Vocabulary Games for Middle School — Free & No-Login',
+    ogTitle: 'Vocabulary Games for Middle School — Free for Students & No-Login',
     ogDescription:
       'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. 7 days free.',
-    twitterTitle: 'Vocabulary Games for Middle School — Free',
+    twitterTitle: 'Vocabulary Games for Middle School — Free for Students',
     twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. 7 days free.',
     heroTitle: 'Vocabulary games middle schoolers actually want to play.',
     intro:
@@ -128,13 +128,13 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     finalCta: 'Try a Class Game',
   },
   he: {
-    metaTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם, ללא התחברות, מולטיפלייר (2026) | LexiClash',
+    metaTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם לתלמידים, ללא התחברות, מולטיפלייר (2026) | LexiClash',
     metaDescription:
       'משחקי אוצר מילים לחטיבת ביניים, חינם לתלמידים. מולטיפלייר כיתתי חי ודיואלים 1v1 שהתלמידים מצטרפים אליהם עם קוד בן 6 תווים — ללא התחברות, ללא הרשמה. השתמש ברשימות המילים שלך, מדורג לכל תלמיד לאנגלית כשפה זרה, מוכן בפחות מדקה.',
-    ogTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם וללא התחברות',
+    ogTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם לתלמידים וללא התחברות',
     ogDescription:
       'משחקי אוצר מילים מולטיפלייר חיים לכיתות 6–8. הצטרף עם קוד, ללא הרשמה. רשימות המילים שלך. 7 ימים חינם.',
-    twitterTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם',
+    twitterTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם לתלמידים',
     twitterDescription: 'משחקי אוצר מילים מולטיפלייר חיים, כיתות 6–8. ללא התחברות. 7 ימים חינם.',
     heroTitle: 'משחקי אוצר מילים שתלמידי חטיבת ביניים באמת רוצים לשחק.',
     intro:
@@ -223,13 +223,13 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     finalCta: 'נסו משחק כיתתי',
   },
   sv: {
-    metaTitle: 'Ordförrådslekar för mellanstadiet — gratis, ingen inloggning, multiplayer (2026) | LexiClash',
+    metaTitle: 'Ordförrådslekar för mellanstadiet — gratis för elever, ingen inloggning, multiplayer (2026) | LexiClash',
     metaDescription:
       'Ordförrådslekar för mellanstadiet, gratis för eleverna. Live hel-klass-multiplayer och 1v1-dueller som elever ansluter till med en kod på sex tecken — ingen inloggning, ingen registrering. Använd dina egna ordlistor, nivåanpassad per elev för ESL, klara på under en minut.',
-    ogTitle: 'Ordförrådslekar för mellanstadiet — gratis & ingen inloggning',
+    ogTitle: 'Ordförrådslekar för mellanstadiet — gratis för elever & ingen inloggning',
     ogDescription:
       'Live multiplayer-ordförrådslekar för årskurs 6–8. Gå med med en kod, ingen registrering. Dina ordlistor. 7 dagar gratis.',
-    twitterTitle: 'Ordförrådslekar för mellanstadiet — gratis',
+    twitterTitle: 'Ordförrådslekar för mellanstadiet — gratis för elever',
     twitterDescription: 'Live multiplayer ordförrådslekar, årskurs 6–8. Ingen inloggning. 7 dagar gratis.',
     heroTitle: 'Ordförrådslekar som mellanstadieelever faktiskt vill spela.',
     intro:
@@ -318,13 +318,13 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     finalCta: 'Prova ett klasspel',
   },
   ja: {
-    metaTitle: 'Vocabulary Games for Middle School — Free, No-Login Multiplayer (2026) | LexiClash',
+    metaTitle: 'Vocabulary Games for Middle School — Free for Students, No-Login Multiplayer (2026) | LexiClash',
     metaDescription:
       'Vocabulary games for middle school, free for students. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
-    ogTitle: 'Vocabulary Games for Middle School — Free & No-Login',
+    ogTitle: 'Vocabulary Games for Middle School — Free for Students & No-Login',
     ogDescription:
       'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. 7 days free.',
-    twitterTitle: 'Vocabulary Games for Middle School — Free',
+    twitterTitle: 'Vocabulary Games for Middle School — Free for Students',
     twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. 7 days free.',
     heroTitle: '中学生が本当にやりたい語彙ゲーム。',
     intro:
@@ -413,13 +413,13 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     finalCta: 'クラスゲームを試す',
   },
   es: {
-    metaTitle: 'Juegos de Vocabulario para Secundaria — Gratis, Sin Inicio de Sesión, Multijugador (2026) | LexiClash',
+    metaTitle: 'Juegos de Vocabulario para Secundaria — Gratis para alumnos, Sin Inicio de Sesión, Multijugador (2026) | LexiClash',
     metaDescription:
       'Juegos de vocabulario para la secundaria, gratis para los estudiantes. Multijugador en directo de toda la clase y duelos 1v1 a los que los estudiantes se unen con un código de 6 caracteres — sin inicio de sesión, sin registro. Usa tus propias listas de palabras, nivelada por estudiante para ESL, lista en menos de un minuto.',
-    ogTitle: 'Juegos de Vocabulario para Secundaria — Gratis y Sin Inicio de Sesión',
+    ogTitle: 'Juegos de Vocabulario para Secundaria — Gratis para alumnos y Sin Inicio de Sesión',
     ogDescription:
       'Juegos de vocabulario multijugador en directo para los grados 6–8. Únete con un código, sin registro. Tus listas de palabras. 7 días gratis.',
-    twitterTitle: 'Juegos de Vocabulario para Secundaria — Gratis',
+    twitterTitle: 'Juegos de Vocabulario para Secundaria — Gratis para alumnos',
     twitterDescription: 'Juegos de vocabulario multijugador en directo, grados 6–8. Sin inicio de sesión. 7 días gratis.',
     heroTitle: 'Juegos de vocabulario que los estudiantes de secundaria realmente quieren jugar.',
     intro:
@@ -508,13 +508,13 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     finalCta: 'Try a Class Game',
   },
   ru: {
-    metaTitle: 'Словарные игры для средней школы — бесплатно, без входа, мультиплеер (2026) | LexiClash',
+    metaTitle: 'Словарные игры для средней школы — бесплатно для учеников, без входа, мультиплеер (2026) | LexiClash',
     metaDescription:
       'Словарные игры для средней школы, бесплатно для учеников. Живой мультиплеер для целого класса и дуэли 1v1, к которым ученики присоединяются по коду из 6 символов — без входа, без регистрации. Используйте свои списки слов, с уровнем для каждого ученика для ESL, готово менее чем за минуту.',
-    ogTitle: 'Словарные игры для средней школы — бесплатно и без входа',
+    ogTitle: 'Словарные игры для средней школы — бесплатно для учеников и без входа',
     ogDescription:
       'Живые многопользовательские словарные игры для 6–8 классов. Присоединитесь по коду, без регистрации. Ваши списки слов. 7 дней бесплатно, затем $9/мес.',
-    twitterTitle: 'Словарные игры для средней школы — бесплатно',
+    twitterTitle: 'Словарные игры для средней школы — бесплатно для учеников',
     twitterDescription: 'Живые многопользовательские словарные игры, 6–8 классы. Без входа. 7 дней бесплатно.',
     heroTitle: 'Словарные игры, которые учащиеся средней школы действительно хотят играть.',
     intro:

@@ -21,7 +21,7 @@ export default function BlastStrategyPageClient(): React.ReactElement {
       backLabel={content.backToGuides}
       category={content.category}
       categoryTone="orange"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       byline="Ohad Fisher"
       readTime={content.readTime}

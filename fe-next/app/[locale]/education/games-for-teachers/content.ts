@@ -43,10 +43,10 @@ export type EducationLocale = typeof EDUCATION_LOCALES[number];
 
 const contentMap: Record<EducationLocale, LocaleContent> = {
   en: {
-    metaTitle: 'Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash',
+    metaTitle: 'Word Games for Teachers — Free for Students, Zero Prep | LexiClash',
     metaDescription:
-      'Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.',
-    ogTitle: 'Free Word Games for Teachers',
+      'Browser-based word games for the classroom: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.',
+    ogTitle: 'Word Games for Teachers',
     ogDescription: 'Built for the teacher with 5 minutes left in class. Pick a list, students log in, play.',
     twitterDescription:
       'Word games for classrooms. Pick a list, students log in, play. Dashboard tracks progress. Zero prep.',
@@ -122,10 +122,10 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     relatedForSchoolsLink: '→ For Schools & Districts',
   },
   he: {
-    metaTitle: 'משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash',
+    metaTitle: 'משחקי מילים למורים — חינם לתלמידים, בלי הכנה | LexiClash',
     metaDescription:
-      'משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.',
-    ogTitle: 'משחקי מילים חינמיים למורים',
+      'משחקי מילים לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.',
+    ogTitle: 'משחקי מילים למורים',
     ogDescription: 'למורה שנשארו לו 5 דקות בשיעור. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב.',
     twitterDescription:
       'משחקי מילים לכיתה. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב. בלי הכנה.',
@@ -201,10 +201,10 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     relatedForSchoolsLink: '→ לבתי ספר ומחוזות',
   },
   es: {
-    metaTitle: 'Juegos gratis para maestros — Sin preparación, análisis | LexiClash',
+    metaTitle: 'Juegos para maestros — Gratis para alumnos, sin preparación | LexiClash',
     metaDescription:
-      'Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.',
-    ogTitle: 'Juegos de palabras gratis para maestros',
+      'Juegos de palabras para el aula. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.',
+    ogTitle: 'Juegos de palabras para maestros',
     ogDescription: 'Para el maestro con 5 minutos. Elige una lista, los estudiantes juegan, el panel hace el resto.',
     twitterDescription:
       'Juegos para el aula. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.',
@@ -280,10 +280,10 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     relatedForSchoolsLink: '→ Para escuelas y distritos',
   },
   sv: {
-    metaTitle: 'Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash',
+    metaTitle: 'Ordspel för lärare — Gratis för elever, ingen förberedelse | LexiClash',
     metaDescription:
-      'Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.',
-    ogTitle: 'Gratis ordspel för lärare',
+      'Ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.',
+    ogTitle: 'Ordspel för lärare',
     ogDescription: 'För läraren med 5 minuter. Välj lista, elever spelar, panelen gör resten.',
     twitterDescription:
       'Ordspel för klassrummet. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.',
@@ -359,10 +359,10 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     relatedForSchoolsLink: '→ För skolor och kommuner',
   },
   ja: {
-    metaTitle: '無料単語ゲーム — 先生向け、準備なし | LexiClash',
+    metaTitle: '先生向け単語ゲーム — 生徒は無料、準備なし | LexiClash',
     metaDescription:
-      '教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。',
-    ogTitle: '無料単語ゲーム',
+      '教室向けの単語ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。',
+    ogTitle: '先生向け単語ゲーム',
     ogDescription: '5分残った先生向け。リスト選んで、生徒がプレイ、ダッシュボードが残りをやる。',
     twitterDescription:
       '教室向けゲーム。リスト選んで、生徒がプレイ。ダッシュボード追跡。準備なし。',
@@ -438,10 +438,10 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     relatedForSchoolsLink: '→ 学校・教育委員会向け',
   },
   ru: {
-    metaTitle: 'Бесплатные словесные игры для учителей — Без подготовки, аналитика | LexiClash',
+    metaTitle: 'Словесные игры для учителей — Бесплатно для учеников, без подготовки | LexiClash',
     metaDescription:
       'Словесные игры для класса. Без подготовки, ваши списки, отслеживание успеха. 5 минут, перерыв или день замены. 7 дней бесплатно, затем $9/мес.',
-    ogTitle: 'Бесплатные словесные игры для учителей',
+    ogTitle: 'Словесные игры для учителей',
     ogDescription: 'Для учителя с 5 минутами в классе и 30 учениками, которых нужно развлечь.',
     twitterDescription:
       'Игры для класса. Выбери список, ученики играют. Панель отслеживает. Без подготовки.',

@@ -46,7 +46,7 @@ export default function MentalHealthPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="lime"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       date="2025-10-05"
       readTime={content.readTime}

@@ -40,13 +40,13 @@ export type ClassroomGameLocale = typeof CLASSROOM_GAME_LOCALES[number];
 
 const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
   en: {
-    metaTitle: 'Free Word Games for Classrooms — Live Group Games, Vocabulary Duels, No Login | LexiClash',
+    metaTitle: 'Word Games for Classrooms, Free for Students — Live Group Games, Vocabulary Duels, No Login | LexiClash',
     metaDescription:
       'Word games built for classrooms, free for students. Students join with a 6-character code (no login, no accounts). Live classroom games, vocabulary duels, custom word lists, and real-time dashboards. Works in any browser. A whole class.',
-    ogTitle: 'Classroom Word Games — Free, No Login, No Accounts',
+    ogTitle: 'Classroom Word Games — Free for Students, No Login, No Accounts',
     ogDescription:
       'Join with a code, play immediately. Live vocabulary games, spelling practice, no accounts needed. Works on any device.',
-    twitterTitle: 'Free Classroom Word Games — LexiClash',
+    twitterTitle: 'Classroom Word Games, Free for Students — LexiClash',
     twitterDescription: 'Live word games for classrooms. 6-character join code, no login, real vocabulary practice, a whole class.',
     heroTag: '★ FOR TEACHERS ★ 7 DAYS FREE ★',
     heroPart1: 'Word ',
@@ -98,10 +98,10 @@ const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
     compareLinkLabel: 'Honest comparison: LexiClash vs. Wordwall, Kahoot, and Quizlet ←',
   },
   he: {
-    metaTitle: 'משחקי מילים לכיתה בעברית — אוצר מילים חינם למורים | LexiClash',
+    metaTitle: 'משחקי מילים לכיתה בעברית — אוצר מילים, חינם לתלמידים | LexiClash',
     metaDescription:
       'משחקי מילים לכיתה בעברית — חינם לתלמידים וללא הרשמה. דו-קרבות אוצר מילים ומשחק כיתתי חי: מצרפים את הכיתה בקוד, בוחרים רשימת מילים ומשחקים. עובד בכל דפדפן.',
-    ogTitle: 'משחקי מילים לכיתה — חינם, ללא הרשמה לתלמידים | LexiClash',
+    ogTitle: 'משחקי מילים לכיתה — חינם לתלמידים, ללא הרשמה לתלמידים | LexiClash',
     ogDescription: 'משחקי אוצר מילים לכיתה בעברית. דו-קרבות 1v1, משחק כיתתי חי, בלי הרשמה לתלמידים.',
     twitterTitle: 'משחקי מילים לכיתה - LexiClash',
     twitterDescription: 'חינם לתלמידים, בלי הרשמה, עובד בדפדפן. דו-קרבות אוצר מילים + משחק כיתתי חי.',
@@ -156,12 +156,12 @@ const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
     compareLinkLabel: 'השוואה כנה: LexiClash מול Wordwall, Kahoot ו-Quizlet ←',
   },
   sv: {
-    metaTitle: 'Gratis ordspel för klassrummet — Livegrupper, orddueller, ingen inloggning | LexiClash',
+    metaTitle: 'Ordspel för klassrummet, gratis för elever — Livegrupper, orddueller, ingen inloggning | LexiClash',
     metaDescription:
       'Ordspel designade för klassrummet, gratis för eleverna. Eleverna går med med en kod på sex tecken (ingen inloggning, inga konton). Live klassrumsspel, orddueller, egna ordlistor och realtidstavlor. Funkar i vilken webbläsare som helst. Hela klassen.',
-    ogTitle: 'Ordspel för klassrummet — gratis, ingen inloggning',
+    ogTitle: 'Ordspel för klassrummet — gratis för elever, ingen inloggning',
     ogDescription: 'Gå med med en kod och spela direkt. Liveordspel, stavningsöving, inga konton behövs. Fungerar på vilken enhet som helst.',
-    twitterTitle: 'Gratis ordspel för klassrummet — LexiClash',
+    twitterTitle: 'Ordspel för klassrummet, gratis för elever — LexiClash',
     twitterDescription: 'Liveordspel för klassrummet. Kod på sex tecken för att gå med, ingen inloggning, riktig ordöving, hela klassen.',
     heroTag: '★ FÖR LÄRARE ★ 7 DAGAR GRATIS ★',
     heroPart1: 'Ordspel ',
@@ -213,12 +213,12 @@ const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
     compareLinkLabel: 'Ärlig jämförelse: LexiClash vs. Wordwall, Kahoot och Quizlet ←',
   },
   ja: {
-    metaTitle: '教室向け無料単語ゲーム — ライブグループゲーム・単語デュエル・ログイン不要 | LexiClash',
+    metaTitle: '教室向け単語ゲーム（生徒は無料） — ライブグループゲーム・単語デュエル・ログイン不要 | LexiClash',
     metaDescription:
       '教室向けに設計された単語ゲーム。生徒は無料。生徒は6文字のコードで参加（ログイン不要、アカウント不要）。ライブ教室ゲーム、単語デュエル、カスタム単語リスト、リアルタイムダッシュボード。どのブラウザでも動作。クラス全員。',
-    ogTitle: '教室向け単語ゲーム — 無料・ログイン不要',
+    ogTitle: '教室向け単語ゲーム — 生徒は無料・ログイン不要',
     ogDescription: 'コードで参加してすぐに遊べます。ライブ単語ゲーム、スペル練習、アカウント不要。どの端末でも動作します。',
-    twitterTitle: '無料の教室向け単語ゲーム — LexiClash',
+    twitterTitle: '教室向け単語ゲーム（生徒は無料） — LexiClash',
     twitterDescription: '教室向けライブ単語ゲーム。6文字のコードで参加、ログイン不要、ほんもののボキャブラリー練習、クラス全員。',
     heroTag: '★ 先生向け ★ 7日間無料 ★',
     heroPart1: '単語 ',
@@ -270,12 +270,12 @@ const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
     compareLinkLabel: '率直な比較：LexiClash vs. Wordwall、Kahoot、Quizlet ←',
   },
   es: {
-    metaTitle: 'Juegos de palabras gratis para aulas — Juegos en vivo, duelos de vocabulario, sin registro | LexiClash',
+    metaTitle: 'Juegos de palabras para el aula, gratis para alumnos — Juegos en vivo, duelos de vocabulario, sin registro | LexiClash',
     metaDescription:
       'Juegos de palabras diseñados para el aula, gratis para los alumnos. Los alumnos se unen con un código de 6 caracteres (sin registro, sin cuentas). Juegos de aula en vivo, duelos de vocabulario, listas de palabras personalizadas y tableros en tiempo real. Funciona en cualquier navegador. Toda la clase.',
-    ogTitle: 'Juegos de palabras para aula — gratis, sin registro',
+    ogTitle: 'Juegos de palabras para aula — gratis para alumnos, sin registro',
     ogDescription: 'Únete con un código y juega al instante. Juegos en vivo, práctica de ortografía, sin cuentas necesarias. Funciona en cualquier dispositivo.',
-    twitterTitle: 'Juegos de palabras gratis para aula — LexiClash',
+    twitterTitle: 'Juegos de palabras para el aula, gratis para alumnos — LexiClash',
     twitterDescription: 'Juegos en vivo para aula. Código de 6 caracteres para unirse, sin registro, práctica real de vocabulario, toda la clase.',
     heroTag: '★ PARA MAESTROS ★ 7 DÍAS GRATIS ★',
     heroPart1: 'Juegos de ',
@@ -327,12 +327,12 @@ const contentMap: Record<ClassroomGameLocale, LocaleContent> = {
     compareLinkLabel: 'Comparación honesta: LexiClash vs. Wordwall, Kahoot y Quizlet ←',
   },
   ru: {
-    metaTitle: 'Бесплатные словесные игры для класса — живые игры, словарные дуэли, без входа | LexiClash',
+    metaTitle: 'Словесные игры для класса, бесплатно для учеников — живые игры, словарные дуэли, без входа | LexiClash',
     metaDescription:
       'Словесные игры для урока, бесплатно для учеников. Ученики присоединяются по коду из 6 символов (без входа, без аккаунтов). Живые классные игры, дуэли по словарю, свои списки слов, панели в реальном времени. Работает в браузере. Весь класс.',
-    ogTitle: 'Словесные игры для класса — бесплатно, без входа',
+    ogTitle: 'Словесные игры для класса — бесплатно для учеников, без входа',
     ogDescription: 'Введи код и играй. Живые игры, практика орфографии, аккаунты не нужны. Работает на любом устройстве.',
-    twitterTitle: 'Бесплатные словесные игры для урока — LexiClash',
+    twitterTitle: 'Словесные игры для урока, бесплатно для учеников — LexiClash',
     twitterDescription: 'Живые игры по словам. код из 6 символов, без входа, реальная практика лексики, весь класс.',
     heroTag: '★ ДЛЯ УЧИТЕЛЕЙ ★ 7 ДНЕЙ БЕСПЛАТНО ★',
     heroPart1: 'Словесные ',

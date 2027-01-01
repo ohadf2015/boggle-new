@@ -1455,7 +1455,7 @@ const en = {
   "eg6Land": {
     "vsGimkit": {
       "title": "LexiClash vs Gimkit Basic — Pro-Exclusive Modes Capped at 5 Players (2026) | LexiClash",
-      "description": "LexiClash vs Gimkit Basic: Pro-Exclusive modes are limited to 5 players on the free Gimkit Basic plan. LexiClash runs free vocabulary games for a whole class of up to 50 students.",
+      "description": "LexiClash vs Gimkit Basic: Pro-Exclusive modes are limited to 5 players on the free Gimkit Basic plan. LexiClash seats a whole class of up to 50 students in every mode: 7 days free, then $9/month.",
       "eyebrow": "Compare · education alternative",
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic offers featured modes with unlimited players, but",
@@ -4578,9 +4578,9 @@ const en = {
       "ogDescription": "Play party word games from your phone in real time!"
     },
     "educationHub": {
-      "title": "Free Vocabulary Games for the Classroom — No Student Logins",
+      "title": "Vocabulary Games for the Classroom — Free for Students, No Logins",
       "description": "Word and vocabulary games for your class. Free for students, no accounts, no ads in class games. Teachers: 7 days free with a card, then $9 a month.",
-      "ogTitle": "Free Vocabulary Games for the Classroom",
+      "ogTitle": "Vocabulary Games for the Classroom, Free for Students",
       "ogDescription": "No student logins, no ads — bring your own word lists and run whole-class word games in 6 languages."
     },
     "educationDuels": {

@@ -20,7 +20,7 @@ export function vocabExtraJsonLd(locale: string, name: string, description: stri
     '@type': 'HowTo',
     '@id': `${BASE_URL}/${locale}${PAGE_PATH}#howto`,
     name: 'How to Run a Vocabulary Game in Your Classroom',
-    description: 'Three steps to a live classroom vocabulary game — under 60 seconds setup once students have their free accounts.',
+    description: 'Three steps to a live classroom vocabulary game — students join with a code and need no account.',
     totalTime: 'PT1M',
     step: [
       { '@type': 'HowToStep', position: 1, name: 'Pick a word list', text: 'Open the teacher dashboard, choose a curriculum list (yours or one of ours), and pick game mode + time limit.' },

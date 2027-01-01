@@ -35,14 +35,14 @@ export type SubstituteLocale = typeof SUBSTITUTE_LOCALES[number];
 
 const contentMap: Record<SubstituteLocale, LocaleContent> = {
   en: {
-    metaTitle: 'Substitute Teacher Word Games — Free, Zero-Prep, No Login (2026) | LexiClash',
+    metaTitle: 'Substitute Teacher Word Games — Free for Students, Zero-Prep, No Login (2026) | LexiClash',
     metaDescription:
-      'Free zero-prep word games for substitute teachers. Students join a live game with a 6-character code — no login, no accounts, no setup. Works on any device with built-in word lists. Perfect emergency sub plans and fillers.',
-    ogTitle: 'Substitute Teacher Word Games — Free, Zero-Prep',
+      'Zero-prep word games for substitute teachers, free for students. Students join a live game with a 6-character code — no login, no accounts, no setup. Works on any device with built-in word lists. Perfect emergency sub plans and fillers.',
+    ogTitle: 'Substitute Teacher Word Games — Free for Students, Zero-Prep',
     ogDescription:
-      'No login, no accounts, no setup. Project a code, students play. A ready emergency sub plan. Free.',
-    twitterTitle: 'Substitute Teacher Word Games — Free',
-    twitterDescription: 'Zero-prep, no-login word games for sub days. Project a code, students play. Free.',
+      'No login, no accounts, no setup. Project a code, students play. A ready emergency sub plan. Free for students.',
+    twitterTitle: 'Substitute Teacher Word Games — Free for Students',
+    twitterDescription: 'Zero-prep, no-login word games for sub days. Project a code, students play. Free for students.',
     heroTitle: 'The sub-day plan that needs nothing from you.',
     intro:
       'Sub plans fail when they assume prep, logins, or knowing the class. LexiClash assumes none of it. A substitute projects a 6-character code, students join on any device with no account, and a live word game runs from a built-in list — zero prep, zero login, zero roster. It gives the class something to do together, keeps things academic (real spelling and vocabulary practice), and scales from a five-minute filler to most of a period when plans fall through. Browser-based and reliable in a room the sub has never seen. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
@@ -88,13 +88,13 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     finalCta: 'Try a Class Game',
   },
   he: {
-    metaTitle: 'משחקי מילים למורים מחליפים — חינם, בלי הכנה, בלי התחברות | LexiClash',
+    metaTitle: 'משחקי מילים למורים מחליפים — חינם לתלמידים, בלי הכנה, בלי התחברות | LexiClash',
     metaDescription:
-      'משחקי מילים חינם ובלי שום הכנה למורים מחליפים. התלמידים מצטרפים למשחק חי עם קוד בן 6 תווים — בלי התחברות, בלי חשבונות, בלי הגדרות. עובד על כל מכשיר, עם רשימות מילים מובנות. מושלם לשיעורי חילופין ולמילוי זמן.',
-    ogTitle: 'משחקי מילים למורים מחליפים — חינם, בלי הכנה',
+      'משחקי מילים בלי שום הכנה למורים מחליפים, חינם לתלמידים. התלמידים מצטרפים למשחק חי עם קוד בן 6 תווים — בלי התחברות, בלי חשבונות, בלי הגדרות. עובד על כל מכשיר, עם רשימות מילים מובנות. מושלם לשיעורי חילופין ולמילוי זמן.',
+    ogTitle: 'משחקי מילים למורים מחליפים — חינם לתלמידים, בלי הכנה',
     ogDescription:
-      'בלי התחברות, בלי חשבונות, בלי הגדרות. מקרינים קוד, התלמידים משחקים. תוכנית חילופין מוכנה מראש. חינם.',
-    twitterTitle: 'משחקי מילים למורים מחליפים — חינם',
+      'בלי התחברות, בלי חשבונות, בלי הגדרות. מקרינים קוד, התלמידים משחקים. תוכנית חילופין מוכנה מראש. חינם לתלמידים.',
+    twitterTitle: 'משחקי מילים למורים מחליפים — חינם לתלמידים',
     twitterDescription: 'משחקי מילים בלי הכנה ובלי התחברות לימי חילופין. מקרינים קוד, התלמידים משחקים. חינם.',
     heroTitle: 'תוכנית החילופין שלא דורשת ממך כלום.',
     intro:
@@ -141,14 +141,14 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     finalCta: 'נסו משחק כיתתי',
   },
   sv: {
-    metaTitle: 'Ordspel för vikarier — gratis, noll förberedelse, ingen inloggning | LexiClash',
+    metaTitle: 'Ordspel för vikarier — gratis för elever, noll förberedelse, ingen inloggning | LexiClash',
     metaDescription:
-      'Gratis ordspel utan förberedelse för vikarier. Eleverna går med i ett live-spel med en kod på sex tecken — ingen inloggning, inga konton, ingen installation. Funkar på alla enheter, med färdiga ordlistor. Perfekt när vikarieplaneringen fallerar.',
-    ogTitle: 'Ordspel för vikarier — gratis, noll förberedelse',
+      'Ordspel utan förberedelse för vikarier, gratis för eleverna. Eleverna går med i ett live-spel med en kod på sex tecken — ingen inloggning, inga konton, ingen installation. Funkar på alla enheter, med färdiga ordlistor. Perfekt när vikarieplaneringen fallerar.',
+    ogTitle: 'Ordspel för vikarier — gratis för elever, noll förberedelse',
     ogDescription:
-      'Ingen inloggning, inga konton, inget krångel. Visa en kod, eleverna spelar. En vikarieplan som är redo. Gratis.',
-    twitterTitle: 'Ordspel för vikarier — gratis',
-    twitterDescription: 'Ordspel utan förberedelse och utan inloggning för vikariedagar. Visa en kod, eleverna spelar. Gratis.',
+      'Ingen inloggning, inga konton, inget krångel. Visa en kod, eleverna spelar. En vikarieplan som är redo. Gratis för eleverna.',
+    twitterTitle: 'Ordspel för vikarier — gratis för elever',
+    twitterDescription: 'Ordspel utan förberedelse och utan inloggning för vikariedagar. Visa en kod, eleverna spelar. Gratis för eleverna.',
     heroTitle: 'Vikarieplanen som inte kräver något av dig.',
     intro:
       'Vikarieplaner faller när de förutsätter förberedelser, inloggningar eller att man känner klassen. LexiClash förutsätter inget av det. Vikarien visar en kod på sex tecken, eleverna går med från vilken enhet som helst utan konto, och ett live-ordspel drar igång från en färdig lista — noll förberedelse, ingen inloggning, ingen klasslista. Det ger klassen något att göra tillsammans, håller sig akademiskt (riktig stavnings- och ordträning) och räcker från fem minuters utfyllnad till större delen av lektionen när planeringen spricker. Körs i webbläsaren och funkar i ett klassrum vikarien aldrig sett förut. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
@@ -194,14 +194,14 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     finalCta: 'Prova ett klasspel',
   },
   ja: {
-    metaTitle: '代理の先生向け単語ゲーム — 無料・準備ゼロ・ログイン不要 | LexiClash',
+    metaTitle: '代理の先生向け単語ゲーム — 生徒は無料・準備ゼロ・ログイン不要 | LexiClash',
     metaDescription:
-      '代理の先生のための、準備ゼロで無料の単語ゲーム。生徒は6文字のコードでライブゲームに参加。ログインもアカウントも設定も不要。組み込みの単語リストでどの端末でも動きます。急な代理授業やすき間時間にぴったり。',
-    ogTitle: '代理の先生向け単語ゲーム — 無料・準備ゼロ',
+      '代理の先生のための、準備ゼロの単語ゲーム。生徒は無料。生徒は6文字のコードでライブゲームに参加。ログインもアカウントも設定も不要。組み込みの単語リストでどの端末でも動きます。急な代理授業やすき間時間にぴったり。',
+    ogTitle: '代理の先生向け単語ゲーム — 生徒は無料・準備ゼロ',
     ogDescription:
-      'ログインもアカウントも設定も不要。コードを映せば生徒が遊べます。すぐ使える代理授業プラン。無料。',
-    twitterTitle: '代理の先生向け単語ゲーム — 無料',
-    twitterDescription: '準備なし・ログインなしの単語ゲーム。コードを映すだけで生徒が遊べます。無料。',
+      'ログインもアカウントも設定も不要。コードを映せば生徒が遊べます。すぐ使える代理授業プラン。生徒は無料。',
+    twitterTitle: '代理の先生向け単語ゲーム — 生徒は無料',
+    twitterDescription: '準備なし・ログインなしの単語ゲーム。コードを映すだけで生徒が遊べます。生徒は無料。',
     heroTitle: 'あなたに何も求めない、代理授業プラン。',
     intro:
       '代理授業のプランは、準備やログイン、クラスを知っていることを前提にすると崩れます。LexiClashはそのどれも前提にしません。6文字のコードを映すと、生徒はアカウントなしでどの端末からでも参加し、組み込みリストからライブの単語ゲームが始まります——準備ゼロ、ログインなし、名簿なし。クラス全員で取り組め、学習の中身（本物のスペルと語彙の練習）を保ち、5分のすき間から、プランが崩れたときの授業のほとんどまでカバーします。だけ、初めて入る教室でも安心です。生徒はいつでも無料。先生はカード登録で7日間無料、その後は月$9。',
@@ -247,14 +247,14 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     finalCta: 'クラスゲームを試す',
   },
   es: {
-    metaTitle: 'Juegos de palabras para profesores suplentes — gratis, sin preparación, sin registro | LexiClash',
+    metaTitle: 'Juegos de palabras para profesores suplentes — gratis para alumnos, sin preparación, sin registro | LexiClash',
     metaDescription:
-      'Juegos de palabras gratis y sin preparación para profesores suplentes. Los alumnos entran a una partida en vivo con un código de 6 caracteres: sin registro, sin cuentas, sin configuración. Funciona en cualquier dispositivo, con listas de palabras incluidas. Ideal para cubrir clases de improviso.',
-    ogTitle: 'Juegos de palabras para suplentes — gratis, sin preparación',
+      'Juegos de palabras sin preparación para profesores suplentes, gratis para los alumnos. Los alumnos entran a una partida en vivo con un código de 6 caracteres: sin registro, sin cuentas, sin configuración. Funciona en cualquier dispositivo, con listas de palabras incluidas. Ideal para cubrir clases de improviso.',
+    ogTitle: 'Juegos de palabras para suplentes — gratis para alumnos, sin preparación',
     ogDescription:
-      'Sin registro, sin cuentas, sin configuración. Proyecta un código y los alumnos juegan. Un plan de suplencia listo para usar. Gratis.',
-    twitterTitle: 'Juegos de palabras para suplentes — gratis',
-    twitterDescription: 'Juegos de palabras sin preparación ni registro para días de suplencia. Proyecta un código y juegan. Gratis.',
+      'Sin registro, sin cuentas, sin configuración. Proyecta un código y los alumnos juegan. Un plan de suplencia listo para usar. Gratis para los alumnos.',
+    twitterTitle: 'Juegos de palabras para suplentes — gratis para alumnos',
+    twitterDescription: 'Juegos de palabras sin preparación ni registro para días de suplencia. Proyecta un código y juegan. Gratis para los alumnos.',
     heroTitle: 'El plan de suplencia que no te pide nada.',
     intro:
       'Los planes de suplencia fallan cuando dan por hecho que hay preparación, cuentas o que conoces a la clase. LexiClash no da por hecho nada de eso. El suplente proyecta un código de 6 caracteres, los alumnos entran desde cualquier dispositivo sin cuenta, y arranca una partida de palabras en vivo desde una lista incluida: sin preparación, sin registro, sin lista de nombres. Da a la clase algo que hacer en grupo, sigue siendo académico (práctica real de ortografía y vocabulario) y sirve desde un relleno de cinco minutos hasta casi toda la hora cuando el plan se cae. En el navegador y fiable en un aula que el suplente nunca ha visto. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
@@ -300,14 +300,14 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     finalCta: 'Prueba una partida de clase',
   },
   ru: {
-    metaTitle: 'Словесные игры для учителей на замене — бесплатно, без подготовки и регистрации | LexiClash',
+    metaTitle: 'Словесные игры для учителей на замене — бесплатно для учеников, без подготовки и регистрации | LexiClash',
     metaDescription:
-      'Бесплатные словесные игры без подготовки для учителей на замене. Ученики входят в живую игру по коду из 6 символов — без регистрации, без аккаунтов, без настройки. Работает на любом устройстве, со встроенными списками слов. Идеально, когда план замены сорвался.',
-    ogTitle: 'Словесные игры для учителей на замене — бесплатно, без подготовки',
+      'Словесные игры без подготовки для учителей на замене, бесплатно для учеников. Ученики входят в живую игру по коду из 6 символов — без регистрации, без аккаунтов, без настройки. Работает на любом устройстве, со встроенными списками слов. Идеально, когда план замены сорвался.',
+    ogTitle: 'Словесные игры для учителей на замене — бесплатно для учеников, без подготовки',
     ogDescription:
-      'Без регистрации, без аккаунтов, без настройки. Показали код — ученики играют. Готовый план на замену. Бесплатно.',
-    twitterTitle: 'Словесные игры для учителей на замене — бесплатно',
-    twitterDescription: 'Словесные игры без подготовки и без входа для дней замены. Показали код — ученики играют. Бесплатно.',
+      'Без регистрации, без аккаунтов, без настройки. Показали код — ученики играют. Готовый план на замену. Бесплатно для учеников.',
+    twitterTitle: 'Словесные игры для учителей на замене — бесплатно для учеников',
+    twitterDescription: 'Словесные игры без подготовки и без входа для дней замены. Показали код — ученики играют. Бесплатно для учеников.',
     heroTitle: 'План замены, которому от вас ничего не нужно.',
     intro:
       'Планы замены рушатся, когда рассчитывают на подготовку, вход в аккаунт или знание класса. LexiClash не рассчитывает ни на что из этого. Учитель на замене показывает код из 6 символов, ученики заходят с любого устройства без аккаунта, и живая словесная игра запускается из встроенного списка — без подготовки, без входа, без списка класса. Она даёт классу общее занятие, остаётся учебной (настоящая практика орфографии и словарного запаса) и растягивается от пятиминутной паузы до почти всего урока, когда план сорвался. Прямо в браузере и надёжно даже в классе, который учитель видит впервые. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',

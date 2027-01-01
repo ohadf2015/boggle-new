@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,8 +19,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'I Learned 500 New Words in 30 Days. The Method Is Embarrassingly Simple.',
-    heading: 'A 30-Day Plan for Learning New Words',
+    title: 'A 30-Day Plan for Learning New Words',
     subtitle: 'Spaced repetition, active recall, morphology hacks, and the daily routines that actually stick. No flashcard apps required.',
     category: 'Learning',
     readTime: '7 min read',
@@ -123,8 +121,7 @@ Word games keep the routine from feeling like homework. The notebook is the part
     practice: 'Practice Now',
   },
   he: {
-    title: 'למדתי 500 מילים חדשות ב-30 יום (הנה בדיוק איך)',
-    heading: 'תוכנית של 30 יום ללימוד מילים חדשות',
+    title: 'תוכנית של 30 יום ללימוד מילים חדשות',
     subtitle: 'חזרה מרווחת, שליפה אקטיבית, קיצורי דרך עם שורשים ומשפחות מילים, ושגרה יומית שאפשר להתמיד בה. לא צריך אפליקציית כרטיסיות.',
     category: 'למידה',
     readTime: 'קריאה של 6 דקות',
@@ -230,8 +227,7 @@ Word games keep the routine from feeling like homework. The notebook is the part
     practice: 'תרגלו עכשיו',
   },
   sv: {
-    title: 'Jag knäckte 500 nya ord på 30 dagar. Metoden är löjligt enkel.',
-    heading: 'En 30-dagarsplan för att lära sig nya ord',
+    title: 'En 30-dagarsplan för att lära sig nya ord',
     subtitle: 'Utspridd repetition, aktiv framplockning, knep med orddelar och dagliga rutiner som faktiskt håller. Du behöver ingen flashcard-app.',
     category: 'Lärande',
     readTime: '8 min läsning',
@@ -321,8 +317,7 @@ Välj sedan en takt som håller. Tre nya ord om dagen blir ungefär 90 på en m�
     practice: 'Öva nu',
   },
   ja: {
-    title: '30日で500の新しい単語を覚えた（具体的な方法はこれだ）',
-    heading: '新しい単語を覚える30日計画',
+    title: '新しい単語を覚える30日計画',
     subtitle: '間隔反復、能動的想起、形態素ハック、そして本当に定着する日課。フラッシュカードアプリ不要。',
     category: '学習',
     readTime: '7分で読めます',
@@ -430,8 +425,7 @@ Välj sedan en takt som håller. Tre nya ord om dagen blir ungefär 90 på en m�
     practice: '今すぐ練習',
   },
   es: {
-    title: 'Aprendí 500 palabras nuevas en 30 días (Así es exactamente cómo)',
-    heading: 'Un plan de 30 días para aprender palabras nuevas',
+    title: 'Un plan de 30 días para aprender palabras nuevas',
     subtitle: 'Repetición espaciada, recuerdo activo, trucos de morfología y rutinas diarias que de verdad se mantienen. Sin apps de tarjetas.',
     category: 'Aprendizaje',
     readTime: '7 min de lectura',
@@ -539,8 +533,7 @@ Después elige un ritmo que puedas mantener. Tres palabras al día son unas 90 a
     practice: 'Practica ahora',
   },
   ru: {
-    title: 'Выучил 500 новых слов за 30 дней — и вот как я это сделал',
-    heading: 'План на 30 дней: как учить новые слова',
+    title: 'План на 30 дней: как учить новые слова',
     subtitle: 'Интервальное повторение, активное припоминание, морфологические трюки и ежедневные привычки, которые действительно работают. Без приложений-карточек.',
     category: 'Обучение',
     readTime: '6 минут чтения',

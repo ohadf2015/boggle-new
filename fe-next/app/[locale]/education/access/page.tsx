@@ -3,11 +3,11 @@ import { Suspense } from 'react';
 import { PageClient } from './PageClient';
 
 const META: Record<string, { title: string; description: string }> = {
-  en: { title: 'Apply for Teacher Access — LexiClash', description: 'Free LexiClash access for teachers. Apply by email and start using classroom word games + brain drills + vocabulary duels.' },
-  he: { title: 'פתיחת חשבון מורה בחינם — LexiClash', description: 'חשבון מורה חינמי ב-LexiClash. נרשמים עם Google או מייל, והגישה נפתחת מיד, בלי תור לאישור.' },
-  sv: { title: 'Ansök om lärarbehörighet — LexiClash', description: 'Gratis LexiClash-åtkomst för lärare. Ansök via e-post och börja använda klassrumsspel.' },
-  ja: { title: '教師アクセスを申請 — LexiClash', description: '教師は無料。メールで申請して、教室向けワードゲーム + 脳トレ + 語彙対戦を使えます。' },
-  es: { title: 'Solicitar acceso de profesor — LexiClash', description: 'Acceso gratuito a LexiClash para profesores. Solicítalo por correo y empieza a usar juegos de palabras en clase.' },
+  en: { title: 'Apply for Teacher Access — LexiClash', description: 'Open a LexiClash teacher account to look around and try a sample class game. Running your own class starts with a 7-day card trial, then $9 a month.' },
+  he: { title: 'פתיחת חשבון מורה — LexiClash', description: 'פותחים חשבון מורה ב-LexiClash, מסתכלים מסביב ומנסים משחק כיתה לדוגמה. כדי להפעיל כיתה משלכם מתחילים 7 ימי ניסיון עם כרטיס, ואז $9 לחודש.' },
+  sv: { title: 'Ansök om lärarbehörighet — LexiClash', description: 'Öppna ett lärarkonto i LexiClash, titta runt och prova ett exempelspel. För din egen klass startar du en 7-dagars provperiod med kort, sedan $9 i månaden.' },
+  ja: { title: '教師アクセスを申請 — LexiClash', description: 'LexiClashの先生用アカウントを開き、中を見てサンプルのクラスゲームを試せます。自分のクラスで使うには、カード登録で7日間の無料体験、その後は月$9です。' },
+  es: { title: 'Solicitar acceso de profesor — LexiClash', description: 'Abre una cuenta de docente en LexiClash, echa un vistazo y prueba una partida de ejemplo. Para usarlo con tu clase empiezas una prueba de 7 días con tarjeta y después son $9 al mes.' },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

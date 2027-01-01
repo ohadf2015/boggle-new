@@ -7,21 +7,21 @@ export const revalidate = 86400;
 const SLUG = 'top-player-secrets';
 
 const metaTitles: Record<string, string> = {
-  en: '7 Word Game Secrets Top Players Use - Free Tips',
-  he: '7 סודות של שחקני מילים מקצועיים',
-  sv: '7 Hemligheter Toppspelare Använder i Ordspel',
-  ja: 'トップワードゲームプレイヤーの7つの秘密',
-  es: '7 Secretos de Jugadores Profesionales de Palabras',
-  ru: '7 секретов топовых игроков в словесные игры',
+  en: 'What Top Word Game Players Do Differently',
+  he: 'מה שחקני מילים חזקים עושים אחרת',
+  sv: 'Vad skickliga ordspelare gör annorlunda',
+  ja: '強いワードゲームプレイヤーは何が違うのか',
+  es: 'Qué hacen distinto los mejores jugadores de palabras',
+  ru: 'Что сильные игроки в слова делают иначе',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Discover insider techniques that separate champions from casual players. Learn psychological tricks, practice methods, and strategies used by top word game players.',
-  he: 'גלו טכניקות פנימיות שמפרידות בין אלופים לשחקנים מזדמנים. למדו טריקים פסיכולוגיים ושיטות אימון של שחקני מילים מובילים.',
-  sv: 'Upptäck insidertekniker som skiljer mästare från nybörjare. Lär dig psykologiska trick och övningsmetoder.',
-  ja: 'チャンピオンとカジュアルプレイヤーを分ける内部テクニックを発見。心理的トリック、練習方法、競技戦略を学ぶ。',
-  es: 'Descubre técnicas internas que separan a los campeones. Aprende trucos psicológicos y estrategias competitivas.',
-  ru: 'Откройте методики топовых игроков, которые их отделяют от любителей. Изучите психологические трюки, способы тренировки и стратегии профессионалов.',
+  en: 'What research on Scrabble experts found, how tournament players plan a turn, and the habits casual players can borrow.',
+  he: 'מה גילו מחקרים על שחקני סקרבל מומחים, איך מתכננים תור בטורניר, ואילו הרגלים כל שחקן יכול לאמץ.',
+  sv: 'Vad forskning om Scrabble-experter har visat, hur tävlingsspelare planerar ett drag och vilka vanor du kan låna.',
+  ja: 'スクラブル上級者の研究でわかったこと、競技プレイヤーのターンの組み立て方、そして誰でも真似できる習慣。',
+  es: 'Qué descubrieron los estudios sobre expertos en Scrabble, cómo planean un turno en los torneos y qué hábitos puedes copiar.',
+  ru: 'Что показали исследования экспертов по Скрэбблу, как турнирные игроки планируют ход и какие привычки можно перенять.',
 };
 
 const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: SecretsPageClient });

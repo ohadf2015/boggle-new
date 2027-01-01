@@ -14,11 +14,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const pageUrl = `${BASE_URL}/es${PAGE_PATH}`;
   return {
-    title: 'Juegos de Vocabulario para el Aula - Gratis, Sin Registro | LexiClash',
-    description: 'Juegos de palabras educativos para el aula: 7 días gratis, después $9/mes. Duelos de vocabulario 1v1, juego de aula en vivo, sin registro de estudiantes. Soporta 6 idiomas, alineado con el currículo, funciona en cualquier navegador.',
+    title: 'Juegos de Vocabulario para el Aula - Gratis para alumnos, Sin Registro | LexiClash',
+    description: 'Juegos de palabras educativos para el aula: 7 días gratis, después $9/mes. Duelos de vocabulario 1v1, juego de aula en vivo, sin registro de estudiantes. Soporta 6 idiomas, con tus propias listas, funciona en cualquier navegador.',
     keywords: 'juegos de vocabulario para el aula, juegos de palabras educativos, juegos de vocabulario gratis, juegos de palabras para el aula, juegos de vocabulario online, juegos de palabras para profesores, juegos de palabras para estudiantes, vocabulario para el aula, juegos educativos sin registro, actividades de vocabulario',
     openGraph: {
-      title: 'Juegos de Vocabulario para el Aula - Gratis | LexiClash',
+      title: 'Juegos de Vocabulario para el Aula - Gratis para alumnos | LexiClash',
       description: 'Sin registro, 6 idiomas, juego instantáneo en navegador. Multijugador en vivo + duelos 1v1 para cualquier aula.',
       locale: 'es_ES',
       type: 'website',

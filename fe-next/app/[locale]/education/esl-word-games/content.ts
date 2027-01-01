@@ -85,7 +85,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaTitle: 'ESL Word Games for the Classroom — Teacher-Led, 6 Languages | LexiClash',
     metaDescription: 'ESL word games you run for a whole class of English learners: students join from their phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per student. Six languages, no student accounts. 7 days free, then $9/mo.',
     ogTitle: 'ESL Word Games for the Classroom',
-    ogDescription: 'Live multiplayer word games for the classroom. Free student accounts, 6 dictionaries, teacher dashboard.',
+    ogDescription: 'Live multiplayer word games for the classroom. Free for students, no account, 6 dictionaries, teacher dashboard.',
     twitterDescription: 'ESL/EFL word games for the classroom, free for students. Live multiplayer, 6 languages, teacher dashboard.',
     heroTag: `★ ESL / EFL ★ ${P.days} Days Free ★`,
     heroH1: {
@@ -242,7 +242,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaTitle: 'משחקי מילים באנגלית לכיתה — בהובלת המורה, 6 שפות | LexiClash',
     metaDescription: 'משחקי מילים באנגלית שמריצים לכל הכיתה: התלמידים מצטרפים מהטלפון עם קוד בן שישה תווים, הלוח עולה על המקרן, ואתם קובעים תמיכה, ליבה או אתגר לכל תלמיד. שש שפות, בלי חשבונות תלמידים.',
     ogTitle: 'משחקי מילים באנגלית לכיתה',
-    ogDescription: 'משחקי אנגלית בזמן אמת. חשבונות חינמיים, 6 מילונים, לוח מורה.',
+    ogDescription: 'משחקי אנגלית בזמן אמת. חינם לתלמידים, בלי חשבון, 6 מילונים, לוח מורה.',
     twitterDescription: 'משחקי אנגלית מרובי משתתפים לכיתה, חינם לתלמידים.',
     heroTag: `★ אנגלית כשפה זרה ★ ${P.days} ימים חינם ★`,
     heroH1: {
@@ -553,7 +553,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaTitle: 'Engelska ordspel för klassrummet — lärarledda, 6 språk | LexiClash',
     metaDescription: 'Engelska ordspel för hela klassen: eleverna ansluter från mobilen med en kod på sex tecken, brädet visas på projektorn och du sätter Stöd, Bas eller Utmaning per elev. Sex språk, inga elevkonton.',
     ogTitle: 'Engelska ordspel för klassrummet',
-    ogDescription: 'Flerspelarordspel i realtid för elever. Gratis konton, 6 ordböcker, lärarpanel.',
+    ogDescription: 'Flerspelarordspel i realtid för elever. Gratis för elever, utan konto, 6 ordböcker, lärarpanel.',
     twitterDescription: 'Flerspelarengelskaspel för klassrummet, gratis för eleverna.',
     heroTag: `★ Engelska som Andraspråk ★ ${P.days} Dagar Gratis ★`,
     heroH1: {
@@ -837,7 +837,7 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaTitle: 'Английские словесные игры для класса — 6 языков | LexiClash',
     metaDescription: 'Английские словесные игры для всего класса: ученики входят с телефона по коду из шести символов, доска идёт на проектор, а вы задаёте Поддержку, Базу или Вызов каждому ученику. Шесть языков, без ученических аккаунтов.',
     ogTitle: 'Английские словесные игры для класса',
-    ogDescription: 'Живые многопользовательские игры для класса. Бесплатные учетные записи ученика, 6 словарей, панель учителя.',
+    ogDescription: 'Живые многопользовательские игры для класса. Бесплатно для учеников, без аккаунта, 6 словарей, панель учителя.',
     twitterDescription: 'Игры английского языка ESL/EFL для класса, бесплатно для учеников. Многопользовательские, 6 языков, панель учителя.',
     heroTag: `★ ESL / EFL ★ ${P.days} дней бесплатно ★`,
     heroH1: {

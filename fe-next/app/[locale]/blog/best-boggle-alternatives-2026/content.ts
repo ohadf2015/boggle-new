@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -22,8 +21,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'I Tried Every Boggle Alternative I Could Find. Most of Them Suck.',
-    heading: 'Six Boggle Alternatives, and Who Each One Suits',
+    title: 'Six Boggle Alternatives, and Who Each One Suits',
     subtitle: 'My honest, slightly unhinged opinion of six word games in 2026.',
     category: 'Reviews',
     readTime: '10 min read',
@@ -211,8 +209,7 @@ Now go and find a few words.`,
     playBoggle: 'Play Boggle Free',
   },
   he: {
-    title: 'ניסיתי כל משחק מילים שמצאתי. רובם מאכזבים.',
-    heading: 'שש חלופות לבוגל, ולמי כל אחת מתאימה',
+    title: 'שש חלופות לבוגל, ולמי כל אחת מתאימה',
     subtitle: 'דעה כנה (ומעט מטורפת) על שישה משחקי מילים ב-2026.',
     category: 'ביקורות',
     readTime: '6 דקות קריאה',
@@ -277,7 +274,7 @@ Now go and find a few words.`,
       },
       {
         slug: 'boggle-with-friends',
-        title: '4. Boggle With Friends (Zynga) — הבגידה',
+        title: '4. Boggle With Friends (Zynga) — הגרסה הרשמית',
         content: `זה פשוט באגל, עם השם הרשמי. יש לוח וטיימר, ומשחקים שלושה סיבובים מול יריב כדי לראות מי מוצא יותר מילים.
 
 ואז מגיעים הפאוור-אפים.
@@ -361,8 +358,7 @@ LexiClash זה מה שקורה כשמישהו מסתכל על באגל ואומ�
   },
 
   sv: {
-    title: 'Jag testade alla Boggle-alternativ jag kunde hitta. De flesta suger.',
-    heading: 'Sex alternativ till Boggle, och vem de passar',
+    title: 'Sex alternativ till Boggle, och vem de passar',
     subtitle: 'Min ärliga (och lite galna) åsikt om sex ordspel 2026.',
     category: 'Recensioner',
     readTime: '10 min läsning',
@@ -427,7 +423,7 @@ Omdöme: Vackert, avslappnande, och ungefär lika spännande som att sortera kry
       },
       {
         slug: 'boggle-with-friends',
-        title: '4. Boggle With Friends (Zynga) — Sveket',
+        title: '4. Boggle With Friends (Zynga) — Den officiella',
         content: `Det här är bokstavligen Boggle, med det officiella namnet. Du får rutnätet och timern, och spelar tre rundor mot en motståndare för att se vem som hittar flest ord.
 
 Sedan kommer power-upsen.
@@ -511,8 +507,7 @@ Gå och hitta några ord nu.`,
   },
 
   ja: {
-    title: 'Boggle系ゲームを片っ端から試した。ほとんどハズレだった。',
-    heading: 'Boggle系ゲーム6本、それぞれどんな人に合うか',
+    title: 'Boggle系ゲーム6本、それぞれどんな人に合うか',
     subtitle: '2026年のワードゲーム6本について、本音の意見。忖度なし。',
     category: 'レビュー',
     readTime: '10分で読める',
@@ -581,7 +576,7 @@ Gå och hitta några ord nu.`,
       },
       {
         slug: 'boggle-with-friends',
-        title: '4. Boggle With Friends (Zynga) — 裏切り',
+        title: '4. Boggle With Friends (Zynga) — 公式版',
         content: `これは文字通りBoggleで、公式の名前がついている。グリッドとタイマーがあり、相手と3ラウンド戦って、どちらが多く単語を見つけるかを競う。
 
 そこにパワーアップが加わる。

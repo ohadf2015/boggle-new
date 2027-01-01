@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,8 +19,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'How Word Games Became My Anxiety Hack (And What Therapists Think About That)',
-    heading: 'Can a Word Game Help You Unwind? What the Research Says',
+    title: 'Can a Word Game Help You Unwind? What the Research Says',
     subtitle: 'Flow, rumination, and the thin line between a break and avoidance. What the studies say, and what they don\'t.',
     category: 'Mental Health',
     readTime: '9 min read',
@@ -150,8 +148,7 @@ The grid isn't magic. It's just letters. I love the tiny joy of finding a word I
     practice: 'Practice',
   },
   he: {
-    title: 'איך משחקי מילים הפכו להאק שלי נגד חרדה (ומה מטפלים חושבים על זה)',
-    heading: 'האם משחק מילים יכול לעזור להירגע? מה המחקר אומר',
+    title: 'האם משחק מילים יכול לעזור להירגע? מה המחקר אומר',
     subtitle: 'זרימה, מחשבות שרצות בלופ, והקו הדק בין הפסקה לבריחה. מה המחקרים אומרים, ומה הם לא אומרים.',
     category: 'בריאות הנפש',
     readTime: 'זמן קריאה: 11 דקות',
@@ -286,8 +283,7 @@ The grid isn't magic. It's just letters. I love the tiny joy of finding a word I
     practice: 'תרגול',
   },
   sv: {
-    title: 'Hur Ordspel Blev Mitt Hack Mot Ångest (Och Vad Terapeuter Tycker Om Det)',
-    heading: 'Kan ett ordspel hjälpa dig att varva ner? Vad forskningen säger',
+    title: 'Kan ett ordspel hjälpa dig att varva ner? Vad forskningen säger',
     subtitle: 'Flow, grubblerier och den tunna gränsen mellan en paus och en flykt. Vad studierna säger, och vad de inte säger.',
     category: 'Mental Hälsa',
     readTime: '11 min läsning',
@@ -410,8 +406,7 @@ En kväll med för många omgångar är ingen katastrof. Men om timmar försvinn
     practice: 'Öva',
   },
   ja: {
-    title: '単語ゲームが私の不安克服ツールになった話（セラピストの見解付き）',
-    heading: 'ワードゲームは気分転換になる？研究からわかること',
+    title: 'ワードゲームは気分転換になる？研究からわかること',
     subtitle: 'フロー、ぐるぐる考えてしまう夜、休憩と逃避の境界線。研究が示していることと、示していないこと。',
     category: 'メンタルヘルス',
     readTime: '11分',
@@ -531,8 +526,7 @@ JMIR Mental Healthに載った[28件の研究をまとめた2021年のレビュ�
     practice: '練習',
   },
   es: {
-    title: 'Cómo los Juegos de Palabras Se Convirtieron en Mi Truco Contra la Ansiedad (Y Qué Piensan los Terapeutas)',
-    heading: '¿Puede un juego de palabras ayudarte a desconectar? Qué dice la investigación',
+    title: '¿Puede un juego de palabras ayudarte a desconectar? Qué dice la investigación',
     subtitle: 'Flujo, pensamientos en bucle y la línea delgada entre un descanso y una evasión. Qué dicen los estudios y qué no dicen.',
     category: 'Salud Mental',
     readTime: '11 min de lectura',
@@ -655,8 +649,7 @@ Una noche con demasiadas rondas no es una catástrofe. Pero si casi todos los d�
     practice: 'Practicar',
   },
   ru: {
-    title: 'Как словесные игры спасают меня от тревоги (и что об этом думают психологи)',
-    heading: 'Может ли игра в слова помочь отдохнуть? Что говорят исследования',
+    title: 'Может ли игра в слова помочь отдохнуть? Что говорят исследования',
     subtitle: 'Поток, мысли по кругу и тонкая грань между передышкой и бегством. Что говорят исследования и чего они не говорят.',
     category: 'Психическое здоровье',
     readTime: '7 мин чтения',

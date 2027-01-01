@@ -43,7 +43,7 @@ describe('best-boggle-alternatives-2026 snippet', () => {
   it('leaves the English H1 alone', () => {
     const content = readFileSync(join(dir, 'content.ts'), 'utf8');
     expect(content).toContain(
-      "title: 'I Tried Every Boggle Alternative I Could Find. Most of Them Suck.'",
+      "title: 'Six Boggle Alternatives, and Who Each One Suits'",
     );
   });
 });

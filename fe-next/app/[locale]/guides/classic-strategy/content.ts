@@ -1,6 +1,5 @@
 export type GuideContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -26,8 +25,7 @@ const scoringTable = [
 
 export const contentByLocale: Record<string, GuideContent> = {
   en: {
-    title: 'How I Went from 30 Points to 200+ in Classic Mode (And How You Can Too)',
-    heading: 'Classic Mode Strategy: How to Find More Words',
+    title: 'Classic Mode Strategy: How to Find More Words',
     subtitle: 'How to scan the grid, when to take short words, and where the long ones tend to hide.',
     category: 'Strategy',
     readTime: '8 min read',
@@ -148,8 +146,7 @@ Panicking at the end. With 30 seconds left it is easy to freeze or to start tapp
     backToGuides: 'Back to Guides',
   },
   he: {
-    title: 'איך עליתי מ-30 נקודות ל-200+ במצב קלאסי (ואיך גם אתם יכולים)',
-    heading: 'אסטרטגיה למצב קלאסי: איך למצוא יותר מילים',
+    title: 'אסטרטגיה למצב קלאסי: איך למצוא יותר מילים',
     subtitle: 'איך לסרוק את הלוח, מתי לקחת מילים קצרות, ואיפה הארוכות נוטות להסתתר.',
     category: 'אסטרטגיה',
     readTime: '8 דקות קריאה',
@@ -270,8 +267,7 @@ Panicking at the end. With 30 seconds left it is easy to freeze or to start tapp
     backToGuides: 'חזרה למדריכים',
   },
   sv: {
-    title: 'Hur Jag Gick Från 30 Poäng till 200+ i Klassiskt Läge (Och Hur Du Också Kan)',
-    heading: 'Strategi för klassiskt läge: så hittar du fler ord',
+    title: 'Strategi för klassiskt läge: så hittar du fler ord',
     subtitle: 'Så skannar du rutnätet, tar de korta orden i rätt läge och hittar var de långa brukar gömma sig.',
     category: 'Strategi',
     readTime: '8 min läsning',
@@ -380,8 +376,7 @@ Panik på slutet. Med 30 sekunder kvar är det lätt att frysa till eller börja
     backToGuides: 'Tillbaka till guider',
   },
   ja: {
-    title: '僕がクラシックモードで30点から200点超えになるまでにやったこと',
-    heading: 'クラシックモード攻略：もっと単語を見つける方法',
+    title: 'クラシックモード攻略：もっと単語を見つける方法',
     subtitle: 'グリッドの見渡し方、短い単語を取るタイミング、長い単語が隠れやすい場所をまとめました。',
     category: '攻略',
     readTime: '8分で読める',
@@ -490,8 +485,7 @@ Sにも注目しましょう。見つけた単語の最後の文字の隣にSが
     backToGuides: 'ガイドに戻る',
   },
   es: {
-    title: 'Cómo pasé de 30 puntos a 200+ en modo Clásico (y cómo tú también puedes)',
-    heading: 'Estrategia para el modo Clásico: cómo encontrar más palabras',
+    title: 'Estrategia para el modo Clásico: cómo encontrar más palabras',
     subtitle: 'Cómo recorrer la cuadrícula, cuándo tomar las palabras cortas y dónde suelen esconderse las largas.',
     category: 'Estrategia',
     readTime: '8 min de lectura',

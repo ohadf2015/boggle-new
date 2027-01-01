@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Freerice — Free Multiplayer Word Game for Classrooms (2026) | LexiClash',
-    description: 'LexiClash vs Freerice compared: live whole-class multiplayer word games with a teacher dashboard vs solo vocabulary quiz. Students play both free, no login. LexiClash adds real-time competition, custom word lists, and 6-language word formation.',
+    title: 'LexiClash vs Freerice — A Freerice Alternative for Classrooms, Free for Students (2026) | LexiClash',
+    description: 'LexiClash vs Freerice compared: live whole-class multiplayer word games with a teacher dashboard vs a vocabulary quiz that raises rice donations. Students play both free, no login. LexiClash adds real-time competition, custom word lists, and 6-language word formation.',
     keywords: 'lexiclash vs freerice, freerice alternative, free vocabulary game classroom, freerice for teachers, multiplayer vocabulary game, no login word game, free word game classroom, freerice vs lexiclash, vocabulary game like freerice',
     openGraph: {
-      title: 'LexiClash vs Freerice — Free, No-Login Word Games',
+      title: 'LexiClash vs Freerice — No-Login Word Games, Free for Students',
       description: 'Students play both free, no login. LexiClash adds live multiplayer, duels, custom lists, and word formation. Teachers: 7 days free, then $9 a month.',
       locale: 'en_US',
       type: 'website',
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Freerice — Free Word Games',
+      title: 'LexiClash vs Freerice — Word Games, Free for Students',
       description: 'Live multiplayer vocabulary games. No login. 6 languages. Free for students.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },

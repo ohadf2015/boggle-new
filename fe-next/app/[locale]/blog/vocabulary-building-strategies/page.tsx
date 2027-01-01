@@ -7,21 +7,21 @@ export const revalidate = 86400;
 const SLUG = 'vocabulary-building-strategies';
 
 const metaTitles: Record<string, string> = {
-  en: 'I Learned 500 New Words in 30 Days - Vocabulary Building Strategies',
-  he: 'למדתי 500 מילים חדשות ב-30 יום - אסטרטגיות בניית אוצר מילים',
-  sv: 'Jag larde mig 500 nya ord pa 30 dagar - Strategier for ordforrad',
-  ja: '30日で500の新単語を習得 - 語彙構築戦略',
-  es: 'Aprendi 500 palabras en 30 dias - Estrategias de vocabulario',
-  ru: 'Выучил 500 новых слов за 30 дней - Стратегии расширения словаря',
+  en: 'Vocabulary Building Strategies That Research Supports',
+  he: 'אסטרטגיות לבניית אוצר מילים שהמחקר תומך בהן',
+  sv: 'Strategier för ett större ordförråd: vad forskningen stöder',
+  ja: '語彙を増やす方法：研究が支持する学び方',
+  es: 'Estrategias para ampliar tu vocabulario, según la investigación',
+  ru: 'Как расширить словарный запас: что подтверждают исследования',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Learn how spaced repetition, active recall, and word games helped me learn 500 new words in 30 days. Research-backed vocabulary building strategies that work.',
-  he: 'גלו כיצד חזרה מרווחת, שליפה אקטיבית ומשחקי מילים עזרו לי ללמוד 500 מילים חדשות ב-30 יום. אסטרטגיות מבוססות מחקר.',
-  sv: 'Lar dig hur utspridd repetition, aktiv aterkallelse och ordspel hjalpte mig att lara mig 500 nya ord pa 30 dagar.',
-  ja: '間隔反復、能動的想起、ワードゲームで30日間に500の新単語を習得した方法。研究に裏付けされた語彙構築戦略。',
-  es: 'Descubre como la repeticion espaciada, el recuerdo activo y los juegos de palabras me ayudaron a aprender 500 palabras nuevas en 30 dias.',
-  ru: 'Как интервальное повторение, активное припоминание и словесные игры помогли мне выучить 500 новых слов за 30 дней. Проверенные стратегии расширения словаря.',
+  en: 'How to learn new words and keep them: spaced repetition, active recall, word parts and word games. What studies support and how to fit it into a day.',
+  he: 'איך לומדים מילים חדשות וזוכרים אותן: חזרה מרווחת, שליפה אקטיבית, שורשים ומשחקי מילים. מה המחקר תומך בו ואיך משלבים ביום.',
+  sv: 'Så lär du dig nya ord och minns dem: utspridd repetition, aktiv återkallelse, orddelar och ordspel. Vad studier stöder och hur du får in det i vardagen.',
+  ja: '新しい単語を覚えて忘れないために。間隔反復、能動的想起、語の成り立ち、ワードゲーム。研究が支持することと毎日の取り入れ方。',
+  es: 'Cómo aprender palabras nuevas y no olvidarlas: repetición espaciada, recuerdo activo, partes de palabras y juegos. Qué respaldan los estudios.',
+  ru: 'Как учить новые слова и не забывать их: интервальное повторение, активное припоминание, части слова и словесные игры.',
 };
 
 const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: VocabularyPageClient });

@@ -102,7 +102,7 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="pink"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       date="2025-12-01"
       readTime={content.readTime}

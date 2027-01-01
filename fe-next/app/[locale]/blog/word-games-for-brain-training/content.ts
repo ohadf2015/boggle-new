@@ -3,7 +3,6 @@
 
 export type LocaleContent = {
   title: string;
-  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,8 +19,7 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: "My Dad's Neurologist Told Him to Play Word Games. So I Did the Research.",
-    heading: 'Are Word Games Good Brain Training? What the Studies Found',
+    title: 'Are Word Games Good Brain Training? What the Studies Found',
     subtitle: 'What the big studies on brain training and word puzzles found, and where they stop. Spoiler: it\'s more nuanced than the clickbait claims.',
     category: 'Brain Health',
     readTime: '8 min read',
@@ -130,8 +128,7 @@ Play your word games. Challenge yourself. Just don't believe anyone who sells th
     practice: 'Practice Mode',
   },
   he: {
-    title: 'הנוירולוג של אבא שלי אמר לו לשחק משחקי מילים. אז עשיתי מחקר.',
-    heading: 'האם משחקי מילים הם אימון טוב למוח? מה המחקרים מצאו',
+    title: 'האם משחקי מילים הם אימון טוב למוח? מה המחקרים מצאו',
     subtitle: 'מה המחקרים הגדולים על אימון מוחי וחידות מילים מצאו, ואיפה הם נעצרים. ספוילר: זה יותר מורכב ממה שהכותרות מבטיחות.',
     category: 'בריאות המוח',
     readTime: '6 דק׳ קריאה',
@@ -253,8 +250,7 @@ ACTIVE הוא [ניסוי אקראי עם 2,832 מתנדבים](https://doi.org/
   },
 
   sv: {
-    title: 'Min pappas neurolog sa åt honom att spela ordspel. Så jag grävde i forskningen.',
-    heading: 'Är ordspel bra hjärnträning? Det här fann studierna',
+    title: 'Är ordspel bra hjärnträning? Det här fann studierna',
     subtitle: 'Vad de stora studierna om hjärnträning och ordpussel fann, och var de tar slut. Spoiler: det är mer nyanserat än klickbetesrubrikerna.',
     category: 'Hjärnhälsa',
     readTime: '8 min läsning',
@@ -380,8 +376,7 @@ Spela dina ordspel. Utmana dig själv. Lita bara inte på den som säljer dem so
   },
 
   ja: {
-    title: '父の神経内科医が「言葉のゲームをしなさい」と言った。だから調べてみた。',
-    heading: 'ワードゲームは脳トレになる？研究でわかったこと',
+    title: 'ワードゲームは脳トレになる？研究でわかったこと',
     subtitle: '脳トレとワードパズルの大規模研究で何がわかり、どこまでしかわかっていないのか。ネタバレ：見出しほど単純ではない。',
     category: '脳の健康',
     readTime: '12分で読める',
@@ -507,8 +502,7 @@ PLoS Medicineに載った[52件の試験をまとめた2014年のレビュー](h
   },
 
   ru: {
-    title: 'Невролог моего отца сказал ему играть в словесные игры. Поэтому я провел исследование.',
-    heading: 'Тренируют ли словесные игры мозг? Что нашли исследования',
+    title: 'Тренируют ли словесные игры мозг? Что нашли исследования',
     subtitle: 'Что нашли крупные исследования о тренировке мозга и словесных головоломках и где они останавливаются. Спойлер: всё сложнее, чем обещают сенсационные заголовки.',
     category: 'Здоровье мозга',
     readTime: '10 мин чтения',

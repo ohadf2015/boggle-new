@@ -8,19 +8,19 @@ const SLUG = 'classic-strategy';
 const DATE_PUBLISHED = '2026-03-10';
 
 const metaTitles: Record<string, string> = {
-  en: 'Classic Mode Strategy Guide - Find More Words, Score Higher | LexiClash',
-  he: 'מדריך אסטרטגיה למצב קלאסי - מצאו יותר מילים | לקסיקלאש',
-  sv: 'Strategiguide for Klassiskt Lage - Hitta Fler Ord | LexiClash',
-  ja: 'クラシックモード攻略ガイド - もっと単語を見つけよう | LexiClash',
-  es: 'Guia de Estrategia Modo Clasico - Encuentra Mas Palabras | LexiClash',
+  en: 'Classic Mode Strategy Guide: Find More Words | LexiClash',
+  he: 'מדריך אסטרטגיה למצב קלאסי: מצאו יותר מילים | לקסיקלאש',
+  sv: 'Strategiguide för klassiskt läge: hitta fler ord | LexiClash',
+  ja: 'クラシックモード攻略ガイド：もっと単語を見つけよう | LexiClash',
+  es: 'Guía del modo Clásico: encuentra más palabras | LexiClash',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Master LexiClash Classic mode with proven scanning patterns, time management tips, and scoring strategies. Learn the corner-edge-center technique used by top 10% players.',
-  he: 'שלטו במצב קלאסי של לקסיקלאש עם טכניקות סריקה מוכחות, ניהול זמן ואסטרטגיות ניקוד. למדו את טכניקת פינה-שוליים-מרכז.',
-  sv: 'Bemestra LexiClash Klassiskt lage med bevisade skanningsmonster, tidshanteringstips och poangstrategier.',
-  ja: 'LexiClashクラシックモードを実証済みのスキャンパターン、時間管理のヒント、スコアリング戦略でマスターしましょう。',
-  es: 'Domina el modo Clasico de LexiClash con patrones de escaneo probados, consejos de gestion del tiempo y estrategias de puntuacion.',
+  en: 'How to find more words in LexiClash Classic mode: a scanning order for the board, how to use your time, and how scoring rewards longer words.',
+  he: 'איך למצוא יותר מילים במצב הקלאסי של לקסיקלאש: סדר סריקה של הלוח, ניצול הזמן, ואיך הניקוד מתגמל מילים ארוכות.',
+  sv: 'Så hittar du fler ord i LexiClash klassiska läge: en ordning för att skanna brädet, hur du använder tiden och hur långa ord belönas.',
+  ja: 'LexiClashクラシックモードで単語をもっと見つける方法。盤面を見る順番、時間の使い方、長い単語とスコアの関係。',
+  es: 'Cómo encontrar más palabras en el modo Clásico de LexiClash: un orden para recorrer el tablero, cómo usar el tiempo y cómo puntúan las palabras largas.',
 };
 
 const page = strategyGuidePage({

@@ -8,19 +8,19 @@ const SLUG = 'word-hunt-strategy';
 const DATE_PUBLISHED = '2026-03-10';
 
 const metaTitles: Record<string, string> = {
-  en: 'How to Get Better at Word Hunt — Strategy Guide | LexiClash',
-  he: 'אסטרטגיית ציד מילים: מצאו את המילה הנסתרת בפחות ניסיונות | לקסיקלאש',
-  sv: 'Word Hunt Strategi: Hitta det Dolda Ordet pa Farre Forsok | LexiClash',
-  ja: 'ワードハント攻略：より少ない試行で隠された単語を見つける | LexiClash',
-  es: 'Estrategia Word Hunt: Encuentra la Palabra Oculta en Menos Intentos | LexiClash',
+  en: 'How to Get Better at Word Hunt: Strategy Guide | LexiClash',
+  he: 'איך להשתפר בציד מילים: מדריך אסטרטגיה | לקסיקלאש',
+  sv: 'Bli bättre på Word Hunt: strategiguide | LexiClash',
+  ja: 'ワードハント上達のコツ：攻略ガイド | LexiClash',
+  es: 'Cómo mejorar en Word Hunt: guía de estrategia | LexiClash',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Learn how to get better at Word Hunt fast: eliminate letters, read clues, and deduce the hidden word in fewer guesses. Free LexiClash guide.',
-  he: 'שלטו בציד מילים של לקסיקלאש עם אסטרטגיות אלימינציה, פירוש רמזים וטכניקות דדוקציה מתקדמות.',
-  sv: 'Bemestra LexiClash Word Hunt med elimineringsstrategier, ledtradstolkning och avancerade deduktionstekniker.',
-  ja: 'LexiClashワードハントを消去法、ヒントの解釈、高度な推論テクニックでマスター。',
-  es: 'Domina Word Hunt de LexiClash con estrategias de eliminacion, interpretacion de pistas y tecnicas avanzadas de deduccion.',
+  en: 'How to get better at Word Hunt: scan the letter grid, spot word families and keep finding long words, plus what is different in LexiClash Word Hunt.',
+  he: 'איך להשתפר בציד מילים: לסרוק את לוח האותיות, לזהות משפחות של מילים ולהמשיך למצוא מילים ארוכות, ומה שונה בלקסיקלאש.',
+  sv: 'Bli bättre på Word Hunt: läs av bokstavsrutnätet, hitta ordfamiljer och fortsätt hitta långa ord. Och vad som är annorlunda i LexiClash.',
+  ja: 'ワードハントが上達するコツ。文字盤の見方、単語の仲間の見つけ方、長い単語を探し続ける方法と、LexiClashならではの違い。',
+  es: 'Cómo mejorar en Word Hunt: recorrer la cuadrícula, detectar familias de palabras y encontrar palabras largas, y qué cambia en LexiClash.',
 };
 
 const page = strategyGuidePage({

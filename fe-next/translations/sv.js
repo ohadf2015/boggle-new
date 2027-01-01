@@ -1455,7 +1455,7 @@ const sv = {
   "eg6Land": {
     "vsGimkit": {
       "title": "LexiClash vs Gimkit Basic — Pro-exklusiva lägen begränsade till 5 spelare (2026) | LexiClash",
-      "description": "LexiClash vs Gimkit Basic: Pro-exklusiva lägen är begränsade till 5 spelare i Gimkits gratisplan. LexiClash kör gratis ordförrådsspel för hela klassen, upp till 50 elever.",
+      "description": "LexiClash vs Gimkit Basic: Pro-exklusiva lägen är begränsade till 5 spelare i Gimkits gratisplan. I LexiClash spelar hela klassen, upp till 50 elever, i alla lägen: 7 dagar gratis, sedan $9/månad.",
       "eyebrow": "Jämförelse · utbildning",
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic erbjuder huvudlägen med obegränsat antal spelare, men",
@@ -5303,9 +5303,9 @@ const sv = {
       "ogDescription": "Spela ordspel från din telefon i realtid!"
     },
     "educationHub": {
-      "title": "Gratis ordförrådsspel för klassrummet — utan elevkonton",
+      "title": "Ordförrådsspel för klassrummet — gratis för elever, utan konton",
       "description": "Ord- och ordförrådsspel för klassen. Gratis för elever, inga konton, inga annonser i klasspelen. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.",
-      "ogTitle": "Gratis ordförrådsspel för klassrummet",
+      "ogTitle": "Ordförrådsspel för klassrummet, gratis för elever",
       "ogDescription": "Inga elevkonton, inga annonser — egna ordlistor och ordspel för hela klassen på 6 språk."
     },
     "educationDuels": {

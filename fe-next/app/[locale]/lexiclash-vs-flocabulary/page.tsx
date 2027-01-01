@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Flocabulary — Free Vocabulary-Game Alternative (2026) | LexiClash',
+    title: 'LexiClash vs Flocabulary — A Vocabulary-Game Flocabulary Alternative (2026) | LexiClash',
     description: 'LexiClash vs Flocabulary compared: active word-formation gameplay vs hip-hop vocabulary videos. No student signup, live multiplayer, 6 languages. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs flocabulary, flocabulary alternative, free flocabulary alternative, flocabulary alternative free, flocabulary vs lexiclash, alternatives to flocabulary, vocabulary game alternative, classroom vocabulary game, free vocabulary practice',
     openGraph: {
-      title: 'LexiClash vs Flocabulary — The Free Vocabulary Alternative',
-      description: 'Active word games beat watching vocabulary videos for recall. 6 languages. Teachers get 7 days free, then $9/mo.',
+      title: 'LexiClash vs Flocabulary — A Flocabulary Alternative, Free for Students',
+      description: 'Active word games next to vocabulary videos. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Flocabulary — Free Alternative',
+      title: 'LexiClash vs Flocabulary — Flocabulary Alternative, Free for Students',
       description: 'Play vocabulary, don’t just watch it. No signup. 6 languages. 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },

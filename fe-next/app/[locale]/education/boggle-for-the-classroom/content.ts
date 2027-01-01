@@ -22,9 +22,9 @@ const EN: EducationLandingContent = {
   accent: 'cyan',
   schemaName: 'Boggle-style word game for the classroom',
   meta: {
-    title: 'Boggle Online for the Classroom — Free, No Student Login | LexiClash',
+    title: 'Boggle Online for the Classroom — Free for Students, No Student Login | LexiClash',
     description:
-      'Play Boggle online with your whole class, free. Project the board, students join with a 6-character code — no accounts, no downloads. Up to 50 students per class play at once.',
+      'Play Boggle online with your whole class, free for students. Project the board, students join with a 6-character code — no accounts, no downloads. Up to 50 students per class play at once.',
     keywords: [
       'boggle online for classroom',
       'boggle online for classroom free',
@@ -198,9 +198,9 @@ const HE: EducationLandingContent = {
   accent: 'cyan',
   schemaName: 'משחק מילים בסגנון בוגל לכיתה',
   meta: {
-    title: 'בוגל אונליין לכיתה — חינם, בלי הרשמה לתלמידים | LexiClash',
+    title: 'בוגל אונליין לכיתה — חינם לתלמידים, בלי הרשמה לתלמידים | LexiClash',
     description:
-      'שחקו בוגל אונליין עם כל הכיתה, חינם. מקרינים את הלוח, התלמידים מצטרפים עם קוד בן 6 תווים — בלי חשבונות, בלי הורדות. עד 50 תלמידים בכיתה משחקים בו-זמנית.',
+      'שחקו בוגל אונליין עם כל הכיתה, חינם לתלמידים. מקרינים את הלוח, התלמידים מצטרפים עם קוד בן 6 תווים — בלי חשבונות, בלי הורדות. עד 50 תלמידים בכיתה משחקים בו-זמנית.',
     keywords: [
       'בוגל לכיתה',
       'בוגל אונליין חינם',
@@ -373,9 +373,9 @@ const ES: EducationLandingContent = {
   accent: 'cyan',
   schemaName: 'Juego de palabras estilo Boggle para el aula',
   meta: {
-    title: 'Boggle online para el aula — Gratis, sin registro de alumnos | LexiClash',
+    title: 'Boggle online para el aula — Gratis para alumnos, sin registro de alumnos | LexiClash',
     description:
-      'Juega Boggle online con toda tu clase, gratis. Proyecta el tablero, los alumnos se unen con un código de 6 caracteres — sin cuentas ni descargas. Hasta 50 alumnos por clase juegan a la vez.',
+      'Juega Boggle online con toda tu clase, gratis para los alumnos. Proyecta el tablero, los alumnos se unen con un código de 6 caracteres — sin cuentas ni descargas. Hasta 50 alumnos por clase juegan a la vez.',
     keywords: [
       'boggle online para el aula',
       'boggle para clase gratis',
@@ -547,9 +547,9 @@ const SV: EducationLandingContent = {
   accent: 'cyan',
   schemaName: 'Boggle-liknande ordspel för klassrummet',
   meta: {
-    title: 'Boggle online för klassrummet — Gratis, ingen elevinloggning | LexiClash',
+    title: 'Boggle online för klassrummet — Gratis för elever, ingen elevinloggning | LexiClash',
     description:
-      'Spela Boggle online med hela klassen, gratis. Projektera tavlan, eleverna ansluter med en 6-teckenskod — inga konton, inga nedladdningar. Upp till 50 elever per klass spelar samtidigt.',
+      'Spela Boggle online med hela klassen, gratis för eleverna. Projektera tavlan, eleverna ansluter med en 6-teckenskod — inga konton, inga nedladdningar. Upp till 50 elever per klass spelar samtidigt.',
     keywords: [
       'boggle online för klassrummet',
       'boggle för klassen gratis',
@@ -721,9 +721,9 @@ const JA: EducationLandingContent = {
   accent: 'cyan',
   schemaName: '教室で遊べるBoggle風単語ゲーム',
   meta: {
-    title: '教室で遊べるオンラインBoggle — 無料・生徒のログイン不要 | LexiClash',
+    title: '教室で遊べるオンラインBoggle — 生徒は無料・生徒のログイン不要 | LexiClash',
     description:
-      'クラス全員でオンラインBoggleを無料プレイ。ボードを投影し、生徒は6文字のコードで参加 — アカウントもダウンロードも不要。1クラス50人まで同時に遊べます。',
+      'クラス全員でオンラインBoggleをプレイ。生徒は無料。ボードを投影し、生徒は6文字のコードで参加 — アカウントもダウンロードも不要。1クラス50人まで同時に遊べます。',
     keywords: [
       '教室 Boggle オンライン',
       'クラスで遊ぶ Boggle 無料',
@@ -895,9 +895,9 @@ const RU: EducationLandingContent = {
   accent: 'cyan',
   schemaName: 'Игра в слова в стиле Боггла для класса',
   meta: {
-    title: 'Боггл онлайн для класса — бесплатно, без регистрации учеников | LexiClash',
+    title: 'Боггл онлайн для класса — бесплатно для учеников, без регистрации учеников | LexiClash',
     description:
-      'Играйте в Боггл онлайн всем классом бесплатно. Проецируйте поле, ученики заходят по коду из 6 символов — без аккаунтов и скачиваний. До 50 учеников в классе играют одновременно.',
+      'Играйте в Боггл онлайн всем классом, бесплатно для учеников. Проецируйте поле, ученики заходят по коду из 6 символов — без аккаунтов и скачиваний. До 50 учеников в классе играют одновременно.',
     keywords: [
       'боггл онлайн для класса',
       'боггл для класса бесплатно',

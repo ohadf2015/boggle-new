@@ -7,21 +7,21 @@ export const revalidate = 86400;
 const SLUG = 'word-games-and-mental-health';
 
 const metaTitles: Record<string, string> = {
-  en: 'Benefits of Playing Word Games for Mental Health & Anxiety Relief',
-  he: 'יתרונות של משחקי מילים לבריאות הנפש - הפחתת חרדה ולחץ',
-  sv: 'Fördelar med Ordspel för Mental Hälsa & Ångestlindring',
-  ja: 'ワードゲームのメンタルヘルスへの効果 - 不安解消とストレス軽減',
-  es: 'Beneficios de Jugar Juegos de Palabras para la Salud Mental',
-  ru: 'Словесные игры и психическое здоровье - снижение тревоги и стресса',
+  en: 'Word Games and Mental Health: What the Research Says',
+  he: 'משחקי מילים ובריאות הנפש: מה המחקר אומר',
+  sv: 'Ordspel och psykisk hälsa: vad forskningen säger',
+  ja: 'ワードゲームとメンタルヘルス：研究からわかること',
+  es: 'Juegos de palabras y salud mental: qué dice la investigación',
+  ru: 'Словесные игры и психическое здоровье: что говорят исследования',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Discover how word games can help manage anxiety through flow states, cognitive displacement, and daily rituals. Personal story backed by psychology research.',
-  he: 'גלו כיצד משחקי מילים יכולים לעזור בניהול חרדה דרך מצבי זרימה, עקירה קוגניטיבית וטקסים יומיים. סיפור אישי מגובה במחקר פסיכולוגי.',
-  sv: 'Upptäck hur ordspel kan hjälpa hantera ångest genom flow-tillstånd, kognitiv undanträngning och dagliga ritualer. Personlig berättelse stödd av psykologisk forskning.',
-  ja: 'フロー状態、認知的置換、日課の儀式を通じて、ワードゲームが不安管理にどう役立つかを発見。心理学研究に裏付けられた個人的な物語。',
-  es: 'Descubre cómo los juegos de palabras pueden ayudar a manejar la ansiedad a través de estados de flujo, desplazamiento cognitivo y rituales diarios.',
-  ru: 'Узнайте, как словесные игры помогают управлять тревогой через flow-состояния, когнитивное вытеснение и ежедневные ритуалы. История, подкреплённая психологическими исследованиями.',
+  en: 'Can a word game help you unwind? What studies say about flow, racing thoughts and breaks, where the evidence stops, and when to talk to a professional.',
+  he: 'האם משחק מילים יכול לעזור להירגע? מה המחקרים אומרים על זרימה, מחשבות טורדניות והפסקות, ומתי כדאי לפנות לאיש מקצוע.',
+  sv: 'Kan ett ordspel hjälpa dig att varva ner? Vad studier säger om flow, grubblande och pauser, och när det är bättre att söka hjälp.',
+  ja: 'ワードゲームは気分転換になるのか。フロー、ぐるぐる回る考え、休憩についての研究と、専門家に相談すべき場合を紹介します。',
+  es: '¿Puede un juego de palabras ayudarte a desconectar? Qué dicen los estudios sobre el flujo, los pensamientos en bucle y los descansos, y cuándo pedir ayuda.',
+  ru: 'Помогает ли игра в слова отдохнуть? Что исследования говорят о потоке, навязчивых мыслях и перерывах и когда лучше обратиться к специалисту.',
 };
 
 const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: MentalHealthPageClient });

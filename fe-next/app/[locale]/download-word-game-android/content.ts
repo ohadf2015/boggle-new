@@ -145,7 +145,7 @@ const en: DownloadLandingCopy = {
   related: [
     { title: 'Multiplayer', sub: `Real-time word battles, 2-${MAX_PLAYERS_PER_ROOM} players`, hrefSuffix: '/multiplayer' },
     { title: 'Daily Challenge', sub: 'A fresh word puzzle every day', hrefSuffix: '/daily' },
-    { title: 'Brain Training', sub: '5 quick cognitive drills', hrefSuffix: '/brain' },
+    { title: 'Brain Training', sub: '4 quick word drills', hrefSuffix: '/brain' },
     { title: 'How to Play', sub: 'Learn the rules in a minute', hrefSuffix: '/how-to-play' },
   ],
 
@@ -227,7 +227,7 @@ const he: DownloadLandingCopy = {
   related: [
     { title: 'רב-משתתפים', sub: `קרבות מילים בזמן אמת, 2-${MAX_PLAYERS_PER_ROOM} שחקנים`, hrefSuffix: '/multiplayer' },
     { title: 'אתגר יומי', sub: 'פאזל מילים חדש בכל יום', hrefSuffix: '/daily' },
-    { title: 'אימון מוח', sub: '5 תרגולים קוגניטיביים קצרים', hrefSuffix: '/brain' },
+    { title: 'אימון מוח', sub: '4 תרגולי מילים קצרים', hrefSuffix: '/brain' },
     { title: 'איך משחקים', sub: 'לומדים את הכללים בדקה', hrefSuffix: '/how-to-play' },
   ],
 
@@ -309,7 +309,7 @@ const sv: DownloadLandingCopy = {
   related: [
     { title: 'Flerspelarläge', sub: `Ordstrider i realtid, 2-${MAX_PLAYERS_PER_ROOM} spelare`, hrefSuffix: '/multiplayer' },
     { title: 'Daglig utmaning', sub: 'Ett nytt ordpussel varje dag', hrefSuffix: '/daily' },
-    { title: 'Hjärnträning', sub: '5 snabba kognitiva övningar', hrefSuffix: '/brain' },
+    { title: 'Hjärnträning', sub: '4 snabba ordövningar', hrefSuffix: '/brain' },
     { title: 'Så spelar du', sub: 'Lär dig reglerna på en minut', hrefSuffix: '/how-to-play' },
   ],
 
@@ -391,7 +391,7 @@ const ja: DownloadLandingCopy = {
   related: [
     { title: 'マルチプレイ', sub: `リアルタイムの単語バトル、2〜${MAX_PLAYERS_PER_ROOM}人`, hrefSuffix: '/multiplayer' },
     { title: 'デイリーチャレンジ', sub: '毎日新しい単語パズル', hrefSuffix: '/daily' },
-    { title: '脳トレ', sub: '短時間の認知ドリル5種', hrefSuffix: '/brain' },
+    { title: '脳トレ', sub: '短時間の単語ドリル4種', hrefSuffix: '/brain' },
     { title: '遊び方', sub: '1分でルールを学ぶ', hrefSuffix: '/how-to-play' },
   ],
 
@@ -473,7 +473,7 @@ const es: DownloadLandingCopy = {
   related: [
     { title: 'Multijugador', sub: `Batallas de palabras en tiempo real, 2-${MAX_PLAYERS_PER_ROOM} jugadores`, hrefSuffix: '/multiplayer' },
     { title: 'Reto diario', sub: 'Un nuevo puzzle de palabras cada día', hrefSuffix: '/daily' },
-    { title: 'Entrenamiento mental', sub: '5 ejercicios cognitivos rápidos', hrefSuffix: '/brain' },
+    { title: 'Entrenamiento mental', sub: '4 ejercicios rápidos de palabras', hrefSuffix: '/brain' },
     { title: 'Cómo se juega', sub: 'Aprende las reglas en un minuto', hrefSuffix: '/how-to-play' },
   ],
 
@@ -555,7 +555,7 @@ const ru: DownloadLandingCopy = {
   related: [
     { title: 'Многопользовательский', sub: `Словесные батальи в реальном времени, 2-${MAX_PLAYERS_PER_ROOM} игроков`, hrefSuffix: '/multiplayer' },
     { title: 'Ежедневный вызов', sub: 'Новая головоломка со словами каждый день', hrefSuffix: '/daily' },
-    { title: 'Тренинг мозга', sub: '5 быстрых когнитивных упражнений', hrefSuffix: '/brain' },
+    { title: 'Тренинг мозга', sub: '4 быстрых словесных упражнения', hrefSuffix: '/brain' },
     { title: 'Как играть', sub: 'Выучите правила за минуту', hrefSuffix: '/how-to-play' },
   ],
 

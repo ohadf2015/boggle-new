@@ -48,7 +48,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   en: {
     metaTitle: 'Best Classroom Vocabulary Game: LexiClash vs Kahoot, Gimkit & Vocabulary.com (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com for classrooms, compared honestly. See the free-tier caps (Kahoot 10-40 players, Gimkit gates Pro modes, Vocabulary.com $199/classroom) and what LexiClash costs: 7 days free, then $9/mo. No student logins, 6 languages, 1v1 duels.',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com for classrooms, compared honestly. See the free-tier limits (Kahoot 10-40 players, Gimkit Pro modes 5 players, Vocabulary.com $199 a year for 25 students) and what LexiClash costs: 7 days free, then $9/mo. No student logins, 6 languages, 1v1 duels.',
     ogTitle: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — for Classrooms',
     ogDescription: 'The honest price comparison. No per-student fee, 6 languages, no student logins. 7 days free, then $9/mo.',
     twitterTitle: 'Best Classroom Vocabulary Game (2026)',
@@ -139,7 +139,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   sv: {
     metaTitle: 'Bästa ordspelet för klassrummet: LexiClash vs Kahoot, Gimkit & Vocabulary.com (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com för klassrum, jämfört ärligt. Se begränsningarna för gratisversioner (Kahoot 40 spelare, Gimkit 5 elever, Vocabulary.com $199/klassrum) och vad LexiClash kostar: 7 dagar gratis, sedan $9/mån. Ingen elevinloggning, 6 språk, 1v1-dueller.',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com för klassrum, jämfört ärligt. Se gränserna i gratisversionerna (Kahoot 10–40 spelare, Gimkits Pro-lägen 5 spelare, Vocabulary.com $199 per år för 25 elever) och vad LexiClash kostar: 7 dagar gratis, sedan $9/mån. Ingen elevinloggning, 6 språk, 1v1-dueller.',
     ogTitle: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — för klassrum',
     ogDescription: 'Den ärliga prisjämförelsen. Ingen avgift per elev, 6 språk, ingen elevinloggning. 7 dagar gratis, sedan $9/mån.',
     twitterTitle: 'Bästa ordspelet för klassrummet (2026)',
@@ -230,7 +230,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   ja: {
     metaTitle: 'クラス向けの最高の単語ゲーム：LexiClash vs Kahoot、Gimkit、Vocabulary.com（2026）| LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com を正直に比較。無料版の制限を確認（Kahoot 40プレイヤー、Gimkit 5名の学生、Vocabulary.com $199/教室）し、LexiClash の料金（7日間無料、その後は月$9）も比べられます。生徒ログインなし、6言語、1v1デュエル。',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com を正直に比較。無料版の制限（Kahoot 10〜40人、Gimkit の Pro モードは5人、Vocabulary.com は25人で年$199）と、LexiClash の料金（7日間無料、その後は月$9）を確認できます。生徒ログインなし、6言語、1v1デュエル。',
     ogTitle: 'LexiClash vs Kahoot、Gimkit、Vocabulary.com — クラス向け',
     ogDescription: '正直な料金比較。学生ごとの手数料なし、6言語、生徒ログインなし。7日間無料、その後は月$9。',
     twitterTitle: 'クラス向けの最高の単語ゲーム（2026）',
@@ -321,7 +321,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   es: {
     metaTitle: 'Mejor juego de vocabulario para el aula: LexiClash vs Kahoot, Gimkit y Vocabulary.com (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com para aulas, comparación honesta. Consulta los límites de versión gratuita (Kahoot 40 jugadores, Gimkit 5 estudiantes, Vocabulary.com $199/aula) y cuánto cuesta LexiClash: 7 días gratis, después $9/mes. Sin inicio de sesión de estudiantes, 6 idiomas, duelos 1v1.',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com para aulas, comparación honesta. Consulta los límites de las versiones gratuitas (Kahoot 10-40 jugadores, modos Pro de Gimkit 5 jugadores, Vocabulary.com $199 al año por 25 estudiantes) y cuánto cuesta LexiClash: 7 días gratis, después $9/mes. Sin inicio de sesión de estudiantes, 6 idiomas, duelos 1v1.',
     ogTitle: 'LexiClash vs Kahoot, Gimkit y Vocabulary.com — para aulas',
     ogDescription: 'La comparación honesta de precios. Sin cuotas por estudiante, 6 idiomas, sin inicio de sesión de estudiantes. 7 días gratis, después $9/mes.',
     twitterTitle: 'Mejor juego de vocabulario para el aula (2026)',
@@ -412,7 +412,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   he: {
     metaTitle: 'משחק אוצר המילים הטוב ביותר לכיתה: LexiClash vs Kahoot, Gimkit & Vocabulary.com (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com לכיתות, השוואה כנה. ראו את המגבלות בגרסה החינם (Kahoot 40 משחקים, Gimkit 5 תלמידים, Vocabulary.com $199 לכיתה) וכמה עולה LexiClash: 7 ימים חינם, ואז $9 לחודש. ללא חשבונות תלמידים, 6 שפות, דו קרבות 1v1.',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com לכיתות, השוואה כנה. ראו את המגבלות בגרסאות החינמיות (Kahoot 10–40 שחקנים, מצבי Pro של Gimkit עד 5 שחקנים, Vocabulary.com $199 לשנה ל-25 תלמידים) וכמה עולה LexiClash: 7 ימים חינם, ואז $9 לחודש. ללא חשבונות תלמידים, 6 שפות, דו קרבות 1v1.',
     ogTitle: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — לכיתות',
     ogDescription: 'השוואת מחירים כנה. ללא עלות לכל תלמיד, 6 שפות, ללא חשבונות תלמידים. 7 ימים חינם, ואז $9 לחודש.',
     twitterTitle: 'משחק אוצר המילים הטוב ביותר לכיתה (2026)',
@@ -503,7 +503,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
   ru: {
     metaTitle: 'Лучшая игра для обучения лексике в классе: LexiClash vs Kahoot, Gimkit и Vocabulary.com (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com для классов, честное сравнение. Смотрите ограничения бесплатных версий (Kahoot 40 игроков, Gimkit 5 учеников, Vocabulary.com $199/класс) и сколько стоит LexiClash: 7 дней бесплатно, затем $9/мес. Без входа учеников, 6 языков, 1v1 дуэли.',
+      'LexiClash vs Kahoot vs Gimkit vs Vocabulary.com для классов, честное сравнение. Смотрите лимиты бесплатных версий (Kahoot 10–40 игроков, режимы Pro в Gimkit 5 игроков, Vocabulary.com $199 в год за 25 учеников) и сколько стоит LexiClash: 7 дней бесплатно, затем $9/мес. Без входа учеников, 6 языков, 1v1 дуэли.',
     ogTitle: 'LexiClash vs Kahoot, Gimkit & Vocabulary.com — для классов',
     ogDescription: 'Честное сравнение цен. Без платы за каждого ученика, 6 языков, без входа учеников. 7 дней бесплатно, затем $9/мес.',
     twitterTitle: 'Лучшая игра для обучения лексике в классе (2026)',

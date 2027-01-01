@@ -7,21 +7,21 @@ export const revalidate = 86400;
 const SLUG = 'multiplayer-word-games-social';
 
 const metaTitles: Record<string, string> = {
-  en: 'Online Multiplayer Word Games Free - Why Playing With Friends Is Better',
-  he: 'משחקי מילים מרובה משתתפים אונליין חינם - למה עם חברים זה טוב יותר',
-  sv: 'Multiplayer Ordspel Online Gratis - Varfor Spela Med Vanner Ar Battre',
-  ja: 'オンラインマルチプレイヤーワードゲーム無料 - 友達と遊ぶと別次元',
-  es: 'Juegos de Palabras Multijugador Online Gratis - Jugar Con Amigos Es Mejor',
-  ru: 'Онлайн словесные игры мультиплеер бесплатно - почему с друзьями лучше',
+  en: 'Online Multiplayer Word Games: Free Ways to Play With Friends',
+  he: 'משחקי מילים מרובי משתתפים אונליין חינם: לשחק עם חברים',
+  sv: 'Ordspel online gratis med vänner',
+  ja: '友達と遊べる無料オンラインワードゲーム',
+  es: 'Juegos de palabras multijugador online gratis con amigos',
+  ru: 'Словесные игры онлайн с друзьями бесплатно',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Looking for online multiplayer word games free to play with friends? Discover why multiplayer word games like Boggle and Words With Friends boost your brain more than solo play. No download needed — play web-based multiplayer word games instantly.',
-  he: 'מחפשים משחקי מילים מרובה משתתפים אונליין חינם? גלו למה משחקי מילים עם חברים מגבירים את המוח יותר ממשחק יחיד. ללא הורדה.',
-  sv: 'Letar du efter multiplayer ordspel online gratis? Upptack varfor ordspel med vanner starker hjarnan mer an solospel. Ingen nedladdning kravs.',
-  ja: 'オンラインマルチプレイヤーワードゲームを無料で探していますか？友達とのワードゲームがソロプレイよりも脳を活性化する理由を発見。ダウンロード不要。',
-  es: '¿Buscas juegos de palabras multijugador online gratis? Descubre por que jugar con amigos potencia tu cerebro mas que jugar solo. Sin descargas.',
-  ru: 'Ищешь бесплатные онлайн словесные игры с друзьями? Узнай, почему игры с противниками улучшают мозг лучше, чем одиночная игра. Без загрузки — играй сразу в браузере.',
+  en: 'Free online word games to play with friends: what changes when everyone shares a board, how to host a round, and how to keep it fun for mixed levels.',
+  he: 'משחקי מילים אונליין חינם עם חברים: מה משתנה כשכולם על אותו לוח, איך מארחים סיבוב, ואיך שומרים על כיף כשהרמות שונות.',
+  sv: 'Gratis ordspel online med vänner: vad som ändras när alla delar bräde, hur du startar en runda och hur det blir kul för olika nivåer.',
+  ja: '友達と無料で遊べるオンラインワードゲーム。同じ盤面を囲むと何が変わるのか、部屋の作り方、レベル差があっても楽しむコツ。',
+  es: 'Juegos de palabras online gratis con amigos: qué cambia al compartir tablero, cómo organizar una ronda y cómo divertirse con niveles distintos.',
+  ru: 'Бесплатные словесные игры онлайн с друзьями: что меняется на общей доске, как собрать раунд и как играть людям разного уровня.',
 };
 
 const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: MultiplayerSocialPageClient });

@@ -19,7 +19,7 @@ export default function BrainTrainingPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="cyan"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       date="2025-12-20"
       readTime={content.readTime}

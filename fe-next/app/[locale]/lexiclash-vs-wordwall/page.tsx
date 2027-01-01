@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Wordwall — Free Wordwall Alternative for Word Games (2026) | LexiClash',
+    title: 'LexiClash vs Wordwall — A Wordwall Alternative for Word Games (2026) | LexiClash',
     description: 'LexiClash vs Wordwall compared: dedicated word-formation gameplay vs templated activities. No student signup, 6 native dictionaries. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs wordwall, wordwall alternative, free wordwall alternative, wordwall vs lexiclash, alternatives to wordwall, free wordwall replacement, wordwall for free, classroom word game wordwall, vocabulary tool wordwall, wordwall classroom multiplayer',
     openGraph: {
-      title: 'LexiClash vs Wordwall — The Free Alternative',
-      description: 'Dedicated word games beat templated activities. 6 languages. Teachers get 7 days free, then $9/mo.',
+      title: 'LexiClash vs Wordwall — A Wordwall Alternative, Free for Students',
+      description: 'A live word game next to activity templates. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Wordwall — Free Alternative',
-      description: 'Word games for the classroom. No subscription. 6 languages.',
+      title: 'LexiClash vs Wordwall — Wordwall Alternative, Free for Students',
+      description: 'Word games for the classroom. 7 days free, then $9/mo. 6 languages.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

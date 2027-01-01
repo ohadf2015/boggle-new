@@ -52,7 +52,7 @@ export default function VocabularyPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="lime"
-      title={content.heading ?? content.title}
+      title={content.title}
       subtitle={content.subtitle}
       date="2026-03-05"
       readTime={content.readTime}

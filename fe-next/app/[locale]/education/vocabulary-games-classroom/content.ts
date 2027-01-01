@@ -102,10 +102,10 @@ export type EducationLocale = (typeof EDUCATION_LOCALES)[number];
 
 const CONTENT: Record<EducationLocale, LocaleContent> = {
   en: {
-    metaTitle: 'Vocabulary Games Online Free for Classrooms | LexiClash',
+    metaTitle: 'Vocabulary Games Online Free for Students — Classroom Multiplayer | LexiClash',
     metaDescription:
       'Vocabulary games online free for students. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.',
-    ogTitle: 'Vocabulary Games Online Free',
+    ogTitle: 'Vocabulary Games Online Free for Students',
     ogDescription:
       'Vocabulary games online free for students, built for classrooms. Live multiplayer on your word lists, or a 1v1 duel. No student account.',
     twitterDescription:
@@ -274,14 +274,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   },
 
   he: {
-    metaTitle: 'משחקי אוצר מילים חינמיים בכיתה — ריבוי משתתפים חי, 6 שפות | LexiClash',
+    metaTitle: 'משחקי אוצר מילים לכיתה, חינם לתלמידים — ריבוי משתתפים חי, 6 שפות | LexiClash',
     metaDescription:
-      'משחקי אוצר מילים חינמיים לכיתה. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. למורים: 7 ימים חינם, ואז $9 לחודש.',
-    ogTitle: 'משחקי אוצר מילים חינמיים לכיתה',
+      'משחקי אוצר מילים לכיתה, חינם לתלמידים. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. למורים: 7 ימים חינם, ואז $9 לחודש.',
+    ogTitle: 'משחקי אוצר מילים לכיתה, חינם לתלמידים',
     ogDescription:
-      'משחקי ריבוי משתתפים חיים למורים. אתגרים לכיתה שלמה, דו־קרבות 1v1, רשימות מילים משלכם, 6 שפות. חשבונות תלמידים תמיד חינמיים.',
+      'משחקי ריבוי משתתפים חיים למורים. אתגרים לכיתה שלמה, דו־קרבות 1v1, רשימות מילים משלכם, 6 שפות. חינם לתלמידים, בלי חשבון.',
     twitterDescription:
-      'משחק אוצר המילים שמורים באמת משתמשים בו. ריבוי משתתפים חי, דו־קרבות, הרשימות שלכם, 6 שפות — חשבונות תלמידים חינמיים תמיד.',
+      'משחק אוצר מילים לכיתה. ריבוי משתתפים חי, דו־קרבות, הרשימות שלכם, 6 שפות. חינם לתלמידים, בלי חשבון.',
     heroTag: `★ למורים ★ ${P.days} ימים חינם ★`,
     heroH1: {
       line1: 'חינם',
@@ -446,14 +446,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   },
 
   es: {
-    metaTitle: 'Juegos de vocabulario gratis para el aula — Multijugador en vivo, 6 idiomas | LexiClash',
+    metaTitle: 'Juegos de vocabulario para el aula, gratis para alumnos — Multijugador en vivo, 6 idiomas | LexiClash',
     metaDescription:
-      'Juegos de vocabulario gratis para la clase. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Docentes: 7 días gratis, después $9/mes.',
-    ogTitle: 'Juegos de vocabulario gratis para el aula',
+      'Juegos de vocabulario para la clase, gratis para los alumnos. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Docentes: 7 días gratis, después $9/mes.',
+    ogTitle: 'Juegos de vocabulario para el aula, gratis para alumnos',
     ogDescription:
-      'Juegos de vocabulario en vivo para maestros. Desafíos para toda la clase, duelos 1v1, tus listas, 6 idiomas. Cuentas de estudiantes gratis para empezar.',
+      'Juegos de vocabulario en vivo para maestros. Desafíos para toda la clase, duelos 1v1, tus listas, 6 idiomas. Gratis para los alumnos, sin cuenta.',
     twitterDescription:
-      'El juego de vocabulario que los maestros usan. Multijugador en vivo, duelos, tus listas, 6 idiomas — cuentas de estudiantes gratis para empezar.',
+      'Un juego de vocabulario para el aula. Multijugador en vivo, duelos, tus listas, 6 idiomas. Gratis para los alumnos, sin cuenta.',
     heroTag: `★ Para Maestros ★ ${P.days} Días Gratis ★`,
     heroH1: {
       line1: 'Juegos de',
@@ -618,14 +618,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   },
 
   sv: {
-    metaTitle: 'Gratis ordförråd spel för klassrummet — Live multiplayer, 6 språk | LexiClash',
+    metaTitle: 'Ordförrådsspel för klassrummet, gratis för elever — Live multiplayer, 6 språk | LexiClash',
     metaDescription:
-      'Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.',
-    ogTitle: 'Gratis ordförråd spel för klassrummet',
+      'Ordförrådsspel för klassrummet, gratis för eleverna. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.',
+    ogTitle: 'Ordförrådsspel för klassrummet, gratis för elever',
     ogDescription:
-      'Live multiplayer ordförråd spel för lärare. Helklassutmaningar, 1v1 dueller, dina ordlistor, 6 språk. Studentkonton alltid gratis.',
+      'Ordförrådsspel med live multiplayer för lärare. Helklassutmaningar, 1v1 dueller, dina ordlistor, 6 språk. Gratis för eleverna, utan konto.',
     twitterDescription:
-      'Ordförråds spelet som lärare faktiskt använder. Live multiplayer, dueller, dina ordlistor, 6 språk — studentkonton alltid gratis.',
+      'Ett ordförrådsspel för klassrummet. Live multiplayer, dueller, dina ordlistor, 6 språk. Gratis för eleverna, utan konto.',
     heroTag: `★ För Lärare ★ ${P.days} Dagar Gratis ★`,
     heroH1: {
       line1: 'Ordspel och',
@@ -790,14 +790,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   },
 
   ja: {
-    metaTitle: '無料の教室向け語彙ゲーム — ライブマルチプレイヤー、6言語 | LexiClash',
+    metaTitle: '教室向け語彙ゲーム（生徒は無料） — ライブマルチプレイヤー、6言語 | LexiClash',
     metaDescription:
-      '無料で使える教室向けの語彙ゲーム。ライブマルチプレイヤー、1v1デュエル、自分の単語リスト。英語、スペイン語、ヘブライ語、スウェーデン語、日本語、ロシア語の6言語に対応。どのブラウザでも動作。先生は7日間無料、その後は月$9。',
-    ogTitle: '無料の教室向け語彙ゲーム',
+      '教室向けの語彙ゲーム。生徒は無料。ライブマルチプレイヤー、1v1デュエル、自分の単語リスト。英語、スペイン語、ヘブライ語、スウェーデン語、日本語、ロシア語の6言語に対応。どのブラウザでも動作。先生は7日間無料、その後は月$9。',
+    ogTitle: '教室向け語彙ゲーム（生徒は無料）',
     ogDescription:
-      '先生向けのライブ語彙ゲーム。クラス全体チャレンジ、1v1デュエル、自分の単語リスト、6言語。学生アカウントはいつも無料。',
+      '先生向けのライブ語彙ゲーム。クラス全体チャレンジ、1v1デュエル、自分の単語リスト、6言語。生徒は無料、アカウント不要。',
     twitterDescription:
-      '先生が実際に使う教室向け語彙ゲーム。ライブマルチプレイヤー、デュエル、あなたのリスト、6言語 — 学生アカウントはいつも無料。',
+      '教室向け語彙ゲーム。ライブマルチプレイヤー、デュエル、あなたのリスト、6言語。生徒は無料、アカウント不要。',
     heroTag: `★ 先生向け ★ ${P.days}日間無料 ★`,
     heroH1: {
       line1: '無料の',
@@ -962,14 +962,14 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   },
 
   ru: {
-    metaTitle: 'Бесплатные словарные игры для класса — Живой мультиплеер, 6 языков | LexiClash',
+    metaTitle: 'Словарные игры для класса, бесплатно для учеников — Живой мультиплеер, 6 языков | LexiClash',
     metaDescription:
-      'Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.',
-    ogTitle: 'Бесплатные словарные игры для класса',
+      'Словарные игры для класса, бесплатно для учеников. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.',
+    ogTitle: 'Словарные игры для класса, бесплатно для учеников',
     ogDescription:
-      'Живые словарные игры для учителей. Конкурсы для целого класса, дуэли 1v1, ваши списки, 6 языков. Ученические аккаунты бесплатны.',
+      'Живые словарные игры для учителей. Конкурсы для целого класса, дуэли 1v1, ваши списки, 6 языков. Бесплатно для учеников, без аккаунта.',
     twitterDescription:
-      'Словарная игра, которую действительно используют учителя. Живой мультиплеер, дуэли, ваши списки, 6 языков — ученические аккаунты бесплатны.',
+      'Словарная игра для урока. Живой мультиплеер, дуэли, ваши списки, 6 языков. Бесплатно для учеников, без аккаунта.',
     heroTag: `★ Для учителей ★ ${P.days} дней бесплатно ★`,
     heroH1: {
       line1: 'Бесплатные',

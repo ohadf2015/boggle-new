@@ -1455,7 +1455,7 @@ const es = {
   "eg6Land": {
     "vsGimkit": {
       "title": "LexiClash vs Gimkit Basic — Modos Pro exclusivos limitados a 5 jugadores (2026) | LexiClash",
-      "description": "LexiClash vs Gimkit Basic: los modos Pro exclusivos se limitan a 5 jugadores en el plan gratuito de Gimkit. LexiClash ofrece juegos de vocabulario gratis para toda la clase, hasta 50 estudiantes.",
+      "description": "LexiClash vs Gimkit Basic: los modos Pro exclusivos se limitan a 5 jugadores en el plan gratuito de Gimkit. En LexiClash juega toda la clase, hasta 50 estudiantes, en cualquier modo: 7 días gratis y luego $9/mes.",
       "eyebrow": "Comparativa · alternativa educativa",
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic ofrece modos destacados con jugadores ilimitados, pero",
@@ -4840,7 +4840,7 @@ const es = {
       "ogDescription": "¡Completa misiones diarias y desafíos semanales por monedas, XP y recompensas!"
     },
     "accessibility": {
-      "title": "Declaracion de Accesibilidad | LexiClash",
+      "title": "Declaración de Accesibilidad | LexiClash",
       "description": "Compromiso de accesibilidad de LexiClash. Reduce el movimiento, silencia los sonidos, sube el contraste y amplía el texto.",
       "ogTitle": "Accesibilidad - LexiClash",
       "ogDescription": "Nuestro compromiso de hacer LexiClash accesible para todos."
@@ -4954,9 +4954,9 @@ const es = {
       "ogDescription": "¡Juega juegos de palabras de fiesta desde tu teléfono en tiempo real!"
     },
     "educationHub": {
-      "title": "Juegos de vocabulario gratis para el aula — sin cuentas de estudiantes",
+      "title": "Juegos de vocabulario para el aula — gratis para alumnos, sin cuentas",
       "description": "Juegos de palabras y vocabulario para tu clase. Gratis para los alumnos, sin cuentas y sin anuncios en los juegos de clase. Docentes: 7 días gratis con tarjeta, después $9 al mes.",
-      "ogTitle": "Juegos de vocabulario gratis para el aula",
+      "ogTitle": "Juegos de vocabulario para el aula, gratis para alumnos",
       "ogDescription": "Sin cuentas de estudiantes, sin anuncios — usa tus listas de palabras y juega con toda la clase en 6 idiomas."
     },
     "educationDuels": {
