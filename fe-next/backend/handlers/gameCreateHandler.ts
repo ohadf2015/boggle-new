@@ -46,6 +46,7 @@ import { isRankedMatchmakingEnabled, type RankedMatchTicket, isRankedMatchTicket
 import { tryReclaimClassroomHostSeat } from './classroomGameHostReclaim';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { parkSameConnectionGhost } from './sameConnectionGhost';
+import { hashSeatKey } from '../modules/seatKey';
 import { adoptSocketToken } from './adoptSocketToken';
 import { decideClassroomHost } from './classroomHostGate.js';
 import { refuseUnidentified } from './classroomSocketAuth.js';
@@ -62,6 +63,7 @@ interface CreateGamePayload {
   authToken?: string;
   signedOut?: boolean;
   guestTokenHash?: string;
+  seatKey?: string;
   guestSessionId?: string;
   isRanked?: boolean;
   isPrivate?: boolean;
@@ -106,7 +108,7 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
         return;
       }
 
-      const { gameCode, roomName, language, hostUsername, playerId, avatar, authToken, signedOut, guestTokenHash, guestSessionId, isRanked, isPrivate: requestedPrivate, isQuickPlay, visibility: requestedVisibility } = validation.data as CreateGamePayload;
+      const { gameCode, roomName, language, hostUsername, playerId, avatar, authToken, signedOut, guestTokenHash, seatKey, guestSessionId, isRanked, isPrivate: requestedPrivate, isQuickPlay, visibility: requestedVisibility } = validation.data as CreateGamePayload;
 
       await adoptSocketToken(socket, { authToken, signedOut });
       const authUserId = getAuthUserId(socket) ?? undefined;
@@ -234,6 +236,7 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
         playerId: sanitizedPlayerId,
         authUserId: hostAuthUserId,
         guestTokenHash: guestTokenHash || null,
+        seatKeyHash: hashSeatKey(seatKey),
         guestSessionId: guestSessionId || null
       });
 

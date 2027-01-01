@@ -1,17 +1,19 @@
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
 import { USERNAME_SOCKET_MAX } from '@/shared/constants/namePattern';
 import { isProfaneJoinName } from '@/lib/education/joinNameModeration';
+import { provesGuestSeat } from '../modules/seatKey';
 import { suggestPlayerName } from '@/utils/onboardingNameSuggestions';
 
 interface SeatIdentity {
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
 }
 
 /** A signed-in student cannot rename (the name is their profile's), so a classmate's name must not lock them out. */
 export function classroomSeatName(users: Record<string, SeatIdentity | undefined>, requested: string, authUserId: string): string {
   const holder = users[requested];
-  const heldBySomeoneElse = !!holder && (holder.authUserId ? holder.authUserId !== authUserId : !!holder.guestTokenHash);
+  const heldBySomeoneElse = !!holder && (holder.authUserId ? holder.authUserId !== authUserId : !!(holder.guestTokenHash || holder.seatKeyHash));
   if (!heldBySomeoneElse) return requested;
   const own = Object.keys(users).find((name) => users[name]?.authUserId === authUserId);
   if (own) return own;
@@ -29,7 +31,7 @@ export function cleanClassroomSeatName(
   if (!isProfaneJoinName(requested)) return requested;
   const own = Object.keys(users).find((name) => {
     const u = users[name];
-    return !!u && ((!!identity.authUserId && u.authUserId === identity.authUserId) || (!!identity.guestTokenHash && u.guestTokenHash === identity.guestTokenHash));
+    return !!u && ((!!identity.authUserId && u.authUserId === identity.authUserId) || provesGuestSeat(u, identity));
   });
   if (own) return own;
   return suggestAvailableGuestName(suggestPlayerName(language), new Set(Object.keys(users))).name;

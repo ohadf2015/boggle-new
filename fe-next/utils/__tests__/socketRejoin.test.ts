@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 /**
  * Rejoin-intent carrier — the durable "who should I rejoin as" descriptor that
  * survives a Socket.IO reconnect (incl. a server-restart/deploy where the socket
@@ -15,6 +16,8 @@ import {
   setHandshake,
   type RejoinIntent,
 } from '../socketRejoin';
+
+const aKey = expect.stringMatching(/^[a-f0-9]{64}$/);
 
 const sampleIntent: RejoinIntent = {
   gameCode: 'ABC123',
@@ -59,7 +62,7 @@ describe('planReconnectRejoin — what to re-emit on a socket connect', () => {
   });
 
   it('rejoins on a reconnect when an intent exists', () => {
-    expect(planReconnectRejoin({ isReconnect: true, intent: sampleIntent })).toEqual(sampleIntent);
+    expect(planReconnectRejoin({ isReconnect: true, intent: sampleIntent })).toEqual({ ...sampleIntent, seatKey: aKey });
   });
 
   it('does NOT rejoin on a reconnect when the player has left (no intent)', () => {
@@ -69,7 +72,7 @@ describe('planReconnectRejoin — what to re-emit on a socket connect', () => {
 
 describe('planNotSeatedRejoin — server says this socket is not seated', () => {
   it('re-emits the remembered join when the server answers PLAYER_NOT_IN_GAME', () => {
-    expect(planNotSeatedRejoin({ errorCode: 'PLAYER_NOT_IN_GAME', intent: sampleIntent, lastAttemptAt: 0, now: 10_000 })).toEqual(sampleIntent);
+    expect(planNotSeatedRejoin({ errorCode: 'PLAYER_NOT_IN_GAME', intent: sampleIntent, lastAttemptAt: 0, now: 10_000 })).toEqual({ ...sampleIntent, seatKey: aKey });
   });
 
   it('ignores other error codes', () => {
@@ -92,17 +95,17 @@ describe('the rejoin says who is here, so a failed check on connect can be repai
 
   it('sends the token of the connection that was just opened', () => {
     setHandshake({ token: 'ana-token', userId: 'ana' });
-    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual({ ...intent, authToken: 'ana-token' });
-    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual({ ...intent, authToken: 'ana-token' });
+    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual({ ...intent, seatKey: aKey, authToken: 'ana-token' });
+    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual({ ...intent, seatKey: aKey, authToken: 'ana-token' });
   });
 
   it('never puts the token of an older connection on somebody else\'s seat', () => {
     setHandshake({ token: 'ben-token', userId: 'ben' });
-    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual(intent);
+    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual({ ...intent, seatKey: aKey });
   });
 
   it('sends none for a guest, and never keeps it in the remembered seat', () => {
-    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual(intent);
+    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual({ ...intent, seatKey: aKey });
     setRejoinIntent(intent);
     setHandshake({ token: 'ana-token', userId: 'ana' });
     planReconnectRejoin({ isReconnect: true, intent: getRejoinIntent() });

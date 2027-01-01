@@ -99,6 +99,9 @@ export const GuestTokenHashSchema = z.string()
   .optional()
   .nullable();
 
+/** The browser's own random key for its seat in this room. Only its hash is kept. */
+export const SeatKeySchema = z.string().regex(/^[a-f0-9]{64}$/, 'Seat key must be 64 hex characters').optional().nullable();
+
 export const UsernameSchema = z.string()
   .min(1, 'Username is required')
   .max(USERNAME_SOCKET_MAX, `Username must be at most ${USERNAME_SOCKET_MAX} characters`)
@@ -145,6 +148,7 @@ export const CreateGameSchema = z.object({
   authToken: z.string().max(4096).optional(),
   signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
+  seatKey: SeatKeySchema,
   guestSessionId: z.string().max(128).optional().nullable(),
   isRanked: z.boolean().optional().default(false),
   isPrivate: z.boolean().optional().default(false),
@@ -171,6 +175,7 @@ export const JoinGameSchema = z.object({
   authToken: z.string().max(4096).optional(),
   signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
+  seatKey: SeatKeySchema,
   /** Checked against the block list. */
   guestSessionId: z.string().max(128).optional().nullable(),
   /** The teacher's practice seat in their own classroom room (honoured for classroom rooms only). */

@@ -9,7 +9,7 @@ import { registerPlayerJoinHandlers } from '../../playerJoinHandler';
 import { getGameBySocketId } from '../../../modules/gameStateManager';
 import { getGameRoom } from '../../../utils/socketHelpers';
 
-export interface Proof { guestTokenHash?: string; guestSessionId?: string; account?: string }
+export interface Proof { guestTokenHash?: string; seatKey?: string; guestSessionId?: string; account?: string }
 
 export function createServer() {
   const sockets = new Map<string, Socket>();
@@ -59,6 +59,7 @@ export function openTab(io: Server, sockets: Map<string, Socket>, id: string, { 
     },
     send,
     got: (event: string) => received.filter((r) => r.event === event).map((r) => r.data as Record<string, unknown>),
+    all: () => received,
     ready() { send('lobbyReady', { ready: true }); },
     drop(reason: string) { this.close(); send('disconnect', reason); },
     close() { timers.forEach(clearInterval); socket.connected = false; sockets.delete(id); },

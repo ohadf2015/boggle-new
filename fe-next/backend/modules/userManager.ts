@@ -52,6 +52,7 @@ export interface AddUserOptions {
   playerId?: string | null;
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
   guestSessionId?: string | null;
   isPractice?: boolean;
 }
@@ -79,6 +80,7 @@ export interface GameUserInfo {
 export interface AuthContext {
   authUserId?: string | null;
   guestTokenHash?: string | null;
+  seatKeyHash?: string | null;
 }
 
 // Type for games object passed from gameStateManager
@@ -144,7 +146,7 @@ export function addUserToGame(
 ): boolean {
   if (!game) return false;
 
-  const { avatar = null, isHost = false, playerId = null, authUserId = null, guestTokenHash = null, guestSessionId = null, isPractice = false } = options;
+  const { avatar = null, isHost = false, playerId = null, authUserId = null, guestTokenHash = null, seatKeyHash = null, guestSessionId = null, isPractice = false } = options;
 
   // Store user data with auth context and presence tracking
   game.users[username] = {
@@ -154,6 +156,7 @@ export function addUserToGame(
     playerId,
     authUserId,        // Supabase user ID for authenticated users
     guestTokenHash,    // Hashed guest token for guest users
+    seatKeyHash,
     guestSessionId,    // Session ID for guest game logging
     ...(isPractice ? { isPractice: true } : {}),
     username,
@@ -340,6 +343,9 @@ export function updateUserSocketId(
     // Only update guestTokenHash if the new value is truthy
     if (authContext.guestTokenHash) {
       game.users[username].guestTokenHash = authContext.guestTokenHash;
+    }
+    if (authContext.seatKeyHash) {
+      game.users[username].seatKeyHash = authContext.seatKeyHash;
     }
   }
 

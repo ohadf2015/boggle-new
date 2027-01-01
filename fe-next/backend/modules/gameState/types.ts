@@ -25,6 +25,7 @@ export interface GameUser extends SeatPresence {
   isHost: boolean;
   authUserId: string | null;
   guestTokenHash: string | null;
+  seatKeyHash?: string | null;
   guestSessionId?: string | null;
   isBot?: boolean;
   botDifficulty?: string;
@@ -40,6 +41,7 @@ export interface Spectator {
   avatar: { customAvatar?: CustomAvatarConfig; } | null;
   authUserId: string | null;
   guestTokenHash: string | null;
+  seatKeyHash?: string | null;
   joinedAt: number;
 }
 

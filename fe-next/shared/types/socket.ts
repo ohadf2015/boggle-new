@@ -358,6 +358,7 @@ export interface CreateGamePayload {
   avatar?: Avatar;
   authUserId?: string;
   guestTokenHash?: string;
+  seatKey?: string;
   isRanked?: boolean;
   isPrivate?: boolean;
   isClassroom?: boolean;
@@ -371,6 +372,7 @@ export interface JoinGamePayload {
   avatar?: Avatar;
   authUserId?: string;
   guestTokenHash?: string;
+  seatKey?: string;
 }
 
 export interface StartGamePayload {

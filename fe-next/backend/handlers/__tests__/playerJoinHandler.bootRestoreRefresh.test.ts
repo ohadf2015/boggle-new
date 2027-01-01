@@ -153,7 +153,7 @@ describe("base 'join' — first rejoin after a deploy reads the old instance's f
     expect(mockRefreshRestored).toHaveBeenCalledWith('DDNS5S');
     expect(addUserToGame).not.toHaveBeenCalled();
     expect(handleReconnection).toHaveBeenCalledWith(
-      expect.anything(), expect.anything(), fresh, 'DDNS5S', 'Secret Dragon', undefined, 'sd-hash',
+      expect.anything(), expect.anything(), fresh, 'DDNS5S', 'Secret Dragon', undefined, 'sd-hash', null,
     );
   });
 

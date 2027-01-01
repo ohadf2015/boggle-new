@@ -18,6 +18,7 @@ import { sanitizeRoomName, sanitizeUsername } from '@/utils/consts';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import type { JoinOptions } from '@/lib/multiplayer/joinOptions';
 import { getGuestSessionId, hashToken } from '@/utils/guestManager';
+import { getSeatKey } from '@/utils/seatKey';
 import { getSeatToken, setRejoinIntent } from '@/utils/socketRejoin';
 import { practiceSeatJoinFlag } from '@/utils/practiceSeatStorage';
 import { classroomHostJoinFlag } from '@/lib/education/classroomLivePath';
@@ -427,6 +428,7 @@ export function useMultiplayerJoin({
           language: roomLang || language,
           ...whoIsHere,
           guestTokenHash,
+          seatKey: getSeatKey(attemptCode),
           guestSessionId,
           avatar: effectiveAvatar,
           ...(options?.isPrivate && { isPrivate: true }),
@@ -470,6 +472,7 @@ export function useMultiplayerJoin({
           authUserId,
           ...whoIsHere,
           guestTokenHash,
+          seatKey: getSeatKey(attemptCode),
           guestSessionId,
           avatar: effectiveAvatar,
           ...practiceSeatJoinFlag(), ...(options?.tapped && { tapped: true as const }),

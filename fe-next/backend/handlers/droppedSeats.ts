@@ -26,6 +26,7 @@ import { buildMpDropEvent, buildHostLeftDropEvents } from '../utils/mpDropTeleme
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import { getPostHogServer } from '@/lib/posthog';
 import { notifyRivalLeft } from '../modules/rivalSocket.js';
+import { provesGuestSeat } from '../modules/seatKey.js';
 import logger from '../utils/logger.js';
 
 type Rooms = (cb: (gameCode: string, game: GameState) => void) => void;
@@ -49,12 +50,12 @@ export function accountSeat(game: GameState | null | undefined, authUserId: stri
 }
 
 /** Whether the seat goes back to whoever asks for it. A name alone would hand over its score and host controls. */
-export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string }): boolean {
+export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string; seatKeyHash?: string | null }): boolean {
   const seat = game.users[username];
   if (!seat || seat.isBot) return false;
   if (seat.authUserId) return seat.authUserId === proof.authUserId;
-  if (seat.guestTokenHash && seat.guestTokenHash === proof.guestTokenHash) return true;
-  if (isConnectedTo(io, game.gameCode, seat.socketId)) return false;
+  if (provesGuestSeat(seat, proof)) return true;
+  if (seat.seatKeyHash || isConnectedTo(io, game.gameCode, seat.socketId)) return false;
   // No joinedAt: stored before this release, whose pages rejoin with a bare name. Remove once this release has run for a day.
   if (!seat.joinedAt) return !(seat.guestTokenHash && proof.guestTokenHash);
   return !seat.guestTokenHash && username !== game.hostUsername;

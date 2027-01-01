@@ -60,6 +60,7 @@ import { isGameStarting, waitForGameStart } from './gameStartMutex.js';
 import { resolveJoinIdentity } from './playerJoinIdentity.js';
 import { registerPlayerRoomExitHandlers } from './playerRoomExitHandlers.js';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
+import { hashSeatKey } from '../modules/seatKey';
 import { adoptSocketToken } from './adoptSocketToken';
 
 // Types for payloads
@@ -72,6 +73,7 @@ interface JoinGamePayload {
   authToken?: string;
   signedOut?: boolean;
   guestTokenHash?: string;
+  seatKey?: string;
   guestSessionId?: string;
   practiceSeat?: boolean;
   hostSeat?: boolean;
@@ -102,6 +104,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }
 
     let { gameCode, username, playerId, avatar, authUserId: clientAuthUserId, guestTokenHash, guestSessionId } = validation.data as JoinGamePayload;
+    let seatKeyHash = hashSeatKey((validation.data as JoinGamePayload).seatKey);
     const wantsPracticeSeat = (validation.data as JoinGamePayload).practiceSeat === true;
 
     await adoptSocketToken(socket, validation.data as JoinGamePayload);
@@ -170,10 +173,10 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }
 
     const identity = await resolveJoinIdentity(io, socket, game, gameCode, seat, {
-      username, authUserId, guestTokenHash, verifiedUserId, wantsPracticeSeat,
+      username, authUserId, guestTokenHash, seatKeyHash, verifiedUserId, wantsPracticeSeat,
       hostSeat: (validation.data as JoinGamePayload).hostSeat === true,
     });
-    ({ username, authUserId, guestTokenHash } = identity);
+    ({ username, authUserId, guestTokenHash, seatKeyHash } = identity);
     const { practiceSeat } = identity;
 
     // Block kicked players from re-joining
@@ -230,7 +233,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     if (
       seated &&
       seated.socketId !== socket.id &&
-      !ownsSeat(io, game, username, { authUserId, guestTokenHash })
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash, seatKeyHash })
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -270,6 +273,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
         avatar: userAvatar,
         authUserId: authUserId || null,
         guestTokenHash: guestTokenHash || null,
+        seatKeyHash,
         guestSessionId: guestSessionId || null
       });
 
@@ -308,7 +312,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Handle reconnection
     if (existingSocketId || game.users[username]) {
       dropOtherSeat(socket, game, gameCode, username);
-      handleReconnection(io, socket, game, gameCode, username, authUserId, guestTokenHash);
+      handleReconnection(io, socket, game, gameCode, username, authUserId, guestTokenHash, seatKeyHash);
       return;
     }
 
@@ -322,6 +326,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       playerId,
       authUserId: authUserId || null,
       guestTokenHash: guestTokenHash || null,
+      seatKeyHash,
       guestSessionId: guestSessionId || null,
       isPractice: practiceSeat,
     });
