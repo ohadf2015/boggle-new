@@ -174,7 +174,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
     const identity = await resolveJoinIdentity(io, socket, game, gameCode, seat, {
       username, authUserId, guestTokenHash, seatKeyHash, verifiedUserId, wantsPracticeSeat,
-      hostSeat: (validation.data as JoinGamePayload).hostSeat === true,
+      hostSeat: (validation.data as JoinGamePayload).hostSeat === true, now: Date.now(),
     });
     ({ username, authUserId, guestTokenHash, seatKeyHash } = identity);
     const { practiceSeat } = identity;
@@ -233,7 +233,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     if (
       seated &&
       seated.socketId !== socket.id &&
-      !ownsSeat(io, game, username, { authUserId, guestTokenHash, seatKeyHash })
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash, seatKeyHash }, Date.now())
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -242,7 +242,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       username = suggestAvailableGuestName(username, new Set(Object.keys(game.users))).name;
     }
 
-    if (isLockedOut(seat.game, { users: game.users, username, authUserId, guestTokenHash, hasSocket: !!getSocketIdByUsername(gameCode, username), inRound: isInProgress(game.gameState) })) {
+    if (isLockedOut(seat.game, { users: game.users, username, authUserId, guestTokenHash, seatKeyHash, now: Date.now(), hasSocket: !!getSocketIdByUsername(gameCode, username), inRound: isInProgress(game.gameState) })) {
       emitError(socket, ErrorCodes.ROOM_LOCKED);
       return;
     }

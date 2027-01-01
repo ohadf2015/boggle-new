@@ -31,7 +31,11 @@ describe('a guest seat and its key', () => {
   const room = () => gsm.getGame(ROOM)!;
   const seatOf = (id: string) => Object.keys(room().users).find((name) => room().users[name].socketId === id);
 
+  const BEFORE = Date.UTC(2027, 0, 3, 23, 59, 59);
+  const AFTER = Date.UTC(2027, 0, 4);
+
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: BEFORE });
     server = createServer();
     gsm.createGame(ROOM, { hostSocketId: 'host', hostUsername: 'Host', roomName: 'r', language: 'en', allowLateJoin: true } as never);
   });
@@ -39,6 +43,7 @@ describe('a guest seat and its key', () => {
     tabs.splice(0).forEach((tab) => tab.close());
     if (gsm.getGame(ROOM)) gsm.deleteGame(ROOM);
     saved.clear();
+    vi.useRealTimers();
   });
 
   /** Seats both, then drops them with a score on the board. */
@@ -90,12 +95,27 @@ describe('a guest seat and its key', () => {
     } finally { gsm.deleteGame('SEAT02'); }
   });
 
-  it('a page that sent no key cannot be given the seat for its hash', async () => {
-    const first = open('ana');
-    await first.join(ROOM, 'Ana', { guestTokenHash: ana.guestTokenHash });
+  it('an older page gets its seat back for the hash every time, until the last day is over', async () => {
+    const proof = { guestTokenHash: ana.guestTokenHash };
+    const first = open('old');
+    await first.join(ROOM, 'Ana', proof);
     first.close();
-    await open('other').join(ROOM, 'Ana', { guestTokenHash: ana.guestTokenHash });
-    expect(seatOf('other')).not.toBe('Ana');
+    for (const id of ['old-1', 'old-2']) {
+      const tab = open(id);
+      await tab.join(ROOM, 'Ana', proof);
+      expect(seatOf(id)).toBe('Ana');
+      tab.close();
+    }
+    vi.setSystemTime(AFTER);
+    await open('old-3').join(ROOM, 'Ana', proof);
+    expect(seatOf('old-3')).not.toBe('Ana');
+  });
+
+  it('the key gets the seat back after that day as well', async () => {
+    await play();
+    vi.setSystemTime(AFTER);
+    await open('back').join(ROOM, 'Ana', ana);
+    expect(seatOf('back')).toBe('Ana');
   });
 
   it('a removed guest stays out with a new key', async () => {
@@ -111,7 +131,7 @@ describe('a guest seat and its key', () => {
     await play();
     const practise = (verifiedUserId: string | undefined, proof: typeof ana) => resolveJoinIdentity(
       server.io, { id: 'p', data: {} } as never, room(), ROOM, { game: { teacherId: 'teacher-1' } } as never,
-      { username: 'Practice', authUserId: verifiedUserId, guestTokenHash: proof.guestTokenHash, seatKeyHash: sha(proof.seatKey), verifiedUserId, wantsPracticeSeat: true, hostSeat: false },
+      { username: 'Practice', authUserId: verifiedUserId, guestTokenHash: proof.guestTokenHash, seatKeyHash: sha(proof.seatKey), verifiedUserId, wantsPracticeSeat: true, hostSeat: false, now: BEFORE },
     );
     const otherKey = { ...ana, seatKey: 'd4'.repeat(32) };
     expect((await practise('teacher-1', ana)).seatKeyHash).toBe((await practise('teacher-1', otherKey)).seatKeyHash);

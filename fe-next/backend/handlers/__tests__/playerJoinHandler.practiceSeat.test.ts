@@ -207,14 +207,14 @@ describe('PlayerJoinHandler — practice seat in a classroom room', () => {
     (s1.data as Record<string, unknown>).verifiedUserId = TEACHER;
     mockGetGame.mockReturnValue(lobbyGame({ Dana: { socketId: 'host-socket', authUserId: TEACHER, isHost: true } }));
     await first({ gameCode: 'ABC123', username: 'Dana (practice)', practiceSeat: true });
-    const token = vi.mocked(mockAddUserToGame).mock.calls[0][3].guestTokenHash as string;
+    const { guestTokenHash, seatKeyHash } = vi.mocked(mockAddUserToGame).mock.calls[0][3];
 
     vi.clearAllMocks();
     mockCheckSeat.mockResolvedValue({ game: { settings: {} }, refused: false });
     mockGetGame.mockReturnValue(
       lobbyGame({
         Dana: { socketId: 'host-socket', authUserId: TEACHER, isHost: true },
-        'Dana (practice)': { socketId: 'old-practice', guestTokenHash: token, isPractice: true },
+        'Dana (practice)': { socketId: 'old-practice', guestTokenHash, seatKeyHash, isPractice: true },
       }),
     );
     const { join: again, socket: s2 } = captureJoinHandler();

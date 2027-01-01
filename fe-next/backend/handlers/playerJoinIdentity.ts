@@ -25,6 +25,7 @@ export interface JoinIdentityInput {
   verifiedUserId: string | undefined;
   wantsPracticeSeat: boolean;
   hostSeat: boolean;
+  now: number;
 }
 
 export interface JoinIdentity {
@@ -93,7 +94,7 @@ export async function resolveJoinIdentity(
     // lookup and lose their seat (and host status): match what it proved.
     for (const [existingName, user] of Object.entries(game.users)) {
       const mayReturn = user.authUserId ? user.authUserId === authUserId : !authUserId || signUpStartedFrom(gameCode, existingName);
-      if (mayReturn && provesGuestSeat(user, { guestTokenHash, seatKeyHash })) {
+      if (mayReturn && provesGuestSeat(user, { guestTokenHash, seatKeyHash }, input.now)) {
         if (existingName !== username) {
           logger.info('SOCKET', `Guest reconnect by seat proof: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
           username = existingName;
@@ -103,7 +104,7 @@ export async function resolveJoinIdentity(
     }
   }
   if (seat.game && authUserId) username = classroomSeatName(game.users, username, authUserId);
-  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, { authUserId, guestTokenHash, seatKeyHash }, game.language);
+  if (seat.game && !practiceSeat && authUserId !== seat.game.teacherId) username = cleanClassroomSeatName(game.users, username, { authUserId, guestTokenHash, seatKeyHash }, game.language, input.now);
 
   return { username, authUserId, guestTokenHash, seatKeyHash, practiceSeat };
 }

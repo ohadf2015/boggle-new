@@ -18,7 +18,7 @@ import { isLockedOut, lockSeatsOf, setClassroomLobbyLocked } from '../classroomL
 const record = (settings: Record<string, unknown> = {}) => ({ teacherId: 't1', settings }) as never;
 
 describe('isLockedOut', () => {
-  const base = { users: {}, username: 'Newbie', authUserId: undefined, hasSocket: false };
+  const base = { users: {}, username: 'Newbie', authUserId: undefined, hasSocket: false, now: Date.UTC(2027, 0, 3) };
 
   it('GIVEN an ordinary multiplayer room (no classroom record) THEN nobody is locked out', () => {
     expect(isLockedOut(null, base)).toBe(false);

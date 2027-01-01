@@ -9,7 +9,7 @@ const { mockGetClassroomGame, mockSetLocked, mockBroadcastToRoom, mockCheckRateL
 
 vi.mock('../../modules/classroomGameManager', () => ({ getClassroomGame: mockGetClassroomGame }));
 vi.mock('../../modules/gameStateManager', () => ({
-  getGameUsers: () => [{ username: 'Sam', authUserId: 'u1' }, { username: 'Gus', guestTokenHash: 'h1' }],
+  getGame: () => ({ users: { Sam: { authUserId: 'u1' }, Gus: { guestTokenHash: 'h1' }, Bot: { isBot: true, guestTokenHash: 'h2' } } }),
 }));
 vi.mock('../../modules/classroomLobbyLock', async () => {
   const actual = await vi.importActual<typeof import('../../modules/classroomLobbyLock')>('../../modules/classroomLobbyLock');

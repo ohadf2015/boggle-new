@@ -27,11 +27,12 @@ export function cleanClassroomSeatName(
   requested: string,
   identity: SeatIdentity,
   language: string,
+  now: number,
 ): string {
   if (!isProfaneJoinName(requested)) return requested;
   const own = Object.keys(users).find((name) => {
     const u = users[name];
-    return !!u && ((!!identity.authUserId && u.authUserId === identity.authUserId) || provesGuestSeat(u, identity));
+    return !!u && ((!!identity.authUserId && u.authUserId === identity.authUserId) || provesGuestSeat(u, identity, now));
   });
   if (own) return own;
   return suggestAvailableGuestName(suggestPlayerName(language), new Set(Object.keys(users))).name;

@@ -50,11 +50,11 @@ export function accountSeat(game: GameState | null | undefined, authUserId: stri
 }
 
 /** Whether the seat goes back to whoever asks for it. A name alone would hand over its score and host controls. */
-export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string; seatKeyHash?: string | null }): boolean {
+export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string; seatKeyHash?: string | null }, now: number): boolean {
   const seat = game.users[username];
   if (!seat || seat.isBot) return false;
   if (seat.authUserId) return seat.authUserId === proof.authUserId;
-  if (provesGuestSeat(seat, proof)) return true;
+  if (provesGuestSeat(seat, proof, now)) return true;
   if (seat.seatKeyHash || isConnectedTo(io, game.gameCode, seat.socketId)) return false;
   // No joinedAt: stored before this release, whose pages rejoin with a bare name. Remove once this release has run for a day.
   if (!seat.joinedAt) return !(seat.guestTokenHash && proof.guestTokenHash);

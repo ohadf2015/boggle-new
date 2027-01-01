@@ -104,6 +104,7 @@ vi.mock('../../modules/supabase/classroomMembership', () => ({
   getClassroomMembershipLevel: mockGetClassroomMembershipLevel,
 }));
 
+import { hashSeatKey } from '../../modules/seatKey';
 import { registerPlayerJoinHandlers } from '../playerJoinHandler';
 import { addUserToGame } from '../../modules/gameStateManager';
 import { handleReconnection } from '../playerReconnectHandler';
@@ -141,19 +142,19 @@ describe("base 'join' — first rejoin after a deploy reads the old instance's f
   it('given a boot-restored room that missed a join, when that guest returns under a new name, then they get their old seat back', async () => {
     const stale = room({ 'Lazy Sloth': { socketId: null } }, { restoredFromRedis: true });
     const fresh = room(
-      { 'Lazy Sloth': { socketId: null }, 'Secret Dragon': { socketId: null, guestTokenHash: 'sd-hash' } },
+      { 'Lazy Sloth': { socketId: null }, 'Secret Dragon': { socketId: null, guestTokenHash: 'sd-hash', seatKeyHash: hashSeatKey('sd-key') } },
       { restoredFromRedis: true },
     );
     mockGetGame.mockReturnValue(stale);
     mockRefreshRestored.mockResolvedValue(fresh);
 
     const { join } = captureJoinHandler();
-    await join({ gameCode: 'DDNS5S', username: 'Vivian', guestTokenHash: 'sd-hash' });
+    await join({ gameCode: 'DDNS5S', username: 'Vivian', guestTokenHash: 'sd-hash', seatKey: 'sd-key' });
 
     expect(mockRefreshRestored).toHaveBeenCalledWith('DDNS5S');
     expect(addUserToGame).not.toHaveBeenCalled();
     expect(handleReconnection).toHaveBeenCalledWith(
-      expect.anything(), expect.anything(), fresh, 'DDNS5S', 'Secret Dragon', undefined, 'sd-hash', null,
+      expect.anything(), expect.anything(), fresh, 'DDNS5S', 'Secret Dragon', undefined, 'sd-hash', hashSeatKey('sd-key'),
     );
   });
 

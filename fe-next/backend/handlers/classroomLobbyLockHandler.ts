@@ -3,7 +3,7 @@ import type { Server, Socket } from 'socket.io';
 
 import { getClassroomGame } from '../modules/classroomGameManager.js';
 import { LOBBY_LOCK_EVENTS, lockSeatsOf, setClassroomLobbyLocked } from '../modules/classroomLobbyLock.js';
-import { getGameUsers } from '../modules/gameStateManager.js';
+import { getGame } from '../modules/gameStateManager.js';
 import { broadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { getAuthUserId, refuseUnidentified } from './classroomSocketAuth.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
@@ -43,7 +43,7 @@ export function registerClassroomLobbyLockHandlers(io: Server, socket: Socket): 
         return;
       }
       const seats = locked
-        ? [...new Set([...lockSeatsOf((getGameUsers(gameCode) ?? []).filter((u) => !u.isBot)), ...(game.players ?? []).map((p) => `a:${p.userId}`)])]
+        ? [...new Set([...lockSeatsOf(Object.values(getGame(gameCode)?.users ?? {}).filter((u) => !u.isBot)), ...(game.players ?? []).map((p) => `a:${p.userId}`)])]
         : [];
       if (!(await setClassroomLobbyLocked(gameCode, locked, seats))) {
         refuse(gameCode);
