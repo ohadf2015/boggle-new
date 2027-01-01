@@ -191,7 +191,7 @@ export async function GET(request: Request, { params }: RouteParams) {
     }
 
     return NextResponse.json(response, {
-      headers: { 'Cache-Control': 'public, s-maxage=10, stale-while-revalidate=30' },
+      headers: { 'Cache-Control': 'private, no-store' },
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
