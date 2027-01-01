@@ -22,6 +22,7 @@ vi.mock('../../modules/classroomGameManager', async (importOriginal) => ({
 const HOST = 'RosterHost';
 const JOINER = 'RosterJoiner';
 const HOST_TOKEN = 'a'.repeat(64);
+const HOST_KEY = 'b'.repeat(64);
 
 function lastEvent(socket, name) {
   const evs = socket.getEmittedEventsByName(name);
@@ -36,7 +37,7 @@ describe('MP lobby roster: host sees human joiners', () => {
 
   async function hostWithBots() {
     const host = env.createSocket();
-    const gameData = env.createGameData({ hostUsername: HOST, guestTokenHash: HOST_TOKEN });
+    const gameData = env.createGameData({ hostUsername: HOST, guestTokenHash: HOST_TOKEN, seatKey: HOST_KEY });
     await host.receiveEvent('createGame', gameData);
     expect(lastEvent(host, 'joined')?.success).toBe(true);
     await host.receiveEvent('addBot', { difficulty: 'easy' });
@@ -66,7 +67,7 @@ describe('MP lobby roster: host sees human joiners', () => {
     expect(lastEvent(joiner, 'joined')?.success).toBe(true);
 
     const back = env.createSocket();
-    await back.receiveEvent('join', { gameCode, username: HOST, guestTokenHash: HOST_TOKEN });
+    await back.receiveEvent('join', { gameCode, username: HOST, guestTokenHash: HOST_TOKEN, seatKey: HOST_KEY });
     const joined = lastEvent(back, 'joined');
     expect(joined?.success).toBe(true);
     expect(joined.isHost).toBe(true);

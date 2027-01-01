@@ -15,6 +15,7 @@ vi.mock('../../redisClient', async (original) => ({
 }));
 
 import gsm from '../../modules/gameStateManager';
+import { registerCreateGameHandler } from '../gameCreateHandler';
 import { resolveJoinIdentity } from '../playerJoinIdentity';
 import { createServer, openTab } from './helpers/waitingRoom';
 
@@ -73,6 +74,20 @@ describe('a guest seat and its key', () => {
     const sent = JSON.stringify([tab.all(), wire.mock.calls]);
     expect(sent).toContain('Ana');
     for (const secret of [ana.seatKey, sha(ana.seatKey)]) expect(sent).not.toContain(secret);
+  });
+
+  it('the guest who made the room gets the host seat back for the key only', async () => {
+    const maker = open('maker');
+    registerCreateGameHandler(server.io, server.sockets.get('maker')!);
+    await maker.send('createGame', { gameCode: 'SEAT02', roomName: 'r', hostUsername: 'Host', language: 'en', ...host });
+    const made = gsm.getGame('SEAT02')!;
+    try {
+      maker.close();
+      await open('other').join('SEAT02', 'Host', { guestTokenHash: host.guestTokenHash });
+      expect(made.users.Host.socketId).toBe('maker');
+      await open('back').join('SEAT02', 'Host', host);
+      expect(made).toMatchObject({ hostUsername: 'Host', hostSocketId: 'back' });
+    } finally { gsm.deleteGame('SEAT02'); }
   });
 
   it('a page that sent no key cannot be given the seat for its hash', async () => {

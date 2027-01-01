@@ -68,6 +68,7 @@ describe('useMultiplayerJoin sends the login with the join', () => {
     const { socket, join } = setup(null, false);
     await act(async () => { await join(); });
     expect(joinPayload(socket).guestTokenHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(joinPayload(socket).seatKey).toMatch(/^[a-f0-9]{64}$/);
   });
 
   it('Given a guest who has just signed in, When they join their room again, Then it carries the token of the seat they had', async () => {
