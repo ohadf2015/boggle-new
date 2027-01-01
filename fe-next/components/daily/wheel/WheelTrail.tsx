@@ -3,11 +3,14 @@
 import React, { useEffect, useRef, type MutableRefObject, type RefObject } from 'react';
 import { m } from 'framer-motion';
 import { letterPoint, toDiscPercent, type DiscPoint } from '@/lib/wordWheel/discGeometry';
+import { useWheel3dView } from '../wheel3d/wheel3dContext';
 import type { WheelWordFxEvent } from './useWheelWordFx';
 
 const INK = '#0b1530';
 const LIME = '#bfff00';
 const RED = '#ff3366';
+const PINK = '#ff5cb8';
+const PINK_DEEP = '#a30a62';
 
 interface WheelTrailProps {
   indices: number[];
@@ -22,10 +25,12 @@ interface WheelTrailProps {
 
 const toPoints = (pts: DiscPoint[]) => pts.map((p) => `${p.x},${p.y}`).join(' ');
 
-/** Ink-edged lime line through the chosen letters, with a live tail to the finger. */
+/** Ink-edged line (lime, or a raised pink ribbon on the 3D wheel) through the chosen letters, with a live tail to the finger. */
 const WheelTrail: React.FC<WheelTrailProps> = ({
   indices, outerCount, discRef, pointerPosRef, draggingRef, fx, checking = false, reducedMotion,
 }) => {
+  const { on: is3d } = useWheel3dView();
+  const line = is3d ? PINK : LIME;
   const tailInkRef = useRef<SVGLineElement>(null);
   const tailRef = useRef<SVGLineElement>(null);
   const pts = indices.map((i) => letterPoint(i, outerCount));
@@ -104,12 +109,12 @@ const WheelTrail: React.FC<WheelTrailProps> = ({
         <g data-testid="wheel-trail-live">
           {pts.length > 1 && (
             <>
-              <polyline points={toPoints(pts)} fill="none" stroke={LIME} strokeOpacity={0.22} strokeWidth={8.5} strokeLinecap="round" strokeLinejoin="round" />
+              <polyline points={toPoints(pts)} fill="none" stroke={is3d ? PINK_DEEP : LIME} strokeOpacity={is3d ? 1 : 0.22} transform={is3d ? 'translate(0 1.2)' : undefined} strokeWidth={is3d ? 5 : 8.5} strokeLinecap="round" strokeLinejoin="round" />
               <polyline points={toPoints(pts)} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
               <polyline
                 points={toPoints(pts)}
                 fill="none"
-                stroke={checking ? '#ffffff' : LIME}
+                stroke={checking ? '#ffffff' : line}
                 strokeWidth={checking ? 3.4 : 2.8}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -119,7 +124,7 @@ const WheelTrail: React.FC<WheelTrailProps> = ({
           {last && (
             <>
               <line ref={tailInkRef} x1={last.x} y1={last.y} x2={last.x} y2={last.y} stroke={INK} strokeWidth={3.6} strokeLinecap="round" visibility="hidden" />
-              <line ref={tailRef} x1={last.x} y1={last.y} x2={last.x} y2={last.y} stroke={LIME} strokeWidth={1.8} strokeLinecap="round" visibility="hidden" opacity={0.9} />
+              <line ref={tailRef} x1={last.x} y1={last.y} x2={last.x} y2={last.y} stroke={line} strokeWidth={1.8} strokeLinecap="round" visibility="hidden" opacity={0.9} />
             </>
           )}
         </g>

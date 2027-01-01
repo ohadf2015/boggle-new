@@ -21,6 +21,9 @@ const FILES = [
   'components/daily/WordWheelWordLine.tsx',
   'components/daily/WordWheelEffectsCanvas.tsx',
   'components/daily/WordWheelPixiRing.tsx',
+  'components/daily/wheel3d/WheelPlate.tsx',
+  'components/daily/wheel3d/StandingWord.tsx',
+  'components/daily/wheel3d/wheel3d.module.css',
   'styles/word-wheel-motion.css',
 ];
 

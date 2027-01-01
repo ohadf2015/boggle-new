@@ -11,6 +11,8 @@ import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { buildQuitDialogConfig } from './survival/quitDialogConfig';
 import logger from '@/utils/logger';
 import WordWheelGame, { type WordWheelGameResult } from './WordWheelGame';
+import { WheelStage3d } from './wheel3d/WheelStage3d';
+import { useWheel3d } from './wheel3d/useWheel3d';
 import WordWheelBoardEntrance from './wheel/WordWheelBoardEntrance';
 import WheelTimeUpStamp from './wheel/WheelTimeUpStamp';
 import { DailyFlowChrome } from './flow/DailyFlowChrome';
@@ -139,6 +141,7 @@ const WordWheelChallenge: React.FC = () => {
 
   // Practice puzzles are seeded by a random string, not a date, so they use today's boards.
   const puzzleDate = (!isPractice && puzzle?.puzzleDate) || catchupDate || getDailyChallengeDate();
+  const wheel3d = useWheel3d({ playerKey: guestFingerprint, practice: isPractice, puzzleDate, live: phase === 'playing' });
   const goldLetter = useMemo(() => (puzzle && !isPractice ? goldLetterFor(puzzle) : null), [puzzle, isPractice]);
 
   // The run counts from the moment the board opens, so leaving mid-game is never a free retry.
@@ -374,6 +377,7 @@ const WordWheelChallenge: React.FC = () => {
         </div>
       )}
       {phase === 'playing' && puzzle && (
+        <WheelStage3d on={wheel3d}>
         <WordWheelBoardEntrance
           settled={finishing}
           // No pb-bottom-stack: body.screen-fit-locked already reserves
@@ -401,6 +405,7 @@ const WordWheelChallenge: React.FC = () => {
             />
           )}
         </WordWheelBoardEntrance>
+        </WheelStage3d>
       )}
       {finishing && gameResult && (
         <WheelTimeUpStamp wordsFound={gameResult.wordsFound.length} onDone={finishBeatDone} />

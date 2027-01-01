@@ -10,12 +10,12 @@ const FAR = [
   { c: '#ffb21e', top: '88%', left: '9%' },
 ];
 
-/** The lit stage a 3D Classic round is played on. CSS only: nothing to download, nothing to fail. */
-export const BoardArena = memo(function BoardArena({ comboLevel }: { comboLevel: number }) {
+/** The lit stage a 3D round (Classic, daily Word Wheel) is played on. CSS only: nothing to download, nothing to fail. */
+export const BoardArena = memo(function BoardArena({ comboLevel, heat = boardHeat(comboLevel) }: { comboLevel: number; heat?: 0 | 1 | 2 | 3 }) {
   // Watches real frames from the first round on: a phone that struggles loses the moving scenery now and the 3D board next round.
   const still = useDevicePerformance().isLowEnd;
   return (
-    <div data-arena="" data-testid="board-arena" data-heat={boardHeat(comboLevel)} data-still={still ? '' : undefined} aria-hidden="true" className={styles.arena}>
+    <div data-arena="" data-testid="board-arena" data-heat={heat} data-still={still ? '' : undefined} aria-hidden="true" className={styles.arena}>
       <span className={styles.hot} />
       <span className={styles.beams} />
       <span className={styles.spot} />

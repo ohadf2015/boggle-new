@@ -7,6 +7,9 @@ import { classifyLetterCoverage } from '@/lib/wheelRush/letterCoverage';
 import { praiseFor } from '@/lib/wordWheel/rankLadder';
 import { useTypingDesktop } from '@/lib/input/typedWordHint';
 import { FireGlyph } from './wheel/FireGlyph';
+import { useWheel3dView } from './wheel3d/wheel3dContext';
+import { StandingPoints, StandingWord } from './wheel3d/StandingWord';
+import deep from './wheel3d/wheel3d.module.css';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -55,11 +58,13 @@ interface WordWheelWordLineProps {
 const POP = { type: 'spring', stiffness: 640, damping: 17 } as const;
 
 function PendingLetter({ letter, reducedMotion }: { letter: string; reducedMotion: boolean }) {
+  const { on: is3d } = useWheel3dView();
   return (
     <m.span
       data-testid="word-pending-letter"
+      data-block={is3d ? 'wait' : undefined}
       aria-hidden
-      className="notranslate font-neo-display font-black uppercase leading-none text-[40px] sm:text-5xl tall:text-[52px] short:text-3xl px-[1px] text-neo-lime [text-shadow:0_0_16px_rgba(191,255,0,0.6)]"
+      className={is3d ? cn('notranslate font-neo-display', deep.block) : 'notranslate font-neo-display font-black uppercase leading-none text-[40px] sm:text-5xl tall:text-[52px] short:text-3xl px-[1px] text-neo-lime [text-shadow:0_0_16px_rgba(191,255,0,0.6)]'}
       initial={reducedMotion ? false : { y: 12, scale: 0.4 }}
       animate={{ y: 0, scale: 1 }}
       transition={POP}
@@ -76,6 +81,7 @@ export default function WordWheelWordLine({
 }: WordWheelWordLineProps) {
   const word = letters.map(l => l.letter).join('');
   const typingDesktop = useTypingDesktop();
+  const { on: is3d } = useWheel3dView();
   const [lastBuilt, setLastBuilt] = useState('');
   if (word && word !== lastBuilt) setLastBuilt(word);
   const riding = letters.length === 0 && !!pendingWord;
@@ -87,6 +93,7 @@ export default function WordWheelWordLine({
   const accepted = feedback?.type === 'success' && acceptedWord ? acceptedWord : null;
   const fullWheel = accepted ? classifyLetterCoverage(accepted, allLetters) === 'all' : false;
   const redLetters = isError && refused && !checking;
+  const blockState = redLetters ? 'bad' : live === 'found' && !checking ? 'found' : 'live';
   const rejected = isError && letters.length === 0 && lastBuilt ? lastBuilt : null;
 
   return (
@@ -111,7 +118,9 @@ export default function WordWheelWordLine({
             exit={reducedMotion ? { opacity: 0 } : { scale: 0.7, y: -16, opacity: 0 }}
             transition={reducedMotion ? { duration: 0.15 } : POP}
           >
-            {accepted ? (
+            {accepted && is3d ? (
+              <StandingPoints points={acceptedPoints ?? scoreWord(accepted)} gold={acceptedGold} />
+            ) : accepted ? (
               <>
                 <span
                   className={cn(
@@ -157,7 +166,12 @@ export default function WordWheelWordLine({
         )}
       </AnimatePresence>
 
-      {accepted && !reducedMotion && (
+      {accepted && is3d && shown.length === 0 && !pending && (
+        <span key={`fly-${acceptedId}`} data-testid="accepted-word-fly" aria-hidden className="absolute inset-0 flex items-center justify-center font-neo-display pointer-events-none z-10">
+          <StandingWord word={accepted} dir={dir} state="ok" />
+        </span>
+      )}
+      {accepted && !is3d && !reducedMotion && (
         <m.span
           key={`fly-${acceptedId}`}
           data-testid="accepted-word-fly"
@@ -183,13 +197,13 @@ export default function WordWheelWordLine({
           animate={reducedMotion ? { opacity: 0 } : { x: [0, -12, 10, -6, 0], y: [0, 0, 0, 4, 34], opacity: [1, 1, 1, 0.9, 0] }}
           transition={{ duration: reducedMotion ? 0.3 : 0.75, times: [0, 0.15, 0.3, 0.5, 1], ease: 'easeOut' }}
         >
-          {rejected}
+          {is3d ? <StandingWord word={rejected} dir={dir} state="bad" /> : rejected}
         </m.span>
       )}
 
       {shown.length === 0 && !pending && banner}
 
-      <div dir={dir} className="flex items-center justify-center gap-0.5 max-w-full">
+      <div dir={dir} className={is3d ? deep.word : 'flex items-center justify-center gap-0.5 max-w-full'} style={is3d ? { ['--n' as string]: shown.length + (pending ? 1 : 0) } : undefined}>
         {shown.length === 0 && pending ? (
           <PendingLetter key={`pending-${pending}`} letter={pending} reducedMotion={reducedMotion} />
         ) : shown.length === 0 ? (
@@ -210,13 +224,14 @@ export default function WordWheelWordLine({
             {shown.map((bl, i) => (
               <m.button
                 key={`${bl.wheelIndex}-${i}`}
+                data-block={is3d ? blockState : undefined}
                 type="button"
                 translate="no"
                 data-testid={riding ? 'pending-letter-tile' : 'built-letter-tile'}
                 data-center={bl.wheelIndex === -1 ? 'true' : 'false'}
                 aria-label={`${bl.letter}. ${t('wordWheel.tapToRemove')}`}
                 onClick={() => { if (!riding) onRemove(i); }}
-                className={cn(
+                className={is3d ? cn('notranslate font-neo-display touch-manipulation cursor-pointer', deep.block) : cn(
                   'notranslate relative font-neo-display font-black uppercase leading-none text-[40px] sm:text-5xl tall:text-[52px] short:text-3xl px-[1px] touch-manipulation cursor-pointer',
                   'before:absolute before:-inset-y-2 before:inset-x-0 before:content-[""]',
                   redLetters ? 'text-neo-red' : checking ? 'text-neo-cyan' : isWord ? 'text-neo-lime [text-shadow:0_0_18px_rgba(191,255,0,0.6)]' : live === 'found' ? 'text-neo-white/45' : bl.wheelIndex === -1 ? 'text-neo-lime' : 'text-neo-white',
@@ -231,17 +246,17 @@ export default function WordWheelWordLine({
               </m.button>
             ))}
             {pending && <PendingLetter key={`pending-${pending}`} letter={pending} reducedMotion={reducedMotion} />}
-            <m.span
+            {!is3d && <m.span
               aria-hidden
               className={cn('inline-block w-[3px] h-9 sm:h-11 ms-1 rounded-full', redLetters ? 'bg-neo-red' : 'bg-neo-lime')}
               animate={reducedMotion ? undefined : { opacity: [1, 0, 1] }}
               transition={{ duration: 1.05, repeat: Infinity, ease: 'linear' }}
-            />
+            />}
             {preview > 0 && !isError && (
               <m.span
                 key={preview}
                 data-testid="word-points-preview"
-                className="ms-2 px-2 py-0.5 rounded-full border-2 border-neo-black bg-neo-lime text-neo-black shadow-hard-sm font-neo-display font-black text-sm tabular-nums"
+                className={cn('px-2 py-0.5 rounded-full border-2 border-neo-black bg-neo-lime text-neo-black shadow-hard-sm font-neo-display font-black text-sm tabular-nums', is3d ? deep.preview : 'ms-2')}
                 initial={reducedMotion ? false : { scale: 1.6 }}
                 animate={{ scale: 1 }}
                 transition={POP}
@@ -257,7 +272,7 @@ export default function WordWheelWordLine({
               aria-label={t('wordWheel.submit')}
               className={cn(
                 'relative ms-2 w-10 h-10 rounded-full border-[3px] border-neo-black grid place-items-center touch-manipulation',
-                keyboardOnlySubmit && 'pointer-coarse:hidden',
+                (keyboardOnlySubmit || is3d) && 'pointer-coarse:hidden',
                 'before:absolute before:-inset-2 before:content-[""] active:translate-y-px',
                 isWord
                   ? 'bg-neo-lime text-neo-black shadow-[2px_2px_0_#000,0_0_14px_rgba(191,255,0,0.55)]'

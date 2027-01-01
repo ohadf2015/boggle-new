@@ -4,6 +4,8 @@ export type PlayGrowthEvent =
   | 'shopli_link_click'
   // Live Classic round while the 3D board is compared ({ gameCode, arm: 3d|flat, shown, why, slow }), once per round per player.
   | 'classic_board_round'
+  // Daily Word Wheel round while the 3D wheel is compared ({ puzzleDate, arm, shown, why, slow }), once per round.
+  | 'word_wheel_board_round'
   // Word Bridge first-run lesson (components/connections/tutorial): seen / solved { misses }.
   | 'connections_tutorial_viewed'
   | 'connections_tutorial_completed'
