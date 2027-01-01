@@ -9,10 +9,13 @@ describe('pickChaos', () => {
     expect(pickChaos(word(4), 0, 10_000)).toBe('hop');
     expect(pickChaos(word(6), 0, 10_000)).toBe('launch');
     expect(pickChaos({ kind: 'word-rejected' }, 0, 10_000)).toBe('splat');
-    expect(pickChaos({ kind: 'combo-milestone', level: 5 }, 0, 10_000)).toBe('stampede');
   });
-  it('keeps quiet right after the last gag, except for a stampede', () => {
+  it('keeps quiet right after the last gag', () => {
     expect(pickChaos(word(8), 9_000, 10_000)).toBeNull();
-    expect(pickChaos({ kind: 'wave-clear' }, 9_000, 10_000)).toBe('stampede');
+  });
+  it('sends nobody across the bottom on a combo, a cleared wave or a personal best', () => {
+    expect(pickChaos({ kind: 'combo-milestone', level: 5 }, 0, 10_000)).toBeNull();
+    expect(pickChaos({ kind: 'wave-clear' }, 0, 10_000)).toBeNull();
+    expect(pickChaos({ kind: 'personal-best' }, 0, 10_000)).toBeNull();
   });
 });
