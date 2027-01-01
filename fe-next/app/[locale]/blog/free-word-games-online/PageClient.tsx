@@ -24,13 +24,13 @@ export default function FreeWordGamesOnlinePageClient(): React.ReactElement {
   const relatedArticlesData = [
     { slug: 'best-boggle-alternatives-2026', title: 'Word Games Like Boggle: 6 Free Alternatives', excerpt: '', readTime: '10 min read', category: 'Reviews', image: '' },
     { slug: 'boggle-vs-scrabble', title: 'Boggle vs Scrabble: The Honest Showdown', excerpt: '', readTime: '12 min read', category: 'Versus', image: '' },
-    { slug: 'daily-challenge-strategies', title: '7 Proven Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
-    { slug: '10-surprising-benefits-word-games', title: '10 Surprising Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
+    { slug: 'daily-challenge-strategies', title: 'Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
+    { slug: '10-surprising-benefits-word-games', title: 'Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
     { slug: 'why-word-games-are-addictive', title: 'Why You Can\'t Stop Playing Word Games', excerpt: '', readTime: '11 min read', category: 'Psychology', image: '' },
     { slug: 'multiplayer-word-games-social', title: 'Multiplayer Word Games and Social Play', excerpt: '', readTime: '8 min read', category: 'Social', image: '' },
     { slug: 'word-games-for-brain-training', title: 'Word Games for Brain Training: The Research', excerpt: '', readTime: '12 min read', category: 'Brain Health', image: '' },
     { slug: 'improve-word-game-skills', title: 'How to Improve Your Word Game Skills', excerpt: '', readTime: '8 min read', category: 'Strategy', image: '' },
-    { slug: 'top-player-secrets', title: '7 Secrets Top Players Don\'t Want You to Know', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
+    { slug: 'top-player-secrets', title: 'What Top Word Game Players Do Differently', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
   ];
 
   return (
@@ -60,7 +60,7 @@ export default function FreeWordGamesOnlinePageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

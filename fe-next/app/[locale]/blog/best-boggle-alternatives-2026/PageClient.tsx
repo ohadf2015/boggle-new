@@ -11,6 +11,7 @@ import { contentByLocale } from './content';
 import { faqByLocale, faqHeadingByLocale } from './faq';
 import { AuthorBioCard } from '@/components/blog/AuthorBioCard';
 import { BlogPostLayout } from '@/components/blog/BlogPostLayout';
+import { BlogProse } from '@/components/blog/BlogProse';
 
 export default function BoggleAlternativesPageClient(): React.ReactElement {
   const { language } = useLanguage();
@@ -40,11 +41,11 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
   };
 
   const comparisonHeaders: Record<string, { game: string; realtime: string; payToWin: string; modes: string; free: string }> = {
-    en: { game: 'Game', realtime: 'Real-time', payToWin: 'Pay-to-Win', modes: 'Modes', free: 'Free' },
-    he: { game: 'משחק', realtime: 'זמן אמת', payToWin: 'Pay-to-Win', modes: 'מצבים', free: 'חינמי' },
-    sv: { game: 'Spel', realtime: 'Realtid', payToWin: 'Pay-to-Win', modes: 'Lägen', free: 'Gratis' },
-    ja: { game: 'ゲーム', realtime: 'リアルタイム', payToWin: '課金勝利', modes: 'モード', free: '無料' },
-    es: { game: 'Juego', realtime: 'Tiempo real', payToWin: 'Pay-to-Win', modes: 'Modos', free: 'Gratis' },
+    en: { game: 'Game', realtime: 'Timed rounds', payToWin: 'Pay-to-Win', modes: 'Modes', free: 'Free' },
+    he: { game: 'משחק', realtime: 'סיבובים עם שעון', payToWin: 'Pay-to-Win', modes: 'מצבים', free: 'חינמי' },
+    sv: { game: 'Spel', realtime: 'Rundor på tid', payToWin: 'Pay-to-Win', modes: 'Lägen', free: 'Gratis' },
+    ja: { game: 'ゲーム', realtime: '時間制限つき', payToWin: '課金勝利', modes: 'モード', free: '無料' },
+    es: { game: 'Juego', realtime: 'Rondas con reloj', payToWin: 'Pay-to-Win', modes: 'Modos', free: 'Gratis' },
   };
 
   const yesNoByLocale: Record<string, [string, string]> = {
@@ -60,10 +61,10 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
 
   const comparisonRows = [
     { name: 'Wordle', realtime: false, p2w: false, modes: '1', free: true },
-    { name: 'Words With Friends 2', realtime: false, p2w: true, modes: '2', free: true },
+    { name: 'Words With Friends 2', realtime: false, p2w: true, modes: '5+', free: true },
     { name: 'Wordscapes', realtime: false, p2w: false, modes: '1', free: true },
-    { name: 'Boggle With Friends', realtime: true, p2w: true, modes: '2', free: true },
-    { name: 'Word Blitz', realtime: true, p2w: false, modes: '1', free: true },
+    { name: 'Boggle With Friends', realtime: true, p2w: true, modes: '4', free: true },
+    { name: 'Word Blitz', realtime: true, p2w: null, modes: '3', free: true },
     { name: 'LexiClash', realtime: true, p2w: false, modes: '6+', free: true },
   ];
 
@@ -84,11 +85,11 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
   };
   const relatedHeading = relatedHeadingByLocale[locale] || relatedHeadingByLocale.en;
   const relatedArticlesData = [
-    { slug: '10-surprising-benefits-word-games', title: '10 Surprising Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
+    { slug: '10-surprising-benefits-word-games', title: 'Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
     { slug: 'science-behind-word-games', title: 'The Science Behind Word Games', excerpt: '', readTime: '6 min read', category: 'Science', image: '' },
-    { slug: 'daily-challenge-strategies', title: '7 Proven Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
+    { slug: 'daily-challenge-strategies', title: 'Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
     { slug: 'multilingual-word-learning', title: 'Multilingual Word Learning Through Games', excerpt: '', readTime: '8 min read', category: 'Language', image: '' },
-    { slug: 'top-player-secrets', title: '7 Secrets Top Players Don\'t Want You to Know', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
+    { slug: 'top-player-secrets', title: 'What Top Word Game Players Do Differently', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
     { slug: 'improve-word-game-skills', title: 'How to Improve Your Word Game Skills', excerpt: '', readTime: '8 min read', category: 'Strategy', image: '' },
     { slug: 'why-word-games-are-addictive', title: 'Why You Can\'t Stop Playing Word Games', excerpt: '', readTime: '11 min read', category: 'Psychology', image: '' },
     { slug: 'most-popular-word-games-2026', title: 'New and Popular Word Games of 2026', excerpt: '', readTime: '8 min read', category: 'Trends', image: '' },
@@ -101,7 +102,7 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="pink"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2025-12-01"
       readTime={content.readTime}
@@ -148,7 +149,7 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
               key={`${section.slug || index}-p-${pIndex}`}
               className="mb-4 leading-relaxed"
             >
-              {paragraph}
+              <BlogProse text={paragraph} />
             </p>
           ))}
 
@@ -201,7 +202,7 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
                         {row.name}
                       </td>
                       <td className="px-3 py-2 text-center">{row.realtime ? '\u2705' : '\u274c'}</td>
-                      <td className="px-3 py-2 text-center">{row.p2w ? yes : no}</td>
+                      <td className="px-3 py-2 text-center">{row.p2w === null ? '–' : row.p2w ? yes : no}</td>
                       <td className="px-3 py-2 text-center">{row.modes}</td>
                       <td className="px-3 py-2 text-center">{row.free ? '\u2705' : '\u274c'}</td>
                     </tr>

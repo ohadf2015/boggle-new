@@ -102,17 +102,17 @@ const guidesSeoContent: Record<string, {
 const metaTitles: Record<string, string> = {
   en: 'Strategy Guides - Master Every Game Mode | LexiClash',
   he: 'מדריכי אסטרטגיה - שלטו בכל מצב משחק | לקסיקלאש',
-  sv: 'Strategiguider - Bemestra Varje Spelmod | LexiClash',
+  sv: 'Strategiguider - Bemästra Varje Spelmod | LexiClash',
   ja: '攻略ガイド - すべてのゲームモードをマスター | LexiClash',
-  es: 'Guias de Estrategia - Domina Cada Modo de Juego | LexiClash',
+  es: 'Guías de Estrategia - Domina Cada Modo de Juego | LexiClash',
 };
 
 const metaDescriptions: Record<string, string> = {
   en: 'Expert strategy guides for LexiClash Classic, Blast, and Word Hunt modes. Tips, techniques, and scoring strategies from top players.',
   he: 'מדריכי אסטרטגיה מומחים למצבי קלאסי, בלאסט וציד מילים של לקסיקלאש.',
-  sv: 'Expertstrategiguider for LexiClash Klassiskt, Blast och Word Hunt-lage.',
+  sv: 'Expertstrategiguider för LexiClash-lägena Klassiskt, Blast och Word Hunt.',
   ja: 'LexiClashクラシック、ブラスト、ワードハントモードのエキスパート攻略ガイド。',
-  es: 'Guias de estrategia experta para los modos Clasico, Blast y Word Hunt de LexiClash.',
+  es: 'Guías de estrategia experta para los modos Clásico, Blast y Word Hunt de LexiClash.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

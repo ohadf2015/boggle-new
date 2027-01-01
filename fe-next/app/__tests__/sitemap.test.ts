@@ -1,4 +1,5 @@
 import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
+import { isNearDuplicate } from '@/lib/seo/nearDuplicatePages';
 import { describe, it, expect } from 'vitest';
 import sitemap from '../sitemap';
 import { EDUCATION_PAGES } from '@/lib/seo/educationPageLinks';
@@ -47,7 +48,7 @@ describe('sitemap', () => {
    */
   const EDUCATION_LANDINGS = EDUCATION_PAGES.filter((p) => p.slug !== 'lists').map((p) => `/education/${p.slug}`);
   const ALL_LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
-  const localesFor = (path: string) => ALL_LOCALES.filter((l) => hasBodyInLocale(path, l));
+  const localesFor = (path: string) => ALL_LOCALES.filter((l) => hasBodyInLocale(path, l) && !isNearDuplicate(path, l));
 
   it('emits every education landing in each locale it is written in', () => {
     expect(EDUCATION_LANDINGS).toHaveLength(EDUCATION_PAGES.length - 1);

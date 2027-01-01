@@ -15,7 +15,7 @@ export const HOST_SETTINGS: ReadonlyArray<{ label: string; value: string }> = [
 
 export const TWO_PLAYER_FAQ = {
   q: 'Can two people play Boggle online?',
-  a: 'Yes. A room works with just two players: create one, send the 4-letter code or the link, and you both play the same board at the same time. If you both have accounts and are friends on LexiClash, you can also send a challenge: "Beat my score" lets you play first and gives your friend the score to beat, and "Play live" starts a real-time race when they accept.',
+  a: 'You can play LexiClash, a Boggle-style game, with just two players: create a room, send the 4-letter code or the link, and you both play the same board at the same time. If you both have accounts and are friends on LexiClash, you can also send a challenge: "Beat my score" lets you play first and gives your friend the score to beat, and "Play live" starts a real-time race when they accept.',
 };
 
 export function RoundSetupSection() {
@@ -26,7 +26,7 @@ export function RoundSetupSection() {
     >
       <div className="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
         <div className="flex flex-col gap-3">
-          <h3 className="font-neo-display text-xl font-bold">Boggle online on a 6×6 board, or 5×5, or 7×7</h3>
+          <h3 className="font-neo-display text-xl font-bold">A Boggle-style board in 6×6, 5×5 or 7×7</h3>
           <CompareTable
             highlight={-1}
             columns={['Board', 'Letters', 'What it plays like']}
@@ -52,7 +52,7 @@ export function RoundSetupSection() {
       </div>
       <Prose className="grid max-w-none gap-6 space-y-0 md:grid-cols-2">
         <div className="space-y-2">
-          <h3>Boggle online for 2 players</h3>
+          <h3>A Boggle-style game for 2 players</h3>
           <p>{TWO_PLAYER_FAQ.a}</p>
         </div>
         <div className="space-y-2">

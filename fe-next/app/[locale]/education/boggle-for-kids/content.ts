@@ -18,6 +18,7 @@ const LEARNING = {
 
 const EN: EducationLandingContent = {
   accent: 'pink',
+  schemaName: 'Boggle-style word game for kids',
   meta: {
     title: 'Boggle Online for Kids — Free, No Signup, No Download | LexiClash',
     description:
@@ -34,21 +35,21 @@ const EN: EducationLandingContent = {
   hero: {
     facts: ['Free to play', 'No kid accounts or emails', 'Short 60–90 second rounds', 'Works on any device'],
     tag: '* Ages 6+ * Family & Classroom *',
-    h1: { part1: 'Boggle for kids:', highlight: 'real words', part2: ', real excitement' },
+    h1: { part1: 'A Boggle-style word game for kids:', highlight: 'real words', part2: ', real excitement' },
     subtitle:
       'Kids hunt for words on a shared letter grid while the clock ticks. A grown-up starts the game, kids join with a simple code — that is the entire setup.',
     primaryCta: { label: 'Start a game for kids', href: '/education/classroom-game' },
     secondaryCta: { label: 'Word lists by grade', href: '/education/lists' },
   },
   answer: {
-    question: 'Is there a free online Boggle game for kids?',
+    question: 'Is there a free online game like Boggle for kids?',
     answer:
       'Yes. LexiClash is a free online Boggle-style word game kids play in any browser — no downloads, no kid accounts, no email addresses. A parent or teacher hosts the game and shares a 6-character code; kids type it in and hunt for words on the same letter grid. Rounds last 60–90 seconds, which suits young attention spans, and every word found is real spelling and vocabulary practice for ages 6 and up.',
   },
   sections: [
     {
       kind: 'table',
-      title: 'Boggle by age: how to set it up for your kid',
+      title: 'A Boggle-style game by age: how to set it up for your kid',
       intro: 'Same game, different scaffolding. The letters get easier to read as kids grow — the fun does not change.',
       columns: ['Age', 'How to play', 'What they practice', 'Round length'],
       rows: [
@@ -60,7 +61,7 @@ const EN: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: 'Set up a kids’ Boggle game in one minute',
+      title: 'Set up a Boggle-style game for kids in one minute',
       intro: 'No accounts, no app store, no parent forms. This is the whole thing.',
       items: [
         {
@@ -104,7 +105,7 @@ const EN: EducationLandingContent = {
     {
       kind: 'cards',
       title: 'Keep the word learning going',
-      intro: 'Boggle is the hook. These pages turn it into steady practice.',
+      intro: 'The letter grid is the hook. These pages turn it into steady practice.',
       items: [
         {
           tag: 'Practice',
@@ -129,7 +130,7 @@ const EN: EducationLandingContent = {
         },
         {
           tag: 'For teachers',
-          title: 'Boggle for the classroom',
+          title: 'Boggle-style classroom game',
           desc: 'Running this for a whole class? The classroom guide covers formats, timing and word lists.',
           href: '/education/boggle-for-the-classroom',
           cta: 'Classroom guide',
@@ -143,15 +144,15 @@ const EN: EducationLandingContent = {
       a: 'Kids join a hosted game only by typing the 6-character code the grown-up shares, so the players in a round are exactly the people you invited. Kids never create accounts, never enter an email, and never see a signup form.',
     },
     {
-      q: 'Is Boggle online free for kids?',
+      q: 'Is this Boggle-style game free for kids?',
       a: 'Yes. The core game is free — a hosted round, the shared board and the scoreboard all cost nothing. Teacher Pro (7 days free with a card, then $9/mo) is for teachers who want class tools: their own lists, homework and reports.',
     },
     {
-      q: 'What age is online Boggle good for?',
+      q: 'What age is a Boggle-style game good for?',
       a: 'Around ages 6 and up. Ages 6–8 do best in pairs with a grown-up; from about age 8 kids play solo happily; teens treat the live scoreboard as a real competition.',
     },
     {
-      q: 'Does Boggle actually help with spelling and vocabulary?',
+      q: 'Do Boggle-style games actually help with spelling and vocabulary?',
       a: 'Yes. Every round asks kids to recognize letter patterns, build real words and read them under time pressure — that is spelling and vocabulary practice. Load a grade-level word list to aim the practice at what your kid is learning now.',
     },
     {
@@ -163,15 +164,16 @@ const EN: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'Spelling bee practice', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: 'Sight words practice', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: 'Boggle for the classroom', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: 'Boggle-style classroom game', accent: 'purple' },
     { href: '/education', label: 'Education hub', accent: 'pink' },
   ],
-  breadcrumb: { home: 'Home', hub: 'Education', current: 'Boggle for Kids' },
+  breadcrumb: { home: 'Home', hub: 'Education', current: 'Boggle-Style Game for Kids' },
   learning: LEARNING,
 };
 
 const HE: EducationLandingContent = {
   accent: 'pink',
+  schemaName: 'משחק מילים בסגנון בוגל לילדים',
   meta: {
     title: 'בוגל אונליין לילדים — חינם, בלי הרשמה, בלי הורדה | LexiClash',
     description:
@@ -187,21 +189,21 @@ const HE: EducationLandingContent = {
   hero: {
     facts: ['חינם למשחק', 'בלי חשבונות או מיילים לילדים', 'סבבים קצרים של 60–90 שניות', 'עובד על כל מכשיר'],
     tag: '* מגיל 6 * משפחה וכיתה *',
-    h1: { part1: 'בוגל לילדים:', highlight: 'מילים אמיתיות', part2: ', התרגשות אמיתית' },
+    h1: { part1: 'משחק מילים בסגנון בוגל לילדים:', highlight: 'מילים אמיתיות', part2: ', התרגשות אמיתית' },
     subtitle:
       'ילדים מחפשים מילים על לוח אותיות משותף בזמן שהשעון מתקתק. מבוגר מתחיל את המשחק, הילדים מצטרפים עם קוד פשוט — וזו כל ההקמה.',
     primaryCta: { label: 'התחילו משחק לילדים', href: '/education/classroom-game' },
     secondaryCta: { label: 'רשימות מילים לפי שכבה', href: '/education/lists' },
   },
   answer: {
-    question: 'יש משחק בוגל אונליין חינמי לילדים?',
+    question: 'יש משחק אונליין חינמי בסגנון בוגל לילדים?',
     answer:
       'כן. LexiClash הוא משחק מילים חינמי בסגנון בוגל שילדים משחקים בכל דפדפן — בלי הורדות, בלי חשבונות לילדים, בלי כתובות מייל. הורה או מורה מארח את המשחק ומשתף קוד בן 6 תווים; הילדים מקלידים אותו ומחפשים מילים על אותו לוח אותיות. סבב נמשך 60–90 שניות, מה שמתאים לטווח הקשב של ילדים, וכל מילה שנמצאת היא תרגול איות ואוצר מילים אמיתי מגיל 6 ומעלה.',
   },
   sections: [
     {
       kind: 'table',
-      title: 'בוגל לפי גיל: איך להתאים את המשחק לילד שלכם',
+      title: 'משחק בסגנון בוגל לפי גיל: איך להתאים את המשחק לילד שלכם',
       intro: 'אותו משחק, חיבוק שונה לכל גיל. האותיות נעשות קלות יותר לקריאה ככל שהילדים גדלים — הכיף לא משתנה.',
       columns: ['גיל', 'איך משחקים', 'מה מתרגלים', 'אורך סבב'],
       rows: [
@@ -213,7 +215,7 @@ const HE: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: 'מקימים משחק בוגל לילדים בדקה אחת',
+      title: 'מקימים משחק בסגנון בוגל לילדים בדקה אחת',
       intro: 'בלי חשבונות, בלי חנות אפליקציות, בלי טפסי הורים. זה הכול.',
       items: [
         {
@@ -257,7 +259,7 @@ const HE: EducationLandingContent = {
     {
       kind: 'cards',
       title: 'ממשיכים את לימוד המילים',
-      intro: 'בוגל הוא הוו. העמודים האלה הופכים אותו לתרגול קבוע.',
+      intro: 'לוח האותיות הוא הפיתיון. העמודים האלה הופכים אותו לתרגול קבוע.',
       items: [
         {
           tag: 'תרגול',
@@ -282,7 +284,7 @@ const HE: EducationLandingContent = {
         },
         {
           tag: 'למורים',
-          title: 'בוגל לכיתה',
+          title: 'משחק בסגנון בוגל לכיתה',
           desc: 'מריצים את זה לכיתה שלמה? המדריך הכיתתי מכסה פורמטים, תזמון ורשימות מילים.',
           href: '/education/boggle-for-the-classroom',
           cta: 'מדריך כיתתי',
@@ -296,15 +298,15 @@ const HE: EducationLandingContent = {
       a: 'ילדים מצטרפים למשחק מאורח רק על ידי הקלדת הקוד בן 6 התווים שהמבוגר משתף, כך שהשחקנים בסבב הם בדיוק מי שהזמנתם. ילדים אף פעם לא פותחים חשבונות, לא מזינים מייל ולא רואים טופס הרשמה.',
     },
     {
-      q: 'האם בוגל אונליין חינם לילדים?',
+      q: 'האם המשחק הזה, בסגנון בוגל, חינם לילדים?',
       a: 'כן. משחק הליבה חינם — סבב מאורח, הלוח המשותף וטבלת התוצאות לא עולים כלום. תוכנית פרו למורים (7 ימים חינם עם כרטיס, ואז $9 לחודש) מיועדת למורים שרוצים כלי כיתה: רשימות משלהם, שיעורי בית ודוחות.',
     },
     {
-      q: 'לאיזה גיל מתאים בוגל אונליין?',
+      q: 'לאיזה גיל מתאים משחק בסגנון בוגל?',
       a: 'בערך מגיל 6 ומעלה. בגילאי 6–8 עדיף בזוגות עם מבוגר; מגיל 8 בערך ילדים משחקים לבד בהנאה; בני נוער מתייחסים לטבלת המובילים החיה כתחרות של ממש.',
     },
     {
-      q: 'האם בוגל באמת עוזר לאיות ואוצר מילים?',
+      q: 'האם משחקים בסגנון בוגל באמת עוזרים לאיות ואוצר מילים?',
       a: 'כן. כל סבב מבקש מהילדים לזהות דפוסי אותיות, לבנות מילים אמיתיות ולקרוא אותן תחת לחץ זמן — וזה תרגול איות ואוצר מילים לכל דבר. טענו רשימת מילים ברמת הכיתה כדי לכוון את התרגול למה שהילד לומד עכשיו.',
     },
     {
@@ -316,15 +318,16 @@ const HE: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'תרגול איות', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: 'תרגול מילים נפוצות', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: 'בוגל לכיתה', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: 'משחק בסגנון בוגל לכיתה', accent: 'purple' },
     { href: '/education', label: 'מרכז החינוך', accent: 'pink' },
   ],
-  breadcrumb: { home: 'בית', hub: 'חינוך', current: 'בוגל לילדים' },
+  breadcrumb: { home: 'בית', hub: 'חינוך', current: 'משחק בסגנון בוגל לילדים' },
   learning: LEARNING,
 };
 
 const ES: EducationLandingContent = {
   accent: 'pink',
+  schemaName: 'Juego de palabras estilo Boggle para niños',
   meta: {
     title: 'Boggle online para niños — Gratis, sin registro, sin descarga | LexiClash',
     description:
@@ -340,21 +343,21 @@ const ES: EducationLandingContent = {
   hero: {
     facts: ['Gratis para jugar', 'Sin cuentas ni correos de niños', 'Rondas cortas de 60–90 segundos', 'Funciona en cualquier dispositivo'],
     tag: '* Desde 6 años * Familia y aula *',
-    h1: { part1: 'Boggle para niños:', highlight: 'palabras reales', part2: ', emoción real' },
+    h1: { part1: 'Juego de palabras estilo Boggle para niños:', highlight: 'palabras reales', part2: ', emoción real' },
     subtitle:
       'Los niños buscan palabras en una cuadrícula de letras compartida mientras el reloj avanza. Un adulto inicia el juego, los niños se unen con un código simple — esa es toda la preparación.',
     primaryCta: { label: 'Iniciar un juego para niños', href: '/education/classroom-game' },
     secondaryCta: { label: 'Listas de palabras por grado', href: '/education/lists' },
   },
   answer: {
-    question: '¿Existe un juego de Boggle online gratis para niños?',
+    question: '¿Existe un juego online gratis estilo Boggle para niños?',
     answer:
       'Sí. LexiClash es un juego de palabras online gratis estilo Boggle que los niños juegan en cualquier navegador — sin descargas, sin cuentas de niños, sin correos electrónicos. Un padre o docente organiza el juego y comparte un código de 6 caracteres; los niños lo escriben y buscan palabras en la misma cuadrícula de letras. Las rondas duran 60–90 segundos, ideal para la atención infantil, y cada palabra encontrada es práctica real de ortografía y vocabulario desde los 6 años.',
   },
   sections: [
     {
       kind: 'table',
-      title: 'Boggle por edad: cómo adaptarlo a tu hijo',
+      title: 'Un juego estilo Boggle por edad: cómo adaptarlo a tu hijo',
       intro: 'El mismo juego, distinto acompañamiento. Las letras se hacen más fáciles a medida que crecen — la diversión no cambia.',
       columns: ['Edad', 'Cómo jugar', 'Qué practican', 'Duración'],
       rows: [
@@ -366,7 +369,7 @@ const ES: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: 'Prepara un Boggle para niños en un minuto',
+      title: 'Prepara un juego estilo Boggle para niños en un minuto',
       intro: 'Sin cuentas, sin tienda de apps, sin formularios. Esto es todo.',
       items: [
         {
@@ -410,7 +413,7 @@ const ES: EducationLandingContent = {
     {
       kind: 'cards',
       title: 'Sigue con el aprendizaje de palabras',
-      intro: 'Boggle es el anzuelo. Estas páginas lo convierten en práctica constante.',
+      intro: 'La cuadrícula de letras es el anzuelo. Estas páginas lo convierten en práctica constante.',
       items: [
         {
           tag: 'Práctica',
@@ -435,7 +438,7 @@ const ES: EducationLandingContent = {
         },
         {
           tag: 'Para docentes',
-          title: 'Boggle para el aula',
+          title: 'Juego estilo Boggle para el aula',
           desc: '¿Lo organizas para toda una clase? La guía del aula cubre formatos, tiempos y listas de palabras.',
           href: '/education/boggle-for-the-classroom',
           cta: 'Guía del aula',
@@ -449,15 +452,15 @@ const ES: EducationLandingContent = {
       a: 'Los niños se unen a un juego organizado solo escribiendo el código de 6 caracteres que comparte el adulto, así que los jugadores de una ronda son exactamente las personas que invitaste. Los niños nunca crean cuentas, nunca ingresan un correo y nunca ven un formulario de registro.',
     },
     {
-      q: '¿Es gratis el Boggle online para niños?',
+      q: '¿Es gratis este juego estilo Boggle para niños?',
       a: 'Sí. El juego principal es gratis — una ronda organizada, el tablero compartido y el marcador no cuestan nada. Teacher Pro (7 días gratis con tarjeta, después $9/mes) es para docentes que quieren herramientas de clase: sus propias listas, tareas e informes.',
     },
     {
-      q: '¿Para qué edad es bueno el Boggle online?',
+      q: '¿Para qué edad es bueno un juego estilo Boggle?',
       a: 'Aproximadamente desde los 6 años. De 6 a 8 juegan mejor en parejas con un adulto; desde los 8 juegan solos con gusto; los adolescentes toman el marcador en vivo como una competencia real.',
     },
     {
-      q: '¿El Boggle realmente ayuda con la ortografía y el vocabulario?',
+      q: '¿Los juegos estilo Boggle realmente ayudan con la ortografía y el vocabulario?',
       a: 'Sí. Cada ronda pide a los niños reconocer patrones de letras, formar palabras reales y leerlas bajo presión de tiempo — eso es práctica de ortografía y vocabulario. Carga una lista de su grado para apuntar la práctica a lo que tu hijo está aprendiendo ahora.',
     },
     {
@@ -469,15 +472,16 @@ const ES: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'Práctica de ortografía', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: 'Palabras frecuentes', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: 'Boggle para el aula', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: 'Juego estilo Boggle para el aula', accent: 'purple' },
     { href: '/education', label: 'Centro de educación', accent: 'pink' },
   ],
-  breadcrumb: { home: 'Inicio', hub: 'Educación', current: 'Boggle para niños' },
+  breadcrumb: { home: 'Inicio', hub: 'Educación', current: 'Juego estilo Boggle para niños' },
   learning: LEARNING,
 };
 
 const SV: EducationLandingContent = {
   accent: 'pink',
+  schemaName: 'Boggle-liknande ordspel för barn',
   meta: {
     title: 'Boggle online för barn — Gratis, ingen registrering, ingen nedladdning | LexiClash',
     description:
@@ -493,21 +497,21 @@ const SV: EducationLandingContent = {
   hero: {
     facts: ['Gratis att spela', 'Inga barnkonton eller e-post', 'Korta rundor på 60–90 sekunder', 'Fungerar på alla enheter'],
     tag: '* Från 6 år * Familj och klassrum *',
-    h1: { part1: 'Boggle för barn:', highlight: 'riktiga ord', part2: ', riktig spänning' },
+    h1: { part1: 'Boggle-liknande ordspel för barn:', highlight: 'riktiga ord', part2: ', riktig spänning' },
     subtitle:
       'Barn letar ord på ett delat bokstavsrutnät medan klockan tickar. En vuxen startar spelet, barnen ansluter med en enkel kod — det är hela uppsättningen.',
     primaryCta: { label: 'Starta ett spel för barn', href: '/education/classroom-game' },
     secondaryCta: { label: 'Ordlistor per årskurs', href: '/education/lists' },
   },
   answer: {
-    question: 'Finns det ett gratis Boggle-spel online för barn?',
+    question: 'Finns det ett gratis Boggle-liknande spel online för barn?',
     answer:
       'Ja. LexiClash är ett gratis Boggle-liknande ordspel online som barn spelar i valfri webbläsare — inga nedladdningar, inga barnkonton, inga e-postadresser. En förälder eller lärare är värd för spelet och delar en 6-teckenskod; barnen skriver in den och letar ord på samma bokstavsrutnät. Rundorna tar 60–90 sekunder, vilket passar barns koncentrationsspann, och varje ord som hittas är riktig stavnings- och ordförrådsträning från 6 år och uppåt.',
   },
   sections: [
     {
       kind: 'table',
-      title: 'Boggle efter ålder: så anpassar du spelet för ditt barn',
+      title: 'Ett Boggle-liknande spel efter ålder: så anpassar du spelet för ditt barn',
       intro: 'Samma spel, olika stöd. Bokstäverna blir lättare att läsa allteftersom barnen växer — skojet förändras inte.',
       columns: ['Ålder', 'Så spelar man', 'Vad de tränar', 'Rundlängd'],
       rows: [
@@ -519,7 +523,7 @@ const SV: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: 'Sätt upp ett Boggle-spel för barn på en minut',
+      title: 'Sätt upp ett Boggle-liknande spel för barn på en minut',
       intro: 'Inga konton, ingen app-butik, inga föräldraformulär. Det här är allt.',
       items: [
         {
@@ -563,7 +567,7 @@ const SV: EducationLandingContent = {
     {
       kind: 'cards',
       title: 'Fortsätt ord-inlärningen',
-      intro: 'Boggle är kroken. De här sidorna gör det till regelbunden träning.',
+      intro: 'Bokstavsrutnätet är kroken. De här sidorna gör det till regelbunden träning.',
       items: [
         {
           tag: 'Träning',
@@ -588,7 +592,7 @@ const SV: EducationLandingContent = {
         },
         {
           tag: 'För lärare',
-          title: 'Boggle för klassrummet',
+          title: 'Boggle-liknande spel för klassrummet',
           desc: 'Kör du det här för en hel klass? Klassrumsguiden täcker format, tajming och ordlistor.',
           href: '/education/boggle-for-the-classroom',
           cta: 'Klassrumsguide',
@@ -602,15 +606,15 @@ const SV: EducationLandingContent = {
       a: 'Barn ansluter till ett värdlett spel bara genom att skriva in den 6-teckenskod som den vuxne delar, så spelarna i en runda är exakt de personer du bjudit in. Barn skapar aldrig konton, anger aldrig en e-postadress och ser aldrig ett registreringsformulär.',
     },
     {
-      q: 'Är Boggle online gratis för barn?',
+      q: 'Är det här Boggle-liknande spelet gratis för barn?',
       a: 'Ja. Grundspelet är gratis — en värdledd runda, den delade tavlan och resultattavlan kostar ingenting. Teacher Pro (7 dagar gratis med kort, sedan $9/mån) är för lärare som vill ha klassverktyg: egna listor, läxor och rapporter.',
     },
     {
-      q: 'Vilken ålder passar Boggle online för?',
+      q: 'Vilken ålder passar ett Boggle-liknande spel för?',
       a: 'Ungefär från 6 år och uppåt. 6–8-åringar klarar sig bäst i par med en vuxen; från cirka 8 år spelar barn gärna själva; tonåringar ser live-resultattavlan som en riktig tävling.',
     },
     {
-      q: 'Hjälper Boggle faktiskt med stavning och ordförråd?',
+      q: 'Hjälper Boggle-liknande spel faktiskt med stavning och ordförråd?',
       a: 'Ja. Varje runda ber barn känna igen bokstavsmönster, bygga riktiga ord och läsa dem under tidspress — det är stavnings- och ordförrådsträning. Ladda en ordlista på rätt årskursnivå för att rikta träningen mot det ditt barn lär sig just nu.',
     },
     {
@@ -622,15 +626,16 @@ const SV: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'Stavningsträning', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: 'Vanliga ord', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: 'Boggle för klassrummet', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: 'Boggle-liknande spel för klassrummet', accent: 'purple' },
     { href: '/education', label: 'Utbildningshubben', accent: 'pink' },
   ],
-  breadcrumb: { home: 'Hem', hub: 'Utbildning', current: 'Boggle för barn' },
+  breadcrumb: { home: 'Hem', hub: 'Utbildning', current: 'Boggle-liknande spel för barn' },
   learning: LEARNING,
 };
 
 const JA: EducationLandingContent = {
   accent: 'pink',
+  schemaName: '子ども向けのBoggle風単語ゲーム',
   meta: {
     title: '子ども向けオンラインBoggle — 無料・登録不要・ダウンロード不要 | LexiClash',
     description:
@@ -645,21 +650,21 @@ const JA: EducationLandingContent = {
   hero: {
     facts: ['無料でプレイ', '子どものアカウント・メール不要', '60〜90秒の短いラウンド', 'どのデバイスでも動作'],
     tag: '* 6歳以上 * 家族と教室 *',
-    h1: { part1: '子どものためのBoggle:', highlight: '本物の言葉', part2: '、本物のわくわく' },
+    h1: { part1: '子どものためのBoggle風単語ゲーム:', highlight: '本物の言葉', part2: '、本物のわくわく' },
     subtitle:
       '時計が刻む中、子どもたちは共有の文字グリッドで言葉を探します。大人がゲームを始め、子どもは簡単なコードで参加 — 準備はそれだけです。',
     primaryCta: { label: '子ども向けゲームを始める', href: '/education/classroom-game' },
     secondaryCta: { label: '学年別単語リスト', href: '/education/lists' },
   },
   answer: {
-    question: '子ども向けの無料オンラインBoggleはありますか？',
+    question: '子ども向けの無料のBoggle風オンラインゲームはありますか？',
     answer:
       'はい。LexiClashは子どもがどのブラウザでも遊べる無料のBoggle風単語ゲームです — ダウンロード不要、子どものアカウント不要、メールアドレスも不要。親や先生がゲームをホストして6文字のコードを共有すれば、子どもはそれを入力して同じ文字グリッドで言葉を探します。1ラウンドは60〜90秒で子どもの集中力にぴったり。見つけた言葉はすべて、6歳からの本物のスペリングと語彙の練習になります。',
   },
   sections: [
     {
       kind: 'table',
-      title: '年齢別Boggle：お子さまに合わせた設定方法',
+      title: '年齢別・Boggle風ゲーム：お子さまに合わせた設定方法',
       intro: '同じゲームでも、支え方は年齢で変わります。成長とともに文字が読みやすくなっても、楽しさは変わりません。',
       columns: ['年齢', '遊び方', '練習になること', 'ラウンド時間'],
       rows: [
@@ -671,7 +676,7 @@ const JA: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: '子ども向けBoggleを1分でセットアップ',
+      title: '子ども向けBoggle風ゲームを1分でセットアップ',
       intro: 'アカウントも、アプリストアも、保護者フォームも不要。これがすべてです。',
       items: [
         {
@@ -715,7 +720,7 @@ const JA: EducationLandingContent = {
     {
       kind: 'cards',
       title: '言葉の学びを続けよう',
-      intro: 'Boggleは入口。このページたちが継続的な練習に変えます。',
+      intro: '文字グリッドは入口。このページたちが継続的な練習に変えます。',
       items: [
         {
           tag: '練習',
@@ -740,7 +745,7 @@ const JA: EducationLandingContent = {
         },
         {
           tag: '先生向け',
-          title: '教室のためのBoggle',
+          title: '教室のためのBoggle風ゲーム',
           desc: 'クラス全員で遊ぶ場合は、フォーマット・時間配分・単語リストを網羅した教室ガイドへ。',
           href: '/education/boggle-for-the-classroom',
           cta: '教室ガイド',
@@ -754,15 +759,15 @@ const JA: EducationLandingContent = {
       a: '子どもがホスト型ゲームに参加できるのは、大人が共有した6文字のコードを入力した場合だけです。つまりラウンドにいるのは、あなたが招待した人だけ。子どもはアカウントを作らず、メールを入力せず、登録フォームを見ることもありません。',
     },
     {
-      q: '子ども向けのオンラインBoggleは無料ですか？',
+      q: 'このBoggle風ゲームは子どもも無料で遊べますか？',
       a: 'はい。基本のゲームは無料です — ホスト型ラウンド、共有ボード、スコアボードにお金はかかりません。自分の単語リスト、宿題、レポートなどクラス向けの機能を使いたい先生にはTeacher Pro（カード登録で7日間無料、その後は月$9）があります。',
     },
     {
-      q: 'オンラインBoggleは何歳向けですか？',
+      q: 'Boggle風ゲームは何歳向けですか？',
       a: 'おおよそ6歳以上です。6〜8歳は大人とペアが最適、8歳頃からは一人で楽しめ、10代はライブスコアボードを本気の競争として楽しみます。',
     },
     {
-      q: 'Boggleは本当にスペリングや語彙の役に立ちますか？',
+      q: 'Boggle風ゲームは本当にスペリングや語彙の役に立ちますか？',
       a: 'はい。毎ラウンド、子どもは文字パターンを認識し、本物の単語を作り、時間制限の中で読むことを求められます — それはそのままスペリングと語彙の練習です。学年レベルの単語リストを読み込めば、今学んでいることに練習を合わせられます。',
     },
     {
@@ -774,15 +779,16 @@ const JA: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'スペリング練習', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: '頻出単語の練習', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: '教室のためのBoggle', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: '教室のためのBoggle風ゲーム', accent: 'purple' },
     { href: '/education', label: '教育ハブ', accent: 'pink' },
   ],
-  breadcrumb: { home: 'ホーム', hub: '教育', current: '子ども向けBoggle' },
+  breadcrumb: { home: 'ホーム', hub: '教育', current: '子ども向けBoggle風ゲーム' },
   learning: LEARNING,
 };
 
 const RU: EducationLandingContent = {
   accent: 'pink',
+  schemaName: 'Игра в слова в стиле Боггла для детей',
   meta: {
     title: 'Боггл онлайн для детей — бесплатно, без регистрации и скачиваний | LexiClash',
     description:
@@ -797,21 +803,21 @@ const RU: EducationLandingContent = {
   hero: {
     facts: ['Бесплатно', 'Без аккаунтов и почты для детей', 'Короткие раунды 60–90 секунд', 'Работает на любом устройстве'],
     tag: '* С 6 лет * Семья и класс *',
-    h1: { part1: 'Боггл для детей:', highlight: 'настоящие слова', part2: ', настоящий азарт' },
+    h1: { part1: 'Игра в слова в стиле Боггла для детей:', highlight: 'настоящие слова', part2: ', настоящий азарт' },
     subtitle:
       'Дети ищут слова на общем поле букв, пока тикают часы. Взрослый запускает игру, дети заходят по простому коду — это вся подготовка.',
     primaryCta: { label: 'Начать игру для детей', href: '/education/classroom-game' },
     secondaryCta: { label: 'Списки слов по классам', href: '/education/lists' },
   },
   answer: {
-    question: 'Есть ли бесплатный онлайн-Боггл для детей?',
+    question: 'Есть ли бесплатная онлайн-игра в стиле Боггла для детей?',
     answer:
       'Да. LexiClash — бесплатная словесная игра в стиле Боггла, в которую дети играют в любом браузере: без скачиваний, без детских аккаунтов, без электронной почты. Родитель или учитель создаёт игру и делится кодом из 6 символов; дети вводят его и ищут слова на том же поле букв. Раунд длится 60–90 секунд, что подходит детскому вниманию, а каждое найденное слово — настоящая практика орфографии и словарного запаса с 6 лет.',
   },
   sections: [
     {
       kind: 'table',
-      title: 'Боггл по возрастам: как настроить игру под ребёнка',
+      title: 'Игра в стиле Боггла по возрастам: как настроить игру под ребёнка',
       intro: 'Одна игра, разная поддержка. С возрастом буквы читаются легче — веселье не меняется.',
       columns: ['Возраст', 'Как играть', 'Что тренируют', 'Длина раунда'],
       rows: [
@@ -823,7 +829,7 @@ const RU: EducationLandingContent = {
     },
     {
       kind: 'steps',
-      title: 'Запустите детский Боггл за одну минуту',
+      title: 'Запустите детскую игру в стиле Боггла за одну минуту',
       intro: 'Без аккаунтов, без магазина приложений, без родительских анкет. Это всё.',
       items: [
         {
@@ -867,7 +873,7 @@ const RU: EducationLandingContent = {
     {
       kind: 'cards',
       title: 'Продолжайте учить слова',
-      intro: 'Боггл — это крючок. Эти страницы превращают игру в регулярную практику.',
+      intro: 'Поле букв — это крючок. Эти страницы превращают игру в регулярную практику.',
       items: [
         {
           tag: 'Практика',
@@ -892,7 +898,7 @@ const RU: EducationLandingContent = {
         },
         {
           tag: 'Учителям',
-          title: 'Боггл для класса',
+          title: 'Игра в стиле Боггла для класса',
           desc: 'Запускаете для всего класса? Классное руководство охватывает форматы, тайминг и списки слов.',
           href: '/education/boggle-for-the-classroom',
           cta: 'Руководство для класса',
@@ -906,15 +912,15 @@ const RU: EducationLandingContent = {
       a: 'Дети заходят в созданную игру только введя код из 6 символов, которым поделился взрослый, поэтому игроки раунда — ровно те, кого вы пригласили. Дети никогда не создают аккаунты, не вводят почту и не видят форм регистрации.',
     },
     {
-      q: 'Бесплатен ли онлайн-Боггл для детей?',
+      q: 'Бесплатна ли эта игра в стиле Боггла для детей?',
       a: 'Да. Основная игра бесплатна — раунд с ведущим, общее поле и таблица результатов ничего не стоят. Teacher Pro (7 дней бесплатно с картой, затем $9/мес.) нужен учителям, которым важны инструменты для класса: свои списки, домашние задания и отчёты.',
     },
     {
-      q: 'Для какого возраста подходит онлайн-Боггл?',
+      q: 'Для какого возраста подходит игра в стиле Боггла?',
       a: 'Примерно с 6 лет. В 6–8 лет лучше играть в парах со взрослым; примерно с 8 дети с удовольствием играют сами; подростки воспринимают живую таблицу результатов как настоящее соревнование.',
     },
     {
-      q: 'Действительно ли Боггл помогает орфографии и словарному запасу?',
+      q: 'Действительно ли игры в стиле Боггла помогают орфографии и словарному запасу?',
       a: 'Да. Каждый раунд просит ребёнка узнавать буквенные паттерны, составлять настоящие слова и читать их на время — это и есть практика орфографии и лексики. Загрузите список слов его класса, чтобы нацелить практику на то, что ребёнок учит сейчас.',
     },
     {
@@ -926,10 +932,10 @@ const RU: EducationLandingContent = {
   related: [
     { href: '/education/spelling-bee-practice', label: 'Практика орфографии', accent: 'cyan' },
     { href: '/education/sight-words-practice', label: 'Частотные слова', accent: 'lime' },
-    { href: '/education/boggle-for-the-classroom', label: 'Боггл для класса', accent: 'purple' },
+    { href: '/education/boggle-for-the-classroom', label: 'Игра в стиле Боггла для класса', accent: 'purple' },
     { href: '/education', label: 'Образовательный центр', accent: 'pink' },
   ],
-  breadcrumb: { home: 'Главная', hub: 'Образование', current: 'Боггл для детей' },
+  breadcrumb: { home: 'Главная', hub: 'Образование', current: 'Игра в стиле Боггла для детей' },
   learning: LEARNING,
 };
 

@@ -31,7 +31,7 @@ const rulesMetadata: Record<string, { title: string; description: string; ogDesc
         ogDescription: 'リアルタイムマルチプレイヤーワードゲーム、LexiClashの遊び方を学びましょう。ゲームルールと勝利戦略の完全ガイド。',
     },
     es: {
-        title: 'Como Jugar LexiClash - Reglas del Juego y Guia de Estrategia',
+        title: 'Cómo Jugar LexiClash - Reglas del Juego y Guía de Estrategia',
         description: 'Aprende a jugar LexiClash en tiempo real. Reglas, puntuación, estrategias y 7 consejos para principiantes. Gratis, sin descarga.',
         ogDescription: 'Aprende a jugar LexiClash, el juego de palabras multijugador en tiempo real. Guía completa con reglas y estrategias ganadoras.',
     },

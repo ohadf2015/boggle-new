@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { APP_SCREEN_ROBOTS } from '@/lib/seo/appScreens';
 import { LandingPage } from '@/components/landing/kit';
 import { loadTranslation } from '@/translations/loadTranslation';
 import { getHelpContent } from '@/components/education/help/content';
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: locale === 'he'
       ? 'כל הדפים באתר לקסיקלאש - משחק מילים מרובה משתתפים חינם'
       : 'All pages on LexiClash - Free multiplayer word game',
+    robots: APP_SCREEN_ROBOTS,
   };
 }
 

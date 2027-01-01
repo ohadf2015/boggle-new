@@ -1,5 +1,9 @@
 import { notFound } from 'next/navigation';
+import { APP_SCREEN_ROBOTS } from '@/lib/seo/appScreens';
 import LessonsPreviewClient from './PreviewClient';
+
+// A loading boundary above this page answers 200 before the redirect or 404 runs.
+export const metadata = { robots: APP_SCREEN_ROBOTS };
 
 export const dynamic = 'force-dynamic';
 

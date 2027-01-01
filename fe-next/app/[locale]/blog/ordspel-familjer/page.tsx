@@ -16,11 +16,11 @@ const SLUG = 'ordspel-familjer';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  sv: 'Ordspel för Familjer: Hur Vi Hittade Något Att Göra Tillsammans Som Faktiskt Funkar',
+  sv: 'Ordspel för familjen: så spelar ni tillsammans',
 };
 
 const metaDescriptions: Record<string, string> = {
-  sv: 'En ärlig redogörelse om hur ordspel blev söndagens familjetradition: från sexåring till mormor på FaceTime. Vad fungerar, vad du bör undvika, och varför Å Ä Ö är viktigt.',
+  sv: 'Ordspel för hela familjen: hur man spelar ihop i olika åldrar, vad som brukar fungera, vad man bör undvika och varför Å, Ä och Ö är viktiga.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

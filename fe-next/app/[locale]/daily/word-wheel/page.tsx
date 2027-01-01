@@ -41,9 +41,9 @@ const wordWheelMeta: Record<string, { title: string; description: string; ogTitl
   },
   sv: {
     title: 'Dagligt Ordhjul - Gratis Ordpussel | LexiClash',
-    description: 'Spela dagliga Ordhjulet — hitta ord fran ett hjul av bokstaver. Nytt pussel varje dag. Samma braede varldsomspannande.',
+    description: 'Spela dagliga Ordhjulet — hitta ord från ett hjul av bokstäver. Nytt pussel varje dag. Samma bräde världsomspännande.',
     ogTitle: 'Dagligt Ordhjul — Dagens Pussel | LexiClash',
-    ogDesc: 'Nytt ordhjul varje dag. Hitta ord, jaga varldsrekordet!',
+    ogDesc: 'Nytt ordhjul varje dag. Hitta ord, jaga världsrekordet!',
   },
   ja: {
     title: 'デイリーワードホイール - 無料ワードパズル | LexiClash',
@@ -53,9 +53,9 @@ const wordWheelMeta: Record<string, { title: string; description: string; ogTitl
   },
   es: {
     title: 'Rueda de Palabras Diaria - Puzzle Gratis | LexiClash',
-    description: 'Juega la Rueda de Palabras Diaria — encuentra palabras en una rueda de letras. Nuevo puzzle cada dia. Mismo tablero mundial. Compite por el record mundial!',
+    description: 'Juega la Rueda de Palabras Diaria — encuentra palabras en una rueda de letras. Nuevo puzzle cada día. Mismo tablero mundial. ¡Compite por el récord mundial!',
     ogTitle: 'Rueda de Palabras Diaria — Puzzle de Hoy | LexiClash',
-    ogDesc: 'Nueva rueda de palabras cada dia. Encuentra palabras, persigue el record mundial!',
+    ogDesc: 'Nueva rueda de palabras cada día. ¡Encuentra palabras, persigue el récord mundial!',
   },
   ru: {
     title: 'Ежедневное колесо слов — Бесплатная головоломка | LexiClash',
@@ -98,14 +98,14 @@ const wordWheelSeoContent: Record<string, { title: string; description: string; 
   },
   sv: {
     title: 'Dagliga Ordhjulet',
-    description: 'Nytt ordhjul varje dag. Hitta ord fran bokstaver i ett hjul.',
-    features: ['Nytt pussel varje dag', 'Samma bokstaver foer alla', 'Alla ord maaste innehaalla mittenbokstaven'],
+    description: 'Nytt ordhjul varje dag. Hitta ord från bokstäver i ett hjul.',
+    features: ['Nytt pussel varje dag', 'Samma bokstäver för alla', 'Alla ord måste innehålla mittenbokstaven'],
     faq: [],
   },
   es: {
-    title: 'Desafio Diario Rueda de Palabras',
-    description: 'Nueva rueda de palabras cada dia. Encuentra palabras usando las letras de la rueda.',
-    features: ['Nuevo puzzle cada dia', 'Mismas letras para todos', 'Todas las palabras deben incluir la letra central'],
+    title: 'Desafío Diario Rueda de Palabras',
+    description: 'Nueva rueda de palabras cada día. Encuentra palabras usando las letras de la rueda.',
+    features: ['Nuevo puzzle cada día', 'Mismas letras para todos', 'Todas las palabras deben incluir la letra central'],
     faq: [],
   },
   ru: {

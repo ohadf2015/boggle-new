@@ -21,7 +21,7 @@ export default function BlastStrategyPageClient(): React.ReactElement {
       backLabel={content.backToGuides}
       category={content.category}
       categoryTone="orange"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       byline="Ohad Fisher"
       readTime={content.readTime}
@@ -38,10 +38,10 @@ export default function BlastStrategyPageClient(): React.ReactElement {
               ))}
             </ol>
           </section>
-          <Section title="Combo Multiplier Table">
+          <Section title="Combo Bonus Table">
             <CompareTable
-              columns={['Level', 'Multiplier', 'Window']}
-              rows={content.comboTable.map((row) => [row.level, row.multiplier, row.window])}
+              columns={['Level', 'Bonus (5 / 7+ letters)', 'Window']}
+              rows={content.comboTable.map((row) => [row.level, row.bonus, row.window])}
             />
           </Section>
         </>

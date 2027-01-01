@@ -19,6 +19,7 @@ import { buildEducationLandingJsonLd, type EducationCta, type EducationLandingCo
 import { untranslatedBodyLang } from '@/lib/seo/bodyLocales';
 import { EducationKitSection } from './EducationKitSections';
 import { EducationKitRelated } from './EducationKitRelated';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { EducationTeacherCtas } from './EducationTeacherCtas';
 import { NoAccountCard } from '@/components/landing/education/NoAccountCard';
 
@@ -61,11 +62,13 @@ export function EducationKitLanding({
   locale,
   path,
   content,
+  heroNote,
 }: {
   locale: string;
   /** Locale-less route, e.g. `/education/brain-breaks-word-games`. */
   path: string;
   content: EducationLandingContent;
+  heroNote?: React.ReactNode;
 }) {
   const slug = path.replace('/education/', '');
   const { hero, answer, heroBanner, footerCta } = content;
@@ -98,6 +101,7 @@ export function EducationKitLanding({
   ) : null;
 
   return (
+    <>
     <LandingPage locale={locale} lang={untranslatedBodyLang(path, locale)} play={primary.label.length <= TOP_BAR_MAX ? primary : undefined}>
       {buildEducationLandingJsonLd({ locale, path, content }).map((node) => (
         <JsonLd key={node['@id']} data={node} />
@@ -151,6 +155,7 @@ export function EducationKitLanding({
             ))}
           </ul>
         )}
+        {heroNote}
       </LandingHero>
 
       <NoAccountCard locale={locale} copy={content.noAccountCopy} />
@@ -192,5 +197,7 @@ export function EducationKitLanding({
         hideTeacherLead={content.districtUpsellHideTeacherCta ?? true}
       />
     </LandingPage>
+    <EducationFooter />
+    </>
   );
 }

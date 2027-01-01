@@ -26,7 +26,7 @@ export default function MostPopularWordGamesPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="cyan"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2026-05-15"
       readTime={content.readTime}

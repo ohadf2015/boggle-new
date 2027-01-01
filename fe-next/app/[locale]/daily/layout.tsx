@@ -212,10 +212,10 @@ export default async function DailyLayout({ children, params }: DailyLayoutProps
       { name: 'שתפו והתחרו', text: 'שתפו את התוצאה, בנו רצף יומי, והתחרו בטבלת מובילים גלובלית.' },
     ],
     sv: [
-      { name: 'Oeppna daglig sida', text: 'Besoek lexiclash.live/daily — ingen registrering eller nedladdning.' },
-      { name: 'Vaelj laege', text: 'Ordjakt (hitta dolt ord paa 10 foersoek) eller Ordhjul (bilda ord fraan bokstaever).' },
-      { name: 'Loes pusslet', text: 'Samma braede foer alla spelare. Anvaend ledtraadar fraan missade gissningar.' },
-      { name: 'Dela och taevla', text: 'Dela resultatet, bygg daglig strak, taevla paa global topplista.' },
+      { name: 'Öppna daglig sida', text: 'Besök lexiclash.live/daily — ingen registrering eller nedladdning.' },
+      { name: 'Välj läge', text: 'Ordjakt (hitta dolt ord på 10 försök) eller Ordhjul (bilda ord från bokstäver).' },
+      { name: 'Lös pusslet', text: 'Samma bräde för alla spelare. Använd ledtrådar från missade gissningar.' },
+      { name: 'Dela och tävla', text: 'Dela resultatet, bygg en daglig svit, tävla på global topplista.' },
     ],
     ja: [
       { name: 'デイリーページを開く', text: 'lexiclash.live/daily にアクセス — 登録・ダウンロード不要。' },
@@ -224,7 +224,7 @@ export default async function DailyLayout({ children, params }: DailyLayoutProps
       { name: 'シェアしてランキングへ', text: '結果をシェアし、デイリーストリークを積み、UTC午前0時にリセットされるグローバルランキングで競争。' },
     ],
     es: [
-      { name: 'Abre la pagina diaria', text: 'Visita lexiclash.live/daily — sin registro ni descarga.' },
+      { name: 'Abre la página diaria', text: 'Visita lexiclash.live/daily — sin registro ni descarga.' },
       { name: 'Elige el modo', text: 'Caza de Palabras (encuentra la palabra oculta en 10 intentos) o Rueda de Palabras (forma palabras desde una rueda).' },
       { name: 'Resuelve el puzzle', text: 'Mismo tablero para todos los jugadores del mundo. Usa pistas de intentos fallidos.' },
       { name: 'Comparte y compite', text: 'Comparte tu resultado, construye una racha diaria y compite en el ranking global que se reinicia a medianoche UTC.' },

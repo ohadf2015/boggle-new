@@ -43,7 +43,7 @@ export default async function EditorialPolicyPage({ params }: PageProps) {
           Editorial Policy &amp; Standards
         </h1>
         <p className="rounded-full border-2 border-neo-black bg-neo-yellow px-3 py-1 text-xs font-bold text-neo-black shadow-hard-sm">
-          Last updated: March 26, 2026 · Owned by the LexiClash Editorial Team
+          Last updated: January 1, 2027 · Ohad Fisher, editor
         </p>
       </header>
 
@@ -60,110 +60,70 @@ export default async function EditorialPolicyPage({ params }: PageProps) {
 
         <Section title="Who Writes for LexiClash">
           <p>
-            Articles are authored by{' '}
-            <Link href={`/${locale}/about/ohad-fisher`}>
-              Ohad Fisher
-            </Link>
-            , founder and editor-in-chief of LexiClash, with eight-plus years of hands-on word-game
-            design, competitive Boggle play, and informal cognitive-science study. Guest contributors
-            are identified by name in the byline and bio card on every post they write.
+            <Link href={`/${locale}/about/ohad-fisher`}>Ohad Fisher</Link>, who founded and runs LexiClash, is the
+            editor and is responsible for everything published here. Many articles compare LexiClash with other word
+            games. LexiClash is our own product, so read those comparisons with that in mind.
           </p>
           <p>
-            Every contributor must disclose conflicts of interest before publication. We do not accept
-            paid placements, sponsored links, or &ldquo;guest posts&rdquo; from agencies. Sponsored
-            content, when it ever occurs, will be clearly labeled <em>Sponsored</em> at the top of the
-            article.
+            We do not accept paid placements, sponsored links or guest posts from agencies.
           </p>
         </Section>
 
         <Section title="How We Research">
           <ol>
             <li>
-              <strong>Primary play.</strong> Every game we cover is played for at least ten hours by
-              the writer before any review or comparison is published. Screenshots and gameplay notes
-              are taken during real sessions, not pulled from press kits.
+              <strong>Other games.</strong> Rules, prices and features are checked against the official site or store
+              page of the game. They change, so check there before you pay for anything.
             </li>
             <li>
-              <strong>Peer-reviewed sources.</strong> Cognitive-science and language-learning claims
-              are sourced from peer-reviewed journals (PubMed, JSTOR, Google Scholar), university
-              publications, or recognized institutions (NIH, WHO, Oxford, Cambridge). We link directly
-              to the source whenever the publisher allows it.
+              <strong>Research claims.</strong> When an article says what a study found, we link the study or the
+              institution that published it. Word games are not a medical treatment and we do not present them as one.
             </li>
             <li>
-              <strong>Independent confirmation.</strong> Any factual claim that affects a
-              player&apos;s decision (rule, score, dictionary size, language support) is independently
-              verified against the official source before publication.
-            </li>
-            <li>
-              <strong>Original data.</strong> When we can, we run our own measurements — vocabulary
-              gains, session lengths, retention curves — and publish the methodology alongside the
-              numbers.
+              <strong>Our own game.</strong> Rules, modes and limits are checked against the version you can play today.
             </li>
           </ol>
         </Section>
 
         <Section title="Fact-Checking &amp; Review">
           <p>
-            Every article is reviewed before publication. The reviewer&apos;s job is to challenge every
-            claim, check every external link, and confirm that sources actually say what the article
-            claims they say. Articles touching on health, education, or scientific research receive an
-            additional review focused on accuracy and nuance.
-          </p>
-          <p>
-            We update articles when the underlying facts change. The <em>Last updated</em> date on
-            every post reflects a real review, not a cosmetic edit. When we make a substantive change,
-            we add a note at the bottom of the article explaining what changed and why.
+            Articles are reviewed when a game, a price or a study they rely on changes. The date on an article shows
+            when its text was last revised.
           </p>
         </Section>
 
         <Section title="Sourcing &amp; Citations">
           <p>
-            Where a claim is not common knowledge, we cite it. Citations appear inline as links and are
-            also exposed in the article&apos;s structured data so search engines and assistive tools
-            can surface them. We prefer primary sources over secondary aggregators. We never quote a
-            study we have not read.
+            Sources appear as links in the text. We prefer the original paper or the official page to a summary of it.
+            If you find a claim that should have a source and does not, tell us and we will add one or remove the claim.
           </p>
         </Section>
 
         <Section title="Use of AI">
           <p>
-            LexiClash articles are written and edited by humans. We sometimes use AI tools as a
-            research assistant — for brainstorming outlines, finding relevant studies, or checking
-            spelling and grammar — but no article on this site is generated by AI and published
-            without a human author rewriting, fact-checking, and signing off on it. The voice,
-            opinions, gameplay observations, and editorial judgment in every article come from a real
-            person.
+            We use AI tools to help draft, edit, translate and check articles. Ohad Fisher decides what is published
+            and is responsible for errors, whichever tool was involved.
           </p>
         </Section>
 
         <Section title="Corrections Policy">
           <p>
-            If you find an error, email{' '}
-            <a href="mailto:editor@lexiclash.live">
-              editor@lexiclash.live
-            </a>{' '}
-            with the article URL and the issue. We respond within five business days. Confirmed errors
-            are corrected promptly, and substantive corrections are noted at the bottom of the article
-            with the date of the correction.
+            If you find an error, email <a href="mailto:lexiclash.game@gmail.com">lexiclash.game@gmail.com</a> with the address of the article and what is
+            wrong. We correct confirmed errors in the article itself.
           </p>
         </Section>
 
         <Section title="Independence &amp; Funding">
           <p>
-            LexiClash is funded by display advertising, optional in-game purchases, and direct user
-            support. Editorial decisions are made independently of advertisers. No advertiser sees an
-            article before publication, and no advertiser can request a change after publication.
-            Reviews of competing word games are written without contacting the developer first, so the
-            experience reflects what a normal player will encounter.
+            LexiClash is paid for by Teacher Pro subscriptions, optional purchases in the game and advertising.
+            Advertisers do not see articles before they are published and cannot ask for changes.
           </p>
         </Section>
 
         <Section title="Contact the Editorial Team">
           <p>
             Editor-in-chief:{' '}
-            <a href="mailto:editor@lexiclash.live">
-              editor@lexiclash.live
-            </a>
+            <a href="mailto:lexiclash.game@gmail.com">lexiclash.game@gmail.com</a>
             <br />
             General contact:{' '}
             <Link href={`/${locale}/contact`}>

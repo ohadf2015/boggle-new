@@ -19,123 +19,126 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: "Why You Can't Stop Playing Word Games (And Why Your Brain Doesn't Want You To)",
-    subtitle: 'The science behind word game addiction — dopamine, flow states, and the psychology that keeps you coming back for "just one more round."',
+    title: 'Why You Can\'t Stop Playing Word Games: What the Research Says',
+    subtitle: 'Dopamine, flow, unfinished business and leaderboards: what research says about "just one more round," and which famous explanation falls apart.',
     category: 'Psychology',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Self-diagnosed word game addict, psychology enthusiast, and the person who whispers "just one more round" at 2am like a mantra.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `It was 2:17am on a Wednesday. I had work in five hours. My phone screen was the only light in the room, and I was hunched over a 4x4 grid of letters like Gollum cradling the One Ring.
+        content: `Picture it. It's well past midnight, the alarm is set for early, and your phone is the only light in the room. You're hunched over a 4x4 grid of letters like Gollum cradling the One Ring.
 
-"Just one more round," I whispered to absolutely no one.
+"Just one more round," you whisper to absolutely no one.
 
-That was four rounds ago.
+You said that four rounds ago.
 
-If this sounds familiar, congratulations — you're not broken. You're experiencing one of the most elegantly engineered psychological loops that exists in gaming. Word games tap into something deep in how our brains are wired, and the result is a kind of compulsion that feels different from doomscrolling Instagram or binge-watching Netflix.
+If this sounds familiar, congratulations, you're not broken. Short rounds, a fresh board every time and a list of words you almost found make a loop that is easy to start and annoyingly hard to leave. To me it feels different from doomscrolling Instagram or binge-watching Netflix.
 
 It feels... productive? Wholesome? Like you're doing something good for yourself even as your alarm clock inches closer?
 
-I wanted to understand why. Not the vague "it's fun" explanation, but the actual neuroscience behind why word games are so absurdly hard to put down.`,
+So what is going on, beyond the vague "it's fun" explanation? This article goes through the studies people usually quote. Some hold up, some were never about games at all, and one famous effect mostly fell apart when researchers pooled the evidence.`,
       },
       {
-        title: 'The dopamine hit: your brain on variable rewards',
-        content: `Dopamine is the obvious starting point. You've probably heard it called the "pleasure chemical," but that's not quite right. Dopamine is more accurately the anticipation chemical. It spikes not when you get the reward, but when you expect one might be coming.
+        title: 'Dopamine: what uncertainty does',
+        content: `Dopamine is the obvious starting point. You've probably heard it called the "pleasure chemical," but that label leaves out a lot. Part of its story is about waiting for a reward that may or may not come.
 
-This is why slot machines work. Psychologists call this a "variable ratio reinforcement schedule" — the most powerful conditioning pattern known to behavioral science.
+The study I find most useful here recorded dopamine neurons in monkeys. [In that 2003 experiment](https://doi.org/10.1126/science.1077349), some of the activity built up gradually while the animals waited for a possible reward, and how strong it was depended on how uncertain the reward was. Those were monkeys waiting for a reward in a lab, not people playing Boggle, so treat the jump to word games as my guess and not as a finding.
 
-Now think about what happens when you scan a grid of letters. You see a cluster: T, R, A, I... could that be TRAIN? You trace the path... N is right there. Five letters. Dopamine spike.
+Still, it's a guess that matches how a round feels. You see a cluster: T, R, A, I... could that be TRAIN? You trace the path... N is right there. Five letters. Lovely.
 
-The devious part: you never know when you'll find the next word. Sometimes they come in rapid clusters, BAT, CAT, CHAT, boom boom boom. Other times you stare for thirty seconds seeing nothing, and then CATASTROPHE appears diagonally and your brain lights up like Times Square.
+The devious part: you never know when you'll find the next word. Sometimes they come in rapid clusters, BAT, CAT, CHAT, boom boom boom. Other times you stare for thirty seconds seeing nothing, and then a long word appears diagonally and the whole board looks different.
 
-This unpredictability is the variable ratio schedule in action. Your brain learns that rewards come, but not on a predictable schedule, so it keeps you in a state of constant, low-level anticipation. Robert Sapolsky's work at Stanford showed that dopamine levels actually increase more when rewards are uncertain than when they're guaranteed.
+Psychologists have a name for rewards that arrive after an unpredictable number of tries: a variable ratio schedule. Slot machines are the textbook example. A letter grid shares the unpredictable part, with one big difference: looking harder, and knowing more words, actually helps. If you want the suspense without losing the evening, decide how many boards you'll play before you open the first one.
 
 Evolution did not prepare us for 4x4 letter grids.`,
       },
       {
-        title: 'Flow state: when time disappears',
-        content: `Ever looked up from a word game and realized an hour has passed? That's not a metaphor. Time literally feels different when you're in flow.
+        title: 'Flow: when time disappears',
+        content: `Ever looked up from a word game and realized an hour has passed? There's a word for being that absorbed: flow.
 
-Mihaly Csikszentmihalyi identified flow state in the 1970s as a state of complete absorption in an activity. You lose track of time, your sense of self fades, and everything else drops away.
+The psychologist Mihaly Csikszentmihalyi made the idea famous with his book Flow: The Psychology of Optimal Experience (1990). He described being so absorbed in an activity that you lose track of time and stop thinking about yourself.
 
-Flow requires a very specific balance: the challenge must be just hard enough. Too easy and you get bored. Too hard and you get frustrated. The sweet spot is where your skill level barely meets the difficulty.
+Flow depends on balance: the challenge has to be just hard enough. Too easy and you get bored. Too hard and you get frustrated. The sweet spot is where the task asks for about as much skill as you have.
 
-Word games are accidentally perfect flow machines. A 4x4 grid contains hundreds of possible words, ranging from trivially easy (AT, TO, IN) to fiendishly difficult (that eight-letter word hiding in a spiral pattern). At any moment, you're operating at exactly the edge of your ability. The easy words keep you feeling competent. The hard words keep you challenged.
+I think word games land there easily. A 4x4 grid can hold hundreds of words, from trivially easy (AT, TO, IN) to fiendishly difficult (that eight-letter word winding around the edge). Nobody tells you which ones to go for, so you set your own difficulty as you play. The easy words keep you feeling competent. The hard ones keep you looking.
 
-This is why a five-minute round can feel like thirty seconds. Your prefrontal cortex — the part responsible for time perception — gets recruited for the word-finding task instead. There literally aren't enough neural resources left over to track time.
+You can nudge that balance yourself. If you're bored, ignore everything under five letters for a round. If you're stuck and grumpy, go back to short words and plurals until the board opens up again. A bigger grid or a shorter timer changes the difficulty too.
 
-The flow state is also why "just one more round" is so dangerous. Each round is short enough that the flow state doesn't fully dissipate between rounds. You're still riding the wave when the next grid appears.`,
+Flow is also why "just one more round" is so easy to say. A round is short, the next grid is one tap away, and you're still in the mood from the last one. If you want to stop, the gap between rounds is the moment to do it. Put the phone down before the next board loads, because once it's on screen you've already started looking for words.`,
       },
       {
-        title: "The Zeigarnik effect: why unfinished puzzles haunt you",
-        content: `In the 1920s, Lithuanian psychologist Bluma Zeigarnik noticed something odd: waiters could remember complex orders perfectly while serving, but forgot them completely once the food was delivered. Uncompleted tasks stick in your memory. Completed ones get cleared out.
+        title: 'The Zeigarnik effect: the famous explanation that didn\'t hold up',
+        content: `Here's the story you'll find in almost every article on this subject. In the 1920s the psychologist Bluma Zeigarnik became interested in waiters who seemed to remember open orders and forget them once the bill was paid. From that came the Zeigarnik effect: unfinished tasks stick in memory better than finished ones.
 
-Word games exploit this ruthlessly. When your round ends and the game shows you all the words you missed, something happens. Those missed words create open loops. Your brain flags them as unfinished business.
+It's a great story. The trouble is that it doesn't hold up. [A 2025 meta-analysis](https://doi.org/10.1057/s41599-025-05000-w) pooled the studies on it and found no memory advantage for unfinished tasks. So if you read that missed words haunt you because your brain stores unfinished business more deeply, you can cross that one out.
+
+The same analysis did find something else: people have a general tendency to go back to a task that was interrupted. That's known as the Ovsiankina effect, and it fits word games better anyway.
 
 "QUANTUM was on that board?! I saw the Q-U-A! Why didn't I see it?!"
 
-That nagging feeling is the Zeigarnik Effect. Your brain has filed an incomplete task and it really wants to close that loop. The most direct way to close it? Play another round and try to find words like that next time.
+When a round ends and the game shows you every word you missed, the board feels unfinished. You don't need special memory for that. You only need the itch to go back, and the next round is right there.
 
-Game designers know this. The end-of-round screen showing missed words isn't informational. It's a psychological hook. Every word you missed is an open loop. Every open loop is a reason to play again.
-
-This is not normal behavior. But it IS normal neuroscience.`,
+My suggestion is to use the list of missed words as an ending instead of a beginning. Pick one word you didn't know, look up what it means, and say it in a sentence. That finishes the board in a way that another round never will, because the next board comes with its own list of missed words.`,
       },
       {
         title: 'Social comparison: the leaderboard effect',
-        content: `Humans are comparison machines. Festinger's social comparison theory from 1954 argues that we evaluate ourselves primarily by comparing to others.
+        content: `Humans like to compare. Leon Festinger described it in [his 1954 theory of social comparison](https://doi.org/10.1177/001872675400700202): when we want to know how good we are at something and there's no clear yardstick, we measure ourselves against other people.
 
-Word games with leaderboards plug directly into this circuit. It's not enough to find 30 words. You need to find more than your friend. You need to climb from 7th place to 5th. Competition activates the ventral striatum, the same reward center that responds to food, money, and romantic attraction. Beating someone on a leaderboard triggers a genuine neurochemical reward.
+A leaderboard hands you that yardstick. Finding 30 words was fine until you saw that your friend found 34. Now you want to climb from 7th place to 5th.
 
-So you're getting two dopamine pathways activated simultaneously: one from the variable-ratio word-finding loop, and one from the social competition. A dopamine sandwich.
+There's some brain research on comparison too. [A 2007 study](https://doi.org/10.1126/science.1145876) paid people for a simple task while scanning their brains, and the response in the ventral striatum, a region involved in reward, changed depending on how much the other person was paid. The same payment counted differently next to somebody else's. That was about money, and nobody in the scanner was playing a word game, but anyone who has come second by one word will recognise the feeling.
 
-Daily challenges amplify this further. Everyone playing the same board on the same day creates a shared experience and a comparison framework that makes it irresistible to share and compete.`,
+So a round offers two kinds of suspense at once: will I find the word, and will it be enough? I think of it as a suspense sandwich.
+
+Daily challenges add one more layer. Everyone gets the same board on the same day, so there's something to talk about afterwards. If the ranking starts to spoil your mood, compare yourself with your own last week, or swap favourite words with a friend instead of scores.`,
       },
       {
         title: 'The "aha" moment: why finding words feels so good',
-        content: `There's a specific instant when you spot a word, especially a long one, where everything clicks. Beeman and Kounios showed using EEG and fMRI that insight moments are preceded by a burst of gamma-wave activity in the right temporal lobe, followed by a rush of activity in the reward centers — the same areas activated by jokes, pleasant surprises, and sudden understanding.
+        content: `There's a specific instant when you spot a word, especially a long one, where everything clicks. Researchers call it insight, and it's one of the better studied parts of this story.
 
-Finding a word doesn't just feel like a reward. Your brain processes it the same way it processes getting a joke or suddenly understanding something confusing. It's an insight, and insights are inherently pleasurable.
+[A 2004 study](https://doi.org/10.1371/journal.pbio.0020097) measured brain activity while people solved verbal problems. When the answer arrived as an insight, there was a sudden burst of high-frequency activity over the right temporal lobe, starting about 0.3 seconds before the solution. [A 2020 study](https://doi.org/10.1016/j.neuroimage.2020.116757) comes even closer to our subject, because its participants were solving anagrams. It reported a reward signal linked to insight.
 
-This is why finding a long, unexpected word feels categorically different from finding a short, obvious one. Finding "AT" is recognition. Finding "ATMOSPHERE" spiraling across the board is insight. Insight is neurochemically rewarded in a way that mere recognition isn't.
+That matches my experience of the game. Finding "AT" is recognition. Finding "ATMOSPHERE" winding across a big board is a small event.
 
-The pleasure is also amplified by what psychologists call the "generation effect." Words you actively discover are encoded more strongly in memory than words you passively read. Your brain rewards you for generating the information rather than just receiving it.`,
+There's a memory angle as well, called the generation effect. Across [86 studies](https://doi.org/10.3758/BF03193441), people remembered material they had produced themselves better than material they had only read, by almost half a standard deviation. Word games weren't the topic of that review, but it's a good argument for searching a little longer before you look at the answers.
+
+One way to get more of those moments: when you feel stuck, stop going letter by letter. Look at the board from the other side, start from an unusual letter, or look for an ending such as -ING or -ER and work backwards.`,
       },
       {
         title: 'When "addictive" becomes a problem',
-        content: `Variable rewards, flow states, open loops, social pressure, insight rewards. These are genuinely powerful psychological mechanisms. The same mechanisms that make gambling addictive, social media compulsive, and mobile games predatory.
+        content: `Uncertain rewards, absorption, unfinished boards, other people's scores. Some of the same ingredients turn up in slot machines and social media feeds, so it's fair to ask when a word game habit stops being funny.
 
-So when does word game "addiction" cross a line? Adam Alter draws it at interference. An activity becomes problematic when it consistently interferes with things you value more: sleep, relationships, work, physical health. Playing word games for an hour because you're enjoying yourself? Fine. Playing until 3am when you have an early meeting because you can't stop? Worth examining.
+I use the word "addiction" loosely in this article, the way people do about chocolate. My own test is interference. Does the game regularly take something you value more, such as sleep, work, or time with people you love? Playing for an hour because you're enjoying yourself is fine. Playing until 3am before an early meeting because you can't stop is worth examining. If you're curious about how apps in general are built to hold on to us, Adam Alter, a marketing professor at NYU, wrote a whole book about it: Irresistible (2017).
 
-The good news is that word games are structurally less dangerous than many alternatives. Rounds are short with natural stopping points. There's no infinite scroll. There's no social media feed of curated envy. There's no financial mechanism.
+Word games do have a few things going for them. Rounds are short and they end. There's no infinite scroll, and no lost money to win back.
 
-But the Zeigarnik Effect can create compulsive play patterns in some people. If you find that missed words genuinely bother you for hours, or if you feel anxious when you can't play your daily challenge, it's worth being honest with yourself about whether the habit is serving you.`,
+A few simple limits help: set a number of rounds and not a number of minutes, keep the phone out of bed, and treat the daily challenge as one and done.
+
+If missed words bother you for hours, if you feel anxious when you can't play, or if the game keeps getting in the way of sleep, work or relationships and you can't change that on your own, talk to a doctor or a mental health professional. That's what they're there for.`,
       },
       {
-        title: 'Why this "addiction" might actually be good for you',
-        content: `Compared to almost everything else competing for your attention, word game "addiction" is remarkably benign. Possibly even beneficial.
+        title: 'Is it at least a better habit than scrolling?',
+        content: `I think so, but that's an opinion, so here's what it rests on.
 
-Doomscrolling social media: cortisol spikes from outrage content, social comparison anxiety, passive consumption, no cognitive challenge.
+When I scroll, things happen to me. When I play, I have to do something: look, guess, test, reject, try again. A few rounds also give you a fair chance of meeting a word you didn't know. For me that's reason enough.
 
-Word games: active cognitive engagement across multiple brain regions, vocabulary reinforcement, working memory exercise, strategic thinking, manageable dopamine cycles with natural endpoints.
+What I can't tell you is that it protects your brain. The study people usually quote is [a trial in NEJM Evidence](https://doi.org/10.1056/EVIDoa2200121) from 2022. It compared crosswords with computer games in 107 people who already had mild cognitive impairment. They trained intensively for 12 weeks, with booster sessions later. At week 78 the crossword group had improved slightly on a cognitive test, while the games group had got slightly worse. It was a small trial with a small difference, there was no untreated group to compare with, and the participants weren't healthy players. It's an interesting result for that group of patients. It doesn't show that a letter grid will keep you or me sharp.
 
-A 2022 trial published in NEJM Evidence found that people who did crosswords for 78 weeks showed less cognitive decline than those using commercial brain training apps. The word game group actually improved on some measures while the app group stayed flat.
+So play because you like it. If you also learn that QUOIN is a word, good for you.
 
-Your brain has been hijacked by dopamine loops, flow states, and open cognitive loops. But unlike most things that hijack your brain in 2026, this one is actually exercising it at the same time.
-
-You're addicted to something that's probably making you sharper.
-
-It's late. I should stop. But there's a seven-letter word hiding in that grid and my brain won't let me sleep until I find it.`,
+And when it's late and you're sure there's a seven-letter word hiding in that grid? It can wait. Tomorrow's board will have one of its own.`,
       },
       {
-        content: `Sources & Further Reading:
-- Sapolsky, R. — Dopamine and variable ratio reinforcement: Stanford lecture series on behavioral biology
-- Csikszentmihalyi, M. — Flow: The Psychology of Optimal Experience (1990)
-- Zeigarnik, B. — On finished and unfinished tasks (1927)
-- Festinger, L. — A Theory of Social Comparison Processes (1954)
-- Beeman, M. & Kounios, J. — The Aha! Moment: The cognitive neuroscience of insight (2009)
-- Alter, A. — Irresistible: The Rise of Addictive Technology (2017)
-- NEJM Evidence (2022) — Columbia & Duke University crossword trial (107 participants, 78 weeks)`,
+        content: `Sources:
+- [Fiorillo, Tobler & Schultz: dopamine neurons and uncertain rewards, Science (2003)](https://doi.org/10.1126/science.1077349)
+- [Meta-analysis of the Zeigarnik and Ovsiankina effects: Humanities and Social Sciences Communications (2025)](https://doi.org/10.1057/s41599-025-05000-w)
+- [Festinger: A Theory of Social Comparison Processes, Human Relations (1954)](https://doi.org/10.1177/001872675400700202)
+- [Fliessbach and colleagues: social comparison and the ventral striatum, Science (2007)](https://doi.org/10.1126/science.1145876)
+- [Jung-Beeman and colleagues: solving verbal problems with insight, PLoS Biology (2004)](https://doi.org/10.1371/journal.pbio.0020097)
+- [Oh and colleagues: insight and reward while solving anagrams, NeuroImage (2020)](https://doi.org/10.1016/j.neuroimage.2020.116757)
+- [Meta-analysis of the generation effect, 86 studies: Memory & Cognition (2007)](https://doi.org/10.3758/BF03193441)
+- [Crosswords and computer games in mild cognitive impairment: NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -143,151 +146,146 @@ It's late. I should stop. But there's a seven-letter word hiding in that grid an
     practice: 'Practice',
   },
   he: {
-    title: 'למה אתם לא מצליחים להפסיק לשחק משחקי מילים (ולמה המוח שלכם לא רוצה שתפסיקו)',
-    subtitle: 'המדע מאחורי ההתמכרות למשחקי מילים — דופמין, מצבי זרימה, והפסיכולוגיה ששומרת אתכם ב"עוד סיבוב אחד."',
+    title: 'למה אתם לא מצליחים להפסיק לשחק משחקי מילים: מה המחקר אומר',
+    subtitle: 'דופמין, זרימה, עניינים לא גמורים וטבלאות מובילים: מה המחקר אומר על "עוד סיבוב אחד", ואיזה הסבר מפורסם מתפרק בדרך.',
     category: 'פסיכולוגיה',
     readTime: 'זמן קריאה: 9 דקות',
     authorName: 'Ohad Fisher',
-    authorBio: 'מכור מאובחן-עצמית למשחקי מילים, חובב פסיכולוגיה, והבן אדם שלוחש "עוד סיבוב אחד" בשתיים בלילה כמו מנטרה.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `היה זה 2:17 בלילה, אמצע שבוע. בעוד חמש שעות אני צריך להיות בעבודה. מסך הטלפון היה האור היחיד בחדר, ואני שכבתי כפוף מעל רשת אותיות 4x4 כמו גולום שמחבק את הטבעת.
+        content: `דמיינו את זה: כבר הרבה אחרי חצות, השעון מכוון למוקדם, והאור היחיד בחדר מגיע מהטלפון. אתם כפופים מעל לוח אותיות 4x4 כמו גולום שמחבק את הטבעת.
 
-"עוד סיבוב אחד," לחשתי לאף אחד בפרט.
+"עוד סיבוב אחד", אתם לוחשים לאף אחד.
 
-זה היה ארבעה סיבובים אחורה.
+אמרתם את זה גם לפני ארבעה סיבובים.
 
-אם זה נשמע לכם מוכר, מזל טוב — אתם לא שבורים. אתם חווים אחת מלולאות הפסיכולוגיה המתוחכמות ביותר שקיימות בעולם המשחקים. משחקי מילים נוגעים במשהו עמוק בחיווט של המוח, והתוצאה היא סוג של כפייתיות שמרגישה שונה מגלילה באינסטגרם או בינג' של נטפליקס.
+אם זה נשמע לכם מוכר, הכול בסדר איתכם. סיבובים קצרים, לוח חדש בכל פעם ורשימה של מילים שכמעט מצאתם: קל מאוד להיכנס ללולאה הזו וקשה לצאת ממנה. אצלי זה מרגיש אחרת מגלילה באינסטגרם או מבינג' בנטפליקס.
 
-זה מרגיש... פרודוקטיבי? בריא? כאילו אתם עושים משהו טוב לעצמכם גם כשהשעון מעורר מתקרב?
+זה מרגיש... פרודוקטיבי? בריא? כאילו אתם עושים משהו טוב לעצמכם גם כשהצלצול של השעון המעורר מתקרב?
 
-רציתי להבין למה. לא ההסבר המעורפל של "זה כיף", אלא מדע המוח והפסיכולוגיה שמאחורי הקושי האבסורדי להניח את המשחק.`,
+אז מה קורה כאן, מעבר להסבר המעורפל של "זה כיף"? המאמר הזה עובר על המחקרים שכולם מצטטים בנושא. חלקם מחזיקים, חלקם בכלל לא עסקו במשחקים, ואפקט מפורסם אחד התפרק כמעט לגמרי כשחוקרים אספו את כל הראיות יחד.`,
       },
       {
-        title: 'מכת הדופמין: המוח שלכם על תגמולים משתנים',
+        title: 'דופמין: מה חוסר ודאות עושה לנו',
         content: `בואו נתחיל עם הגדול: דופמין.
 
-בטח שמעתם שדופמין הוא "כימיקל ההנאה", אבל זה לא בדיוק מדויק. דופמין הוא כימיקל הציפייה. הוא קופץ לא כשמקבלים את הפרס, אלא כשמצפים שפרס אולי בדרך.
+בטח שמעתם שדופמין הוא "כימיקל ההנאה". הכינוי הזה מפספס הרבה. חלק מהסיפור שלו קשור להמתנה לפרס שאולי יגיע ואולי לא.
 
-בגלל זה מכונות מזל כל כך ממכרות. זה לא הזכייה — זה הציפייה לאפשרות של זכייה. פסיכולוגים קוראים לזה "לוח זמנים של חיזוק ביחס משתנה", והוא דפוס ההתניה החזק ביותר שידוע למדע ההתנהגות.
+המחקר שהכי עזר לי להבין את זה נעשה בקופים. [בניסוי מ-2003](https://doi.org/10.1126/science.1077349) החוקרים הקליטו תאי עצב של דופמין, וראו שחלק מהפעילות עולה בהדרגה בזמן שהקוף מחכה לפרס אפשרי. עוצמת העלייה הייתה תלויה במידת אי-הוודאות. אלה היו קופים במעבדה ולא אנשים מול לוח אותיות, אז המעבר מכאן למשחקי מילים הוא ניחוש שלי ולא ממצא.
 
-עכשיו חשבו מה קורה כשאתם סורקים רשת אותיות במשחק מילים.
+ובכל זאת, הניחוש הזה מתאים לאיך שסיבוב מרגיש. אתם סורקים את הלוח ורואים צביר: מ, ש, ח... אולי משחק? עוקבים אחרי הנתיב, והנה ק, ממש שם. ארבע אותיות. איזה יופי.
 
-אתם רואים צביר: מ, ש, ח, ק... זה יכול להיות משחק? אתם עוקבים אחרי הנתיב... ק נמצא ממש שם! משחק! חמש אותיות! קפיצת דופמין.
+והנה החלק הערמומי: אתם אף פעם לא יודעים מתי תמצאו את המילה הבאה. לפעמים הן באות במקבצים מהירים: גם, שם, שמש, בום בום בום. ופעמים אחרות אתם בוהים שלושים שניות בלי לראות כלום, ואז "התגלות" מופיעה פתאום באלכסון והלוח כולו נדלק כמו כיכר דיזנגוף בחנוכה.
 
-אבל הנה החלק הערמומי: אתם אף פעם לא יודעים מתי תמצאו את המילה הבאה. לפעמים הן באות במקבצים מהירים — גם, שם, שמש, בום בום בום. פעמים אחרות אתם בוהים שלושים שניות בלי לראות כלום, ואז פתאום "התגלות" מופיעה באלכסון והמוח שלכם נדלק כמו כיכר דיזנגוף בחנוכה.
-
-חוסר הצפיות הזה הוא בדיוק לוח הזמנים של החיזוק המשתנה. המוח שלכם לומד שפרסים מגיעים, אבל לא בלוח זמנים צפוי, אז הוא שומר אתכם במצב של ציפייה מתמשכת. כל רגע יכול להיות הרגע שבו אתם מזהים מילה בת שבע אותיות.
-
-פרופ' רוברט ספולסקי מסטנפורד הראה שרמות הדופמין עולות יותר כשהתגמולים לא ודאיים מאשר כשהם מובטחים. משחק מילים שבו מצאתם כל מילה בקלות היה דווקא פחות ממכר ממשחק שבו מילים מופיעות במרווחים בלתי צפויים.
+לפרסים שמגיעים אחרי מספר לא צפוי של ניסיונות יש שם בפסיכולוגיה: חיזוק ביחס משתנה. מכונות מזל הן הדוגמה הקלאסית. ללוח אותיות יש חוסר צפיות דומה, עם הבדל אחד גדול: כאן באמת עוזר להסתכל טוב יותר ולהכיר יותר מילים. אם אתם רוצים את המתח בלי לאבד את כל הערב, החליטו כמה לוחות תשחקו לפני שאתם פותחים את הראשון.
 
 האבולוציה לא הכינה אותנו לרשתות אותיות 4x4.`,
       },
       {
         title: 'מצב זרימה: כשהזמן נעלם',
-        content: `אי פעם הרמתם את העיניים ממשחק מילים וגיליתם ששעה עברה? לא מטאפורה. הזמן ממש מרגיש אחרת כשאתם בזרימה.
+        content: `קרה לכם שהרמתם את העיניים ממשחק מילים וגיליתם ששעה עברה? לשקיעה כזו יש שם: זרימה.
 
-מיהאי צ'יקסנטמיהאי זיהה את מצב הזרימה בשנות ה-70 כמצב של ספיגה מוחלטת בפעילות. אתם מאבדים תחושת זמן, תחושת העצמי נמוגה, וכל השאר פשוט... נעלם.
+הפסיכולוג מיהאי צ'יקסנטמיהאי הפך את הרעיון למוכר בספרו "זרימה" (1990). הוא תיאר מצב של ספיגה מוחלטת בפעילות, שבו אתם מאבדים את תחושת הזמן ומפסיקים לחשוב על עצמכם.
 
-זרימה דורשת איזון מאוד ספציפי: האתגר חייב להיות בדיוק מספיק קשה. קל מדי ואתם משתעממים. קשה מדי ואתם מתוסכלים. הנקודה המתוקה: רמת המיומנות שלכם בקושי פוגשת את הקושי.
+זרימה תלויה באיזון: האתגר צריך להיות קשה בדיוק במידה. קל מדי ואתם משתעממים. קשה מדי ואתם מתוסכלים. הנקודה המתוקה היא כשהמשימה דורשת בערך את הכישורים שיש לכם.
 
-משחקי מילים הם מכונות זרימה מושלמות. בטעות.
+נדמה לי שמשחקי מילים מגיעים לשם בקלות. ברשת 4x4 יכולות להסתתר מאות מילים, מקלות במיוחד (אם, גם, לא) ועד למילה בת שמונה אותיות שמתפתלת לאורך השוליים. אף אחד לא אומר לכם אחרי איזו מהן לרדוף, אז אתם קובעים לעצמכם את רמת הקושי תוך כדי משחק. המילים הקלות נותנות תחושה שאתם יודעים מה אתם עושים, והקשות גורמות לכם להמשיך לחפש.
 
-חשבו על זה. רשת 4x4 מכילה מאות מילים אפשריות, מקלות באופן טריוויאלי (אם, גם, לא) ועד לקשות להחריד (המילה בת שמונה אותיות שמסתתרת בדפוס ספיראלי). בכל רגע, אתם פועלים בדיוק בקצה היכולת שלכם. המילים הקלות שומרות על תחושת מסוגלות. המילים הקשות שומרות על האתגר. והטיימר מוסיף בדיוק מספיק לחץ כדי למנוע מהמחשבות לשוטט.
+אפשר גם לכוון את האיזון הזה בעצמכם. משעמם? סיבוב אחד בלי מילים קצרות מארבע אותיות. נתקעתם והתעצבנתם? חזרו למילים קצרות ולצורות רבים עד שהלוח נפתח שוב. גם לוח גדול יותר או טיימר קצר יותר משנים את רמת הקושי.
 
-לכן סיבוב של חמש דקות יכול להרגיש כמו שלושים שניות. הקורטקס הפרה-פרונטלי, החלק שאחראי על תפיסת זמן, מגויס למשימת מציאת המילים. פשוט אין מספיק משאבים עצביים שנותרו כדי לעקוב אחרי הזמן.
-
-ומצה הזרימה הוא גם הסיבה ש"עוד סיבוב אחד" כל כך מסוכן. כל סיבוב קצר מספיק כדי שמצב הזרימה לא יתפוגג לגמרי בין סיבובים. אתם עדיין רוכבים על הגל כשהרשת הבאה מופיעה.`,
+הזרימה היא גם הסיבה שכל כך קל להגיד "עוד סיבוב אחד". הסיבוב קצר, הלוח הבא במרחק נגיעה, ואתם עדיין במצב הרוח של הסיבוב הקודם. אם רוצים לעצור, הרווח בין הסיבובים הוא הזמן. הניחו את הטלפון לפני שהלוח הבא נטען, כי ברגע שהוא על המסך כבר התחלתם לחפש.`,
       },
       {
-        title: 'אפקט זייגרניק: למה חידות לא גמורות רודפות אתכם',
-        content: `בשנות ה-20 של המאה הקודמת, הפסיכולוגית הליטאית בלומה זייגרניק שמה לב למשהו מוזר: מלצרים זכרו הזמנות מורכבות בצורה מושלמת בזמן ההגשה, אבל שכחו אותן לגמרי ברגע שהאוכל הוגש. משימות לא גמורות נדבקות בזיכרון; משימות שהושלמו נמחקות.
+        title: 'אפקט זייגרניק: ההסבר המפורסם שלא החזיק מעמד',
+        content: `את הסיפור הזה תמצאו כמעט בכל כתבה על הנושא. בשנות ה-20 של המאה הקודמת הפסיכולוגית בלומה זייגרניק התעניינה במלצרים שזכרו הזמנות פתוחות ושכחו אותן ברגע ששילמו. משם נולד אפקט זייגרניק: משימות לא גמורות נחרתות בזיכרון טוב יותר ממשימות שהושלמו.
 
-זה אפקט זייגרניק, ומשחקי מילים מנצלים אותו בלי רחמים.
+סיפור נהדר. הבעיה היא שהוא לא מחזיק. [מטא-אנליזה מ-2025](https://doi.org/10.1057/s41599-025-05000-w) ריכזה את המחקרים בנושא ולא מצאה שום יתרון בזיכרון למשימות לא גמורות. אז אם קראתם שמילים שפספסתם רודפות אתכם כי המוח שומר עסקים לא גמורים עמוק יותר, את זה אפשר למחוק.
 
-כשהסיבוב נגמר והמשחק מראה לכם את כל המילים שפספסתם, משהו קורה במוח. המילים שפספסתם — אלה שהיו ממש שם ולא ראיתם אותן — יוצרות לולאות פתוחות. המוח שלכם מסמן אותן כעסק לא גמור.
+אותה עבודה כן מצאה משהו אחר: לאנשים יש נטייה כללית לחזור למשימה שנקטעה. לזה קוראים אפקט אובסיאנקינה, והוא ממילא מתאים יותר למשחקי מילים.
 
 "קטסטרופה הייתה על הלוח?! ראיתי את ה-ק-ט-ס! למה לא ראיתי את זה?!"
 
-ההרגשה המציקה הזו היא אפקט זייגרניק. המוח שלכם תייק משימה לא שלמה והוא באמת רוצה לסגור את הלולאה. הדרך הישירה ביותר לסגור אותה? לשחק עוד סיבוב ולנסות למצוא מילים כאלה בפעם הבאה.
+כשהסיבוב נגמר והמשחק מראה לכם את כל המילים שפספסתם, הלוח מרגיש לא גמור. לא צריך בשביל זה זיכרון מיוחד. מספיק החשק לחזור, והסיבוב הבא כבר מחכה.
 
-זה אותו מנגנון שגורם לכם לחשוב על בעיות מהעבודה במקלחת. למוח שלכם יש לולאה פתוחה, והוא ממשיך לדקור אתכם עד שתפתרו אותה. פעם אחת פספסתי את המילה "אנציקלופדיה" וחשבתי על זה שלושה ימים. שלושה ימים! הרגשתי את המוח מנסה לסגור את הלולאה כל פעם שראיתי ספר.
+וגם בלי אפקט מפורסם, יש מילים שמציקות. מי שפספס פעם "אנציקלופדיה" על לוח גדול יודע שאחר כך רואים ספרים עבים בכל מקום.
 
-זה לא התנהגות נורמלית. אבל זה כן מדע מוח נורמלי.`,
+הצעה שלי: תנו לרשימת המילים שפספסתם להיות סוף ולא התחלה. בחרו מילה אחת שלא הכרתם, בדקו מה היא אומרת, ואמרו משפט איתה. כך הלוח הזה באמת נגמר. עוד סיבוב לא יסגור אותו, כי גם ללוח הבא תהיה רשימה של מילים שפספסתם.`,
       },
       {
         title: 'השוואה חברתית: אפקט טבלת המובילים',
-        content: `בני אדם הם מכונות השוואה. אנחנו לא יכולים להימנע מזה. תיאוריית ההשוואה החברתית, שהציע לאון פסטינגר ב-1954, טוענת שאנחנו מעריכים את עצמנו בעיקר על ידי השוואה לאחרים.
+        content: `בני אדם אוהבים להשוות. לאון פסטינגר תיאר את זה ב[תיאוריית ההשוואה החברתית מ-1954](https://doi.org/10.1177/001872675400700202): כשאנחנו רוצים לדעת כמה אנחנו טובים במשהו ואין לנו סרגל ברור, אנחנו מודדים את עצמנו מול אחרים.
 
-משחקי מילים עם טבלאות מובילים מתחברים ישירות למעגל הזה.
+טבלת מובילים נותנת לכם בדיוק את הסרגל הזה.
 
-זה לא מספיק למצוא 30 מילים. צריך למצוא יותר מהחבר. צריך לטפס ממקום 7 למקום 5. צריך לנצח את השיא הקודם שלך.
+שלושים מילים היו תוצאה מצוינת עד שראיתם שלחבר יש 34. עכשיו צריך לטפס ממקום 7 למקום 5. ואם אין מול מי להתחרות, יש תמיד את השיא הקודם שלכם.
 
-כאן הדברים נהיים מעניינים מבחינה נוירולוגית. תחרות מפעילה את הסטריאטום הוונטרלי — אותו מרכז תגמול שמגיב לאוכל, כסף ומשיכה רומנטית. ניצחון על מישהו בטבלת מובילים מפעיל תגמול נוירוכימי אמיתי, שונה מפעולת הדופמין של מציאת מילים.
+יש גם מחקר מוח על השוואה. [במחקר מ-2007](https://doi.org/10.1126/science.1145876) אנשים קיבלו תשלום על משימה פשוטה בזמן סריקת מוח, והתגובה בסטריאטום הוונטרלי, אזור שקשור לתגמול, השתנתה לפי הסכום שקיבל האדם השני. אותו תשלום נחווה אחרת ליד תשלום של מישהו אחר. המחקר עסק בכסף, ואף אחד שם לא שיחק במשחק מילים, אבל מי שסיים פעם שני בהפרש של מילה אחת יזהה את ההרגשה.
 
-אז בעצם יש לכם שני מסלולי דופמין שפועלים בו-זמנית: אחד מלולאת מציאת המילים, ואחד מהתחרות החברתית. סנדוויץ' דופמין.
+אז בסיבוב אחד יש שני סוגי מתח: האם אמצא את המילה, והאם זה יספיק. סנדוויץ' של מתח.
 
-יש לי קבוצת וואטסאפ עם ארבעה חברים שבה אנחנו משתפים ציונים של האתגר היומי. הטראש טוק חסר פרופורציות. מישהו מצא 47 מילים? "הלוח היה בשפה שאתה בכלל מדבר?" מישהו סיים ראשון? "צילום מסך או שזה לא קרה." זה הפך לטקס יומי, והחברים אומרים שאני פשוט לא יכול לדלג על יום בלי קנטורים רציניים.`,
+האתגר היומי מוסיף עוד שכבה, כי כולם מקבלים אותו לוח באותו יום ויש על מה לדבר אחר כך. נסו לפתוח קבוצת וואטסאפ קטנה לציונים היומיים. קצת עקיצות זה חלק מהכיף. ואם הדירוג מתחיל לקלקל לכם את מצב הרוח, השוו את עצמכם לשבוע שעבר, או שלחו לחברים את המילה היפה ביותר שמצאתם במקום את הניקוד.`,
       },
       {
         title: 'רגע ה"אהה!": למה למצוא מילים מרגיש כל כך טוב',
-        content: `יש רגע ספציפי שבו אתם מזהים מילה — במיוחד ארוכה — שבו הכל מתחבר. מדעני מוח קוראים לזה "חוויית התובנה" ויש לה חתימה עצבית ייחודית.
+        content: `יש רגע ספציפי שבו אתם מזהים מילה, במיוחד ארוכה, והכול מתחבר. חוקרים קוראים לזה תובנה, וזה אחד החלקים שנחקרו יותר בסיפור הזה.
 
-מחקר של מארק בימן וג'ון קוניוס באמצעות EEG ו-fMRI הראה שרגעי תובנה מלווים בפרץ של פעילות גלי גמא באונה הטמפורלית הימנית, ואחריו מגיע גל של פעילות במרכזי התגמול — אותם אזורים שמופעלים על ידי בדיחות, הפתעות נעימות והבנה פתאומית.
+[מחקר מ-2004](https://doi.org/10.1371/journal.pbio.0020097) מדד פעילות מוחית אצל אנשים שפתרו בעיות מילוליות. כשהפתרון הגיע כתובנה, נרשם פרץ פתאומי של פעילות בתדר גבוה מעל האונה הטמפורלית הימנית, בערך 0.3 שניות לפני הפתרון. [מחקר מ-2020](https://doi.org/10.1016/j.neuroimage.2020.116757) קרוב עוד יותר לענייננו, כי המשתתפים בו פתרו אנגרמות. הוא דיווח על אות תגמול שקשור לתובנה.
 
-במילים אחרות, למצוא מילה לא רק מרגיש כמו תגמול. המוח שלכם מעבד את זה באותה דרך שהוא מעבד הבנה של בדיחה. זו תובנה, ותובנות הן מהנות באופן מהותי.
+זה מתאים למה שאני מרגיש במשחק. למצוא "גם" זה זיהוי. למצוא "אנציקלופדיה" שמתפתלת לרוחב לוח גדול זה כבר אירוע קטן.
 
-לכן למצוא מילה ארוכה ובלתי צפויה מרגיש שונה באופן קטגורי ממציאת מילה קצרה וברורה. למצוא "גם" זה זיהוי. למצוא "אנציקלופדיה" שמתפתלת לרוחב הלוח זו תובנה. ותובנה מתוגמלת נוירוכימית באופן שזיהוי פשוט לא.
+יש כאן גם עניין של זיכרון, שנקרא אפקט ההפקה. [בסקירה של 86 מחקרים](https://doi.org/10.3758/BF03193441) אנשים זכרו חומר שהפיקו בעצמם טוב יותר מחומר שרק קראו, בהפרש של כמעט חצי סטיית תקן. הסקירה לא עסקה במשחקי מילים, אבל היא סיבה טובה לחפש עוד קצת לפני שמציצים בתשובות.
 
-אני חושב שזו הסיבה שמשחקי מילים מרגישים מספקים יותר מטריוויה רב-ברירתית. בטריוויה, התשובה מוצגת לכם ואתם בוחרים אותה. במשחק מילים, אתם שולפים את התשובה מתוך רעש.`,
+אולי בגלל זה משחקי מילים מספקים אותי יותר מטריוויה אמריקאית. בטריוויה התשובה מוצגת לכם ואתם בוחרים אותה. במשחק מילים אתם שולפים אותה מתוך רעש.
+
+נתקעתם? הפסיקו לעבור אות אחרי אות. הסתכלו על הלוח מהצד השני, התחילו מאות נדירה, או חפשו סיומת כמו ־ות או ־ים ולכו אחורה ממנה.`,
       },
       {
-        title: 'בריא מול לא בריא: מתי ההתלהבות הופכת לבעיה',
-        content: `בואו נדבר על הצד הקשה של כל זה.
+        title: 'בריא או לא בריא: מתי ההתלהבות הופכת לבעיה',
+        content: `בואו נדבר על הצד הפחות נעים.
 
-כל מה שתיארתי — תגמולים משתנים, מצבי זרימה, לולאות פתוחות, לחץ חברתי — אלה מנגנונים פסיכולוגיים חזקים באמת. אלה אותם מנגנונים שהופכים הימורים לממכרים, רשתות חברתיות לכפייתיות, ומשחקי מובייל לטורפניים.
+פרסים לא ודאיים, שקיעה במשחק, לוחות לא גמורים, ציונים של אחרים. חלק מהמרכיבים האלה נמצאים גם במכונות מזל וברשתות חברתיות, אז הוגן לשאול מתי ההרגל מפסיק להיות מצחיק.
 
-ד"ר אדם אלטר מותח את הקו בהפרעה. פעילות הופכת לבעייתית כשהיא מפריעה באופן עקבי לשינה, מערכות יחסים, עבודה, בריאות.
+במאמר הזה אני משתמש במילה "התמכרות" בחופשיות, כמו שאומרים על שוקולד. המבחן שלי הוא הפרעה: האם המשחק לוקח לכם בקביעות משהו שחשוב לכם יותר, כמו שינה, עבודה או זמן עם אנשים שאתם אוהבים? מי שרוצה לקרוא על הדרך שבה אפליקציות בנויות להחזיק בנו ימצא ספר שלם על זה, Irresistible (2017) של אדם אלטר, פרופסור לשיווק באוניברסיטת ניו יורק.
 
-החדשות הטובות הן שמשחקי מילים מבניתית פחות מסוכנים מחלופות רבות. סיבובים קצרים עם נקודות עצירה טבעיות. אין גלילה אינסופית. אין מנגנון פיננסי.
+למשחקי מילים יש כמה יתרונות. הסיבובים קצרים ויש להם סוף. אין גלילה אינסופית, ואין כסף שהפסדתם ואתם מנסים להחזיר.
 
-כמה גבולות מעשיים שעובדים לי:
-- אני לא משחק במיטה
-- אני קובע מגבלת סיבובים, לא מגבלת זמן (שלושה סיבובים, ואז עוצר)
-- אני מתייחס לאתגר היומי כ"אחד וגמרנו"
-- אם אני שם לב לדחף של "עוד סיבוב אחד" יותר מפעמיים, אני מניח את הטלפון
+כמה גבולות פשוטים שאפשר לנסות:
+- לא משחקים במיטה
+- קובעים מגבלת סיבובים, לא מגבלת זמן (שלושה סיבובים, ואז עוצרים)
+- האתגר היומי הוא "אחד וגמרנו"
+- הרגשתם את הדחף ל"עוד סיבוב אחד" יותר מפעמיים? מניחים את הטלפון
 
-אלה לא מושלמים, ואני מפר אותם באופן קבוע. אבל גבולות מפורשים אומרים שלפחות אני שם לב כשאני מפר אותם.`,
+סביר שתפרו אותם מדי פעם. אבל כשהגבול מוגדר, לפחות תשימו לב שחציתם אותו.
+
+ואם מילים שפספסתם מטרידות אתכם שעות, אם אתם חרדים כשאי אפשר לשחק, או אם המשחק פוגע בשינה, בעבודה או בקשרים ואתם לא מצליחים לשנות את זה לבד, דברו עם רופא או עם איש מקצוע בתחום בריאות הנפש.`,
       },
       {
-        title: 'למה ההתלהבות הזו דווקא טובה לכם',
-        content: `והפלוט טוויסט: בהשוואה לכמעט כל דבר אחר שמתחרה על תשומת הלב שלכם, הותר למשחקי מילים היא יחסית שפירה. אולי אפילו מועילה.
+        title: 'אז זה לפחות הרגל טוב יותר מגלילה?',
+        content: `לדעתי כן. אבל זו דעה, אז הנה על מה היא נשענת.
 
-בואו נשווה מה קורה במוח בפעילויות פנאי נפוצות:
+כשאני גולל, דברים קורים לי. כשאני משחק, אני צריך לעשות משהו: להסתכל, לנחש, לבדוק, לפסול, לנסות שוב. אחרי כמה סיבובים יש סיכוי טוב שאצא עם מילה שלא הכרתי. אחרי שעה של סרטונים, הרבה פחות. מבחינתי זו סיבה מספיקה.
 
-גלילת דום ברשתות חברתיות? קפיצות קורטיזול מתוכן זועם, חרדת השוואה חברתית, צריכה פסיבית, אפס אתגר קוגניטיבי.
+מה שאני לא יכול להגיד לכם הוא שזה שומר על המוח.
 
-בינג' צפייה? בידור פסיבי, מעורבות קוגניטיבית מינימלית, לרוב מלווה בנשנושים.
+המחקר שבדרך כלל מצטטים הוא [ניסוי שהתפרסם ב-NEJM Evidence](https://doi.org/10.1056/EVIDoa2200121) ב-2022. הוא השווה בין תשבצים למשחקי מחשב אצל 107 אנשים שכבר הייתה להם ירידה קוגניטיבית קלה. הם התאמנו באופן אינטנסיבי 12 שבועות, עם מפגשי חיזוק בהמשך. בשבוע ה-78 קבוצת התשבצים השתפרה מעט במבחן קוגניטיבי, וקבוצת המשחקים הידרדרה מעט. זה היה ניסוי קטן עם הבדל קטן, לא הייתה בו קבוצה בלי טיפול, והמשתתפים לא היו שחקנים בריאים. זו תוצאה מעניינת עבור החולים האלה. היא לא מראה שלוח אותיות ישמור עליכם או עליי חדים.
 
-ומשחקי מילים? מעורבות קוגניטיבית פעילה באזורי מוח מרובים, חיזוק אוצר מילים, תרגול זיכרון עבודה, חשיבה אסטרטגית, מחזורי דופמין הניתנים לניהול עם נקודות סיום טבעיות.
+אז תשחקו כי אתם נהנים. ואם בדרך למדתם מילה חדשה, הרווחתם.
 
-מחקר מ-2022 שפורסם ב-NEJM Evidence מצא שאנשים שפתרו תשבצים למשך 78 שבועות הראו פחות ירידה קוגניטיבית מאלה שהשתמשו באפליקציות אימון מוח מסחריות. קבוצת משחקי המילים אפילו השתפרה במספר מדדים בזמן שקבוצת האפליקציות נשארה במקום.
+ואם אתם מתלבטים בין עוד רבע שעה של סרטונים לבין לוח אחד, אני הייתי הולך על הלוח. אחד. בערך.
 
-אז כן — המוח שלכם נחטף על ידי לולאות דופמין, מצבי זרימה, ולולאות קוגניטיביות פתוחות. אבל בניגוד לרוב הדברים שחוטפים את המוח שלכם ב-2026, הדבר הזה באמת מאמן אותו באותו הזמן.
-
-אתם לא רק מהונים. אתם מהונים למשהו שכנראה מחדד אתכם.
-
-מאוחר. צריך להפסיק. אבל יש מילה בת שבע אותיות מסתתרת ברשת והמוח שלי לא ייתן לי לישון עד שאמצא אותה.`,
+ואם כבר מאוחר ואתם בטוחים שמסתתרת בלוח מילה בת שבע אותיות? היא יכולה לחכות. גם בלוח של מחר תהיה אחת.`,
       },
       {
-        content: `מקורות וקריאה נוספת:
-- ספולסקי, ר. — דופמין וחיזוק ביחס משתנה: סדרת הרצאות סטנפורד על ביולוגיה התנהגותית
-- צ'יקסנטמיהאי, מ. — זרימה: פסיכולוגיית החוויה האופטימלית (1990)
-- זייגרניק, ב. — על משימות גמורות ולא גמורות (1927)
-- פסטינגר, ל. — תיאוריה של תהליכי השוואה חברתית (1954)
-- בימן, מ. וקוניוס, ג'. — רגע ה"אהה!": מדע המוח הקוגניטיבי של תובנה (2009)
-- אלטר, א. — בלתי ניתן לעמוד בפניו: עליית הטכנולוגיה הממכרת (2017)
-- NEJM Evidence (2022) — מחקר אוניברסיטת קולומביה וד'יוק על תשבצים (107 משתתפים, 78 שבועות)`,
+        content: `מקורות:
+- [פיורילו, טובלר ושולץ: תאי דופמין ותגמול לא ודאי, Science (2003)](https://doi.org/10.1126/science.1077349)
+- [מטא-אנליזה על אפקט זייגרניק ואפקט אובסיאנקינה: Humanities and Social Sciences Communications (2025)](https://doi.org/10.1057/s41599-025-05000-w)
+- [פסטינגר: תיאוריה של תהליכי השוואה חברתית, Human Relations (1954)](https://doi.org/10.1177/001872675400700202)
+- [פליסבך ושותפיו: השוואה חברתית והסטריאטום הוונטרלי, Science (2007)](https://doi.org/10.1126/science.1145876)
+- [יונג-בימן ושותפיו: פתרון בעיות מילוליות בתובנה, PLoS Biology (2004)](https://doi.org/10.1371/journal.pbio.0020097)
+- [Oh ושותפיו: תובנה ותגמול בפתרון אנגרמות, NeuroImage (2020)](https://doi.org/10.1016/j.neuroimage.2020.116757)
+- [מטא-אנליזה של 86 מחקרים על אפקט ההפקה: Memory & Cognition (2007)](https://doi.org/10.3758/BF03193441)
+- [תשבצים ומשחקי מחשב בירידה קוגניטיבית קלה: NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -295,148 +293,144 @@ It's late. I should stop. But there's a seven-letter word hiding in that grid an
     practice: 'תרגול',
   },
   sv: {
-    title: 'Varför Du Inte Kan Sluta Spela Ordspel (Och Varför Din Hjärna Inte Vill Att Du Ska)',
-    subtitle: 'Vetenskapen bakom ordspelsberoende — dopamin, flowtillstånd och psykologin som får dig att komma tillbaka för "bara en runda till."',
+    title: 'Varför du inte kan sluta spela ordspel: vad forskningen säger',
+    subtitle: 'Dopamin, flow, oavslutade bräden och topplistor: vad forskningen säger om "bara en runda till", och vilken berömd förklaring som faller ihop.',
     category: 'Psykologi',
     readTime: '11 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Självdiagnostiserad ordspelsmissbrukare, psykologientusiast och personen som viskar "bara en runda till" klockan två på natten som ett mantra.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Klockan var 02:17 en onsdag. Jag skulle jobba om fem timmar. Telefonskärmens ljus var det enda i rummet, och jag satt böjd över ett 4x4-rutnät av bokstäver som Gansen med sin skatt.
+        content: `Tänk dig scenen: klockan är långt över midnatt, väckarklockan är ställd på tidigt och det enda ljuset i rummet kommer från telefonen. Du sitter böjd över ett 4x4-rutnät av bokstäver som Gollum över sin ring.
 
-"Bara en runda till," viskade jag till absolut ingen.
+"Bara en runda till", viskar du till absolut ingen.
 
-Det var fyra rundor sedan.
+Det sa du för fyra rundor sedan också.
 
-Om det här låter bekant, grattis, du är inte trasig. Du upplever en av de mest elegant konstruerade psykologiska looparna som finns i spelvärlden. Ordspel kopplar in något djupt i hur våra hjärnor är kopplade, och resultatet är en sorts tvångsmässighet som känns annorlunda än, säg, att doomscrollla Instagram eller binge-watcha Netflix.
+Om det här låter bekant är det inget fel på dig. Korta rundor, ett nytt bräde varje gång och en lista med ord du nästan hittade: det är lätt att kliva in i den loopen och irriterande svårt att kliva ur. För mig känns det annorlunda än att doomscrolla Instagram eller sträcktitta på Netflix.
 
 Det känns... produktivt? Hälsosamt? Som om du gör något bra för dig själv även när väckarklockan kryper närmare?
 
-Jag ville förstå VARFÖR. Inte den vaga förklaringen "det är kul", utan den faktiska neurovetenskapen och psykologin bakom varför ordspel är så absurt svåra att lägga ifrån sig. Så jag dök ner i forskningen. Och det jag hittade är fascinerande. Och lite oroande.`,
+Vad är det som händer, bortom den vaga förklaringen "det är kul"? Den här artikeln går igenom studierna som brukar citeras i ämnet. Några håller, några handlade aldrig om spel över huvud taget, och en berömd effekt föll nästan helt ihop när forskare lade samman all evidens.`,
       },
       {
-        title: 'Dopaminkicken: Din Hjärna På Variabla Beloningar',
+        title: 'Dopamin: vad ovissheten gör',
         content: `Vi börjar med det stora: dopamin.
 
-Du har förmodligen hört dopamin beskrivas som "njutningskemikalien," men det är inte helt rätt. Dopamin är mer exakt "förväntanskemikalien." Det spikar inte när du FÅR belöningen, utan när du FÖRVÄNTAR dig att en kanske kommer.
+Du har förmodligen hört dopamin beskrivas som "njutningskemikalien". Det namnet missar en hel del. En del av historien handlar om att vänta på en belöning som kanske kommer, kanske inte.
 
-Därför är spelmaskiner så beroendeframkallande. Det är inte vinsten (de flesta förlorar). Det är förväntan på att MÖJLIGEN vinna. Psykologer kallar detta ett "variabelt kvotförstärkningsschema," och det är det mest kraftfulla konditioneringsmönstret som beteendevetenskapen känner till.
+Studien som hjälpte mig mest gjordes på apor. [I experimentet från 2003](https://doi.org/10.1126/science.1077349) registrerade forskarna dopaminceller och såg att en del av aktiviteten steg gradvis medan djuren väntade på en möjlig belöning. Hur stark den blev berodde på hur oviss belöningen var. Det var apor i ett labb och inte människor framför ett bokstavsrutnät, så steget till ordspel är min gissning och inget forskningsresultat.
 
-Tänk nu på vad som händer när du skannar ett rutnät av bokstäver i ett ordspel.
+Men gissningen stämmer med hur en runda känns.
 
-Du ser ett kluster: S, T, A, R... kan det vara STARK? Du följer vägen... K är precis där! STARK! Fem bokstäver! Dopaminspikar.
+Du ser ett kluster: S, T, A, R... kan det vara STARK? Du följer vägen... K är precis där! Fem bokstäver. Underbart.
 
-Men här är det luriga: du vet aldrig NÄR du hittar nästa ord. Ibland kommer de i snabba kluster: OM, MO, MOR, bom bom bom. Andra gånger stirrar du i trettio sekunder utan att se något, och sedan dyker plötsligt KATASTROFAL upp diagonalt och din hjärna lyser upp som Sergels torg på nyårsafton.
+Och här är det luriga: du vet aldrig när du hittar nästa ord. Ibland kommer de i snabba kluster: OM, ROM, MOR, bom bom bom. Andra gånger stirrar du i trettio sekunder utan att se något, och sedan dyker KATASTROFAL upp på diagonalen och hela brädet lyser som Sergels torg på nyårsafton.
 
-Denna oförutsägbarhet är EXAKT det variabla förstärkningsschemat. Din hjärna lär sig att belöningar kommer, men inte på ett förutsägbart schema, så den håller dig engagerad i ett tillstånd av ständig, lågintensiv förväntan.
+Psykologer har ett namn på belöningar som kommer efter ett oförutsägbart antal försök: variabel kvotförstärkning. Spelautomater är skolexemplet. Ett bokstavsrutnät har samma oförutsägbarhet, med en stor skillnad: här hjälper det faktiskt att titta noggrannare och att kunna fler ord. Vill du ha spänningen utan att förlora hela kvällen, bestäm hur många bräden du ska spela innan du öppnar det första.
 
-Professor Robert Sapolsky vid Stanford har visat att dopaminnivåerna faktiskt ökar MER när belöningar är osäkra än när de är garanterade. Ett ordspel där du hittade varje ord lätt skulle faktiskt vara MINDRE beroendeframkallande än ett där ord dyker upp med oförutsägbara intervall.
-
-Evolutionen förberedde oss inte för 4x4 bokstavsrutnät.`,
+Evolutionen har inte förberett oss på bokstavsrutnät i 4x4.`,
       },
       {
-        title: 'Flowtillstånd: När Tiden Försvinner',
-        content: `Har du någonsin tittat upp från ett ordspel och insett att en timme har gått? Det är inget bildspråk. Tiden känns bokstavligen annorlunda när du är i flow.
+        title: 'Flow: när tiden försvinner',
+        content: `Har du någonsin tittat upp från ett ordspel och insett att en timme har gått? Det finns ett ord för att vara så uppslukad: flow.
 
-Mihaly Csikszentmihalyi identifierade flowtillståndet på 1970-talet som ett tillstånd av fullständig uppslukelse i en aktivitet. Du tappar tidsuppfattningen, din känsla av själv bleknar, och allt annat bara... faller bort.
+Psykologen Mihaly Csikszentmihalyi gjorde idén känd med sin bok Flow (1990). Han beskrev hur man kan gå upp så helt i en aktivitet att man tappar tidsuppfattningen och slutar tänka på sig själv.
 
-Flow kräver en mycket specifik balans: utmaningen måste vara PRECIS lagom svår. För lätt och du blir uttråkad. För svår och du blir frustrerad. Det söta stället är där din färdighetsnivå precis matchar svårigheten.
+Flow handlar om balans: utmaningen måste vara precis lagom svår. För lätt och du blir uttråkad. För svår och du blir frustrerad. Det bästa läget är när uppgiften kräver ungefär den skicklighet du har.
 
-Ordspel är oavsiktligt perfekta flowmaskiner.
+Jag tycker att ordspel hamnar där av sig själva.
 
-Tänk på det. Ett 4x4-rutnät innehåller hundratals möjliga ord, från trivialt lätta (OM, PÅ, EN) till otroligt svåra (det åttabokstavers ordet som gömmer sig i ett spiralmönster). I varje ögonblick arbetar du precis vid gränsen av din förmåga.
+Ett 4x4-rutnät kan innehålla hundratals ord, från trivialt lätta (OM, PÅ, EN) till det där åttabokstavsordet som ringlar sig längs kanten. Ingen säger åt dig vilka du ska jaga, så du ställer in svårigheten själv medan du spelar. De lätta orden gör att du känner dig duktig. De svåra gör att du fortsätter leta.
 
-Därför kan en femminutersrunda kännas som trettio sekunder. Din prefrontala cortex, delen som ansvarar för tidsuppfattning, rekryteras för ordsökningsuppgiften istället. Det finns bokstavligen inte tillräckligt med neurala resurser över för att spara tid.
+Du kan också skruva på balansen själv. Är du uttråkad, strunta i allt under fem bokstäver en runda. Sitter du fast och blir sur, gå tillbaka till korta ord och pluralformer tills brädet öppnar sig igen.
 
-Flowtillståndet är också därför "bara en runda till" är så farligt. Varje runda är tillräckligt kort för att flowtillståndet inte helt hinner avta mellan rundorna.`,
+Flow är också skälet till att det är så lätt att säga "bara en runda till". Rundan är kort, nästa bräde är ett tryck bort och du är kvar i stämningen från den förra. Vill du sluta är glappet mellan rundorna rätt tillfälle. Lägg ner telefonen innan nästa bräde laddas, för när det väl syns har du redan börjat leta.`,
       },
       {
-        title: 'Zeigarnikeffekten: Därför Förföljer Dig Ofärdiga Pussel',
-        content: `På 1920-talet märkte den litauiska psykologen Bluma Zeigarnik något konstigt: servitörer kunde minnas komplexa beställningar perfekt under serveringen, men glömde dem helt så fort maten var serverad. Ofärdiga uppgifter fastnar i minnet; färdiga rensas ut.
+        title: 'Zeigarnikeffekten: den berömda förklaringen som inte höll',
+        content: `Den här historien finns i nästan varje artikel om ämnet. På 1920-talet blev psykologen Bluma Zeigarnik intresserad av servitörer som kom ihåg öppna beställningar men glömde dem så fort notan var betald. Därifrån kommer Zeigarnikeffekten: oavslutade uppgifter skulle fastna bättre i minnet än färdiga.
 
-Detta är Zeigarnikeffekten, och ordspel utnyttjar den skoningslöst.
+Det är en härlig historia. Problemet är att den inte håller. [En metaanalys från 2025](https://doi.org/10.1057/s41599-025-05000-w) lade samman studierna och fann ingen minnesfördel för oavslutade uppgifter. Har du läst att missade ord förföljer dig för att hjärnan lagrar oavslutade ärenden djupare kan du alltså stryka det.
 
-När din runda slutar och spelet visar alla ord du MISSADE, händer något i din hjärna. De missade orden skapar öppna loopar. Din hjärna flaggar dem som oavslutat ärende.
+Samma analys fann däremot något annat: människor har en allmän tendens att återuppta en uppgift som avbrutits. Det kallas Ovsiankinaeffekten, och den passar ändå bättre in på ordspel.
 
 "SYMMETRI fanns på det brädet?! Jag såg S-Y-M! Varför såg jag det inte?!"
 
-Den gnagande känslan? Det är Zeigarnikeffekten. Din hjärna har registrerat en ofullständig uppgift och den VILL verkligen stänga den loopen. Det mest direkta sättet? Spela en runda till.
+När rundan är slut och spelet visar alla ord du missade känns brädet oavslutat. Det krävs inget särskilt minne för det. Det räcker med lusten att gå tillbaka, och nästa runda ligger redan där.
 
-Det är samma mekanism som får dig att tänka på arbetsproblem i duschen. Din hjärna har en öppen loop, och den fortsätter peta på dig tills du löser den.
-
-Jag missade en gång ordet XYLOFON på ett bräde och tänkte på det i tre dagar. Tre dagar! Min hjärna var trasig tills jag hittade det i ett senare spel och loopen äntligen stängdes.`,
+Mitt förslag är att låta listan med missade ord bli ett slut och ingen början. Välj ett ord du inte kunde, slå upp vad det betyder och säg en mening med det. Då är brädet avslutat på riktigt. En runda till gör inte det jobbet, för nästa bräde har sin egen lista med missade ord.`,
       },
       {
-        title: 'Social Jämförelse: Toppliste-Effekten',
-        content: `Människor är jämförelsemaskiner. Vi kan inte hjälpa det. Leon Festingers teori om social jämförelse från 1954 hävdar att vi utvärderar oss själva framför allt genom att jämföra med andra.
+        title: 'Social jämförelse: topplisteeffekten',
+        content: `Människor jämför sig gärna. Leon Festinger beskrev det i [sin teori om social jämförelse från 1954](https://doi.org/10.1177/001872675400700202): när vi vill veta hur bra vi är på något och det saknas en tydlig måttstock, mäter vi oss mot andra.
 
-Ordspel med topplistor kopplar direkt in i denna krets.
+En topplista ger dig precis den måttstocken.
 
-Det räcker inte att hitta 30 ord. Du måste hitta FLER än din kompis. Du måste klättra från 7:e till 5:e plats. Du måste slå ditt eget tidigare rekord.
+Trettio ord var ett fint resultat tills du såg att din kompis hade 34. Nu ska du klättra från sjunde till femte plats. Och saknas motståndare finns alltid ditt eget gamla rekord.
 
-Här blir det intressant neurologiskt. Tävling aktiverar det ventrala striatum, samma belöningscentrum som reagerar på mat, pengar och romantisk attraktion. Att besegra någon på en topplista utlöser en genuin neurokemisk belöning.
+Det finns hjärnforskning om jämförelser också. [I en studie från 2007](https://doi.org/10.1126/science.1145876) fick deltagare betalt för en enkel uppgift medan deras hjärnor skannades. Reaktionen i ventrala striatum, ett område som hör ihop med belöning, förändrades beroende på hur mycket den andra personen fick. Studien handlade om pengar och ingen spelade ordspel i skannern, men den som har kommit tvåa med ett enda ord känner nog igen sig.
 
-Så du får faktiskt TVÅ dopaminvägar aktiverade samtidigt: en från ordfinnarloopen och en från den sociala tävlingen. Det är en dopaminsmörgås.
+Så en runda bjuder på två sorters spänning samtidigt: hittar jag ordet, och räcker det? En riktig spänningssmörgås.
 
-Jag har en gruppchatt med fyra vänner där vi delar våra dagliga utmaningspoäng. Snacket är orimligt. Någon hittade 47 ord? "Var brädet på ett språk du faktiskt talar?" Det har blivit en daglig ritual, och det sociala ansvaret innebär att jag bokstavligen inte kan hoppa över en dag utan att bli rostad.`,
+Den dagliga utmaningen lägger till ett lager. Alla får samma bräde samma dag, så det finns något att prata om efteråt. Starta gärna en liten gruppchatt för dagens poäng, några gliringar hör till. Börjar rankningen förstöra humöret kan du jämföra dig med din egen förra vecka, eller dela dagens finaste ord i stället för poängen.`,
       },
       {
-        title: '"Aha!"-Ögonblicket: Därför Känns Det SÅ Bra Att Hitta Ord',
-        content: `Det finns ett specifikt ögonblick när du ser ett ord, särskilt ett långt, där allt klickar. Neuroforskare kallar detta "insiktsupplevelsen" eller "aha-ögonblicket," och det har en distinkt neural signatur.
+        title: 'Aha-ögonblicket: därför känns det så bra att hitta ord',
+        content: `Det finns ett specifikt ögonblick när du ser ett ord, särskilt ett långt, där allt klickar. Forskare kallar det insikt, och det är en av de mer välstuderade delarna av den här historien.
 
-Forskning av Mark Beeman och John Kounios med EEG och fMRI har visat att insiktsögonblick föregås av en explosion av gammavågsaktivitet i den högra temporalloben. Detta följs av en rusning av aktivitet i belöningscentrumen, samma områden som aktiveras av skämt, trevliga överraskningar och plötslig förståelse.
+[En studie från 2004](https://doi.org/10.1371/journal.pbio.0020097) mätte hjärnaktivitet medan människor löste språkliga problem. När svaret kom som en insikt syntes en plötslig skur av högfrekvent aktivitet över höger temporallob, ungefär 0,3 sekunder före lösningen. [En studie från 2020](https://doi.org/10.1016/j.neuroimage.2020.116757) ligger ännu närmare vårt ämne, för där löste deltagarna anagram. Den rapporterade en belöningssignal kopplad till insikt.
 
-Att hitta ett ord bearbetas på samma sätt som att förstå en vits. Det är en insikt, och insikter är i sig njutbara.
+Det stämmer med hur jag upplever spelet. Att hitta "OM" är igenkänning. Att hitta "KATASTROFAL" som slingrar sig över ett stort bräde är en liten händelse.
 
-Därför känns det kategoriskt annorlunda att hitta ett långt, oväntat ord jämfört med ett kort, uppenbart. Att hitta "OM" är igenkänning. Att hitta "KATASTROFAL" som slingrar sig över brädet är insikt. Och insikt belönas neurokemiskt på ett sätt som enkel igenkänning inte gör.
+Det finns en minnesvinkel också, genereringseffekten. [I en genomgång av 86 studier](https://doi.org/10.3758/BF03193441) mindes människor sådant de själva tagit fram bättre än sådant de bara läst, med nästan en halv standardavvikelse. Genomgången handlade inte om ordspel, men den är ett bra skäl att leta lite till innan du tittar på svaren.
 
-Det är också därför vi minns spektakulära ordspelsögonblick åratal senare. Jag kan fortfarande berätta om gången jag hittade JUXTAPOSITION på ett bräde. Känslan av "detta har funnits här hela tiden och bara jag såg det". Ren insikt, kemiskt inbränd i mitt minne.`,
+Vill du få fler sådana ögonblick? Sluta gå bokstav för bokstav när du kör fast. Titta på brädet från andra hållet, utgå från en ovanlig bokstav, eller leta efter en ändelse som -ING eller -AR och arbeta dig bakåt.`,
       },
       {
-        title: 'Hälsosamt vs. Ohälsosamt: När "Beroendeframkallande" Blir Ett Problem',
-        content: `Allt jag har beskrivit, variabla belöningar, flowtillstånd, öppna loopar, socialt tryck, det är genuint kraftfulla psykologiska mekanismer. De är samma mekanismer som gör hasardspel beroendeframkallande och sociala medier tvångsmässiga.
+        title: 'Hälsosamt eller ohälsosamt: när "beroendeframkallande" blir ett problem',
+        content: `Ovissa belöningar, uppslukande rundor, oavslutade bräden, andras poäng. En del av samma ingredienser finns i spelautomater och sociala medier, så det är rimligt att fråga när vanan slutar vara rolig.
 
-Kliniska psykologen Dr. Adam Alter drar gränsen vid störning. En aktivitet blir problematisk när den konsekvent stör saker du värdesätter mer: sömn, relationer, arbete, hälsa.
+Jag använder ordet "beroende" löst i den här artikeln, ungefär som folk gör om choklad. Mitt eget test är störning: tar spelet regelbundet något du värderar högre, som sömn, arbete eller tid med dem du tycker om? Den som vill läsa mer om hur appar byggs för att hålla kvar oss kan leta upp Irresistible (2017) av Adam Alter, professor i marknadsföring vid NYU.
 
-De goda nyheterna är att ordspel är strukturellt mindre farliga än många alternativ. Korta rundor med naturliga stopppunkter. Ingen oändlig scrollning. Ingen finansiell mekanism.
+Ordspel har några saker som talar för sig. Rundorna är korta och tar slut. Det finns ingen oändlig scrollning och inga förlorade pengar att vinna tillbaka.
 
-Några praktiska gränser som fungerar för mig:
-- Jag spelar inte i sängen (okej, jag FÖRSÖKER att inte spela i sängen)
-- Jag sätter en rundgräns, inte en tidsgräns (tre rundor, sedan stopp)
-- Jag behandlar den dagliga utmaningen som mitt "en och klar"
-- Om jag märker "bara en runda till"-suget mer än två gånger, lägger jag ner telefonen
+Några enkla gränser att prova:
+- Spela inte i sängen
+- Sätt en rundgräns, inte en tidsgräns (tre rundor, sedan stopp)
+- Behandla den dagliga utmaningen som "en och klar"
+- Har du känt suget efter "bara en runda till" mer än två gånger, lägg ner telefonen
 
-Dessa är inte perfekta, och jag bryter mot dem regelbundet. Men att ha explicita gränser innebär att jag åtminstone MÄRKER när jag bryter mot dem.`,
+Du kommer säkert att bryta mot dem ibland. Men när gränserna är uttalade märker du åtminstone att du gör det.
+
+Om missade ord stör dig i timmar, om du får ångest när du inte kan spela, eller om spelet går ut över sömn, arbete eller relationer och du inte får ordning på det själv, prata med en läkare eller psykolog.`,
       },
       {
-        title: 'Därför Är Detta "Beroende" Faktiskt Bra För Dig',
-        content: `Här är plottvändningen: jämfört med nästan allt annat som tävlar om din uppmärksamhet är ordspels-"beroende" anmärkningsvärt godartat. Kanske till och med fördelaktigt.
+        title: 'Är det i alla fall en bättre vana än att scrolla?',
+        content: `Jag tycker det. Men det är en åsikt, så här är vad den vilar på.
 
-Låt oss jämföra vad som händer i din hjärna under vanliga fritidsaktiviteter:
+När jag scrollar händer saker med mig. När jag spelar måste jag göra något: titta, gissa, pröva, förkasta, försöka igen. Efter några rundor finns det en rimlig chans att jag har stött på ett ord jag inte kunde. Efter en timmes videoklipp är chansen mindre. Det räcker som skäl för mig.
 
-Doomscrollning i sociala medier: Kortisolspikar från upprörande innehåll, social jämförelseångest, passiv konsumtion, ingen kognitiv utmaning.
+Vad jag inte kan säga är att det skyddar hjärnan.
 
-Binge-tittande: Passiv underhållning, minimal kognitiv engagemang, ofta åtföljd av snacking.
+Studien som brukar citeras är [en prövning i NEJM Evidence](https://doi.org/10.1056/EVIDoa2200121) från 2022. Den jämförde korsord med datorspel hos 107 personer som redan hade lindrig kognitiv störning. De tränade intensivt i 12 veckor, med uppföljande träningspass senare. Vid vecka 78 hade korsordsgruppen förbättrats något på ett kognitivt test, medan spelgruppen hade försämrats något. Det var en liten studie med en liten skillnad, det fanns ingen obehandlad grupp att jämföra med, och deltagarna var inte friska spelare. Resultatet är intressant för den patientgruppen. Det visar inte att ett bokstavsrutnät håller dig eller mig skarpa.
 
-Ordspel: Aktiv kognitiv engagemang över flera hjärnregioner, vokabulärförstärkning, arbetsminnesträning, strategiskt tänkande, hanterbara dopamincykler med naturliga slutpunkter.
+Så spela för att du tycker om det. Lär du dig ett nytt ord på vägen är det en bonus.
 
-En studie från 2022 i NEJM Evidence visade att personer som löste korsord i 78 veckor hade mindre kognitiv nedgång än de som använde kommersiella hjärnträningsappar. Korsordgruppen förbättrades faktiskt på vissa mått medan appgruppen stod stilla.
+Och om du tvekar mellan en kvart till med videor och ett bräde, så skulle jag ta brädet. Ett. Ungefär.
 
-Så ja, din hjärna har kapats av dopaminloopar, flowtillstånd och öppna kognitiva loopar. Men till skillnad från de flesta saker som kapar din hjärna 2026, tränar den här faktiskt din hjärna samtidigt.
-
-Du är inte bara beroende. Du är beroende av något som förmodligen gör dig skarpare.
-
-Det är sent. Jag borde sluta. Men det finns ett sjubokstavsord gömt i det där rutnätet och min hjärna låter mig inte sova förrän jag hittar det.`,
+Och om det är sent och du är säker på att det finns ett sjubokstavsord gömt i rutnätet? Det kan vänta. Morgondagens bräde har ett eget.`,
       },
       {
-        content: `Källor & Vidare Läsning:
-- Sapolsky, R. — Dopamin och variabel kvotförstärkning: Stanfords föreläsningsserie om beteendebiologi
-- Csikszentmihalyi, M. — Flow: Den Optimala Upplevelsens Psykologi (1990)
-- Zeigarnik, B. — Om färdiga och ofärdiga uppgifter (1927)
-- Festinger, L. — En Teori Om Sociala Jämförelseprocesser (1954)
-- Beeman, M. & Kounios, J. — Aha!-ögonblicket: Kognitiv neurovetenskap om insikt (2009)
-- Alter, A. — Oemotståndlig: Uppkomsten av beroendeframkallande teknik (2017)`,
+        content: `Källor:
+- [Fiorillo, Tobler och Schultz: dopaminceller och ovissa belöningar, Science (2003)](https://doi.org/10.1126/science.1077349)
+- [Metaanalys av Zeigarnik- och Ovsiankinaeffekten: Humanities and Social Sciences Communications (2025)](https://doi.org/10.1057/s41599-025-05000-w)
+- [Festinger: teorin om social jämförelse, Human Relations (1954)](https://doi.org/10.1177/001872675400700202)
+- [Fliessbach med flera: social jämförelse och ventrala striatum, Science (2007)](https://doi.org/10.1126/science.1145876)
+- [Jung-Beeman med flera: språkliga problem och insikt, PLoS Biology (2004)](https://doi.org/10.1371/journal.pbio.0020097)
+- [Oh med flera: insikt och belöning vid anagramlösning, NeuroImage (2020)](https://doi.org/10.1016/j.neuroimage.2020.116757)
+- [Metaanalys av genereringseffekten, 86 studier: Memory & Cognition (2007)](https://doi.org/10.3758/BF03193441)
+- [Korsord och datorspel vid lindrig kognitiv störning: NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)`,
       },
     ],
     backToBlog: 'Tillbaka till Bloggen',
@@ -444,150 +438,144 @@ Det är sent. Jag borde sluta. Men det finns ett sjubokstavsord gömt i det där
     practice: 'Öva',
   },
   ja: {
-    title: 'ワードゲームがやめられない理由（そして脳がやめさせたくない理由）',
-    subtitle: 'ワードゲーム中毒の科学 ― ドーパミン、フロー状態、そして「あと1ラウンドだけ」と思わせる心理学。',
+    title: 'ワードゲームがやめられない理由：研究からわかること',
+    subtitle: 'ドーパミン、フロー、やり残し、リーダーボード。「あと1ラウンドだけ」について研究が言っていること、そして崩れてしまった有名な説明。',
     category: '心理学',
     readTime: '11分で読めます',
     authorName: 'Ohad Fisher',
-    authorBio: '自己診断済みワードゲーム中毒者、心理学愛好家、深夜2時に「あと1ラウンドだけ」と呪文のように唱える人。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `水曜日の午前2時17分。出勤まであと5時間。部屋の唯一の明かりはスマホの画面で、私は4x4の文字グリッドの上にかがみ込んでいた。まるで指輪を抱きしめるゴラムのように。
+        content: `こんな場面を思い浮かべてほしい。時刻はとっくに真夜中を過ぎ、明日の朝は早い。部屋の明かりはスマホの画面だけ。4x4の文字グリッドの上にかがみ込む姿は、まるで指輪を抱きしめるゴラムだ。
 
-「あと1ラウンドだけ」と、誰もいない部屋で呟いた。
+「あと1ラウンドだけ」と、誰もいない部屋で呟く。
 
-それは4ラウンド前の話だ。
+4ラウンド前にも、同じことを言っていた。
 
-心当たりがある方、おめでとうございます ― あなたは壊れていません。ゲームの世界に存在する、最も精巧に設計された心理的ループの一つを体験しているのです。ワードゲームは私たちの脳の配線の深い部分に触れ、その結果、InstagramのドゥームスクロールやNetflixのイッキ見とは違う種類の強迫性が生まれます。
+心当たりがあっても大丈夫、おかしいのはあなたではない。短いラウンド、毎回新しいボード、そして「もう少しで見つけられた」単語のリスト。入るのは簡単で、抜けるのがやっかいなループだ。私にとっては、Instagramを延々とスクロールするのやNetflixのイッキ見とは少し違う感覚がある。
 
-なんだか...生産的？健全？目覚まし時計が近づいているのに、自分のためになることをしている気がする？
+なんだか...生産的？健全？目覚ましの鳴る時間が近づいているのに、自分のためになることをしている気がする？
 
-私は「なぜ」を理解したかった。漠然とした「楽しいから」という説明ではなく、ワードゲームがなぜこんなにも信じられないほどやめにくいのか、その実際の神経科学と心理学を。研究の深みに潜り込んだ結果、見つけたものは魅力的で ― 少し不安にもなった。`,
+「楽しいから」という漠然とした説明の先には、何があるのか。この記事では、この話題でよく引用される研究を見ていく。今でも通用するものもあれば、そもそもゲームの研究ではなかったものもある。そして有名な効果の一つは、研究をまとめて調べ直したところ、ほとんど崩れてしまっていた。`,
       },
       {
-        title: 'ドーパミンの一撃：変動報酬と脳',
-        content: `まずは大物から始めよう：ドーパミン。
+        title: 'ドーパミン：「わからない」が生むもの',
+        content: `まずは大物から始めよう。ドーパミンだ。
 
-ドーパミンは「快楽物質」と言われることが多いが、正確ではない。ドーパミンはむしろ「期待の物質」だ。報酬をもらった時ではなく、報酬が来るかもしれないと期待する時にスパイクする。
+ドーパミンは「快楽物質」と呼ばれることが多いが、その呼び名では抜け落ちる部分がある。来るかもしれないし来ないかもしれない報酬を待つことも、ドーパミンの話の一部なのだ。
 
-これがスロットマシンが中毒性を持つ理由だ。勝つことではなく、勝つかもしれないという期待が重要なのだ。心理学者はこれを「変動比率強化スケジュール」と呼び、行動科学で知られている最も強力な条件付けパターンだ。
+私がいちばん参考になったのは、サルのドーパミン神経細胞を記録した研究だ。[2003年のこの実験](https://doi.org/10.1126/science.1077349)では、報酬が来るかもしれない時間に向けて活動の一部が少しずつ高まり、その強さは報酬がどれだけ不確実かによって変わった。実験室で報酬を待つサルの話であって、文字グリッドの前の人間の話ではない。だからワードゲームに当てはめるのは私の推測であり、研究結果ではない。
 
-ワードゲームで文字グリッドをスキャンする時に何が起こるか考えてみよう。
+それでも、ラウンド中の感覚とはよく合う。
 
-文字の塊が見える：か、た、す、ろ...「かたすろ」？いや...「すたろ」？待って、「たすか」...「助かる」！6文字！ドーパミンスパイク。
+文字の塊が見える。た、す、か...「たすか」？その隣に「る」がある。「たすかる」！4文字。気持ちいい。
 
-しかし巧妙な部分はここだ：次の単語がいつ見つかるか決してわからない。時には立て続けに来る ― あめ、かめ、さめ、ドンドンドン。他の時は30秒間何も見えず、突然「きょうかしょ」が斜めに現れて脳が花火のように光る。
+やっかいなのは、次の単語がいつ見つかるかわからないことだ。あめ、かめ、さめ、と立て続けに来ることもある。30秒間何も見えず、突然「きょうかしょ」が斜めに現れて、ボード全体が花火のように見えることもある。
 
-この予測不可能性こそが変動比率スケジュールそのものだ。脳は報酬が来ることを学ぶが、予測可能なスケジュールではないため、常に低レベルの期待状態に保たれる。
+何回目の挑戦で報酬が来るか予測できない仕組みを、心理学では「変動比率強化スケジュール」と呼ぶ。教科書的な例はスロットマシンだ。文字グリッドにも似た予測のつかなさがあるが、大きな違いが一つある。よく見ること、単語を多く知っていることが、ちゃんと結果につながるのだ。夜をまるごと失わずにドキドキだけ楽しみたいなら、最初のボードを開く前に何枚遊ぶか決めておくといい。
 
-スタンフォード大学のロバート・サポルスキー教授は、報酬が不確実な時の方が確実な時よりもドーパミンレベルが高くなることを示した。すべての単語を簡単に見つけられるワードゲームは、予測不可能な間隔で単語が現れるゲームよりも中毒性が低い。
-
-進化は4x4の文字グリッドに対する準備をしていなかった。`,
+人類の進化も、4x4の文字グリッドまでは想定していなかったらしい。`,
       },
       {
         title: 'フロー状態：時間が消える時',
-        content: `ワードゲームから顔を上げて、1時間が経っていたことに気づいたことはありますか？これは比喩ではない。フロー状態にある時、時間は文字通り違って感じられる。
+        content: `ワードゲームから顔を上げて、1時間が経っていた、という経験はないだろうか。それほど没頭した状態には名前がある。フローだ。
 
-ミハイ・チクセントミハイは1970年代にフロー状態を特定した ― 活動への完全な没入状態。時間の感覚を失い、自己の感覚が薄れ、他のすべてが...消える。
+この考えを広めたのは、心理学者ミハイ・チクセントミハイの著書『フロー』（1990年）だ。活動にすっかり没頭し、時間の感覚を失い、自分のことも気にならなくなる状態を描いている。
 
-フローには非常に特定のバランスが必要だ：チャレンジがちょうど良い難しさでなければならない。簡単すぎると退屈する。難しすぎるとフラストレーションが溜まる。スイートスポットは、スキルレベルが難易度にギリギリで追いつく場所だ。
+フローの鍵はバランスだ。簡単すぎると退屈する。難しすぎるとイライラする。ちょうどいいのは、今の自分の力と同じくらいの手応えがあるところだ。
 
-ワードゲームは偶然にも完璧なフローマシンだ。
+ワードゲームは、わりと自然にそこへ着地すると思う。
 
-考えてみよう。4x4グリッドには何百もの可能な単語が含まれ、簡単なもの（あめ、かぜ）から非常に難しいもの（螺旋パターンに隠れた8文字の単語）まである。どの瞬間も、自分の能力の限界で操作している。
+4x4のグリッドには、「あめ」「かぜ」のような簡単な単語から、端をぐるりと回る長い単語まで、たくさんの単語が隠れている。どれを狙えとは誰も言わないので、遊びながら自分で難易度を決めることになる。簡単な単語は「できている」という気分をくれて、難しい単語は探し続ける理由をくれる。
 
-だから5分のラウンドが30秒のように感じられる。前頭前皮質 ― 時間知覚を担当する部分 ― が単語発見タスクに動員される。時間を追跡するための神経資源が文字通り残らない。
+バランスは自分でも調整できる。退屈なら、1ラウンドだけ短い単語を全部無視してみる。行き詰まってイライラしてきたら、短い単語に戻って、ボードがまた見えてくるのを待つ。グリッドの大きさや制限時間を変えるのも手だ。
 
-フロー状態は「あと1ラウンドだけ」が危険な理由でもある。各ラウンドは十分に短いため、ラウンド間にフロー状態が完全に消散しない。次のグリッドが現れた時、まだ波に乗っていて、脳が「まぁ、もうここにいるし...」と言う。`,
+「あと1ラウンドだけ」と言いやすいのもフローのせいだろう。ラウンドは短く、次のボードはタップ一つで始まり、気分は前のラウンドのままだ。やめたいなら、ラウンドの合間がチャンスになる。次のボードが出る前にスマホを置こう。画面に出てしまったら、もう単語を探し始めているのだから。`,
       },
       {
-        title: 'ツァイガルニク効果：未完成パズルに取り憑かれる理由',
-        content: `1920年代、リトアニアの心理学者ブルマ・ツァイガルニクは奇妙なことに気づいた：ウェイターは配膳中は複雑な注文を完璧に覚えていたが、料理が届けられると完全に忘れた。未完了のタスクは記憶に残り、完了したタスクは消去される。
+        title: 'ツァイガルニク効果：成り立たなかった有名な説明',
+        content: `この話題の記事には、ほぼ必ずこの逸話が出てくる。1920年代、心理学者ブルマ・ツァイガルニクは、まだ会計の済んでいない注文は覚えているのに、支払いが終わると忘れてしまうウェイターに興味を持った。そこから生まれたのがツァイガルニク効果、つまり「終わっていない課題は、終わった課題よりも記憶に残る」という説だ。
 
-これがツァイガルニク効果で、ワードゲームはこれを容赦なく利用する。
+よくできた話だ。ただ、成り立たない。[2025年のメタ分析](https://doi.org/10.1057/s41599-025-05000-w)がこれまでの研究をまとめたところ、未完了の課題が記憶に残りやすいという結果は出なかった。「見逃した単語が頭を離れないのは、脳が未完了の仕事を深く記憶するから」という説明を読んだことがあるなら、それは忘れていい。
 
-ラウンドが終わり、見逃した単語が表示される時、脳の中で何かが起こる。見逃した単語 ― すぐそこにあったのに見えなかった単語 ― がオープンループを作る。脳はそれを未完了の仕事としてフラグを立てる。
+一方で、同じ分析は別のことを見つけている。中断された課題に戻ろうとする傾向は、全体として確かにあった。オヴシアンキナ効果と呼ばれるもので、ワードゲームにはむしろこちらのほうがしっくりくる。
 
-「"百科事典"があのボードにあったの？！"百科"は見えたのに！なぜ気づかなかった？！」
+「"ひゃっかじてん"があのボードにあったの？！"ひゃっか"は見えたのに！なぜ気づかなかった？！」
 
-あのモヤモヤする感じ？それがツァイガルニク効果だ。脳は不完全なタスクを記録し、そのループを閉じたがっている。最も直接的な方法は？もう1ラウンドプレイして、次は見つけようとすること。
+ラウンドが終わって見逃した単語が並ぶと、ボードがまだ終わっていないように感じる。特別な記憶の働きは必要ない。戻りたいという気持ちだけで十分で、次のラウンドはもう目の前にある。
 
-シャワーで仕事の問題を考えてしまうのと同じメカニズムだ。脳にオープンループがあり、解決するまで突っつき続ける。
-
-かつて「ゼフィロス」という単語を見逃して、文字通り3日間考え続けた。脳はループを閉じようとして、実生活でZを見るたびに反応した。次のゲームでやっと見つけた時、ループがようやく閉じた。`,
+そこで提案がある。見逃した単語のリストを、次の始まりではなく、終わりの合図にしてみよう。知らなかった単語を一つ選び、意味を調べ、短い文を作ってみる。これでそのボードは本当に終わる。もう1ラウンド遊んでも終わりにはならない。次のボードにも、見逃した単語のリストが付いてくるからだ。`,
       },
       {
         title: '社会的比較：リーダーボード効果',
-        content: `人間は比較マシンだ。避けられない。レオン・フェスティンガーが1954年に提唱した社会的比較理論は、私たちは絶対的な基準ではなく、主に他者との比較で自分を評価すると主張する。
+        content: `人間は比べるのが好きだ。レオン・フェスティンガーは[1954年の社会的比較理論](https://doi.org/10.1177/001872675400700202)で、自分の実力を知りたいのにはっきりした物差しがないとき、私たちは他の人と比べて自分を測る、と述べた。
 
-リーダーボード付きのワードゲームは、この回路に直接接続する。
+リーダーボードは、まさにその物差しを渡してくれる。
 
-30語見つけるだけでは足りない。友達より多く見つけなければ。7位から5位に上がらなければ。自分の過去の記録を超えなければ。単語自体が競争に比べて二次的になる。
+30語は立派な成績だった。友達が34語だと知るまでは。今度は7位から5位に上がりたくなる。競う相手がいなくても、自分の過去の記録がある。
 
-神経科学的に興味深いのは、競争が腹側線条体を活性化すること ― 食べ物、お金、ロマンチックな魅力に反応するのと同じ報酬中枢だ。リーダーボードで誰かに勝つと、単語発見のドーパミンとは別の神経化学的報酬が得られる。
+比較については脳の研究もある。[2007年の研究](https://doi.org/10.1126/science.1145876)では、簡単な課題をこなして報酬のお金をもらう人の脳を調べた。すると、報酬に関わる腹側線条体の反応は、もう一人がいくらもらったかによって変わった。お金の研究であって、ワードゲームをしていた人はいない。それでも、1語差で2位になったことのある人なら、わかる気がするはずだ。
 
-つまり、2つのドーパミン経路が同時に活性化される：単語発見ループからのものと、社会的競争からのもの。ドーパミンサンドイッチだ。
+つまり1ラウンドには二つのドキドキがある。単語は見つかるか。そして、それで足りるか。ドキドキのサンドイッチだ。
 
-4人の友達とのグループチャットで、毎日デイリーチャレンジのスコアを共有している。煽り合いが尋常ではない。47語見つけた人には「そのボード、お前が実際に話す言語だったの？」。1位になった人には「スクショか、さもなくば嘘」。日課になり、社会的プレッシャーで1日もスキップできない。`,
+デイリーチャレンジでは、さらにもう一つ加わる。全員が同じ日に同じボードで遊ぶので、あとで話のタネになる。その日のスコアを見せ合う小さなグループチャットを作ってみるのもいい。軽いからかい合いも楽しみのうちだ。順位のせいで気分が悪くなってきたら、比べる相手を先週の自分にするか、スコアの代わりに今日いちばん気に入った単語を送り合ってみよう。`,
       },
       {
         title: '「アハ！」の瞬間：単語発見がなぜこんなに気持ちいいのか',
-        content: `単語を見つける特定の瞬間がある ― 特に長い単語 ― すべてがカチッとはまる瞬間。神経科学者はこれを「洞察体験」や「アハ体験」と呼び、明確な神経シグネチャーを持つ。
+        content: `単語を、特に長い単語を見つけたとき、すべてがカチッとはまる瞬間がある。研究者はこれを「洞察」と呼び、この記事の話の中では比較的よく調べられている部分だ。
 
-マーク・ビーマンとジョン・コウニオスのEEGとfMRIを使った研究では、洞察の瞬間の前に右側頭葉でガンマ波活動のバーストが起こることが示された。これに続いて報酬中枢での活動の急増 ― ジョーク、嬉しい驚き、突然の理解で活性化される同じ領域。
+[2004年の研究](https://doi.org/10.1371/journal.pbio.0020097)は、言葉の問題を解いている人の脳活動を測った。答えがひらめきとして訪れたとき、右側頭葉のあたりで、解答の約0.3秒前から高い周波数の活動が急に強まった。[2020年の研究](https://doi.org/10.1016/j.neuroimage.2020.116757)はさらに私たちの話題に近い。参加者が解いていたのはアナグラムだったからだ。この研究は、洞察に関連した報酬の信号を報告している。
 
-つまり、単語を見つけることは報酬として感じられるだけでなく、脳はそれをジョークを理解するのと同じ方法で処理する。これは洞察であり、洞察は本質的に快いものだ。
+これは遊んでいるときの実感とも合う。「あめ」を見つけるのは、見覚えのあるものに気づくこと。大きなボードをくねくねと横切る「ひゃっかじてん」を見つけるのは、ちょっとした事件だ。
 
-短い明白な単語を見つけるのと長い予想外の単語を見つけるのがカテゴリー的に異なるのはこのためだ。「あめ」を見つけるのは認識。ボードを横切って螺旋する「百科事典」を見つけるのは洞察。そして洞察は単純な認識にはない方法で神経化学的に報酬される。
+記憶に関する話もある。「生成効果」と呼ばれるものだ。[86件の研究をまとめた分析](https://doi.org/10.3758/BF03193441)では、自分で作り出したもののほうが、ただ読んだだけのものよりよく覚えられていた。差は標準偏差の半分近くだった。ワードゲームを扱った分析ではないが、答えを見る前にもう少し粘ってみる理由にはなる。
 
-心理学者が「生成効果」と呼ぶものによって快感は増幅される。能動的に発見した単語は、受動的に読んだ単語よりも強く記憶にエンコードされる。あなたは単語を見ただけでなく、見つけた。パスを構築した。その能動的な構築に神経化学的ボーナスが与えられる。`,
+ひらめきを増やしたいなら、行き詰まったときに一文字ずつ追うのをやめてみよう。ボードを反対側から眺める、珍しい文字から始める、「〜する」「〜い」のような語尾を先に見つけてさかのぼる。見方を変えるだけで、さっきまで見えなかった単語が出てくることがある。`,
       },
       {
         title: '健全 vs 不健全：「中毒」が問題になる時',
-        content: `少し立ち止まって、これらすべての不快な側面について話そう。
+        content: `少し立ち止まって、あまり楽しくない面についても話そう。
 
-私が説明したすべて ― 変動報酬、フロー状態、オープンループ、社会的プレッシャー ― これらは本当に強力な心理的メカニズムだ。ギャンブルを中毒性にし、SNSを強迫的にし、モバイルゲームを搾取的にするのと同じメカニズムだ。
+不確実な報酬、没頭、終わっていないボード、他人のスコア。同じような要素はスロットマシンやSNSにも見られる。だから、この習慣がいつ笑えなくなるのかを考えておくのは大事なことだ。
 
-臨床心理学者のアダム・アルター博士は、干渉で線を引く。活動が問題になるのは、より大切にしているもの ― 睡眠、人間関係、仕事、健康 ― に一貫して干渉する時だ。
+この記事では「中毒」という言葉を、チョコレートについて言うときのように軽い意味で使っている。私の目安は「邪魔をしているかどうか」だ。睡眠、仕事、大切な人との時間など、もっと大事なものをゲームが繰り返し奪っていないだろうか。アプリが人を引きつけておく仕組みについてもっと知りたい人には、ニューヨーク大学のマーケティング教授アダム・アルターの著書『Irresistible』（2017年）がある。
 
-良いニュースは、ワードゲームは構造的に多くの代替手段より危険性が低いこと。短いラウンドに自然な区切りがある。無限スクロールがない。金銭的メカニズムがない。
+ワードゲームには良いところもある。ラウンドは短く、ちゃんと終わる。無限スクロールはないし、取り返したくなる負け金もない。
 
-私に効いている実践的な境界線：
-- ベッドではプレイしない（まぁ、しないように「努力」している）
-- 時間制限ではなくラウンド制限を設ける（3ラウンドで停止）
-- デイリーチャレンジは「1回で終了」として扱う
-- 「あと1ラウンドだけ」の衝動を2回以上感じたら、スマホを置く
+試しやすい線引きをいくつか挙げておく。
+- ベッドではプレイしない
+- 時間ではなくラウンド数で区切る（3ラウンドで終わり）
+- デイリーチャレンジは「1回で終了」
+- 「あと1ラウンドだけ」を2回以上感じたら、スマホを置く
 
-完璧ではないし、定期的に破っている。しかし明示的な境界線があることで、少なくとも破っている時に気づく。それが戦いの半分だ。`,
+ときどき破ってしまうこともあるだろう。それでも線を引いておけば、破ったことには気づける。
+
+見逃した単語が何時間も気になる、遊べないと不安になる、睡眠や仕事や人間関係に支障が出ているのに自分では変えられない。そんなときは、医師や心の健康の専門家に相談してほしい。`,
       },
       {
-        title: 'この「中毒」が実はあなたにとって良い理由',
-        content: `プロットツイストがある：あなたの注意を奪い合うほぼすべてのものと比較して、ワードゲーム「中毒」は驚くほど良性だ。むしろ有益かもしれない。
+        title: 'それでも、スクロールよりは良い習慣？',
+        content: `私はそう思う。ただしこれは意見なので、根拠も書いておく。
 
-一般的な余暇活動中の脳の状態を比較してみよう：
+スクロールしているとき、私は受け身だ。ワードゲームでは自分が動かなければならない。見る、予想する、試す、捨てる、もう一度やる。何ラウンドか遊べば、知らなかった単語に出会えることもある。動画を1時間見たあとより、その可能性は高い気がする。私にはそれで十分な理由だ。
 
-SNSのドゥームスクロール：怒りのコンテンツによるコルチゾールスパイク、社会的比較不安、受動的消費、認知的チャレンジなし。
+一方で、「脳を守ってくれる」とは言えない。
 
-イッキ見：受動的娯楽、最小限の認知的関与、しばしば間食を伴う。
+よく引用されるのは、2022年に[NEJM Evidenceに掲載された臨床試験](https://doi.org/10.1056/EVIDoa2200121)だ。すでに軽度認知障害のある107人を対象に、クロスワードとコンピューターゲームを比べた。集中的なトレーニングは12週間で、その後に追加のセッションがあった。78週目の認知テストでは、クロスワードの組がわずかに良くなり、ゲームの組はわずかに悪くなっていた。小さな試験の小さな差で、何もしない組との比較はなく、参加者は健康なプレイヤーでもない。こうした患者さんにとっては興味深い結果だが、文字グリッドがあなたや私の頭を鋭く保ってくれるという証拠ではない。
 
-ワードゲーム：複数の脳領域にわたる能動的認知的関与、語彙強化、ワーキングメモリの訓練、戦略的思考、自然な区切りのある管理可能なドーパミンサイクル。
+だから、好きだから遊ぶ、でいい。途中で新しい単語を一つ覚えたら、それはおまけだ。
 
-2022年にNEJM Evidenceに発表された研究では、78週間クロスワードを解いた人は、商用脳トレアプリを使った人より認知機能の低下が少なかった。ワードゲーム群はいくつかの指標で改善さえ見られたが、アプリ群は横ばいだった。
-
-そう ― あなたの脳はドーパミンループ、フロー状態、オープンな認知ループに乗っ取られている。しかし2026年にあなたの脳を乗っ取るほとんどのものとは違い、これは同時に脳を鍛えている。
-
-中毒なだけじゃない。おそらくあなたをより鋭くしている何かに中毒なのだ。
-
-遅い。やめるべきだ。でもあのグリッドに7文字の単語が隠れていて、見つけるまで脳が眠らせてくれない。`,
+では、もう夜も遅いのに、グリッドに7文字の単語が隠れている気がしてならないときは？待たせておけばいい。明日のボードにも、きっと長い単語が隠れている。`,
       },
       {
         content: `参考文献：
-- サポルスキー, R. — ドーパミンと変動比率強化：スタンフォード行動生物学講義シリーズ
-- チクセントミハイ, M. — フロー：最適体験の心理学 (1990)
-- ツァイガルニク, B. — 完了したタスクと未完了のタスクについて (1927)
-- フェスティンガー, L. — 社会的比較過程の理論 (1954)
-- ビーマン, M. & コウニオス, J. — アハ！の瞬間：洞察の認知神経科学 (2009)
-- アルター, A. — 抗しがたい：中毒性テクノロジーの台頭 (2017)`,
+- [Fiorillo・Tobler・Schultz：ドーパミン神経細胞と不確実な報酬、Science（2003年）](https://doi.org/10.1126/science.1077349)
+- [ツァイガルニク効果とオヴシアンキナ効果のメタ分析：Humanities and Social Sciences Communications（2025年）](https://doi.org/10.1057/s41599-025-05000-w)
+- [フェスティンガー：社会的比較過程の理論、Human Relations（1954年）](https://doi.org/10.1177/001872675400700202)
+- [Fliessbachら：社会的比較と腹側線条体、Science（2007年）](https://doi.org/10.1126/science.1145876)
+- [Jung-Beemanら：言葉の問題を解くときの洞察、PLoS Biology（2004年）](https://doi.org/10.1371/journal.pbio.0020097)
+- [Ohら：アナグラムを解くときの洞察と報酬、NeuroImage（2020年）](https://doi.org/10.1016/j.neuroimage.2020.116757)
+- [生成効果に関する86研究のメタ分析：Memory & Cognition（2007年）](https://doi.org/10.3758/BF03193441)
+- [軽度認知障害におけるクロスワードとコンピューターゲーム：NEJM Evidence（2022年）](https://doi.org/10.1056/EVIDoa2200121)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -595,151 +583,144 @@ SNSのドゥームスクロール：怒りのコンテンツによるコルチ�
     practice: '練習する',
   },
   ru: {
-    title: 'Почему ты не можешь остановиться (и почему твой мозг не хочет, чтобы ты это делал)',
-    subtitle: 'Наука, стоящая за словесными играми — дофамин, состояние потока, и психология, которая держит тебя в цикле "еще один раунд".',
+    title: 'Почему так трудно перестать играть в слова: что говорят исследования',
+    subtitle: 'Дофамин, поток, незаконченные дела и таблицы лидеров: что исследования говорят про «еще один раунд» и какое знаменитое объяснение рассыпалось.',
     category: 'Психология',
     readTime: '11 минут',
     authorName: 'Ohad Fisher',
-    authorBio: 'Самодиагностированный маньяк словесных игр, любитель психологии и парень, который шепчет «еще один раунд» в два ночи, как мантру.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Была 2:17 ночи, среда. Через пять часов я должен быть на работе. Экран телефона — единственный свет в комнате, а я согнулся над сеткой букв 4x4 как Голлум, обнимающий Кольцо.
+        content: `Представь: давно за полночь, вставать рано, и единственный свет в комнате идет от телефона. Ты согнулся над сеткой букв 4x4, как Голлум над Кольцом.
 
-«Еще один раунд», — прошептал я в пустоту.
+«Еще один раунд», — шепчешь ты в пустоту.
 
-Это было четыре раунда назад.
+Четыре раунда назад ты говорил то же самое.
 
-Если это звучит знакомо — поздравляю, ты не сломан. Ты переживаешь один из самых изощренно спроектированных психологических циклов, существующих в мире игр. Словесные игры касаются чего-то глубокого в нашем мозге, и результат — это компульсия, которая чувствует себя совсем иначе, чем пролистывание Instagram или запой Netflix.
+Если это звучит знакомо, с тобой все в порядке. Короткие раунды, каждый раз новая доска и список слов, которые ты почти нашел: в такой цикл легко войти и досадно трудно выйти. Для меня это ощущается иначе, чем лента Instagram или запойный просмотр Netflix.
 
-Это ощущается... продуктивным? Полезным? Как будто ты делаешь что-то хорошее для себя, хотя будильник приближается?
+Это ощущается... продуктивным? Полезным? Как будто ты делаешь что-то хорошее для себя, хотя до будильника все меньше времени?
 
-Я хотел понять, ПОЧЕМУ. Не размытое объяснение «это же весело», а реальную нейронауку и психологию за тем, почему словесные игры так абсурдно трудно бросить.`,
+Почему так, если не довольствоваться ответом «это же весело»? В этой статье разобраны исследования, на которые обычно ссылаются. Одни из них выдерживают проверку, другие вообще были не про игры, а один знаменитый эффект почти полностью рассыпался, когда ученые свели все данные вместе.`,
       },
       {
-        title: 'Дофаминовый удар: твой мозг на переменных награда',
+        title: 'Дофамин: что делает неопределенность',
         content: `Начнем с главного: дофамин.
 
-Наверное, ты слышал, что дофамин — это «химическое вещество удовольствия», но это не совсем верно. Дофамин — это скорее «химическое вещество ожидания». Он поднимается не когда ты получаешь награду, а когда ты ОЖИДАЕШЬ, что она может прийти.
+Наверное, ты слышал, что дофамин — это «гормон удовольствия». Такое прозвище многое упускает. Часть его истории связана с ожиданием награды, которая может прийти, а может и не прийти.
 
-Вот почему игровые автоматы вызывают зависимость. Это не выигрыш — это ПРЕДЧУВСТВИЕ выигрыша. Психологи называют это «расписанием переменного коэффициента подкрепления», и это самый мощный паттерн обусловливания, известный поведенческой науке.
+Больше всего мне помогло исследование на обезьянах. [В эксперименте 2003 года](https://doi.org/10.1126/science.1077349) ученые записывали активность дофаминовых нейронов и увидели, что часть ее постепенно растет, пока животное ждет возможной награды. Сила этого роста зависела от того, насколько награда неопределенна. Это были обезьяны в лаборатории, а не люди перед сеткой букв, так что перенос на словесные игры — моя догадка, а не научный результат.
 
-Теперь подумай, что происходит, когда ты сканируешь сетку букв в словесной игре.
+Но догадка хорошо совпадает с тем, как ощущается раунд.
 
-Ты видишь скопление: Г, О, Л, О... это может быть ГОЛО? Ты следишь по пути... ВА? Постой, может быть, ГОЛОВА? Да, ГОЛОВА! Пять букв! Скачок дофамина!
+Ты видишь скопление: Г, О, Л, О... ведешь пальцем дальше... В, А — и это ГОЛОВА! Шесть букв. Красота.
 
-Но вот коварная часть: ты никогда не знаешь, КОГДА найдешь следующее слово. Иногда они приходят быстрыми всплесками: КОТ, МОТ, ХОТ, бах-бах-бах. В другой раз ты смотришь тридцать секунд, ничего не видишь, и потом вдруг КАТАСТРОФА появляется по диагонали, и твой мозг светится как елка.
+А вот коварная часть: ты никогда не знаешь, когда найдешь следующее слово. Иногда они идут очередью: КОТ, РОТ, ТОК, бах-бах-бах. В другой раз ты смотришь тридцать секунд и ничего не видишь, а потом по диагонали вдруг проступает КАТАСТРОФА, и вся доска светится как елка.
 
-Эта непредсказуемость — это ИМЕННО расписание переменного подкрепления. Твой мозг учится, что награды приходят, но не по предсказуемому графику, поэтому он держит тебя в состоянии постоянного, низкоуровневого ожидания.
-
-Профессор Роберт Саполски из Стэнфорда показал, что уровни дофамина на самом деле ВЫШЕ, когда награды неопределенны, чем когда они гарантированы. Словесная игра, где ты легко находишь каждое слово, была бы МЕНЕЕ вызывающей зависимость, чем игра, где слова появляются в непредсказуемые моменты.
+У психологов есть название для наград, которые приходят после непредсказуемого числа попыток: переменное подкрепление. Классический пример — игровые автоматы. В сетке букв есть похожая непредсказуемость, но с одной большой разницей: здесь действительно помогает смотреть внимательнее и знать больше слов. Если хочется азарта без потерянного вечера, реши, сколько досок сыграешь, до того как откроешь первую.
 
 Эволюция не готовила нас к сеткам букв 4x4.`,
       },
       {
         title: 'Состояние потока: когда время исчезает',
-        content: `Когда-нибудь ты поднимал голову от словесной игры и понимал, что прошел час? Это не метафора. Время БУКВАЛЬНО ощущается иначе, когда ты в потоке.
+        content: `Случалось ли тебе поднять голову от словесной игры и понять, что прошел час? У такой погруженности есть название: поток.
 
-Михай Чиксентмихайи выявил состояние потока в 1970-х как состояние полного погружения в деятельность. Ты теряешь чувство времени, твое чувство себя исчезает, и все остальное просто... уходит.
+Известной эту идею сделал психолог Михай Чиксентмихайи в книге «Поток» (1990). Он описал состояние, когда человек так поглощен делом, что теряет счет времени и перестает думать о себе.
 
-Поток требует очень специфического баланса: задача должна быть РОВНО нужной сложности. Слишком просто — и ты скучаешь. Слишком сложно — и ты разочаровываешься. Сладкое пятно — это когда твой уровень навыков едва соответствует сложности.
+Поток держится на балансе: задача должна быть сложной ровно в меру. Слишком просто, и ты скучаешь. Слишком сложно, и ты злишься. Лучше всего, когда задача требует примерно того, что ты уже умеешь.
 
-Словесные игры — это случайно идеальные машины потока.
+Мне кажется, словесные игры попадают в эту точку сами собой.
 
-Подумай об этом. Сетка 4x4 содержит сотни возможных слов, от тривиально простых (УЖ, ИЛИ, НА) до дьявольски сложных (то восьмибуквенное слово, которое спрятано в спиральном паттерне). В любой момент ты работаешь на самом краю своих способностей. Легкие слова держат тебя в ощущении компетентности. Сложные слова держат тебя в тонусе.
+В сетке 4x4 могут прятаться сотни слов, от самых простых (УЖ, КОТ, НОС) до того восьмибуквенного, которое вьется по краю. Никто не говорит тебе, за каким гнаться, поэтому сложность ты выбираешь сам прямо по ходу игры. Легкие слова дают почувствовать, что все получается. Сложные заставляют искать дальше.
 
-Вот почему пятиминутный раунд ощущается как тридцать секунд. Твоя префронтальная кора — часть, ответственная за восприятие времени — мобилизуется для задачи поиска слов. Просто не остается достаточно нейронных ресурсов, чтобы отслеживать время.
+Этот баланс можно подкручивать. Если скучно, один раунд не бери слова короче пяти букв. Если застрял и злишься, вернись к коротким словам, пока доска снова не откроется. Размер сетки и длина таймера тоже меняют сложность.
 
-И состояние потока — это также почему «еще один раунд» так опасно. Каждый раунд достаточно короток, чтобы состояние потока полностью не рассеялось между раундами. Ты все еще едешь на волне, когда появляется следующая сетка.`,
+Из-за потока так легко сказать «еще один раунд». Раунд короткий, следующая доска на расстоянии одного нажатия, а настроение осталось от предыдущей. Если хочешь остановиться, лучший момент — пауза между раундами. Отложи телефон до того, как загрузится новая доска: стоит ей появиться на экране, и ты уже ищешь слова.`,
       },
       {
-        title: 'Эффект Зейгарник: почему незаконченные головоломки преследуют тебя',
-        content: `В 1920-х годах литовская психолог Блюма Зейгарник заметила что-то странное: официанты идеально помнили сложные заказы во время подачи, но полностью забывали их, как только еда была доставлена. Незавершенные задачи застревают в памяти; завершенные стираются.
+        title: 'Эффект Зейгарник: знаменитое объяснение, которое не подтвердилось',
+        content: `Эту историю ты найдешь почти в каждой статье на эту тему. В 1920-х годах психолог Блюма Зейгарник заинтересовалась официантами, которые помнили открытые заказы и забывали их, как только счет был оплачен. Отсюда и эффект Зейгарник: незавершенные дела будто бы запоминаются лучше завершенных.
 
-Это эффект Зейгарник, и словесные игры используют его беспощадно.
+История прекрасная. Беда в том, что она не подтверждается. [Метаанализ 2025 года](https://doi.org/10.1057/s41599-025-05000-w) объединил исследования на эту тему и не нашел у незавершенных задач никакого преимущества в памяти. Так что если ты читал, что пропущенные слова преследуют тебя, потому что мозг глубже хранит незаконченное, это можно вычеркнуть.
 
-Когда раунд заканчивается и игра показывает тебе все слова, которые ты пропустил, в твоем мозге что-то происходит. Пропущенные слова — те, которые были прямо там, но ты их не увидел — создают открытые петли. Твой мозг отмечает их как незаконченное дело.
+Зато в той же работе нашлось другое: люди в целом склонны возвращаться к прерванной задаче. Это называют эффектом Овсянкиной, и к словесным играм он подходит даже лучше.
 
 «ВСЕЛЕННАЯ была на доске?! Я видел В-С-Е! Почему я не заметил?!»
 
-То ноющее чувство? Это эффект Зейгарник. Твой мозг зафиксировал незавершенную задачу, и он ДЕЙСТВИТЕЛЬНО хочет закрыть эту петлю. Самый прямой способ? Играть еще один раунд и попытаться найти подобные слова в следующий раз.
+Когда раунд заканчивается и игра показывает все пропущенные слова, доска кажется незаконченной. Особая память для этого не нужна. Хватает желания вернуться, а следующий раунд уже ждет.
 
-Это тот же механизм, который заставляет тебя думать о проблемах с работой в душе. Твой мозг имеет открытую петлю, и он будет тебя колоть, пока ты не решишь ее.
-
-Я однажды пропустил слово ЖИЗНЬ и думал о нем три дня. Три дня! Мой мозг был сломан, пока я не нашел его в следующей игре и петля не закрылась.`,
+Мой совет: пусть список пропущенных слов станет концом, а не началом. Выбери одно слово, которого ты не знал, посмотри, что оно значит, и составь с ним предложение. Вот теперь доска закончена. Еще один раунд ее не закроет, ведь у следующей доски будет собственный список пропущенных слов.`,
       },
       {
         title: 'Социальное сравнение: эффект таблицы лидеров',
-        content: `Люди — это машины сравнения. Мы не можем этого избежать. Теория социального сравнения Леона Фестингера 1954 года утверждает, что мы оцениваем себя прежде всего, сравнивая себя с другими.
+        content: `Люди любят сравнивать. Леон Фестингер описал это в [теории социального сравнения 1954 года](https://doi.org/10.1177/001872675400700202): когда мы хотим понять, насколько хороши в чем-то, а ясной мерки нет, мы меряем себя по другим.
 
-Словесные игры с таблицами лидеров подключаются прямо к этой цепи.
+Таблица лидеров как раз и дает такую мерку.
 
-Этого недостаточно найти 30 слов. Ты должен найти БОЛЬШЕ, чем твой друг. Ты должен подняться с 7-го места на 5-е. Ты должен побить свой собственный предыдущий рекорд.
+Тридцать слов были отличным результатом, пока ты не увидел, что у друга 34. Теперь надо подняться с седьмого места на пятое. А если соперников нет, всегда остается твой собственный прошлый рекорд.
 
-Вот где становится интересно нейронаучно. Конкуренция активирует вентральный стриатум — тот же центр награды, который реагирует на еду, деньги и романтическое влечение. Победить кого-то в таблице лидеров вызывает подлинную нейрохимическую награду, отличную от дофамина поиска слов.
+Сравнение изучали и с помощью сканирования мозга. [В исследовании 2007 года](https://doi.org/10.1126/science.1145876) участникам платили за простое задание, и отклик вентрального стриатума, области, связанной с наградой, менялся в зависимости от того, сколько получил второй человек. Речь шла о деньгах, и в словесные игры там никто не играл. Но всякий, кто проигрывал с разницей в одно слово, узнает это чувство.
 
-Поэтому у тебя ОДНОВРЕМЕННО активируются ДВА пути дофамина: один из цикла поиска слов, другой из социальной конкуренции. Дофаминовый бутерброд.
+Получается, что в одном раунде два вида напряжения сразу: найду ли я слово и хватит ли этого? Такой бутерброд из азарта.
 
-У меня есть групповой чат с четырьмя друзьями, где мы делимся результатами ежедневного испытания. Переговоры просто без меры. Кто-то нашел 47 слов? «Доска была на языке, который ты вообще говоришь?» Кто-то прошел первым? «Скриншот или это не произошло». Это стало ежедневным ритуалом, и социальное давление означает, что я не могу пропустить даже один день, не будучи поднятым на смех.`,
+Ежедневное испытание добавляет еще один слой. В один день у всех одна и та же доска, поэтому потом есть что обсудить. Попробуй завести небольшой чат, где вы делитесь результатами дня: немного подколок только на пользу веселью. А если рейтинг начинает портить настроение, сравнивай себя с собой же неделю назад или присылай друзьям самое красивое слово дня вместо очков.`,
       },
       {
-        title: 'Момент озарения: почему нахождение слов чувствует себя ТАК хорошо',
-        content: `Есть специфический момент, когда ты видишь слово — особенно длинное — когда все щелкает. Нейробиологи называют это «опытом озарения» или «aha-моментом», и он имеет отчетливую нейронную сигнатуру.
+        title: 'Момент озарения: почему находить слова ТАК приятно',
+        content: `Есть особый миг, когда ты видишь слово, особенно длинное, и все сходится. Исследователи называют это озарением, или инсайтом, и эта часть истории изучена сравнительно хорошо.
 
-Исследование Марка Бимана и Джона Кониоса с помощью ЭЭГ и функциональной МРТ показало, что моменты озарения предшествуют всплеск гамма-волновой активности в правой височной доле, за которым следует волна активности в центрах вознаграждения — те же области, активируемые шутками, приятными сюрпризами и внезапным пониманием.
+[В исследовании 2004 года](https://doi.org/10.1371/journal.pbio.0020097) измеряли активность мозга у людей, решавших словесные задачи. Когда ответ приходил как озарение, над правой височной долей возникал внезапный всплеск высокочастотной активности, примерно за 0,3 секунды до решения. [Исследование 2020 года](https://doi.org/10.1016/j.neuroimage.2020.116757) еще ближе к нашей теме: его участники решали анаграммы. Авторы сообщили о сигнале награды, связанном с озарением.
 
-Нахождение слова обрабатывается твоим мозгом так же, как понимание шутки. Это озарение, и озарения по своей сути доставляют удовольствие.
+Это совпадает с моими ощущениями от игры. Найти «КОТ» значит просто узнать знакомое. А вот «ВСЕЛЕННАЯ», которая вьется через большую доску, уже маленькое событие.
 
-Вот почему нахождение длинного, неожиданного слова чувствует себя категорически иным, чем нахождение короткого, очевидного. Нахождение «ГО» — это узнавание. Нахождение «ВСЕЛЕННАЯ», спирально тянущейся по доске — это озарение. И озарение вознаграждается нейрохимически так, как простое узнавание не может.
+Есть здесь и кое-что о памяти: эффект генерации. [По данным 86 исследований](https://doi.org/10.3758/BF03193441), люди лучше помнят то, что придумали сами, чем то, что просто прочитали; разница составила почти половину стандартного отклонения. Словесных игр этот обзор не касался, но это хороший повод поискать еще немного, прежде чем смотреть ответы.
 
-Это также то, почему мы помним спектакулярные моменты словесной игры годами спустя. Я все еще могу рассказать о времени, когда я нашел ГЛАСНОСТЬ на доске. Чувство «это было здесь все это время, и только я это увидел». Чистое озарение, химически запечено в мою память.`,
+Если хочешь больше таких моментов, перестань идти буква за буквой, когда застрял. Посмотри на доску с другой стороны, начни с редкой буквы или найди окончание вроде -НИК или -ОСТЬ и двигайся от него назад.`,
       },
       {
         title: 'Здоровое и нездоровое: когда «зависимость» становится проблемой',
-        content: `Давай на минуту остановимся и поговорим о неприятной стороне всего этого.
+        content: `Давай на минуту остановимся и поговорим о менее приятной стороне.
 
-Все, что я описал — переменные награды, состояния потока, открытые петли, социальное давление — это подлинно мощные психологические механизмы. Это те же механизмы, которые делают азартные игры вызывающими зависимость, социальные сети компульсивными, а мобильные игры хищническими.
+Неопределенные награды, погружение, незаконченные доски, чужие очки. Часть тех же ингредиентов есть в игровых автоматах и соцсетях, поэтому честно спросить, когда привычка перестает быть забавной.
 
-Клинический психолог д-р Адам Альтер проводит границу в нарушении. Деятельность становится проблемой, когда она постоянно мешает вещам, которые ты ценишь больше: сну, отношениям, работе, здоровью.
+В этой статье я использую слово «зависимость» вольно, как говорят о шоколаде. Мой собственный критерий — помехи. Отнимает ли игра регулярно то, что для тебя важнее: сон, работу, время с близкими? Тем, кому интересно, как приложения вообще устроены, чтобы нас удерживать, пригодится книга Irresistible (2017) Адама Альтера, профессора маркетинга Нью-Йоркского университета.
 
-Хорошие новости: словесные игры структурно менее опасны, чем многие альтернативы. Короткие раунды с естественными точками остановки. Нет бесконечной прокрутки. Нет финансового механизма.
+У словесных игр есть свои плюсы. Раунды короткие, и они заканчиваются. Нет бесконечной ленты и нет проигранных денег, которые хочется отыграть.
 
-Некоторые практические границы, которые работают для меня:
-- Я не играю в кровати (хорошо, я СТАРАЮСЬ не играть в кровати)
-- Я ставлю лимит на раунды, не на время (три раунда, потом стоп)
-- Я отношусь к ежедневному испытанию как к «одному и готово»
-- Если я замечаю желание «еще один раунд» больше двух раз, я кладу телефон
+Несколько простых границ, которые можно попробовать:
+- Не играть в кровати
+- Ставить лимит на раунды, а не на время (три раунда — и стоп)
+- Относиться к ежедневному испытанию как к «одному и готово»
+- Если желание сыграть «еще один раунд» возникло больше двух раз, откладывать телефон
 
-Они не идеальны, и я их регулярно нарушаю. Но наличие явных границ означает, что я, по крайней мере, ЗАМЕЧАЮ, когда я их нарушаю.`,
+Иногда ты их, скорее всего, нарушишь. Но когда граница проведена, хотя бы замечаешь, что перешел ее.
+
+Если пропущенные слова не дают тебе покоя часами, если ты тревожишься, когда не можешь поиграть, или если игра мешает сну, работе и отношениям, а изменить это самому не получается, поговори с врачом или психологом.`,
       },
       {
-        title: 'Почему эта «зависимость» на самом деле хороша для тебя',
-        content: `Вот поворот сюжета: по сравнению с почти всем остальным, что конкурирует за твое внимание, словесная игра-«зависимость» удивительно безвредна. Возможно, даже полезна.
+        title: 'Но это хотя бы лучше, чем листать ленту?',
+        content: `По-моему, да. Но это мнение, поэтому вот на чем оно держится.
 
-Давай сравним, что происходит в твоем мозге при обычных развлечениях:
+Когда я листаю ленту, что-то происходит со мной. Когда играю, действовать приходится мне самому: смотреть, угадывать, проверять, отбрасывать, пробовать снова. После нескольких раундов есть неплохой шанс, что мне встретится незнакомое слово. После часа коротких видео шанс поменьше. Мне этого достаточно.
 
-Дум-прокрутка в социальных сетях: скачки кортизола от возмущающего контента, тревога социального сравнения, пассивное потребление, никакого когнитивного вызова.
+Чего я не могу сказать, так это того, что игра защищает мозг.
 
-Запойный просмотр: пассивное развлечение, минимальное когнитивное задействование, часто сопровождаемое перекусами.
+Обычно ссылаются на [испытание, опубликованное в NEJM Evidence](https://doi.org/10.1056/EVIDoa2200121) в 2022 году. В нем сравнивали кроссворды и компьютерные игры у 107 человек, у которых уже были умеренные когнитивные нарушения. Интенсивные занятия длились 12 недель, позже добавлялись поддерживающие сеансы. К 78-й неделе группа кроссвордов немного улучшила результат когнитивного теста, а группа игр немного ухудшила. Испытание было небольшим, разница тоже, группы без занятий для сравнения не было, и участники не были здоровыми игроками. Для таких пациентов это интересный результат. Но он не доказывает, что сетка букв сохранит остроту ума тебе или мне.
 
-Словесные игры: активное когнитивное задействование во многих областях мозга, укрепление словарного запаса, тренировка рабочей памяти, стратегическое мышление, управляемые циклы дофамина с естественными точками остановки.
+Так что играй, потому что нравится. А если по дороге выучишь новое слово, считай это подарком.
 
-Исследование 2022 года, опубликованное в NEJM Evidence, показало, что люди, решавшие кроссворды в течение 78 недель, показали меньше когнитивного снижения, чем те, кто использовал коммерческие приложения для тренировки мозга. Группа словесных игр фактически улучшилась по некоторым показателям, пока группа приложений осталась на том же уровне.
-
-Так что да — твой мозг захвачен дофаминовыми петлями, состояниями потока и открытыми когнитивными петлями. Но в отличие от большинства вещей, которые захватывают твой мозг в 2026, это на самом деле тренирует его одновременно.
-
-Ты не просто зависим. Ты зависим от чего-то, что, вероятно, делает тебя острее.
-
-Поздно. Мне нужно остановиться. Но в этой сетке спрятано слово из семи букв, и мой мозг не дает мне спать, пока я не найду его.`,
+А если уже поздно и ты уверен, что в сетке спряталось слово из семи букв? Оно подождет. На завтрашней доске найдется свое.`,
       },
       {
-        content: `Источники и дальнейшее чтение:
-- Саполски, Р. — Дофамин и переменное подкрепление: серия лекций Стэнфорда по поведенческой биологии
-- Чиксентмихайи, М. — Поток: психология оптимального опыта (1990)
-- Зейгарник, Б. — О завершенных и незавершенных задачах (1927)
-- Фестингер, Л. — Теория процессов социального сравнения (1954)
-- Биман, М. и Кониос, Дж. — Момент озарения: когнитивная нейронаука озарения (2009)
-- Альтер, А. — Неудержимый: восхождение вызывающих зависимость технологий (2017)
-- NEJM Evidence (2022) — Исследование кроссвордов Колумбийского и Университета Дьюка (107 участников, 78 недель)`,
+        content: `Источники:
+- [Фиорилло, Тоблер и Шульц: дофаминовые нейроны и неопределенная награда, Science (2003)](https://doi.org/10.1126/science.1077349)
+- [Метаанализ эффектов Зейгарник и Овсянкиной: Humanities and Social Sciences Communications (2025)](https://doi.org/10.1057/s41599-025-05000-w)
+- [Фестингер: теория процессов социального сравнения, Human Relations (1954)](https://doi.org/10.1177/001872675400700202)
+- [Флиссбах и соавторы: социальное сравнение и вентральный стриатум, Science (2007)](https://doi.org/10.1126/science.1145876)
+- [Юнг-Биман и соавторы: озарение при решении словесных задач, PLoS Biology (2004)](https://doi.org/10.1371/journal.pbio.0020097)
+- [Oh и соавторы: озарение и награда при решении анаграмм, NeuroImage (2020)](https://doi.org/10.1016/j.neuroimage.2020.116757)
+- [Метаанализ эффекта генерации, 86 исследований: Memory & Cognition (2007)](https://doi.org/10.3758/BF03193441)
+- [Кроссворды и компьютерные игры при умеренных когнитивных нарушениях: NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)`,
       },
     ],
     backToBlog: 'Вернуться в блог',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
 import Link from 'next/link';
 import NativePageEnhancements from '@/components/landing/NativePageEnhancements';
 import {
@@ -24,7 +25,7 @@ interface PageProps {
 const BASE_URL = 'https://www.lexiclash.live';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  await params;
+  const { locale } = await params;
   const pageUrl = `${BASE_URL}/he/hebrew-multiplayer-word-game`;
 
   return {
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         'es-CO': `${BASE_URL}/es/juego-de-palabras-multijugador`,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: hasBodyInLocale('/hebrew-multiplayer-word-game', locale), follow: true },
   };
 }
 

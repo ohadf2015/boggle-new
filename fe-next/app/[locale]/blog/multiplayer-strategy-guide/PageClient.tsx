@@ -25,9 +25,9 @@ export default function MultiplayerStrategyPageClient(): React.ReactElement {
 
   const blogIndexContent = {
     en: {
-      'daily-challenge-strategies': { title: '7 Proven Daily Challenge Strategies', excerpt: 'Master expert tactics to maximize your score.', readTime: '7 min read', category: 'Strategy' },
-      'top-player-secrets': { title: '7 Secrets Top Players Don\'t Want You to Know', excerpt: 'Insider techniques from champions.', readTime: '9 min read', category: 'Secrets' },
-      'improve-word-game-skills': { title: 'How to Improve Your Word Game Skills', excerpt: 'Proven strategies from vocabulary expansion to pattern recognition.', readTime: '8 min read', category: 'Strategy' },
+      'daily-challenge-strategies': { title: 'Daily Challenge Strategies', excerpt: 'Simple habits for finding more words on the daily board.', readTime: '7 min read', category: 'Strategy' },
+      'top-player-secrets': { title: 'What Top Word Game Players Do Differently', excerpt: 'What research on Scrabble experts can teach casual players.', readTime: '9 min read', category: 'Secrets' },
+      'improve-word-game-skills': { title: 'How to Improve Your Word Game Skills', excerpt: 'Practice ideas, from letter clusters to reading backward.', readTime: '8 min read', category: 'Strategy' },
       'leaderboard-elo-explained': { title: 'How the LexiClash Leaderboard Works', excerpt: 'ELO ratings, rank tiers, and seasons explained from the actual code.', readTime: '9 min read', category: 'Guide' },
     },
   };
@@ -65,7 +65,7 @@ export default function MultiplayerStrategyPageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

@@ -17,18 +17,18 @@ const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPo
 
 const metaTitles: Record<string, string> = {
   en: '6 Free Games Like Boggle — No Signup, Live | LexiClash',
-  he: 'ניסיתי כל חלופת בוגל ב-2026 — הנה מה שבאמת שווה לשחק',
-  sv: 'Jag testade alla Boggle-alternativ 2026 — Här är vad som faktiskt är värt att spela',
-  ja: 'Boggle代替ゲームを全部試した（2026年）— 本当に遊ぶ価値があるのはこれだ',
-  es: 'Probé todas las alternativas a Boggle (2026) — Esto es lo que vale la pena jugar',
+  he: '6 חלופות חינמיות לבוגל ב-2026: השוואה',
+  sv: '6 gratis alternativ till Boggle 2026: en jämförelse',
+  ja: 'Boggleに似た無料ゲーム6選（2026年）を比較',
+  es: '6 juegos gratis como Boggle en 2026: comparativa',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: '6 free games like Boggle, no signup, live multiplayer in 6 languages. Tested Boggle alternatives so you can skip pay-to-win apps and play in the browser.',
-  he: 'ביקורות כנות (ומעט מטורפות) של 6 חלופות בוגל. מי זבל של pay-to-win ומי באמת שווה? וורדל, מילים עם חברים, LexiClash ועוד — חינם וללא הורדה.',
-  sv: 'Ärliga (och lite galna) recensioner av 6 Boggle-alternativ. Vilka är pay-to-win-skräp? Vilka är genuint bra? Wordle, Words With Friends, LexiClash jämförda — gratis, ingen nedladdning.',
-  ja: '6つのBoggle代替ゲームを本音レビュー。課金ゲーはどれ？本当に面白いのは？Wordle、Words With Friends、LexiClashを比較 — 無料・ダウンロード不要。',
-  es: 'Reseñas honestas (y algo locas) de 6 alternativas a Boggle. ¿Cuáles son basura pay-to-win? ¿Cuáles valen la pena? Wordle, Words With Friends, LexiClash comparados — gratis, sin descargar.',
+  en: '6 free games like Boggle, no signup needed for ours: LexiClash has live multiplayer in 6 languages. How each one plays, what it costs and who it suits.',
+  he: 'השוואה של 6 משחקים כמו בוגל: איך משחקים, כמה עולה ולמי מתאים. LexiClash הוא המשחק שלנו, וגם הוא ברשימה.',
+  sv: 'Vi jämför 6 spel som liknar Boggle: hur de spelas, vad de kostar och vem de passar. LexiClash är vårt eget spel och finns med.',
+  ja: 'Boggleに似た6つのゲームを比較。遊び方、料金、向いている人。LexiClashは私たちのゲームで、リストに入っています。',
+  es: 'Comparamos 6 juegos como Boggle: cómo se juegan, cuánto cuestan y a quién le van bien. LexiClash es nuestro y también está en la lista.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

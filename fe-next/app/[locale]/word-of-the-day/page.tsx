@@ -15,17 +15,17 @@ interface PageProps {
 const titleMap: Record<string, string> = {
   en: 'Word of the Day - Expand Your Vocabulary | LexiClash',
   he: 'המילה היומית - הרחיבו את אוצר המילים | LexiClash',
-  sv: 'Dagens Ord - Utoka Ditt Ordforrad | LexiClash',
+  sv: 'Dagens Ord - Utöka Ditt Ordförråd | LexiClash',
   ja: '今日の言葉 - 語彙を広げよう | LexiClash',
-  es: 'Palabra del Dia - Amplia Tu Vocabulario | LexiClash',
+  es: 'Palabra del Día - Amplía Tu Vocabulario | LexiClash',
 };
 
 const descriptionMap: Record<string, string> = {
   en: 'Discover a new word every day with LexiClash Word of the Day. Learn definitions, etymology, usage examples, and fun facts. Then practice in our word game!',
   he: 'גלו מילה חדשה כל יום עם המילה היומית של LexiClash. למדו הגדרות, אטימולוגיה, דוגמאות שימוש ועובדות מעניינות.',
-  sv: 'Upptack ett nytt ord varje dag med LexiClash Dagens Ord. Lar dig definitioner, etymologi, anvandningsexempel och roliga fakta.',
+  sv: 'Upptäck ett nytt ord varje dag med LexiClash Dagens Ord. Lär dig definitioner, etymologi, användningsexempel och roliga fakta.',
   ja: 'LexiClashの今日の言葉で毎日新しい言葉を発見。定義、語源、使用例、豆知識を学びましょう。',
-  es: 'Descubre una nueva palabra cada dia con LexiClash Palabra del Dia. Aprende definiciones, etimologia, ejemplos de uso y datos curiosos.',
+  es: 'Descubre una nueva palabra cada día con LexiClash Palabra del Día. Aprende definiciones, etimología, ejemplos de uso y datos curiosos.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

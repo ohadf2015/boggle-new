@@ -15,21 +15,21 @@ const SLUG = 'improve-word-game-skills';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'How to Find Words in Word Hunt & Boggle - Best Tips & Strategies',
-  he: 'איך למצוא מילים מהר יותר - טיפים לבוגל ומשחקי מילים',
-  sv: 'Hur Man Hittar Ord Snabbare - Bästa Tips för Ordspel',
-  ja: 'ワードハントで単語を見つけるコツ - ボグル攻略法',
-  es: 'Cómo Encontrar Palabras Más Rápido - Tips para Boggle y Word Hunt',
-  ru: 'Как быстро находить слова в словесных играх — техники и советы',
+  en: 'How to Find Words in Word Hunt & Boggle: Tips',
+  he: 'איך למצוא יותר מילים: טיפים לבוגל ומשחקי מילים',
+  sv: 'Hur man hittar fler ord: tips för Boggle och ordspel',
+  ja: 'ワードハントとボグルで単語を見つけるコツ',
+  es: 'Cómo encontrar más palabras en Boggle y Word Hunt',
+  ru: 'Как находить больше слов в словесных играх: советы',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'What is the best way to find words in word hunt? Proven strategies to improve your word game skills. Learn the chunking technique, pattern recognition, and vocabulary building tips used by competitive Boggle players. Free tips from experienced players.',
-  he: 'מה הדרך הכי טובה למצוא מילים? אסטרטגיות מוכחות לשיפור מיומנויות במשחקי מילים. למדו טכניקת chunking, זיהוי תבניות וטיפים משחקנים מנוסים.',
-  sv: 'Vad är det bästa sättet att hitta ord? Beprövade strategier för att förbättra dina ordspelsfärdigheter. Lär dig chunking-tekniken och mönsterigenkänning.',
-  ja: 'ワードハントで単語を見つける最善の方法は？ワードゲームスキルを向上させる実証済み戦略。チャンキング技法やパターン認識を学ぶ。',
-  es: '¿Cuál es la mejor manera de encontrar palabras? Estrategias probadas para mejorar tus habilidades en juegos de palabras. Técnica de chunking y reconocimiento de patrones.',
-  ru: 'Как находить слова быстрее в словесных играх? Проверенные стратегии для улучшения навыков. Техника группирования, распознавание шаблонов и советы от опытных игроков. Бесплатные советы для Слова дня и других словесных игр.',
+  en: 'How to find more words in Word Hunt and Boggle: letter clusters, common endings, short drills and reading backward, with the research behind each idea.',
+  he: 'איך למצוא יותר מילים בבוגל ובמשחקי מילים: צירופי אותיות, סיומות נפוצות, תרגילים קצרים וקריאה לאחור, והמחקר שמאחוריהם.',
+  sv: 'Hitta fler ord i Boggle och andra ordspel: bokstavskombinationer, vanliga ändelser, korta övningar och att läsa baklänges.',
+  ja: 'もっと単語を見つけるための練習法。文字のかたまり、よくある語尾、短いドリル、逆から読むコツと、その背景にある研究。',
+  es: 'Cómo encontrar más palabras: grupos de letras, terminaciones comunes, ejercicios cortos y leer al revés, con la investigación detrás de cada idea.',
+  ru: 'Как находить больше слов: сочетания букв, частые окончания, короткие упражнения и чтение задом наперёд, с исследованиями по каждой идее.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -61,14 +61,14 @@ export default async function ImproveSkillsPage({ params }: PageProps) {
         dateModified={DATE_MODIFIED}
         citations={[
           {
-            title: 'Systematic review of fMRI studies on word processing',
-            url: 'https://www.aimspress.com/article/id/2114',
-            publisher: 'AIMS Neuroscience (2021)',
+            title: 'This is your brain on Scrabble: Neural correlates of visual word recognition in competitive Scrabble players as measured during task and resting-state',
+            url: 'https://doi.org/10.1016/j.cortex.2015.03.015',
+            publisher: 'Cortex (Protzner et al., 2016)',
           },
           {
-            title: 'The expertise theory of deliberate practice',
-            url: 'https://psycnet.apa.org/doi/10.1037/0033-2909.112.3.475',
-            publisher: 'Psychological Bulletin (Ericsson, Krampe & Tesch-Römer, 1993)',
+            title: 'Deliberate Practice and Acquisition of Expert Performance: A General Overview',
+            url: 'https://doi.org/10.1111/j.1553-2712.2008.00227.x',
+            publisher: 'Academic Emergency Medicine (Ericsson, 2008)',
           },
         ]}
       />

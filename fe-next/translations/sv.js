@@ -9836,7 +9836,7 @@ const sv = {
       },
       "intellectualProperty": {
         "title": "6. Immateriella rättigheter",
-        "content": "LexiClash och dess originalinnehåll, funktioner och funktionalitet ägs av LexiClash Ltd och skyddas av internationella upphovsrätts-, varumärkes- och andra immaterialrättslagar. Våra varumärken och varumärkesbild får inte användas i samband med någon produkt eller tjänst utan vårt föregående skriftliga samtycke."
+        "content": "LexiClash och dess originalinnehåll, funktioner och funktionalitet ägs av Ohad Fisher (enskild näringsidkare, Israel) och skyddas av internationella upphovsrätts-, varumärkes- och andra immaterialrättslagar. Våra varumärken och varumärkesbild får inte användas i samband med någon produkt eller tjänst utan vårt föregående skriftliga samtycke."
       },
       "disclaimers": {
         "title": "7. Ansvarsfriskrivningar",
@@ -9844,11 +9844,11 @@ const sv = {
       },
       "liability": {
         "title": "8. Ansvarsbegränsning",
-        "content": "I den utsträckning som tillåts enligt lag ska LexiClash Ltd inte vara ansvarigt för några indirekta, tillfälliga, speciella, följd- eller straffskador, inklusive men inte begränsat till förlust av vinster, data eller goodwill, som uppstår från din användning av eller oförmåga att använda tjänsten. Vårt totala ansvar ska inte överstiga det belopp du betalat oss under de senaste tolv månaderna."
+        "content": "I den utsträckning som tillåts enligt lag ska Ohad Fisher (enskild näringsidkare, Israel) inte vara ansvarigt för några indirekta, tillfälliga, speciella, följd- eller straffskador, inklusive men inte begränsat till förlust av vinster, data eller goodwill, som uppstår från din användning av eller oförmåga att använda tjänsten. Vårt totala ansvar ska inte överstiga det belopp du betalat oss under de senaste tolv månaderna."
       },
       "indemnification": {
         "title": "9. Skadeersättning",
-        "content": "Du samtycker till att försvara, ersätta och hålla LexiClash Ltd och dess tjänstemän, direktörer, anställda och agenter skadeslösa från alla anspråk, skador, förluster eller utgifter (inklusive rimliga advokatkostnader) som uppstår från din användning av tjänsten, din överträdelse av dessa villkor eller din kränkning av andras rättigheter."
+        "content": "Du samtycker till att försvara, ersätta och hålla Ohad Fisher (enskild näringsidkare, Israel) och dess tjänstemän, direktörer, anställda och agenter skadeslösa från alla anspråk, skador, förluster eller utgifter (inklusive rimliga advokatkostnader) som uppstår från din användning av tjänsten, din överträdelse av dessa villkor eller din kränkning av andras rättigheter."
       },
       "termination": {
         "title": "10. Uppsägning",
@@ -9873,7 +9873,7 @@ const sv = {
     },
     "privacy": {
       "title": "Integritetspolicy",
-      "intro": "Denna integritetspolicy förklarar hur LexiClash Ltd samlar in, använder och skyddar din personliga information när du använder vårt multiplayer-ordspel på lexiclash.live.",
+      "intro": "Denna integritetspolicy förklarar hur Ohad Fisher (enskild näringsidkare, Israel) samlar in, använder och skyddar din personliga information när du använder vårt multiplayer-ordspel på lexiclash.live.",
       "infoCollected": {
         "title": "1. Information vi samlar in",
         "content": "Vi samlar in följande typer av information:",

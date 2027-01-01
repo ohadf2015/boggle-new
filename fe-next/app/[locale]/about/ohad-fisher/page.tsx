@@ -42,10 +42,8 @@ const BLOG_POSTS = [
 ];
 
 const EXPERTISE = [
-    'Cognitive Science',
     'Linguistics',
     'Game Design',
-    'Brain Training',
     'Multilingual Learning',
     'Word Game Strategy',
 ];
@@ -58,12 +56,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
         title: 'Ohad Fisher - Founder & Editor-in-Chief, LexiClash',
         description:
-            'Meet Ohad Fisher — founder of LexiClash, word-game designer, and cognitive-science enthusiast with 8+ years researching word games, linguistics, and brain health.',
+            'Ohad Fisher is the founder and editor-in-chief of LexiClash and writes about word games, vocabulary and language learning.',
         openGraph: {
             type: 'profile',
             title: 'Ohad Fisher - Founder & Editor-in-Chief, LexiClash',
             description:
-                'Founder of LexiClash, word-game designer, and cognitive-science enthusiast with 8+ years researching word games, linguistics, and brain health.',
+                'Ohad Fisher is the founder and editor-in-chief of LexiClash and writes about word games, vocabulary and language learning.',
             url,
             siteName: 'LexiClash',
             images: [{ url: `${SITE_URL}/images/author-ohad.png`, width: 400, height: 400, alt: 'Ohad Fisher' }],
@@ -95,14 +93,14 @@ export default async function OhadFisherPage({ params }: PageProps) {
         url: `${SITE_URL}/about/ohad-fisher`,
         jobTitle: 'Founder & Editor-in-Chief, LexiClash',
         description:
-            'Founder of LexiClash. Word-game designer and cognitive-science enthusiast with 8+ years researching word games, linguistics, and brain health.',
+            'Founder and editor-in-chief of LexiClash. Writes about word games, vocabulary and language learning.',
         image: `${SITE_URL}/images/author-ohad.png`,
-        email: 'editor@lexiclash.live',
+        email: 'lexiclash.game@gmail.com',
         sameAs: [
             `${SITE_URL}/about/ohad-fisher`,
             `${SITE_URL}/editorial-policy`,
         ],
-        knowsAbout: ['Word Games', 'Cognitive Science', 'Linguistics', 'Brain Training', 'Game Design', 'Multilingual Learning'],
+        knowsAbout: ['Word Games', 'Linguistics', 'Game Design', 'Multilingual Learning'],
         worksFor: {
             '@type': 'Organization',
             name: 'LexiClash',
@@ -145,8 +143,8 @@ export default async function OhadFisherPage({ params }: PageProps) {
                                 Founder &amp; Editor-in-Chief, LexiClash
                             </p>
                             <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
-                                <a href="mailto:editor@lexiclash.live" className="inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 text-sm font-bold shadow-hard-sm">
-                                    editor@lexiclash.live
+                                <a href="mailto:lexiclash.game@gmail.com" className="inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 text-sm font-bold shadow-hard-sm">
+                                    lexiclash.game@gmail.com
                                 </a>
                                 <Link href={`/${locale}/editorial-policy`} className="inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 text-sm font-bold shadow-hard-sm">
                                     Editorial Policy
@@ -168,9 +166,8 @@ export default async function OhadFisherPage({ params }: PageProps) {
                             </p>
                             <p>
                                 My background is in software engineering and cognitive-science reading. I&apos;m not a neuroscientist,
-                                and I don&apos;t pretend to be one — when I write about memory, vocabulary, or brain health, every
-                                factual claim is sourced from peer-reviewed research and linked in the article so you can check it
-                                yourself. Our full approach is documented in the{' '}
+                                and I don&apos;t pretend to be one. When an article reports what a study found, it should link the study so
+                                you can check it yourself. How we work is described in the{' '}
                                 <Link href={`/${locale}/editorial-policy`}>
                                     LexiClash Editorial Policy
                                 </Link>
@@ -179,9 +176,9 @@ export default async function OhadFisherPage({ params }: PageProps) {
                             <p>
                                 I write about the science, strategy, and psychology behind word games so players can get more out of
                                 their time with them — whether that&apos;s a casual daily puzzle or a serious run at a tournament
-                                leaderboard. I answer every email personally at{' '}
-                                <a href="mailto:editor@lexiclash.live">
-                                    editor@lexiclash.live
+                                leaderboard. You can reach me at{' '}
+                                <a href="mailto:lexiclash.game@gmail.com">
+                                    lexiclash.game@gmail.com
                                 </a>
                                 .
                             </p>
@@ -189,32 +186,19 @@ export default async function OhadFisherPage({ params }: PageProps) {
                     </section>
 
                     <section>
-                        <h2 className="mb-4">How I Research &amp; Fact-Check</h2>
+                        <h2 className="mb-4">How I Work</h2>
                         <ul className="space-y-2">
                             <li>
-                                <strong>I play every game I write about.</strong> Every review or comparison is based on at least
-                                ten hours of real play — no press kits, no second-hand opinions.
+                                <strong>LexiClash is my own product.</strong> When an article compares it with another game, read
+                                the comparison with that in mind.
                             </li>
                             <li>
-                                <strong>I cite primary sources.</strong> Cognitive-science claims link directly to peer-reviewed
-                                journals, university publications, or institutional research (NIH, WHO, Oxford, Cambridge).
+                                <strong>I use AI tools</strong> to help draft, edit, translate and check articles. I decide what is
+                                published and I am responsible for mistakes.
                             </li>
                             <li>
-                                <strong>I correct errors publicly.</strong> If something is wrong, I fix it and add a dated note at
-                                the bottom of the article. Email me at{' '}
-                                <a href="mailto:editor@lexiclash.live">
-                                    editor@lexiclash.live
-                                </a>{' '}
-                                with the URL and I&apos;ll respond within five business days.
-                            </li>
-                            <li>
-                                <strong>I disclose AI use.</strong> I use AI tools as a research assistant, never as a ghostwriter.
-                                Every word you read on LexiClash was written, rewritten, or signed off on by me. Full disclosure in
-                                the{' '}
-                                <Link href={`/${locale}/editorial-policy`}>
-                                    Editorial Policy
-                                </Link>
-                                .
+                                <strong>I correct errors.</strong> Email{' '}
+                                <a href="mailto:lexiclash.game@gmail.com">lexiclash.game@gmail.com</a> with the address of the article and what is wrong.
                             </li>
                         </ul>
                     </section>

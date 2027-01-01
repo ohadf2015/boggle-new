@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
 import Link from 'next/link';
 import NativePageEnhancements from '@/components/landing/NativePageEnhancements';
 import {
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         'es-CO': `${BASE_URL}/es/juego-de-palabras-multijugador`,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: hasBodyInLocale('/japanese-word-game', locale), follow: true },
   };
 }
 

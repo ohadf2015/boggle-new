@@ -16,21 +16,21 @@ const SLUG = 'word-games-for-kids-education';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'Free Word Games for Kids & Education - Spelling & Vocabulary Building',
-  he: 'משחקי מילים חינוכיים לילדים בעברית - איות ואוצר מילים',
-  sv: 'Gratis Ordspel för Barn & Utbildning - Stavning & Ordförråd',
-  ja: '子供向け無料ワードゲーム＆教育 - スペルと語彙',
-  es: 'Juegos de Palabras Gratis para Niños - Ortografía y Vocabulario',
-  ru: 'Словесные игры для детей — правописание и развитие словарного запаса',
+  en: 'Free Word Games for Kids: Spelling and Vocabulary in Class',
+  he: 'משחקי מילים לילדים בעברית: איות ואוצר מילים',
+  sv: 'Gratis ordspel för barn: stavning och ordförråd',
+  ja: '子供向け無料ワードゲーム：スペルと語彙',
+  es: 'Juegos de palabras gratis para niños: ortografía y vocabulario',
+  ru: 'Словесные игры для детей: правописание и словарный запас',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Research-backed guide to using word games in K-12 classrooms. Vocabulary acquisition, ESL benefits, differentiated instruction, and assessment through play.',
-  he: 'מדריך מבוסס מחקר לשימוש במשחקי מילים בכיתות. רכישת אוצר מילים, יתרונות לאנגלית כשפה שנייה, הוראה מותאמת והערכה דרך משחק.',
-  sv: 'Forskningsbaserad guide till ordspel i klassrummet. Ordförrådsförvärv, ESL-fördelar, differentierad undervisning och bedömning genom spel.',
-  ja: 'K-12教室でのワードゲーム活用の研究に基づくガイド。語彙習得、ESLの利点、差別化指導、遊びを通じた評価。',
-  es: 'Guía respaldada por investigación para usar juegos de palabras en el aula K-12. Adquisición de vocabulario, beneficios ESL e instrucción diferenciada.',
-  ru: 'Научно обоснованное руководство по использованию словесных игр в классах K-12. Усвоение словарного запаса, преимущества для изучающих английский язык, дифференцированное обучение и оценка через игру.',
+  en: 'How to use word games in class: what research on games and vocabulary supports, where it is thin, and a five-minute round for spelling and vocabulary.',
+  he: 'איך להשתמש במשחקי מילים בכיתה: במה תומך המחקר על משחקים ואוצר מילים, איפה הוא דל, וסיבוב של חמש דקות לאיות.',
+  sv: 'Så använder du ordspel i klassrummet: vad forskningen ger stöd för, var den är tunn, och en femminutersrunda för stavning och ordförråd.',
+  ja: '教室でのワードゲームの使い方。語彙の研究が裏付けること、まだ頼りないこと、そしてスペルと語彙のための5分ラウンド。',
+  es: 'Cómo usar juegos de palabras en clase: qué respalda la investigación, dónde se queda corta y una ronda de cinco minutos de ortografía.',
+  ru: 'Как использовать словесные игры на уроке: что подтверждают исследования, где данных мало, и пятиминутный раунд на правописание.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

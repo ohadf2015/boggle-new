@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -22,35 +23,36 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'I Tried Every Boggle Alternative I Could Find. Most of Them Suck.',
-    subtitle: 'An honest, slightly unhinged ranking of the best word games in 2026.',
+    heading: 'Six Boggle Alternatives, and Who Each One Suits',
+    subtitle: 'My honest, slightly unhinged opinion of six word games in 2026.',
     category: 'Reviews',
     readTime: '10 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Has played more word games than is socially acceptable. Still can\'t beat my mom at Scrabble.',
+    authorBio: 'Builds LexiClash, a word game played on a letter grid, and has strong opinions about the others.',
     sections: [
       {
         slug: 'intro',
-        content: `I've been chasing the Boggle high since I was twelve. That plastic grid, sand timer, everyone hunched over notepads while your uncle insists "QAT" is a word—it is, Uncle Dave—and that specific cocktail of time pressure, pattern recognition, and competitive spite? Nothing else hits.
+        content: `A good round of Boggle is hard to replace. There's the plastic grid, the sand timer, and somebody insisting "QAT" is a word (it is). That mix of time pressure, pattern recognition and competitive spite is what people are looking for when they search for games like Boggle.
 
-So naturally, I've spent an embarrassing amount of time and money trying every digital alternative to Boggle that promises to capture that feeling. Most of them don't. Some actively anger me. A handful are genuinely great.
+Plenty of digital word games promise that feeling. Some get close, and some bury a good idea under things to buy.
 
-Below is my completely honest, occasionally unhinged ranking of the games most similar to Boggle, plus a few other word games worth your time in 2026.`,
+What follows is my opinion of six of them, plus a few others worth knowing about in 2026. You should also know that I build LexiClash, which is number six on the list, so read that part with extra suspicion.`,
       },
       {
         slug: 'what-makes-good-word-game',
         title: 'What makes a good word game',
-        content: `Before I trash half this list, three things matter. A great word game needs that "aha" moment when you spot a word nobody else sees, time pressure that makes your palms sweat, and a reason to come back tomorrow.
+        content: `Before I criticize anybody, three things matter. A great word game needs that "aha" moment when you spot a word nobody else sees, time pressure that makes your palms sweat, and a reason to come back tomorrow.
 
-Bonus: it doesn't beg for $4.99 every time you lose.`,
+Bonus: it doesn't beg for money every time you lose.`,
       },
       {
         slug: 'wordle',
         title: '1. Wordle',
         content: `Wordle is brilliant. One puzzle a day, six guesses. The constraint is the game. Josh Wardle created something genuinely perfect, and the shared experience of millions solving the same puzzle every day worldwide is why it became a cultural phenomenon when the New York Times acquired it in early 2022.
 
-My actual problem with it is that it takes three minutes total.
+My actual problem with it is that it's over in a few minutes.
 
-I finish it on the toilet before my coffee kicks in. That's it for the entire day, one puzzle and nothing else. I'm an addict and you're giving me a single hit? Come on.
+You can finish it before the coffee is ready, and that's it for the entire day.
 
 Also, and this will be controversial, it's more of a logic puzzle wearing word-game clothes than a "word game" in the classic Boggle sense. You eliminate options methodically instead of searching a grid for words, which is a different skill entirely. It's still great, just different.
 
@@ -59,82 +61,80 @@ Verdict: Perfect for what it is. Terrible if you want sustained daily entertainm
       {
         slug: 'words-with-friends-2',
         title: '2. Words With Friends 2',
-        content: `Words With Friends has been around since 2009 (ancient in app years). Biggest playerbase of any word game, period. Your aunt plays it. Your coworker plays it.
+        content: `Words With Friends has been around since 2009 (ancient in app years), and it's one of the best-known word games on phones. There's a fair chance somebody in your family has played it.
 
-The core game is solid. It's Scrabble with a different board layout, which means the gameplay mechanics are proven. The dictionary is generous, maybe too generous. Finding opponents is never a problem given the massive playerbase.
+The core game is solid. It's Scrabble with a different board layout, which means the gameplay mechanics are proven. If you don't have a friend to play, the app can match you with someone.
 
-But the monetization kills any semblance of fair play.
+My problem is with what it sells.
 
-Power-ups like "Word Radar" literally show you the best word on the board. "Swap+" lets you trade tiles without losing a turn. That's pay-to-win, plain and simple. I've lost multiple games where I found significantly more words than my opponent, but they spent money on power-ups and I didn't.
+[Power-ups such as Word Radar, Word Clue and Swap+ can be bought from the game board during a match](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). Word Radar helps you spot where words can be played, and Swap+ lets you trade tiles without losing a turn. To me that is paying for an advantage.
 
-The async format also means waiting hours, sometimes days, between plays. I have games from three weeks ago that are still sitting unfinished.
+It's also turn-based, so you may wait hours, sometimes days, between plays. Some people love that. If you came here looking for Boggle, you probably won't.
 
-Verdict: Huge community, solid foundation, ruined by pay-to-win power-ups and glacial pace.`,
+Verdict: A solid Scrabble-style game at a relaxed pace, as long as you can live with the power-ups.`,
       },
       {
         slug: 'wordscapes',
         title: '3. Wordscapes',
-        content: `Wordscapes is genuinely beautiful. The backgrounds are gorgeous, and reaching a new landscape every few levels scratches that completionist itch for about two weeks.
+        content: `Wordscapes is genuinely beautiful. The backgrounds are gorgeous, and reaching a new landscape scratches that completionist itch.
 
-Then you realize every puzzle is basically identical: find words from letters, fill in the crossword, move to the next landscape. No competition, no time pressure, no other humans involved. It's word game meditation, which is perfectly fine for some people, but I personally want my heart racing when I play.
+The puzzles follow one pattern: find words from a wheel of letters, fill in the crossword, move to the next landscape. You go at your own pace, with no timer on the puzzle. It's word game meditation, which is lovely if that's what you want. I'd rather have a race.
 
-Also the ads. Thirty-second spot every four puzzles unless you pay for premium. I once watched an ad for a worse game than the one I was playing.
+It's free to start, and like most free apps it makes its money from ads and in-app purchases.
 
 Verdict: Beautiful, relaxing, about as exciting as alphabetizing your spice rack.`,
       },
       {
         slug: 'boggle-with-friends',
         title: '4. Boggle With Friends',
-        content: `This one hurts most because it should be the best. It's literally Boggle. The grid, the timer, real-time word-finding against other players. This is what Boggle alternatives should aspire to be.
+        content: `This is literally Boggle, with the name on it. You get the grid and the timer, and you play three rounds against an opponent to see who finds the most words.
 
-Then Zynga did what Zynga does best: monetize everything.
+Then come the power-ups.
 
-Power-ups that freeze time, reveal words, scramble the board strategically. These features fundamentally break the competitive integrity that makes word games fair. I've lost numerous games where I found 47 words versus an opponent with 31 words, but they purchased power-ups and bonuses that outweighed pure skill.
+Zynga's own help page lists [a Freeze that stops the clock and an Inspiration that highlights a word you haven't found, and it describes power-ups as a way to gain an edge over your opponent](https://zyngasupport.helpshift.com/hc/en/65-boggle-with-friends/faq/10250-what-are-power-ups). That's the part I don't like. In plain Boggle, the only edge is seeing the word first.
 
-The App Store reviews tell the whole story. Thousands of one-star ratings saying: "Great game ruined by pay-to-win." "I loved this until they added power-ups." "Losing to people who spend money isn't fun."
+There's still a lot here: daily and weekly challenges, solo rounds against a coach, and live tournaments. If you play with friends, you can simply agree not to use power-ups.
 
-They took the purest word game ever created and turned it into a slot machine.
-
-Verdict: Closest thing to real Boggle, buried under a mountain of pay-to-win garbage.`,
+Verdict: The official one, and the closest in format. Agree on the power-ups first.`,
       },
       {
         slug: 'word-blitz',
         title: '5. Word Blitz',
-        content: `Word Blitz gets real-time competition right. You and your opponent stare at the same grid simultaneously, swiping words as fast as your thumbs can physically move. There's no waiting between turns and (mostly) no power-ups, so it comes down to speed and reflexes.
+        content: `Word Blitz keeps it simple: a grid of letters, a countdown, and as many words as your thumbs can swipe. You can challenge friends or get matched with random players, and [there's a daily round that compares you with players in your country, plus a league](https://apps.apple.com/us/app/word-blitz/id1489340645).
 
-It's genuinely fun for the 90 seconds each round lasts, but there's no progression system, no daily challenge and no special mode behind it. Word Blitz does fast Boggle well and nothing else, so I burned out in a month with nothing pulling me back except "do the same thing again."
+The rounds are short, which makes it easy to fit in a spare minute. It does one thing, fast Boggle-style matches, and it sticks to it. The app is free and sells gem packs.
 
-It's like a restaurant that serves amazing fries and literally nothing else.
+It's like a restaurant that serves amazing fries and not much else.
 
-Verdict: Fast and fun, but thin. You'll love it for a month and then forget it exists.`,
+Verdict: Fast and fun. Pick it if quick matches are all you want.`,
       },
       {
         slug: 'lexiclash',
         title: '6. LexiClash',
-        content: `Full disclosure: this is what I've been playing most lately. I'll try to be fair.
+        content: `Full disclosure: I build this one. I'll try to be fair, but you should judge it for yourself.
 
-LexiClash is what happens when someone looks at Boggle and says "what if this, but more?" Everyone plays the same board with actual humans at the same time, with no turns to wait for, and that alone makes it different from 90% of this list.
+LexiClash is what happens when someone looks at Boggle and says "what if this, but more?" Everyone plays the same board with actual humans at the same time, with no turns to wait for.
 
-But what hooked me was variety. Daily challenges with global leaderboards. Boss battles against AI with special abilities. A blast mode that's basically Boggle with combos and chain reactions. Word Hunt where everyone races to find target words.
+Then there's the variety. Daily challenges with global leaderboards. Boss battles against AI with special abilities. A blast mode that's basically Boggle with combos and chain reactions. Word Hunt where everyone races to find target words.
 
 It supports six languages (English, Hebrew, Swedish, Japanese, Spanish, Russian), which is useful if you want vocabulary practice in another language while native speakers destroy you. Educational masochism.
 
-Most importantly, it's free, with no pay-to-win power-ups, and an ad only plays when you choose one for a bonus like extra moves. Monetization doesn't interfere with gameplay at all, which in 2026 feels almost radical and refreshing.
+Most importantly, it's free, with no pay-to-win power-ups.
 
 Honest part: it's newer, so during off-peak hours you might wait for a match. Solo modes fill the gap (and they're good), but if you specifically want opponents at 3 AM on Tuesday, Words With Friends still wins on player count, at least for now.
 
-UI can feel overwhelming at first—boss battles, daily challenges, practice mode, multiplayer lobbies, and more. It took me a day to find my way around and I was hooked after that, but there's a real learning curve.
+UI can feel overwhelming at first—boss battles, daily challenges, practice mode, multiplayer lobbies, and more. There's a real learning curve, so start with one mode and ignore the rest for a day.
 
-Verdict: Most fun I've had with a word game since physical Boggle. Not perfect, but it's the only one on this list I'm still playing daily three months later.`,
+Verdict: I'm biased, so here is the short version. Try it if you want live rounds on a shared grid and several modes. Skip it if you want one quiet puzzle a day.`,
       },
       {
         slug: 'comparison',
         title: 'How the games similar to Boggle compare',
-        content: `For raw gameplay, pick Wordle for logic puzzles, Word Blitz for pure speed and LexiClash for depth and variety. Words With Friends has the biggest community (bring your wallet), Wordscapes is the one for relaxing, and Boggle With Friends is the one that makes you feel betrayed by capitalism.
+        content: `For raw gameplay, pick Wordle for logic puzzles, Word Blitz for pure speed and LexiClash for depth and variety. Words With Friends is the one for slow games with family, Wordscapes is the one for relaxing, and Boggle With Friends is the one with the official name.
 
 What matters most to me when evaluating alternatives: does the game respect my time investment and my wallet? Let me break it down.
 
-Wordle respects both but offers too little content. Words With Friends respects your time but not your wallet. Wordscapes respects neither (the constant ads are relentless). Boggle With Friends actively disrespects your wallet with essential power-ups. Word Blitz respects both your time and money but feels too shallow for long-term engagement. LexiClash respects both and actually keeps me coming back month after month.
+Wordle respects both, and it's over quickly. Words With Friends fits around your day, but it sells help during a match. Boggle With Friends has power-ups during a match too. Wordscapes asks for nothing but patience with the ads. Word Blitz is quick and light. LexiClash has several modes, which is a plus or a minus depending on how much you want to learn.
 
 Your own pick will depend on what matters most to you.`,
       },
@@ -143,7 +143,7 @@ Your own pick will depend on what matters most to you.`,
         title: 'Which one is right for you',
         content: `If you want one daily puzzle to obsess over, Wordle is perfect for that and nothing else.
 
-If you want the biggest community with turn-based gameplay, go with Words With Friends and bring your wallet.
+If you want turn-based games with family or friends, go with Words With Friends.
 
 If you want real-time chaos with actual competition, LexiClash has that Boggle energy.
 
@@ -194,15 +194,15 @@ If you would rather not install anything, LexiClash runs in your phone's browser
       {
         slug: 'getting-sentimental',
         title: 'Why this matters',
-        content: `Word games make you feel genuinely smart, the "holy crap, I found QUATERNION in a 4x4 grid" kind of smart. The moment your brain connects letters nobody else connected is the dopamine hit I've been chasing since age twelve.
+        content: `Word games make you feel genuinely smart. You trace a long word through a 4x4 grid, nobody else saw it, and for a few seconds you're the cleverest person in the room.
 
 The best games preserve that feeling. The worst bury it under monetization and gimmicks.
 
-There's no single perfect word game. Wordle comes closest for its format, and LexiClash comes closest for mine. Pick by what you want out of it: a daily ritual or a competitive obsession, solo meditation or multiplayer mayhem.
+There's no single perfect word game. Pick by what you want out of it: a daily ritual or a competitive obsession, solo meditation or multiplayer mayhem.
 
 But whatever you pick, make sure it's one where you actually feel something when you find a great word. That's the whole point.
 
-Now excuse me, I have a daily challenge to finish and a boss to defeat. My streak won't maintain itself.`,
+Now go and find a few words.`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -212,147 +212,146 @@ Now excuse me, I have a daily challenge to finish and a boss to defeat. My strea
   },
   he: {
     title: 'ניסיתי כל משחק מילים שמצאתי. רובם מאכזבים.',
-    subtitle: 'דירוג כנה (ומעט מטורף) של משחקי המילים הטובים ביותר ב-2026.',
+    heading: 'שש חלופות לבוגל, ולמי כל אחת מתאימה',
+    subtitle: 'דעה כנה (ומעט מטורפת) על שישה משחקי מילים ב-2026.',
     category: 'ביקורות',
     readTime: '10 דקות קריאה',
     authorName: 'חנון המילים',
-    authorBio: 'שיחק יותר משחקי מילים ממה שנחשב חברתית מקובל. עדיין לא מצליח לנצח את אמא שלי ברמיקוב מילים.',
+    authorBio: 'בונה את LexiClash, משחק מילים על לוח אותיות, ויש לו דעות נחרצות על האחרים.',
     sections: [
       {
         slug: 'intro',
-        content: `אני רודף אחרי ההרגשה של באגל מאז שהייתי בן שתים עשרה.
+        content: `קשה למצוא תחליף לסיבוב טוב של באגל.
 
-אתם יודעים את ההרגשה. הקוביות שמתערבבות, שעון החול שמתהפך, כולם שחוחים מעל הדף וכותבים כמו משוגעים בזמן שהדוד מתעקש ש"קטע" זו מילה של שלוש אותיות (הוא צודק, אבל הוא איית את זה לא נכון). השילוב הזה של לחץ זמן, זיהוי דפוסים ותחרותיות? שום דבר אחר לא מגיע לזה.
+אתם יודעים את ההרגשה. הקוביות שמתערבבות, שעון החול שמתהפך, כולם רכונים מעל הדף ומישהו מתעקש שהמילה שלו קיימת. זה השילוב של לחץ זמן, זיהוי דפוסים ותחרותיות שאנשים מחפשים כשהם מחפשים משחקים כמו באגל.
 
-אז באופן טבעי, בזבזתי כמות מביכה של זמן — ובואו נהיה כנים, גם כסף — על כל משחק מילים דיגיטלי שמבטיח לשחזר את ההרגשה הזו. רובם לא מצליחים. חלקם ממש מעצבנים. כמה מהם באמת מעולים.
+הרבה משחקי מילים דיגיטליים מבטיחים את ההרגשה הזו. חלקם מתקרבים, וחלקם קוברים רעיון טוב מתחת לדברים שאפשר לקנות.
 
-אני הולך להיות כנה לגבי כולם. גם לגבי זה שבסוף הכי אהבתי.`,
+מה שכתוב כאן הוא דעה אישית על שישה מהם. וכדאי שתדעו שאני בונה את LexiClash, מספר שש ברשימה, אז קראו את החלק הזה בחשדנות.`,
       },
       {
         slug: 'what-makes-good-word-game',
         title: 'קודם כל — מה הופך משחק מילים לטוב?',
-        content: `לפני שאני מרסק חצי מהרשימה (ואני אעשה את זה), הנה מה שאני מחפש. משחק מילים טוב צריך את הרגע שבו אתה מזהה מילה שאף אחד אחר לא ראה, לחץ זמן שגורם ללב לפעום מהר, וסיבה לחזור מחר.
+        content: `לפני שמתחילים לבקר, הנה מה שחשוב בעיניי. משחק מילים טוב צריך את הרגע שבו מזהים מילה שאף אחד אחר לא ראה, לחץ זמן שגורם ללב לפעום מהר, וסיבה לחזור מחר.
 
-בונוס אם הוא לא מנסה לסחוט ממני 20 שקל כל פעם שאני מפסיד. נגיע לזה.`,
+בונוס אם הוא לא מבקש כסף בכל פעם שמפסידים.`,
       },
       {
         slug: 'wordle',
         title: '1. Wordle — זה שכולם מכירים',
-        content: `בואו נתחיל עם הברור. Wordle הוא גאוני. חידה אחת ביום, שישה ניחושים, לא יותר. ההגבלה היא המשחק. החוויה המשותפת של כולם פותרים את אותו חידה היא מה שהפך את זה לתופעה תרבותית.
+        content: `בואו נתחיל עם הברור. Wordle הוא גאוני. חידה אחת ביום, שישה ניחושים, לא יותר. ההגבלה היא המשחק. העובדה שכולם פותרים את אותה חידה היא מה שהפך אותו לתופעה תרבותית.
 
-אבל הבעיה שלי: זה לוקח שלוש דקות.
+אבל הבעיה שלי: זה נגמר תוך כמה דקות.
 
-אני מסיים את זה בשירותים לפני שהקפה מתחיל לפעול ואז אין לי כלום לשאר היום. חידה אחת. זהו. אני מכור ואתם נותנים לי מנה אחת? חבל.
+אפשר לסיים לפני שהקפה מוכן, וזהו להיום.
 
 וגם, וזה שנוי במחלוקת, Wordle הוא יותר חידת היגיון בתחפושת של משחק מילים מאשר "משחק מילים" במובן הקלאסי. פוסלים אפשרויות במקום לחפש מילים בלוח, וזו מיומנות אחרת.
 
-פסק דין: מושלם למה שהוא. גרוע אם אתה רוצה יותר משלוש דקות של בידור יומי.`,
+פסק דין: מושלם במה שהוא עושה. גרוע אם אתם רוצים יותר משלוש דקות של בידור ביום.`,
       },
       {
         slug: 'words-with-friends-2',
         title: '2. Words With Friends 2 — זה שאמא שלך משחקת',
-        content: `Words With Friends קיים מ-2009. בשנות אפליקציה זה בערך 400 שנה. יש לו את בסיס השחקנים הגדול ביותר. הדודה שלך משחקת. הקולגה שלך משחק. כולם.
+        content: `Words With Friends קיים מ-2009. בשנות אפליקציה זה בערך 400 שנה. הוא אחד ממשחקי המילים המוכרים בטלפון, ויש סיכוי לא רע שמישהו במשפחה שלכם כבר שיחק בו.
 
-המשחק הבסיסי סולידי. זה בעצם שבץ נא עם לוח אחר. המילון נדיב (מדי נדיב — הוא מקבל מילים שאני כמעט בטוח שלא קיימות).
+המשחק עצמו טוב ומוכח. זה בעצם שבץ נא עם לוח אחר. אם אין לכם חבר לשחק איתו, האפליקציה יכולה למצוא לכם יריב.
 
-אבל. המוניטיזציה.
+הבעיה שלי היא עם מה שנמכר שם.
 
-הפאוור-אפים. "Word Radar" פשוט מראה לך את המילה הטובה ביותר על הלוח. "Swap+" נותן לך להחליף אותיות בלי להפסיד תור. זה תשלום-כדי-לנצח, נקודה.
+[אפשר לקנות פאוור-אפים כמו Word Radar, Word Clue ו-Swap+ מתוך הלוח, באמצע משחק](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). Word Radar עוזר לזהות איפה אפשר לשים מילים, ו-Swap+ מחליף אותיות בלי להפסיד תור. בעיניי זה תשלום על יתרון.
 
-והפורמט האסינכרוני אומר שאתה מחכה שעות (לפעמים ימים) ליריב. יש לי משחקים מלפני שלושה שבועות שעדיין פתוחים.
+המשחק גם מבוסס תורות, אז לפעמים מחכים ליריב שעות, ולפעמים ימים. יש מי שאוהב את זה. אם הגעתם לכאן בשביל באגל, כנראה שלא.
 
-פסק דין: קהילה ענקית, בסיס סולידי, הרוס על ידי פאוור-אפים של תשלום-כדי-לנצח.`,
+פסק דין: משחק טוב בסגנון שבץ נא בקצב נינוח, אם הפאוור-אפים לא מפריעים לכם.`,
       },
       {
         slug: 'wordscapes',
         title: '3. Wordscapes — היפה',
-        content: `Wordscapes באמת יפה. הרקעים מדהימים, וכל נוף חדש שמגיעים אליו כשפותרים חידות מספק את הדחף ההישגי, בערך לשבועיים.
+        content: `Wordscapes באמת יפה. הרקעים מדהימים, וכל נוף חדש שמגיעים אליו עושה נחת למי שאוהב להשלים הכול.
 
-ואז אתה מבין שכל חידה בעצם אותו דבר. אין תחרות, אין לחץ זמן, אין בני אדם אחרים מעורבים. זה משחק מילים למי שרוצה להירגע, מה שזה בסדר, אבל אני רוצה להרגיש את הלב פועם.
+החידות בנויות על אותו רעיון: מוצאים מילים מגלגל אותיות וממלאים תשבץ, בקצב שלכם ובלי שעון. זה משחק מילים למי שרוצה להירגע. אני מעדיף מרוץ.
 
-גם הפרסומות. אם לא משלמים על פרימיום, צופים בפרסומת של 30 שניות כל ארבע חידות.
+ההתחלה חינמית, וכמו רוב האפליקציות החינמיות הוא מתפרנס מפרסומות ומרכישות בתוך המשחק.
 
 פסק דין: יפה, מרגיע, ומרגש כמו לסדר ארון תבלינים לפי א"ב.`,
       },
       {
         slug: 'boggle-with-friends',
         title: '4. Boggle With Friends (Zynga) — הבגידה',
-        content: `זה כואב הכי הרבה כי זה אמור להיות הכי טוב. זה פשוט באגל. באגל רשמי. הלוח, הטיימר, חיפוש המילים — הכל שם.
+        content: `זה פשוט באגל, עם השם הרשמי. יש לוח וטיימר, ומשחקים שלושה סיבובים מול יריב כדי לראות מי מוצא יותר מילים.
 
-ואז Zynga עשתה את מה ש-Zynga עושה.
+ואז מגיעים הפאוור-אפים.
 
-פאוור-אפים. הקפאת זמן. חשיפת מילים. ערבוב הלוח. דברים שמשברים את השוויון של מה שאמור להיות משחק מיומנות טהור. הפסדתי משחק אחרי משחק כי סירבתי להוציא כסף. ואני יודע שמצאתי יותר מילים מהיריב. אבל להם היה "Word Clue" ו-"Freeze" ופתאום 47 המילים שלי מפסידות ל-31 המילים שלהם פלוס בונוסים.
+עמוד העזרה של Zynga עצמה מתאר [Freeze שעוצר את השעון ו-Inspiration שמסמן מילה שעוד לא מצאתם, ומציג פאוור-אפים כדרך להשיג יתרון על היריב](https://zyngasupport.helpshift.com/hc/en/65-boggle-with-friends/faq/10250-what-are-power-ups). את החלק הזה אני לא אוהב. בבאגל רגיל היתרון היחיד הוא לראות את המילה ראשון.
 
-הביקורות באפ סטור מספרות הכל. אלפי ביקורות של כוכב אחד: "משחק מעולה שנהרס על ידי פאוור-אפים."
+יש שם עדיין הרבה: אתגרים יומיים ושבועיים, סיבובי סולו מול מאמן וטורנירים חיים. אם משחקים עם חברים, אפשר פשוט לסכם שלא משתמשים בפאוור-אפים.
 
-לקחו את משחק המילים הטהור ביותר שנוצר אי פעם והפכו אותו למכונת מזל. אני לא כועס. אני מאוכזב. (גם כועס.)
-
-פסק דין: הדבר הכי קרוב לבאגל אמיתי, קבור מתחת להר של pay-to-win.`,
+פסק דין: הגרסה הרשמית, והקרובה ביותר בפורמט. סכמו מראש על הפאוור-אפים.`,
       },
       {
         slug: 'word-blitz',
         title: '5. Word Blitz — הספרינטר',
-        content: `Word Blitz עושה משהו נכון שהרבה משחקים מפספסים: תחרות בזמן אמת. אתה והיריב מסתכלים על אותו לוח באותו זמן, מחליקים מילים כמה שהאצבעות יכולות. אין המתנה ובדרך כלל גם אין פאוור-אפים, אז הכל תלוי במהירות.
+        content: `Word Blitz פשוט מאוד: לוח אותיות, ספירה לאחור, וכמה מילים שהאצבעות מספיקות להחליק. אפשר לאתגר חברים או לקבל יריב אקראי, ויש גם [סיבוב יומי שמשווה אתכם לשחקנים במדינה שלכם וליגה](https://apps.apple.com/us/app/word-blitz/id1489340645).
 
-זה באמת כיף ל-90 השניות של כל סיבוב, אבל אין מאחורי זה מערכת התקדמות, אתגרים יומיים או מצבי משחק מיוחדים. Word Blitz עושה באגל מהיר טוב ולא יותר, אז נשרפתי אחרי חודש.
+הסיבובים קצרים, אז קל להכניס אחד לדקה פנויה. הוא עושה דבר אחד, משחקים מהירים בסגנון באגל, ונשאר איתו. האפליקציה חינמית ומוכרת חבילות אבני חן.
 
-פסק דין: מהיר, טהור וכיף — אבל רזה. תאהבו את זה חודש ואז תשכחו שהוא קיים.`,
+פסק דין: מהיר וכיף. בחרו בו אם כל מה שאתם רוצים זה משחקים קצרים.`,
       },
       {
         slug: 'lexiclash',
         title: '6. LexiClash — הילד החדש עם מה להוכיח',
-        content: `גילוי נאות: זה המשחק שאני משחק הכי הרבה לאחרונה. אנסה להיות הוגן.
+        content: `גילוי נאות: אני בונה את המשחק הזה. אנסה להיות הוגן, אבל תשפטו בעצמכם.
 
-LexiClash זה מה שקורה כשמישהו מסתכל על באגל ואומר "מה אם עוד?" כולם משחקים על אותו לוח באותו זמן, בלי לחכות לתור, וזה לבד הופך אותו לשונה מ-90% מהרשימה.
+LexiClash זה מה שקורה כשמישהו מסתכל על באגל ואומר "ומה אם נוסיף עוד?" כולם משחקים על אותו לוח באותו זמן, בלי לחכות לתור.
 
-מה שבאמת תפס אותי היה המגוון. אתגרים יומיים שמשתנים כל יום (עם לוחות תוצאות גלובליים). קרבות בוסים נגד AI עם יכולות מיוחדות. מצב Blast שזה בעצם "מה אם לבאגל היו קומבוס ותגובות שרשרת." Word Hunt שבו כולם מתחרים למצוא מילות מטרה.
+ויש גם מגוון. אתגרים יומיים שמשתנים כל יום (עם לוחות תוצאות גלובליים). קרבות בוסים נגד AI עם יכולות מיוחדות. מצב Blast שזה בעצם "מה אם לבאגל היו קומבוס ותגובות שרשרת." Word Hunt שבו כולם מתחרים למצוא מילות מטרה.
 
-הוא תומך בשש שפות (אנגלית, עברית, שוודית, יפנית, ספרדית ורוסית), מה שאומר שאפשר לתרגל אוצר מילים בשפה אחרת בזמן שמקומיים מוחצים אותך. מזוכיזם חינוכי.
+הוא תומך בשש שפות (אנגלית, עברית, שוודית, יפנית, ספרדית ורוסית), אז אפשר לתרגל אוצר מילים בשפה אחרת בזמן שדוברי השפה מוחצים אתכם. מזוכיזם חינוכי.
 
-והוא חינמי, בלי pay-to-win, ופרסומת מופיעה רק כשבוחרים בה בשביל בונוס כמו עוד מהלכים.
+והוא חינמי, בלי pay-to-win.
 
-עכשיו הנה החלק הכנה: הוא חדש יותר, אז הקהילה עדיין גדלה. בשעות שקטות, אולי תחכו קצת למשחק מולטיפלייר. המצבים הסולו ממלאים את הפער (והם טובים), אבל אם אתם מחפשים משחק עם יריבים בשלוש בלילה ביום שלישי, ל-Words With Friends עדיין יש יתרון בכמות שחקנים, לפחות בינתיים.
+עכשיו הנה החלק הכנה: הוא חדש יותר, אז הקהילה עדיין גדלה. בשעות שקטות, אולי תחכו קצת למשחק מולטיפלייר. מצבי הסולו ממלאים את הפער (והם טובים), אבל אם אתם מחפשים משחק עם יריבים בשלוש בלילה ביום שלישי, ל-Words With Friends עדיין יש יתרון בכמות שחקנים, לפחות בינתיים.
 
-עוד דבר — וזה קטן — הממשק יכול להרגיש עמוס כשפותחים בפעם הראשונה. קרבות בוסים ואתגרים יומיים ומצב תרגול ולובי מולטיפלייר ו... לקח לי יום להבין איפה הכל ואחרי זה נתפסתי, אבל עקומת הלמידה אמיתית.
+ועוד דבר קטן: הממשק יכול להרגיש עמוס בפעם הראשונה. קרבות בוסים ואתגרים יומיים ומצב תרגול ולובי מולטיפלייר. לוקח זמן להתרגל, אז התחילו ממצב אחד.
 
-פסק דין: הכי כיף שהיה לי עם משחק מילים מאז באגל פיזי. לא מושלם, אבל זה היחיד ברשימה שאני עדיין משחק כל יום אחרי שלושה חודשים.`,
+פסק דין: אני משוחד, אז בקצרה. נסו אותו אם אתם רוצים סיבובים חיים על לוח משותף וכמה מצבי משחק. דלגו אם אתם רוצים חידה שקטה אחת ביום.`,
       },
       {
         slug: 'comparison',
         title: 'השוואה כנה שאף אחד לא ביקש',
         content: `אני אחסוך לכם זמן.
 
-לגיימפליי גולמי: Wordle ללוגיקה, Word Blitz למהירות ו-LexiClash לעומק. ב-Words With Friends יש את הקהילה הכי גדולה (תביאו ארנק), Wordscapes הוא המשחק להירגע איתו, ו-Boggle With Friends הוא זה שיגרום לכם להרגיש נבגדים על ידי הקפיטליזם.
+אם הולכים רק לפי המשחק עצמו: Wordle ללוגיקה, Word Blitz למהירות ו-LexiClash לעומק. Words With Friends הוא למשחקים איטיים עם המשפחה, Wordscapes הוא המשחק להירגע איתו, ו-Boggle With Friends הוא זה עם השם הרשמי.
 
-מה שבאמת חשוב לי: האם המשחק מכבד את הזמן שלי ואת הארנק שלי? LexiClash עושה את שניהם ומחזיר אותי. הקילומטראז' שלכם עשוי להשתנות.`,
+מה שבאמת חשוב לי: האם המשחק מכבד את הזמן שלי ואת הארנק שלי? Wordle מכבד את שניהם ונגמר מהר. ב-Words With Friends נמכרת עזרה באמצע משחק, וגם ב-Boggle With Friends יש פאוור-אפים תוך כדי משחק. ב-LexiClash יש כמה מצבי משחק, וזה יתרון או חיסרון לפי כמה בא לכם ללמוד.`,
       },
       {
         slug: 'which-one-right-for-you',
         title: 'איזה משחק מילים מתאים לך?',
-        content: `כי כל מוח עובד אחרת, בואו נעשה את זה קל.
+        content: `בואו נעשה את זה קל.
 
 אם אתם רוצים חידה יומית אחת שמשגעת — Wordle. מושלם לזה ולשום דבר אחר.
 
-אם אתם רוצים משחקים מבוססי תורות עם הקהילה הכי גדולה בעולם — Words With Friends. רק תביאו ארנק, כי תצטרכו פאוור-אפים ברמות גבוהות.
+אם אתם רוצים משחקים מבוססי תורות עם חברים ומשפחה — Words With Friends.
 
 אם אתם רוצים כאוס בזמן אמת עם חברים, סוג המשחק שגורם לכם לצעוק על הטלפון — LexiClash. זו אנרגיית הבאגל.
 
 אם אתם רוצים מצב זן סולו, משהו להירגע איתו בזמן האזנה לפודקאסט — Wordscapes.
 
-אם אתם רוצים את תחושת הבאגל הקלאסית בלי הזבל של pay-to-win — גם LexiClash, בכנות. ניסיתי למצוא אופציה אחרת. לא הצלחתי.`,
+אם אתם רוצים את תחושת הבאגל הקלאסית בלי pay-to-win — גם LexiClash, ושוב, אני בונה אותו.`,
       },
       {
         slug: 'getting-sentimental',
         title: 'החלק שבו אני נהיה רגשני',
-        content: `הנה העניין עם משחקי מילים שאף תיאור באפ סטור לא תופס: הם גורמים לך להרגיש חכם, מהסוג של "רגע, מצאתי את המילה 'התקשרויות' בלוח 4x4." הרגע שבו המוח שלך מחבר אותיות שאף אחד אחר לא חיבר הוא הדופמין שאני רודף אחריו מאז גיל שתים עשרה.
+        content: `משחקי מילים גורמים לכם להרגיש חכמים. מצאתם מילה ארוכה בלוח של 4x4, אף אחד אחר לא ראה אותה, ולכמה שניות אתם הכי חכמים בחדר.
 
-משחקי המילים הטובים שומרים על ההרגשה הזו. הגרועים קוברים אותה מתחת למוניטיזציה ולגימיקים.
+משחקי המילים הטובים שומרים על ההרגשה הזו. הגרועים קוברים אותה מתחת לרכישות ולגימיקים.
 
-אין משחק מילים מושלם אחד. Wordle מגיע קרוב לפורמט שלו, ו-LexiClash מגיע קרוב לשלי. תבחרו לפי מה שאתם מחפשים: טקס יומי או אובססיה תחרותית, מדיטציה סולו או טירוף מולטיפלייר.
+אין משחק מילים מושלם אחד. תבחרו לפי מה שאתם מחפשים: טקס יומי או אובססיה תחרותית, מדיטציה סולו או טירוף מולטיפלייר.
 
 אבל מה שלא תבחרו, ודאו שזה משחק שבו אתם באמת מרגישים משהו כשמוצאים מילה מדהימה. זו כל הפואנטה.
 
-עכשיו סליחה, יש לי אתגר יומי לסיים ובוס להביס. הסטריק של 63 ימים לא ישמור על עצמו.`,
+עכשיו לכו למצוא כמה מילים.`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -363,37 +362,38 @@ LexiClash זה מה שקורה כשמישהו מסתכל על באגל ואומ�
 
   sv: {
     title: 'Jag testade alla Boggle-alternativ jag kunde hitta. De flesta suger.',
-    subtitle: 'En ärlig (och lite galen) ranking av de bästa ordspelen 2026.',
+    heading: 'Sex alternativ till Boggle, och vem de passar',
+    subtitle: 'Min ärliga (och lite galna) åsikt om sex ordspel 2026.',
     category: 'Recensioner',
     readTime: '10 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Har spelat fler ordspel än vad som är socialt acceptabelt. Förlorar fortfarande mot mamma i Alfapet.',
+    authorBio: 'Bygger LexiClash, ett ordspel på ett bokstavsrutnät, och har starka åsikter om de andra.',
     sections: [
       {
         slug: 'intro',
-        content: `Jag har jagat Boggle-känslan sedan jag var tolv.
+        content: `En riktigt bra Boggle-runda är svår att ersätta.
 
-Ni vet vilken jag menar. Det skramliga plastgallret, sandklockan som vänds, alla lutade över sina block och skriver som galningar medan farbror insisterar på att "QAT" är ett ord. Den specifika blandningen av tidspress, mönsterigenkänning och tävlingsinstinkt? Inget annat ger samma kick.
+Ni vet vilken känsla jag menar. Det skramliga plastgallret, sandklockan som vänds, alla lutade över sina block och någon som insisterar på att ordet visst finns. Det är den blandningen av tidspress, mönsterigenkänning och tävlingsinstinkt folk är ute efter när de söker efter spel som Boggle.
 
-Så naturligtvis har jag spenderat en pinsam mängd tid — och ska vi vara ärliga, pengar — på att testa varje digitalt ordspel som lovar att återskapa den känslan. De flesta lyckas inte. Några gör mig aktivt arg. Några få är genuint bra.
+Många digitala ordspel lovar den känslan. Några kommer nära, och några begraver en bra idé under saker att köpa.
 
-Jag ska vara ärlig om alla. Även det jag gillade mest i slutändan.`,
+Det här är min personliga åsikt om sex av dem. Ni bör också veta att jag bygger LexiClash, nummer sex på listan, så läs den delen med viss misstänksamhet.`,
       },
       {
         slug: 'what-makes-good-word-game',
         title: 'Först — vad gör ett ordspel bra?',
-        content: `Innan jag sablar ner halva listan (och det kommer jag att göra), låt mig förklara vad jag letar efter. Ett bra ordspel behöver den där "aha"-stunden när du hittar ett ord som ingen annan ser, tidspress som får handflatorna att svettas och en anledning att komma tillbaka imorgon.
+        content: `Innan jag börjar kritisera vill jag förklara vad jag tycker är viktigt. Ett bra ordspel behöver den där "aha"-stunden när du hittar ett ord som ingen annan ser, tidspress som får handflatorna att svettas och en anledning att komma tillbaka imorgon.
 
-Bonuspoäng om det inte försöker skaka ur mig 50 kronor varje gång jag förlorar.`,
+Bonuspoäng om det inte ber om pengar varje gång man förlorar.`,
       },
       {
         slug: 'wordle',
         title: '1. Wordle — Den alla känner till',
         content: `Wordle är briljant. Ett pussel om dagen, sex gissningar, inte mer, inte mindre. Begränsningen ÄR spelet. Den delade upplevelsen av att alla löser samma pussel är vad som gjorde det till ett kulturfenomen.
 
-Men mitt problem: det tar ungefär tre minuter.
+Men mitt problem: det är över på några minuter.
 
-Jag menar inte det som en komplimang. Jag menar att jag gör klart det på toaletten innan kaffet kickar in och sen har jag inget resten av dagen. Ett pussel, och det är allt. Jag är en missbrukare och ni ger mig en enda dos?
+Man hinner klart innan kaffet är färdigt, och sen är det slut för dagen.
 
 Och — det här blir kontroversiellt — det är mer ett logikpussel i ordspelskläder än ett "ordspel" i Boggle-bemärkelsen.
 
@@ -402,106 +402,106 @@ Omdöme: Perfekt för vad det är. Uselt om du vill ha mer än tre minuters dagl
       {
         slug: 'words-with-friends-2',
         title: '2. Words With Friends 2 — Det din mamma spelar',
-        content: `Words With Friends har funnits sedan 2009. I app-år är det ungefär 400 år gammalt. Det har den största spelarbasen av alla ordspel. Din moster spelar det. Din kollega spelar det.
+        content: `Words With Friends har funnits sedan 2009. I app-år är det ungefär 400 år gammalt. Det är ett av de mest kända ordspelen på mobilen, och chansen är god att någon i din familj har spelat det.
 
-Grundspelet är solitt. Det är Alfapet med en annan brädlayout. Ordboken är generös (för generös, ärligt talat). Att hitta motståndare är aldrig ett problem.
+Grundspelet är gediget. Det är Alfapet med en annan brädlayout. Har du ingen vän att spela mot kan appen hitta en motståndare.
 
-Men herregud, monetariseringen.
+Mitt problem är det som säljs där.
 
-Power-ups. "Word Radar" visar bokstavligen det bästa ordet på brädet. "Swap+" låter dig byta brickor utan att förlora en tur. Det är pay-to-win-fördelar som avgör vem som vinner.
+[Power-ups som Word Radar, Word Clue och Swap+ går att köpa direkt från spelbrädet under en match](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). Word Radar hjälper dig att se var ord kan läggas, och med Swap+ byter du brickor utan att förlora en tur. För mig är det att betala för en fördel.
 
-Och det asynkrona formatet betyder att du väntar timmar (ibland dagar) på att motståndaren ska spela. Jag har spel från tre veckor sedan som fortfarande pågår.
+Spelet är dessutom turbaserat, så ibland väntar du i timmar eller dagar på nästa drag. Vissa älskar det. Kom du hit för Boggle gör du nog inte det.
 
-Omdöme: Enorm community, solid grund, förstörd av pay-to-win och tempot av ett schackparti via brevduva.`,
+Omdöme: Ett stabilt spel i Alfapet-stil i lugnt tempo, om du kan leva med power-upsen.`,
       },
       {
         slug: 'wordscapes',
         title: '3. Wordscapes — Den snygga',
-        content: `Wordscapes är genuint vackert. Bakgrunderna är fantastiska, och varje nytt landskap man når när man löser pussel tilltalar samlaren i en, i ungefär två veckor.
+        content: `Wordscapes är riktigt vackert. Bakgrunderna är fantastiska, och varje nytt landskap man når när man löser pussel tilltalar samlaren i en.
 
-Sen inser du att varje pussel i princip är likadant. Ingen tävling, ingen tidspress, inga andra människor inblandade. Det är ett ordspel för den som vill slappna av, vilket är helt okej, men jag vill känna hjärtat bulta.
+Pusslen bygger på samma idé: hitta ord i ett bokstavshjul och fyll i korsordet, i din egen takt och utan klocka. Det är ett ordspel för den som vill slappna av. Själv vill jag hellre ha ett lopp.
+
+Det är gratis att börja, och som de flesta gratisappar tjänar det pengar på annonser och köp i appen.
 
 Omdöme: Vackert, avslappnande, och ungefär lika spännande som att sortera kryddburkar i bokstavsordning.`,
       },
       {
         slug: 'boggle-with-friends',
         title: '4. Boggle With Friends (Zynga) — Sveket',
-        content: `Den här gör mest ont för att den borde vara bäst. Det är bokstavligen Boggle. Officiellt Boggle. Rutnätet, timern, ordletandet — allt finns där.
+        content: `Det här är bokstavligen Boggle, med det officiella namnet. Du får rutnätet och timern, och spelar tre rundor mot en motståndare för att se vem som hittar flest ord.
 
-Och sen gjorde Zynga det Zynga gör.
+Sedan kommer power-upsen.
 
-Power-ups. Frysa tid. Avslöja ord. Blanda brädet. Saker som fundamentalt bryter den kompetitiva integriteten i vad som borde vara ett rent skicklighetsspel. Jag har förlorat match efter match för att jag vägrar spendera pengar. Och jag VET att jag hittade fler ord. Men motståndaren hade "Word Clue" och "Freeze" och plötsligt förlorar mina 47 ord mot deras 31-ord-plus-bonusar.
+Zyngas egen hjälpsida beskriver [Freeze som stoppar klockan och Inspiration som markerar ett ord du inte har hittat, och säger att power-ups ger ett övertag mot motståndaren](https://zyngasupport.helpshift.com/hc/en/65-boggle-with-friends/faq/10250-what-are-power-ups). Den delen gillar jag inte. I vanlig Boggle är det enda övertaget att se ordet först.
 
-Recensionerna berättar hela historien. Tusentals 1-stjärniga recensioner: "Bra spel förstört av pay-to-win."
+Det finns ändå mycket här: dagliga och veckovisa utmaningar, solorundor mot en coach och liveturneringar. Spelar du med vänner kan ni helt enkelt komma överens om att inte använda power-ups.
 
-De tog det renaste ordspelet som någonsin skapats och förvandlade det till en enarmad bandit.
-
-Omdöme: Det närmaste verklig Boggle, begravt under ett berg av pay-to-win-skräp. En tragedi.`,
+Omdöme: Den officiella versionen, och närmast i format. Kom överens om power-upsen först.`,
       },
       {
         slug: 'word-blitz',
         title: '5. Word Blitz — Sprintern',
-        content: `Word Blitz gör något rätt som många spel missar: realtidstävling. Du och motståndaren stirrar på samma rutnät samtidigt och sveper ord så fort fingrarna hinner. Det blir ingen väntan och (mestadels) inga power-ups, så allt handlar om hastighet.
+        content: `Word Blitz är enkelt: ett bokstavsrutnät, en nedräkning och så många ord som tummarna hinner svepa. Du kan utmana vänner eller få en slumpad motståndare, och det finns [en daglig runda där du jämförs med spelare i ditt land och en liga](https://apps.apple.com/us/app/word-blitz/id1489340645).
 
-Det är genuint kul i de 90 sekunder varje runda varar, men det finns inget progressionssystem värt att nämna och inga dagliga utmaningar, så inget drar dig tillbaka förutom "gör samma sak igen."
+Rundorna är korta, så det är lätt att få in en när du har en minut över. Spelet gör en sak, snabba matcher i Boggle-stil, och håller sig till den. Appen är gratis och säljer paket med ädelstenar.
 
-Omdöme: Snabbt och kul, men tunt. Du älskar det en månad och glömmer sen att det finns.`,
+Omdöme: Snabbt och kul. Välj det om snabba matcher är allt du vill ha.`,
       },
       {
         slug: 'lexiclash',
         title: '6. LexiClash — Nykomlingen med något att bevisa',
-        content: `Full transparens: det här är det jag har spelat mest på sistone. Jag ska försöka vara rättvis.
+        content: `För öppenhetens skull: det är jag som bygger det här. Jag ska försöka vara rättvis, men bilda dig en egen uppfattning.
 
-LexiClash är vad som händer när någon tittar på Boggle och säger "tänk om det här, fast mer?" Multiplayer i realtid där du tävlar mot riktiga människor på samma bräde samtidigt, utan att vänta på någon tur. Det ensamt gör det annorlunda från 90% av den här listan.
+LexiClash är vad som händer när någon tittar på Boggle och säger "tänk om det här, fast mer?". Multiplayer i realtid där du tävlar mot riktiga människor på samma bräde samtidigt, utan att vänta på någon tur.
 
-Men det som faktiskt hookade mig var variationen. Dagliga utmaningar som ändras varje dag (med globala topplistor). Boss-strider mot AI-motståndare med specialförmågor. Ett blast-läge som i princip är "tänk om Boggle hade combos och kedjereaktioner." Word Hunt-läge där alla tävlar om att hitta specifika målord.
+Sedan har vi variationen. Dagliga utmaningar som ändras varje dag (med globala topplistor). Boss-strider mot AI-motståndare med specialförmågor. Ett blast-läge som i princip är "tänk om Boggle hade kombos och kedjereaktioner". Ordjakt, där alla tävlar om att hitta ett hemligt målord.
 
-Det stöder sex språk (engelska, hebreiska, svenska, japanska, spanska och ryska), vilket betyder att du kan öva ordförråd på ett annat språk. I Sverige ger det en unik möjlighet att spela på svenska, något de flesta ordspel inte erbjuder.
+Det stöder sex språk (engelska, hebreiska, svenska, japanska, spanska och ryska), vilket betyder att du kan öva ordförråd på ett annat språk. Du kan förstås också spela på svenska.
 
-Och det är gratis, utan pay-to-win power-ups.
+Och det är gratis, utan pay-to-win-power-ups.
 
 Nu den ärliga delen: det är nyare, så communityn växer fortfarande. Under lugna timmar kan du behöva vänta lite på multiplayer-matcher. Solo-lägena fyller gapet (och de är bra), men om du specifikt vill hitta motståndare klockan tre på natten har Words With Friends fortfarande fler spelare, åtminstone tills vidare.
 
-En annan sak — gränssnittet kan kännas som mycket när du öppnar det första gången. Det tog mig en dag att hitta allt, och sen var jag fast.
+En annan sak — gränssnittet kan kännas som mycket när du öppnar det första gången. Börja med ett läge och ta resten senare.
 
-Omdöme: Det roligaste jag haft med ett ordspel sedan fysisk Boggle. Inte perfekt, men det enda på listan jag fortfarande spelar dagligen tre månader senare.`,
+Omdöme: Jag är partisk, så här är kortversionen. Testa det om du vill ha liverundor på ett gemensamt rutnät och flera spellägen. Hoppa över det om du vill ha ett enda lugnt pussel om dagen.`,
       },
       {
         slug: 'comparison',
         title: 'Den ärliga jämförelsen ingen bad om',
         content: `Jag sparar er tid.
 
-För rå spelkänsla: Wordle för logik, Word Blitz för hastighet och LexiClash för djup. Words With Friends har den största communityn (ta med plånboken), Wordscapes är spelet att slappna av med, och Boggle With Friends är det som får er att känna er svikna av kapitalismen.
+För rå spelkänsla: Wordle för logik, Word Blitz för hastighet och LexiClash för djup. Words With Friends är för långsamma partier med familjen, Wordscapes är spelet att slappna av med, och Boggle With Friends är det med det officiella namnet.
 
-Det som faktiskt spelar roll för mig: respekterar spelet min tid och min plånbok? LexiClash gör bådadera och får mig att komma tillbaka.`,
+Det som faktiskt spelar roll för mig: respekterar spelet min tid och min plånbok? Wordle respekterar båda och är snabbt klart. Words With Friends säljer hjälp mitt i en match, och även Boggle With Friends har power-ups under matchen. LexiClash har flera spellägen, vilket är ett plus eller ett minus beroende på hur mycket du vill lära dig.`,
       },
       {
         slug: 'which-one-right-for-you',
         title: 'Vilket ordspel passar dig?',
-        content: `Eftersom allas hjärnor funkar olika, gör vi det enkelt.
+        content: `Vi gör det enkelt.
 
 Om du vill ha ett dagligt pussel att tjata om på lunchen — Wordle.
 
-Om du vill ha turbaserade spel med den största communityn på planeten — Words With Friends. Ta med plånboken.
+Om du vill ha turbaserade spel med vänner och familj — Words With Friends.
 
 Om du vill ha realtidskaos med vänner, den sortens spel där du skriker åt telefonen — LexiClash. Det är Boggle-energin.
 
 Om du vill ha solo-zen, något att varva ner med — Wordscapes.
 
-Om du vill ha den klassiska Boggle-känslan utan pay-to-win-skräpet — också LexiClash, ärligt talat. Jag försökte hitta ett annat alternativ. Det gick inte.`,
+Om du vill ha den klassiska Boggle-känslan utan pay-to-win — också LexiClash, och återigen: jag bygger det.`,
       },
       {
         slug: 'getting-sentimental',
         title: 'Delen där jag blir sentimental',
-        content: `Här är grejen med ordspel som ingen app-beskrivning fångar: de får dig att känna dig smart, på ett "herregud, jag hittade KONSTITUTION i ett 4x4-rutnät"-sätt. Ögonblicket när din hjärna kopplar ihop bokstäver som ingen annan kopplat är dopaminkicken jag har jagat sedan jag var tolv.
+        content: `Ordspel får dig att känna dig smart. Du följer ett långt ord genom ett 4x4-rutnät, ingen annan såg det, och i några sekunder är du smartast i rummet.
 
 De bästa ordspelen bevarar den känslan. De sämsta begraver den under monetarisering och gimmickar.
 
-Det finns inget enskilt perfekt ordspel. Wordle kommer nära för sitt format, och LexiClash kommer nära för mitt. Välj efter vad du vill ha: en daglig ritual eller en tävlingsbesatthet, solo-meditation eller multiplayer-kaos.
+Det finns inget enskilt perfekt ordspel. Välj efter vad du vill ha: en daglig ritual eller en tävlingsbesatthet, solo-meditation eller multiplayer-kaos.
 
 Men vad du än väljer, se till att det är ett spel där du faktiskt känner något när du hittar ett fantastiskt ord. Det är hela poängen.
 
-Nu måste ni ursäkta mig, jag har en daglig utmaning att avsluta och en boss att besegra. Min 63-dagars streak sköter sig inte själv.`,
+Gå och hitta några ord nu.`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -512,151 +512,150 @@ Nu måste ni ursäkta mig, jag har en daglig utmaning att avsluta och en boss at
 
   ja: {
     title: 'Boggle系ゲームを片っ端から試した。ほとんどハズレだった。',
-    subtitle: '2026年のワードゲームを本音でランキング。忖度なし。',
+    heading: 'Boggle系ゲーム6本、それぞれどんな人に合うか',
+    subtitle: '2026年のワードゲーム6本について、本音の意見。忖度なし。',
     category: 'レビュー',
     readTime: '10分で読める',
     authorName: 'ワードオタク',
-    authorBio: '社会的に許容される量をはるかに超えるワードゲームをプレイ済み。それでも母親にしりとりで勝てない。',
+    authorBio: '文字グリッドのワードゲーム「LexiClash」を開発中。ほかのゲームにもいろいろ意見がある。',
     sections: [
       {
         slug: 'intro',
-        content: `12歳の時からBoggleの快感を追い求めている。
+        content: `Boggleのいいラウンドの代わりになるものは、なかなかない。
 
-あの感覚、わかるでしょう。プラスチックのグリッドがカタカタ鳴って、砂時計がひっくり返って、みんな必死にメモ帳に書き殴る。時間のプレッシャー、パターン認識、そして負けたくないという意地。あの組み合わせに匹敵するものは他にない。
+あの感覚、わかるでしょう。プラスチックのグリッドがカタカタ鳴って、砂時計がひっくり返って、みんな必死に書いていて、誰かが「この単語は絶対ある」と言い張る。Boggleに似たゲームを探す人が求めているのは、あの時間のプレッシャーとパターン認識と負けん気の組み合わせだと思う。
 
-だから当然、あの感覚を再現すると謳うデジタルワードゲームに、恥ずかしい量の時間（正直に言えば、お金も）を費やしてきた。ほとんどはダメだった。いくつかは本気でイライラした。でも数本は本当に素晴らしかった。
+その感覚をうたうデジタルゲームは多い。近いところまで行くものもあれば、いいアイデアが課金要素に埋もれているものもある。
 
-全部について正直に書く。一番気に入ったやつについても。`,
+ここに書くのは、6本についての個人的な意見だ。それと、6番目のLexiClashは僕が作っている。そこは特に疑いの目で読んでほしい。`,
       },
       {
         slug: 'what-makes-good-word-game',
         title: 'まず — 良いワードゲームの条件',
-        content: `リストの半分をこき下ろす前に（そうするつもりだ）、何を求めているか説明させてほしい。良いワードゲームに必要なのは、誰も見つけていない単語を発見した時の「あっ！」という瞬間と、手のひらが汗ばむ時間のプレッシャーと、明日もやりたくなる理由だ。
+        content: `あれこれ言う前に、何を大事にしているか説明させてほしい。良いワードゲームに必要なのは、誰も見つけていない単語を発見した時の「あっ！」という瞬間と、手のひらが汗ばむ時間のプレッシャーと、明日もやりたくなる理由だ。
 
-負けるたびに500円要求してこないならボーナスポイント。`,
+負けるたびに課金を勧めてこないなら、さらに加点。`,
       },
       {
         slug: 'wordle',
         title: '1. Wordle — みんなが知っているやつ',
         content: `まずこれから片付けよう。Wordleは天才的だ。1日1問、6回の推測、それ以上でもそれ以下でもない。制約こそがゲームだ。全員が同じパズルを解くという共有体験が、これを文化現象にした。
 
-でも問題がある。3分で終わる。
+でも不満もある。数分で終わってしまう。
 
-褒めてるんじゃない。コーヒーが効く前にトイレで終わらせて、あとは一日中何もない。1問だけで終わり。中毒者に1回分だけ渡すの？勘弁してくれ。
+コーヒーができる前に解き終わって、その日はもうおしまい。
 
-それに — 議論を呼ぶだろうけど — これは厳密な意味の「ワードゲーム」というより、ワードゲームの皮を被った論理パズルだ。グリッドから単語を探すのではなく消去法で絞り込むので、使うスキルが違う。それでも素晴らしいゲームだ。
+それに、異論はあるだろうけど、これはBoggleのような「ワードゲーム」というより、ワードゲームの皮をかぶった論理パズルだ。グリッドから単語を探すのではなく消去法で絞り込むので、使うスキルが違う。それでも素晴らしいゲームだ。
 
-日本ではWordleの日本語版やそれに触発されたゲーム（「ことのは」など）も人気だけど、同じ「1日1問」の制約がある。
+日本語で遊べるWordle系のパズルもある。
 
-評決：それ自体としては完璧。1日3分以上の娯楽が欲しいなら物足りない。`,
+結論：これはこれで完璧。毎日もっと長く遊びたいなら物足りない。`,
       },
       {
         slug: 'words-with-friends-2',
         title: '2. Words With Friends 2 — お母さんがやっているやつ',
-        content: `Words With Friendsは2009年から存在している。アプリ年齢では約400歳だ。ワードゲームで最大のプレイヤーベースを誇る。
+        content: `Words With Friendsは2009年から存在している。アプリ年齢では約400歳だ。スマホのワードゲームの定番の一つだ。
 
-基本ゲームは堅実。別のボードレイアウトのScrabbleだ。辞書は寛大（寛大すぎる — 本当に存在するか90%疑わしい単語も受け入れる）。
+基本ゲームは堅実。別のボードレイアウトのScrabbleだ。一緒に遊ぶ友達がいなくても、アプリが対戦相手を探してくれる。
 
-しかし。課金要素。
+気になるのは、売られているものだ。
 
-パワーアップ。「Word Radar」はボード上の最適な単語をそのまま表示する。「Swap+」はターンを失わずにタイルを交換できる。これは勝敗を左右する課金勝利のアドバンテージだ。
+[Word Radar、Word Clue、Swap+などのパワーアップは、対局中にゲーム画面から購入できる](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/)。Word Radarは単語を置ける場所を見つける手助けをし、Swap+はターンを失わずにタイルを交換できる。僕にとっては、有利さをお金で買う仕組みだ。
 
-非同期フォーマットは相手のプレイを何時間（時には何日も）待つことを意味する。
+ターン制なので、相手の一手を何時間も、ときには何日も待つことがある。それが好きな人もいる。Boggleを求めて来た人には、たぶん合わない。
 
-日本ではScrabble文化が薄いので、このゲームの魅力は海外ほどは伝わらないかもしれない。でも英語学習者にとっては良い練習になる（課金しなければ）。
+英語を勉強している人なら、知っている単語を使う練習にもなる。
 
-評決：巨大コミュニティ、堅実な基盤、課金勝利パワーアップと郵便チェスのペースで台無し。`,
+結論：パワーアップが気にならなければ、ゆったり遊べる堅実なScrabble系ゲーム。`,
       },
       {
         slug: 'wordscapes',
         title: '3. Wordscapes — きれいなやつ',
-        content: `Wordscapesは本当に美しい。背景は素晴らしいし、パズルを解くたびに新しい風景にたどり着く進行システムは、2週間くらいはコンプリート欲を満たしてくれる。
+        content: `Wordscapesは本当に美しい。背景は素晴らしいし、パズルを解くたびに新しい風景にたどり着く進行システムは、コンプリート欲を満たしてくれる。
 
-そのあと、全部のパズルが基本的に同じだと気づく。競争もない、時間のプレッシャーもない、他の人間も関係ない。リラックスしたい人向けのワードゲームで、それはそれでいいけど、心臓がバクバクする感覚が欲しいんだ。
+パズルの作りはどれも同じで、文字の輪から単語を見つけてクロスワードを埋めていく。自分のペースで進められ、パズルに時間制限はない。リラックスしたい人向けのワードゲームだ。僕は競走のほうが好きだけど。
 
-広告も。プレミアムを払わなければ、4パズルごとに30秒の広告を見せられる。
+無料で始められるが、多くの無料アプリと同じく、広告とアプリ内購入で成り立っている。
 
-評決：美しく、リラックスでき、スパイスラックをアイウエオ順に並べるのと同じくらいエキサイティング。`,
+結論：美しくて、リラックスできて、調味料の棚を五十音順に並べるのと同じくらいスリリング。`,
       },
       {
         slug: 'boggle-with-friends',
         title: '4. Boggle With Friends (Zynga) — 裏切り',
-        content: `これが一番つらい。最高のはずだから。文字通りBoggleだ。公式Boggle。グリッド、タイマー、単語探し — 全部ある。
+        content: `これは文字通りBoggleで、公式の名前がついている。グリッドとタイマーがあり、相手と3ラウンド戦って、どちらが多く単語を見つけるかを競う。
 
-そしてZyngaがZyngaらしいことをした。
+そこにパワーアップが加わる。
 
-パワーアップ。時間凍結。単語の表示。ボードのシャッフル。純粋なスキルゲームであるべきものの競争的公平性を根本的に壊す要素。お金を使うことを拒否したせいで何度も負けた。相手より多く単語を見つけたとわかっているのに。でも相手には「Word Clue」と「Freeze」があって、突然こっちの47単語が相手の31単語+ボーナスに負ける。
+Zynga自身のヘルプページには、[時計を止めるFreezeや、まだ見つけていない単語を示すInspirationが載っていて、パワーアップは相手より優位に立つためのものだと説明されている](https://zyngasupport.helpshift.com/hc/en/65-boggle-with-friends/faq/10250-what-are-power-ups)。僕が好きになれないのはここだ。普通のBoggleなら、優位に立つ方法は先に単語を見つけることだけだから。
 
-App Storeのレビューが全てを物語っている。何千もの1つ星レビュー：「課金で台無し。」
+それでも内容は豊富だ。デイリーとウィークリーのチャレンジ、コーチと対戦するソロ、ライブトーナメントがある。友達と遊ぶなら、パワーアップなしと決めておけばいい。
 
-史上最も純粋なワードゲームをスロットマシンに変えた。怒ってない。がっかりしてる。（怒ってもいる。）
-
-評決：本物のBoggleに最も近いが、課金勝利のゴミの山に埋もれている。悲劇。`,
+結論：公式版で、形式はいちばん近い。パワーアップをどうするかは先に決めておこう。`,
       },
       {
         slug: 'word-blitz',
         title: '5. Word Blitz — スプリンター',
-        content: `Word Blitzは多くのゲームが見逃していることを正しくやっている：リアルタイム対戦。自分と相手が同時に同じグリッドを見て、指が追いつく限りの速さで単語をスワイプする。待ち時間がなく、パワーアップもほぼないので、勝負はスピードで決まる。
+        content: `Word Blitzはシンプルだ。文字のグリッドとカウントダウンがあって、指が追いつく限り単語をスワイプする。友達に挑戦することも、ランダムな相手と対戦することもできる。[自分の国のプレイヤーと比べられる1日1回の挑戦と、リーグもある](https://apps.apple.com/us/app/word-blitz/id1489340645)。
 
-各ラウンドの90秒間は本当に楽しい。ただ、進行システムもデイリーチャレンジもスペシャルモードもない。高速Boggleをうまくやるだけのゲームなので、1ヶ月で燃え尽きた。
+ラウンドは短いので、少し空いた時間に遊びやすい。速いBoggle系の対戦という一つのことに絞ったゲームだ。アプリは無料で、ジェムのパックを販売している。
 
-評決：速くて楽しいけど、薄い。1ヶ月好きになって、その後存在を忘れる。`,
+結論：速くて楽しい。短い対戦だけで十分ならこれ。`,
       },
       {
         slug: 'lexiclash',
         title: '6. LexiClash — 何かを証明しようとしている新顔',
-        content: `正直に言う：最近一番プレイしているゲームだ。公平に評価しようと思う。
+        content: `先に言っておくと、これは僕が作っているゲームだ。公平に書くつもりだが、判断は自分でしてほしい。
 
-LexiClashは誰かがBoggleを見て「これをもっと膨らませたら？」と言った結果だ。全員が同じボードで同時にプレイし、順番を待つ必要がない。それだけでリストの90%と差別化される。
+LexiClashは誰かがBoggleを見て「これをもっと膨らませたら？」と言った結果だ。全員が同じボードで同時にプレイし、順番を待つ必要がない。
 
-でも本当にハマったのはバラエティだ。毎日変わるデイリーチャレンジ（グローバルリーダーボードつき）。特殊能力を持つAI相手のボスバトル。コンボとチェインリアクションのあるBlastモード。全員が特定のターゲットワードを探すWord Huntモード。
+モードの種類も多い。毎日変わるデイリーチャレンジ（グローバルリーダーボードつき）。特殊能力を持つAI相手のボスバトル。コンボとチェインリアクションのあるBlastモード。全員が特定のターゲットワードを探すWord Huntモード。
 
-英語、ヘブライ語、スウェーデン語、日本語、スペイン語、ロシア語の6言語に対応している。日本語でプレイできるBoggle系ゲームは実は少ない。日本には「もじぴったん」や「ことばのパズル」など独自の素晴らしいワードゲーム文化があるけど、リアルタイム対戦で文字を探すタイプのゲームは意外と選択肢が限られている。LexiClashはそのニッチを埋めてくれる。
+英語、ヘブライ語、スウェーデン語、日本語、スペイン語、ロシア語の6言語に対応している。日本には「ことばのパズル もじぴったん」のような素晴らしいワードゲームがある。LexiClashは、リアルタイム対戦で文字をつなぐタイプのゲームを日本語で遊べるようにしている。
 
-そして無料で、課金勝利パワーアップもない。広告が流れるのは、追加の手数などのボーナスを自分で選んだ時だけだ。
+そして無料で、課金で勝てるパワーアップもない。
 
-正直な部分：新しいので、コミュニティはまだ成長中。オフピーク時はマルチプレイヤーマッチに少し待つかもしれない。ソロモードがギャップを埋めてくれるし、それも良い出来だけど、火曜の午前3時に対戦相手を探すなら、今のところはWords With Friendsのほうがプレイヤー数で上だ。
+正直に言うと、まだ新しいゲームなので、人の少ない時間帯は対戦相手が見つかるまで少し待つかもしれない。その間はソロモードで遊べるし、そちらも良い出来だ。ただ、火曜の午前3時に対戦相手を探すなら、今のところはWords With Friendsのほうがプレイヤー数で上だ。
 
-もう一つ — UIは最初開いた時に情報量が多く感じるかもしれない。ボスバトルにデイリーチャレンジに練習モードにマルチプレイヤーロビーに…全部把握するのに1日かかって、そこからハマった。ただ、学習曲線はある。
+もう一つ。最初に開いたときは、画面の情報量が多いと感じるかもしれない。ボスバトル、デイリーチャレンジ、練習モード、マルチプレイヤーロビーなどが並んでいる。慣れるまでは少しかかるので、まず一つのモードから始めるのがおすすめだ。
 
-評決：物理的なBoggle以来最も楽しいワードゲーム体験。完璧じゃないけど、3ヶ月後もまだ毎日プレイしているのはリストでこれだけ。`,
+結論：ひいき目があるので手短に。同じ盤面でのライブ対戦といろいろなモードが欲しいなら試してほしい。1日1問の静かなパズルが欲しいなら、ほかを選ぼう。`,
       },
       {
         slug: 'comparison',
         title: '誰も頼んでいない正直な比較',
-        content: `時間を節約しよう。
+        content: `手短にいこう。
 
-ゲームプレイで選ぶなら、ロジックはWordle、スピードはWord Blitz、深さはLexiClash。最大のコミュニティはWords With Friends（財布を持ってきて）、リラックスするならWordscapes、資本主義に裏切られた気分を味わうならBoggle With Friends。
+ゲームプレイで選ぶなら、ロジックはWordle、スピードはWord Blitz、深さはLexiClash。家族とゆっくり遊ぶならWords With Friends、リラックスするならWordscapes、公式の名前がついているのはBoggle With Friends。
 
-自分にとって本当に大事なこと：ゲームは自分の時間と財布を尊重しているか？LexiClashは両方尊重して、毎日戻ってくる理由をくれる。`,
+僕がいちばん気にするのは、そのゲームが遊ぶ人の時間と財布を大切にしているかどうかだ。Wordleはどちらも大切にしていて、すぐ終わる。Words With Friendsは対局中に使える手助けを売っていて、Boggle With Friendsにも対戦中のパワーアップがある。LexiClashにはいくつかのモードがあり、それが長所になるか短所になるかは、どれだけ覚えたいかによる。`,
       },
       {
         slug: 'which-one-right-for-you',
         title: 'あなたに合うワードゲームは？',
-        content: `脳の仕組みはみんな違うから、シンプルにしよう。
+        content: `シンプルにまとめよう。
 
-1日1問のパズルに取り憑かれたいなら — Wordle。それに完璧で、それ以外には不向き。
+1日1問のパズルに夢中になりたいなら、Wordle。そのためなら完璧で、それ以外には向かない。
 
-最大のコミュニティでターン制ゲームがしたいなら — Words With Friends。ただし財布は必要。上のレベルで戦うにはパワーアップがいる。
+友達や家族とターン制のゲームがしたいなら、Words With Friends。
 
-友達とリアルタイムのカオスがしたいなら、スマホに叫ぶような体験がしたいなら — LexiClash。これがBoggleのエネルギー。
+友達とリアルタイムで大騒ぎしながら本気で競いたいなら、LexiClash。Boggleの勢いがある。
 
-ソロでゼンモードがしたいなら、ポッドキャスト聴きながらリラックスするものが欲しいなら — Wordscapes。
+一人で、ポッドキャストでも聴きながらのんびり遊びたいなら、Wordscapes。
 
-課金勝利のゴミなしでクラシックBoggleの感覚が欲しいなら — これもLexiClash、正直に言って。他の選択肢を探した。見つからなかった。`,
+課金で有利になる仕組みなしで昔ながらのBoggleの感覚が欲しいなら、これもLexiClash。繰り返すが、作っているのは僕だ。`,
       },
       {
         slug: 'getting-sentimental',
         title: 'センチメンタルになるパート',
-        content: `ワードゲームについて、どのアプリ説明文も捉えていないことがある：「4x4のグリッドで"国際連合"を見つけた！」という意味で、賢くなった気分にさせてくれる。自分の脳が誰も繋げなかった文字を繋げたあの瞬間こそ、12歳から追い求めているドーパミンだ。
+        content: `ワードゲームは、自分が賢くなった気分にさせてくれる。4x4のグリッドで長い単語をたどり、ほかの誰も気づいていない。その数秒だけは、部屋でいちばん頭がいい人になれる。
 
-最高のワードゲームはその感覚を守る。最悪のものは課金とギミックの下に埋もれさせる。
+良いワードゲームはその感覚を大切にする。悪いものは、課金と小細工の下に埋もれさせてしまう。
 
-完璧なワードゲームは一つもない。Wordleはそのフォーマットで、LexiClashは自分好みのフォーマットで一番近い。日課か競争への執着か、ソロの瞑想かマルチプレイヤーの狂乱か、欲しいもので選べばいい。
+誰にとっても完璧なワードゲームはない。毎日の日課か、本気の競争か。一人の静かな時間か、みんなでの大騒ぎか。欲しいもので選べばいい。
 
-でも何を選んでも、素晴らしい単語を見つけた時に本当に何かを感じるゲームを選んでほしい。それが全てのポイントだ。
+でも何を選んでも、すごい単語を見つけたときに心が動くゲームを選んでほしい。大事なのはそこだ。
 
-さて失礼、デイリーチャレンジを終わらせてボスを倒さないと。63日のストリークは勝手には続かないから。`,
+さあ、単語を探しに行こう。`,
       },
     ],
     backToBlog: 'ブログに戻る',

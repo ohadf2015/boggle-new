@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { contentByLocale } from './content';
 import { AuthorBioCard } from '@/components/blog/AuthorBioCard';
 import { BlogPostLayout } from '@/components/blog/BlogPostLayout';
+import { BlogProse } from '@/components/blog/BlogProse';
 
 export default function NetflixWordGameRisePageClient(): React.ReactElement {
   const { language } = useLanguage();
@@ -22,7 +23,7 @@ export default function NetflixWordGameRisePageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="pink"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2026-04-29"
       readTime={content.readTime}
@@ -54,7 +55,7 @@ export default function NetflixWordGameRisePageClient(): React.ReactElement {
           key={`hero-p-${pIndex}`}
           className="mb-4 leading-relaxed"
         >
-          {paragraph}
+          <BlogProse text={paragraph} />
         </p>
       ))}
 
@@ -71,7 +72,7 @@ export default function NetflixWordGameRisePageClient(): React.ReactElement {
               key={`section-${index}-p-${pIndex}`}
               className="mb-4 leading-relaxed"
             >
-              {paragraph}
+              <BlogProse text={paragraph} />
             </p>
           ))}
 

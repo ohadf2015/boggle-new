@@ -10,6 +10,7 @@ export type Section = {
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -30,18 +31,19 @@ const IMG_VOCAB = '/images/blog/vocabulary-building.jpg';
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'The Most Popular Online Word Games of 2026 — and Why They Exploded',
+    heading: 'Popular Online Word Games of 2026, and Why They Took Off',
     subtitle:
-      'It started with a puzzle one guy built for his girlfriend. These are the best word games online in 2026, the ones people actually play, and the surprisingly human reasons each one took off.',
+      'It started with a puzzle one developer built for his partner. These are some of the best-known word games online in 2026, and the surprisingly human reasons each one took off.',
     category: 'Trends',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
     authorBio:
-      "I build word games for a living, which means I also play everyone else's word games \"for research\" until 2am. Bias fully acknowledged.",
+      "I build LexiClash, a word game, so I have a stake in this subject. Bias fully acknowledged.",
     sections: [
       {
         content: `Five years ago, "word game" meant the crossword your grandparent does in pen. Now millions of people open one every day, and the games they open are deceptively simple.
 
-I build word games for a living, so I get asked the same question at every family dinner: what is everyone actually playing? And behind it, the more interesting question — why did *those* games blow up? I went down the rabbit hole. Here's the honest field guide to the most popular word games of 2026, with the origin story behind each one.`,
+I build word games for a living, so the question I care about is why *these* games took off. Here's a field guide to the word games people talk about in 2026, with the origin story behind each one. It isn't a ranking by player numbers, because most companies don't publish comparable ones.`,
         image: { src: '/images/blog/most-popular-word-games-2026.jpg', alt: 'Neo-brutalist illustration of word game letter tiles exploding upward like a rocket' },
       },
       {
@@ -50,21 +52,21 @@ I build word games for a living, so I get asked the same question at every famil
 
 Josh Wardle, a software engineer from Wales, built Wordle in 2021 as a gift for his partner, who loved word games. He named it after himself — Wardle, Wordle, you get it. No ads. No accounts. No leaderboard. Just one five-letter word a day.
 
-On November 1, 2021, it had 90 players. By the end of that month: 300,000. By January 2022: over 2 million daily players. That is not a typo — it's one of the fastest organic growth curves in the history of casual games, achieved with a marketing budget of exactly zero.
+[On November 1, 2021, it had 90 players. By January 2, 2022 it had more than 300,000, and a week after that more than 2 million](https://en.wikipedia.org/wiki/Wordle). It had no ad campaign behind it. People found it because their friends kept posting little colored squares.
 
-The New York Times bought it at the end of January 2022 for "a low seven figures." That price looks prescient now — Wordle became one of NYT Games' most reliable subscription drivers, and it's still pulling millions of daily players in 2026.
+The New York Times bought it at the end of January 2022 for a price in the "low seven figures." It is still the biggest title in the paper's games section: [Wordle was played 5.3 billion times in 2024](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
 The genius wasn't the puzzle. It was the constraint: one game a day. You physically cannot binge it. Scarcity turned a simple word guess into a daily ritual.`,
       },
       {
-        title: 'Connections — the sequel that nearly ate the original',
-        content: `Here's the plot twist nobody saw coming: the New York Times built a second word game that, by some measures, out-plays Wordle itself.
+        title: 'Connections — the second daily hit',
+        content: `The New York Times followed up with a second daily game that became a hit of its own.
 
 Connections launched in June 2023, created by NYT puzzle editor Wyna Liu. The format is deceptively mean: 16 words, sort them into 4 hidden groups of 4. The catch is that the puzzle deliberately plants overlap — words that look like they belong together but don't — so your first instinct is usually a trap.
 
-By 2024 it had settled in as the second-most-played game in the entire NYT Games lineup. For a lot of players it's now the *first* thing they open, before Wordle.
+It settled in as the second-most-played game at NYT Games, behind Wordle. In 2024 it was [played 3.3 billion times](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-Why did it hit? Because it's argument fuel. Wordle is solitary. Connections is the puzzle you scream about in the group chat — "how did you not see the purple category?" — and that social friction becomes rocket fuel for a daily habit.`,
+Why did it hit? Because it's argument fuel. Wordle is solitary. Connections is the puzzle you scream about in the group chat — "how did you not see the purple category?" — and arguing about it is half the fun.`,
         image: { src: '/images/blog/multiplayer-social.jpg', alt: 'Friends arguing playfully over a word puzzle on their phones' },
       },
       {
@@ -75,20 +77,20 @@ Why did it hit? Because it's argument fuel. Wordle is solitary. Connections is t
 
 **Squaredle** took a different approach — a Boggle-style 4×4 grid where you trace adjacent letters to find every word hidden in the board. No single answer, no limited guesses; just you versus the grid, hunting for the long words that score big.
 
-The lesson here is subtle but important: there is real, durable demand for *depth*. Not everyone wants a 30-second puzzle. A meaningful slice of players wants a grid they can really chew on.
+Not everyone wants a puzzle that's over in two minutes. Some players want a grid they can really chew on.
 
 A word wheel scratches the same itch with fewer letters. In LexiClash's [Daily Word Wheel](/en/daily-word-wheel) everyone gets the same wheel at midnight UTC, and every word has to use the letter in the middle.`,
         image: { src: '/images/blog/brain-training-words.jpg', alt: 'A dense letter grid puzzle illustration' },
       },
       {
         title: 'Words With Friends: the lane that never died',
-        content: `While the daily-puzzle world was exploding, the original word-game juggernaut just kept... going.
+        content: `While daily puzzles were getting all the attention, an older hit just kept... going.
 
-Words With Friends — now under Take-Two Interactive — had passed 200 million downloads by its eighth birthday in 2017, and in late 2025 it shipped a whole suite of new single-player modes.
+Words With Friends, now under Take-Two Interactive, [passed 200 million downloads around its eighth birthday in 2017](https://www.pocketgamer.biz/words-with-friends-200-million-downloads). In November 2024 it [added four single-player modes](https://www.take2games.com/ir/news/words-friends-launches-new-suite-game-modes), including a mini crossword and a word search.
 
 It plays a completely different game from Wordle, literally and strategically. It's asynchronous, it's tile-based, and the whole point is *who* you're playing — your mum, your college roommate, that one friend who takes four days per turn. Wordle is a ritual. Words With Friends is a relationship.
 
-That distinction matters, because it's the gap a lot of newer games are racing to fill: the daily puzzle gives you the habit, but the multiplayer game gives you the people.`,
+That distinction matters, because the two kinds of game do different jobs: the daily puzzle gives you the habit, but the multiplayer game gives you the people.`,
       },
       {
         title: 'New word games to play online in 2026, alone or with friends',
@@ -100,21 +102,21 @@ For playing in the browser at the same moment as your friends, there's LexiClash
       },
       {
         title: 'Why do word games explode? The same four forces, every time.',
-        content: `Step back and the same four engines show up under every one of these games.
+        content: `Step back and the same four things keep coming up. This is my reading of it, as someone who builds these games.
 
 **1. The daily habit loop.** One puzzle a day, a streak you'd hate to break. Scarcity beats abundance — you can't doom-scroll a thing that only exists once every 24 hours.
 
-**2. "Brain-good" guilt-free screen time.** A widely-cited study of 19,000+ adults over 50 found frequent word-puzzle players performed on some reasoning measures as if they were up to a decade younger. Whether or not you buy the strongest version of that claim, the *framing* is gold: word games are the rare app nobody nags you for opening.
+**2. Screen time that feels better.** Word games have a wholesome reputation, and there is some research behind it. In [a study of more than 19,000 people aged 50 to 93](https://doi.org/10.1002/gps.5033), those who did word puzzles more often scored better on online thinking tests. It was a single snapshot, so it can't tell you whether the puzzles caused the difference. Either way, it's an app few people feel bad about opening.
 
-**3. The share button.** Wordle's spoiler-free emoji grid turned every solve into free marketing. TikTok and Reels did the rest — "watch me solve this" became genuinely watchable content.
+**3. The share button.** Wordle's spoiler-free emoji grid turned every solve into free marketing. People film themselves solving puzzles too, and it turns out that can be fun to watch.
 
-**4. Going multilingual, finally.** For years, word games meant English. That's breaking fast — Hebrew daily-word games, Japanese kana puzzles, Spanish "juego de palabras" apps are all pulling real numbers. The next 100 million daily players won't be playing in English.`,
+**4. Going multilingual, finally.** The best-known word games started out in English. Now you can find daily word games in Hebrew, Japanese, Spanish and plenty of other languages, and they need their own word lists and rules, which is harder than translating the buttons.`,
         image: { src: '/images/blog/vocabulary-building.jpg', alt: 'Word games spreading across multiple languages illustration' },
       },
       {
-        content: `The real story of 2026 isn't any single game. It's that "word game" stopped being a hobby and became *infrastructure* — the default way streaming services, news apps, and brain-training products earn a daily open.
+        content: `What strikes me about 2026 is how ordinary this has become. A daily word puzzle is now something you expect to find next to the news, and even next to your TV shows.
 
-Five years ago that would have sounded ridiculous. Now there's a Netflix tile and a TikTok hashtag with billions of views, all built on the simple pleasure of finding a word that wasn't obvious a second ago.
+Netflix has one as well: [a new version of Scattergories, playable on its Tudum site and in the Netflix Puzzled app](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). It's all built on the simple pleasure of finding a word that wasn't obvious a second ago.
 
 Grandma was right all along. The pen was just optional.`,
       },
@@ -126,18 +128,19 @@ Grandma was right all along. The pen was just optional.`,
   },
   he: {
     title: 'משחקי המילים הכי פופולריים אונליין ב-2026 — ולמה הם התפוצצו',
+    heading: 'משחקי מילים פופולריים אונליין ב-2026, ולמה הם הצליחו',
     subtitle:
-      'הכול התחיל בחידה שבחור אחד בנה לחברה שלו. אלה משחקי המילים שכולם באמת משחקים ב-2026, והסיבות האנושיות המפתיעות שכל אחד מהם המריא.',
+      'הכול התחיל בחידה שמפתח אחד בנה לבת הזוג שלו. אלה כמה ממשחקי המילים המוכרים ביותר ב-2026, והסיבות האנושיות המפתיעות שכל אחד מהם המריא.',
     category: 'מגמות',
     readTime: '10 דקות קריאה',
     authorName: 'אוהד פישר',
     authorBio:
-      'אני בונה משחקי מילים למחייתי, מה שאומר שאני גם משחק את כל משחקי המילים של כולם "לצורכי מחקר" עד 2 לפנות בוקר. ההטיה מוצהרת.',
+      'אני בונה את LexiClash, משחק מילים, אז יש לי עניין אישי בנושא. ההטיה מוצהרת.',
     sections: [
       {
         content: `לפני חמש שנים "משחק מילים" היה בעצם התשבץ שסבתא פותרת בעט. היום מיליוני אנשים פותחים משחק כזה כל יום.
 
-אז מה אנשים באמת משחקים? והשאלה המעניינת יותר — למה כל אחד מהמשחקים האלה התפוצץ דווקא ככה? נכנסתי לעומק. הנה מדריך שטח כן למשחקי המילים הכי פופולריים אונליין ב-2026, עם סיפור המקור של כל אחד.`,
+אני בונה משחקי מילים למחייתי, אז השאלה שמעניינת אותי היא למה דווקא המשחקים האלה המריאו. הנה מדריך למשחקי המילים שמדברים עליהם ב-2026, עם סיפור המקור של כל אחד. זה לא דירוג לפי מספר שחקנים, כי רוב החברות לא מפרסמות נתונים שאפשר להשוות.`,
         image: { src: HERO, alt: 'איור נאו-ברוטליסטי של אריחי אותיות מתפוצצים כלפי מעלה כמו טיל' },
       },
       {
@@ -146,89 +149,89 @@ Grandma was right all along. The pen was just optional.`,
 
 ג'וש וורדל, מהנדס תוכנה מוויילס, בנה את Wordle ב-2021 כמתנה לבת זוגו שאהבה משחקי מילים. הוא קרא לו על שמו — Wardle, Wordle, הבנתם. בלי פרסומות. בלי חשבונות. בלי טבלת מובילים. רק מילה בת חמש אותיות ביום.
 
-ב-1 בנובמבר 2021 היו לו 90 שחקנים. בסוף אותו חודש: 300,000. עד ינואר 2022: יותר מ-2 מיליון שחקנים יומיים. זו לא טעות הקלדה — זו אחת מעקומות הצמיחה האורגנית המהירות בתולדות משחקי הקז'ואל, והיא קרתה עם תקציב שיווק של אפס בדיוק.
+[ב-1 בנובמבר 2021 היו לו 90 שחקנים. ב-2 בינואר 2022 כבר היו יותר מ-300,000, ושבוע אחר כך יותר מ-2 מיליון](https://en.wikipedia.org/wiki/Wordle). לא היה מאחוריו קמפיין פרסום. אנשים גילו אותו כי החברים שלהם המשיכו לפרסם ריבועים צבעוניים.
 
-הניו יורק טיימס קנה אותו בסוף ינואר 2022 ב"שבע ספרות נמוכות". במבט לאחור זה נראה מציאה — Wordle הפך לאחד ממנועי המנויים האמינים של NYT Games, והוא עדיין מושך מיליוני שחקנים יומיים ב-2026.
+הניו יורק טיימס קנה אותו בסוף ינואר 2022 בסכום "נמוך בן שבע ספרות". הוא עדיין המשחק הגדול ביותר במדור המשחקים של העיתון: [ב-2024 שיחקו בו 5.3 מיליארד פעמים](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-הגאונות לא הייתה החידה. היא הייתה האילוץ: משחק אחד ביום. אי אפשר פיזית לזלול אותו. המחסור הפך ניחוש מילה פשוט לטקס יומי.`,
+הגאונות לא הייתה החידה. היא הייתה המגבלה: משחק אחד ביום. פשוט אי אפשר לבלוע עוד אחד. המחסור הפך ניחוש מילה פשוט לטקס יומי.`,
       },
       {
-        title: 'Connections — ההמשך שכמעט בלע את המקור',
-        content: `הנה התפנית שאף אחד לא ראה: הניו יורק טיימס בנה משחק מילים שני שלפי כמה מדדים משוחק יותר מ-Wordle עצמו.
+        title: 'Connections — הלהיט היומי השני',
+        content: `הניו יורק טיימס המשיך עם משחק יומי שני, שהפך ללהיט בזכות עצמו.
 
-Connections יצא ביוני 2023, מאת עורכת החידות וינה ליו. הפורמט מרושע בערמומיות: 16 מילים, מיינו אותן ל-4 קבוצות נסתרות של 4. הקטע הוא שהחידה שותלת חפיפה בכוונה — מילים שנראות שייכות יחד אבל לא — אז האינסטינקט הראשון שלכם הוא בדרך כלל מלכודת.
+Connections יצא ביוני 2023, ויצרה אותו עורכת החידות וינה ליו. הפורמט מרושע בערמומיות: 16 מילים, מיינו אותן ל-4 קבוצות נסתרות של 4. הקטע הוא שהחידה שותלת חפיפה בכוונה — מילים שנראות שייכות יחד אבל לא — אז האינסטינקט הראשון שלכם הוא בדרך כלל מלכודת.
 
-עד 2024 הוא צבר מיליארדי משחקים והתמקם כמשחק השני הכי משוחק בכל מערך NYT Games. להרבה שחקנים זה עכשיו הדבר הראשון שהם פותחים, לפני Wordle.
+הוא התבסס במקום השני ב-NYT Games, אחרי Wordle. ב-2024 [שיחקו בו 3.3 מיליארד פעמים](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-למה זה תפס? כי זה דלק לוויכוחים. Wordle הוא בודד. Connections הוא החידה שצורחים עליה בקבוצת הוואטסאפ — "איך לא ראית את הקטגוריה הסגולה" — והחיכוך החברתי הזה הוא דלק טילים להרגל יומי.`,
+למה זה תפס? כי זה דלק לוויכוחים. ב-Wordle כל אחד לבד. Connections הוא החידה שצורחים עליה בקבוצת הוואטסאפ — "איך לא ראית את הקטגוריה הסגולה" — והוויכוח הוא חצי מהכיף.`,
         image: { src: IMG_MULTIPLAYER, alt: 'חברים מתווכחים בכיף על חידת מילים בטלפונים' },
       },
       {
         title: 'Strands ו-Spelling Bee — שאר אימפריית החידות',
         content: `הניו יורק טיימס לא עצר בשניים.
 
-**Spelling Bee** הוא הוותיק — חידה שבועית מודפסת מאז 2018, היום קבע יומי דיגיטלי. שבע אותיות, אות מרכזית אחת חובה, בנו כמה שיותר מילים. זה האנטי-Wordle: במקום תשובה אחת אתם רודפים אחרי עשרות, ותמיד יש "עוד מילה אחת" שמושכת אתכם בחזרה.
+**Spelling Bee** הוא הוותיק — חידה שבועית מודפסת מאז 2015, ומשחק דיגיטלי יומי מאז 2018. שבע אותיות, אות מרכזית אחת חובה, בנו כמה שיותר מילים. זה האנטי-Wordle: במקום תשובה אחת אתם רודפים אחרי עשרות, ותמיד יש "עוד מילה אחת" שמושכת אתכם בחזרה.
 
-**Strands** הגיע במרץ 2024 — חיפוש מילים נושאי על לוח 6×8, עם "ספנגרם" שמתפתל על כל הלוח וקושר את הנושא. זה הנינוח. בלי טיימר, בלי מצב כישלון, רק וייב ונושא לפצח.
+**Strands** הגיע במרץ 2024 — תפזורת סביב נושא על לוח 6×8, עם "ספנגרם" שמתפתל על כל הלוח וקושר את הנושא. זה הנינוח שבחבורה. אין טיימר ואי אפשר להפסיד, יש רק נושא לפצח.
 
-יחד, מדור החידות של NYT הפך לעסק מנויים אמיתי בפני עצמו. אנשים משלמים היום על *משחקים* מעיתון. המשפט הזה היה נשמע מטורף ב-2019.`,
+אנשים משלמים היום על *משחקים* מעיתון, ולא רק על התשבץ.`,
       },
       {
-        title: 'מרוץ החימוש של רשתות מרובות — Quordle, Octordle, Squaredle',
+        title: 'מרוץ החימוש של ריבוי הלוחות — Quordle, Octordle, Squaredle',
         content: `כל להיט מוליד גרסת "אבל קשה יותר", ו-Wordle הוליד ז'אנר שלם כזה.
 
-**Quordle** (פרדי מאייר, תחילת 2022): ארבעה Wordle בו-זמנית, תשעה ניחושים סך הכול. **Octordle** (קנת קרופורד, גם 2022): *שמונה* רשתות, שלושה-עשר ניחושים. אלה קיימים בשביל שחקנים שמצאו ש-Wordle אחד קל מדי ורצו שהקפה של הבוקר יגיע עם התקף חרדה קטן.
+**Quordle** (2022): ארבעה לוחות Wordle בו-זמנית, תשעה ניחושים סך הכול. **Octordle** (גם 2022): *שמונה* לוחות, שלושה-עשר ניחושים. הם נועדו לשחקנים ש-Wordle אחד קל להם מדי ורצו שהקפה של הבוקר יגיע עם התקף חרדה קטן.
 
-**Squaredle** (מייקל ג'יופרידה, 2022) הלך לכיוון אחר — רשת 4×4 בסגנון בוגל שבה עוקבים אחרי אותיות סמוכות כדי למצוא כל מילה שמוסתרת בלוח. בלי תשובה אחת, בלי ניחושים מוגבלים; רק אתם מול הרשת, צדים את המילים הארוכות שמזכות בנקודות.
+**Squaredle** הלך לכיוון אחר: לוח 4×4 בסגנון בוגל שבו מחברים אותיות סמוכות כדי למצוא כל מילה שמוסתרת בו. אין תשובה אחת ואין הגבלה על ניחושים; רק אתם מול הלוח, צדים את המילים הארוכות ששוות הרבה נקודות.
 
-הלקח כאן עדין אבל חשוב: יש ביקוש אמיתי ועמיד ל*עומק*. לא כולם רוצים חידה של 30 שניות. נתח משמעותי של שחקנים רוצה רשת שאפשר באמת ללעוס.`,
+לא כולם רוצים חידה שנגמרת בשתי דקות. יש שחקנים שרוצים לוח שאפשר באמת לשקוע בו.`,
         image: { src: IMG_BRAIN, alt: 'איור של חידת רשת אותיות צפופה' },
       },
       {
         title: 'משחקי מילים מרובי משתתפים — המסלול החברתי שלא מת',
-        content: `בזמן שעולם החידות היומיות התפוצץ, ענק משחקי המילים המקורי פשוט המשיך... להתקדם.
+        content: `בזמן שהחידות היומיות קיבלו את כל תשומת הלב, להיט ותיק יותר פשוט המשיך... להתקדם.
 
-Words With Friends — היום תחת Take-Two Interactive — עבר 200 מיליון הורדות עוד ב-2017, ובסוף 2025 שחרר חבילה שלמה של מצבי שחקן יחיד חדשים. אפילו עיבוד לתוכנית טלוויזיה בפיתוח.
+Words With Friends, היום תחת Take-Two Interactive, [עבר 200 מיליון הורדות סביב יום הולדתו השמיני ב-2017](https://www.pocketgamer.biz/words-with-friends-200-million-downloads). בנובמבר 2024 [נוספו לו ארבעה מצבים לשחקן יחיד](https://www.take2games.com/ir/news/words-friends-launches-new-suite-game-modes), בהם מיני-תשבץ ותפזורת.
 
-הוא משחק משחק שונה לגמרי מ-Wordle, מילולית ואסטרטגית. הוא אסינכרוני, מבוסס אריחים, וכל הפואנטה היא *מי* אתם משחקים נגדו — אמא שלכם, השותף מהמכללה, החבר ההוא שלוקח לו ארבעה ימים לכל תור.
+זה משחק שונה לגמרי מ-Wordle, גם בכללים וגם באסטרטגיה. הוא אסינכרוני, מבוסס אריחים, וכל הפואנטה היא *מי* אתם משחקים נגדו — אמא שלכם, השותף לדירה מהלימודים, החבר ההוא שלוקח לו ארבעה ימים לכל תור.
 
-ההבחנה הזו חשובה, כי זה הפער שהרבה משחקים חדשים מתחרים למלא: החידה היומית נותנת לכם את ההרגל, אבל משחק מרובה המשתתפים נותן לכם את האנשים.`,
+ההבחנה הזו חשובה, כי לשני סוגי המשחקים יש תפקיד שונה: החידה היומית נותנת לכם את ההרגל, ומשחק מרובה משתתפים נותן לכם את האנשים.`,
       },
       {
-        title: 'נטפליקס מצטרפת למסיבה — Scattergories Daily',
-        content: `הנה נקודת הנתונים הכי טרייה, ובכנות הסימן הכי ברור שמשחקי מילים "הגיעו".
+        title: 'נטפליקס מצטרפת למסיבה — Scattergories',
+        content: `גם נטפליקס הצטרפה לחידות היומיות.
 
-באפריל 2026, נטפליקס הוסיפה את **Scattergories Daily** למרכז המשחקים שלה — אתגר מילים יומי של 60 שניות, בנושאי התוכניות שלה עצמה. בלי פרסומות, בלי רכישות בתוך האפליקציה, כלול במנוי.
+באפריל 2026 היא הוסיפה [גרסה מחודשת של Scattergories, שאפשר לשחק באתר Tudum ובאפליקציית Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). יש בה נושאים מיוחדים ורמיזות לסדרות של נטפליקס.
 
-קראו את זה שוב: שירות סטרימינג שמוציא מיליארדים על טלוויזיה יוקרתית עכשיו גם בעסקי חידת המילים היומית. למה? כי עונת טלוויזיה נותנת למנויים סיבה לפתוח את האפליקציה לכמה שבועות. משחק מילים יומי נותן להם סיבה לפתוח אותה *כל יום* — בעלות של משכורת מהנדס אחד. זה כלי השימור הזול בכל תעשיית התוכן.
+למה ששירות סטרימינג יעשה את זה? הניחוש שלי: סדרה נותנת סיבה לפתוח את האפליקציה לכמה שבועות, וחידה יומית נותנת סיבה לחזור גם מחר.
 
-כשנטפליקס מעתיקה את הז'אנר שלכם, הז'אנר רשמית הגיע.`,
+למי שבונה משחקי מילים, זה סימן נחמד שהז'אנר כבר לא נחשב נישה.`,
       },
       {
         title: 'אז למה כולם התפוצצו? ארבעה כוחות.',
-        content: `כשמתרחקים, אותם ארבעה מנועים מופיעים מתחת לכל אחד מהמשחקים האלה.
+        content: `כשמתרחקים, אותם ארבעה דברים חוזרים שוב ושוב. זו הקריאה שלי, כמי שבונה משחקים כאלה.
 
-**1. לולאת ההרגל היומית.** חידה אחת ביום, רצף ששנוא לשבור. מחסור מנצח שפע — אי אפשר לגלול לדעת דבר שקיים רק פעם ב-24 שעות.
+**1. לולאת ההרגל היומית.** חידה אחת ביום, רצף שחבל לשבור. מחסור מנצח שפע: אי אפשר לשקוע בגלילה אינסופית של משהו שמופיע רק פעם ב-24 שעות.
 
-**2. זמן מסך "טוב למוח" בלי אשמה.** מחקר מצוטט נרחב על יותר מ-19,000 מבוגרים מעל גיל 50 מצא ששחקני חידות מילים תכופים ביצעו בכמה מדדי חשיבה כאילו היו צעירים בעד עשור. בין אם אתם קונים את הגרסה החזקה של הטענה ובין אם לא — ה*מיסגור* הוא זהב: משחקי מילים הם האפליקציה הנדירה שאף אחד לא נוזף בכם על שפתחתם.
+**2. זמן מסך שמרגיש טוב יותר.** למשחקי מילים יש שם טוב, ויש מאחוריו קצת מחקר. [במחקר על יותר מ-19,000 אנשים בני 50 עד 93](https://doi.org/10.1002/gps.5033), מי שפתרו חידות מילים לעיתים קרובות יותר קיבלו ציונים טובים יותר במבחני חשיבה מקוונים. זו הייתה מדידה חד-פעמית, אז אי אפשר לדעת ממנה אם החידות הן הסיבה להבדל. כך או כך, זו אפליקציה שמעטים מרגישים רע לפתוח.
 
-**3. כפתור השיתוף.** רשת האימוג'י הקטנה ונטולת הספוילרים של Wordle הפכה כל פתרון לשיווק חינם. טיק-טוק ו-Reels עשו את השאר — "תראו אותי פותר את זה" הפך לתוכן צפייה אמיתי.
+**3. כפתור השיתוף.** רשת האימוג'י הקטנה ונטולת הספוילרים של Wordle הפכה כל פתרון לשיווק חינם. אנשים גם מצלמים את עצמם פותרים, ומתברר שזה יכול להיות כיף לצפייה.
 
-**4. סוף-סוף רב-לשוני.** במשך שנים, משחקי מילים פירושם אנגלית. זה נשבר מהר — משחקי מילת-היום בעברית, חידות קאנה ביפנית, אפליקציות "juego de palabras" בספרדית כולם מושכים מספרים אמיתיים. 100 המיליון השחקנים היומיים הבאים לא ישחקו באנגלית, ומי שיבנה את משחק המילים היומי הכי טוב שאינו אנגלי מחזיק בקטגוריה פתוחה לרווחה.`,
+**4. סוף-סוף רב-לשוני.** משחקי המילים המוכרים ביותר התחילו באנגלית. היום אפשר למצוא משחקי מילים יומיים בעברית, ביפנית, בספרדית ובעוד הרבה שפות, וכל שפה צריכה רשימת מילים וכללים משלה. זה קשה יותר מלתרגם את הכפתורים.`,
         image: { src: IMG_VOCAB, alt: 'איור של משחקי מילים מתפשטים על פני שפות רבות' },
       },
       {
         title: 'איפה LexiClash משתלב בכל זה',
-        content: `בדיקת הטיה כנה ומהירה: אני מייצר את LexiClash, אז כמובן שאני חושב שיש פער ששווה למלא.
+        content: `גילוי נאות קצר: אני בונה את LexiClash, אז כמובן שאני חושב שיש כאן פער ששווה למלא.
 
-אבל הנה הפער האמיתי. משחקי החידה היומית ניצחו ב*הרגל*. משחקי מרובי המשתתפים הקלאסיים ניצחו ב*אנשים*. מעט מאוד משחקים עושים את שניהם — משחק מילים תחרותי בזמן אמת שהוא גם טקס יומי, ושעובד בשש שפות כולל עברית מימין לשמאל.
+משחקי החידה היומית טובים ב*הרגל*. משחקים מרובי משתתפים טובים ב*אנשים*. אני רוצה את שניהם יחד: משחק מילים תחרותי בזמן אמת שהוא גם טקס יומי, ושעובד בשש שפות כולל עברית מימין לשמאל.
 
-זה המסלול שאנחנו בונים בו: המהירות והקנטור של מרובה משתתפים, המשיכה לחזור מחר של אתגר יומי, בלי פאוור-אפים של pay-to-win, חינם בדפדפן. אם כל המאמר הזה גרם לכם להתחשק לשחק משהו — אתם לא צריכים לעזוב את הטאב הזה.`,
+זה המסלול שאנחנו בונים בו: המהירות והעקיצות של משחק עם אחרים, הסיבה לחזור מחר של אתגר יומי, בלי פאוור-אפים של pay-to-win, בחינם בדפדפן. אם המאמר הזה עשה לכם חשק לשחק, לא צריך אפילו לעזוב את הטאב.`,
       },
       {
-        content: `הסיפור האמיתי של 2026 הוא לא משחק בודד. הוא שמשחק מילים הפסיק להיות תחביב והפך ל*תשתית* — הדרך שבה שירותי סטרימינג, אפליקציות חדשות ומוצרי אימון מוחי מרוויחים פתיחה יומית.
+        content: `מה שבולט לי ב-2026 הוא כמה זה נהיה רגיל. חידת מילים יומית היא כבר משהו שמצפים למצוא ליד החדשות, ואפילו ליד הסדרות.
 
-לפני חמש שנים זה היה נשמע מגוחך. עכשיו יש אריח בנטפליקס והאשטאג בטיק-טוק עם מיליארדי צפיות, והכול בנוי על העונג העתיק והפשוט של למצוא מילה שלא הייתה ברורה לפני שנייה.
+והכול בנוי על העונג הפשוט של למצוא מילה שלא הייתה ברורה לפני שנייה.
 
 סבתא צדקה כל הזמן. העט פשוט היה אופציונלי.`,
       },
@@ -236,23 +239,24 @@ Words With Friends — היום תחת Take-Two Interactive — עבר 200 מי�
     backToBlog: 'חזרה לבלוג',
     tryDaily: 'נסו את האתגר היומי',
     practice: 'תרגלו לבד',
-    playMultiplayer: 'שחקו מרובה משתתפים',
+    playMultiplayer: 'שחקו עם אחרים',
   },
 
   sv: {
     title: 'De populäraste ordspelen online 2026 — och varför de exploderade',
+    heading: 'Populära ordspel online 2026, och varför de slog igenom',
     subtitle:
-      'Det började med ett pussel som en kille byggde åt sin flickvän. Här är ordspelen alla faktiskt spelar 2026, och de förvånansvärt mänskliga skälen till varför vart och ett tog fart.',
+      'Det började med ett pussel som en utvecklare byggde åt sin partner. Här är några av de mest kända ordspelen 2026, och de förvånansvärt mänskliga skälen till varför vart och ett tog fart.',
     category: 'Trender',
     readTime: '10 min läsning',
     authorName: 'Ohad Fisher',
     authorBio:
-      'Jag bygger ordspel för ett levebröd, vilket betyder att jag också spelar allas andras ordspel "i forskningssyfte" till klockan två på natten. Partiskhet noterad.',
+      'Jag bygger ordspelet LexiClash, så jag har ett eget intresse i ämnet. Partiskhet noterad.',
     sections: [
       {
         content: `För fem år sedan betydde "ordspel" i princip korsordet som din mormor löser med penna. I dag öppnar miljontals människor ett varje dag.
 
-Så vad spelar folk faktiskt? Och — den intressantare frågan — varför exploderade vart och ett av de här spelen just så? Jag grävde ner mig. Här är en ärlig fältguide till de populäraste ordspelen online 2026, med ursprungshistorien bakom varje.`,
+Jag bygger ordspel för mitt levebröd, så frågan som intresserar mig är varför just de här spelen tog fart. Här är en guide till ordspelen folk pratar om 2026, med ursprungshistorien bakom varje. Det är ingen rankning efter antal spelare, eftersom de flesta företag inte publicerar siffror som går att jämföra.`,
         image: { src: HERO, alt: 'Neo-brutalistisk illustration av bokstavsbrickor som exploderar uppåt som en raket' },
       },
       {
@@ -261,89 +265,89 @@ Så vad spelar folk faktiskt? Och — den intressantare frågan — varför expl
 
 Josh Wardle, en mjukvaruingenjör från Wales, byggde Wordle 2021 som en gåva till sin partner som älskade ordspel. Han döpte det efter sig själv — Wardle, Wordle, ni fattar. Inga annonser. Inga konton. Ingen topplista. Bara ett fembokstavsord om dagen.
 
-Den 1 november 2021 hade det 90 spelare. I slutet av den månaden: 300 000. I januari 2022: över 2 miljoner dagliga spelare. Det är inget skrivfel — det är en av de snabbaste organiska tillväxtkurvorna i casualspelens historia, och den skedde med en marknadsföringsbudget på exakt noll.
+[Den 1 november 2021 hade det 90 spelare. Den 2 januari 2022 var de över 300 000, och en vecka senare över 2 miljoner](https://en.wikipedia.org/wiki/Wordle). Det fanns ingen reklamkampanj bakom. Folk hittade spelet för att deras vänner fortsatte att lägga upp små färgade rutor.
 
-New York Times köpte det i slutet av januari 2022 för "låga sjusiffriga belopp". I efterhand ser priset ut som ett fynd — Wordle blev en av NYT Games mest pålitliga prenumerationsdrivare och drar fortfarande miljoner dagliga spelare 2026.
+New York Times köpte det i slutet av januari 2022 för ett "lågt sjusiffrigt belopp". Det är fortfarande störst bland tidningens spel: [Wordle spelades 5,3 miljarder gånger under 2024](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-Geniet var inte pusslet. Det var begränsningen: ett spel om dagen. Man kan fysiskt inte hetsspela det. Bristen förvandlade en enkel ordgissning till ett dagligt ritual.`,
+Det geniala var inte pusslet. Det var begränsningen: ett spel om dagen. Det går helt enkelt inte att sträckspela det. Knappheten gjorde en enkel ordgissning till en daglig ritual.`,
       },
       {
-        title: 'Connections — uppföljaren som nästan åt upp originalet',
-        content: `Här är vändningen ingen såg komma: New York Times byggde ett andra ordspel som, enligt vissa mått, spelas mer än Wordle självt.
+        title: 'Connections — den andra dagliga succén',
+        content: `New York Times följde upp med ett andra dagligt spel som blev en egen succé.
 
-Connections lanserades i juni 2023, skapat av NYT-pusselredaktören Wyna Liu. Formatet är listigt elakt: 16 ord, sortera dem i 4 dolda grupper om 4. Haken är att pusslet medvetet planterar överlapp — ord som ser ut att höra ihop men inte gör det — så din första instinkt är oftast en fälla.
+Connections lanserades i juni 2023, skapat av NYT-pusselredaktören Wyna Liu. Formatet är listigt elakt: 16 ord, sortera dem i 4 dolda grupper om 4. Haken är att pusslet medvetet lägger ut villospår — ord som ser ut att höra ihop men inte gör det — så din första instinkt är oftast en fälla.
 
-Vid 2024 hade det dragit ihop miljarder spelomgångar och etablerat sig som det näst mest spelade spelet i hela NYT Games-utbudet. För många spelare är det nu det *första* de öppnar, före Wordle.
+Det etablerade sig som det näst mest spelade spelet hos NYT Games, efter Wordle. Under 2024 [spelades det 3,3 miljarder gånger](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-Varför slog det? För att det är bränsle för diskussioner. Wordle är ensamt. Connections är pusslet man skriker om i gruppchatten — "hur såg du inte den lila kategorin" — och den sociala friktionen är raketbränsle för en daglig vana.`,
+Varför slog det? För att det är bränsle för diskussioner. Wordle löser man ensam. Connections är pusslet man skriker om i gruppchatten — "hur kunde du missa den lila kategorin?" — och att bråka om det är halva nöjet.`,
         image: { src: IMG_MULTIPLAYER, alt: 'Vänner som lekfullt bråkar om ett ordpussel på sina telefoner' },
       },
       {
         title: 'Strands & Spelling Bee — resten av pusselimperiet',
         content: `NYT stannade inte vid två.
 
-**Spelling Bee** är veteranen — ett veckopussel i tryck sedan 2018, nu en daglig digital institution. Sju bokstäver, en obligatorisk mittbokstav, bygg så många ord du kan. Det är anti-Wordle: istället för ett svar jagar du dussintals, och det finns alltid "ett ord till" som drar tillbaka dig.
+**Spelling Bee** är veteranen — ett veckopussel i tryck sedan 2015 och ett dagligt digitalt spel sedan 2018. Sju bokstäver, en obligatorisk mittbokstav, bilda så många ord du kan. Det är anti-Wordle: istället för ett svar jagar du dussintals, och det finns alltid "ett ord till" som drar dig tillbaka.
 
-**Strands** kom i mars 2024 — ett tematiskt ordsök på ett 6×8-rutnät, med ett "spangram" som slingrar sig över hela brädet och knyter ihop temat. Det är det mysiga. Ingen timer, inget förlorartillstånd, bara vibbar och ett tema att knäcka.
+**Strands** kom i mars 2024 — en ordsökning på tema i ett 6×8-rutnät, med ett "spangram" som slingrar sig över hela brädet och knyter ihop temat. Det är det mysiga. Ingen timer och inget sätt att förlora, bara ett tema att knäcka.
 
-Tillsammans har NYT:s pusselsektion blivit en riktig prenumerationsverksamhet i sig själv. Folk betalar nu för *spel* från en tidning. Den meningen hade låtit galen 2019.`,
+Folk betalar nu för *spel* från en tidning, och inte bara för korsordet.`,
       },
       {
         title: 'Kapprustningen med flera rutnät — Quordle, Octordle, Squaredle',
         content: `Varje succé föder en "fast svårare"-version, och Wordle födde en hel genre av dem.
 
-**Quordle** (Freddie Meyer, tidigt 2022): fyra Wordle samtidigt, nio gissningar totalt. **Octordle** (Kenneth Crawford, också 2022): *åtta* rutnät, tretton gissningar. De finns för spelarna som tyckte att ett Wordle var för lätt och ville att morgonkaffet skulle komma med en liten panikattack.
+**Quordle** (2022): fyra Wordle samtidigt, nio gissningar totalt. **Octordle** (också 2022): *åtta* rutnät, tretton gissningar. De finns för spelarna som tyckte att ett Wordle var för lätt och ville att morgonkaffet skulle komma med en liten panikattack.
 
-**Squaredle** (Michael Giuffrida, 2022) gick åt ett annat håll — ett rutnät i Boggle-stil på 4×4 där du spårar intilliggande bokstäver för att hitta varje ord gömt i brädet. Inget enskilt svar, inga begränsade gissningar; bara du mot rutnätet.
+**Squaredle** gick åt ett annat håll — ett rutnät i Boggle-stil på 4×4 där du drar genom intilliggande bokstäver för att hitta varje ord som är gömt på brädet. Inget enskilt svar, inga begränsade gissningar; bara du mot rutnätet.
 
-Lärdomen här är subtil men viktig: det finns en verklig, varaktig efterfrågan på *djup*. Alla vill inte ha ett 30-sekunderspussel. En betydande del av spelarna vill ha ett rutnät de verkligen kan tugga på.`,
+Alla vill inte ha ett pussel som är över på två minuter. Vissa spelare vill ha ett rutnät de verkligen kan tugga på.`,
         image: { src: IMG_BRAIN, alt: 'Illustration av ett tätt bokstavsrutnätspussel' },
       },
       {
         title: 'Ordspel med flera spelare — det sociala spåret som aldrig dog',
-        content: `Medan den dagliga pusselvärlden exploderade fortsatte ordspelens ursprungliga gigant bara... vidare.
+        content: `Medan de dagliga pusslen fick all uppmärksamhet fortsatte en äldre succé bara att... rulla på.
 
-Words With Friends — nu under Take-Two Interactive — passerade 200 miljoner nedladdningar redan 2017, och i slutet av 2025 släppte det en hel uppsättning nya enspelarlägen. Det finns till och med en TV-spelshowanpassning under utveckling.
+Words With Friends, nu under Take-Two Interactive, [passerade 200 miljoner nedladdningar kring sin åttaårsdag 2017](https://www.pocketgamer.biz/words-with-friends-200-million-downloads). I november 2024 [fick det fyra nya enspelarlägen](https://www.take2games.com/ir/news/words-friends-launches-new-suite-game-modes), bland annat ett minikorsord och en ordsökning.
 
-Det spelar ett helt annat spel än Wordle, bokstavligen och strategiskt. Det är asynkront, brickbaserat, och hela poängen är *vem* du spelar mot — din mamma, din rumskamrat från college, den där vännen som tar fyra dagar per drag.
+Det är ett helt annat spel än Wordle, i alla avseenden. Det är asynkront, brickbaserat, och hela poängen är *vem* du spelar mot — din mamma, din gamla studiekompis, den där vännen som tar fyra dagar per drag.
 
-Den distinktionen spelar roll, för det är gapet många nyare spel kapplöper om att fylla: det dagliga pusslet ger dig vanan, men flerspelarspelet ger dig människorna.`,
+Den skillnaden spelar roll, för de två sorternas spel gör olika saker: det dagliga pusslet ger dig vanan, och flerspelarspelet ger dig människorna.`,
       },
       {
-        title: 'Netflix ansluter till festen — Scattergories Daily',
-        content: `Här är den färskaste datapunkten, och ärligt talat den tydligaste signalen att ordspel helt har "lyckats".
+        title: 'Netflix hakar på — Scattergories',
+        content: `Även Netflix har gett sig in bland de dagliga pusslen.
 
-I april 2026 lade Netflix till **Scattergories Daily** i sitt spelnav — en daglig 60-sekunders ordutmaning, med teman från dess egna serier. Inga annonser, inga köp i appen, ingår i prenumerationen.
+I april 2026 lade de till [en ny version av Scattergories, som går att spela på sajten Tudum och i appen Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). Den har egna teman och blinkningar till Netflix egna serier.
 
-Läs det igen: en streamingtjänst som spenderar miljarder på prestigetelevision är nu också i den dagliga ordpusselbranschen. Varför? För att en TV-säsong ger prenumeranter en anledning att öppna appen i några veckor. Ett dagligt ordspel ger dem en anledning att öppna den *varje dag* — till priset av en ingenjörs lön. Det är det billigaste retentionsverktyget i hela innehållsindustrin.
+Varför skulle en streamingtjänst göra det? Min gissning: en serie ger dig en anledning att öppna appen i några veckor, och ett dagligt pussel ger dig en anledning att komma tillbaka i morgon.
 
-När Netflix kopierar din genre har genren officiellt anlänt.`,
+För oss som bygger ordspel är det ett roligt tecken på att genren inte längre räknas som nischad.`,
       },
       {
         title: 'Så varför exploderade ALLA? Fyra krafter.',
-        content: `Ta ett steg tillbaka så dyker samma fyra motorer upp under vart och ett av de här spelen.
+        content: `Ta ett steg tillbaka så dyker samma fyra saker upp gång på gång. Det här är min egen tolkning, som någon som bygger sådana spel.
 
 **1. Den dagliga vaneslingan.** Ett pussel om dagen, en svit man avskyr att bryta. Brist slår överflöd — man kan inte doom-scrolla en sak som bara finns en gång var 24:e timme.
 
-**2. "Bra för hjärnan", skuldfri skärmtid.** En ofta citerad studie av över 19 000 vuxna över 50 fann att frekventa ordpusselspelare presterade på vissa resoneringsmått som om de vore upp till ett decennium yngre. Oavsett om du köper den starkaste versionen av påståendet är *inramningen* guld: ordspel är den sällsynta appen ingen tjatar på dig för att öppna.
+**2. Skärmtid som känns bättre.** Ordspel har gott rykte, och det finns lite forskning bakom. I [en studie av över 19 000 personer mellan 50 och 93 år](https://doi.org/10.1002/gps.5033) fick de som löste ordpussel oftare bättre resultat på tanketest på nätet. Det var en enda mätning, så den kan inte visa om pusslen är orsaken till skillnaden. Hur som helst är det en app som få skäms för att öppna.
 
-**3. Delningsknappen.** Wordles lilla spoilerfria emoji-rutnät förvandlade varje lösning till gratis marknadsföring. TikTok och Reels gjorde resten — "se mig lösa det här" blev faktiskt sevärt innehåll.
+**3. Delningsknappen.** Wordles lilla spoilerfria emoji-rutnät förvandlade varje lösning till gratis marknadsföring. Folk filmar sig också när de löser pussel, och det visar sig kunna vara kul att titta på.
 
-**4. Äntligen flerspråkigt.** I åratal betydde ordspel engelska. Det bryts snabbt — hebreiska dagligordspel, japanska kana-pussel, spanska "juego de palabras"-appar drar alla riktiga siffror. De nästa 100 miljonerna dagliga spelarna kommer inte att spela på engelska, och den som bygger det bästa icke-engelska dagliga ordspelet äger en vidöppen kategori.`,
+**4. Äntligen flerspråkigt.** De mest kända ordspelen började på engelska. I dag finns dagliga ordspel på hebreiska, japanska, spanska och många andra språk, och varje språk behöver sin egen ordlista och sina egna regler. Det är svårare än att översätta knapparna.`,
         image: { src: IMG_VOCAB, alt: 'Illustration av ordspel som sprids över flera språk' },
       },
       {
         title: 'Var LexiClash passar in i allt detta',
-        content: `Snabb, ärlig partiskhetskontroll: jag gör LexiClash, så självklart tycker jag att det finns ett gap värt att fylla.
+        content: `En ärlig brasklapp: jag gör LexiClash, så självklart tycker jag att det finns en lucka värd att fylla.
 
-Men här är det faktiska gapet. De dagliga pusselspelen spikade *vanan*. De klassiska flerspelarspelen spikade *människorna*. Väldigt få spel gör båda — ett realtids-, tävlingsinriktat ordspel som också är ett dagligt ritual, och som fungerar på sex språk inklusive hebreiska från höger till vänster.
+De dagliga pusselspelen är bra på *vanan*. Flerspelarspelen är bra på *människorna*. Jag vill ha båda på en gång: ett tävlingsinriktat ordspel i realtid som också är en daglig ritual, och som fungerar på sex språk inklusive hebreiska från höger till vänster.
 
-Det är spåret vi bygger i: hastigheten och snacket från flerspelarläge, kom-tillbaka-imorgon-dragningen från en daglig utmaning, inga pay-to-win power-ups, gratis i webbläsaren. Om hela den här artikeln fick dig att vilja spela något — du behöver inte lämna den här fliken.`,
+Det är det vi bygger: tempot och snacket från flerspelarspelen och en daglig utmaning som får en att komma tillbaka i morgon, utan pay-to-win-power-ups och gratis i webbläsaren. Fick artikeln dig att vilja spela något behöver du inte ens lämna fliken.`,
       },
       {
-        content: `Den verkliga historien om 2026 är inget enskilt spel. Det är att "ordspel" slutade vara en hobby och blev *infrastruktur* — standardsättet som streamingtjänster, nyhetsappar och hjärnträningsprodukter tjänar en daglig öppning.
+        content: `Det som slår mig med 2026 är hur vanligt det här har blivit. Ett dagligt ordpussel är något man räknar med att hitta bredvid nyheterna, och till och med bredvid serierna.
 
-För fem år sedan hade det låtit löjligt. Nu finns en Netflix-ruta och en TikTok-hashtag med miljarder visningar, allt byggt på det enkla, uråldriga nöjet att hitta ett ord som inte var självklart för en sekund sedan.
+Allt bygger på det enkla nöjet att hitta ett ord som inte var självklart för en sekund sedan.
 
 Mormor hade rätt hela tiden. Pennan var bara valfri.`,
       },
@@ -351,116 +355,117 @@ Mormor hade rätt hela tiden. Pennan var bara valfri.`,
     backToBlog: 'Tillbaka till bloggen',
     tryDaily: 'Prova den dagliga utmaningen',
     practice: 'Öva solo',
-    playMultiplayer: 'Spela flerspelare',
+    playMultiplayer: 'Spela multiplayer',
   },
 
   ja: {
     title: '2026年に最も人気のオンラインワードゲーム — そして、なぜ爆発したのか',
+    heading: '2026年に人気のオンラインワードゲームと、広まった理由',
     subtitle:
-      '始まりは、ある男性が恋人のために作ったパズルでした。2026年にみんなが実際に遊んでいるワードゲームと、それぞれが急成長した驚くほど人間的な理由。',
+      '始まりは、ある開発者がパートナーのために作ったパズルでした。2026年によく知られているワードゲームと、それぞれが急成長した驚くほど人間的な理由。',
     category: 'トレンド',
     readTime: '10分で読めます',
-    authorName: 'オハッド・フィッシャー',
+    authorName: 'オハド・フィッシャー',
     authorBio:
-      '仕事でワードゲームを作っています。つまり「研究のため」に他人のワードゲームを午前2時まで遊んでいるということです。バイアスは認めます。',
+      'ワードゲーム「LexiClash」を開発しています。つまりこの話題の当事者です。バイアスは認めます。',
     sections: [
       {
         content: `5年前、「ワードゲーム」といえば、おじいちゃんがペンで解くクロスワードのことでした。今では何百万もの人が毎日何かしらのワードゲームを開いています。
 
-では、人々は実際に何を遊んでいるのか? そしてもっと面白い問い — なぜこれらのゲームはそれぞれこういう形で爆発したのか? 深掘りしました。これが、2026年の最も人気のオンラインワードゲームへの正直なフィールドガイド。それぞれの誕生秘話付きです。`,
+仕事でワードゲームを作っているので、気になるのは「なぜこれらのゲームが広まったのか」です。2026年に話題のワードゲームを、それぞれの誕生秘話とともに紹介します。プレイヤー数のランキングではありません。比較できる数字を公開している会社は少ないからです。`,
         image: { src: HERO, alt: 'ロケットのように上に爆発する文字タイルのネオブルータリズム風イラスト' },
       },
       {
-        title: 'Wordle — 90人から200万人になったパズル',
+        title: 'Wordle：90人から200万人になったパズル',
         content: `この話はここから始めずには語れません。
 
-ウェールズ出身のソフトウェアエンジニア、ジョシュ・ワードルは2021年、ワードゲーム好きのパートナーへの贈り物としてWordleを作りました。自分の名前にちなんで名付けた — Wardle、Wordle、わかりますよね。広告なし。アカウントなし。ランキングなし。1日1つの5文字の単語だけ。
+ウェールズ出身のソフトウェアエンジニア、ジョシュ・ワードルは2021年、ワードゲーム好きのパートナーへの贈り物としてWordleを作りました。名前は自分の名字のもじりです。Wardleだから、Wordle。広告もアカウントもランキングもなく、あるのは1日1つの5文字の単語だけでした。
 
-2021年11月1日、プレイヤーは90人でした。その月末には30万人。2022年1月には日間200万人超。誤植ではありません — カジュアルゲーム史上最速級のオーガニック成長曲線で、マーケティング予算はぴったりゼロでした。
+[2021年11月1日のプレイヤーは90人。2022年1月2日には30万人を超え、その1週間後には200万人を超えました](https://en.wikipedia.org/wiki/Wordle)。広告キャンペーンがあったわけではありません。友達が色付きの四角を次々に投稿するのを見て、広まっていきました。
 
-ニューヨーク・タイムズは2022年1月末に「7桁の低い額」で買収しました。今思えば破格の安さ — WordleはNYT Gamesで最も信頼できる購読ドライバーの一つになり、2026年も日間数百万人を集めています。
+ニューヨーク・タイムズは2022年1月末に「7桁ドル台の前半」（数百万ドル）で買収しました。今も同紙のゲームの中で最大の存在で、[2024年には53億回プレイされています](https://en.wikipedia.org/wiki/The_New_York_Times_Games)。
 
-天才的だったのはパズルではありません。制約です。1日1ゲーム。物理的に一気見できない。希少性が、単純な単語当てを毎日の儀式に変えました。`,
+見事だったのはパズルそのものよりも、1日1ゲームという制約です。まとめて遊びたくても遊べません。この物足りなさが、単純な単語当てを毎日の習慣に変えました。`,
       },
       {
-        title: 'Connections — オリジナルをほぼ食い尽くした続編',
-        content: `誰も予想しなかった展開がこれ。ニューヨーク・タイムズは、一部の指標ではWordle自体より遊ばれている2つ目のワードゲームを作りました。
+        title: 'Connections：2つ目のデイリーヒット',
+        content: `ニューヨーク・タイムズは2つ目のデイリーゲームも出し、これもヒットしました。
 
-Connectionsは2023年6月に登場、NYTのパズル編集者ウィナ・リウが制作。形式は巧妙に意地悪です。16個の単語を、隠れた4つずつ4グループに分ける。仕掛けは、パズルが意図的に重なりを仕込んでいること — 一緒に属しそうで属さない単語 — なので、最初の直感はたいてい罠です。
+Connectionsは2023年6月に登場しました。作ったのはNYTのパズル編集者、ウィナ・リウです。16個の単語を、隠れた4つのグループに4個ずつ分けるという、見かけより意地の悪い形式です。仲間に見えて実は仲間ではない単語がわざと混ぜてあるので、最初の直感はたいてい罠です。
 
-2024年までに数十億回プレイされ、NYT Games全ラインナップで2番目に遊ばれるゲームとして定着しました。多くのプレイヤーにとって、今やWordleより先に開く*最初*のものです。
+NYT Gamesの中では、Wordleに次いで2番目に遊ばれるゲームとして定着しました。[2024年には33億回プレイされています](https://en.wikipedia.org/wiki/The_New_York_Times_Games)。
 
-なぜヒットしたか? 議論の燃料だからです。Wordleは孤独。Connectionsはグループチャットで叫ぶパズル —「なんで紫のカテゴリーに気づかないの」— その社会的摩擦が毎日の習慣のロケット燃料になります。`,
+なぜヒットしたのでしょうか。議論の種になるからです。Wordleは一人で向き合うパズル。Connectionsは、グループチャットで「なんで紫のカテゴリーに気づかないの」と叫びたくなるパズルです。言い合うのも楽しみの半分です。`,
         image: { src: IMG_MULTIPLAYER, alt: 'スマホのワードパズルで楽しく言い合う友人たち' },
       },
       {
-        title: 'StrandsとSpelling Bee — パズル帝国の残り',
-        content: `NYTは2つで止まりませんでした。
+        title: 'StrandsとSpelling Bee：NYTのほかのパズル',
+        content: `NYTのパズルは、この2つだけではありません。
 
-**Spelling Bee** は長老格 — 2018年からの週刊紙パズル、今は毎日のデジタル定番。7文字、必須の中央文字1つ、できるだけ多くの単語を作る。アンチWordleです。1つの答えではなく、何十もを追い求め、いつも「あと1単語」が引き戻してきます。
+**Spelling Bee** は古株です。紙面では2015年から週刊で載り、デジタル版は2018年から毎日更新されています。7つの文字から、中央の文字を必ず使って、できるだけ多くの単語を作ります。Wordleとは正反対で、答えは1つではなく何十もあり、「あと1語だけ」がいつまでも続きます。
 
-**Strands** は2024年3月に登場 — 6×8グリッドのテーマ別ワードサーチ、盤面全体を蛇行してテーマをつなぐ「スパングラム」付き。これは癒し系。タイマーなし、失敗状態なし、ただ雰囲気と解くべきテーマだけ。
+**Strands** は2024年3月に登場しました。6×8のグリッドで、テーマに沿った単語を探すワードサーチです。盤面の端から端まで続いてテーマを表す「スパングラム」も隠れています。タイマーも失敗もないので、のんびり楽しめます。
 
-合わせると、NYTのパズルセクションはそれ自体が本物の購読ビジネスになりました。人々は今、新聞社の*ゲーム*にお金を払う。この一文は2019年なら正気じゃないと思われたでしょう。`,
+今では、クロスワードだけでなく新聞社の*ゲーム*にお金を払う人がいます。`,
       },
       {
-        title: '複数グリッドの軍拡競争 — Quordle、Octordle、Squaredle',
-        content: `あらゆるヒットは「でももっと難しい」版を生み、Wordleはそのジャンルまるごとを生みました。
+        title: 'もっと難しいWordleを：Quordle、Octordle、Squaredle',
+        content: `Wordleのヒットからは、「もっと難しい」版というジャンルがまるごと生まれました。
 
-**Quordle**（フレディ・マイヤー、2022年初頭）：Wordleを同時に4つ、推測は合計9回。**Octordle**（ケネス・クロフォード、同じく2022年）：*8つ*のグリッド、13回の推測。Wordle1つでは簡単すぎると感じ、朝のコーヒーに小さなパニック発作を添えたいプレイヤーのために存在します。
+**Quordle**（2022年）は、Wordleを同時に4つ、合計9回の予想で解きます。**Octordle**（同じく2022年）は*8つ*のグリッドを13回で解きます。Wordle1つでは簡単すぎて、朝のコーヒーに軽いパニックを添えたい人のためのゲームです。
 
-**Squaredle**（マイケル・ジュフリーダ、2022年）は別方向へ — 隣接する文字をたどって盤面に隠れた全単語を見つけるBoggle風の4×4グリッド。単一の答えなし、推測回数制限なし。あなた対グリッドだけ。
+**Squaredle** は別の方向へ進みました。Boggle風の4×4グリッドで、隣り合う文字をたどって、盤面に隠れた単語をすべて見つけます。答えは1つではなく、予想の回数制限もありません。自分とグリッドだけの勝負です。
 
-ここでの教訓は微妙だが重要です。*深さ*への本物で持続的な需要があるということ。誰もが30秒のパズルを求めているわけではない。かなりの割合のプレイヤーは、じっくり噛みしめられるグリッドを求めています。`,
+誰もが2分で終わるパズルを求めているわけではありません。じっくり取り組めるグリッドが欲しい人もいます。`,
         image: { src: IMG_BRAIN, alt: '密な文字グリッドパズルのイラスト' },
       },
       {
-        title: 'マルチプレイヤーのワードゲーム — 決して死ななかったソーシャルの道',
-        content: `毎日のパズルの世界が爆発する一方で、元祖ワードゲームの巨人はただ…進み続けました。
+        title: 'Words With Friends：今も続く対戦型',
+        content: `毎日のパズルが注目を集める一方で、先輩格のヒット作も変わらず続いていました。
 
-Words With Friends — 今はTake-Two Interactive傘下 — は2017年に累計2億ダウンロードを超え、2025年後半には新しいシングルプレイヤーモード一式をリリースしました。テレビゲーム番組化まで開発中です。
+Words With Friendsは今はTake-Two Interactive傘下で、[2017年、8周年のころに累計2億ダウンロードを超えました](https://www.pocketgamer.biz/words-with-friends-200-million-downloads)。2024年11月には、ミニクロスワードやワードサーチなど[4つの一人用モードが加わりました](https://www.take2games.com/ir/news/words-friends-launches-new-suite-game-modes)。
 
-Wordleとは文字通りにも戦略的にも全く違うゲームです。非同期、タイルベース、そして肝心なのは*誰と*遊ぶか — あなたの母親、大学のルームメイト、1手に4日かけるあの友人。
+遊び方も戦略も、Wordleとはまったく違います。タイルを使い、それぞれが好きなときに一手を打ちます。肝心なのは*誰と*遊ぶか。お母さんかもしれないし、大学時代のルームメイトや、1手に4日かけるあの友人かもしれません。
 
-この区別は重要です。多くの新しいゲームが埋めようと競っているギャップだからです。毎日のパズルは習慣を与える、しかしマルチプレイヤーのゲームは人々を与えるのです。`,
+この違いは大切です。毎日のパズルは習慣をくれて、マルチプレイヤーのゲームは一緒に遊ぶ人をくれるからです。`,
       },
       {
-        title: 'Netflixがパーティーに参加 — Scattergories Daily',
-        content: `これが最も新しいデータポイント、そして正直、ワードゲームが完全に「成功した」最も明確なシグナルです。
+        title: 'Netflixも参入：Scattergories',
+        content: `Netflixも毎日のパズルに加わりました。
 
-2026年4月、Netflixはゲームハブに**Scattergories Daily**を追加しました — 自社番組をテーマにした、毎日60秒のワードチャレンジ。広告なし、アプリ内課金なし、購読に含まれます。
+2026年4月、Netflixは[新しくなったScattergoriesを、TudumのサイトとNetflix Puzzledアプリで遊べるようにしました](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/)。独自のテーマや、Netflix作品にちなんだネタが入っています。
 
-もう一度読んでください。プレステージTVに数十億ドルを使うストリーミングサービスが、今や毎日のワードパズル事業にも参入している。なぜ? テレビの1シーズンは購読者に数週間アプリを開く理由を与える。毎日のワードゲームは*毎日*開く理由を与える — エンジニア一人の給料のコストで。コンテンツ業界全体で最も安いリテンションツールです。
+動画配信サービスがなぜパズルを出すのか。私の推測はこうです。ドラマはアプリを開く理由を数週間くれますが、毎日のパズルは明日また開く理由をくれます。
 
-Netflixがあなたのジャンルをコピーするとき、そのジャンルは公式に到来したのです。`,
+ワードゲームを作る側としては、このジャンルがもうニッチではないと感じられる、うれしい出来事です。`,
       },
       {
-        title: 'では、なぜ全部が爆発したのか? 4つの力。',
-        content: `一歩下がると、これらのゲームすべての下に同じ4つのエンジンが現れます。
+        title: 'では、なぜこれほど広まったのか。4つの理由',
+        content: `一歩下がって見ると、同じ4つのことが何度も出てきます。これは、こうしたゲームを作っている私なりの見方です。
 
-**1. 毎日の習慣ループ。** 1日1パズル、途切れさせたくない連続記録。希少性は豊富さに勝つ — 24時間に一度しか存在しないものをドゥームスクロールはできません。
+**1. 毎日の習慣ループ。** 1日1パズル、途切れさせたくない連続記録。たくさんあるより、少ないほうが強いこともあります。24時間に1つしか出ないものを、だらだら見続けることはできません。
 
-**2. 罪悪感のない「脳に良い」スクリーンタイム。** 50歳以上の1万9000人超を対象とした広く引用される研究では、頻繁にワードパズルをするプレイヤーが、一部の推論指標で最大10歳若いかのように成績を出しました。その主張の最も強い版を信じるかどうかは別として、*フレーミング*は金です。ワードゲームは、開いても誰にも小言を言われない稀なアプリなのです。
+**2. 気分のいいスクリーンタイム。** ワードゲームには健全なイメージがあり、関連する研究もあります。[50〜93歳の1万9000人以上を対象にした研究](https://doi.org/10.1002/gps.5033)では、ワードパズルをよくする人ほど、オンラインの思考テストの成績が良い傾向がありました。ただし一度きりの調査なので、パズルが差の原因かどうかは分かりません。それでも、開いて後ろめたくなる人の少ないアプリです。
 
-**3. シェアボタン。** Wordleの小さなネタバレなし絵文字グリッドは、あらゆる正解を無料マーケティングに変えました。TikTokとReelsが残りをやった —「解くのを見て」が実際に見応えのあるコンテンツになりました。
+**3. シェアボタン。** ネタバレのないWordleの絵文字グリッドのおかげで、誰かが解くたびに無料の宣伝になりました。解いている様子を撮影して投稿する人もいて、見ているだけでも意外と楽しめます。
 
-**4. ついに多言語化。** 長年、ワードゲームは英語を意味しました。それが急速に崩れています — ヘブライ語の今日の単語ゲーム、日本語のかなパズル、スペイン語の「juego de palabras」アプリがどれも本物の数字を出しています。次の1億人の毎日のプレイヤーは英語で遊びません。最高の非英語の毎日のワードゲームを作る者が、ガラ空きのカテゴリーを手にします。`,
+**4. ついに多言語化。** よく知られたワードゲームの多くは英語から始まりました。今ではヘブライ語、日本語、スペイン語など、いろいろな言語で毎日のワードゲームが見つかります。言語ごとに単語リストとルールが必要なので、ボタンを翻訳するよりずっと大変です。`,
         image: { src: IMG_VOCAB, alt: '複数の言語にまたがって広がるワードゲームのイラスト' },
       },
       {
-        title: 'この中でLexiClashはどこに収まるか',
-        content: `正直で素早いバイアスチェック。私はLexiClashを作っているので、当然、埋める価値のあるギャップがあると思っています。
+        title: 'LexiClashの立ち位置',
+        content: `先に断っておくと、私はLexiClashを作っている本人なので、ひいき目があります。そのうえで、まだ足りないものがあると思っています。
 
-でも、実際のギャップはこれです。毎日のパズルゲームは*習慣*を決めた。古典的なマルチプレイヤーゲームは*人々*を決めた。両方をやるゲームはごくわずか — 毎日の儀式でもあるリアルタイムの競争ワードゲーム、しかも右から左に書くヘブライ語を含む6言語で動くもの。
+毎日のパズルは*習慣*が得意で、マルチプレイヤーのゲームは*人とのつながり*が得意です。私が欲しいのはその両方です。毎日の習慣にもなるリアルタイムの対戦ワードゲームで、右から左に書くヘブライ語を含む6言語で動くものです。
 
-それが私たちが作っている道です。マルチプレイヤーのスピードと挑発、毎日のチャレンジの「明日また来たい」という引力、pay-to-winのパワーアップなし、ブラウザで無料。この記事全体で何か遊びたくなったなら — このタブを離れる必要はありません。`,
+LexiClashで目指しているのはそれです。マルチプレイヤーのスピードと煽り合い、明日もまた来たくなる毎日のチャレンジ。課金で勝てるパワーアップはなく、ブラウザで無料で遊べます。この記事を読んで何か遊びたくなったら、そのままブラウザで始められます。`,
       },
       {
-        content: `2026年の本当の物語は、特定の一つのゲームではありません。「ワードゲーム」が趣味であることをやめ、*インフラ*になったということです — ストリーミングサービス、ニュースアプリ、脳トレ製品が毎日の起動を稼ぐ、デフォルトの方法に。
+        content: `2026年について感じるのは、これがすっかり当たり前になったことです。毎日のワードパズルは、ニュースの隣にも、ドラマの隣にもあるものになりました。
 
-5年前なら馬鹿げて聞こえたでしょう。今やNetflixのタイルと、数十億回再生のTikTokハッシュタグがあり、すべては「1秒前には自明でなかった単語を見つける」という、単純で古代からの喜びの上に築かれています。
+そのすべてが、1秒前には気づかなかった単語を見つけるという、単純な喜びの上に成り立っています。
 
-おばあちゃんはずっと正しかった。ペンは、ただオプションだっただけです。`,
+おじいちゃんは最初から正しかったのです。ペンは、なくてもよかっただけで。`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -471,115 +476,116 @@ Netflixがあなたのジャンルをコピーするとき、そのジャンル�
 
   es: {
     title: 'Los juegos de palabras online más populares de 2026 — y por qué explotaron',
+    heading: 'Juegos de palabras online populares en 2026, y por qué triunfaron',
     subtitle:
-      'Todo empezó con un puzzle que un chico creó para su novia. Estos son los juegos de palabras que todos juegan de verdad en 2026, y las razones sorprendentemente humanas por las que cada uno despegó.',
+      'Todo empezó con un puzzle que un desarrollador creó para su pareja. Estos son algunos de los juegos de palabras más conocidos de 2026, y las razones sorprendentemente humanas por las que cada uno despegó.',
     category: 'Tendencias',
     readTime: '10 min de lectura',
     authorName: 'Ohad Fisher',
     authorBio:
-      'Hago juegos de palabras para ganarme la vida, lo que significa que también juego los juegos de palabras de todos los demás "por investigación" hasta las 2 de la madrugada. Sesgo reconocido.',
+      'Desarrollo LexiClash, un juego de palabras, así que tengo un interés propio en el tema. Sesgo reconocido.',
     sections: [
       {
         content: `Hace cinco años, "juego de palabras" significaba básicamente el crucigrama que tu abuela hace con bolígrafo. Hoy millones de personas abren uno cada día.
 
-Entonces, ¿a qué juega la gente realmente? Y — la pregunta más interesante — ¿por qué explotó cada uno de estos juegos de la forma en que lo hizo? Me metí de lleno. Esta es la guía de campo honesta de los juegos de palabras online más populares de 2026, con la historia de origen detrás de cada uno.`,
+Me gano la vida haciendo juegos de palabras, así que la pregunta que me interesa es por qué despegaron justo estos. Esta es una guía de los juegos de palabras de los que se habla en 2026, con la historia de origen de cada uno. No es una clasificación por número de jugadores, porque la mayoría de las empresas no publica cifras comparables.`,
         image: { src: HERO, alt: 'Ilustración neobrutalista de fichas de letras explotando hacia arriba como un cohete' },
       },
       {
         title: 'Wordle — el puzzle que pasó de 90 jugadores a 2 millones',
         content: `No se puede contar esta historia sin empezar aquí.
 
-Josh Wardle, un ingeniero de software de Gales, creó Wordle en 2021 como regalo para su pareja, a quien le encantaban los juegos de palabras. Lo nombró por sí mismo — Wardle, Wordle, ya lo pillas. Sin anuncios. Sin cuentas. Sin tabla de clasificación. Solo una palabra de cinco letras al día.
+Josh Wardle, un ingeniero de software de Gales, creó Wordle en 2021 como regalo para su pareja, a quien le encantaban los juegos de palabras. Le puso una variante de su propio apellido — Wardle, Wordle, ya ves por dónde va. Sin anuncios. Sin cuentas. Sin tabla de clasificación. Solo una palabra de cinco letras al día.
 
-El 1 de noviembre de 2021 tenía 90 jugadores. A finales de ese mes: 300.000. En enero de 2022: más de 2 millones de jugadores diarios. No es una errata — es una de las curvas de crecimiento orgánico más rápidas en la historia de los juegos casuales, y ocurrió con un presupuesto de marketing de exactamente cero.
+[El 1 de noviembre de 2021 tenía 90 jugadores. El 2 de enero de 2022 ya eran más de 300.000, y una semana después más de 2 millones](https://en.wikipedia.org/wiki/Wordle). No hubo ninguna campaña de publicidad detrás. La gente lo descubrió porque sus amigos no paraban de publicar cuadraditos de colores.
 
-The New York Times lo compró a finales de enero de 2022 por "siete cifras bajas". En retrospectiva ese precio parece una ganga — Wordle se convirtió en uno de los motores de suscripción más fiables de NYT Games, y sigue atrayendo millones de jugadores diarios en 2026.
+The New York Times lo compró a finales de enero de 2022 por "siete cifras bajas". Sigue siendo el mayor de los juegos del periódico: [en 2024 se jugó 5.300 millones de veces](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-El genio no era el puzzle. Era la restricción: un juego al día. No puedes maratonearlo físicamente. La escasez convirtió una simple adivinanza de palabra en un ritual diario.`,
+Lo genial no era el puzzle. Era la restricción: un juego al día. No hay manera de darse un atracón. La escasez convirtió una simple adivinanza de palabra en un ritual diario.`,
       },
       {
-        title: 'Connections — la secuela que casi se comió al original',
-        content: `Aquí está el giro que nadie vio venir: The New York Times creó un segundo juego de palabras que, según algunas métricas, se juega más que el propio Wordle.
+        title: 'Connections — el segundo éxito diario',
+        content: `The New York Times continuó con un segundo juego diario que se convirtió en un éxito por sí mismo.
 
-Connections se lanzó en junio de 2023, creado por la editora de puzzles del NYT, Wyna Liu. El formato es ingeniosamente cruel: 16 palabras, ordénalas en 4 grupos ocultos de 4. La trampa es que el puzzle planta solapamiento a propósito — palabras que parecen ir juntas pero no — así que tu primer instinto suele ser una trampa.
+Connections se lanzó en junio de 2023, creado por la editora de puzzles del NYT, Wyna Liu. El formato es ingeniosamente cruel: 16 palabras, ordénalas en 4 grupos ocultos de 4. La pega es que el puzzle mete pistas falsas a propósito — palabras que parecen ir juntas pero no van — así que tu primer instinto suele ser una trampa.
 
-Para 2024 había acumulado miles de millones de partidas y se asentó como el segundo juego más jugado de toda la línea de NYT Games. Para muchos jugadores ahora es lo *primero* que abren, antes que Wordle.
+Se asentó como el segundo juego más jugado de NYT Games, por detrás de Wordle. En 2024 [se jugó 3.300 millones de veces](https://en.wikipedia.org/wiki/The_New_York_Times_Games).
 
-¿Por qué pegó? Porque es combustible para discusiones. Wordle es solitario. Connections es el puzzle por el que gritas en el chat grupal — "¿cómo no viste la categoría morada?" — y esa fricción social es combustible de cohete para un hábito diario.`,
+¿Por qué pegó? Porque es combustible para discusiones. A Wordle se juega a solas. Connections es el puzzle por el que gritas en el chat grupal — "¿cómo no viste la categoría morada?" — y discutirlo es la mitad de la diversión.`,
         image: { src: IMG_MULTIPLAYER, alt: 'Amigos discutiendo en broma sobre un puzzle de palabras en sus móviles' },
       },
       {
         title: 'Strands y Spelling Bee — el resto del imperio de puzzles',
         content: `El NYT no se detuvo en dos.
 
-**Spelling Bee** es el veterano — un puzzle semanal impreso desde 2018, ahora un fijo digital diario. Siete letras, una letra central obligatoria, construye tantas palabras como puedas. Es el anti-Wordle: en vez de una respuesta, persigues docenas, y siempre hay "una palabra más" que te arrastra de vuelta.
+**Spelling Bee** es el veterano — un puzzle semanal impreso desde 2015 y un juego digital diario desde 2018. Siete letras, una letra central obligatoria, forma tantas palabras como puedas. Es el anti-Wordle: en vez de una respuesta, persigues docenas, y siempre hay "una palabra más" que te hace volver.
 
-**Strands** llegó en marzo de 2024 — una sopa de letras temática en una cuadrícula de 6×8, con un "spangram" que serpentea por todo el tablero y une el tema. Es el acogedor. Sin temporizador, sin estado de fallo, solo buen rollo y un tema que descifrar.
+**Strands** llegó en marzo de 2024 — una sopa de letras temática en una cuadrícula de 6×8, con un "spangram" que serpentea por todo el tablero y une el tema. Es el más tranquilo. Sin temporizador y sin forma de perder, solo un tema que descifrar.
 
-Juntas, la sección de puzzles del NYT se ha convertido en un negocio de suscripción genuino por derecho propio. La gente ahora paga por *juegos* de un periódico. Esa frase habría sonado disparatada en 2019.`,
+Hoy hay gente que paga por los *juegos* de un periódico, y no solo por el crucigrama.`,
       },
       {
         title: 'La carrera armamentística de múltiples cuadrículas — Quordle, Octordle, Squaredle',
         content: `Cada éxito engendra una versión "pero más difícil", y Wordle engendró todo un género de ellas.
 
-**Quordle** (Freddie Meyer, principios de 2022): cuatro Wordles a la vez, nueve intentos en total. **Octordle** (Kenneth Crawford, también 2022): *ocho* cuadrículas, trece intentos. Existen para los jugadores que encontraron un Wordle demasiado fácil y querían que su café de la mañana viniera con un pequeño ataque de pánico.
+**Quordle** (2022): cuatro Wordles a la vez, nueve intentos en total. **Octordle** (también de 2022): *ocho* cuadrículas, trece intentos. Existen para los jugadores a los que un solo Wordle les parecía demasiado fácil y querían que su café de la mañana viniera con un pequeño ataque de pánico.
 
-**Squaredle** (Michael Giuffrida, 2022) fue en otra dirección — una cuadrícula estilo Boggle de 4×4 donde trazas letras adyacentes para encontrar cada palabra escondida en el tablero. Sin una respuesta única, sin intentos limitados; solo tú contra la cuadrícula.
+**Squaredle** fue en otra dirección — una cuadrícula estilo Boggle de 4×4 donde trazas letras adyacentes para encontrar cada palabra escondida en el tablero. Sin una respuesta única, sin intentos limitados; solo tú contra la cuadrícula.
 
-La lección aquí es sutil pero importante: hay una demanda real y duradera de *profundidad*. No todos quieren un puzzle de 30 segundos. Una parte significativa de los jugadores quiere una cuadrícula que puedan masticar de verdad.`,
+No todo el mundo quiere un puzzle que se acaba en dos minutos. Hay jugadores que quieren una cuadrícula que puedan masticar de verdad.`,
         image: { src: IMG_BRAIN, alt: 'Ilustración de un denso puzzle de cuadrícula de letras' },
       },
       {
-        title: 'Juegos de palabras multijugador — el carril social que nunca murió',
-        content: `Mientras el mundo de los puzzles diarios explotaba, el gigante original de los juegos de palabras simplemente siguió... avanzando.
+        title: 'Juegos de palabras multijugador — la vía social que nunca murió',
+        content: `Mientras los puzzles diarios se llevaban toda la atención, un éxito más veterano simplemente siguió... a lo suyo.
 
-Words With Friends — ahora bajo Take-Two Interactive — superó los 200 millones de descargas ya en 2017, y a finales de 2025 lanzó toda una serie de nuevos modos para un jugador. Hay incluso una adaptación a concurso de televisión en desarrollo.
+Words With Friends, ahora bajo Take-Two Interactive, [superó los 200 millones de descargas alrededor de su octavo cumpleaños, en 2017](https://www.pocketgamer.biz/words-with-friends-200-million-downloads). En noviembre de 2024 [sumó cuatro modos para un jugador](https://www.take2games.com/ir/news/words-friends-launches-new-suite-game-modes), entre ellos un minicrucigrama y una sopa de letras.
 
-Juega un juego completamente distinto a Wordle, literal y estratégicamente. Es asíncrono, basado en fichas, y todo el sentido es *con quién* juegas — tu madre, tu compañero de piso de la universidad, ese amigo que tarda cuatro días por turno.
+Es un juego completamente distinto de Wordle, en todos los sentidos. Es asíncrono, basado en fichas, y lo que importa es *con quién* juegas — tu madre, tu compañero de piso de la universidad, ese amigo que tarda cuatro días por turno.
 
-Esa distinción importa, porque es el hueco que muchos juegos más nuevos compiten por llenar: el puzzle diario te da el hábito, pero el juego multijugador te da a las personas.`,
+Esa distinción importa, porque cada tipo de juego cumple una función: el puzzle diario te da el hábito y el juego multijugador te da a las personas.`,
       },
       {
-        title: 'Netflix se une a la fiesta — Scattergories Daily',
-        content: `Aquí está el dato más fresco, y honestamente la señal más clara de que los juegos de palabras han "triunfado" del todo.
+        title: 'Netflix se une a la fiesta — Scattergories',
+        content: `Netflix también se ha sumado a los puzzles diarios.
 
-En abril de 2026, Netflix añadió **Scattergories Daily** a su hub de juegos — un desafío de palabras diario de 60 segundos, con temática de sus propias series. Sin anuncios, sin compras dentro de la app, incluido con tu suscripción.
+En abril de 2026 añadió [una versión renovada de Scattergories, que se puede jugar en su web Tudum y en la app Netflix Puzzled](https://best-of-netflix.com/what-to-know-about-scattegories-on-netflix-puzzled/). Tiene temas propios y guiños a las series de Netflix.
 
-Léelo otra vez: un servicio de streaming que gasta miles de millones en televisión de prestigio está ahora también en el negocio del puzzle de palabras diario. ¿Por qué? Porque una temporada de televisión da a los suscriptores una razón para abrir la app durante unas semanas. Un juego de palabras diario les da una razón para abrirla *cada día* — al coste del salario de un ingeniero. Es la herramienta de retención más barata de toda la industria del contenido.
+¿Por qué haría eso un servicio de streaming? Mi suposición: una serie te da una razón para abrir la app durante unas semanas, y un puzzle diario te da una razón para volver mañana.
 
-Cuando Netflix copia tu género, el género ha llegado oficialmente.`,
+Para quienes hacemos juegos de palabras, es una buena señal de que el género ya no se ve como un nicho.`,
       },
       {
         title: 'Entonces, ¿por qué explotaron TODOS? Cuatro fuerzas.',
-        content: `Da un paso atrás y los mismos cuatro motores aparecen bajo cada uno de estos juegos.
+        content: `Si das un paso atrás, las mismas cuatro cosas aparecen una y otra vez. Esta es mi lectura, como alguien que hace este tipo de juegos.
 
-**1. El bucle de hábito diario.** Un puzzle al día, una racha que odiarías romper. La escasez le gana a la abundancia — no puedes hacer doom-scrolling de algo que solo existe una vez cada 24 horas.
+**1. El bucle de hábito diario.** Un puzzle al día, una racha que te daría rabia romper. La escasez le gana a la abundancia — no puedes hacer doom-scrolling de algo que solo existe una vez cada 24 horas.
 
-**2. Tiempo de pantalla "bueno para el cerebro" sin culpa.** Un estudio ampliamente citado de más de 19.000 adultos mayores de 50 años encontró que los jugadores frecuentes de puzzles de palabras rendían en algunas medidas de razonamiento como si fueran hasta una década más jóvenes. Creas o no la versión más fuerte de esa afirmación, el *encuadre* es oro: los juegos de palabras son la rara app por la que nadie te regaña por abrir.
+**2. Tiempo de pantalla que sienta mejor.** Los juegos de palabras tienen buena fama, y hay algo de investigación detrás. En [un estudio con más de 19.000 personas de entre 50 y 93 años](https://doi.org/10.1002/gps.5033), quienes hacían puzzles de palabras con más frecuencia obtuvieron mejores resultados en pruebas de razonamiento en línea. Fue una sola medición, así que no permite saber si los puzzles son la causa de la diferencia. En cualquier caso, es una app que poca gente se arrepiente de abrir.
 
-**3. El botón de compartir.** La pequeña cuadrícula de emojis sin spoilers de Wordle convirtió cada solución en marketing gratuito. TikTok y Reels hicieron el resto — "mírame resolver esto" se convirtió en contenido genuinamente visible.
+**3. El botón de compartir.** La pequeña cuadrícula de emojis sin spoilers de Wordle convirtió cada solución en marketing gratuito. También hay quien se graba resolviendo puzzles, y resulta que puede ser divertido de ver.
 
-**4. Por fin multilingüe.** Durante años, los juegos de palabras significaban inglés. Eso se está rompiendo rápido — los juegos de palabra del día en hebreo, los puzzles de kana en japonés, las apps de "juego de palabras" en español están todos sacando cifras reales. Los próximos 100 millones de jugadores diarios no jugarán en inglés, y quien construya el mejor juego de palabras diario no inglés se queda con una categoría abierta de par en par.`,
+**4. Por fin multilingüe.** Los juegos de palabras más conocidos empezaron en inglés. Hoy hay juegos de palabras diarios en hebreo, japonés, español y muchos otros idiomas, y cada uno necesita su propia lista de palabras y sus propias reglas. Es más difícil que traducir los botones.`,
         image: { src: IMG_VOCAB, alt: 'Ilustración de juegos de palabras extendiéndose por varios idiomas' },
       },
       {
         title: 'Dónde encaja LexiClash en todo esto',
-        content: `Un rápido y honesto control de sesgo: yo hago LexiClash, así que por supuesto creo que hay un hueco que vale la pena llenar.
+        content: `Aviso: no soy imparcial. Yo hago LexiClash, así que por supuesto creo que hay un hueco que vale la pena llenar.
 
-Pero este es el hueco real. Los juegos de puzzle diario clavaron el *hábito*. Los juegos multijugador clásicos clavaron a las *personas*. Muy pocos juegos hacen ambas cosas — un juego de palabras competitivo en tiempo real que también es un ritual diario, y que funciona en seis idiomas incluido el hebreo de derecha a izquierda.
+Los puzzles diarios son buenos para el *hábito*. Los juegos multijugador son buenos para las *personas*. Yo quiero las dos cosas a la vez: un juego de palabras competitivo en tiempo real que también sea un ritual diario, y que funcione en seis idiomas, incluido el hebreo de derecha a izquierda.
 
-Ese es el carril en el que estamos construyendo: la velocidad y las pullas del multijugador, el tirón de vuelve-mañana de un desafío diario, sin potenciadores pay-to-win, gratis en el navegador. Si todo este artículo te dio ganas de jugar a algo — no tienes que salir de esta pestaña.`,
+Eso es lo que estamos construyendo: la velocidad y las pullas del multijugador, y un desafío diario que da ganas de volver mañana, sin potenciadores pay-to-win y gratis en el navegador. Si este artículo te dio ganas de jugar a algo, no tienes ni que salir de esta pestaña.`,
       },
       {
-        content: `La verdadera historia de 2026 no es ningún juego concreto. Es que "juego de palabras" dejó de ser un pasatiempo y se convirtió en *infraestructura* — la forma por defecto en que los servicios de streaming, las apps de noticias y los productos de entrenamiento cerebral se ganan una apertura diaria.
+        content: `Lo que me llama la atención de 2026 es lo normal que se ha vuelto todo esto. Un puzzle de palabras diario es algo que esperas encontrar junto a las noticias, e incluso junto a las series.
 
-Hace cinco años habría sonado ridículo. Ahora hay un mosaico en Netflix y un hashtag de TikTok con miles de millones de visualizaciones, todo construido sobre el placer simple y antiguo de encontrar una palabra que no era obvia un segundo antes.
+Todo se apoya en el placer sencillo de encontrar una palabra que no era obvia un segundo antes.
 
-La abuela tenía razón todo el tiempo. El bolígrafo solo era opcional.`,
+La abuela tenía razón todo el tiempo. Lo opcional era el bolígrafo.`,
       },
     ],
     backToBlog: 'Volver al blog',
-    tryDaily: 'Prueba el Desafío Diario',
+    tryDaily: 'Prueba el desafío diario',
     practice: 'Practica en solitario',
     playMultiplayer: 'Jugar multijugador',
   },

@@ -22,112 +22,112 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   es: {
     title: 'Alternativas a Scrabble: 4 Juegos de Palabras que Realmente Valen la Pena (2026)',
-    subtitle: 'El clásico juego de letras en tablero es bueno, pero no es el único. Aquí están las alternativas modernas que cambiaron mi forma de jugar.',
+    subtitle: 'El clásico juego de letras en tablero es bueno, pero no es el único. Aquí tienes cuatro alternativas y el momento en que encaja cada una.',
     category: 'Comparativa',
     readTime: '11 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jugador de juegos de palabras desde antes de que existieran las aplicaciones. Tiene opiniones sobre tableros físicos, aplicaciones móviles, y por qué los celulares mataron las cajas de cartón.',
+    authorBio: 'Desarrollo LexiClash, un juego de palabras que incluye varios de los formatos que describo aquí.',
     sections: [
       {
-        content: `Voy a ser honesto desde el principio: el juego clásico de letras en tablero — ese con las casillas de doble palabra y los puntos sobre cada ficha — es uno de los mejores juegos de palabras que existen. Lleva más de 75 años en el mercado por una razón.
+        content: `El juego clásico de letras en tablero, ese con las casillas de doble palabra y los puntos en cada ficha, es uno de los mejores juegos de palabras que existen. Lleva más de 75 años en el mercado por una razón.
 
-Pero también es lento. Tarda una hora. Requiere que cuatro personas se sienten alrededor de una mesa al mismo tiempo. Y la aplicación oficial... bueno, hablaremos de la aplicación oficial.
+Pero también es lento. Una partida puede durar una hora o más, y hay que reunir a la gente alrededor de una mesa al mismo tiempo.
 
-En 2026, hay alternativas. No reemplazos — alternativas. Cosas distintas para momentos distintos. Este artículo es sobre qué probar cuando no tienes una hora, cuando no tienes cuatro personas, o cuando simplemente quieres algo nuevo que rasque el mismo picor.`,
+Este artículo trata de qué probar cuando no tienes una hora, cuando no hay nadie más en casa o cuando simplemente te apetece algo nuevo. Son cuatro formatos distintos para momentos distintos. Una aclaración antes de empezar: yo desarrollo LexiClash, y varios de los ejemplos salen de ahí porque es lo que mejor conozco. Los formatos existen también en otros juegos.`,
       },
       {
         title: 'Por qué buscar una alternativa',
-        content: `La mayoría de las personas que buscan "alternativas a Scrabble" no lo hacen porque odian Scrabble. Lo hacen porque su vida cambió.
+        content: `Quien busca "alternativas a Scrabble" muchas veces no tiene nada contra Scrabble. Lo que le falta es la tarde libre.
 
-Antes tenías domingos largos. Tenías amigos que vivían cerca. Tenías paciencia para esperar 15 minutos a que tu cuñado decidiera entre poner OREJA o JOROBA. Ahora tienes diez minutos en el metro, y un primo que vive en Buenos Aires, y un hijo que solo quiere jugar en el celular.
+Piensa en una partida normal. Alguien duda un buen rato entre poner OREJA o JOROBA, otro va a la cocina, y la hora se convierte en hora y media. Eso es parte de la gracia un domingo. Un martes, con diez minutos en el metro, no sirve. Tampoco sirve si la persona con la que quieres jugar vive en otro país.
 
-El problema no es Scrabble. El problema es que el formato — turnos de varios minutos, partidas de una hora, tablero físico — no encaja en muchas vidas modernas. Las alternativas que funcionan son las que adaptaron el corazón del juego (encontrar palabras que valen puntos) a tiempos más cortos, dispositivos más pequeños, y compañeros de juego que están en otros países.
+Las alternativas que funcionan conservan el corazón del juego, que es encontrar palabras, y cambian lo demás: partidas más cortas, pantallas más pequeñas o rivales que están lejos.
 
-Hay cuatro alternativas que recomiendo. Cada una resuelve un problema distinto. Ninguna reemplaza a Scrabble — todas lo complementan.
+Aquí hay cuatro. Cada una resuelve un problema distinto y ninguna pretende sustituir al tablero.
 
 Si lo que echas de menos es jugar con amigos que están lejos, la alternativa que casi todo el mundo conoce es Apalabrados: es por turnos y cada partida puede durar días. Al final del artículo tienes el enlace a nuestra comparativa de LexiClash y Apalabrados punto por punto.`,
       },
       {
         title: 'Velocidad pura: como el Boggle, pero con la Rueda de palabras',
-        content: `Imagínate que en lugar de turnos, todos juegan al mismo tiempo. Imagínate que en lugar de una hora, la partida dura tres minutos. Imagínate que en lugar de una rejilla fija, las letras rotan y cambian. Eso es lo que sucede cuando la velocidad se convierte en el ingrediente principal.
+        content: `Imagina que en lugar de turnos todos juegan al mismo tiempo, y que la partida dura unos minutos. Eso es Boggle, y es la idea de la que salen casi todos los juegos de velocidad.
 
-La Rueda de palabras, el formato moderno de letras giratorias, toma la idea básica de Boggle (encontrar palabras en un conjunto limitado de letras) y le añade movimiento. Las letras giran. Aparecen nuevas. Tienes que decidir rápido si vas a usar la "C" antes de que rote a una "B."
+La Rueda de palabras es una versión más compacta. Tienes unas pocas letras en círculo y una en el centro. Hay que formar todas las palabras que puedas, y todas deben llevar la letra central. Con esa única regla el juego cambia bastante, porque la búsqueda siempre parte del mismo sitio.
 
-Lo bueno: terminas una partida en tres minutos. Puedes jugar mientras esperas el café. Tu cerebro hace un ejercicio diferente al de Scrabble — no estás planeando, estás escaneando.
+Lo bueno: se explica en diez segundos y se juega mientras esperas el café. También es una buena forma de practicar familias de palabras. Si encuentras "canto", enseguida buscas "cantor" o "encanto".
 
-Lo malo: no es para todo el mundo. Si te gusta pensar las jugadas, vas a frustrarte. Si tu fuerte es el vocabulario raro de cuatro letras, te va a ir muy bien. Es un juego de reflejos lingüísticos, no de estrategia profunda.
+Lo malo: no es para todo el mundo. Si lo que te gusta del tablero es pensar cada jugada, guardar una ficha y bloquear una casilla, aquí vas a echar de menos la estrategia. Lo que cuenta es ver palabras rápido.
 
-Probé la Rueda de palabras durante un viaje en autobús de tres horas. Jugué doce partidas. Llegué al destino sintiendo que mi cerebro había hecho ejercicio, en el buen sentido. No es Scrabble. No quiere serlo.`,
+Un consejo para empezar: busca primero las terminaciones. En español, con una R a mano suele haber infinitivos, y con una S, plurales.`,
       },
       {
         title: 'Caza de palabras objetivo: cuando el caos es demasiado',
-        content: `El gran problema de los juegos de cuadrícula libre es la parálisis. Te quedas mirando 16 letras y no se te ocurre nada. Esto le pasa a todos, incluyendo a jugadores experimentados. Es una falla del formato, no de tu cerebro.
+        content: `El problema de las cuadrículas libres es la parálisis. Miras 16 letras, hay decenas de palabras posibles y no se te ocurre ninguna. Le pasa a casi todo el mundo.
 
-La solución son los modos de "caza de palabras objetivo." En lugar de "encuentra cualquier palabra," el juego te dice: "encuentra una palabra de seis letras que empiece con T." Tu cerebro ahora tiene una pista. Está buscando, no escaneando.
+La caza de palabras objetivo lo resuelve dándote una meta. En algún lugar del tablero hay una palabra oculta y tienes que dar con ella. Ya no miras las letras sin rumbo, porque estás buscando algo concreto.
 
-LexiClash tiene un modo llamado Daily Survival que escala esto día por día. El Día 1 te da objetivos suaves. El Día 30 te da palabras de ocho letras con la "Z" o la "Ñ." La curva de dificultad es lo que hace que el formato funcione — no te aburres, pero tampoco te abruma.
+En el reto diario de LexiClash funciona así. Cada intento te dice qué letras encajan en la palabra oculta, con los colores que popularizó Wordle. Mientras tanto hay una barra de vida que baja, y las palabras que encuentras por el camino te ayudan con vida y con pistas. Tienes diez intentos.
 
-Para quién es bueno: gente que se frustra con Boggle clásico pero que quiere algo más rápido que Scrabble. El término medio. La caza objetivo te da estructura sin quitarte la libertad de encontrar la respuesta.
+Para quién es: gente que se frustra con una cuadrícula abierta pero quiere algo más rápido que el tablero. Es un punto medio. Hay estructura, y aun así la respuesta la encuentras tú.
 
-Una nota sobre el español: los juegos de caza objetivo bien hechos respetan los acentos. Si te aparece "AVIÓN" como objetivo y escribes "AVION" sin tilde, no debería contar. La aplicación que ignora las tildes es una aplicación que no entendió tu idioma.`,
+Una nota sobre el español: en la mayoría de los juegos de letras la Ñ es una letra propia y las tildes no cuentan, de modo que AVION vale por "avión". Si un juego usa otra regla, debería decírtelo antes de empezar.`,
       },
       {
-        title: 'Duelos en línea contra humanos reales',
-        content: `Aquí está el secreto sucio de muchas aplicaciones de palabras: el "multijugador" no es multijugador. Es un bot con nombre humano. Te lo confieso: yo jugué seis meses contra "MartaG88" pensando que era una persona en España. Resultó ser un algoritmo que tomaba turnos cuando yo no estaba viendo.
+        title: 'Duelos en línea en tiempo real',
+        content: `Los duelos en tiempo real son lo más parecido a sentarse frente a alguien. Los dos están conectados ahora, los dos ven el mismo reloj, y cuando termina, termina. No queda una partida abierta tres días esperando respuesta.
 
-Los duelos en tiempo real son diferentes. Tú y otra persona, los dos conectados ahora, los dos viendo el mismo cronómetro. Cuando termina, termina. No hay turnos abandonados de hace tres días. No hay rivales que "casualmente" siempre juegan tan bien como tú.
+Conviene fijarse en contra quién juegas. Algunos juegos usan bots para que siempre haya rival, y no todos lo indican con claridad. Un bot sirve para practicar. Lo que molesta es no saberlo.
 
-Esto es difícil de construir. Necesitas servidores reales. Necesitas matchmaking que no te empareje con un experto cuando empiezas. Necesitas detección de trampas que evite que alguien busque las respuestas en otra pestaña. Por eso muchas aplicaciones simplemente usan bots y mienten al respecto.
+¿Cómo saberlo? Busca si el juego etiqueta a los bots o lo explica en su ayuda. La solución más segura es la sala privada: creas una, mandas el código a un amigo y ya sabes quién está al otro lado.
 
-Cómo detectar duelos reales: la velocidad del oponente debe ser inconsistente. Los humanos dudan. Los humanos a veces escriben mal y corrigen. Los bots juegan a velocidades sospechosamente uniformes.
+También ayuda que el juego empareje por nivel. Perder siempre contra alguien mucho mejor cansa pronto, y ganar siempre también.
 
-Si tienes amigos en otros países que también juegan palabras, los duelos en línea son la forma más natural de mantener la conexión. He jugado partidas con mi primo de Madrid mientras yo estaba en Tel Aviv. No es lo mismo que estar en la misma habitación, pero está más cerca de lo que parecería.`,
+Este formato va muy bien para amigos en otros países. Supón que tienes una prima en Madrid y tú vives en Ciudad de México. Con quedar a una hora y jugar tres rondas mientras hablan por teléfono ya tienen un plan. Solo hay que acordarse de la diferencia horaria.`,
       },
       {
         title: 'Connections en español: la categoría como mecánica',
-        content: `Esta es la alternativa que menos esperaba que me gustara. No es un juego de deletrear. Es un juego de agrupar.
+        content: `Este es el más distinto de los cuatro. Aquí las palabras ya están escritas y tu trabajo es agruparlas.
 
-El formato es simple: 16 palabras en una rejilla. Tienes que agruparlas en cuatro grupos de cuatro, donde cada grupo comparte un tema. "Cosas que vuelan." "Tipos de café." "Palabras que riman con SOL." Las palabras a veces engañan — una "araña" puede ser un insecto o un tipo de tijera para podar.
+El formato se hizo popular con Connections, que [el New York Times lanzó en junio de 2023](https://en.wikipedia.org/wiki/The_New_York_Times_Connections): 16 palabras que hay que repartir en cuatro grupos de cuatro, y cada grupo comparte un tema. Algo como "tipos de café" o "palabras que riman con SOL". La dificultad está en las trampas, porque algunas palabras parecen encajar en dos grupos a la vez.
 
-El placer aquí no es el vocabulario bruto. Es el momento "ah" cuando descubres por qué ESCALERA y AVENIDA y CALLEJÓN y PARQUE estaban juntas (todas son sitios donde puedes caminar). La satisfacción es cognitiva, no lingüística.
+El placer está en el momento en que lo ves. Por ejemplo, ESCALERA, AVENIDA, CALLEJÓN y PARQUE no parecen tener mucho en común hasta que piensas en sitios por los que se puede caminar.
 
-Para quien le gusta: la gente que disfruta crucigramas pero los encuentra demasiado largos. La gente que quiere un juego que dure cinco minutos y deje pensando. Familias que quieren algo donde el niño de 12 años puede competir con la abuela de 70.
+Para quién es: para quien disfruta los crucigramas pero los encuentra largos. También funciona bien en familia, porque importa más la asociación de ideas que saber palabras raras, y se puede resolver entre varios mirando la misma pantalla.
 
-En español, este formato es particularmente bueno porque el idioma tiene muchas palabras polisémicas — palabras que cambian de significado según el contexto. "Banco" puede ser asiento o institución financiera. "Llama" puede ser fuego o animal andino. Estas ambigüedades hacen que los rompecabezas en español sean naturalmente más ricos que en algunos otros idiomas.`,
+El español da mucho juego aquí, porque tiene muchas palabras con más de un sentido. Un "banco" puede ser un asiento o una institución financiera. Una "llama" puede ser fuego o un animal andino. Y una "araña" puede ser un bicho o una lámpara de techo.`,
       },
       {
-        title: 'Lo que las aplicaciones honestas tienen en común',
-        content: `Después de probar más de veinte aplicaciones de palabras en español, identifiqué cinco señales que indican que una aplicación respeta a sus jugadores.
+        title: 'Qué mirar antes de elegir una aplicación',
+        content: `Elijas el formato que elijas, hay cinco cosas que conviene mirar antes de quedarte con una aplicación.
 
-Primero: no hay sistema de energía. Puedes jugar tantas partidas como quieras. Si la aplicación te dice "espera 4 horas para tu próxima partida," cierra y desinstala. Eso es un casino, no un juego.
+Primero: cuánto te deja jugar. Algunos juegos usan un sistema de energía que te obliga a esperar o a pagar para seguir. Si quieres jugar a tu ritmo, busca uno que no lo tenga.
 
-Segundo: los acentos importan. Cuando escribes una palabra correctamente acentuada, el juego la reconoce. Cuando escribes una sin acento, te corrige amablemente o no la acepta. Las aplicaciones que tratan "AVION" y "AVIÓN" como la misma cosa no entendieron tu idioma.
+Segundo: cómo trata el español. La Ñ debería ser una letra propia, y la regla sobre las tildes debería estar clara. Prueba también con una palabra de tu país.
 
-Tercero: no se venden "ayudas" que rompen el juego. Si puedes pagar para ver la mejor jugada, el juego se está vendiendo a sí mismo en pedazos. Esto suele indicar que el equipo de diseño no creía en el juego original.
+Tercero: qué se puede comprar. Quitar anuncios o cambiar el aspecto no afecta a la partida. Comprar ayuda en un duelo contra otra persona sí.
 
-Cuarto: hay un modo diario. Una partida nueva cada día, la misma para todos. Esto es señal de que el equipo confía en que su juego es lo suficientemente interesante para que vuelvas.
+Cuarto: si hay un modo diario. Una partida nueva cada día, la misma para todos, es una forma cómoda de probar un juego sin comprometerse.
 
-Quinto: funciona en navegador sin instalar. Las aplicaciones que solo viven en las tiendas de apps son más fáciles de monetizar abusivamente. Las que funcionan en navegador suelen tener modelos de negocio más limpios.
+Quinto: si funciona en el navegador. Así lo pruebas sin instalar nada, y si no te convence, cierras la pestaña.
 
-Cinco preguntas. Dos minutos por aplicación. Vas a filtrar el 80% de la basura.`,
+Ningún juego tiene por qué cumplir las cinco. Decide cuáles te importan y empieza por ahí.`,
       },
       {
         title: 'Entonces, ¿cuál elegir?',
-        content: `No te voy a dar una respuesta única porque sería deshonesto. Cada una de las cuatro alternativas resuelve un problema distinto.
+        content: `Depende de qué echas de menos cuando no puedes sacar el tablero.
 
-Si tienes prisa y quieres ejercicio mental rápido: la Rueda de palabras u otro juego de velocidad.
-Si te paralizas frente a tableros aleatorios pero quieres algo más rápido que Scrabble: caza de palabras objetivo.
-Si tienes amigos lejanos y quieres mantener la conexión: duelos en línea contra humanos reales.
-Si te gustan los crucigramas pero te parecen demasiado largos: el formato de agrupación tipo Connections.
+Si tienes prisa y quieres algo rápido: la Rueda de palabras u otro juego de velocidad.
+Si te bloqueas delante de una cuadrícula llena de letras: la caza de palabras objetivo.
+Si tienes amigos lejos y quieres jugar con ellos: un duelo en línea en una sala privada.
+Si te gustan los crucigramas pero no tienes media hora: el formato de agrupación tipo Connections.
 
-Mi recomendación práctica: prueba el modo diario de una de estas alternativas durante una semana. Si te engancha, encontraste algo. Si no, no perdiste más que cinco minutos al día por siete días.
+Una forma sencilla de decidir es elegir uno y jugar su modo diario durante una semana. Son unos minutos al día. Si al final de la semana lo sigues abriendo, ya tienes respuesta. Si no, prueba el siguiente de la lista.
 
-El clásico juego de letras seguirá ahí cuando lo quieras. Las alternativas no están aquí para reemplazarlo. Están aquí para los momentos en que Scrabble no encaja — y esos momentos, en 2026, son la mayoría de tus momentos.`,
+Y el tablero no se va a ninguna parte. Hay tardes que piden una partida larga, con fichas de verdad y alguien discutiendo si una palabra existe. Para todo lo demás están estas cuatro.`,
       },
     ],
-    backToBlog: 'Volver al Blog',
-    playDaily: 'Prueba el Reto Diario',
-    startPracticing: 'Juega Multijugador',
+    backToBlog: 'Volver al blog',
+    playDaily: 'Prueba el reto diario',
+    startPracticing: 'Juega en multijugador',
     compareApalabrados: 'LexiClash vs Apalabrados',
   },
 };

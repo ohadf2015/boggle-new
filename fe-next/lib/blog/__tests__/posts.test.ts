@@ -37,7 +37,7 @@ describe('blog manifest', () => {
 
   it('throws for a slug that is not in the manifest', () => {
     expect(() => getBlogPostDates('no-such-post')).toThrow(/manifest/);
-    expect(getBlogPostDates('boggle-vs-wordle')).toEqual({ datePublished: '2026-03-28', dateModified: '2026-05-19' });
+    expect(getBlogPostDates('boggle-vs-wordle')).toEqual({ datePublished: '2026-03-28', dateModified: '2027-01-01' });
   });
 });
 

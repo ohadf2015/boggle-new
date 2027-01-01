@@ -24,17 +24,17 @@ const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPo
 const metaTitles: Record<string, string> = {
   en: 'Boggle vs Scrabble: Honest Verdict After Years of Both (2026)',
   he: 'בוגל מול סקראבל: איזה משחק מילים באמת יותר טוב? (השוואה 2026)',
-  sv: 'Boggle vs Scrabble: Vilket Ordspel Ar Egentligen Battre? (2026 Jamforelse)',
+  sv: 'Boggle vs Scrabble: Vilket Ordspel Är Egentligen Bättre? (2026 Jämförelse)',
   ja: 'ボグル vs スクラブル：どちらの言葉ゲームが本当に優れている？（2026年比較）',
-  es: 'Boggle vs Scrabble: Cual Juego de Palabras Es Realmente Mejor? (Comparacion 2026)',
+  es: 'Boggle vs Scrabble: ¿Cuál Juego de Palabras Es Realmente Mejor? (Comparación 2026)',
 };
 
 const metaDescriptions: Record<string, string> = {
   en: 'Boggle vs Scrabble — honest verdict after years of both. 7 real differences in gameplay, strategy, brain benefits, social play. Pick yours in 2 minutes.',
   he: 'בוגל מול סקראבל — השוואה כנה של משחקיות, אסטרטגיה, גרסאות דיגיטליות, יתרונות מוחיים וחוויה חברתית. גלו איזה משחק מילים קלאסי מתאים לכם ב-2026.',
-  sv: 'Boggle vs Scrabble — en arlig jamforelse av spelmekanik, strategi, digitala versioner, hjarnfordelar och social upplevelse. Ta reda pa vilket klassiskt ordspel som passar dig 2026.',
+  sv: 'Boggle vs Scrabble — en ärlig jämförelse av spelmekanik, strategi, digitala versioner, hjärnfördelar och social upplevelse. Ta reda på vilket klassiskt ordspel som passar dig 2026.',
   ja: 'ボグル vs スクラブル — ゲームプレイ、戦略、デジタル版、脳トレ効果、ソーシャル体験の正直な比較。2026年、あなたに合った言葉ゲームを見つけよう。',
-  es: 'Boggle vs Scrabble — una comparacion honesta de jugabilidad, estrategia, versiones digitales, beneficios cerebrales y experiencia social. Descubre cual juego de palabras clasico es para ti en 2026.',
+  es: 'Boggle vs Scrabble — una comparación honesta de jugabilidad, estrategia, versiones digitales, beneficios cerebrales y experiencia social. Descubre cuál juego de palabras clásico es para ti en 2026.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

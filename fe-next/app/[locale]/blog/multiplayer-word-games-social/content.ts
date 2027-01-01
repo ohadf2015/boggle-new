@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -21,87 +22,100 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'Why Playing Word Games With Friends Hits Different (The Science of Social Gaming)',
-    subtitle: 'What happens in your brain when you add other humans to the mix, and why solo puzzling only gets you halfway there.',
+    heading: 'Why Playing Word Games With Friends Feels Different',
+    subtitle: 'What changes when other people join the game, what the research does and doesn\'t show, and how to start a game night of your own.',
     category: 'Social Science',
     readTime: '6 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Once made a stranger on a train play Boggle four stops past their destination. No regrets on either side.',
+    authorBio: 'Founder of LexiClash. Writes about word games and the people you play them with.',
     sections: [
       {
-        content: `I track my word game scores. Two years of data, split by solo vs. group play. The solo column is respectable. The group column is consistently 15-20% higher.
+        content: `Solving a word puzzle alone is a pleasant way to spend ten minutes. Put three friends around the same letters and it turns into something louder. People argue about spelling, groan at the timer and remember a good word long after the score is forgotten.
 
-At first I figured it was pure ego. Then I found the real explanation: your brain literally switches to different software when other people show up. Actual different neural networks light up. The research on this is surprisingly clear, and once you know it, you can't unsee it.`,
+Why does company change the game so much? Some of the answer is obvious from any kitchen table, and some of it has been studied. Here is what the research covers, where it stops and how to use the good parts at your own game night.`,
       },
       {
-        title: 'Your brain on solo vs. multiplayer',
-        content: `Solo word games activate the expected regions: Broca's area (phonological processing), Wernicke's area (meaning retrieval), dorsolateral prefrontal cortex (working memory). Standard language circuits.
+        title: 'Playing alone and playing with others',
+        content: `On your own, a word game is a search. You look at the letters, run through the words you know and write down what fits.
 
-Add one other person and a whole second network activates. Redcay's 2010 fMRI study (Cerebral Cortex) compared solo tasks against interactive ones. The interactive condition lit up mentalizing regions—the temporoparietal junction, posterior superior temporal sulcus—significantly more. Your brain wasn't just searching for words. It was tracking what your opponent might find, reading their body language, strategizing in real time. You're multitasking at a level you never do solo.
+Add another person and there is more to keep track of. What have they seen? Why did they just smile? Should you go for one long word or four quick ones? You are still searching, but you are also reading the other player.
 
-And somehow it doesn't feel exhausting. The social brain network and reward system activate together. More cognitive load, more pleasure. Weird trade, but neurologically sound.`,
+Brain imaging gives a small glimpse of this. [In a 2010 study by Redcay and colleagues](https://doi.org/10.1016/j.neuroimage.2010.01.052), people played simple cooperative games with a live partner over video, and the scans were compared with watching a recording. The live version showed more activity in regions tied to social cognition and reward. Those weren't word games and nobody was competing, so it doesn't explain your Friday night on its own. It does fit the feeling that a real person on the other side makes a difference.`,
       },
       {
-        title: 'Why rivalry makes you sharper',
-        content: `Decety's group ran a 2004 study showing something wild: participants told they were competing against a human showed ramped-up activation in strategic planning and reward anticipation regions. Half the time, the "human" was actually an algorithm. Didn't matter. The brain doesn't care about truth. It cares about belief.
+        title: 'Why rivalry makes you try harder',
+        content: `Most of us try a little harder when somebody is keeping score. Leon Festinger wrote about the reason in 1954: [people judge their own abilities by comparing themselves with others](https://doi.org/10.1177/001872675400700202). In a word game that comparison happens every round. Your friend finds a word you missed, and now you want the next one.
 
-When you play against a bot, you're engaged. When you play against someone who will roast you if you lose, every neuron is hunting for long words. Festinger called this social comparison theory (1954): we evaluate ourselves relative to other people, not abstract standards. In a word game, every word your opponent finds recalibrates your internal "am I good enough?" meter.
+Playing with people and against people also seems to be two different jobs. [In a 2004 brain-imaging study](https://doi.org/10.1016/j.neuroimage.2004.05.025), Decety and colleagues had people play a computer game alone, with a partner or against one. Both social versions used a shared network linked to planning and control, and cooperation and competition each had regions of their own.
 
-The sweet spot is low-stakes competition. Bragging rights only. Too much pressure flips from motivation to anxiety, and anxious brains are bad at creative word-finding.`,
+There are limits, of course. Some people freeze when they are being watched, and a game that feels like an exam isn't much fun for anyone. Low stakes work best: bragging rights, and maybe who buys the snacks next time.`,
       },
       {
-        title: 'The lockdown effect',
-        content: `Words With Friends gained 40% more daily users in March 2020. Scrabble GO launched mid-pandemic and got downloaded millions of times.
+        title: 'Game nights over video',
+        content: `In the spring of 2020, a lot of people could only see their friends on a screen. A plain video call can get awkward after twenty minutes, once everybody has said that nothing much is new. A game gives the call something to do.
 
-Vuorre's 2021 study (Computers in Human Behavior) found that social gaming during lockdown was linked to better mental health—but only when it involved actual back-and-forth interaction. Playing asynchronously or just alongside someone didn't have the same effect. The communication was the active ingredient.
+Word games suit that well. The rules are short, nobody needs special equipment and there are natural pauses for talking. Say four old friends meet online every Thursday. The first half hour goes on arguing about whether a strange word counts. The second goes on jobs, parents and a cat walking over somebody's keyboard, while everyone pretends the game is still on.
 
-My college friends and I started weekly Boggle over Zoom that spring. We told ourselves it was about the game. It wasn't. It was about yelling at each other about whether obscure words count, then catching up on life while pretending we were still discussing the rules. Looking back at 2020, those Thursday nights are among the clearest memories I have—not because the games were good, but because the connection was.`,
+That still works for friends who live far apart. Pick a fixed evening, keep the microphones open and choose a game where everybody plays at the same time. A game that runs in silence, with a move here and there, is a different thing. It can be a nice thread between two people, but it won't feel like an evening together.`,
       },
       {
-        title: 'In-person changes how you think together',
-        content: `Board game cafes went from under 1,000 worldwide in 2015 to over 5,000 by 2023. The appetite for in-person play didn't die. It got stronger.
+        title: 'What changes in the same room',
+        content: `Playing in the same room adds things a screen leaves out. You notice the knee that starts bouncing when somebody is stuck. You hear the small sigh at a bad board, and you see the raised eyebrow when a friend writes something down with too much confidence.
 
-I started hosting monthly word game nights. Snacks, timer, letter tiles, whoever shows up. No formal invitations. What surprises me is how different it feels from online. Online is fun, but in person, information flows that a screen can't transmit. Someone's knee bouncing because they're stuck. A raised eyebrow when your friend plays something unexpected.
+Groups also seem to work together more easily in person. [A 2002 meta-analysis by Baltes and colleagues](https://doi.org/10.1006/obhd.2001.2961) compared group decisions made face to face with decisions made through computers. The online groups were slower, less effective and less satisfied. That was about making decisions, not playing games, and the technology has changed since.
 
-Baltes's 2002 meta-analysis compared face-to-face groups against remote ones. Face-to-face won on coordination and creative problem-solving. The effect size was bigger than expected. Physical proximity doesn't just change how people feel about being together. It changes how they think together.`,
+More people doesn't always mean more ideas, though. [A 1991 meta-analysis of brainstorming](https://doi.org/10.1207/s15324834basp1201_1) found that groups produced fewer and weaker ideas than the same number of people working separately. A word game gets around this neatly: everybody searches alone for two or three minutes, then the whole table compares lists.
+
+The setup can stay simple. Snacks, a timer, letters and whoever turns up.`,
       },
       {
-        title: 'Playful insults strengthen friendships',
-        content: `The trash talk is half the point. Calling someone a "lexical fraud" for playing AT. Gasping theatrically when they find a seven-letter word. The mock outrage, the fake grudges.
+        title: 'Playful insults between friends',
+        content: `The trash talk is half the point. Somebody plays AT for next to nothing and gets called a lexical fraud. Somebody else finds a seven-letter word and the rest of the table gasps like an opera audience.
 
-Keltner's 2001 research on affiliative teasing showed that playful insults actually strengthen social bonds. They signal trust. You can only call someone a cheater if both of you know you don't mean it. In word games, trash talk turns a vocabulary exercise into a shared story. My friend group still references the Sarah Incident—a rules debate from three years ago that split the table. We bring it up at least monthly.
+Teasing is a mixed thing, as [a 2001 review by Keltner and colleagues](https://doi.org/10.1037/0033-2909.127.2.229) describes. It can come across as friendly or hostile, depending on the situation and on who is doing it. Between friends who know it's a joke, it can be a sign of trust. With someone new at the table, go easy until you know how they take it.
 
-Every game night generates inside jokes, recurring bits, grudge matches. Couples and friend groups who do exciting things together report higher satisfaction. Word games check that box if you play them right.`,
+Doing something lively together may be good for a relationship too. [In experiments by Aron and colleagues (2000)](https://doi.org/10.1037/0022-3514.78.2.273), couples who spent seven minutes on a new and exciting task rated their relationship higher afterward than couples who did a dull one. The task wasn't a board game, but a fresh set of letters and a ticking clock at least point in the same direction.
+
+And a good argument about the rules can outlive the score by years.`,
       },
       {
-        title: 'Why family game nights matter more than you think',
-        content: `I played Scrabble with my parents every Sunday growing up. At twelve I thought it was boring. At thirty I realized it might've been one of the most important things they did for me.
+        title: 'Family game nights for every age',
+        content: `Plenty of children find the family Scrabble evening boring and miss it once they have moved out. It is an hour when everyone sits at the same table and nobody is looking at a phone.
 
-Coyl-Shepherd and Newland's 2013 longitudinal study (Journal of Family Issues) tracked families over time. Those who played games together regularly had stronger cohesion, better parent-child communication, and higher satisfaction scores—even controlling for other family activities.
+Word games have a practical advantage here, because the players don't need to be at the same level. A seven-year-old can look for CAT and DOG while the adults hunt for longer words, and both are really playing. Give the youngest player extra time, or let two children share a list. New words come up by themselves, and "what does that mean?" is an easy question to ask in the middle of a game.
 
-Word games don't require everyone at the same level. My niece started at seven, finding CAT and DOG while adults hunted longer words. She's eleven now, just beat two of them. No flashcards. She absorbed vocabulary by sitting at the table.
-
-There's newer research on grandparent-grandchild gameplay. Both sides benefit. Grandparents get cognitive stimulation and social engagement—two of the strongest protective factors against cognitive decline. Kids get undivided attention and vocabulary immersion in a low-anxiety environment. A 2022 review (Educational Psychology Review) called it that: low-anxiety learning. Games create warmth that reduces performance anxiety. Kids retain new words better from play than drills.`,
+Grandparents fit in well too. The World Health Organization lists social isolation among the risk factors for dementia, and [names staying socially and cognitively active](https://www.who.int/news-room/fact-sheets/detail/dementia) among the things that help with prevention. That is advice about a whole way of living, and no reason to treat Boggle as medicine. Playing with your grandchildren is worth it anyway.`,
       },
       {
         title: 'Start a game night',
-        content: `Every study and every personal experience points the same direction. Word games are better with people. Solo, they activate language networks. With others, they activate reward systems, social brain networks, and strategic planning simultaneously. You play better. You feel more. You remember it longer. You end up closer to the people you played with.
+        content: `You don't need a community to begin with. You need two or three people and an evening.
 
-I didn't set out to build a community around word games. It just happened. A group chat where we share daily scores. Monthly in-person nights. The occasional online tournament. These are now the people I see most often. The people I have the most inside jokes with.
+Sociologist Ray Oldenburg wrote about "third places," the cafes, barbershops and community centers that are neither home nor work. You turn up regularly, nobody expects much from you and after a while you belong there. A regular word game night can become something like that.
 
-Ray Oldenburg wrote about "third places"—social spaces that aren't home or work. Bars, barbershops, community centers. You show up regularly, the vibe is low-pressure, belonging happens gradually. A word game night is a third place. You don't have to be good. You don't have to know obscure words. You just have to show up.
+Keep the bar low. Choose a fixed day, such as the first Thursday of the month. Put the letters where everyone can see them. Play short rounds so that latecomers can join. Agree on a dictionary before you start, or don't, if you enjoy the argument. Stop while people still want one more round.
 
-So grab some friends. Open some snacks. Set a timer. The seven-letter word hits different when the whole room hears it.`,
+A shared chat for daily scores keeps things going between evenings, and friends who travel can join online.
+
+So invite some friends, open the snacks and set a timer. A seven-letter word is more fun when the whole room hears it.`,
       },
       {
         content: `Sources:
-- Redcay, E., et al. (2010). "fMRI evidence of a neural modulation by social norm information." Cerebral Cortex.
-- Decety, J., et al. (2004). "The functional architecture of the human brain for the conscious recognition of human beings." Brain Research.
-- Festinger, L. (1954). "A theory of social comparison processes." Psychological Review.
-- Vuorre, M., et al. (2021). "Social gaming during the COVID-19 pandemic." Computers in Human Behavior.
-- Baltes, B.B., et al. (2002). "A meta-analysis of the effects of face-to-face vs. computer-mediated task groups." Group Dynamics.
-- Coyl-Shepherd, A.N. & Newland, L.A. (2013). "Parental management of children's peer relationships." Journal of Family Issues.
-- Keltner, D., et al. (2001). "The functional roles of laughter and humor." Evolution and Human Behavior.
-- Educational Psychology Review (2022). "Low-anxiety learning environments in games-based education."`,
+
+[Festinger, L. (1954). "A Theory of Social Comparison Processes." Human Relations.](https://doi.org/10.1177/001872675400700202)
+
+[Mullen, B., Johnson, C. and Salas, E. (1991). "Productivity Loss in Brainstorming Groups: A Meta-Analytic Integration." Basic and Applied Social Psychology.](https://doi.org/10.1207/s15324834basp1201_1)
+
+[Aron, A., et al. (2000). "Couples' shared participation in novel and arousing activities and experienced relationship quality." Journal of Personality and Social Psychology.](https://doi.org/10.1037/0022-3514.78.2.273)
+
+[Keltner, D., et al. (2001). "Just teasing: A conceptual analysis and empirical review." Psychological Bulletin.](https://doi.org/10.1037/0033-2909.127.2.229)
+
+[Baltes, B. B., et al. (2002). "Computer-Mediated Communication and Group Decision Making: A Meta-Analysis." Organizational Behavior and Human Decision Processes.](https://doi.org/10.1006/obhd.2001.2961)
+
+[Decety, J., et al. (2004). "The neural bases of cooperation and competition: an fMRI investigation." NeuroImage.](https://doi.org/10.1016/j.neuroimage.2004.05.025)
+
+[Redcay, E., et al. (2010). "Live face-to-face interaction during fMRI: A new tool for social cognitive neuroscience." NeuroImage.](https://doi.org/10.1016/j.neuroimage.2010.01.052)
+
+[World Health Organization. "Dementia." Fact sheet.](https://www.who.int/news-room/fact-sheets/detail/dementia)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -111,110 +125,93 @@ So grab some friends. Open some snacks. Set a timer. The seven-letter word hits 
   },
   he: {
     title: 'משחקי מילים עם חברים זה סיפור אחר לגמרי (המדע מסביר)',
-    subtitle: 'למה הציון שלך עולה 15-20% כשחברים צופים. (רמז: זה לא רק אגו.)',
+    heading: 'למה משחקי מילים עם חברים מרגישים אחרת',
+    subtitle: 'מה משתנה כשעוד אנשים מצטרפים למשחק, מה המחקר אומר על זה ומה לא, ואיך מתחילים ערב משחקים משלכם.',
     category: 'מדע חברתי',
     readTime: 'קריאה של 11 דקות',
     authorName: 'אוהד פישר',
-    authorBio: 'כתב טבלת אקסל עם ציוני משחקי מילים. כן, יודע. אבל הנתונים לא שקרים.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל האנשים שמשחקים איתם.',
     sections: [
       {
-        content: `טבלה. קיימת לי טבלה עם ציוני משחקי מילים משנתיים. עמודה אחת לשיחקתי לבד, עמודה שנייה לשיחקתי עם אנשים. העמודה של סולו? סביר. שגרתי. העמודה של קבוצתי? 15-20% גבוה יותר. תמיד.
+        content: `לפתור חידת מילים לבד זו דרך נעימה להעביר עשר דקות. שימו שלושה חברים מול אותן אותיות, וזה נהיה הרבה יותר רועש. מתווכחים על איות, נאנחים כשהטיימר נגמר, וזוכרים מילה טובה הרבה אחרי ששכחו את הניקוד.
 
-בהתחלה חשבתי שזה פשוט אני מתאמץ יותר כשמישהו מסתכל. לא לגמרי שגוי. אבל ההסבר האמיתי הוא משהו אחר לגמרי.
+נניח שמישהי מוצאת מילה של שבע אותיות והחבר שלידה אומר לה "את בלתי נסבלת". קשה לקבל תגובה כזאת מטלפון.
 
-בפעם האחרונה שיחקתי עם ארבעה חברים, שלוש שעות, חטיפים כל כמה דקות. בשלב מסוים מצאתי מילה של שבע אותיות. חבר אמר "אתה נורא." הרגע הזה, הציון הגבוה כשחברים שמעו - בכל כספי שלי הוא היה טוב יותר מכל ציון גבוה שהשגתי לבד.
-
-ויש לזה הסבר. המוח מריץ קוד שונה לחלוטין כשיש אנשים בחדר. לא מטפורה. ממש רשתות עצביות אחרות. והמחקר על זה הרבה יותר ברור ממה שחשבתי. שינה לי את ההיבט על דבר שעשיתי כל הזמן בלי לחשוב.`,
+למה חברה משנה כל כך את המשחק? חלק מהתשובה ברור מכל שולחן מטבח, וחלק נחקר. הנה מה שהמחקר מכסה, איפה הוא נגמר, ואיך לקחת את החלקים הטובים לערב המשחקים שלכם.`,
       },
       {
-        title: 'המוח בודד מול המוח בעקבות משנה',
-        content: `משחק מילים לבד? נדלקות אזור ברוקה, אזור ורניקה, קורטקס פרה-פרונטלי. השגרה. עיבוד שפה, זיכרון עבודה. בדיוק מה שציפית.
+        title: 'לשחק לבד ולשחק ביחד',
+        content: `לבד, משחק מילים הוא חיפוש. מסתכלים על האותיות, עוברים על המילים שמכירים וכותבים מה שמתאים.
 
-שם אדם שני לשולחן, ורשת שלמה שונה מתעוררת. המדעים קוראים לה "מוח חברתי." הקורטקס הפרה-פרונטלי המדיאלי, קרני הצומת הטמפורו-פריאטלית - בעצם המערכות שהתאימו לעשות משהו אחד: להבין מה האדם השני חושב. לא רק את המילים שלו. את הכל.
+כשמצטרף עוד אדם יש יותר דברים לעקוב אחריהם. מה הוא כבר ראה? למה הוא מחייך? ללכת על מילה אחת ארוכה או על ארבע קצרות? עדיין מחפשים, אבל גם קוראים את השחקן השני, ומשתדלים שלא יראה שנתקענו.
 
-בשנת 2010 הכניסו אנשים למכונת fMRI והשוו משימות לבד מול משימות עם חברה לשולחן. כשהיה חברה, התפעל מדליק "תיאוריית נפש" בצורה כבדה יותר. Cerebral Cortex, אם רוצים להעמיק.
+סריקות מוח נותנות הצצה קטנה לזה. [במחקר של רדקיי ועמיתיה מ-2010](https://doi.org/10.1016/j.neuroimage.2010.01.052) אנשים שיחקו משחקים שיתופיים פשוטים עם אדם אמיתי בווידאו, והתוצאות הושוו לצפייה בהקלטה. מול אדם חי נרשמה יותר פעילות באזורים שקשורים לחשיבה חברתית ולתגמול.
 
-מה זה אומר בחיים האמיתיים: לבד אני מחפש מילים. עם חברה אני מחפש מילים, מעקב אחרי מה שהיא עלולה למצוא, חזי תנועות שלה, וחוסה על עצמי שלא לגלות שאני צפוי. ריצה כפולה בו זמנית. זה לא כל יום שהמוח עושה את זה.
-
-וזה לא מתיש. רשת המוח החברתי ומערכת התגמול נדלקות ביחד. עבודה קוגניטיבית כבדה יותר, הנאה יותר. עסקה מוזרה, לכן אני עם הזרם.`,
+אלה לא היו משחקי מילים, ואף אחד לא התחרה, כך שהמחקר לבדו לא מסביר את ערב שישי שלכם. הוא כן מתאים לתחושה שאדם אמיתי בצד השני עושה הבדל.`,
       },
       {
-        title: 'יריבות כחושן',
-        content: `מחקר מ-2004 של קבוצת Decety שלא הוצאתי מהראש. הם אמרו לאנשים כמה דברים שווקריים: "אתה מתחרה כנגד אדם" או "אתה מתחרה כנגד מחשב." בחלק מהמקרים ה"אדם" היה בכלל אלגוריתם. לא חשוב. מה שהאדם חשב היה אמיתי? הוא השתמש בתכנון קוגניטיבי ותוקף יותר. הלחץ של מישהו אמיתי, או האמונה בזה.
+        title: 'למה יריבות גורמת לנו להתאמץ',
+        content: `רובנו מתאמצים קצת יותר כשמישהו סופר נקודות. לאון פסטינגר כתב על הסיבה כבר ב-1954: [אנשים שופטים את היכולות שלהם בהשוואה לאחרים](https://doi.org/10.1177/001872675400700202). במשחק מילים ההשוואה הזאת קורית בכל סיבוב. חבר מצא מילה שפספסתם, ועכשיו אתם רוצים את הבאה.
 
-המוח לא אכפת לו מה זה. אכפת לו מה אתה מאמין.
+לשחק עם מישהו ולשחק נגד מישהו הם כנראה שני דברים שונים. [במחקר סריקות מוח מ-2004](https://doi.org/10.1016/j.neuroimage.2004.05.025) של דסטי ועמיתיו, אנשים שיחקו משחק מחשב לבד, יחד עם שותף או נגד יריב. בשני המצבים החברתיים פעלה רשת משותפת שקשורה לתכנון ולשליטה, ולשיתוף פעולה ולתחרות היו גם אזורים משלהם.
 
-וזה תאים. בוט? אני מחפש מילים. מישהו שבטוח יצחק עלי אם אני מפסיד? כל נוירון במוח שלי הופך לחוקר מילים ארוכות. זה הלחץ התחרותי. לא מילים על הלוח, לא טבלה של שיאים. הלחץ של משחק אמיתי.
-
-Festinger קרא לזה "תיאוריית השוואה חברתית" ב-1954. אנחנו לא מעריכים עצמנו מול קו מטרה מופשט. מול אנשים. בכל מילה שהיריבה מוצאת, הגלומטר הפנימי שלך מדוד "מי אני בעצם?" קצר? למעלה. מובילה? לא לרפות.
-
-יש גבול. יותר מדי לחץ זה מדיכאון. מוח מדוכא רע בזה לחפש מילים יצירתי. הנקודה הטובה: תחרות בשקלים נמוכים. זכויות לשנאות חברים. בגלל זה ערב משחקים במהלך שבוע טוב יותר מטורניר רשמי.`,
+לתחרות יש גם גבול. יש אנשים שקופאים כשמסתכלים עליהם, ומשחק שמרגיש כמו בחינה לא כיף לאף אחד. עדיף סיכון נמוך: זכות להשוויץ, ואולי מי קונה חטיפים בפעם הבאה.`,
       },
       {
-        title: 'כולם מרימים יד בו זמנית',
-        content: `Jackbox השברתי. לפני Jackbox חשבתי משחקי מילים זה שקט, מוחי. Quiplash בחגיגה? סם לגמרי שונה.
+        title: 'כשכולם משחקים בו זמנית',
+        content: `יש משחקי מילים שקטים, ויש כאלה שכולם ממציאים בהם משהו באותו זמן. Quiplash, למשל, נותן לכולם לכתוב תשובות מצחיקות ואז הקבוצה מצביעה. הצחוק מגיע מהקהל לא פחות מאשר מהמשחק.
 
-מעצבים קוראים לזה "מרחב יצירה משותף" - אנשים הופכים רעיונות בו זמנית, זורמים אחד מהשני, ומה שיוצא מהקבוצה זה מקום שאחד אינו הגיע אליו לבד. אבל הערה חשובה: בחקר סיעור מוחות מהשנות 50, אנשים בודדים ייצרו יותר רעיונות מקבוצות. קבוצות יוצרות חיכוך - אנשים מרסנים את עצמם, מדברים זה על זה, מצנזרים.
+יותר אנשים לא אומר תמיד יותר רעיונות. [מטא-אנליזה מ-1991 על סיעור מוחות](https://doi.org/10.1207/s15324834basp1201_1) מצאה שקבוצות הפיקו פחות רעיונות, וטובים פחות, מאותו מספר אנשים שעבדו בנפרד.
 
-אבל הרעיונות שכן יוצאים מקבוצה? מוזרים יותר. יצירתיים יותר. במיוחד עם פורמט נכון. משחקי מילים הם פורמט נכון. יש מבנה (מילה אמיתית), זמן (בלי overthink), ותגובה מיידית מהקהל ("רגע, זו מילה?").
+משחקי לוח אותיות עוקפים את הבעיה בצורה יפה: כולם מחפשים לבד שתיים או שלוש דקות, ואז משווים רשימות יחד. אף אחד לא מחכה לתורו ואף אחד לא משתיק אף אחד.
 
-זוכר בוגל מלפני שנתיים כשחברה מצאה מילה שאף אחד לא הכיר. חצי השולחן טוען לא. היא שלפה מילון. הויכוח זקוק יותר מהסיבוב. זה לא קורה בחצות עם הטלפון.`,
+ואז מגיע החלק הכי טוב. מישהי מקריאה מילה שאף אחד לא מכיר, חצי מהשולחן טוען שאין כזאת, ומישהו שולף מילון. הוויכוח יכול להימשך יותר זמן מהסיבוב עצמו.`,
       },
       {
         title: 'בתקופת הסגר',
-        content: `Words With Friends קיבל 40% יותר משתמשים ביומי במרץ 2020. Scrabble GO משוגר באמצע קורונה ויורד מיליוני פעמים. אנשים תקועים בבית צריכים דרך להיות קרובים בלי Happy Hour בזום.
+        content: `באביב 2020 הרבה אנשים יכלו לראות את החברים שלהם רק על מסך. שיחת וידאו רגילה נהיית מביכה אחרי עשרים דקות, כשכולם כבר אמרו שאין חדש. משחק נותן לשיחה משהו לעשות.
 
-Vuorre ועמיתים פרסמו בـ Computers in Human Behavior ב-2021 שגיימינג חברתי בסגר קשור להנאה מנטלית טובה יותר. אבל רק כשהיה ממשק אמיתי הלוך וחזור. לשחק ליד מישהו, או משחק אסינכרוני בלא צ'אט - לא אותו דבר. תקשורת הייתה המרכיב הפעיל.
+משחקי מילים מתאימים לזה. הכללים קצרים, לא צריך ציוד מיוחד ויש הפסקות טבעיות לדיבורים. נניח שארבעה חברים ותיקים נפגשים אונליין כל יום חמישי. חצי השעה הראשונה הולכת על ויכוח אם מילה מוזרה נחשבת. השנייה הולכת על עבודה, הורים וחתול שעובר על המקלדת, וכולם מעמידים פנים שהם עדיין משחקים.
 
-אני יכול להעיד. אני וחברים מהאוניברסיטה התחלנו בוגל שבועי בזום באותו אביב. אמרנו לעצמנו שזה על המשחק. לא היה זה על המשחק. היה זה שעה של צריחות על מילים מפוקפקות, ועוד עשרים דקות על חיים כשהתיימנו שדיברנו על הכללים.
-
-כשאני חוזר ל-2020, ערבי בוגל של יום חמישי הם מהזיכרונות הבהירים ביותר שיש לי. לא כי המשחקים היו טובים. כי ההתחברות הייתה. אפילו דרך מסך, אפילו עם צליל גרוע וחתול על המקלדת - זה עבד. משחקי מילים נתנו לנו תירוץ להופיע לזה בלי להגיד "אני בודד ואני צריך לראות את הפרצוף שלכם."`,
+זה עובד גם היום עם חברים שגרים רחוק. קבעו ערב קבוע, השאירו את המיקרופונים פתוחים ובחרו משחק שכולם משחקים בו יחד. מהלך פה ומהלך שם, בלי לדבר, יכול להיות קשר נחמד בין שני אנשים, אבל זה לא ערב משותף.`,
       },
       {
         title: 'אותו חדר, משחק חדש',
-        content: `בתי משחקי לוח עברו מפחות מ-1,000 בעולם ל-5,000+ ב-2023. כוח המשחקים החברתיים. קורונה לא הרגה את הרעיון של משחק יחד פנים אל פנים. אם כל דבר זה עזב אותו.
+        content: `משחק באותו חדר מוסיף דברים שהמסך משאיר בחוץ. ברך שמתחילה לקפוץ כשמישהו תקוע. אנחה קטנה מול לוח גרוע. גבה שעולה כשחבר כותב משהו בביטחון מוגזם.
 
-אני מארח ערבי משחקי מילים מדי חודש. פשוט: חטיפים, טיימר, אותיות, מי שהגיע. בלא הזמנות רשמיות. בלא כללים מורכבים.
+נראה שקבוצות גם עובדות יחד בקלות רבה יותר פנים אל פנים. [מטא-אנליזה של בולטס ועמיתיו מ-2002](https://doi.org/10.1006/obhd.2001.2961) השוותה החלטות שקבוצות קיבלו פנים אל פנים להחלטות שהתקבלו דרך מחשב. הקבוצות המקוונות היו איטיות יותר, יעילות פחות ומרוצות פחות. מדובר בקבלת החלטות ולא במשחקים, ומאז גם הטכנולוגיה השתנתה.
 
-מה משמח אותי: כמה זה שונה מאונליין. אונליין זה כיף. אבל בחדר זה מידע שמסך לא יכול להעביר. הברך קופצת כי מישהו תקוע. זוקף דקה כשהלוח גרוע. גבה מורמת כשמישהו משחק משהו בלתי צפוי.
-
-בשנת 2002 Baltes השוו קבוצות פנים-אל-פנים מול קבוצות מרחוק. פנים-אל-פנים ניצח בתיאום וברעיונות יצירתיים. לא מפתיע, אבל גודל ההשפעה היה גדול יותר ממה שחשבתי. קרבה פיזית משנה איך אנשים חושבים ביחד, לא רק איך הם מרגישים בקבוצה.`,
+הארגון יכול להישאר פשוט: חטיפים, טיימר, אותיות ומי שמגיע. בלי הזמנות רשמיות ובלי חוברת כללים. אם מישהו לא מכיר את המשחק, סיבוב ניסיון אחד יסביר לו יותר מכל הדרכה.`,
       },
       {
         title: 'האמנות של לקרוא לחברה "רמאית"',
-        content: `אף אחד לא מדבר על זה אבל הטראש טוק הוא חצי מהעניין.
+        content: `הטראש טוק הוא חצי מהעניין. מישהי משחקת מילה של שתי אותיות וזוכה לתואר "רמאית לקסיקלית". מישהו אחר מוצא שבע אותיות, וכל השולחן נאנח כמו קהל באופרה.
 
-קריאה ל"רמאית לקסיקלית" כשהיא משחקת שתי נקודות. להרים גבה דרמטי כשהיא מוצאת שבע אותיות. זעם מזויף, חרטה משחקית, טינה שנגמרת כשהסיבוב הבא מתחיל.
+הקנטה יכולה ללכת לשני כיוונים, כפי שמתארת [סקירה של קלטנר ועמיתיו מ-2001](https://doi.org/10.1037/0033-2909.127.2.229). היא עשויה להתקבל כידידותית או כעוינת, תלוי במצב ובמי שמקניט. בין חברים שיודעים שזו בדיחה היא יכולה להיות סימן לאמון. עם מישהו חדש ליד השולחן, עדיף להתחיל בעדינות.
 
-יש לפסיכולוגים שם לזה: "התגרות שייכות אמיתית." Keltner פרסם ב-2001 שעלבונות משחקיים משפרים קשרים. הם מאותתים אמון. אתה יכול להגיד למישהו שהוא רמאי רק אם שניכם יודעים שלא בכל הלב. זה מבחן לחץ בזיווג שגם משעשע.
+ייתכן שגם עצם הפעילות המשותפת עושה טוב. [בניסויים של ארון ועמיתיו (2000)](https://doi.org/10.1037/0022-3514.78.2.273), זוגות שעשו יחד במשך שבע דקות משימה חדשה ומרגשת דירגו אחר כך את הקשר שלהם גבוה יותר מזוגות שעשו משימה משעממת. זה לא היה משחק קופסה, אבל לוח חדש וטיימר מתקתק הם לפחות צעד באותו כיוון.
 
-במשחקי מילים זה עושה משהו אחר. הוא הופך תרגיל אוצר מילים לסיפור. אנשים שלי עדיין מדברים על "אירוע שרה" מלפני שלוש שנים. היא שיחקה מילה שפיצלה את השולחן וויכוח של עשרים דקות על הכללים. אנחנו מעלים את זה כל חודש. בלי הויכוח הזה, הסיבוב הזה היה נשכח.
-
-כל ערב משחקים מייצר חומר כזה. בדיחות פנימיות, קטעים קבועים, התרות קבועות. מחקר על טעם ביחד ויחסים אומרים שזה חשוב. זוגות וחברים שעושים דברים מעניינים ביחד מדווחים על שביעות רצון יותר. משחקי מילים עולים על שני הדברים. לוח חדש בכל פעם, זמן שומר אדרנלין, תחרות שמרגישה כמו משהו על הכף. אפילו כשהדבר היחיד על הכף הוא מי קונה חטיפים בפעם הבאה.`,
+וויכוח טוב על הכללים יכול להחזיק שנים אחרי שכולם שכחו מי ניצח.`,
       },
       {
         title: 'סקראבל עם אבא ואמא',
-        content: `סקראבל כל יום ראשון כשגדלתי. בגיל 12? משעמם. בגיל 30? אולי הדבר החשוב ביותר שהם עשו בשבילי.
+        content: `הרבה ילדים משתעממים בערב הסקראבל המשפחתי, ומתגעגעים אליו אחרי שעזבו את הבית. זו שעה שבה כולם יושבים סביב אותו שולחן ואף אחד לא מסתכל בטלפון.
 
-Coyl-Shepherd וNewland עקבו אחרי משפחות ב-2013. משפחות ששיחקו משחקים יחד בקביעות? קשר חזק יותר, דברים בין הורים לילדים יותר טובים, שביעות רצון גבוה יותר. גם כשהם שלטו על דברים אחרים.
+למשחקי מילים יש כאן יתרון מעשי: לא כולם צריכים להיות באותה רמה. ילדה בת שבע יכולה לחפש "חתול" ו"כלב" בזמן שהמבוגרים מחפשים מילים ארוכות, ושניהם באמת משחקים. אפשר לתת לצעירים יותר זמן, או לתת לשני ילדים רשימה משותפת. מילים חדשות עולות מעצמן, וקל לשאול "מה זה אומר?" באמצע משחק.
 
-משחקי מילים בשפחה בעלת טריק: לא צריך שכולם טובים. האחיינית שלי התחילה בגיל שבע - מצאה חתול וכלב כשאני וחברים חיפשנו מילים ארוכות. עכשיו היא 11. בחודש שעבר היא ניצחה שניים מהבני נוער. בלא הוראה, בלא כרטיסיות. היא ספגה אוצר מילים מלשבת שם.
-
-גם סבים וארנים יחד? שתי צדדים מרוויחים. סבים מקבלים גירוי קוגניטיבי ובריאות חברתית - שתיים מגורמי ההגנה החזקים ביותר נגד הישנות קוגניטיבית. נכדות מקבלות אוצר מילים מבוגר שלא מנסה לעשות מולטיטסקינג.
-
-ב-2022 Educational Psychology Review קרא לזה "סביבת למידה עם חרדה נמוכה." משחקים יוצרים חום. חום מוריד חרדה. ילדות שוללות מילים יותר טוב ממשחק מאשר דרילים. הגיוני. אף אחד מעולם לא התוחך ממשחק בוגל עם סבתא.`,
+גם סבא וסבתא משתלבים יפה. ארגון הבריאות העולמי מונה בידוד חברתי בין גורמי הסיכון לדמנציה, ו[מציין שחשוב להישאר פעילים מבחינה חברתית וקוגניטיבית](https://www.who.int/news-room/fact-sheets/detail/dementia) כחלק מהמניעה. זו עצה על אורח חיים שלם, ולא סיבה להתייחס לבוגל כמו לתרופה. לשחק עם הנכדים שווה את זה בכל מקרה.`,
       },
       {
         title: 'תתחילו ערב משחקים',
-        content: `הכל שקראתי והכל שחוויתי מצביע לאותו כיוון. משחקי מילים עם אנשים זה טוב יותר. היתרונות הקוגניטיביים אמיתיים בכל מקרה. אבל הגרסה החברתית מוסיפה שכבות: אתה משחק יותר טוב, מרגיש יותר, זוכר יותר זמן, ויוצא קרוב יותר לאנשים ששיחקת איתם.
+        content: `לא צריך קהילה כדי להתחיל. צריך שניים או שלושה אנשים וערב פנוי.
 
-לא תכננתי קהילה סביב משחקי מילים. זה קרה. וואטסאפ עם ציונים יומיים. ערב חודשי. טורניר אונליין כשמישהו בטיול. אם מישהו היה אומר לי לפני חמש שנים "החוג הקבוע שלך יהיה חברי משחקי מילים," הייתי צוחק. אבל כך זה. האנשים האלה? אני רואה אותם הכי הרבה. הם בעלי הבדיחות הפנימיות הרבות ביותר שלי.
+הסוציולוג ריי אולדנבורג כתב על "המקום השלישי": בתי קפה, מספרות ומרכזים קהילתיים, שאינם בית ואינם עבודה. מגיעים בקביעות, אף אחד לא מצפה מכם להרבה, ואחרי זמן מה אתם שייכים. ערב משחקי מילים קבוע יכול להפוך למשהו כזה.
 
-Ray Oldenburg כתב על "המקום השלישי" - מרחבים חברתיים שלא בית או עבודה. בר, מספרה, מרכז קהילתי. אתה בא בקביעות, האוויר רגוע, הזהות נבנית לאט. ערב משחקי מילים הוא מקום שלישי. לא צריך להיות טוב. לא צריך למצוא מילים נדירות. פשוט בוא.
+שמרו על רף נמוך. בחרו יום קבוע, למשל יום חמישי הראשון בחודש. שימו את האותיות במקום שכולם רואים. שחקו סיבובים קצרים, כדי שגם מאחרים יוכלו להצטרף. הסכימו מראש על מילון, או אל תסכימו, אם אתם נהנים מהוויכוח. ועצרו כשעדיין רוצים עוד סיבוב.
 
-אז קח חברים. פתח חטיפים. כוונן טיימר. תתווכח על כללים. ראה מה קורה כשמפסיקים להיות לבד.
+קבוצת וואטסאפ עם הניקוד היומי שומרת על הקצב בין הערבים, וחברים שנמצאים בחו"ל יכולים להצטרף אונליין.
 
-שבע אותיות פוגעות אחרת כשכל החדר שומע.`,
+אז הזמינו חברים, פתחו חטיפים וכוונו טיימר. מילה של שבע אותיות כיפית יותר כשכל החדר שומע אותה.`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -224,112 +221,105 @@ Ray Oldenburg כתב על "המקום השלישי" - מרחבים חברתיי�
   },
   sv: {
     title: 'Ordspel är bättre med folk. Forskningen förklarar varför det känns så.',
-    subtitle: 'Om tävlingsinstinkt, skitsnack som bygger vänskap, och varför hjärnan vaknar till liv på ett sätt den aldrig gör när du sitter ensam med telefonen.',
+    heading: 'Varför ordspel känns annorlunda tillsammans med andra',
+    subtitle: 'Om tävlingsinstinkt, vänligt skitsnack och vad som händer när fler sätter sig vid bordet. Och om vad forskningen faktiskt säger.',
     category: 'Samhällsvetenskap',
     readTime: '11 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Fick en gång en främling på pendeln att spela Boggle fyra stationer för långt. Ingen av oss ångrade det.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel och om människorna man spelar med.',
     sections: [
       {
-        content: `Jag för ett kalkylark över mina ordspelsresultat. Har gjort det i två år nu. Varje omgång taggad: solo eller med andra. Solokolumnen är okej. Hyfsad. Men kolumnen för gruppspel ligger konsekvent 15 till 20 procent högre.
+        content: `Att lösa ett ordpussel ensam är ett trevligt sätt att fylla tio minuter. Sätt tre kompisar framför samma bokstäver och det blir genast högljuddare. Någon bråkar om stavningen, någon stönar när tiden går ut, och ett bra ord lever kvar långt efter att poängen är glömd.
 
-Länge trodde jag att jag bara ansträngde mig mer när någon satt mittemot. Delvis sant. Men den riktiga förklaringen är konstigare än så.
+Säg att någon hittar ett sjubokstavsord och genast får höra att hon är outhärdlig. Den reaktionen är svår att få av en telefon.
 
-Förra fredagen stod valet mellan att ligga i soffan med pussel eller att samla fyra kompisar, köpa chips och skrika åt varandra i tre timmar över ett bokstavsrutnät. Jag valde skrikandet. Någon gång under kvällen hittade jag ett sjubokstavsord och Erik kallade mig självgod, och den kombinationen av prestation plus social reaktion var, ja. Bättre än något poängrekord jag någonsin satt ensam.
-
-Det visar sig att hjärnan kör annorlunda mjukvara när andra människor är i rummet. Inte bildligt talat. Faktiskt andra neurala nätverk. Forskningen är överraskande tydlig på den punkten och den förändrade hur jag ser på någonting jag gjort slentrianmässigt i åratal.`,
+Varför förändrar sällskap spelet så mycket? En del av svaret ser man vid vilket köksbord som helst, och en del har undersökts. Här är vad forskningen täcker, var den tar slut och hur du tar med dig det bästa till din egen spelkväll.`,
       },
       {
-        title: 'Hjärnan solo, hjärnan med sällskap',
-        content: `Ensam aktiverar ordspel ungefär det du förväntar dig. Brocas område. Wernickes område. Dorsolaterala prefrontala cortex. Språkprocessering, arbetsminne, de vanliga.
+        title: 'Att spela ensam och att spela med andra',
+        content: `På egen hand är ett ordspel ett sökande. Du tittar på bokstäverna, går igenom orden du kan och skriver ner det som passar.
 
-Lägg till en enda människa och ett helt nytt nätverk vaknar. Neuroforskare kallar det "det sociala hjärnnätverket", vilket låter högtravande men egentligen bara är mediala prefrontala cortex, temporoparietala knutpunkten och bakre övre temporala sulcus som gör det de utvecklades för: lista ut vad den andra personen tänker.
+Med en person till finns det mer att hålla reda på. Vad har hon sett? Varför log hon just? Är det bäst att satsa på ett långt ord eller fyra snabba? Du letar fortfarande, men du läser också av den andra och försöker dölja att du har kört fast.
 
-Redcay och kollegor stoppade in folk i en fMRI-maskin 2010 och jämförde solo mot interaktiva uppgifter. De interaktiva tände upp mentaliseringsregioner rejält mer. Publicerades i Cerebral Cortex om du vill kolla själv.
+Hjärnavbildning ger en liten glimt av detta. [I en studie av Redcay och kollegor från 2010](https://doi.org/10.1016/j.neuroimage.2010.01.052) spelade personer enkla samarbetsspel med en levande partner via video, och resultatet jämfördes med att titta på en inspelning. Med en levande partner syntes mer aktivitet i områden som förknippas med socialt tänkande och belöning.
 
-Rent praktiskt: när jag spelar ensam letar jag efter ord. När jag spelar mot Erik letar jag efter ord OCH hakar på vad han kan ha sett OCH justerar strategi utifrån hans kroppsspråk OCH försöker dölja att jag kört fast. Hjärnan kör dubbelskift.
-
-Man skulle kunna tro att det är uttömmande. Tvärtom. Sociala nätverket och belöningssystemet aktiveras ihop. Mer kognitiv ansträngning, mer njutning. Konstig byteshandel, men jag tar den.`,
+Det var inte ordspel och ingen tävlade, så studien förklarar inte din fredagskväll på egen hand. Men den passar ihop med känslan av att en riktig människa på andra sidan gör skillnad.`,
       },
       {
-        title: 'Rivalitet gör dig smartare (till en viss gräns)',
-        content: `Decetys forskargrupp publicerade någonting 2004 som jag tänker på ofta. De sa till vissa deltagare att de tävlade mot en människa, andra att det var en dator. Ibland var "människan" i själva verket en algoritm. Spelade ingen roll. De som trodde att en riktig person satt på andra sidan visade högre aktivering i områden för belöningsförväntan och strategisk planering.
+        title: 'Rivalitet får dig att ta i (till en viss gräns)',
+        content: `De flesta av oss tar i lite extra när någon räknar poäng. Leon Festinger skrev om orsaken redan 1954: [människor bedömer sin egen förmåga genom att jämföra sig med andra](https://doi.org/10.1177/001872675400700202). I ett ordspel sker den jämförelsen varje omgång. Kompisen hittar ett ord du missade, och nu vill du ha nästa.
 
-Hjärnan bryr sig inte om sanningen. Den bryr sig om vad den tror.
+Att spela med någon och att spela mot någon verkar dessutom vara två olika saker. [I en hjärnavbildningsstudie från 2004](https://doi.org/10.1016/j.neuroimage.2004.05.025) lät Decety och kollegor personer spela ett datorspel ensamma, tillsammans med en partner eller mot en motståndare. Båda de sociala varianterna använde ett gemensamt nätverk för planering och styrning, och samarbete och tävling hade också egna områden.
 
-Det stämmer. När jag spelar mot en bot är jag engagerad. Lagom. Men när jag spelar mot någon som garanterat kommer håna mig om jag förlorar? Då jobbar varje neuron jag har på att hitta långa ord. Tävlingstrycket gör något som inget poängmål eller topplista kan replikera.
-
-Leon Festinger kallade det social jämförelseteori redan 1954. Vi bedömer oss själva i relation till andra, inte mot någon abstrakt standard. I ett ordspel kalibrerar varje ord motståndaren hittar din interna "är jag tillräckligt bra?"-mätare. Ligger du efter? Push harder. Ligger du före? Slappna inte av.
-
-Fast det finns ett tak. För mycket press flippar omkopplaren från "motiverad" till "ångestfylld", och ångestfyllda hjärnor är urusla på kreativ ordsökning. Sweetspoten är låginsats-tävling. Skryträttigheter, inget mer. Därför känns en avslappnad spelkväll så mycket bättre än en turnering.`,
+Det finns en gräns. Vissa låser sig när någon tittar på, och ett spel som känns som ett prov är inte roligt för någon. Låga insatser fungerar bäst: rätten att skryta, och kanske vem som köper snacks nästa gång.`,
       },
       {
         title: 'När alla hittar på saker samtidigt',
-        content: `Jackbox förstörde mig. Före Jackbox trodde jag att ordspel var en lugn, cerebral grej. Sen spelade jag Quiplash på en fest och insåg att ordlek inför publik är ett helt annat rus.
+        content: `Vissa ordspel är stillsamma, och i andra hittar alla på något samtidigt. I Quiplash skriver alla roliga svar och sedan röstar gruppen. Skratten kommer lika mycket från publiken som från spelet.
 
-Speldesigners kallar det "delat kreativt utrymme." Flera människor som genererar idéer samtidigt, studsar av varandra, och slutresultatet hamnar någonstans dit ingen av dem hade kommit ensam. En brasklapp dock: Osborns brainstorming-forskning från 1950-talet visade att individer faktiskt producerar fler idéer solo än i grupp, för grupper har social friktion. Folk håller tillbaka, pratar över varandra, självcensurerar.
+Fler personer ger däremot inte alltid fler idéer. [En metaanalys av brainstorming från 1991](https://doi.org/10.1207/s15324834basp1201_1) fann att grupper kom på färre och sämre idéer än lika många personer som arbetade var för sig.
 
-Men idéerna som faktiskt kommer ur grupper tenderar att vara märkligare och mer kreativa. Särskilt när formatet är rätt. Ordspel är rätt format. Du har struktur (måste vara ett riktigt ord), tidspress (ingen övertänkning), och direkt publikreaktion ("VÄNTA, är det där ett ORD?!").
+Ett spel med bokstavsrutnät löser det på ett snyggt sätt. Alla letar själva i två eller tre minuter, och sedan jämför man listorna tillsammans. Ingen behöver vänta på sin tur och ingen blir avbruten.
 
-Jag minns fortfarande en Boggle-runda för två år sen där min kompis hittade ZOEAE. Halva bordet påstod att det inte var ett ord. Hon drog upp ordboken. Det är plural av zoea, en kräftdjurslarv. Diskussionen varade längre än omgången. Det där är grejen med att spela med folk. Så där händer aldrig när du sitter med telefonen vid midnatt.
-
-Spegelneuroner är en del av förklaringen. När någon reagerar på ditt ord med genuin chock speglar din hjärna den känslan och förstärker den ursprungliga glädjen. Det blir en feedbackloop. Bra ord, stor reaktion, större känsla, försök toppa det nästa runda.`,
+Sedan kommer det bästa. Någon läser upp ett ord som ingen har hört, halva bordet säger att det inte finns och någon tar fram ordlistan. Diskussionen kan bli längre än själva omgången, och det är den man minns.`,
       },
       {
-        title: 'Så vad hände under pandemin då',
-        content: `Words With Friends fick 40 procent fler dagliga användare i mars 2020. Scrabble GO lanserades mitt under covid och laddades ner miljontals gånger. Folk satt instängda och behövde ett sätt att känna samhörighet som inte krävde ännu en Zoom-AW.
+        title: 'Så vad hände under pandemin?',
+        content: `Våren 2020 kunde många bara träffa sina vänner på en skärm. Ett vanligt videosamtal blir lätt stelt efter tjugo minuter, när alla har sagt att inget särskilt har hänt. Ett spel ger samtalet något att göra.
 
-Vuorre och kollegor publicerade en studie i Computers in Human Behavior 2021 som visade att socialt spelande under nedstängningen var kopplat till bättre psykisk hälsa. Men bara när det var faktisk interaktion fram och tillbaka. Att bara spela bredvid någon, eller asynkront utan att chatta, hade inte samma effekt. Kommunikationen var den aktiva ingrediensen.
+Ordspel passar bra till det. Reglerna är korta, ingen behöver särskild utrustning och det finns naturliga pauser för prat. Säg att fyra gamla kursare ses online varje torsdag. Första halvtimmen går åt till att bråka om ifall ett märkligt ord räknas. Den andra handlar om jobb, föräldrar och en katt som går över någons tangentbord, medan alla låtsas att spelet fortfarande pågår.
 
-Jag kan bekräfta det från egen erfarenhet. Jag och mina universitetskompisar startade en Boggle-kväll över Zoom den våren. Vi sa till oss själva att det handlade om spelet. Det handlade inte om spelet. Det handlade om att sitta en timme och skrika åt varandra om obskyra ord och sen tjugo minuter till och prata om livet medan vi låtsades att vi fortfarande diskuterade reglerna.
-
-När jag tänker tillbaka på 2020 är de där torsdagskvällarna bland de tydligaste minnena jag har. Inte för att spelen var bra. För att kontakten var det. Även genom en skärm, med dåligt ljud och någons katt som gick över tangentbordet, funkade det. Ordspelen gav oss en ursäkt att dyka upp för varandra utan att behöva säga "jag är ensam och behöver se ditt ansikte."`,
+Det fungerar fortfarande för vänner som bor långt ifrån varandra. Bestäm en fast kväll, låt mikrofonerna vara på och välj ett spel där alla spelar samtidigt. Ett drag här och ett där under tystnad kan vara en fin tråd mellan två personer, men det blir ingen gemensam kväll.`,
       },
       {
         title: 'Samma rum, helt annan grej',
-        content: `Brädspelscaféer gick från under 1 000 globalt 2015 till över 5 000 år 2023. Försäljningen av festspel har slagit alla andra brädspelskategorier sedan 2019. Aptiten för att spela ihop på riktigt dog inte under pandemin. Snarare blev folk hungrigare.
+        content: `I samma rum finns sådant som skärmen utelämnar. Knät som börjar studsa när någon har kört fast. Den lilla sucken åt ett dåligt rutnät. Ögonbrynet som åker upp när en kompis skriver ner något lite för självsäkert.
 
-Jag började hålla ordspelskväll en gång i månaden efter nedstängningarna. Upplägget är löjligt enkelt. Snacks, en timer, bokstavsbrickor, och vem som än dyker upp. Inga formella inbjudningar. Inga krångliga regler. Bara kom och spela.
+Grupper verkar också ha lättare att arbeta ihop på plats. [En metaanalys av Baltes och kollegor från 2002](https://doi.org/10.1006/obhd.2001.2961) jämförde gruppbeslut som fattades ansikte mot ansikte med beslut som fattades via dator. Grupperna online var långsammare, mindre effektiva och mindre nöjda. Det gällde beslutsfattande och inte spel, och tekniken har hunnit förändras sedan dess.
 
-Det som fortsätter förvåna mig är hur annorlunda det känns mot våra onlinesessioner. Online är kul, men i samma rum finns information som en skärm inte kan överföra. Någons knä som studsar för att de kört fast. Den lilla utandningen när rutnätet är dåligt. Ett höjt ögonbryn över bordet när din kompis spelar något oväntat.
+Upplägget kan vara enkelt. Snacks, en timer, bokstäver och de som dyker upp. Inga formella inbjudningar och inget regelhäfte. Om någon är ny räcker det oftast med en provomgång för att förklara allt.
 
-Baltes metaanalys från 2002 jämförde grupper som träffades fysiskt mot grupper som jobbade på distans. Fysiska grupper vann på koordination och kreativ problemlösning. Ingen överraskning kanske, men effektstorleken var större än jag väntade mig. Fysisk närhet förändrar hur folk tänker tillsammans, inte bara hur de känns om att vara tillsammans. När jag sitter mittemot någon fångar jag upp signaler jag aldrig skulle se genom en webbkamera, och de signalerna förändrar hur jag spelar.`,
+Säg att ni har en timme. Börja med en provomgång som inte räknas, så att alla hinner förstå reglerna. Spela sedan tre eller fyra omgångar på tre minuter och låt pratet däremellan ta den tid det tar. Avsluta med en sista omgång där alla spelar i par. Den som har legat sist hela kvällen får välja lagkamrat.
+
+Par är förresten ett bra knep även annars. Två personer viskar, pekar och kommer på olika ord, och den som är ovan har någon att luta sig mot. Det blir också mindre pinsamt att missa något när man är två om det.`,
       },
       {
         title: 'Att kalla sin kompis för ordbedragare är halva poängen',
-        content: `Ingen pratar om det här men skitsnacket är halva grejen.
+        content: `Skitsnacket är halva nöjet. Någon lägger PÅ för nästan inga poäng alls och blir kallad lexikal bedragare. Någon annan hittar ett sjubokstavsord och resten av bordet flämtar som en operapublik.
 
-Att kalla någon "lexikal bedragare" när de spelar PÅ för två poäng. Att flåma teatraliskt när motståndaren hittar ett sjubokstavsord. Den fejkade ilskan, den spelade förtvivlan, agg som varar exakt tills nästa omgång börjar.
+Att retas är tveeggat, vilket [en översikt av Keltner och kollegor från 2001](https://doi.org/10.1037/0033-2909.127.2.229) beskriver. Det kan uppfattas som vänligt eller fientligt, beroende på situationen och på vem som retas. Mellan vänner som vet att det är på skoj kan det vara ett tecken på tillit. Med någon ny vid bordet är det klokt att börja försiktigt.
 
-Psykologer har ett begrepp för det: affiliativ retsamhet. Keltners forskargrupp publicerade någonting om det 2001 som visade att lekfulla förnärmelser faktiskt stärker sociala band. De signalerar tillit. Du kan bara kalla någon fuskare om ni båda vet att du inte menar det. Det är ett relationstest som också fungerar som underhållning.
+Att göra något livligt tillsammans kan också vara bra för relationen. [I experiment av Aron och kollegor (2000)](https://doi.org/10.1037/0022-3514.78.2.273) fick par ägna sju minuter åt en ny och spännande uppgift. Efteråt gav de sin relation högre betyg än par som hade gjort något tråkigt. Uppgiften var inget sällskapsspel, men ett nytt rutnät och en tickande klocka pekar åtminstone åt samma håll.
 
-Men i ordspel gör skitsnacket något mer. Det förvandlar en ordförrådsövning till en berättelse. Min kompiskrets refererar fortfarande till Maja-incidenten. Tre år sen spelade hon QOPH (en hebreisk bokstav, tekniskt godkänt) och utlöste en tjugo minuter lång regeldebatt som klöv rummet. Vi tar upp det minst en gång i månaden. Utan bråket hade den omgången varit glömd nästa morgon.
-
-Varje spelkväll producerar sådant material. Interna skämt, återkommande bits, revanschmatcher. Och forskningen om delade nya upplevelser och relationskvalitet säger att det här spelar roll. Par och vänkretsar som gör spännande saker ihop rapporterar högre tillfredsställelse. Ordspel checkar båda boxarna om man spelar dem rätt. Nytt rutnät varje gång, tidspress som håller adrenalinet uppe, och precis tillräckligt tävlingsspänning för att det ska kännas som att något står på spel. Även när det enda som står på spel är vem som köper snacks nästa gång.`,
+Och ett bra regelbråk kan överleva resultatet med flera år.`,
       },
       {
-        title: 'Scrabble med föräldrar var viktigare än du tror',
-        content: `Jag spelade Scrabble med mina föräldrar varje söndagskväll under hela uppväxten. Vid tolv tyckte jag det var det tråkigaste som fanns. Vid trettio insåg jag att det kanske var en av de viktigaste sakerna de gjorde för mig.
+        title: 'Ordspel med hela familjen',
+        content: `Många barn tycker att familjens Scrabble-kväll är tråkig och saknar den när de har flyttat hemifrån. Det är en timme då alla sitter vid samma bord och ingen tittar på mobilen.
 
-En longitudinell studie av Coyl-Shepherd och Newland, publicerad i Journal of Family Issues 2013, följde familjer över tid. De som spelade spel ihop regelbundet hade starkare sammanhållning, bättre kommunikation mellan föräldrar och barn, och högre tillfredsställelse. Det höll även när de kontrollerade för andra familjeaktiviteter som gemensamma måltider eller delade hobbyer.
+Ordspel har en praktisk fördel här, för alla behöver inte ligga på samma nivå. En sjuåring kan leta efter KATT och SOL medan de vuxna jagar längre ord, och båda spelar på riktigt. Ge den yngsta extra tid, eller låt två barn dela på en lista. Nya ord dyker upp av sig själva, och det är lätt att fråga "vad betyder det?" mitt i ett spel.
 
-Ordspel har en specifik fördel för familjer: alla behöver inte vara på samma nivå. Min systerdotter började komma på spelkvällarna vid sju, hittade KAT och SOL medan de vuxna jagade längre ord. Hon är elva nu. Förra månaden slog hon två av de vuxna. Ingen formell undervisning, inga gloslappar. Hon absorberade ordförråd genom att sitta vid bordet.
+Om någon alltid vinner blir det lätt tråkigt för resten. Ge då den starkaste spelaren en egen regel, till exempel att bara ord på fem bokstäver eller fler räknas. Eller räkna hela bordets ord tillsammans och försök slå förra veckans summa. Då är det plötsligt bra att mormor ser ord som ingen annan ser.
 
-Det finns nyare forskning om morföräldrar och barnbarn som spelar ihop som jag tycker är intressant. Båda sidor vinner. Morföräldern får kognitiv stimulans och social kontakt, som är två av de starkaste skyddsfaktorerna mot kognitivt förfall. Barnet får ordförråd och odelad uppmärksamhet från en vuxen som inte försöker multitaska.
+Låt barnen läsa upp sina egna listor. De är ofta stoltare över ett konstigt ord än över poängen, och de vuxna får en chans att förklara vad ordet betyder.
 
-En forskningsöversikt i Educational Psychology Review från 2022 kallade det "lågintensiv lärandemiljö." Spel skapar värme. Värme minskar prestationsångesten som gör inlärning svårare. Barn behåller nya ord bättre när de plockar upp dem under lek än när någon driller dem med flashcards. Vilket är logiskt. Ingen har någonsin blivit stressad av att spela Boggle med mormor.`,
+Mor- och farföräldrar passar också bra in. Världshälsoorganisationen räknar social isolering till riskfaktorerna för demens och [lyfter fram att det är viktigt att hålla sig socialt och kognitivt aktiv](https://www.who.int/news-room/fact-sheets/detail/dementia) i det förebyggande arbetet. Det rådet gäller ett helt sätt att leva och gör inte Boggle till medicin. Att spela med barnbarnen är värt det ändå.`,
       },
       {
         title: 'Starta en spelkväll. På riktigt.',
-        content: `Allt jag läst och allt jag upplevt pekar åt samma håll. Ordspel är bättre med folk. De kognitiva fördelarna är verkliga hursomhelst, solo eller socialt. Men den sociala versionen lägger till lager som solo inte kan röra: du spelar bättre, du känner mer, du minns det längre, och du hamnar närmare de människor du spelade med.
+        content: `Du behöver inget färdigt gäng för att börja. Det räcker med två eller tre personer och en ledig kväll.
 
-Jag hade inte för avsikt att bygga en gemenskap kring ordspel. Det bara hände. En gruppchatt där vi delar dagliga resultat. En spelkväll i månaden. Någon onlineturnering när någon är bortrest. Hade du sagt till mig för fem år sen att min mest stabila umgängeskrets skulle vara "ordspelsvänner" hade jag skrattat. Men så är det. Det är de människorna jag träffar oftast. De jag har flest interna skämt med.
+Sociologen Ray Oldenburg skrev om "tredje platser": kaféer, frisörsalonger och samlingslokaler som varken är hem eller jobb. Man kommer regelbundet, ingen kräver särskilt mycket och efter ett tag hör man dit. En återkommande ordspelskväll kan bli något liknande.
 
-Sociologen Ray Oldenburg skrev om "tredje platser," sociala rum som varken är hemma eller jobbet. Barer, frisörer, möten. Platser dit du kommer regelbundet, stämningen är avslappnad, och tillit byggs gradvis. En ordspelskväll är en tredje plats. Du behöver inte vara bra. Du behöver inte kunna obskyra ord. Du behöver bara dyka upp.
+Håll ribban låg. Välj en fast dag, till exempel första torsdagen i månaden. Lägg bokstäverna så att alla ser dem. Spela korta omgångar så att den som kommer sent kan hoppa in. Enas om en ordlista i förväg, eller låt bli om ni gillar att bråka. Sluta medan alla fortfarande vill ta en omgång till.
 
-Så. Samla några kompisar. Öppna chips. Ställ en timer. Bråka om huruvida QI räknas. (Det gör det. Det är den cirkulerande livskraften i kinesisk filosofi, och jag tar den striden med vem som helst.) Se vad som händer när du slutar pussla ensam och börjar pussla ihop.
+En gruppchatt med dagens resultat håller i gång det hela mellan kvällarna, och den som är bortrest kan vara med online.
 
-Sjubokstavsordet träffar annorlunda när hela rummet hör det.`,
+Bestäm också hur ni löser tvister. Den enklaste regeln är att den som lägger ordet måste kunna förklara det, och att ordlistan avgör om ingen ger sig. Låt samma person slå upp orden hela kvällen, så slipper ni leta i tre olika appar samtidigt.
+
+Skriv gärna upp kvällens bästa ord på en lapp och sätt den på kylen. Efter några månader har ni en lista som säger mer om gruppen än någon poängtabell, och den är rolig att läsa för den som inte var med.
+
+Så bjud in några kompisar, öppna chipsen och ställ en timer. Ett sjubokstavsord är roligare när hela rummet hör det.`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -339,116 +329,105 @@ Sjubokstavsordet träffar annorlunda när hela rummet hör det.`,
   },
   ja: {
     title: '一人で解いてる場合じゃない：誰かと遊ぶとワードゲームの脳が変わる話',
-    subtitle: 'スコアが上がる。記憶に残る。友達が増える。全部、科学的に説明がつく。',
+    heading: '誰かと遊ぶワードゲームは、なぜ一人のときと違うのか',
+    subtitle: 'ほかの人が加わるとゲームはどう変わるのか。研究で分かっていることと分かっていないこと、そしてゲーム会の始め方。',
     category: '社会科学',
     readTime: '11分',
     authorName: 'ワードオタク',
-    authorBio: '電車で隣の人をボグルに巻き込み、降りる駅を4つ過ぎさせた前科あり。後悔はしていない。',
+    authorBio: 'LexiClashの創設者。ワードゲームと、それを一緒に遊ぶ人たちについて書いています。',
     sections: [
       {
-        content: `2年分のワードゲームのスコアを記録している。我ながらどうかと思うけど、やめられない。
+        content: `一人で単語パズルを解くのは、10分ほど過ごすのにちょうどいい。ところが同じ文字を友達3人と囲むと、急ににぎやかになる。綴りで揉め、時間切れにうめき、点数を忘れたあとも良い単語だけは覚えている。
 
-面白いのは、一人で遊んだ時と誰かと遊んだ時でスコアを分けて記録していること。一人の列はまあ普通。悪くない。でも誰かと遊んだ列は、一貫して15〜20%高い。
+たとえば誰かが7文字の単語を見つけて、隣の友達に「調子に乗るな」と即座に言われる。こういう反応は、スマホからはなかなか返ってこない。
 
-最初は「人に見られてるから頑張ってるだけでしょ」と思ってた。それも多少あるだろう。でも本当の理由はもっと変で、もっと面白い。
-
-先週の金曜、友達4人を呼んでお菓子広げて3時間ぶっ通しで遊んだ。途中で7文字の単語を見つけた時、友達に「調子乗んな」と即座に言われて、そのやりとりだけで今まで出したどのハイスコアよりも気持ちよかった。
-
-なぜか。人がいると脳のソフトウェアが切り替わるからだ。比喩じゃなく、実際に別の神経ネットワークが起動する。この研究結果を知ってから、何年もなんとなくやってたことの見え方が完全に変わった。`,
+人がいるだけで、なぜこんなに変わるのか。答えの一部は食卓を見れば分かるし、一部は研究もされている。ここでは、研究で分かっていること、その限界、そして自分たちのゲーム会に活かせそうなことを紹介する。`,
       },
       {
-        title: '一人の脳、みんなの脳',
-        content: `一人でワードゲームをやる時に動くのは、まあ予想通りの場所だ。ブローカ野。ウェルニッケ野。背外側前頭前皮質。言語処理と作業記憶。教科書的。
+        title: '一人で遊ぶとき、誰かと遊ぶとき',
+        content: `一人で遊ぶワードゲームは、要するに探し物だ。文字を眺め、知っている単語を思い浮かべ、合うものを書いていく。
 
-ところが相手が一人でも加わると、全然別の回路が目を覚ます。
+相手が一人加わると、気にすることが増える。相手は何を見つけたのか。今なぜ笑ったのか。長い単語を一つ狙うか、短いのを四つ取るか。探しながら相手の様子も読み、自分が詰まっていることは隠そうとする。
 
-神経科学では「社会脳ネットワーク」と呼ばれていて、内側前頭前皮質とか側頭頭頂接合部とか、要するに「相手が何考えてるか読む」ための装置一式が稼働し始める。2010年にRedcayたちがfMRIで一人作業と対人作業を比較した実験がある。対人条件では「心の理論」に関わる領域が明らかに強く反応していた。Cerebral Cortex掲載。
+脳画像の研究から、その一端がうかがえる。[Redcayらの2010年の研究](https://doi.org/10.1016/j.neuroimage.2010.01.052)では、参加者がビデオ越しに生身の相手と簡単な協力ゲームをし、録画を見ているときと比べた。生身の相手がいるときのほうが、社会的な認知や報酬に関わる領域の活動が高かった。
 
-具体的に何が起きてるかというと、一人プレイ中は単語を探すだけ。対人プレイ中は単語を探しながら、相手が何を見つけそうか予測して、体の動きから状況を読んで、自分が詰まってることを悟られないようにしている。脳の仕事量は倍。
-
-でも不思議と疲れない。社会脳と報酬系が同時に動くから、負荷が増えるほど快感も増えるという変な取引が成立している。`,
+ワードゲームではないし、競争もしていないので、これだけで金曜の夜の盛り上がりを説明することはできない。それでも、向こう側に本物の人がいると違う、という感覚とは合っている。`,
       },
       {
-        title: '競争すると賢くなる（限度はあるけど）',
-        content: `Decetyのグループが2004年にやった実験が面白い。被験者に「人間と対戦してます」と伝える場合と「コンピュータと対戦してます」と伝える場合を比較した。実際には相手がアルゴリズムの時もある。でも関係なかった。人間が相手だと信じた被験者は、報酬予測と戦略的計画に関わる領域が強く活性化した。
+        title: '競争するとつい頑張る（限度はあるけど）',
+        content: `誰かが点数をつけていると、たいていの人は少し頑張る。その理由について、レオン・フェスティンガーは1954年に[「人は他者と比べることで自分の能力を判断する」](https://doi.org/10.1177/001872675400700202)と書いた。ワードゲームでは、この比較が毎ラウンド起こる。見逃した単語を友達が見つけると、次は自分が見つけたくなる。
 
-脳は真実に興味がない。信念に反応する。
+一緒に遊ぶことと競い合うことは、別の作業でもあるらしい。[Decetyらの2004年の脳画像研究](https://doi.org/10.1016/j.neuroimage.2004.05.025)では、参加者がコンピュータゲームを一人で、相手と協力して、または相手と競って遊んだ。協力でも競争でも、計画や制御に関わる共通のネットワークが働き、それぞれに固有の領域もあった。
 
-これ、体感でもわかる。botが相手だと普通に集中できる。でも負けたら確実にいじられる友達が相手の時は、全神経が長い単語を探しに行く。リーダーボードやハイスコア目標では再現できない何かが、対人の競争圧にはある。
-
-1954年にフェスティンガーが提唱した社会的比較理論がまさにこれで、人は抽象的な基準じゃなく他者との相対評価で自分を測る。ワードゲームなら、相手が見つけた単語一つ一つが「自分、大丈夫？」メーターを動かしてくる。
-
-ただし、圧がかかりすぎると話が変わる。「やる気」が「不安」にひっくり返ると、創造的な単語探しがガタ落ちする。ちょうどいいのは、負けてもお菓子代を出すくらいの軽い賭け。だからカジュアルなゲーム会が一番楽しい。`,
+とはいえ、限度はある。見られていると固まる人もいるし、試験のように感じるゲームは誰にとっても楽しくない。賭けるのは自慢する権利と、せいぜい次のお菓子代くらいがちょうどいい。`,
       },
       {
-        title: 'あの空間で起きていること',
-        content: `Jackboxを初めてやった時、ワードゲームに対する認識が壊れた。それまで「静かに頭を使う遊び」だと思ってたのが、Quiplashをパーティーでやった瞬間、ライブの観客がいる言葉遊びは完全に別の薬だと気づいた。
+        title: '全員が同時に考えるゲーム',
+        content: `静かなワードゲームもあれば、全員が同時に何かをひねり出すものもある。Quiplashでは、みんなが面白い答えを書き、そのあと投票する。笑いはゲームからも、見ている人たちからも生まれる。
 
-ゲームデザインの用語で「共有創造空間」という概念がある。複数人が同時にアイデアを出すと、一人では到達できない場所にたどり着く、という話。ただこれ、実はちょっと注意が必要で、1950年代のオズボーンのブレスト研究では、個人の方がグループよりアイデアの数は多いという結果が出ている。集団だと遠慮したり、かぶったりするから。
+ただし、人数が増えればアイデアも増えるとは限らない。[ブレインストーミングに関する1991年のメタ分析](https://doi.org/10.1207/s15324834basp1201_1)では、グループで出したアイデアは、同じ人数が別々に考えた場合より数が少なく、質も低かった。
 
-でもグループから出てくるアイデアは、質的に変で面白いものが多い。特にフォーマットが合っている時。ワードゲームはまさにそのフォーマット。構造がある（実在する単語じゃないとダメ）、時間制限がある（考えすぎる暇がない）、観客の即時反応がある（「え、それ単語なの！？」）。
+文字盤のゲームは、この問題をうまく避けている。全員がそれぞれ2、3分探し、そのあと一緒に答え合わせをする。順番を待つ人も、話をさえぎられる人もいない。
 
-2年前のボグルで友達がZOEAEを出した時のことを今でも覚えてる。テーブルの半分が「そんな単語ない」と言い張って、友達が辞書を引いたらzoea（甲殻類の幼生）の複数形だった。その議論はラウンドより長く続いた。深夜に一人でスマホをいじってたら絶対に生まれない体験。
-
-ミラーニューロンがこの仕組みの一端を担っている。自分の出した単語に誰かが本気で驚くと、脳がその感情を鏡写しにして元の快感を増幅する。フィードバックループが回り始めて、次のラウンドでもっとすごい単語を探したくなる。`,
+面白いのはそこからだ。誰かが聞いたこともない単語を読み上げ、テーブルの半分が「そんな単語はない」と言い張り、誰かが辞書を引く。議論がラウンドより長引くこともあるし、あとで思い出すのもたいていそちらだ。`,
       },
       {
         title: '2020年に起きたこと',
-        content: `Words With Friendsの日次アクティブユーザーは2020年3月に40%増えた。Scrabble GOはパンデミックのど真ん中にリリースされて数百万ダウンロード。みんな家に閉じ込められて、Zoom飲み以外のつながり方を探してた。
+        content: `2020年の春、友達と会う手段が画面しかなかった人は多い。普通のビデオ通話は、全員が「特に変わりない」と言い終えた20分後あたりから気まずくなる。ゲームがあれば、通話にやることができる。
 
-ワードゲームがその受け皿になったのは偶然じゃない。
+ワードゲームはこれに向いている。ルールは短く、特別な道具もいらず、おしゃべりできる合間もある。たとえば昔からの友達4人が、毎週木曜にオンラインで集まるとしよう。最初の30分は、変な単語が有効かどうかで揉める。残りの30分は仕事や親の話、誰かのキーボードの上を歩く猫の話になり、全員がまだゲーム中のふりをしている。
 
-Vuorreたちが2021年にComputers in Human Behaviorに出した論文によると、ロックダウン中のソーシャルゲーミングはメンタルヘルスの改善と相関していた。ただし条件がある。実際にやりとりが発生している場合に限る。横で同時にプレイするだけとか、チャットなしの非同期対戦では効果がなかった。コミュニケーションそのものが有効成分だった。
-
-正直に言うと、あの時期に大学の友達と始めた毎週のZoomボグルは、ゲームのためにやっていたわけじゃない。マイナーな単語が辞書に載ってるかで1時間揉めて、そのあと20分くらいルールの話をするフリをしながら近況報告をする。それが目的だった。
-
-2020年を振り返ると、木曜夜のボグル会は一番はっきり残っている記憶の一つだ。ゲームの内容じゃなくて、あのつながりが良かったから。音声は途切れるし、誰かの猫がキーボードの上を歩くし、それでも成立してた。「寂しいから顔見せて」とは誰も言えなかったけど、ワードゲームがその言い訳になってくれた。`,
+離れて暮らす友達となら、今でも使える方法だ。曜日を決め、マイクは開けたままにし、全員が同時に遊べるゲームを選ぶ。黙ってたまに一手ずつ打つ遊び方も、二人をつなぐ糸としては悪くない。ただ、一緒に過ごした夜にはならない。`,
       },
       {
         title: '同じ部屋で遊ぶということ',
-        content: `ボードゲームカフェは2015年に世界で1,000軒未満だったのが、2023年には5,000軒を超えた。パーティーゲームの売上は2019年からずっと他のカテゴリーを上回っている。対面で一緒に遊びたいという欲求は、パンデミックで消えるどころかむしろ強まった。
+        content: `同じ部屋で遊ぶと、画面では抜け落ちるものが見えてくる。詰まった人の膝が揺れ始める。ひどい盤面に小さなため息が出る。友達が自信満々に何かを書くと、誰かの眉が上がる。
 
-自分はロックダウン明けから月1のワードゲーム会をやっている。準備は簡単。お菓子、タイマー、文字タイル、あとは来る人。招待状なし。複雑なルールなし。来て、遊ぶ。
+グループの作業も、対面のほうが進めやすいようだ。[Baltesらの2002年のメタ分析](https://doi.org/10.1006/obhd.2001.2961)は、対面でのグループの意思決定と、コンピュータを介した意思決定を比べた。コンピュータを介したグループのほうが時間がかかり、効果も満足度も低かった。これはゲームではなく意思決定の話だし、当時と今では技術も違う。
 
-毎回驚くのは、オンラインと全然違うこと。画面越しでも楽しいけど、対面だと画面では伝わらない情報が流れてくる。詰まってる人の膝の揺れ。ハズレの盤面を見た時の小さなため息。予想外の単語を出した友達に向ける片眉。
+準備は簡単でいい。お菓子、タイマー、文字、そして来られる人。正式な招待状も、分厚いルールブックもいらない。初めての人がいたら、練習を1ラウンドやれば説明はほとんど済む。
 
-Baltesたちが2002年に出したメタ分析では、対面グループとリモートグループを比較して、対面が協調性と創造的問題解決で勝っていた。想像はつくけど、効果量が思ったより大きかった。物理的に近くにいると、考え方自体が変わる。一緒にいる気分だけじゃなく、一緒に考える能力が変わる。`,
+1時間あるとしたら、こんな流れはどうだろう。まず点数をつけない練習ラウンドで、全員にルールをつかんでもらう。そのあと3分のラウンドを3、4回。合間のおしゃべりは好きなだけ長くていい。最後は二人一組のラウンドで締めくくり、その夜ずっと最下位だった人が相方を選ぶ。
+
+二人一組は、ほかの場面でも使いやすい。小声で相談し、指をさし合い、それぞれ違う単語に気づく。慣れていない人にも頼れる相手ができるし、見落としても恥ずかしさは半分で済む。`,
       },
       {
-        title: '煽りの効用',
-        content: `誰もあまり言わないけど、煽りがゲームの半分を占めている。
+        title: '煽り合いの楽しさと加減',
+        content: `煽り合いは楽しみの半分だ。2文字の単語でわずかな点を取った人が「語彙の詐欺師」と呼ばれる。別の誰かが7文字の単語を見つけると、テーブル全体がオペラの観客のように息をのむ。
 
-2文字の単語で2点を取った友達に「語彙力の詐欺師」と言い放つ。相手が7文字の単語を見つけた時に大げさに絶望する。嘘の怒り、芝居がかった悔しさ、次のラウンドが始まった瞬間に消える恨み。
+からかいには二つの顔がある。[Keltnerらの2001年のレビュー](https://doi.org/10.1037/0033-2909.127.2.229)によると、状況や相手によって、親しみにも敵意にもなる。冗談だと分かり合っている友達どうしなら、信頼のしるしにもなるだろう。初めて来た人がいるときは、様子を見ながら控えめに始めたい。
 
-心理学ではこれを「親和的からかい」と呼ぶ。Keltnerのグループが2001年に発表した研究で、遊び心のある悪口が社会的絆を強化することが示されている。信頼のシグナルだ。相手をインチキ呼ばわりできるのは、お互いに本気じゃないとわかっている時だけ。関係性のストレステストであり、同時にエンターテインメント。
+一緒に何か刺激的なことをするのも、関係に良いのかもしれない。[Aronらの実験（2000年）](https://doi.org/10.1037/0022-3514.78.2.273)では、新しくてわくわくする課題を7分間一緒にしたカップルは、退屈な課題をしたカップルより、そのあと自分たちの関係を高く評価した。課題はボードゲームではなかったが、毎回変わる盤面と迫る制限時間は、少なくとも同じ方向を向いている。
 
-ワードゲームだと、煽りにはもう一つ効果がある。語彙の練習をストーリーに変える。うちのグループには「サラ事件」と呼ばれる伝説がある。3年前にサラがQOPH（ヘブライ文字の名前。一応有効）を出して、部屋が真っ二つに割れる20分のルール論争が勃発した。月に一度は話題に上る。あの口論がなければ、あのラウンドは翌朝には忘れられていた。
-
-毎回のゲーム会がこういう素材を生む。内輪ネタ、定番のいじり、因縁の対決。新しい体験を共有したカップルや友人グループは満足度が高いという研究結果があるけど、ワードゲームはその条件を見事に満たす。毎回違う盤面、時間制限のアドレナリン、何かがかかっている感じ。たとえ賭かっているのが「次のお菓子は誰が買うか」だけだとしても。`,
+それに、ルールをめぐる良い口論は、勝敗が忘れられたあとも何年も語り継がれる。`,
       },
       {
-        title: '子供の頃の家族スクラブル、意外と大事だったかもしれない',
-        content: `毎週日曜の夜に親とスクラブルをやっていた。12歳の時はこの世で一番退屈な時間だと思ってた。30歳になって、親がやってくれた中で最も重要なことの一つだったんじゃないかと気づいた。
+        title: '家族で遊ぶワードゲーム',
+        content: `家族でやるスクラブルは、子どもの頃は退屈でも、家を出てから懐かしくなることが多い。全員が同じテーブルに座り、誰もスマホを見ていない1時間だからだ。
 
-Coyl-ShepherdとNewlandが2013年にJournal of Family Issuesに出した縦断研究がある。定期的にゲームをする家族は、結束が強く、親子のコミュニケーションが良く、満足度が高かった。食事を一緒にするとか他の活動の影響を除外しても、この結果は変わらなかった。
+ワードゲームには、全員が同じレベルでなくても遊べるという実用的な良さがある。7歳の子が「ねこ」「いぬ」を探す横で大人が長い単語を狙っていても、どちらも本当に遊んでいる。小さい子には時間を長めにあげたり、子ども二人で一枚のリストを使わせたりしてもいい。新しい単語は自然に出てくるし、ゲームの途中なら「それ、どういう意味？」とも聞きやすい。
 
-ワードゲームの家族向きなところは、全員が同じレベルじゃなくても成り立つこと。姪っ子は7歳からゲーム会に参加して、大人が長い単語を探す横で「ねこ」「いぬ」を見つけていた。今は11歳。先月、大人2人に勝った。教材もフラッシュカードも使ってない。ただテーブルに座って吸収しただけ。
+いつも同じ人が勝つと、ほかの人は飽きてしまう。そんなときは、一番強い人だけに「5文字以上の単語しか数えない」といった特別ルールをつけてみよう。テーブル全員の単語数を合計し、先週の記録を超えることを目標にする手もある。そうなると、誰も気づかない単語を見つけるおばあちゃんが頼もしい。
 
-祖父母と孫のゲーム研究も興味深い。祖父母側は認知的刺激と社会的関わりを得る。これは認知機能低下に対する最も強い防御因子のうちの二つだ。孫の側は語彙と、マルチタスクしていない大人からの集中した注目を得る。
+子どもには、自分のリストを声に出して読んでもらうといい。点数より変わった単語のほうを自慢したがることも多く、大人が意味を説明するきっかけにもなる。
 
-2022年のEducational Psychology Reviewのレビューはこれを「低不安学習環境」と呼んでいた。ゲームは温かさを生む。温かさは学習を妨げるパフォーマンス不安を下げる。フラッシュカードで叩き込まれるより、遊びの中で拾った単語の方が定着する。まあそうだろう。おばあちゃんとのボグルでストレスを感じた人はいない。`,
+祖父母も参加しやすい。世界保健機関（WHO）は、社会的孤立を認知症のリスク要因の一つに挙げ、[社会的にも認知的にも活動的でいること](https://www.who.int/news-room/fact-sheets/detail/dementia)を予防のうえで大切だとしている。これは暮らし方全体についての助言で、ボグルが薬になるという話ではない。それでも、孫と遊ぶ時間にはそれだけの価値がある。`,
       },
       {
         title: 'ゲーム会、やろう',
-        content: `読んできた研究も、自分の体験も、全部同じ方向を向いている。ワードゲームは人と一緒の方がいい。認知的な効果はソロでもある。でも対人だと、プレイの質が上がり、感情が深くなり、記憶に残りやすくなり、一緒に遊んだ相手との距離が縮まる。ソロでは手が届かない層がいくつもある。
+        content: `始めるのにコミュニティは必要ない。二、三人と、空いている夜が一つあればいい。
 
-ワードゲームでコミュニティを作ろうと思ったわけじゃない。気づいたらそうなっていた。スコアを共有するグループチャット。月1の対面ゲーム会。誰かが出張中の時のオンライントーナメント。5年前に「一番よく会う友達がワードゲーム仲間になるよ」と言われたら笑っていたと思う。でもそうなった。一番内輪ネタが多い相手がこの人たちだ。
+社会学者のレイ・オルデンバーグは「第三の場所」について書いた。カフェや床屋、公民館のような、家でも職場でもない場所のことだ。定期的に顔を出し、多くを求められず、そのうち自分の居場所になる。定例のワードゲーム会も、そういう場所になれる。
 
-社会学者のレイ・オルデンバーグは「第三の場所」について書いた。家でも職場でもない社会的空間。バー、床屋、コミュニティセンター。定期的に顔を出して、空気がゆるくて、気づいたら居場所になっている場所。ワードゲーム会はまさにそれだ。上手くなくていい。マニアックな単語を知ってなくていい。ただ来ればいい。
+ハードルは低くしておこう。「毎月第一木曜」のように日を決める。文字は全員に見える場所に置く。遅れて来た人も入れるように、ラウンドは短くする。使う辞書は先に決めておく。揉めるのが好きなら、決めなくてもいい。そして、まだ「もう一回」と言っているうちに終わる。
 
-だから。友達を誘って。お菓子を開けて。タイマーをセットして。「気」が有効かどうかで揉めて。（有効だ。中国哲学における生命エネルギーの循環のことで、文句がある人には全力で反論する。）一人で解いてた時間を、誰かと一緒に解く時間に変えてみてほしい。
+毎日のスコアを送り合うグループチャットがあると、会と会の間も続いていく。出張中の友達はオンラインで参加できる。
 
-7文字の単語、部屋中に聞こえた方が気持ちいいから。`,
+揉めたときの決め方も、先に話しておくと楽だ。一番簡単なのは「出した人が意味を説明できること」。それでも決着がつかなければ辞書に従う。調べる係を一人に決めておけば、三つのアプリを同時に開いて探すこともない。
+
+その夜の一番良かった単語を紙に書いて、冷蔵庫に貼っておくのもおすすめだ。数か月もすると、点数表よりずっとその仲間らしい一覧ができあがる。来られなかった人が読んでも楽しい。
+
+だから友達を誘って、お菓子を開けて、タイマーをセットしよう。7文字の単語は、部屋中に聞こえたほうが楽しい。`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -457,242 +436,238 @@ Coyl-ShepherdとNewlandが2013年にJournal of Family Issuesに出した縦断�
     scrabbleAlternativeCta: '日本語ワードゲームをプレイ',
   },
   es: {
-    title: 'Juegos de palabras con amigos: por que tu cerebro los necesita mas de lo que crees',
-    subtitle: 'La neurociencia detras de gritar, competir y encontrar palabras imposibles cuando hay gente mirando.',
+    title: 'Juegos de palabras con amigos: por qué tu cerebro los necesita más de lo que crees',
+    heading: 'Por qué los juegos de palabras se sienten distintos con amigos',
+    subtitle: 'Qué cambia cuando se suma gente a la partida, qué dice y qué no dice la investigación, y cómo montar tu propia noche de juegos.',
     category: 'Ciencia Social',
     readTime: '11 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Llevo una hoja de calculo con mis puntuaciones de los ultimos dos anos. Si, lo se. Pero los datos no mienten.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras y sobre la gente con la que se juegan.',
     sections: [
       {
-        content: `Tengo un dato raro. Llevo dos anos registrando mis puntuaciones en juegos de palabras, separadas por si jugue solo o con gente. La columna de "solo" es decente. Nada del otro mundo. La columna de "con amigos" es consistentemente un 15-20% mas alta.
+        content: `Resolver un pasatiempo de palabras a solas es una forma agradable de pasar diez minutos. Pon a tres amigos delante de las mismas letras y la cosa se vuelve mucho más ruidosa. Se discute la ortografía, se protesta cuando se acaba el tiempo, y una buena palabra se recuerda mucho después de olvidar los puntos.
 
-Al principio pense que era puro ego. O sea, claro que te esfuerzas mas cuando alguien te esta mirando. Pero resulta que la explicacion real es bastante mas rara que "no quiero quedar mal delante de mis amigos."
+Digamos que alguien encuentra una palabra de siete letras y el amigo de al lado le suelta un "eres insoportable". Esa reacción no te la da el móvil.
 
-El viernes pasado me pase tres horas jugando con cuatro amigos. Snacks por todas partes, gritos, risas. En un momento encontre una palabra de siete letras y mi amigo Carlos me dijo "eres insoportable." La verdad es que ese momento me dio mas satisfaccion que cualquier puntuacion alta que haya conseguido solo en mi vida. Y no es una metafora. Tu cerebro activa redes neuronales completamente diferentes cuando hay otras personas en la ecuacion. La ciencia sobre esto es bastante contundente, y me cambio la forma de ver algo que llevaba anos haciendo sin pensar.`,
+¿Por qué cambia tanto el juego con compañía? Parte de la respuesta se ve en cualquier mesa de cocina, y parte se ha estudiado. Aquí tienes lo que abarca la investigación, dónde se queda corta y cómo llevarte lo mejor a tu noche de juegos.`,
       },
       {
-        title: 'Lo que pasa en tu cerebro cuando dejas de jugar solo',
-        content: `Las zonas que se activan jugando solo son las esperables. Area de Broca, area de Wernicke, corteza prefrontal dorsolateral. Procesamiento del lenguaje. Memoria de trabajo. Lo tipico.
+        title: 'Jugar a solas y jugar con alguien',
+        content: `A solas, un juego de palabras es una búsqueda. Miras las letras, repasas las palabras que conoces y apuntas lo que encaja.
 
-Metes a una sola persona mas y se enciende una segunda red entera. Los neurocientificos la llaman "red del cerebro social", que suena grandilocuente pero basicamente es la corteza prefrontal medial, la union temporoparietal y el surco temporal superior posterior haciendo lo que evolucionaron para hacer: intentar adivinar que piensa el otro.
+Con una persona más hay más cosas que vigilar. ¿Qué habrá visto? ¿Por qué acaba de sonreír? ¿Conviene ir a por una palabra larga o a por cuatro cortas? Sigues buscando, pero también lees al otro jugador e intentas que no note que estás atascado.
 
-En 2010, el equipo de Redcay metio gente en una maquina de fMRI y comparo tareas en solitario con tareas interactivas. Las zonas de mentalizacion se activaron significativamente mas en la condicion social. Lo publicaron en Cerebral Cortex, por si quieres buscarlo.
+Las imágenes cerebrales permiten asomarse un poco a esto. [En un estudio de Redcay y colegas de 2010](https://doi.org/10.1016/j.neuroimage.2010.01.052), los participantes jugaron a juegos cooperativos sencillos con una persona en directo por vídeo, y se comparó con ver una grabación. Con la persona en directo hubo más actividad en regiones relacionadas con la cognición social y la recompensa.
 
-En la practica esto significa que cuando juego solo, busco palabras. Cuando juego con Carlos enfrente, busco palabras Y vigilo que podria encontrar el Y ajusto mi estrategia segun su lenguaje corporal Y intento que no note que estoy atascado. Mi cerebro esta haciendo multitarea de una forma que nunca hace en solitario.
-
-Pensarias que eso agota. Pues no. La red social y el sistema de recompensa se activan juntos. Mas esfuerzo cognitivo, mas placer. Un intercambio raro, pero lo acepto.`,
+No eran juegos de palabras ni había competencia, así que el estudio no explica por sí solo tu noche del viernes. Pero encaja con la sensación de que tener a una persona real al otro lado se nota.`,
       },
       {
-        title: 'Competir contra personas te hace mas listo (hasta cierto punto)',
-        content: `Hay un estudio del grupo de Decety de 2004 que me viene a la cabeza constantemente. A unos participantes les dijeron que competian contra otra persona, a otros que contra un ordenador. A veces la "persona" era en realidad un algoritmo. Daba igual. Los que creian que habia un humano al otro lado mostraron mayor activacion en zonas de anticipacion de recompensa y planificacion estrategica.
+        title: 'Competir hace que te esfuerces más (hasta cierto punto)',
+        content: `Casi todos nos esforzamos un poco más cuando alguien lleva la cuenta. Leon Festinger escribió sobre el motivo en 1954: [las personas juzgan sus propias capacidades comparándose con los demás](https://doi.org/10.1177/001872675400700202). En un juego de palabras, esa comparación llega en cada ronda. Tu amigo encuentra una palabra que se te escapó y ahora quieres la siguiente.
 
-Al cerebro le da igual la verdad. Le importa lo que crees.
+Además, jugar con alguien y jugar contra alguien parecen ser tareas distintas. [En un estudio de neuroimagen de 2004](https://doi.org/10.1016/j.neuroimage.2004.05.025), Decety y colegas pidieron a los participantes que jugaran a un videojuego solos, con un compañero o contra un rival. Las dos versiones sociales compartían una red relacionada con la planificación y el control, y la cooperación y la competencia tenían también regiones propias.
 
-Esto cuadra totalmente con mi experiencia. Contra un bot, bien. Estoy presente. Pero contra alguien que se que me va a vaciar si pierdo? Cada neurona que tengo se pone a buscar palabras largas. La presion competitiva hace algo que no puedes replicar con una tabla de clasificacion.
-
-Leon Festinger llamo a esto teoria de la comparacion social alla por 1954. Nos evaluamos en relacion a otras personas, no en relacion a un estandar abstracto. En un juego de palabras, cada palabra que encuentra tu rival recalibra tu metro interno de "lo estoy haciendo bien o no." Vas detras? A apretar. Vas delante? Ni te relajes.
-
-Eso si, hay un techo. Demasiada presion y pasas de "motivado" a "ansioso", y un cerebro ansioso es pesimo encontrando palabras creativas. El punto ideal es la competencia de bajo riesgo. Derechos a fardar y poco mas. Probablemente por eso una noche de juegos casual sienta tan bien comparada con un torneo.`,
+Tiene su límite. Hay quien se bloquea cuando lo miran, y un juego que parece un examen no divierte a nadie. Lo mejor es apostar poco: el derecho a presumir y, como mucho, quién compra los snacks la próxima vez.`,
       },
       {
         title: 'Cuando todo el mundo se pone creativo a la vez',
-        content: `Jackbox me arruino. Antes de Jackbox pensaba que los juegos de palabras eran una actividad tranquila, cerebral. Luego jugue Quiplash en una fiesta y descubri que los juegos de palabras con publico en directo son una droga completamente distinta.
+        content: `Hay juegos de palabras tranquilos y otros en los que todos inventan algo a la vez. En Quiplash, cada uno escribe una respuesta graciosa y luego el grupo vota. Las risas salen tanto del público como del juego.
 
-Los disenadores de juegos lo llaman "espacio creativo compartido." Varias personas generando ideas al mismo tiempo, rebotando unas contra otras, y el resultado del grupo acaba en un sitio donde ninguno habria llegado solo. Bueno, con un matiz. La investigacion de Osborn sobre brainstorming en los anos 50 encontro que los individuos producen mas ideas solos que en grupo, porque los grupos tienen friccion social. La gente se corta, se interrumpe, se autocensura.
+Eso sí, más gente no siempre significa más ideas. [Un metaanálisis de 1991 sobre la lluvia de ideas](https://doi.org/10.1207/s15324834basp1201_1) encontró que los grupos producían menos ideas, y de menor calidad, que el mismo número de personas trabajando por separado.
 
-Pero las ideas que SI salen de los grupos tienden a ser mas raras y creativas, sobre todo cuando el formato es el adecuado. Los juegos de palabras son el formato adecuado. Tienes estructura (tiene que ser una palabra real), presion de tiempo (no le des muchas vueltas), y reaccion inmediata del publico ("ESPERA, eso es una PALABRA?!").
+Los juegos de cuadrícula esquivan el problema con elegancia. Todos buscan por su cuenta durante dos o tres minutos y después comparan las listas juntos. Nadie espera su turno y nadie se queda con la palabra en la boca.
 
-Me acuerdo de una ronda hace un par de anos donde una amiga encontro ZOEAS. Media mesa dijo que no existia. Busco el diccionario. Es el plural de zoea, una larva de crustaceo. La discusion duro mas que la ronda. Ese tipo de experiencia no te la da jugar con el movil a las doce de la noche.
-
-Las neuronas espejo tienen algo que ver con que esto funcione. Cuando ves a alguien reaccionar a tu palabra con sorpresa genuina, tu cerebro refleja esa emocion y amplifica el placer original. Se convierte en un bucle. Buena palabra, reaccion grande, sensacion mas grande, intentar superarla en la siguiente ronda.`,
+Y entonces llega lo mejor. Alguien lee una palabra que nadie conoce, media mesa asegura que no existe y otro saca el diccionario. La discusión puede durar más que la ronda, y suele ser lo que se recuerda.`,
       },
       {
-        title: 'Lo que paso en 2020',
-        content: `Words With Friends gano un 40% mas de usuarios diarios en marzo de 2020. Scrabble GO se lanzo en plena pandemia y acumulo millones de descargas. La gente estaba encerrada y necesitaba una forma de sentirse conectada que no requiriera otro "after" por Zoom.
+        title: 'Lo que pasó en 2020',
+        content: `En la primavera de 2020, mucha gente solo podía ver a sus amigos en una pantalla. Una videollamada normal se vuelve incómoda a los veinte minutos, cuando todos han dicho ya que no hay novedades. Un juego le da a la llamada algo que hacer.
 
-Un trabajo de Vuorre y colegas publicado en Computers in Human Behavior en 2021 encontro que jugar videojuegos socialmente durante el confinamiento se asociaba con mejor salud mental. Pero solo cuando el juego implicaba interaccion real de ida y vuelta. Jugar al lado de alguien, o jugar de forma asincrona sin hablar, no tenia el mismo efecto. La comunicacion era el ingrediente activo.
+Los de palabras van muy bien para eso. Las reglas son cortas, no hace falta nada especial y hay pausas naturales para hablar. Digamos que cuatro viejos amigos quedan en línea todos los jueves. La primera media hora se va en discutir si una palabra rara vale. La segunda, en el trabajo, los padres y un gato que camina por el teclado de alguien, mientras todos fingen que la partida sigue.
 
-Puedo confirmar esto desde mi experiencia. Mis amigos de la universidad y yo montamos una noche de Boggle semanal por Zoom esa primavera. Nos deciamos que era por el juego. No era por el juego. Era pasar una hora gritandonos sobre si tal palabra cuenta, y luego veinte minutos mas poniendose al dia de la vida mientras haciamos como que seguiamos discutiendo las reglas.
-
-Cuando miro atras a 2020, esas noches de los jueves son de los recuerdos mas nitidos que tengo. No porque las partidas fueran buenas. Porque la conexion lo era. Incluso a traves de una pantalla, con audio malo y el gato de alguien caminando sobre el teclado, funcionaba. Los juegos de palabras nos daban una excusa para estar ahi los unos para los otros sin tener que decir "me siento solo y necesito verte."`,
+Todavía funciona con los amigos que viven lejos. Elige una noche fija, deja los micrófonos abiertos y busca un juego en el que todos jueguen a la vez. Una jugada suelta de vez en cuando, en silencio, puede ser un hilo bonito entre dos personas, pero no es una noche compartida.`,
       },
       {
-        title: 'En la misma habitacion es otro juego',
-        content: `Los cafes de juegos de mesa pasaron de menos de 1.000 en todo el mundo en 2015 a mas de 5.000 en 2023. Los juegos de fiesta llevan desde 2019 vendiendo mas que cualquier otra categoria de juegos de mesa. Hay un apetito claro por jugar juntos en persona que la pandemia no mato. Si acaso, dejo a la gente con mas ganas.
+        title: 'En la misma habitación es otro juego',
+        content: `Jugar en la misma habitación añade cosas que la pantalla deja fuera. La rodilla que empieza a moverse cuando alguien está atascado. El suspiro ante una cuadrícula mala. La ceja que se levanta cuando un amigo apunta algo con demasiada seguridad.
 
-Yo empece a organizar una noche mensual de juegos de palabras cuando se acabaron los confinamientos. El montaje es ridiculo de simple. Snacks, un cronometro, fichas de letras y quien se apunte. Sin invitaciones formales. Sin reglas complicadas. Solo ven y juega.
+Los grupos también parecen trabajar mejor en persona. [Un metaanálisis de Baltes y colegas de 2002](https://doi.org/10.1006/obhd.2001.2961) comparó decisiones de grupo tomadas cara a cara con decisiones tomadas por ordenador. Los grupos conectados por ordenador fueron más lentos, menos eficaces y quedaron menos satisfechos. Se trataba de tomar decisiones, no de jugar, y la tecnología ha cambiado desde entonces.
 
-Lo que me sigue sorprendiendo es lo diferente que se siente respecto a las sesiones online. Online mola, pero en persona hay informacion fluyendo que una pantalla no transmite. La rodilla de alguien rebotando porque esta atascado. Ese suspiro pequeno cuando la cuadricula es mala. Una ceja levantada al otro lado de la mesa cuando tu amigo juega algo inesperado.
+El montaje puede ser muy sencillo: algo de picar, un cronómetro, letras y quien se apunte. Sin invitaciones formales ni manual de reglas. Si alguien no conoce el juego, una ronda de prueba se lo explica casi todo.
 
-Baltes y colegas hicieron un metaanalisis en 2002 comparando grupos presenciales con remotos. Presencial ganaba en coordinacion y resolucion creativa de problemas. No es ninguna sorpresa, pero el tamano del efecto era mayor de lo que esperaba. La proximidad fisica cambia como la gente piensa junta, no solo como se siente estando junta. Cuando estoy sentado enfrente de alguien, pillo senales que nunca notaria por una webcam, y esas senales cambian mi forma de jugar.`,
+Digamos que tienen una hora. Empiecen con una ronda de prueba que no cuente, para que todos entiendan las reglas. Después, tres o cuatro rondas de tres minutos, y que la charla entre una y otra dure lo que tenga que durar. Para terminar, una última ronda por parejas, en la que elige compañero quien haya ido último toda la noche.
+
+Jugar por parejas funciona bien en cualquier momento. Dos personas cuchichean, señalan y ven palabras distintas, y quien tiene menos práctica cuenta con alguien en quien apoyarse. Además, da menos vergüenza que se te escape algo cuando son dos.`,
       },
       {
-        title: 'El poder de llamar a tu amigo farsante lexico',
-        content: `Nadie habla de esto pero el vacile es la mitad de la gracia.
+        title: 'El poder de llamar a tu amigo farsante léxico',
+        content: `El vacile es la mitad de la gracia. Alguien juega EN por casi nada y se gana el título de "farsante léxico". Otro encuentra una palabra de siete letras y toda la mesa ahoga un grito como el público de una ópera.
 
-Llamar a alguien "farsante lexico" cuando juega EN por dos puntos. La exclamacion teatral cuando tu rival encuentra una palabra de siete letras. La indignacion fingida, la devastacion de broma, los rencores que duran exactamente hasta que empieza la siguiente ronda.
+Las bromas entre amigos tienen dos caras, como describe [una revisión de Keltner y colegas de 2001](https://doi.org/10.1037/0033-2909.127.2.229). Pueden resultar amistosas u hostiles, según la situación y según quién las haga. Entre amigos que saben que va en broma, pueden ser una señal de confianza. Con alguien nuevo en la mesa, mejor empezar con suavidad.
 
-Los psicologos tienen un termino para esto: burla afiliativa. El grupo de Keltner publico un trabajo en 2001 mostrando que los insultos juguetones en realidad refuerzan los lazos sociales. Son una senal de confianza. Solo puedes llamar a alguien tramposo si los dos sabeis que no lo dices en serio. Es un test de estres de la relacion que ademas funciona como entretenimiento.
+Hacer algo animado juntos también puede sentarle bien a una relación. [En unos experimentos de Aron y colegas (2000)](https://doi.org/10.1037/0022-3514.78.2.273), las parejas que dedicaron siete minutos a una tarea nueva y emocionante valoraron después mejor su relación que las que hicieron una aburrida. No era un juego de mesa, pero una cuadrícula nueva y un reloj en marcha van, como poco, en la misma dirección.
 
-Pero en los juegos de palabras, el vacile hace algo mas. Convierte un ejercicio de vocabulario en una historia. Mi grupo de amigos todavia habla del Incidente de Laura. Hace tres anos jugo QUOF (si, existe) y desato un debate de veinte minutos que dividio la mesa. Lo sacamos a relucir al menos una vez al mes. Sin la discusion, esa ronda se habria olvidado para la manana siguiente.
-
-Cada noche de juegos genera este tipo de material. Chistes internos, bromas recurrentes, revancha pendientes. La investigacion sobre experiencias nuevas compartidas y calidad de las relaciones dice que esto importa. Parejas y grupos de amigos que hacen cosas emocionantes juntos reportan mayor satisfaccion. Los juegos de palabras cumplen ambos requisitos si juegas bien. Cuadricula nueva cada vez, la presion del tiempo manteniendo la adrenalina, y la tension competitiva justa para que sientas que algo esta en juego. Aunque lo unico en juego sea quien compra los snacks la proxima vez.`,
+Y una buena discusión sobre las reglas puede durar años más que el marcador.`,
       },
       {
-        title: 'Puede que el Scrabble con tus padres fuera mas importante de lo que piensas',
-        content: `Jugaba Scrabble con mis padres todos los domingos por la noche. A los doce me parecia lo mas aburrido del universo. A los treinta me di cuenta de que probablemente fue una de las cosas mas importantes que hicieron por mi.
+        title: 'Juegos de palabras en familia',
+        content: `A muchos niños les aburre la noche familiar de Scrabble y la echan de menos cuando se van de casa. Es una hora en la que todos se sientan a la misma mesa y nadie mira el móvil.
 
-Un estudio longitudinal de Coyl-Shepherd y Newland, publicado en el Journal of Family Issues en 2013, siguio a familias durante anos. Las que jugaban juntas con regularidad tenian mejor cohesion, mejor comunicacion entre padres e hijos, y puntuaciones mas altas de satisfaccion. Y esto se mantenia incluso controlando otras actividades familiares como cenar juntos o aficiones compartidas.
+Los juegos de palabras tienen aquí una ventaja práctica: no hace falta que todos tengan el mismo nivel. Una niña de siete años puede buscar SOL y PAN mientras los adultos persiguen palabras más largas, y las dos cosas son jugar de verdad. Dale más tiempo al más pequeño, o deja que dos niños compartan lista. Las palabras nuevas salen solas, y en mitad de una partida es fácil preguntar "¿qué significa eso?".
 
-Los juegos de palabras tienen una ventaja concreta para las familias: no necesitan que todos esten al mismo nivel. Mi sobrina empezo a venir a las noches de juegos con siete anos, encontrando SOL y PAN mientras los adultos buscaban palabras mas largas. Ahora tiene once. El mes pasado le gano a dos adultos. Sin clases formales, sin fichas de estudio. Simplemente absorbio vocabulario sentandose a la mesa.
+Si siempre gana la misma persona, los demás se cansan. Una solución es ponerle una regla propia, por ejemplo que solo le valgan las palabras de cinco letras o más. Otra es sumar las palabras de toda la mesa e intentar superar el total de la semana anterior. Entonces viene muy bien que la abuela vea palabras que nadie más ve.
 
-Hay una linea de investigacion mas reciente sobre juegos entre abuelos y nietos que me parece interesante. Los dos salen ganando. El abuelo recibe estimulacion cognitiva y conexion social, que son dos de los factores protectores mas fuertes contra el deterioro cognitivo. El nino recibe exposicion a vocabulario y atencion exclusiva de un adulto que no esta intentando hacer tres cosas a la vez.
+Deja que los niños lean sus propias listas en voz alta. Muchas veces están más orgullosos de una palabra rara que de los puntos, y los adultos tienen ocasión de explicar qué significa.
 
-Una revision de 2022 en Educational Psychology Review llamo a esto "entorno de aprendizaje de baja ansiedad." Los juegos crean calidez. La calidez reduce la ansiedad de rendimiento que dificulta el aprendizaje. Los ninos retienen mejor las palabras nuevas cuando las aprenden jugando que cuando alguien se las machaca con fichas. Lo cual tiene todo el sentido del mundo. A nadie le ha dado estres jugando Boggle con la abuela.`,
+Los abuelos también encajan bien. La Organización Mundial de la Salud incluye el aislamiento social entre los factores de riesgo de la demencia y [destaca la importancia de mantenerse activo social y cognitivamente](https://www.who.int/news-room/fact-sheets/detail/dementia) para prevenirla. Es un consejo sobre una forma de vida entera y no convierte el Boggle en una medicina. Jugar con los nietos merece la pena de todos modos.`,
       },
       {
         title: 'Monta una noche de juegos. En serio.',
-        content: `Todo lo que he leido y todo lo que he vivido apunta en la misma direccion. Los juegos de palabras son mejores con gente. Los beneficios cognitivos son reales de cualquier forma, solo o en grupo. Pero la version social anade capas que la solitaria no puede tocar: juegas mejor, sientes mas, lo recuerdas mas tiempo, y terminas mas cerca de las personas con las que jugaste.
+        content: `No necesitas una comunidad para empezar. Bastan dos o tres personas y una noche libre.
 
-No me propuse crear una comunidad alrededor de los juegos de palabras. Simplemente paso. Un grupo de WhatsApp donde compartimos puntuaciones diarias. Una noche presencial al mes. Algun torneo online cuando alguien esta de viaje. Si me hubieran dicho hace cinco anos que mi circulo social mas constante iba a ser "los amigos de los juegos de palabras", me habria reido. Pero asi es. Son las personas que veo mas a menudo. Con las que tengo mas chistes internos.
+El sociólogo Ray Oldenburg escribió sobre los "terceros lugares": cafés, peluquerías y centros comunitarios que no son ni la casa ni el trabajo. Vas con regularidad, nadie te exige mucho y con el tiempo sientes que formas parte. Una noche fija de juegos de palabras puede llegar a ser algo así.
 
-El sociologo Ray Oldenburg escribio sobre los "terceros lugares", espacios sociales que no son ni casa ni trabajo. Bares, peluquerias, centros comunitarios. Sitios donde vas con regularidad, el ambiente es relajado, y la sensacion de pertenencia va llegando poco a poco. Una noche de juegos de palabras es un tercer lugar. No tienes que ser bueno. No tienes que conocer palabras raras. Solo tienes que aparecer.
+Pon el listón bajo. Elige un día fijo, como el primer jueves del mes. Coloca las letras donde todos las vean. Juega rondas cortas para que puedan sumarse los que llegan tarde. Conviene acordar un diccionario antes de empezar, salvo que discutir sea parte de la gracia. Y para cuando todavía haya ganas de otra ronda.
 
-Asi que nada. Junta a unos amigos. Abre algo para picar. Pon un cronometro. Discutid sobre si QI vale. (Vale. Es la fuerza vital circulante en la filosofia china, y le discuto a quien haga falta.) Mira que pasa cuando dejas de jugar solo y empiezas a jugar con gente.
+Un grupo de WhatsApp con las puntuaciones del día mantiene el ritmo entre una noche y otra, y quien esté de viaje puede unirse en línea.
 
-La palabra de siete letras pega distinto cuando la oye toda la sala.`,
+Decidan también cómo se resuelven las disputas. La regla más sencilla es que quien juega la palabra tiene que saber explicarla, y que el diccionario decide si nadie cede. Si una sola persona se encarga de buscar durante toda la noche, se ahorran tener tres aplicaciones abiertas a la vez.
+
+Y apunta la mejor palabra de cada noche en un papel pegado a la nevera. Al cabo de unos meses tendrán una lista que dice más del grupo que cualquier marcador, y que divierte incluso a quien no estuvo.
+
+Así que invita a unos amigos, abre algo de picar y pon el cronómetro. Una palabra de siete letras se disfruta más cuando la oye toda la sala.`,
       },
     ],
     backToBlog: 'Volver al blog',
-    tryDaily: 'Prueba el desafio diario',
+    tryDaily: 'Prueba el desafío diario',
     practice: 'Jugar multijugador',
     scrabbleAlternativeCta: 'Jugar Scrabble Online en Español',
   },
   ru: {
     title: 'Словесные игры с друзьями — совсем другое дело (вот почему)',
-    subtitle: 'Твой мозг буквально переключается на другое ПО, когда в комнате появляются люди. Наука это доказывает.',
+    heading: 'Почему играть в слова с друзьями совсем не то же самое, что одному',
+    subtitle: 'Что меняется, когда к игре присоединяются другие люди, что об этом говорят исследования и как устроить свой вечер игр.',
     category: 'Социальная наука',
     readTime: '11 минут',
     authorName: 'Ohad Fisher',
-    authorBio: 'Однажды принудил незнакомца в поезде играть в Boggle четыре остановки дольше, чем ему было нужно. Оба рады.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх и о людях, с которыми в них играют.',
     sections: [
       {
-        content: `У меня есть таблица. Два года данных о том, как я играю в словесные игры — одна колонка для одиночных игр, другая для игр с людьми. Колонка «в одиночку» выглядит прилично. Колонка «с друзьями» консистентно выше на 15-20%.
+        content: `Решать словесную головоломку в одиночку — приятный способ провести десять минут. Посадите перед теми же буквами трёх друзей, и станет намного громче. Кто-то спорит о написании, кто-то стонет, когда кончается время, а удачное слово помнят ещё долго после того, как забыли счёт.
 
-Сначала я думал, что это просто эго. Конечно, ты стараешься больше, когда кто-то смотрит. Но оказалось, что настоящее объяснение намного странней.
+Допустим, кто-то нашёл слово из семи букв, и сосед тут же сообщает: «Ты невыносим». От телефона такой реакции не дождёшься.
 
-На прошлой пятнице я собрал четырёх друзей, запастись закусками, и мы три часа подряд кричали друг на друга над буквами. На какой-то момент я нашел слово из семи букв. Друг сказал: «Ты невыносим.» И знаешь что? Этот момент, эта реакция — это стоило больше, чем любой рекорд, который я когда-либо ставил в одиночку. И это не метафора.
-
-Мозг включает совершенно другие нейронные сети, когда в комнате появляются другие люди. Не образно. Буквально разные сети. Исследования по этому совершенно ясны, и как только я это узнал, всё изменилось.`,
+Почему компания так меняет игру? Часть ответа видна за любым кухонным столом, а часть изучали учёные. Вот что охватывают исследования, где они заканчиваются и что из этого пригодится на вашем собственном вечере игр.`,
       },
       {
-        title: 'Мозг в одиночку и мозг с компанией',
-        content: `Словесная игра в одиночку активирует то, что ты ожидаешь. Область Брока, область Вернике, дорсолатеральная префронтальная кора. Стандартная языковая обработка, рабочая память. Учебник.
+        title: 'Играть одному и играть в компании',
+        content: `В одиночку словесная игра — это поиск. Вы смотрите на буквы, перебираете знакомые слова и записываете то, что подходит.
 
-Добавь одного человека — и вся новая сеть просыпается. Нейробиологи называют это «сетью социального мозга». Медиальная префронтальная кора, височно-теменное соединение, задняя верхняя височная борозда. По сути, все системы, которые эволюционировали для одного: понять, что думает другой человек.
+Когда появляется ещё один человек, следить приходится за большим. Что он уже увидел? Почему только что улыбнулся? Искать одно длинное слово или четыре коротких? Вы по-прежнему ищете, но ещё и наблюдаете за соперником и стараетесь не показать, что застряли.
 
-Redcay с коллегами в 2010 году запихнули людей в аппарат fMRI и сравнили одиночные задачи с интерактивными. При интерактивных условиях регионы, отвечающие за ментализацию, активировались намного сильнее. Опубликовано в Cerebral Cortex, если хочешь проверить.
+Исследования мозга позволяют немного заглянуть внутрь. [В работе Редкей и коллег 2010 года](https://doi.org/10.1016/j.neuroimage.2010.01.052) люди играли в простые совместные игры с живым партнёром по видеосвязи, и это сравнивали с просмотром записи. С живым партнёром активность была выше в областях, связанных с социальным мышлением и вознаграждением.
 
-На практике это значит: когда я играю в одиночку, я ищу слова. Когда я играю с кем-то ещё, я ищу слова, отслеживаю, что может найти противник, стратегически планирую, и пытаюсь скрыть, что я завис. Двойная работа. И мозг это делает не каждый день.
-
-Должно быть утомительно. Но нет. Социальная сеть мозга и система вознаграждения активируются вместе. Больше когнитивной нагрузки, больше удовольствия. Странная сделка, но я согласен.`,
+Это были не словесные игры, и никто не соревновался, так что само по себе исследование не объясняет ваш вечер пятницы. Но оно согласуется с ощущением, что живой человек по ту сторону многое меняет.`,
       },
       {
-        title: 'Почему соперничество делает тебя умнее',
-        content: `Группа Decety опубликовала в 2004 году кое-что дикое. Они сказали людям: «Ты играешь против человека» или «Ты играешь против компьютера.» Иногда «человек» был на самом деле алгоритмом. Не имело значения. Те, кто верил, что противник человек, показывали повышенную активность в регионах стратегического планирования и предвкушения награды.
+        title: 'Почему соперничество заставляет стараться',
+        content: `Большинство из нас старается чуть сильнее, когда кто-то ведёт счёт. Леон Фестингер писал о причине ещё в 1954 году: [люди судят о своих способностях, сравнивая себя с другими](https://doi.org/10.1177/001872675400700202). В словесной игре такое сравнение происходит каждый раунд. Друг нашёл слово, которое вы пропустили, и теперь вам хочется найти следующее.
 
-Мозг не интересует истина. Его интересует то, во что ты веришь.
+К тому же играть вместе и играть друг против друга, похоже, разные задачи. [В исследовании 2004 года](https://doi.org/10.1016/j.neuroimage.2004.05.025) Десети и коллеги просили участников играть в компьютерную игру в одиночку, вместе с партнёром или против соперника. В обоих случаях с другим человеком работала общая сеть, связанная с планированием и контролем, но у сотрудничества и соревнования были и свои отдельные области.
 
-Это совершенно совпадает с моим опытом. Против бота — я заинтересован. Нормально. Но против кого-то, кто точно будет меня высмеивать, если я проиграю? Каждый нейрон ищет длинные слова. Конкурентное давление делает что-то, что таблица лидеров никогда не сможет повторить.
-
-Festinger называл это теорией социального сравнения еще в 1954 году. Мы оцениваем себя не по абстрактным стандартам, а в сравнении с другими людьми. В словесной игре каждое слово, которое нашел противник, пересчитывает твой внутренний счётчик «я достаточно хорош?» Отстаёшь? Давай напрягайся. Впереди? Не расслабляйся.
-
-Но есть предел. Слишком много давления — и ты переходишь из режима мотивации в режим тревоги, а тревожный мозг ужасен в поиске творческих слов. Идеальная точка — низко-ставочная конкуренция. Только право похвастаться. Вот почему спокойный вечер игр кажется намного лучше турнира.`,
+Но есть и предел. Кто-то теряется, когда на него смотрят, а игра, похожая на экзамен, никому не в радость. Лучше всего работают низкие ставки: право похвастаться и, может быть, кто в следующий раз покупает закуски.`,
       },
       {
         title: 'Когда все начинают придумывать одновременно',
-        content: `Jackbox разрушил мне представление о словесных играх. Раньше я думал, что это тихое, мозговое занятие. Потом я играл Quiplash на вечеринке и понял, что словесные игры перед публикой — это совсем другая наркотик.
+        content: `Одни словесные игры тихие, а в других все придумывают что-то одновременно. В Quiplash каждый пишет смешной ответ, а потом компания голосует. Смешно становится и от самой игры, и от реакции остальных.
 
-Дизайнеры игр называют это «общим творческим пространством». Несколько людей генерируют идеи одновременно, отскакивают друг от друга, и результат группы оказывается в месте, куда никто из них не пришел бы один. Хотя тут надо быть честным: исследование Osborn о брейнштормах в 1950-х годах показало, что люди индивидуально генерируют больше идей, чем в группах. Группы имеют социальное трение. Люди стесняются, говорят одновременно, цензурируют себя.
+При этом больше людей не всегда значит больше идей. [Метаанализ исследований мозгового штурма 1991 года](https://doi.org/10.1207/s15324834basp1201_1) показал, что в группах идей было меньше и они были слабее, чем у того же числа людей, работавших по отдельности.
 
-Но идеи, которые выходят из групп, они странные и креативные. Особенно когда формат правильный. Словесные игры — правильный формат. Есть структура (должно быть настоящее слово), временное давление (без переанализирования), и мгновенная реакция публики («Погодите, это слово?!»).
+Игры с полем букв изящно обходят эту проблему. Две-три минуты каждый ищет сам, а потом все вместе сравнивают списки. Никто не ждёт своей очереди, и никого не перебивают.
 
-Я помню рауд два года назад, когда подруга нашла ZOEA. Полстола сказало, что такого слова нет. Она нашла словарь. Это множественное число от zoea — личинка ракообразного. Дебаты длились дольше, чем сам раунд. Такого не будет, если ты одна сидишь с телефоном в полночь.
-
-Зеркальные нейроны причастны к этому. Когда кто-то искренне удивляется твоему слову, твой мозг зеркалит эту эмоцию и усиливает исходное удовольствие. Обратная связь начинает крутиться. Хорошее слово, большая реакция, сильнее ощущение, попытка превзойти на следующем раунде.`,
+А дальше начинается самое интересное. Кто-то читает слово, которого никто не знает, половина стола уверяет, что такого нет, и кто-нибудь достаёт словарь. Спор может затянуться дольше самого раунда, и обычно запоминается именно он.`,
       },
       {
         title: 'Что было в 2020 году',
-        content: `Words With Friends получил на 40% больше ежедневных пользователей в марте 2020 года. Scrabble GO запустился посередине пандемии и скачался миллионы раз. Люди были запертой и нуждались в способе чувствовать связь, которая не требовала ещё один Zoom after work.
+        content: `Весной 2020 года многие могли видеть друзей только на экране. Обычный видеозвонок минут через двадцать становится неловким: все уже сказали, что ничего нового. Игра даёт такому звонку занятие.
 
-Vuorre и коллеги опубликовали в Computers in Human Behavior в 2021 году, что социальный гейминг во время lockdown был связан с лучшим психическим здоровьем. Но только если там была реальная двусторонняя интерация. Просто играть рядом с кем-то или асинхронно без чата — не то же самое. Коммуникация была активным ингредиентом.
+Словесные игры для этого удобны. Правила короткие, особого оборудования не нужно, и остаются естественные паузы для разговоров. Допустим, четверо старых друзей встречаются онлайн каждый четверг. Первые полчаса уходят на спор, считается ли странное слово. Вторые — на работу, родителей и кота, который ходит по чьей-то клавиатуре, а все делают вид, что игра ещё идёт.
 
-Я могу это подтвердить. Мои друзья из университета и я запустили еженедельный Boggle по Zoom той весной. Мы говорили себе, что это про игру. Это не было про игру. Это была час, когда мы кричали друг на друга о сомнительных словах, а потом ещё двадцать минут разговаривали о жизни, при этом делая вид, что всё ещё обсуждаем правила.
-
-Когда я вспоминаю 2020, те четверговые вечера среди самых ярких воспоминаний, которые у меня есть. Не потому что игры были хорошие. Потому что связь была. Даже через экран, с плохим звуком и чьим-то котом, ходящим по клавиатуре — это работало. Словесные игры дали нам предлог быть друг с другом, без того чтобы говорить: «Мне одиноко и мне нужно видеть твоё лицо.»`,
+С друзьями, которые живут далеко, это работает и сейчас. Выберите постоянный вечер, не выключайте микрофоны и найдите игру, где все играют одновременно. Игра, где время от времени молча делают по ходу, — совсем другое. Двоих она может приятно связывать, но общего вечера из неё не выйдет.`,
       },
       {
-        title: 'В одной комнате — это другое',
-        content: `Кафе настольных игр выросли с менее чем 1000 по всему миру в 2015 году до более чем 5000 в 2023 году. Желание играть вместе в живую не умерло. Оно стало сильнее.
+        title: 'В одной комнате всё иначе',
+        content: `В одной комнате есть то, чего не передаёт экран. Колено, которое начинает подпрыгивать, когда кто-то застрял. Тихий вздох при виде плохого поля. Приподнятая бровь, когда друг слишком уверенно что-то записывает.
 
-Я начал устраивать месячные вечера словесных игр. Закуски, таймер, буквенные плитки, кто придёт. Без формальных приглашений. Без сложных правил.
+Похоже, и работать вместе группам проще вживую. [Метаанализ Балтеса и коллег 2002 года](https://doi.org/10.1006/obhd.2001.2961) сравнил решения, которые группы принимали лицом к лицу и через компьютер. Группы, общавшиеся через компьютер, справлялись медленнее и хуже и были менее довольны. Речь шла о принятии решений, а не об играх, и технологии с тех пор изменились.
 
-Что меня каждый раз удивляет — насколько это отличается от онлайна. Онлайн — веселье. Но в одной комнате информация течёт, которую экран не может передать. Чья-то колено подскакивает, потому что они застряли. Небольшой вздох, когда сетка плохая. Поднятая бровь через стол, когда твой друг играет что-то неожиданное.
+Подготовка может быть простой: закуски, таймер, буквы и те, кто пришёл. Без официальных приглашений и толстой книги правил. Если кто-то играет впервые, одного пробного раунда обычно хватает, чтобы всё объяснить.
 
-Baltes и его группа в 2002 году сравнили очные группы с удаленными. Очные выигрывали в координации и творческом решении проблем. Не удивительно, но размер эффекта был больше, чем я ожидал. Физическая близость изменяет не просто как люди себя чувствуют в группе. Она изменяет как они думают вместе.`,
+Допустим, у вас есть час. Начните с пробного раунда без очков, чтобы все разобрались в правилах. Потом сыграйте три-четыре раунда по три минуты, а разговоры между ними пусть длятся сколько угодно. В конце устройте раунд в парах, и пусть напарника выбирает тот, кто весь вечер был последним.
+
+Играть парами удобно и в других случаях. Двое шепчутся, показывают друг другу буквы и замечают разные слова, а новичку есть на кого опереться. И пропустить что-нибудь вдвоём не так обидно.`,
       },
       {
-        title: 'Искусство называть друга «лексической аферой»',
-        content: `Никто об этом не говорит, но трёх-разговор — это половина сути.
+        title: 'Искусство называть друга «лексическим аферистом»',
+        content: `Дружеские подколки — половина удовольствия. Кто-то выкладывает УЖ почти за ноль очков и получает звание «лексического афериста». Кто-то другой находит слово из семи букв, и весь стол ахает, как публика в опере.
 
-Назвать кого-то «лексической аферой» за то, что он сыграл АТ за два очка. Театральный вздох, когда противник находит семибуквенное слово. Поддельное возмущение, притворный ужас, обиды, которые длятся ровно до начала следующего раунда.
+У поддразнивания две стороны, и об этом пишут [Келтнер и коллеги в обзоре 2001 года](https://doi.org/10.1037/0033-2909.127.2.229). Оно может выглядеть дружелюбно или враждебно, в зависимости от ситуации и от того, кто дразнит. Между друзьями, которые понимают шутку, оно может быть знаком доверия. Если за столом новый человек, лучше начать осторожно.
 
-Психологи называют это «аффилиативной дразнью.» Исследование Keltner в 2001 году показало, что игривые оскорбления на самом деле укрепляют социальные связи. Они сигнализируют доверие. Ты можешь назвать кого-то мошенником только если вы оба знаете, что ты не имеешь в виду. Это тест отношений и одновременно развлечение.
+Отношениям может пойти на пользу и само совместное занятие. [В экспериментах Арона и коллег (2000)](https://doi.org/10.1037/0022-3514.78.2.273) пары, которые семь минут вместе выполняли новое и увлекательное задание, потом оценивали свои отношения выше, чем пары со скучным заданием. Это была не настольная игра, но новое поле и тикающий таймер хотя бы ведут в ту же сторону.
 
-Но в словесных играх трёх-разговор делает что-то ещё. Он превращает упражнение на словарный запас в историю. Моя группа друзей всё ещё говорит об «Инциденте с Сарой». Три года назад она сыграла слово, которое разделило стол на двадцатиминутный спор о правилах. Мы это вспоминаем как минимум раз в месяц. Без этого спора раунд был бы забыт к следующему утру.
-
-Каждый вечер игр генерирует такой материал. Внутренние шутки, повторяющиеся номера, старые враги. Исследования о совместных новых опытах и качестве отношений говорят, что это имеет значение. Пары и группы друзей, которые делают интересные вещи вместе, сообщают о более высокой удовлетворённости. Словесные игры проверяют оба квадрата. Новая сетка каждый раз, давление времени держит адреналин, достаточно конкурентного напряжения, чтобы казалось, что что-то на кону. Даже если на кону только то, кто следующий раз купит закуски.`,
+А хороший спор о правилах может пережить счёт на годы.`,
       },
       {
-        title: 'Scrabble с родителями был важнее, чем ты думаешь',
-        content: `Я играл Scrabble с родителями каждое воскресенье вечер, когда рос. В двенадцать я думал, что это самое скучное из всего. В тридцать я понял, что это была одна из самых важных вещей, которые они для меня делали.
+        title: 'Словесные игры всей семьёй',
+        content: `Многим детям семейный вечер за Scrabble кажется скучным, а потом, уехав из дома, они по нему скучают. Это час, когда все сидят за одним столом и никто не смотрит в телефон.
 
-Лонгитюдное исследование Coyl-Shepherd и Newland, опубликованное в Journal of Family Issues в 2013 году, отслеживало семьи. Те, кто регулярно играли вместе, имели более сильное сплочение, лучшее общение между родителями и детьми, и более высокие оценки удовлетворённости. И это оставалось правдой, даже когда контролировались другие семейные действия.
+У словесных игр есть практическое преимущество: всем не обязательно быть на одном уровне. Семилетка может искать КОТ и ДОМ, пока взрослые охотятся за длинными словами, и по-настоящему играют все. Дайте младшему больше времени или пусть двое детей ведут один список. Новые слова появляются сами, а спросить «что это значит?» посреди игры легко.
 
-Словесные игры имеют конкретное преимущество: не нужно, чтобы все были на одном уровне. Моя племянница начала приходить на игровые вечера в семь лет, находя КОТ и СОБАКА, пока взрослые охотились за длинными словами. Теперь ей одиннадцать. В прошлом месяце она победила двух взрослых. Без формального обучения, без карточек. Просто впитала словарный запас, сидя за столом.
+Если всё время выигрывает один и тот же человек, остальным становится скучно. Дайте сильному игроку отдельное правило: например, ему засчитываются только слова от пяти букв. Или складывайте слова всего стола и пытайтесь побить результат прошлой недели. Тогда очень кстати, что бабушка видит слова, которых не замечает никто другой.
 
-Есть новейшие исследования про бабушек и дедушек, играющих с внуками вместе. Обе стороны выигрывают. Бабушки-дедушки получают когнитивную стимуляцию и социальное участие — два из самых сильных защитных факторов против когнитивного упадка. Внуки получают воздействие словарного запаса и сосредоточенное внимание взрослого, который не пытается делать три вещи одновременно.
+Пусть дети сами читают свои списки вслух. Часто они гордятся странным словом больше, чем очками, а у взрослых появляется повод объяснить, что оно значит.
 
-Обзор 2022 года в Educational Psychology Review назвал это «низкотревожной средой обучения.» Игры создают теплоту. Теплота снижает тревогу производительности, которая затрудняет обучение. Дети лучше запоминают новые слова из игры, чем из карточек. Что имеет смысл. Никто никогда не испытывал стресс, играя Boggle с бабушкой.`,
+Бабушки и дедушки тоже хорошо вписываются. Всемирная организация здравоохранения относит социальную изоляцию к факторам риска деменции, а [социальную и умственную активность](https://www.who.int/news-room/fact-sheets/detail/dementia) — к тому, что помогает профилактике. Это совет об образе жизни в целом, и Boggle от него лекарством не становится. Играть с внуками стоит в любом случае.`,
       },
       {
-        title: 'Организуй вечер игр. По-настоящему.',
-        content: `Всё, что я прочитал, и всё, что я испытал, указывает в одну сторону. Словесные игры лучше с людьми. Когнитивные преимущества реальны в любом случае. Но социальная версия добавляет слои, которых одиночка не может коснуться: ты играешь лучше, ты чувствуешь больше, ты помнишь это дольше, и ты оканчиваешь ближе к людям, с которыми играл.
+        title: 'Устройте свой вечер игр',
+        content: `Чтобы начать, сообщество не нужно. Достаточно двух-трёх человек и свободного вечера.
 
-Я не ставил целью создать сообщество вокруг словесных игр. Это просто произошло. Групповой чат, где мы делимся дневными результатами. Месячный очный вечер. Иногда турнир онлайн, когда кто-то в путешествии. Если бы мне сказали пять лет назад, что моя самая стабильная социальная круг будет «друзья словесных игр,» я бы рассмеялся. Но так и произошло. Это люди, которых я вижу чаще всего. С которыми у меня больше всего внутренних шуток.
+Социолог Рэй Ольденбург писал о «третьих местах»: кафе, парикмахерских, клубах, которые не дом и не работа. Вы приходите регулярно, никто не ждёт от вас многого, и со временем вы там свой. Постоянный вечер словесных игр может стать чем-то похожим.
 
-Социолог Ray Oldenburg писал о «третьих местах» — социальных пространствах, которые не дом и не работа. Бары, парикмахерские, общественные центры. Места, куда ты приходишь регулярно, атмосфера расслабленная, принадлежность градиентно нарастает. Вечер словесных игр — это третье место. Не нужно быть хорошим. Не нужно знать редкие слова. Просто приди.
+Не усложняйте. Выберите постоянный день, например первый четверг месяца. Положите буквы так, чтобы их видели все. Играйте короткими раундами, чтобы опоздавшие могли присоединиться. Договоритесь о словаре заранее или не договаривайтесь, если любите поспорить. И заканчивайте, пока всем ещё хочется сыграть.
 
-Так что схвати друзей. Открой закуски. Установи таймер. Поспорьте о том, считается ли жи словом. (Считается. Это инструмент для разведения пчёл, и я буду спорить об этом с кем угодно.) Посмотри, что происходит, когда ты перестаёшь играть один и начинаешь играть с людьми.
+Общий чат с ежедневными результатами поддерживает интерес между встречами, а те, кто в отъезде, могут подключиться онлайн.
 
-Семибуквенное слово звучит иначе, когда это слышит вся комната.`,
+Заранее решите и то, как улаживать споры. Самое простое правило: кто назвал слово, тот должен уметь его объяснить, а если никто не уступает, решает словарь. Пусть весь вечер слова проверяет один человек, тогда не придётся открывать три приложения сразу.
+
+А лучшее слово вечера запишите на листок и повесьте на холодильник. Через несколько месяцев получится список, который расскажет о компании больше любой таблицы с очками, и его интересно читать даже тем, кого не было.
+
+Так что зовите друзей, открывайте закуски и ставьте таймер. Слово из семи букв приятнее, когда его слышит вся комната.`,
       },
       {
         content: `Источники:
-- Redcay, E., et al. (2010). "fMRI evidence of a neural modulation by social norm information." Cerebral Cortex.
-- Decety, J., et al. (2004). "The functional architecture of the human brain for the conscious recognition of human beings." Brain Research.
-- Festinger, L. (1954). "A theory of social comparison processes." Psychological Review.
-- Vuorre, M., et al. (2021). "Social gaming during the COVID-19 pandemic." Computers in Human Behavior.
-- Baltes, B.B., et al. (2002). "A meta-analysis of the effects of face-to-face vs. computer-mediated task groups." Group Dynamics.
-- Coyl-Shepherd, A.N. & Newland, L.A. (2013). "Parental management of children's peer relationships." Journal of Family Issues.
-- Keltner, D., et al. (2001). "The functional roles of laughter and humor." Evolution and Human Behavior.
-- Educational Psychology Review (2022). "Low-anxiety learning environments in games-based education."`,
+
+[Festinger, L. (1954). "A Theory of Social Comparison Processes." Human Relations.](https://doi.org/10.1177/001872675400700202)
+
+[Mullen, B., Johnson, C. and Salas, E. (1991). "Productivity Loss in Brainstorming Groups: A Meta-Analytic Integration." Basic and Applied Social Psychology.](https://doi.org/10.1207/s15324834basp1201_1)
+
+[Aron, A., et al. (2000). "Couples' shared participation in novel and arousing activities and experienced relationship quality." Journal of Personality and Social Psychology.](https://doi.org/10.1037/0022-3514.78.2.273)
+
+[Keltner, D., et al. (2001). "Just teasing: A conceptual analysis and empirical review." Psychological Bulletin.](https://doi.org/10.1037/0033-2909.127.2.229)
+
+[Baltes, B. B., et al. (2002). "Computer-Mediated Communication and Group Decision Making: A Meta-Analysis." Organizational Behavior and Human Decision Processes.](https://doi.org/10.1006/obhd.2001.2961)
+
+[Decety, J., et al. (2004). "The neural bases of cooperation and competition: an fMRI investigation." NeuroImage.](https://doi.org/10.1016/j.neuroimage.2004.05.025)
+
+[Redcay, E., et al. (2010). "Live face-to-face interaction during fMRI: A new tool for social cognitive neuroscience." NeuroImage.](https://doi.org/10.1016/j.neuroimage.2010.01.052)
+
+[World Health Organization. "Dementia." Fact sheet.](https://www.who.int/news-room/fact-sheets/detail/dementia)`,
       },
     ],
     backToBlog: 'Вернуться в блог',
-    tryDaily: 'Попробуйте ежедневный челлендж',
-    practice: 'Играйте мультиплеер',
+    tryDaily: 'Попробуйте ежедневный вызов',
+    practice: 'Играть с другими',
     scrabbleAlternativeCta: 'Бесплатная мультиплеерная словесная игра',
   },
 };

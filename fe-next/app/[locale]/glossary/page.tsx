@@ -17,17 +17,17 @@ const SITE_URL = 'https://www.lexiclash.live';
 const metaTitles: Record<string, string> = {
   en: 'LexiClash Glossary: Game Terms A-Z | LexiClash',
   he: 'מילון מונחים של לקסיקלאש: מונחי משחק א-ת | לקסיקלאש',
-  sv: 'LexiClash Ordlista: Speltermer A-O | LexiClash',
+  sv: 'LexiClash Ordlista: Speltermer A-Ö | LexiClash',
   ja: 'LexiClash 用語集：ゲーム用語 A-Z | LexiClash',
-  es: 'Glosario de LexiClash: Terminos del Juego A-Z | LexiClash',
+  es: 'Glosario de LexiClash: Términos del Juego A-Z | LexiClash',
 };
 
 const metaDescriptions: Record<string, string> = {
   en: 'Complete glossary of LexiClash game terms. Learn about combos, tile effects, game modes, scoring mechanics, and more. 30+ terms explained.',
   he: 'מילון מונחים מלא של לקסיקלאש. למדו על קומבו, אפקטי אריחים, מצבי משחק, מכניקות ניקוד ועוד.',
-  sv: 'Komplett ordlista for LexiClash-speltermer. Lar dig om kombos, platteffekter, spellage och mer.',
+  sv: 'Komplett ordlista för LexiClash-speltermer. Lär dig om kombos, platteffekter, spellägen och mer.',
   ja: 'LexiClashゲーム用語の完全な用語集。コンボ、タイルエフェクト、ゲームモード、スコアリングメカニクスなど。',
-  es: 'Glosario completo de terminos del juego LexiClash. Aprende sobre combos, efectos de fichas, modos de juego y mas.',
+  es: 'Glosario completo de términos del juego LexiClash. Aprende sobre combos, efectos de fichas, modos de juego y más.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

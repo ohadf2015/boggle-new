@@ -893,7 +893,7 @@ const SV: EducationLandingContent = {
       a: '1–5 minuter. Kortare är ofta bättre. Ett 2-minuters spel räcker mellan aktiviteter. Längre (3–5) om eleverna är mycket rastlösa.',
     },
     {
-      q: 'Kommer detta att distraera eleverna från lektionen?',
+      q: 'Kommer detta att distrahera eleverna från lektionen?',
       a: 'Bara om du inte sätter en tydlig gräns. Säg från början: "Vi spelar i 3 minuter, sedan telefoner in." När eleverna vet gränsen, fokuserar de om mer lätt.',
     },
     {

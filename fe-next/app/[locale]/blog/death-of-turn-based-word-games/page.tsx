@@ -17,18 +17,18 @@ const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPo
 
 const metaTitles: Record<string, string> = {
   en: 'Turn-Based Word Games Are Dying — What Replaced Them (2026)',
-  he: 'למה מחקתי את משחקי המילים מבוססי התורות — ומה בא במקומם',
-  sv: 'Ordspel i realtid vs turbaserat – varför jag raderade appen',
-  ja: '11日待った一手は「QI」——ターンベース言葉ゲームの終わり',
-  es: 'Adiós al modo por turnos: juegos de palabras con amigos',
+  he: 'משחקי מילים בתורות מול זמן אמת: מה עדיף עם חברים?',
+  sv: 'Ordspel i realtid eller turbaserat: vad passar er?',
+  ja: 'ターン制とリアルタイム、友達と遊ぶワードゲームはどっち？',
+  es: 'Juegos de palabras por turnos o en tiempo real con amigos',
 };
 
 const metaDescriptions: Record<string, string> = {
   en: 'Turn-based word games taught a generation that playing with friends means waiting. Why async play is fading and what real-time word games replaced it with.',
-  he: 'חיכיתי 11 יום למילה אחת. משחקי מילים מבוססי תורות לימדו אותנו שמשחק עם חברים זה המתנה. למה זמן אמת מנצח, מתי אסינכרוני עדיין שווה, ואיך מארגנים ערב משחק כבר הערב.',
-  sv: 'Turbaserade ordspel fick en hel generation att vänta på sina vänner. En krönika om elva dagar, ett trebokstavsord – och varför realtid vinner.',
-  ja: '相手の一手に11日待たされた私は、アプリを消した。ターンベース言葉ゲームが続かない本当の理由と、リアルタイム対戦が「友達と遊ぶ」を取り戻す仕組みを、実体験から正直に語るコラム。',
-  es: 'Esperé 11 días a que mi amiga jugara una palabra de dos letras. Por eso los juegos de palabras con amigos se mudan al tiempo real: gratis y sin registros.',
+  he: 'במשחקי מילים מבוססי תורות לשחק עם חברים זה בעיקר לחכות. מה משתנה בזמן אמת, ומתי משחק בתורות עדיין שווה.',
+  sv: 'Turbaserade ordspel innebär mycket väntan. Vad som ändras när alla spelar samtidigt, och när turbaserat fortfarande är bäst.',
+  ja: 'ターン制のワードゲームは待ち時間が長くなりがち。全員が同時に遊ぶと何が変わるのか、ターン制が向いている場面も紹介します。',
+  es: 'En los juegos de palabras por turnos se espera mucho. Qué cambia cuando todos juegan a la vez, y cuándo siguen valiendo la pena los turnos.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

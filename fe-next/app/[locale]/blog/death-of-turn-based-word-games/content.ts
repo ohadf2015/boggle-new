@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,87 +21,94 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: `I Waited 11 Days for Someone to Play 'QI.' Then I Deleted the App.`,
-    subtitle: 'Turn-based word games taught a whole generation that playing with friends means waiting for friends. Real-time word games are correcting that mistake.',
+    heading: 'Why Waiting for Your Turn Can Kill a Word Game',
+    subtitle: 'Turn-based word games ask you to wait for your friends. Real-time word games put everyone in the same round. An opinion on why that matters, and when waiting is still fine.',
     category: 'Opinion',
     readTime: '9 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Has 4 unfinished turn-based matches haunting his phone and zero regrets about abandoning them.',
+    authorBio: 'Founder of LexiClash. Writes about word games and the people you play them with.',
     sections: [
       {
-        content: `The notification arrived on a Tuesday: "Karen played QI for 22 points."
+        content: `Picture the notification, on a Tuesday: "Your opponent played QI for 22 points."
 
-Eleven days. That's how long Karen — lovely Karen, mother of two, woman I see every week at trivia night — took to play a two-letter word. And here's the embarrassing part: when her move finally landed, I didn't feel excitement. I felt obligation. Now it was my turn, and the clock of social guilt had started ticking again.
+You started this match eleven days ago with a friend you see almost every week. It took that long for a two-letter word to arrive. And when it does, you may not feel much excitement. It can feel more like a small chore, because now it is your turn and somebody is waiting for you.
 
-I stared at the board for a second, realized I couldn't remember why either of us cared, and did what millions of people quietly do every year: I closed the app, and I never opened it again.
+You look at the board, try to remember what you were planning and can't. So you close the app and tell yourself you'll do it later. Later doesn't come.
 
-That's the dirty secret of turn-based word games. We don't finish them. We just stop, mutually, wordlessly, like two people who both pretended to enjoy a bad movie.`,
+If you have ever had a match like that, you know how it ends. Nobody wins and nobody quits. Both of you just stop, a bit like two people who were each pretending to enjoy a movie.`,
       },
       {
         title: 'Turn-based was a compromise, not a feature',
-        content: `Here's something the app stores won't tell you: nobody designed turn-based multiplayer because it was fun. It was a workaround.
+        content: `This is my reading, not an official history: waiting for turns made sense because of what phones were like, and less because waiting was fun.
 
-In 2009, when Words With Friends launched, phones had spotty connections, battery life was measured in hours, and push notifications were a novelty. "Your opponent will move eventually, we'll ping you" was the only multiplayer that technically worked. Async wasn't a design philosophy. It was a concession to hardware.
+Words With Friends came out in 2009. Mobile connections were patchy, and keeping two players connected at the same moment was asking a lot. "Your opponent will move eventually, and we'll let you know" got around that nicely. It also let people play on a bus, at lunch or in bed, without arranging anything.
 
-And it was fine! For 2010, it was great. But the constraint disappeared and the compromise stayed. We kept playing word games as a series of unread notifications long after our phones became capable of running real-time anything. The technology grew up. The genre didn't.
+That was a good answer for its time, and for some people it still is. But phones and connections have improved a lot, and many word games still work like a pile of unread messages.
 
-Compare it to every other kind of game you play with friends. You don't play Mario Kart by mail. You don't take a free kick, close the PlayStation, and wait for your friend to log in Thursday. The whole point of a game with another person is that the other person is there.`,
+Compare that with other games you play with friends. You don't play Mario Kart by mail. You don't take a free kick, turn off the PlayStation and wait for your friend to log in on Thursday. A big part of playing with another person is that the other person is there.`,
       },
       {
         title: 'The math of a dead match',
-        content: `I did an audit of my own phone before writing this. Fourteen turn-based matches started in the past year. Nine died before move 20. Three are technically "active" but haven't seen a move in over a month — the multiplayer equivalent of a houseplant you keep forgetting to water. Two actually finished. Two.
+        content: `Take a match that lasts 30 moves. If one move is played every day, it takes a month. At one move every three days, it takes about three months. At eleven days a move, like our QI, it would take most of a year.
 
-And the finishing rate isn't even the worst part. The worst part is what async does to the feeling of competition. A word game is supposed to have tension — you're ahead, they're catching up, someone pulls a ridiculous word out of nowhere and the whole dynamic flips. Spread that across eleven days and it's not tension. It's a correspondence course.
+That's just arithmetic, and real matches are uneven. Some evenings you play six moves in a row. But one slow stretch is enough to lose the thread, and then it is easy to let the match go quiet, like a houseplant you keep forgetting to water.
 
-Psychologists call it "context switching cost": every time a game asks you to re-enter days later, your brain has to reload the whole situation. Who am I playing? What's the score? What was my plan? Most of the time, the honest answer is "who cares," and the match quietly joins the nine others in the graveyard.`,
+The slow pace changes how the competition feels, too. A word game is fun when there is some tension. You're ahead, they're catching up, and somebody finds a ridiculous word that turns everything around. Spread that across weeks and it starts to feel like a correspondence course.
+
+Every time you come back, you also have to work out where you were. Who am I playing? What's the score? What was my plan? If the honest answer is "I don't remember," the next move gets harder to care about.`,
       },
       {
-        title: 'Group chats killed the two-player duel anyway',
-        content: `Even if you're the rare disciplined soul who finishes async matches, notice who they're with: exactly one other person, the two of you locked in a months-long duel neither remembers starting.
+        title: 'A group chat needs more than a two-player duel',
+        content: `Turn-based word games are mostly built for two people. That's fine for a duel, and less helpful when the people you want to play with are a group.
 
-That's not how people socialize anymore. We socialize in group chats, in Discord servers, in family WhatsApp threads with one chaotic aunt. And async word games have no answer for the group. You can't run a turn-based game with eight friends — by the time turn six comes around, two people have changed phones.
+A lot of everyday chatting happens in groups now: the friends' chat, the Discord server, the family WhatsApp with one chaotic aunt. Somebody writes "anyone up for a game?" and five people answer. A game that takes two players, one turn at a time, has nowhere to put the other four.
 
-The groups I know that still play word games together all converged on the same solution: one live room, one shared grid, everyone in at the same time. Not because someone pitched them on it. Because it's the only format that survives contact with a real group of humans who all have somewhere to be in twenty minutes.`,
+You could take turns around a bigger group, but the waiting adds up. With eight players, each of you makes one move and then sits through seven others. If each person needs a day, that is more than a week between your turns.
+
+One live room with one shared grid solves this in a simple way. Everybody plays at the same time, so the eighth player doesn't make the round any longer. It also suits people who have twenty minutes before they need to be somewhere else.`,
       },
       {
         title: 'What real-time actually feels like',
-        content: `The first time I played a real-time word battle, it was almost embarrassing how fast it escalated.
+        content: `Say eight people join one room. The setup is familiar: a grid of letters, find words. The difference is that all eight are looking at the same grid at the same moment, and the round lasts three minutes.
 
-Same setup as always — a grid of letters, find words — except eight of us were on the same grid at the same moment, and the round lasted three minutes. Thirty seconds in, someone found QUARTZ and the group chat erupted. A minute later my brother-in-law, a man who has never beaten me at anything involving vocabulary, strung together a seven-letter word I'd scrolled past four times, and he will be dining out on it until roughly 2031.
+Thirty seconds in, somebody finds QUARTZ and the group chat fills up with protests. A minute later the quietest person in the room puts together a seven-letter word that everyone else has scrolled past. They will be mentioning it at dinner for quite a while.
 
-Three minutes. One winner. Zero notifications. When it ended, nobody said "your move." Everybody said "again."
+Then the time runs out. There's a winner, a few complaints about the dictionary and somebody asking for another round. Nobody has to remember anything until next week.
 
-That's the thing async could never deliver: a story. Something that happened to all of you, at the same time, that you can be insufferable about at dinner. Turn-based games generate admin. Real-time games generate lore.`,
+What you get is a small story that happened to all of you at once. That's the part I think turn-based games have trouble with. Two people looking at the same board on different days don't really share the moment when the good word appears.`,
       },
       {
         title: 'When turn-based still wins (yes, really)',
-        content: `I'll be honest rather than right: async isn't dead for everyone.
+        content: `Turn-based play is still the better choice for some people, and I don't think it is going away.
 
-If your word-game partner lives twelve time zones away, turn-based is genuinely the only way to share a game — and there's something sweet about a match that ambles along for months between two old friends. If you love the slow chess of Scrabble-style board control, where a single move deserves twenty minutes of thought, real-time will feel like being yelled at. And some people simply don't want another real-time thing in their lives. Fair. Genuinely.
+If your word-game partner lives twelve time zones away, finding a shared hour is hard, and a move a day is a nice way to stay in touch. There's something sweet about a match that ambles along for months between two old friends.
 
-But that's a niche, and we should call it one. "I want a slow, thoughtful, two-person word correspondence" is a taste. "I want to play word games with my friends" — the thing hundreds of millions of downloads were sold on — was never actually being served by apps that made you wait eleven days for QI.`,
+If you love the slow side of Scrabble, where a single move deserves twenty minutes of thought, a three-minute round will feel like being yelled at. And some people don't want one more thing that needs them right now. That's a perfectly good reason.
+
+So it depends on what you're after. A slow, thoughtful exchange between two people is one thing. An evening with friends is another, and for that one, waiting eleven days for QI isn't much help.`,
       },
       {
         title: 'How to get your friends actually playing tonight',
-        content: `The bar for a real-time word game night is comically low, which is kind of the point:
+        content: `A real-time word game night doesn't take much:
 
-1. Pick a browser-based game. If anyone has to download an app or make an account, you'll lose two people immediately. (I run LexiClash rooms for exactly this reason — you share a link, people tap it, they're in. But the principle holds whatever you play.)
-2. Put the grid on the biggest screen you have. TV, laptop propped on a shelf, whatever. Everyone else plays from their phone. Instant party.
-3. Keep rounds short. Three minutes is the sweet spot — long enough for a comeback, short enough that losing stings for exactly as long as it takes to hit "rematch."
-4. Play best-of-five and stop while it's still fun. The goal is that next week, someone else suggests it.`,
+1. Pick a browser-based game. Every download or sign-up is one more chance for somebody to give up. (I build LexiClash for exactly this reason: you share a link, people tap it and they're in. The same idea holds whatever you play.)
+2. Put the grid on the biggest screen you have. A TV works, and so does a laptop on a shelf. Everyone else plays from their phone.
+3. Keep rounds short. Three minutes is long enough for a comeback and short enough that losing doesn't hurt for long.
+4. Play best of five and stop while it's still fun. With luck, somebody else will suggest it next week.`,
       },
       {
         title: 'FAQ',
         content: `Are turn-based word games dying?
-Not dead, but shrinking into a niche. The apps still have loyal daily players, but the cultural energy — downloads, group play, word-of-mouth — has moved to real-time and daily-puzzle formats. Turn-based increasingly serves long-distance duels and slow, deliberate play rather than mainstream social gaming.
+I don't think so. The title of this article is a bit dramatic. They still suit long-distance matches and people who like to think slowly about each move. My point is narrower: for a group that wants to play together tonight, a real-time game is usually a better fit.
 
 What should I play instead of Words With Friends online?
-Look for a real-time word game that runs in the browser with no download and no account — that's what makes group play actually happen. LexiClash is built for exactly this: create a room, share one link, and up to 50 friends play the same letter grid live. Rounds take 2-3 minutes instead of days.
+If you want to play live with a group, look for a real-time word game that runs in the browser with no download and no account. LexiClash is built for this: create a room, share one link, and up to 50 friends play the same letter grid live. Rounds take 2-3 minutes instead of days.
 
 Is real-time better for parties and groups?
-Yes — real-time is the only format that scales past two players. Everyone plays simultaneously, so a round fits into a party, a classroom, or a family dinner. Turn-based games break down in groups because each turn multiplies the waiting.
+Usually, yes. Everyone plays at the same time, so adding people doesn't add waiting, and a round fits into a party, a classroom or a family dinner. In a turn-based game, every extra player means a longer wait between your moves.
 
 Can I play word games with friends online for free?
-Yes. LexiClash is free, runs in any browser, and needs no signup: create a room, share the link or QR code, and friends join instantly from phones or laptops. Solo play against AI bots is free too.`,
+Yes. LexiClash is free, runs in any browser, and needs no signup: create a room, share the link or QR code, and friends join from phones or laptops. Solo play against AI bots is free too.`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -109,90 +117,97 @@ Yes. LexiClash is free, runs in any browser, and needs no signup: create a room,
   },
   he: {
     title: 'חיכיתי 11 יום שמישהי תשחק את המילה "את". ואז מחקתי את האפליקציה.',
-    subtitle: 'משחקי מילים מבוססי תורות לימדו דור שלם שלשחק עם חברים זה לחכות לחברים. משחקי מילים בזמן אמת מתקנים את הטעות הזו.',
+    heading: 'למה ההמתנה לתור הורגת משחקי מילים',
+    subtitle: 'במשחקי מילים מבוססי תורות מחכים לחברים. במשחקים בזמן אמת כולם באותו סיבוב. טור דעה על ההבדל, ועל המקרים שבהם דווקא נעים לחכות.',
     category: 'דעה',
     readTime: '9 דקות קריאה',
     authorName: 'אוהד פישר',
-    authorBio: 'ארבעה דו-קרבות לא גמורים רודפים אותו בטלפון. אפס חרטות.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל האנשים שמשחקים איתם.',
     sections: [
       {
-        content: `ההתראה הגיעה ביום שלישי: "סיגלית שיחקה את המילה 'את' ב-22 נקודות."
+        content: `דמיינו התראה ביום שלישי: "היריבה שלך שיחקה את המילה 'את'."
 
-אחד עשר יום. זה כמה זמן שלקח לסיגלית — סיגלית המקסימה, אמא לשניים, שאני פוגש כל שבוע בערב הטריוויה בפאב — לשחק מילה בת שתי אותיות. והנה החלק המביך: כשהמהלך שלה סוף סוף נחת, לא הרגשתי התרגשות. הרגשתי מחויבות. עכשיו התור שלי, ושעון האשמה החברתית התחיל לתקתק מחדש.
+את הדו-קרב הזה התחלתם לפני אחד עשר יום, עם חברה שאתם פוגשים כמעט כל שבוע. כל הזמן הזה עבר עד שהגיעה מילה בת שתי אותיות. וכשהיא מגיעה, לא בטוח שתתרגשו. זה יכול להרגיש יותר כמו מטלה קטנה, כי עכשיו התור שלכם ומישהי מחכה.
 
-בהיתי בלוח שנייה, הבנתי שאני כבר לא זוכר למה מישהו מאיתנו התחיל את זה, ועשיתי מה שמיליוני אנשים עושים בשקט כל שנה: סגרתי את האפליקציה, ולא פתחתי אותה יותר.
+אתם מסתכלים על הלוח, מנסים להיזכר מה תכננתם ולא מצליחים. אז סוגרים את האפליקציה ואומרים "אחר כך". האחר כך הזה לא מגיע.
 
-זה הסוד המלוכלך של משחקי מילים מבוססי תורות. אנחנו לא מסיימים אותם. אנחנו פשוט מפסיקים, שנינו, בלי מילה, כמו זוג שיוצא מסרט גרוע ושני הצדדים מעמידים פנים שנהנו.`,
+אם היה לכם פעם משחק כזה, אתם יודעים איך הוא נגמר. אף אחד לא מנצח ואף אחד לא פורש. שניכם פשוט מפסיקים, קצת כמו זוג שיוצא מסרט גרוע וכל אחד מעמיד פנים שנהנה.`,
       },
       {
         title: 'מבוסס התורות היה פשרה, לא פיצ\'ר',
-        content: `הנה משהו שחנויות האפליקציות לא יספרו לכם: אף אחד לא תכנן מולטיפלייר מבוסס תורות כי זה כיף. זה היה מעקף.
+        content: `זו הפרשנות שלי ולא היסטוריה רשמית: ההמתנה לתור התאימה למה שהטלפונים ידעו לעשות, ופחות נבחרה כי כיף לחכות.
 
-ב-2009, כש-Words With Friends עלתה, לטלפונים הייתה קליטה רעועה, סוללה שנמדדת בשעות, והתראות פוש היו קסם חדש. "היריב שלך יזוז מתישהו, אנחנו נצפצף לך" היה המולטיפלייר היחיד שעבד טכנית. אסינכרוני לא הייתה פילוסופיית עיצוב. זה היה ויתור לחומרה.
+Words With Friends יצאה ב-2009. הקליטה הייתה לא יציבה, ולהחזיק שני שחקנים מחוברים באותו רגע לא היה פשוט. "היריב שלך ישחק מתישהו, ואנחנו נודיע לך" עקף את הבעיה יפה. זה גם אפשר לשחק באוטובוס, בהפסקת צהריים או במיטה, בלי לתאם עם אף אחד.
 
-וזה היה בסדר! ל-2010, זה היה נהדר. אבל האילוץ נעלם והפשרה נשארה. המשכנו לשחק משחקי מילים כסדרה של התראות שלא נקראות, הרבה אחרי שהטלפונים שלנו כבר יכלו להריץ כל דבר בזמן אמת. הטכנולוגיה גדלה. הז'אנר לא.
+לתקופה ההיא זה היה פתרון טוב, ולחלק מהאנשים הוא טוב גם היום. אבל הטלפונים והרשתות השתפרו מאוד, והרבה משחקי מילים עדיין עובדים כמו ערימה של הודעות שלא נקראו.
 
-תשוו לכל סוג אחר של משחק שמשחקים עם חברים. לא משחקים מריו קארט בדואר. אף אחד לא בועט בעיטה חופשית, סוגר את הפלייסטיישן ומחכה שהחבר יתחבר ביום חמישי. כל הקטע של משחק עם בן אדם אחר הוא שהבן אדם האחר שם.`,
+תשוו למשחקים אחרים שמשחקים עם חברים. לא משחקים מריו קארט בדואר. אף אחד לא בועט בעיטה חופשית, מכבה את הפלייסטיישן ומחכה שהחבר יתחבר ביום חמישי. חלק גדול מהכיף במשחק עם בן אדם אחר הוא שהוא נמצא שם.`,
       },
       {
         title: 'המתמטיקה של דו-קרב מת',
-        content: `לפני שכתבתי את זה עשיתי ביקורת על הטלפון שלי. ארבעה עשר דו-קרבות מבוססי תורות שנפתחו בשנה האחרונה. תשעה מתו לפני מהלך 20. שלושה עדיין "פעילים" טכנית אבל לא ראו מהלך יותר מחודש — המקבילה המולטיפליירית של עציץ ששוכחים להשקות. שניים באמת הסתיימו. שניים.
+        content: `קחו משחק של 30 מהלכים. אם משחקים מהלך אחד ביום, הוא נמשך חודש. מהלך אחד כל שלושה ימים? בערך שלושה חודשים. ובקצב של אחד עשר יום למהלך, כמו ה"את" שלנו, הוא יימשך כמעט שנה.
 
-ואחוז הסיום הוא אפילו לא החלק הגרוע. החלק הגרוע הוא מה שאסינכרוני עושה לתחושת התחרות. משחק מילים אמור להיות מתח — אתה ביתרון, הם מדביקים, מישהו שולף מילה מטורפת משום מקום וכל הדינמיקה מתהפכת. תפרסו את זה על פני אחד עשר יום וזה כבר לא מתח. זה קורס של האוניברסיטה הפתוחה.
+זה רק חשבון פשוט, ומשחקים אמיתיים לא כל כך סדירים. יש ערבים שבהם משחקים שישה מהלכים ברצף. אבל מספיקה תקופה איטית אחת כדי לאבד את החוט, ואז קל לתת למשחק לדעוך, כמו עציץ ששוכחים להשקות.
 
-פסיכולוגים קוראים לזה "מחיר מעבר ההקשר": כל פעם שמשחק מבקש מכם לחזור אליו אחרי ימים, המוח צריך לטעון מחדש את כל הסיטואציה. נגד מי אני משחק? מה התוצאה? מה הייתה התוכנית שלי? רוב הזמן, התשובה הכנה היא "למי אכפת", והדו-קרב מצטרף בשקט לתשעת האחרים בבית הקברות.`,
+הקצב האיטי משנה גם את הרגשת התחרות. משחק מילים כיפי כשיש קצת מתח: אתם מובילים, מישהו מדביק אתכם, ופתאום צצה מילה מטורפת שהופכת הכול. כשפורסים את זה על פני שבועות, זה מתחיל להרגיש כמו קורס בהתכתבות.
+
+ובכל פעם שחוזרים צריך להבין מחדש איפה עצרתם. נגד מי אני משחק? מה התוצאה? מה תכננתי? אם התשובה הכנה היא "אני לא זוכר", קשה יותר שיהיה אכפת לכם מהמהלך הבא.`,
       },
       {
-        title: 'קבוצות הוואטסאפ הרגו את הדו-קרב ממילא',
-        content: `גם אם אתם מהממושעים הנדירים שמסיימים דו-קרבות אסינכרוניים, תשימו לב מול מי הם: בן אדם אחד בדיוק, שניכם נעולים בדו-קרב בן חודשים שאף אחד מכם לא זוכר מתי התחיל.
+        title: 'לקבוצת וואטסאפ לא מספיק דו-קרב',
+        content: `משחקי מילים מבוססי תורות בנויים בעיקר לשניים. לדו-קרב זה מצוין, ופחות עוזר כשמי שאתם רוצים לשחק איתם הם קבוצה.
 
-ככה לא מסתובבים יותר. אנחנו מסתובבים בקבוצות, בשרתי דיסקורד, בקבוצות וואטסאפ משפחתיות עם דודה אחת כאוטית. ולמשחקי מילים אסינכרוניים אין תשובה לקבוצה. אי אפשר לנהל משחק מבוסס תורות עם שמונה חברים — עד שמגיע תור שש, שניים כבר החליפו טלפון.
+הרבה מהשיחות היומיומיות מתנהלות היום בקבוצות: החברים, שרת הדיסקורד, הוואטסאפ המשפחתי עם הדודה הכאוטית. מישהו כותב "מי בא לשחק?" וחמישה עונים. במשחק של שניים, תור אחרי תור, אין מקום לארבעת האחרים.
 
-כל הקבוצות שאני מכיר שעדיין משחקות משחקי מילים ביחד הגיעו לאותו פתרון: חדר אחד חי, לוח אחד משותף, כולם בפנים באותו רגע. לא כי מישהו מכר להם את זה. כי זה הפורמט היחיד ששורד מגע עם קבוצת בני אדם אמיתית שכולם צריכים להיות במקום אחר בעוד עשרים דקות.`,
+אפשר להעביר תורות גם בקבוצה גדולה יותר, אבל ההמתנה מצטברת. בשמונה שחקנים, כל אחד משחק מהלך אחד ואז מחכה לשבעה אחרים. אם כל אחד צריך יום, עובר יותר משבוע בין תור לתור.
+
+חדר אחד חי עם לוח משותף פותר את זה בפשטות. כולם משחקים יחד, ולכן השחקן השמיני לא מאריך את הסיבוב. זה מתאים גם לאנשים שיש להם עשרים דקות לפני שהם צריכים להיות במקום אחר.`,
       },
       {
         title: 'איך זה באמת מרגיש בזמן אמת',
-        content: `בפעם הראשונה ששיחקתי קרב מילים בזמן אמת, היה כמעט מביך כמה מהר זה הסלים.
+        content: `נניח ששמונה אנשים נכנסים לאותו חדר. הכול מוכר: לוח אותיות, למצוא מילים. ההבדל הוא שכל השמונה מסתכלים על אותו לוח באותו רגע, והסיבוב נמשך שלוש דקות.
 
-אותו סט-אפ כמו תמיד — לוח אותיות, למצוא מילים — חוץ מזה ששמונה מאיתנו היו על אותו לוח באותה שנייה, והסיבוב נמשך שלוש דקות. שלושים שניות בפנים, מישהו מצא "קוורץ" וקבוצת הוואטסאפ התפוצצה. דקה אחר כך הגיס שלי, בן אדם שמעולם לא ניצח אותי בשום דבר שקשור לאוצר מילים, הרכיב מילה בת שבע אותיות שעברתי עליה ארבע פעמים, והוא יספר את זה בכל ארוחת שישי עד 2031 בערך.
+אחרי שלושים שניות מישהו מוצא "קוורץ", וקבוצת הוואטסאפ מתמלאת במחאות. דקה אחר כך האדם הכי שקט בחדר מרכיב מילה בת שבע אותיות שכל האחרים עברו עליה בלי לראות. היא תעלה בארוחות שישי עוד הרבה זמן.
 
-שלוש דקות. מנצח אחד. אפס התראות. כשזה נגמר, אף אחד לא אמר "התור שלך". כולם אמרו "עוד פעם".
+ואז נגמר הזמן. יש מנצח, יש כמה תלונות על המילון, ומישהו מבקש עוד סיבוב. אף אחד לא צריך לזכור כלום עד השבוע הבא.
 
-וזה הדבר שאסינכרוני אף פעם לא יכול היה לתת: סיפור. משהו שקרה לכולכם, באותו זמן, שאפשר להיות בלתי נסבלים איתו בארוחת ערב. משחקים מבוססי תורות מייצרים בירוקרטיה. משחקי זמן אמת מייצרים פולקלור.`,
+מה שנשאר הוא סיפור קטן שקרה לכולכם יחד. בזה, לדעתי, משחקים מבוססי תורות מתקשים. כששני אנשים מסתכלים על אותו לוח בימים שונים, הם לא באמת חולקים את הרגע שבו צצה המילה הטובה.`,
       },
       {
         title: 'מתי מבוסס תורות עדיין מנצח (כן, באמת)',
-        content: `אני אעדיף להיות כנה מאשר צודק: אסינכרוני לא מת לכולם.
+        content: `יש אנשים שמשחק בתורות מתאים להם יותר, ואני לא חושב שהוא הולך להיעלם.
 
-אם שותף המשחק שלכם גר שתים עשרה אזורי זמן מכאן, מבוסס תורות הוא באמת הדרך היחידה לחלוק משחק — ויש משהו מתוק בדו-קרב שמתהלך לאורך חודשים בין שני חברים ותיקים. אם אתם אוהבים את השחמט האיטי של שליטה בלוח בסגנון סקראבל, שבו מהלך אחד ראוי לעשרים דקות של מחשבה, זמן אמת ירגיש לכם כמו שצועקים עליכם. ויש אנשים שפשוט לא רוצים עוד דבר אחד בזמן אמת בחיים שלהם. הוגן. באמת.
+אם השותף שלכם למשחק גר במקום עם הפרש של שתים עשרה שעות, קשה למצוא שעה משותפת, ומהלך ביום הוא דרך נעימה לשמור על קשר. יש משהו מתוק בדו-קרב שמתקדם לאט לאורך חודשים בין שני חברים ותיקים.
 
-אבל זו נישה, וכדאי לקרוא לה נישה. "אני רוצה התכתבות מילים איטית ומתחשבת בין שני אנשים" זה טעם. "אני רוצה לשחק משחקי מילים עם החברים שלי" — הדבר שעליו נמכרו מאות מיליוני הורדות — מעולם באמת לא קיבל מענה מאפליקציות שגרמו לכם לחכות אחד עשר יום בשביל "את".`,
+אם אתם אוהבים את הצד האיטי של סקראבל, שבו מהלך אחד ראוי לעשרים דקות של מחשבה, סיבוב של שלוש דקות ירגיש לכם כמו צעקות. ויש מי שפשוט לא רוצים עוד משהו שדורש אותם עכשיו. זו סיבה טובה לגמרי.
+
+אז זה תלוי במה שאתם מחפשים. התכתבות איטית ושקולה בין שני אנשים היא דבר אחד. ערב עם חברים הוא דבר אחר, ובשבילו לא עוזר לחכות אחד עשר יום ל"את".`,
       },
       {
         title: 'איך לגרום לחברים שלכם באמת לשחק הערב',
-        content: `הסף לערב משחק מילים בזמן אמת נמוך באופן קומי, וזו בדיוק הנקודה:
+        content: `ערב משחקי מילים בזמן אמת לא דורש הרבה:
 
-1. תבחרו משחק שרץ בדפדפן. אם מישהו צריך להוריד אפליקציה או לפתוח חשבון, תאבדו שני אנשים מיד. (אני מפעיל חדרים ב-LexiClash בדיוק מהסיבה הזו — משתפים לינק, אנשים לוחצים, הם בפנים. אבל העיקרון תקף לא משנה במה משחקים.)
+1. בחרו משחק שרץ בדפדפן. כל הורדה או הרשמה היא עוד הזדמנות שמישהו יוותר. (אני בונה את LexiClash בדיוק בגלל זה: משתפים לינק, אנשים לוחצים והם בפנים. אבל העיקרון נכון לכל משחק.)
 
-2. תשימו את הלוח על המסך הכי גדול שיש. טלוויזיה, לפטופ שהונח על מדף, מה שיש. כל השאר משחקים מהטלפון. מסיבה מיידית.
+2. שימו את הלוח על המסך הכי גדול שיש. טלוויזיה מתאימה, וגם לפטופ על מדף. כל השאר משחקים מהטלפון.
 
-3. תשאירו סיבובים קצרים. שלוש דקות זו הנקודה המושלמת — מספיק ארוך לקמבק, מספיק קצר שהפסד כואב בדיוק כמה זמן שלוקח ללחוץ "רימאצ'".
+3. שמרו על סיבובים קצרים. שלוש דקות מספיקות לקמבק, והן קצרות מספיק כדי שהפסד לא יכאב הרבה זמן.
 
-4. תשחקו מיטב החמישה ותעצרו בזמן שעדיין כיף. המטרה היא שבשבוע הבא מישהו אחר יציע את זה.`,
+4. שחקו בשיטת הטוב מחמישה ועצרו כשעדיין כיף. עם קצת מזל, בשבוע הבא מישהו אחר יציע את זה.`,
       },
       {
         title: 'שאלות נפוצות',
         content: `האם משחקי מילים מבוססי תורות גוססים?
-לא מתים, אבל מצטמצמים לנישה. לאפליקציות עדיין יש שחקנים יומיים נאמנים, אבל הבאזז התרבותי — הורדות, משחק קבוצתי, פה לאוזן — עבר לפורמטים של זמן אמת וחידות יומיות. מבוסס תורות משרת יותר ויותר דו-קרבות למרחקים ארוכים ומשחק איטי ומתחשב, ופחות משחק חברתי מיינסטרים.
+לדעתי לא, והכותרת של המאמר קצת דרמטית. הם עדיין מתאימים למשחק מרחוק ולמי שאוהב לחשוב לאט על כל מהלך. הטענה שלי צנועה יותר: לקבוצה שרוצה לשחק יחד הערב, משחק בזמן אמת מתאים בדרך כלל יותר.
 
 מה כדאי לשחק במקום Words With Friends אונליין?
-חפשו משחק מילים בזמן אמת שרץ בדפדפן, בלי הורדה ובלי הרשמה — זה מה שגורם למשחק קבוצתי באמת לקרות. LexiClash בנוי בדיוק לזה: פותחים חדר, משתפים לינק אחד, ועד 50 חברים משחקים את אותו לוח אותיות בשידור חי. סיבובים לוקחים 2-3 דקות במקום ימים.
+אם אתם רוצים לשחק יחד עם קבוצה, חפשו משחק מילים בזמן אמת שרץ בדפדפן, בלי הורדה ובלי הרשמה. LexiClash בנוי לזה: פותחים חדר, משתפים לינק אחד, ועד 50 חברים משחקים על אותו לוח אותיות יחד. סיבובים לוקחים 2-3 דקות במקום ימים.
 
 האם זמן אמת יותר טוב למסיבות וקבוצות?
-כן — זמן אמת הוא הפורמט היחיד שמתרחב מעבר לשני שחקנים. כולם משחקים בו-זמנית, אז סיבוב נכנס במסיבה, בכיתה או בארוחת משפחה. משחקים מבוססי תורות קורסים בקבוצות כי כל תור מכפיל את ההמתנה.
+בדרך כלל כן. כולם משחקים בו-זמנית, ולכן עוד אנשים לא מוסיפים המתנה, וסיבוב נכנס במסיבה, בכיתה או בארוחה משפחתית. במשחק מבוסס תורות כל שחקן נוסף מאריך את ההמתנה בין המהלכים שלכם.
 
 אפשר לשחק משחקי מילים עם חברים אונליין בחינם?
-כן. LexiClash בחינם, רץ בכל דפדפן, ולא דורש הרשמה: פותחים חדר, משתפים את הלינק או קוד ה-QR, וחברים מצטרפים מיד מהטלפון או מהמחשב. גם משחק סולו נגד בוטים של בינה מלאכותית חינמי.`,
+כן. LexiClash בחינם, רץ בכל דפדפן ולא דורש הרשמה: פותחים חדר, משתפים את הלינק או את קוד ה-QR, וחברים מצטרפים מהטלפון או מהמחשב. גם משחק סולו נגד בוטים של בינה מלאכותית הוא בחינם.`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -201,90 +216,97 @@ Yes. LexiClash is free, runs in any browser, and needs no signup: create a room,
   },
   sv: {
     title: 'Jag väntade 11 dagar på att någon skulle lägga "ZOO". Sen raderade jag appen.',
-    subtitle: 'Turbaserade ordspel lärde en hel generation att spela med vänner betyder att vänta på vänner. Ordspel i realtid rättar nu till det misstaget.',
+    heading: 'När väntan på nästa drag dödar ordspelet',
+    subtitle: 'I turbaserade ordspel väntar du på dina vänner. I realtid är alla med i samma runda. En krönika om varför det spelar roll, och när det är skönt att vänta.',
     category: 'Krönika',
     readTime: '9 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Har fyra oavslutade turbaserade matcher som hemsöker mobilen – och noll ånger över att ha övergett dem.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel och om människorna man spelar med.',
     sections: [
       {
-        content: `Notisen dök upp en tisdag: "Karin la ZOO för 22 poäng."
+        content: `Tänk dig notisen, en tisdag: "Din motståndare la ZOO för 22 poäng."
 
-Elva dagar. Så lång tid tog det för Karin – goa Karin, tvåbarnsmamma, hon jag träffar varje vecka på pubquizet – att lägga ett ord på tre bokstäver. Och här kommer det pinsamma: när hennes drag äntligen landade kände jag ingen glädje. Jag kände skyldighet. Nu var det min tur, och skuldklockan började ticka igen.
+Ni började matchen för elva dagar sedan, du och en vän som du träffar nästan varje vecka. Så lång tid tog det innan ett ord på tre bokstäver dök upp. Och när det väl kommer är det inte säkert att du blir särskilt glad. Det kan kännas mer som en liten syssla, för nu är det din tur och någon väntar.
 
-Jag stirrade på brädet en sekund, insåg att jag inte längre mindes varför någon av oss brydde sig, och gjorde det som miljontals människor tyst gör varje år: jag stängde appen och öppnade den aldrig igen.
+Du tittar på brädet och försöker minnas vad du hade tänkt, men det är borta. Så du stänger appen och tänker att du gör det sedan. Det blir aldrig av.
 
-Det är turbaserade ordspels smutsiga hemlighet. Vi avslutar dem inte. Vi bara slutar, ömsesidigt, ordlöst – som två personer som båda låtsats gilla en dålig film.`,
+Har du haft en sådan match vet du hur den slutar. Ingen vinner och ingen ger upp. Ni slutar bara båda två, ungefär som två personer som låtsats gilla samma dåliga film.`,
       },
       {
         title: 'Turbaserat var en kompromiss, inte en funktion',
-        content: `Här är något appbutikerna inte berättar för dig: ingen designade turbaserad multiplayer för att det var roligt. Det var en nödlösning.
+        content: `Det här är min tolkning och ingen officiell historieskrivning: att vänta på sin tur passade det mobilerna klarade av då, mer än att det var roligt att vänta.
 
-2009, när Words With Friends lanserades, hade mobilerna fladdrig uppkoppling, batteritid som mättes i timmar och push-notiser som fortfarande var en nyhet. "Motståndaren gör sitt drag förr eller senare, så pingar vi dig" var den enda multiplayer som tekniskt fungerade. Asynkront spelande var ingen designfilosofi. Det var en kapitulation för hårdvarans begränsningar.
+Words With Friends kom 2009. Uppkopplingen var ojämn, och att hålla två spelare anslutna i samma ögonblick var mycket begärt. "Motståndaren gör sitt drag förr eller senare, så säger vi till" löste det på ett smidigt sätt. Det gick dessutom att spela på bussen, på lunchen eller i sängen utan att bestämma något.
 
-Och visst, det funkade! För 2010 var det till och med bra. Men begränsningen försvann och kompromissen stannade kvar. Vi fortsatte spela ordspel som en rad olästa notiser långt efter att våra mobiler blivit kapabla att köra vad som helst i realtid. Tekniken växte upp. Genren gjorde det inte.
+Det var en bra lösning för sin tid, och för vissa är den det fortfarande. Men mobilerna och näten har blivit mycket bättre, och många ordspel fungerar ändå som en hög olästa meddelanden.
 
-Jämför med vartenda annat spel du spelar med vänner. Du spelar inte Mario Kart per post. Du lägger inte en frispark i FIFA, stänger av Playstationen och väntar på att kompisen loggar in på torsdag. Hela poängen med att spela mot en annan människa är att den andra människan faktiskt är där.`,
+Jämför med andra spel du spelar med vänner. Du spelar inte Mario Kart per post. Du lägger inte en frispark, stänger av Playstationen och väntar på att kompisen loggar in på torsdag. En stor del av att spela med någon annan är att den andra personen är där.`,
       },
       {
         title: 'En död match i siffror',
-        content: `Jag gjorde en inventering av min egen mobil innan jag skrev det här. Fjorton turbaserade matcher påbörjade under det senaste året. Nio dog före drag tjugo. Tre är tekniskt sett "aktiva" men har inte sett ett drag på över en månad – multiplayerns motsvarighet till en krukväxt man hela tiden glömmer vattna. Två tog faktiskt slut. Två.
+        content: `Ta en match på 30 drag. Med ett drag om dagen tar den en månad. Med ett drag var tredje dag tar den ungefär tre månader. Med elva dagar per drag, som vårt ZOO, skulle den ta nästan ett år.
 
-Och andelen matcher som faktiskt tar slut är inte ens det värsta. Det värsta är vad asynkront spelande gör med känslan av tävling. Ett ordspel ska ha spänning – du leder, någon hinner ikapp, någon drar fram ett absurt ord ur tomma intet och hela dynamiken vänder. Sprid ut det över elva dagar och det är inte spänning längre. Det är en brevkurs.
+Det är bara huvudräkning, och riktiga matcher är ojämnare än så. Vissa kvällar blir det sex drag i rad. Men det räcker med en seg period för att tappa tråden, och då är det lätt att låta matchen somna in, som en krukväxt man glömmer att vattna.
 
-Psykologer talar om kostnaden för kontextbyte: varje gång ett spel ber dig kliva in igen flera dagar senare måste hjärnan ladda om hela situationen. Vem spelar jag mot? Vad står det? Vad var nu min plan? För det mesta är det ärliga svaret "vem bryr sig", och matchen flyttar tyst in på kyrkogården bredvid de nio andra.`,
+Det långsamma tempot förändrar också känslan av tävling. Ett ordspel är roligt när det finns lite spänning: du leder, någon är på väg i kapp och så dyker det upp ett absurt ord som vänder allt. Sprid ut det över flera veckor och det börjar likna en brevkurs.
+
+Varje gång du kommer tillbaka måste du dessutom lista ut var du var. Vem spelar jag mot? Vad står det? Vad hade jag för plan? Om det ärliga svaret är "jag minns inte" är det svårare att bry sig om nästa drag.`,
       },
       {
-        title: 'Gruppchattarna dödade ändå duellen',
-        content: `Även om du tillhör de sällsynta disciplinerade själar som faktiskt avslutar asynkrona matcher – lägg märke till vem du spelar mot: exakt en annan person, ni två inlåsta i en månadslång duell som ingen av er minns vem som startade.
+        title: 'En gruppchatt behöver mer än en duell',
+        content: `Turbaserade ordspel är mest gjorda för två. Det passar bra för en duell, men hjälper mindre när de du vill spela med är ett helt gäng.
 
-Så umgås inte människor längre. Vi umgås i gruppchatter, på Discord-servrar, i familjens WhatsApp-tråd med en kaotisk moster. Och asynkrona ordspel har ingen lösning för gruppen. Du kan inte köra ett turbaserat spel med åtta kompisar – innan sjätte turen är framme har två personer hunnit byta mobil.
+Mycket av det vardagliga pratet sker i grupper nu: kompischatten, Discord-servern, familjens WhatsApp-tråd med en kaotisk moster. Någon skriver "är det någon som vill spela?" och fem svarar. Ett spel för två, en tur i taget, har ingen plats för de andra fyra.
 
-De grupper jag känner som fortfarande spelar ordspel tillsammans har alla landat i samma lösning: ett liverum, ett delat rutnät, alla inne samtidigt. Inte för att någon sålde in idén för dem. Utan för att det är det enda format som överlever mötet med en riktig grupp människor som alla ska någon annanstans om tjugo minuter.`,
+Man kan förstås skicka turen runt i en större grupp, men väntan växer. Med åtta spelare gör var och en ett drag och väntar sedan på sju andra. Om varje person behöver en dag går det mer än en vecka mellan dina drag.
+
+Ett gemensamt rum med ett delat rutnät löser det på ett enkelt sätt. Alla spelar samtidigt, så den åttonde spelaren gör inte rundan längre. Det passar också den som har tjugo minuter innan det är dags att vara någon annanstans.`,
       },
       {
         title: 'Så här känns realtid på riktigt',
-        content: `Första gången jag spelade en ordstrid i realtid var det nästan pinsamt hur fort det eskalerade.
+        content: `Säg att åtta personer går in i samma rum. Upplägget är bekant: ett rutnät med bokstäver, hitta ord. Skillnaden är att alla åtta tittar på samma rutnät i samma ögonblick och att rundan tar tre minuter.
 
-Samma upplägg som alltid – ett rutnät med bokstäver, hitta ord – men vi var åtta personer på samma rutnät samtidigt, och rundan tog tre minuter. Efter trettio sekunder hittade någon ZOMBIE och gruppchatten exploderade. En minut senare satte min svåger – en man som aldrig slagit mig i något som involverar ordförråd – ihop ett sjubokstavsord som jag tittat rakt på fyra gånger utan att se det, och han kommer att leva på den historien fram till ungefär 2031.
+Efter trettio sekunder hittar någon ZOMBIE och gruppchatten fylls av protester. En minut senare sätter den tystaste i rummet ihop ett sjubokstavsord som alla andra har tittat rakt på utan att se. Det kommer att nämnas vid middagar ett bra tag framöver.
 
-Tre minuter. En vinnare. Noll notiser. När det var över sa ingen "din tur". Alla sa "en runda till".
+Sedan är tiden ute. Någon har vunnit, någon klagar på ordlistan och någon vill ha en runda till. Ingen behöver komma ihåg något till nästa vecka.
 
-Det är det som asynkront spelande aldrig kunde leverera: en historia. Något som hände er alla, samtidigt, som ni kan skryta om vid middagsbordet tills alla tröttnat. Turbaserade spel föder administration. Realtidsspel föder legender.`,
+Det du får är en liten historia som hände er alla på samma gång. Där tycker jag att turbaserade spel har det svårare. Två personer som tittar på samma bräde olika dagar delar inte riktigt ögonblicket när det bra ordet dyker upp.`,
       },
       {
         title: 'När turbaserat ändå vinner (ja, faktiskt)',
-        content: `Jag väljer att vara ärlig hellre än att ha rätt: asynkront är inte dött för alla.
+        content: `För vissa är turbaserat fortfarande det bättre valet, och jag tror inte att det är på väg att försvinna.
 
-Bor din ordspelspartner tolv tidszoner bort är turbaserat ärligt talat det enda sättet att dela ett spel – och det finns något rörande över en match som lunkar på i månader mellan två gamla vänner. Älskar du det långsamma schacket i Alfapet-liknande brädkontroll, där ett enda drag förtjänar tjugo minuters eftertanke, kommer realtid att kännas som att någon skriker åt dig. Och vissa vill helt enkelt inte ha ännu en realtidsgrej i sitt liv. Fullt rimligt. Ärligt menat.
+Bor din ordspelspartner tolv tidszoner bort är det svårt att hitta en gemensam timme, och ett drag om dagen är ett fint sätt att hålla kontakten. Det finns något rörande över en match som lunkar på i månader mellan två gamla vänner.
 
-Men det är en nisch, och vi borde kalla den det. "Jag vill föra en långsam, eftertänksam ordkorrespondens med en annan person" är en smak. "Jag vill spela ordspel med mina vänner" – det som hundratals miljoner nedladdningar såldes på – betjänades aldrig riktigt av appar som fick dig att vänta elva dagar på ZOO.`,
+Älskar du den långsamma sidan av Alfapet, där ett enda drag förtjänar tjugo minuters eftertanke, kommer en runda på tre minuter att kännas som att någon skriker åt dig. Och vissa vill helt enkelt inte ha en sak till som kräver dem just nu. Det är ett fullgott skäl.
+
+Så det beror på vad du är ute efter. Ett långsamt utbyte mellan två personer är en sak. En kväll med vänner är en annan, och då hjälper det inte mycket att vänta elva dagar på ZOO.`,
       },
       {
         title: 'Så får du igång kompisarna redan ikväll',
-        content: `Tröskeln för en ordspelskväll i realtid är löjligt låg, vilket liksom är hela poängen:
+        content: `Det krävs inte mycket för en ordspelskväll i realtid:
 
-1. Välj ett spel som körs i webbläsaren. Måste någon ladda ner en app eller skapa ett konto tappar du två personer direkt. (Jag kör LexiClash-rum av exakt den anledningen – du delar en länk, folk trycker på den, de är inne. Spelet finns dessutom på sex språk. Men principen gäller oavsett vad du spelar.)
+1. Välj ett spel som körs i webbläsaren. Varje nedladdning eller registrering är en chans till för någon att ge upp. (Jag bygger LexiClash av exakt den anledningen: du delar en länk, folk trycker på den och är inne. Spelet finns dessutom på sex språk. Men principen gäller oavsett vad ni spelar.)
 
-2. Visa rutnätet på den största skärmen du har. TV:n, en laptop uppallad på en hylla, vad som helst. Alla andra spelar från mobilen. Färdig fest.
+2. Visa rutnätet på den största skärmen du har. En tv fungerar, och en laptop på en hylla likaså. Alla andra spelar från mobilen.
 
-3. Håll rundorna korta. Tre minuter är lagom – tillräckligt länge för en vändning, tillräckligt kort för att förlusten bara svider exakt så länge som det tar att trycka på "revansch".
+3. Håll rundorna korta. Tre minuter räcker för en vändning och är så kort att en förlust inte svider länge.
 
-4. Spela bäst av fem och sluta medan det fortfarande är kul. Målet är att någon annan föreslår det nästa vecka.`,
+4. Spela bäst av fem och sluta medan det fortfarande är kul. Med lite tur är det någon annan som föreslår det nästa vecka.`,
       },
       {
         title: 'Vanliga frågor',
         content: `Dör turbaserade ordspel ut?
-Inte döda, men de krymper mot en nisch. Apparna har fortfarande lojala dagliga spelare, men den kulturella energin – nedladdningar, gruppspel, mun-till-mun – har flyttat till realtidsformat och dagliga pussel. Turbaserat tjänar alltmer långdistanssdueller och långsamt, eftertänksamt spel snarare än mainstream-spelande med vänner.
+Det tror jag inte, och rubriken på artikeln är lite dramatisk. De passar fortfarande för matcher på distans och för den som gillar att tänka länge på varje drag. Min poäng är snävare än så: för en grupp som vill spela tillsammans i kväll passar realtid oftast bättre.
 
 Vad ska jag spela istället för Wordfeud online?
-Leta efter ett ordspel i realtid som körs i webbläsaren utan nedladdning och utan konto – det är det som får gruppspel att faktiskt bli av. LexiClash är byggt för exakt det: skapa ett rum, dela en länk, och upp till 50 vänner spelar samma bokstavrutnät live. Rundorna tar 2–3 minuter istället för dagar.
+Vill du spela live med en grupp kan du leta efter ett ordspel i realtid som körs i webbläsaren, utan nedladdning och utan konto. LexiClash är byggt för det: skapa ett rum, dela en länk, och upp till 50 vänner spelar på samma bokstavsrutnät live. Rundorna tar 2–3 minuter istället för dagar.
 
 Är realtid bättre för fester och grupper?
-Ja – realtid är det enda format som växer bortom två spelare. Alla spelar samtidigt, så en runda får plats på en fest, i ett klassrum eller vid en familjemiddag. Turbaserade spel fallerar i grupper eftersom varje tur multiplicerar väntan.
+Oftast, ja. Alla spelar samtidigt, så fler personer ger inte mer väntan, och en runda får plats på en fest, i ett klassrum eller vid en familjemiddag. I ett turbaserat spel betyder varje extra spelare en längre väntan mellan dina drag.
 
 Kan jag spela ordspel med vänner online gratis?
-Ja. LexiClash är gratis, körs i vilken webbläsare som helst och kräver ingen registrering: skapa ett rum, dela länken eller QR-koden, så hoppar vännerna in direkt från mobil eller laptop. Solospel mot AI-motståndare är gratis det också.`,
+Ja. LexiClash är gratis, körs i vilken webbläsare som helst och kräver ingen registrering: skapa ett rum, dela länken eller QR-koden, så går vännerna med från mobil eller laptop. Solospel mot AI-motståndare är också gratis.`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -293,87 +315,94 @@ Ja. LexiClash är gratis, körs i vilken webbläsare som helst och kräver ingen
   },
   ja: {
     title: '11日待って届いた一手は「QI」。私はアプリを消した',
-    subtitle: 'ターンベースの言葉ゲームは、私たちに「友達と遊ぶ=友達を待つ」と教え込んだ。リアルタイム言葉ゲームは、その間違いを正しに来ている。',
+    heading: '順番待ちで言葉ゲームが止まってしまう理由',
+    subtitle: 'ターンベースの言葉ゲームでは友達を待つ。リアルタイムなら全員が同じラウンドにいる。その違いと、待つ遊び方が合う場合についてのコラム。',
     category: 'コラム',
     readTime: '9分で読める',
     authorName: 'Ohad Fisher',
-    authorBio: 'スマホには終わる気配のないターンベース対局が4件。放棄したことへの後悔はゼロ。',
+    authorBio: 'LexiClashの創設者。ワードゲームと、それを一緒に遊ぶ人たちについて書いています。',
     sections: [
       {
-        content: `通知が届いたのは火曜日だった。「佳代子さんが『QI』をプレイしました。22点」。
+        content: `火曜日に、こんな通知が届いたとしよう。「対戦相手が『QI』をプレイしました。22点」。
 
-11日。クイズ大会で毎週顔を合わせる、二人の子を持つ素敵な佳代子さんが、2文字の単語をひとつ置くのにかかった時間だ。そして情けないことに、その一手が届いたとき、私が感じたのは興奮ではなく義務感だった。今度はこっちの番。社会的罪悪感の時計が、またチクタク動き出した。
+対局を始めたのは11日前。相手は、ほとんど毎週顔を合わせる友達だ。2文字の単語がひとつ届くまでに、それだけの時間がかかった。いざ届いても、あまりわくわくしないかもしれない。今度は自分の番で、相手が待っている。どちらかというと、小さな用事がひとつ増えた気分に近い。
 
-しばらく盤面を見つめ、なぜ私たちがこんなことを気にしていたのか思い出せず、世界中で毎年何百万人もの人がこっそりやっていることをやった。アプリを閉じて、二度と開かなかった。
+盤面を眺めて、何をするつもりだったか思い出そうとするが、出てこない。「あとでやろう」とアプリを閉じる。その「あとで」は来ない。
 
-これがターンベース言葉ゲームの不都合な真実だ。私たちは対局を「終わらせない」。ただ、お互い無言のまま、止まる。つまらない映画を二人とも面白いフリをして観続けた末に、そっと帰るときみたいに。`,
+こういう対局に覚えがあるなら、終わり方も知っているはずだ。誰も勝たず、誰も投了しない。ただ二人とも手を止める。つまらない映画を、お互い面白いふりをして観ていたときのように。`,
       },
       {
         title: 'ターンベースは機能じゃなくて妥協だった',
-        content: `アプリストアが絶対に教えてくれない事実がある。ターンベースのマルチプレイは「楽しいから」設計されたわけじゃない。あれは回避策だった。
+        content: `これは公式の歴史ではなく、私の解釈だ。順番を待つ形式は、待つのが楽しいからというより、当時のスマホでできることに合っていたのだと思う。
 
-2009年、Words With Friendsが登場した頃——日本ではあまり知られていないが、スクラブル風の対戦アプリとして海外で爆発的にヒットした——スマホの回線は不安定で、バッテリーは数時間しか持たず、プッシュ通知自体が新発明だった。「相手はそのうち指します。通知でお知らせします」は、当時の技術で動く唯一のマルチプレイだった。非同期は設計哲学ではない。ハードウェアへの譲歩だった。
+Words With Friendsが出たのは2009年。日本ではあまりなじみがないが、スクラブル風の対戦アプリだ。当時のモバイル回線は不安定で、二人を同じ瞬間につないでおくのは大変だった。「相手はそのうち指します。通知でお知らせします」という形なら、その問題を避けられる。バスの中でも昼休みでも布団の中でも、予定を合わせずに遊べた。
 
-そしてそれでよかった。2010年には、あれで十分よかった。でも制約は消え、妥協だけが残った。スマホがリアルタイムで何でも動くようになってからも、私たちは「未読通知の連続」として言葉ゲームを遊び続けた。技術は大人になった。ジャンルはならなかった。
+当時としては良い答えだったし、今でもそれが合う人はいる。ただ、スマホも回線もずいぶん良くなったのに、未読メッセージの山のような言葉ゲームはまだ多い。
 
-他のあらゆる「友達と遊ぶゲーム」と比べてみてほしい。マリオカートを郵便でやる人はいない。フリーキックを蹴ってゲーム機を閉じ、友達が木曜日にログインするのを待つ人もいない。人と遊ぶゲームの醍醐味は、相手が「そこにいる」ことだ。`,
+友達と遊ぶほかのゲームと比べてみてほしい。マリオカートを郵便でやる人はいない。フリーキックを蹴ってゲーム機の電源を切り、友達が木曜日にログインするのを待つ人もいない。人と遊ぶ楽しさの大きな部分は、相手がそこにいることだ。`,
       },
       {
         title: '死んだ対局の算数',
-        content: `この記事を書く前に、自分のスマホを監査した。過去1年で始めたターンベース対局は14件。うち9件は20手を待たずに死亡。3件は形式上「進行中」だが、1ヶ月以上誰も指していない。水やりを忘れ続ける観葉植物のマルチプレイ版だ。実際に終局したのは2件。2件だ。
+        content: `30手で終わる対局を考えてみよう。1日1手なら1か月かかる。3日に1手なら約3か月。さっきの「QI」のように11日に1手なら、1年近くかかる計算だ。
 
-そして終局率は最悪の部分ですらない。最悪なのは、非同期が「勝負の感覚」にすることだ。言葉ゲームには緊張感があるべきだ。リードして、追い上げられ、誰かがとんでもない単語をどこからともなく出して、形勢がひっくり返る。それを11日かけて引き延ばしたら、緊張感ではない。通信講座だ。
+もちろんただの算数で、実際の対局はもっとむらがある。一晩で6手進むこともあるだろう。それでも、一度ペースが落ちると流れを忘れやすい。そうなると、水やりを忘れた観葉植物のように、対局は静かに弱っていく。
 
-心理学者はこれを「コンテキストスイッチコスト」と呼ぶ。数日後にゲームに戻るたび、脳は状況を全部読み直さなければならない。相手は誰だっけ。点数は。作戦は何だったっけ。正直な答えはだいたい「どうでもいいか」で、その対局は静かに墓場の9件に加わる。`,
+ゆっくりしたペースは、勝負の感覚も変える。言葉ゲームは、少し緊張感があるほうが面白い。リードして、追い上げられ、誰かがとんでもない単語を出してひっくり返す。それを何週間にも引き延ばすと、だんだん通信講座のようになってくる。
+
+戻ってくるたびに、どこまで進んだかを確認する手間もある。相手は誰だっけ。点数は。作戦は何だったっけ。正直な答えが「覚えていない」なら、次の一手に気持ちを込めるのは難しい。`,
       },
       {
-        title: 'どうせグループLINEが2人対戦を殺した',
-        content: `仮にあなたが、非同期対局を最後までやり遂げる希少な自制の人だとしても、対戦相手を見てほしい。きっかり1人。数ヶ月にわたるデュエルに閉じ込められた2人で、どちらも始めたきっかけを覚えていない。
+        title: 'グループLINEに2人対戦では足りない',
+        content: `ターンベースの言葉ゲームは、主に二人用に作られている。一対一ならそれでいい。遊びたい相手がグループだと、少し困る。
 
-もう人はそうやって付き合わない。私たちはLINEのグループで、Discordのサーバーで、必ず一人は騒がしいおばさんがいる家族スレッドで付き合う。そして非同期言葉ゲームには「グループ」への答えがない。8人でターンベースを回すなんて無理だ——6巡目が来る頃には、2人が機種変している。
+普段のおしゃべりの多くは、今やグループで行われている。友達のLINE、Discordのサーバー、にぎやかなおばさんが一人いる家族のスレッド。誰かが「ゲームやる人？」と書くと、5人が返事をする。一手ずつ進む二人用のゲームには、残りの4人の居場所がない。
 
-私の知る「今も言葉ゲームで遊んでいる」グループは、全員同じ解決策に収束した。ライブルームをひとつ、共有グリッドをひとつ、全員が同時に参加。誰かに売り込まれたからじゃない。「あと20分で次の予定がある」リアルな人間の集団に耐えられる、唯一のフォーマットだからだ。`,
+人数を増やして順番に回すこともできるが、待ち時間が積み重なる。8人なら、自分が1手指したあと、ほかの7人を待つことになる。一人が1日かけるとすると、次の自分の番まで1週間以上だ。
+
+ひとつのライブルームで同じグリッドを共有すれば、話は簡単になる。全員が同時に遊ぶので、8人目が入ってもラウンドは長くならない。次の予定まであと20分、という人にも向いている。`,
       },
       {
         title: 'リアルタイムは実際どんな感じか',
-        content: `初めてリアルタイムの言葉バトルをやったとき、盛り上がる速さがほとんど恥ずかしいレベルだった。
+        content: `8人がひとつのルームに入ったとしよう。やることはいつもと同じで、文字のグリッドから単語を探す。違うのは、8人全員が同じ瞬間に同じグリッドを見ていて、1ラウンドが3分だということだ。
 
-セットアップはいつもと同じ——文字のグリッド、単語を探せ。ただし8人が同じ瞬間に同じグリッドを見ていて、1ラウンドは3分。開始30秒で誰かが「QUARTZ」を見つけ、LINEグループが大爆発。1分後、語彙勝負で私に一度も勝ったことのない義兄が、私が4回見逃していた7文字の単語を繋げた。彼は2031年頃までこの話を肴に酒を飲むだろう。
+開始30秒で誰かが「QUARTZ」を見つけ、LINEグループは抗議でいっぱいになる。1分後、一番静かだった人が、ほかの全員が見逃していた7文字の単語をつなげる。この話は、しばらく食事のたびに出てくるだろう。
 
-3分。勝者は1人。通知はゼロ。終わったとき、誰も「あなたの番です」と言わなかった。全員が言ったのは「もう一回」だった。
+そして時間切れ。勝者が決まり、辞書への文句がいくつか出て、誰かが「もう一回」と言う。来週まで何かを覚えておく必要はない。
 
-これが非同期には絶対に届けられなかったもの——「物語」だ。全員が同じ瞬間に一緒に体験して、飯の席でうるさいくらい語れる何か。ターンベースが生むのは事務作業。リアルタイムが生むのは語り草だ。`,
+あとに残るのは、全員に同時に起きた小さな出来事だ。ここがターンベースの苦手なところだと私は思う。同じ盤面を別々の日に見ている二人は、良い単語が現れた瞬間を本当の意味では共有できない。`,
       },
       {
         title: 'ターンベースが勝る場面（本当にあります）',
-        content: `正しさより正直さを取ろう。非同期は、全員にとって死んだわけじゃない。
+        content: `ターンベースのほうが合っている人は今もいるし、なくなるとも思わない。
 
-対戦相手が時差12時間の向こうに住んでいるなら、ターンベースは実質唯一の共有方法だ。数ヶ月かけてのんびり進む古い友人との対局には、それはそれで味わいがある。スクラブル的な盤面支配の「遅い将棋」——1手に20分の熟考が値するプレイ——が好きなら、リアルタイムは怒鳴られているみたいに感じるだろう。そして、人生に「リアルタイムの何か」をこれ以上増やしたくない人もいる。正しい。心からそう思う。
+相手が時差12時間の場所に住んでいるなら、二人とも空いている時間を見つけるのは難しい。1日1手は、つながりを保つ良い方法だ。古い友人どうしで、何か月もかけてのんびり進む対局には味わいがある。
 
-でもそれはニッチであり、ニッチと呼ぶべきだ。「ゆっくり考える、2人だけの文通言葉ゲームがしたい」は嗜好だ。「友達と言葉ゲームで遊びたい」——何億ダウンロードも売れた、あの約束——は、「QI」に11日待たせるアプリでは一度も満たされていなかった。`,
+スクラブルのゆっくりした面、つまり1手に20分考えるような遊び方が好きなら、3分のラウンドは怒鳴られているように感じるだろう。今すぐ反応を求められるものをこれ以上増やしたくない、という人もいる。それも十分な理由だ。
+
+結局は、何を求めているかによる。二人でじっくり続けるやり取りと、友達と過ごす夜は別のものだ。後者がほしいとき、「QI」を11日待つのはあまり助けにならない。`,
       },
       {
         title: '今夜、友達と実際に遊ぶ方法',
-        content: `リアルタイム言葉ゲームの会を開くハードルは、おかしいくらい低い。それがポイントなのだけど。
+        content: `リアルタイム言葉ゲームの会に、たいした準備はいらない。
 
-1. ブラウザで動くゲームを選ぶ。 アプリのダウンロードやアカウント作成が必要な時点で、2人は確実に脱落する。(私がLexiClashのルームを使うのはまさにこのため——リンクを共有して、みんながタップして、それで入室。ただしこの原則は何で遊んでも同じだ。)
-2. グリッドを一番大きい画面に映す。 テレビでも、棚に立てかけたノートPCでも。他の全員はスマホでプレイ。即席パーティーの完成。
-3. ラウンドは短く。 3分がスイートスポット——逆転するには十分な長さ、負けても「リマッチ」を押す時間だけしか痛まない短さ。
-4. 5本勝負にして、楽しいうちにやめる。 目標は、来週「またやろう」と誰かが言い出すことだ。`,
+1. ブラウザで動くゲームを選ぶ。 ダウンロードや登録があるたびに、誰かがあきらめる可能性が増える。（私がLexiClashを作っているのはまさにこのため。リンクを共有し、みんながタップすれば入室できる。何で遊ぶ場合でも考え方は同じだ。）
+2. グリッドを一番大きい画面に映す。 テレビでもいいし、棚に置いたノートPCでもいい。ほかの人はスマホで遊ぶ。
+3. ラウンドは短く。 3分あれば逆転できるし、負けても悔しさは長引かない。
+4. 5本勝負にして、楽しいうちにやめる。 うまくいけば、来週は別の誰かが言い出してくれる。`,
       },
       {
         title: 'よくある質問',
         content: `ターンベースの言葉ゲームは死んだの？
-死んでいないが、ニッチに縮小している。アプリには今も熱心なデイリープレイヤーがいる。ただ文化的な熱量——ダウンロード、グループプレイ、口コミ——はリアルタイムとデイリーパズル形式に移った。ターンベースは今や、遠距離の2人対局や、じっくり考えるプレイ向けの存在になりつつある。
+そうは思わない。この記事のタイトルは少し大げさだ。遠くにいる相手との対局や、一手ずつじっくり考えたい人には今も合っている。言いたいのはもっと小さなことで、今夜みんなで遊びたいグループには、たいていリアルタイムのほうが向いているということだ。
 
 Words With Friendsの代わりにオンラインで何を遊べばいい？
-ダウンロード不要、アカウント不要の、ブラウザで動くリアルタイム言葉ゲームを探そう。グループプレイが実際に成立するかどうかはそこにかかっている。LexiClashはまさにそのためのゲーム——ルームを作ってリンクをひとつ共有すれば、最大50人の友達が同じ文字グリッドでライブ対戦できる。1ラウンドは数日ではなく2〜3分。日本語を含む6言語に対応。
+グループで同時に遊びたいなら、ダウンロードもアカウントもいらない、ブラウザで動くリアルタイム言葉ゲームを探そう。LexiClashはそのために作られている。ルームを作ってリンクをひとつ共有すれば、最大50人の友達が同じ文字グリッドでライブ対戦できる。1ラウンドは数日ではなく2〜3分。日本語を含む6言語に対応。
 
 リアルタイムはパーティーやグループに向いている？
-向いている——というか、2人を超えた時点でスケールするのはリアルタイムだけだ。全員が同時にプレイするので、1ラウンドがパーティーや教室、家族の食卓にそのまま収まる。ターンベースはターンごとに待ち時間が倍増するため、グループでは崩壊する。
+たいていは向いている。全員が同時に遊ぶので、人が増えても待ち時間は増えず、1ラウンドがパーティーや教室、家族の食卓に収まる。ターンベースでは、一人増えるごとに自分の番までの待ち時間が長くなる。
 
 友達と無料でオンライン言葉ゲームはできる？
-できる。LexiClashは無料で、どんなブラウザでも動き、登録も不要。ルームを作ってリンクかQRコードを共有すれば、友達はスマホやパソコンから即座に参加できる。AIボットとのソロプレイも無料だ。`,
+できる。LexiClashは無料で、どんなブラウザでも動き、登録も不要。ルームを作ってリンクかQRコードを共有すれば、友達はスマホやパソコンから参加できる。AIボットとのソロプレイも無料だ。`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -382,90 +411,97 @@ Words With Friendsの代わりにオンラインで何を遊べばいい？
   },
   es: {
     title: 'Esperé 11 días a que alguien jugara "FE". Después desinstalé la aplicación.',
-    subtitle: 'Los juegos de palabras por turnos le enseñaron a toda una generación que jugar con amigos significa esperar a los amigos. Los juegos en tiempo real están corrigiendo ese error.',
+    heading: 'Cuando esperar tu turno apaga la partida',
+    subtitle: 'En los juegos de palabras por turnos esperas a tus amigos. En tiempo real, todos están en la misma ronda. Una opinión sobre esa diferencia y sobre cuándo esperar tiene su encanto.',
     category: 'Opinión',
     readTime: '9 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Tiene 4 partidas por turnos sin terminar rondando su teléfono y cero remordimientos por haberlas abandonado.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras y sobre la gente con la que se juegan.',
     sections: [
       {
-        content: `La notificación llegó un martes: "Karina jugó FE por 22 puntos."
+        content: `Imagina la notificación, un martes: "Tu rival jugó FE por 22 puntos."
 
-Once días. Eso fue lo que Karina —la adorable Karina, madre de dos, la misma con la que coincido cada semana en la noche de trivia— tardó en jugar una palabra de dos letras. Y aquí viene la parte vergonzosa: cuando por fin cayó su jugada, no sentí emoción. Sentí obligación. Ahora era mi turno, y el reloj de la culpa social había vuelto a ponerse en marcha.
+Empezaron la partida hace once días, tú y alguien a quien ves casi todas las semanas. Ese tiempo tardó en llegar una palabra de dos letras. Y cuando llega, puede que no sientas mucha emoción. Se parece más a una pequeña tarea, porque ahora te toca a ti y hay alguien esperando.
 
-Miré el tablero un segundo, me di cuenta de que ninguno de los dos recordaba por qué nos importaba, e hice lo que millones de personas hacen en silencio cada año: cerré la aplicación y nunca volví a abrirla.
+Miras el tablero, intentas recordar qué tenías pensado y no lo consigues. Así que cierras la aplicación y te dices que lo harás luego. Ese luego no llega.
 
-Ese es el secreto sucio de los juegos de palabras por turnos. No los terminamos. Simplemente los dejamos morir, de mutuo acuerdo y sin decir una palabra, como dos personas que fingieron disfrutar una mala película.`,
+Si alguna vez tuviste una partida así, ya sabes cómo termina. Nadie gana y nadie se rinde. Los dos lo dejan, un poco como dos personas que fingían disfrutar la misma mala película.`,
       },
       {
         title: 'El juego por turnos fue un parche, no una característica',
-        content: `Aquí va algo que las tiendas de aplicaciones no te van a contar: nadie diseñó el multijugador por turnos porque fuera divertido. Fue un apaño.
+        content: `Esta es mi lectura, no una historia oficial: esperar turnos tenía sentido por lo que los teléfonos podían hacer, no tanto porque esperar fuera divertido.
 
-En 2009, cuando salió Words With Friends, los teléfonos tenían una conexión que iba y venía, la batería se medía en horas y las notificaciones push eran una novedad. "Tu rival jugará cuando pueda, ya te avisaremos" era el único multijugador que funcionaba técnicamente. El modo asíncrono no era una filosofía de diseño. Era una concesión al hardware de la época.
+Words With Friends salió en 2009. La conexión móvil iba y venía, y mantener a dos jugadores conectados en el mismo momento era mucho pedir. "Tu rival jugará cuando pueda, ya te avisaremos" resolvía eso muy bien. Además permitía jugar en el autobús, en el almuerzo o en la cama sin ponerse de acuerdo.
 
-¡Y estaba bien! Para 2010 era genial. Pero la limitación desapareció y el parche se quedó. Seguimos jugando a las palabras como una colección de notificaciones sin leer mucho después de que nuestros teléfonos pudieran con cualquier cosa en tiempo real. La tecnología creció. El género, no.
+Fue una buena respuesta para su época, y para algunas personas lo sigue siendo. Pero los teléfonos y las redes han mejorado mucho, y muchos juegos de palabras todavía funcionan como un montón de mensajes sin leer.
 
-Compáralo con cualquier otro juego que juegas con amigos. Nadie juega al Mario Kart por correo. Nadie cobra un penal, apaga la consola y espera a que su amigo se conecte el jueves. La gracia de jugar con otra persona es que la otra persona está ahí.`,
+Compáralo con otros juegos que juegas con amigos. Nadie juega al Mario Kart por correo. Nadie cobra un penal, apaga la consola y espera a que su amigo se conecte el jueves. Buena parte de la gracia de jugar con otra persona es que esa persona está ahí.`,
       },
       {
         title: 'Las matemáticas de una partida muerta',
-        content: `Antes de escribir esto hice una auditoría de mi propio teléfono. Catorce partidas por turnos empezadas en el último año. Nueve murieron antes del movimiento veinte. Tres siguen técnicamente "activas" pero llevan más de un mes sin una jugada: el equivalente multijugador de esa planta que siempre olvidas regar. Dos terminaron de verdad. Dos.
+        content: `Toma una partida de 30 movimientos. Con una jugada al día, dura un mes. Con una cada tres días, unos tres meses. A once días por jugada, como nuestro FE, duraría casi un año.
 
-Y el porcentaje de partidas terminadas ni siquiera es lo peor. Lo peor es lo que el modo asíncrono le hace a la emoción de competir. Un juego de palabras debería tener tensión: vas ganando, el otro te alcanza, alguien saca una palabra ridícula de la nada y la partida se da vuelta. Estira eso a lo largo de once días y ya no es tensión. Es un curso por correspondencia.
+Es pura aritmética, y las partidas reales son más irregulares. Hay noches en que se juegan seis movimientos seguidos. Pero basta una racha lenta para perder el hilo, y entonces es fácil dejar que la partida se apague, como esa planta que siempre olvidas regar.
 
-Los psicólogos lo llaman "costo de cambio de contexto": cada vez que un juego te pide volver días después, tu cerebro tiene que recargar toda la situación. ¿Contra quién juego? ¿Cómo va el marcador? ¿Cuál era mi plan? La mayoría de las veces la respuesta honesta es "qué más da", y la partida se va en silencio al cementerio con las otras nueve.`,
+El ritmo lento también cambia la sensación de competir. Un juego de palabras divierte cuando hay algo de tensión: vas ganando, el otro te alcanza y alguien saca una palabra ridícula que le da la vuelta a todo. Estira eso durante semanas y empieza a parecer un curso por correspondencia.
+
+Además, cada vez que vuelves tienes que averiguar dónde estabas. ¿Contra quién juego? ¿Cómo va el marcador? ¿Cuál era mi plan? Si la respuesta sincera es "no me acuerdo", cuesta más que te importe la siguiente jugada.`,
       },
       {
-        title: 'Los grupos de chat mataron el duelo de dos jugadores de todos modos',
-        content: `Aunque seas de esas raras almas disciplinadas que terminan sus partidas asíncronas, fíjate con quién juegas: exactamente una persona más, los dos atrapados en un duelo de meses que ninguno recuerda haber empezado.
+        title: 'A un grupo de chat no le basta un duelo de dos',
+        content: `Los juegos de palabras por turnos están pensados sobre todo para dos. Para un duelo va bien, y ayuda menos cuando quieres jugar con un grupo.
 
-La gente ya no socializa así. Socializamos en grupos de chat, en servidores de Discord, en el grupo familiar de WhatsApp con la tía caótica. Y los juegos de palabras por turnos no tienen respuesta para el grupo. No puedes organizar una partida por turnos con ocho amigos: para cuando llega el sexto turno, dos ya cambiaron de teléfono.
+Buena parte de la charla diaria ocurre ahora en grupos: el chat de amigos, el servidor de Discord, el WhatsApp familiar con la tía caótica. Alguien escribe "¿quién juega?" y contestan cinco. Un juego para dos, turno a turno, no tiene sitio para los otros cuatro.
 
-Todos los grupos que conozco que todavía juegan juegos de palabras juntos llegaron a la misma solución: una sala en vivo, una cuadrícula compartida, todos dentro al mismo tiempo. No porque alguien se lo vendiera. Porque es el único formato que sobrevive al contacto con un grupo real de humanos que tienen que estar en otro lado en veinte minutos.`,
+Se pueden pasar los turnos en un grupo más grande, pero la espera se acumula. Con ocho jugadores, cada uno hace una jugada y luego espera otras siete. Si cada persona necesita un día, pasa más de una semana entre tus turnos.
+
+Una sala en vivo con una cuadrícula compartida lo resuelve de forma sencilla. Todos juegan a la vez, así que el octavo jugador no alarga la ronda. También les viene bien a quienes tienen veinte minutos antes de irse a otro lado.`,
       },
       {
         title: 'Cómo se siente el tiempo real de verdad',
-        content: `La primera vez que jugué una batalla de palabras en tiempo real, fue casi vergonzoso lo rápido que se puso la cosa.
+        content: `Digamos que ocho personas entran en una misma sala. El formato es el de siempre: una cuadrícula de letras, encuentra palabras. La diferencia es que los ocho miran la misma cuadrícula en el mismo momento y la ronda dura tres minutos.
 
-El formato de siempre —una cuadrícula de letras, encuentra palabras— salvo que éramos ocho sobre la misma cuadrícula al mismo tiempo, y la ronda duraba tres minutos. A los treinta segundos alguien encontró CUARZO y el grupo de chat explotó. Un minuto después mi cuñado, un hombre que jamás me había ganado en nada que involucrara vocabulario, encadenó una palabra de siete letras que yo había pasado por alto cuatro veces, y la va a estar sacando a relucir en las cenas hasta más o menos 2031.
+A los treinta segundos alguien encuentra CUARZO y el grupo de chat se llena de protestas. Un minuto después, la persona más callada de la sala arma una palabra de siete letras que todos los demás habían pasado por alto. Va a salir en las cenas durante bastante tiempo.
 
-Tres minutos. Un ganador. Cero notificaciones. Cuando terminó, nadie dijo "te toca". Todos dijeron "otra".
+Luego se acaba el tiempo. Hay un ganador, alguna queja sobre el diccionario y alguien que pide otra ronda. Nadie tiene que recordar nada hasta la semana que viene.
 
-Eso es lo que el modo asíncrono nunca pudo dar: una historia. Algo que les pasó a todos, al mismo tiempo, y de lo que puedes ser insoportable en la cena. Los juegos por turnos generan trámites. Los juegos en tiempo real generan anécdotas.`,
+Lo que queda es una pequeña historia que les pasó a todos a la vez. Ahí es donde creo que a los juegos por turnos les cuesta más. Dos personas que miran el mismo tablero en días distintos no comparten del todo el momento en que aparece la buena palabra.`,
       },
       {
         title: 'Cuándo el juego por turnos sigue ganando (sí, en serio)',
-        content: `Voy a ser honesto antes que tener la razón: el modo asíncrono no está muerto para todo el mundo.
+        content: `Para algunas personas el juego por turnos sigue siendo la mejor opción, y no creo que vaya a desaparecer.
 
-Si tu compañero de juegos de palabras vive a doce husos horarios de distancia, el juego por turnos es de verdad la única manera de compartir una partida, y hay algo bonito en un duelo que avanza despacito durante meses entre dos viejos amigos. Si te encanta el ajedrez lento del control del tablero estilo Scrabble, donde una sola jugada merece veinte minutos de reflexión, el tiempo real te va a sonar a gritos. Y hay gente que sencillamente no quiere otra cosa en tiempo real en su vida. Me parece justo. De verdad.
+Si tu compañero de juego vive a doce husos horarios, es difícil encontrar una hora en común, y una jugada al día es una bonita manera de seguir en contacto. Tiene su encanto un duelo que avanza despacio durante meses entre dos viejos amigos.
 
-Pero eso es un nicho, y conviene llamarlo por su nombre. "Quiero una correspondencia de palabras lenta y meditada entre dos personas" es un gusto. "Quiero jugar juegos de palabras con mis amigos" —la promesa sobre la que se vendieron cientos de millones de descargas— nunca estuvo siendo atendida por aplicaciones que te hacían esperar once días por un FE.`,
+Si te encanta el lado lento del Scrabble, donde una sola jugada merece veinte minutos de reflexión, una ronda de tres minutos te va a sonar a gritos. Y hay gente que no quiere otra cosa más que la reclame ahora mismo. Es una razón perfectamente válida.
+
+Así que depende de lo que busques. Un intercambio lento y meditado entre dos personas es una cosa. Una noche con amigos es otra, y para esa no ayuda mucho esperar once días por un FE.`,
       },
       {
         title: 'Cómo lograr que tus amigos jueguen esta misma noche',
-        content: `Organizar una noche de juegos de palabras en tiempo real es ridículamente fácil, que es un poco la idea:
+        content: `Una noche de juegos de palabras en tiempo real no pide mucho:
 
-1. Elige un juego que funcione en el navegador. Si alguien tiene que descargar una aplicación o crearse una cuenta, pierdes a dos personas de inmediato. (Yo organizo salas de LexiClash justo por eso: compartes un enlace, la gente toca el enlace y ya está dentro. Pero el principio vale para cualquier juego.)
+1. Elige un juego que funcione en el navegador. Cada descarga o registro es una ocasión más para que alguien se rinda. (Yo hago LexiClash justo por eso: compartes un enlace, la gente lo toca y ya está dentro. La idea vale para cualquier juego.)
 
-2. Pon la cuadrícula en la pantalla más grande que tengas. La tele, la laptop sobre un estante, lo que sea. Los demás juegan desde su teléfono. Fiesta instantánea.
+2. Pon la cuadrícula en la pantalla más grande que tengas. Sirve la tele, y también la laptop sobre un estante. Los demás juegan desde su teléfono.
 
-3. Rondas cortas. Tres minutos es el punto justo: suficiente para una remontada, tan corto que perder duele exactamente lo que tardas en tocar "revancha".
+3. Haz rondas cortas. Tres minutos dan para una remontada, y perder no duele mucho tiempo.
 
-4. Juega al mejor de cinco y para mientras siga siendo divertido. La meta es que la semana que viene lo proponga otro.`,
+4. Juega al mejor de cinco y para mientras siga siendo divertido. Con suerte, la semana que viene lo propone otro.`,
       },
       {
-        title: 'Preguntas Frecuentes',
+        title: 'Preguntas frecuentes',
         content: `¿Se están muriendo los juegos de palabras por turnos?
-Muertos no, pero se están convirtiendo en un nicho. Las aplicaciones siguen teniendo jugadores fieles a diario, pero la energía cultural —las descargas, el juego en grupo, el boca a boca— se mudó al tiempo real y a los formatos de acertijo diario. El modo por turnos cada vez sirve más para duelos a larga distancia y partidas lentas y meditadas que para el juego social masivo.
+No lo creo, y el título de este artículo es un poco dramático. Siguen yendo bien para partidas a distancia y para quien disfruta pensando cada jugada con calma. Lo que digo es más modesto: para un grupo que quiere jugar junto esta noche, el tiempo real suele encajar mejor.
 
 ¿Con qué puedo reemplazar a Words With Friends online?
-Busca un juego de palabras en tiempo real que funcione en el navegador, sin descarga y sin cuenta: eso es lo que hace que jugar en grupo ocurra de verdad. LexiClash está hecho justo para eso: creas una sala, compartes un solo enlace y hasta 50 amigos juegan la misma cuadrícula de letras en vivo. Las rondas duran 2 o 3 minutos en vez de días.
+Si quieres jugar en vivo con un grupo, busca un juego de palabras en tiempo real que funcione en el navegador, sin descarga y sin cuenta. LexiClash está hecho para eso: creas una sala, compartes un solo enlace y hasta 50 amigos juegan la misma cuadrícula de letras en vivo. Las rondas duran 2 o 3 minutos en vez de días.
 
 ¿El tiempo real es mejor para fiestas y grupos?
-Sí. El tiempo real es el único formato que escala más allá de dos jugadores. Todos juegan a la vez, así que una ronda cabe en una fiesta, una clase o una cena familiar. Los juegos por turnos se rompen en grupo porque cada turno multiplica la espera.
+Por lo general, sí. Todos juegan a la vez, así que sumar gente no suma espera, y una ronda cabe en una fiesta, una clase o una cena familiar. En un juego por turnos, cada jugador de más alarga la espera entre tus jugadas.
 
 ¿Puedo jugar juegos de palabras con amigos online gratis?
-Sí. LexiClash es gratis, funciona en cualquier navegador y no pide registro: creas una sala, compartes el enlace o el código QR, y tus amigos entran al instante desde el teléfono o la computadora. Jugar en solitario contra bots también es gratis.`,
+Sí. LexiClash es gratis, funciona en cualquier navegador y no pide registro: creas una sala, compartes el enlace o el código QR, y tus amigos entran desde el teléfono o la computadora. Jugar en solitario contra bots también es gratis.`,
       },
     ],
     backToBlog: 'Volver al Blog',

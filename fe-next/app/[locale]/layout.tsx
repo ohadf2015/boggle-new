@@ -21,6 +21,7 @@ import { getWebAppDescription } from '@/lib/seo/webAppDescription';
 import { ANDROID_PACKAGE } from '@/utils/androidApp';
 import type { Language } from '@/shared/types/game';
 import SrSiteNav from './SrSiteNav';
+import TrademarkNotice from './TrademarkNotice';
 import LocaleBodyChrome from './LocaleBodyChrome';
 import { AgentDiscoveryLinks } from '@/components/seo/AgentDiscoveryLinks';
 import { defaultOgImageUrl } from '@/lib/seo/defaultOgImage';
@@ -728,7 +729,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                             <li><a href={`/${validLocale}/legal/privacy`}>{translations[validLocale]?.nav?.privacyPolicy || 'Privacy Policy'}</a></li>
                             <li><a href={`/${validLocale}/legal/terms`}>{translations[validLocale]?.nav?.termsOfService || 'Terms of Service'}</a></li>
                             <li><a href={`/${validLocale}/legal/disclaimer`}>{translations[validLocale]?.nav?.disclaimer || 'Disclaimer'}</a></li>
-                        </ul></SrSiteNav>}>
+                        </ul></SrSiteNav>}
+                    trademarkNotice={<TrademarkNotice>{(translations[validLocale] ?? translations.en).nav.trademarkNotice}</TrademarkNotice>}>
                     {children}
                 </LocaleBodyChrome>
             </body>

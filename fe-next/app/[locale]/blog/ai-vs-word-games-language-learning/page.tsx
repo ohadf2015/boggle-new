@@ -16,19 +16,19 @@ const SLUG = 'ai-vs-word-games-language-learning';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'AI Language Apps vs Word Games: Which Teaches Vocabulary Faster? (Science + Reddit)',
-  he: 'אפליקציות שפה AI מול משחקי מילים: איזה לומד מהר יותר?',
-  sv: 'AI-Språkappar vs Ordspel: Vilket Lär Dig Snabbare? (Forskning + Reddit)',
-  ja: 'AI語学アプリ vs 単語ゲーム：どちらが語彙を速く教えるか',
-  es: 'Apps de Idiomas con IA vs Juegos de Palabras: ¿Cuál Enseña Vocabulario Más Rápido?',
+  en: 'AI Language Apps vs Word Games: What Each One Teaches',
+  he: 'אפליקציות שפה מול משחקי מילים: מה כל אחד מלמד',
+  sv: 'AI-språkappar eller ordspel: vad lär du dig av dem?',
+  ja: 'AI語学アプリと単語ゲーム：それぞれ何が身につく？',
+  es: 'Apps de idiomas con IA o juegos de palabras: qué enseña cada uno',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Science-backed comparison of AI language apps (Duolingo, Babbel) vs word games for vocabulary learning. What 2.1M Reddit users and 30 studies actually found. Includes a practical protocol.',
-  he: 'השוואה מבוססת מחקר בין אפליקציות שפה AI למשחקי מילים לרכישת אוצר מילים. מה מצאו 2.1 מיליון משתמשי רדיט ו-30 מחקרים.',
-  sv: 'Forskningsbaserad jämförelse av AI-språkappar och ordspel för inlärning av ordförråd. Vad 2,1 miljoner Reddit-användare och 30 studier faktiskt fann.',
-  ja: 'AI語学アプリと単語ゲームの科学的比較。210万人のRedditユーザーと30の研究が実際に発見したこと。実践的プロトコル付き。',
-  es: 'Comparación científica de apps de idiomas con IA y juegos de palabras para aprender vocabulario. Lo que 2,1 millones de usuarios de Reddit y 30 estudios realmente encontraron.',
+  en: 'Language apps and word games train different skills. What the research supports, where it runs out, and how to use Duolingo-style apps and games together.',
+  he: 'אפליקציות שפה ומשחקי מילים מאמנים דברים שונים. מה המחקר תומך בו, איפה הוא נגמר, ואיך משלבים בין השניים.',
+  sv: 'Språkappar och ordspel tränar olika saker. Vad forskningen har stöd för, vad vi inte vet och hur du kombinerar dem.',
+  ja: '語学アプリと単語ゲームでは鍛えられる力が違います。研究で分かっていること、分からないこと、二つの組み合わせ方。',
+  es: 'Las apps de idiomas y los juegos de palabras entrenan cosas distintas. Qué respalda la investigación, hasta dónde llega y cómo combinarlos.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -60,29 +60,29 @@ export default async function AiVsWordGamesPage({ params }: PageProps) {
         dateModified={DATE_MODIFIED}
         citations={[
           {
-            title: 'Spaced repetition and memory consolidation in foreign language vocabulary learning',
-            url: 'https://www.cambridge.org/core/journals/language-teaching/article/spaced-repetition-learning',
-            publisher: 'Cambridge University Press',
+            title: 'Distributed practice in verbal recall tasks: A review and quantitative synthesis',
+            url: 'https://doi.org/10.1037/0033-2909.132.3.354',
+            publisher: 'Psychological Bulletin (Cepeda et al., 2006)',
           },
           {
-            title: 'How Much Vocabulary Is Needed To Use English? — Nation (2006)',
-            url: 'https://www.tandfonline.com/doi/abs/10.1080/09571730608668320',
-            publisher: 'Language Teaching Research',
+            title: 'The Critical Importance of Retrieval for Learning',
+            url: 'https://doi.org/10.1126/science.1152408',
+            publisher: 'Science (Karpicke & Roediger, 2008)',
           },
           {
-            title: 'Game-Based Language Learning Meta-Analysis — Hung et al. (2018)',
-            url: 'https://www.sciencedirect.com/science/article/pii/S0360131518300721',
-            publisher: 'Computers & Education',
+            title: 'How Large a Vocabulary is Needed For Reading and Listening?',
+            url: 'https://doi.org/10.3138/cmlr.63.1.59',
+            publisher: 'Canadian Modern Language Review (Nation, 2006)',
           },
           {
-            title: 'Duolingo Efficacy Study — Vesselinov & Grego (2020)',
-            url: 'https://s3.amazonaws.com/duolingo-papers/other/vesselinov-grego.duolingo12.pdf',
-            publisher: 'Duolingo Research',
+            title: 'A scoping review of research on digital game-based language learning',
+            url: 'https://doi.org/10.1016/j.compedu.2018.07.001',
+            publisher: 'Computers & Education (Hung et al., 2018)',
           },
           {
-            title: 'r/languagelearning — 2.1M member community discussion thread',
-            url: 'https://www.reddit.com/r/languagelearning/',
-            publisher: 'Reddit',
+            title: 'The effectiveness of Duolingo in developing receptive and productive language knowledge and proficiency',
+            url: 'https://doi.org/10.64152/10125/73595',
+            publisher: 'Language Learning & Technology (Smith, Jiang & Peters, 2024)',
           },
         ]}
       />

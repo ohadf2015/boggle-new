@@ -57,9 +57,12 @@ function tryInlineFormat(block: string): FaqQa | null {
   return { question, answer };
 }
 
+const stripInlineMarkdown = (text: string) =>
+  text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g, '$1$2');
+
 export function parseFaqProse(content: string): FaqQa[] {
   if (!content) return [];
-  const blocks = content.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  const blocks = stripInlineMarkdown(content).split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   const out: FaqQa[] = [];
 
   for (const block of blocks) {

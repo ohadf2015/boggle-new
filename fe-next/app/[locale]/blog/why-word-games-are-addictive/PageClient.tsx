@@ -34,7 +34,7 @@ export default function WhyAddictivePageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

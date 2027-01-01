@@ -20,112 +20,106 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'The Science Behind Word Games: What Actually Happens in Your Brain',
-    subtitle: 'fMRI scans, a $50 million scandal, and why your grandma is probably onto something with her crosswords.',
+    subtitle: 'fMRI scans, a $50 million scandal, and why your grandma may be onto something with her crosswords.',
     category: 'Science',
     readTime: '7 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur neuroscience reader, the person who ruins game night by taking too long on their turn.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `I spent three hours last Tuesday staring at a 4x4 grid of letters trying to find a seven-letter word. Three hours. My coffee went cold. My cat gave up on dinner. When I finally found it (STRANGE, cutting diagonally across the board) I pumped my fist like I'd won the World Cup.
+        content: `Picture a 4x4 grid of letters. You're sure there's a seven-letter word in it somewhere. Your coffee has gone cold and you've read the same corner a dozen times. Then STRANGE appears, winding its way across the board, and you can't believe you ever missed it.
 
-My partner looked at me like I needed professional help.
+What was going on in your head while you searched? Researchers know quite a lot about how the brain handles words, how it holds on to a handful of letters, and what happens when a task gets harder. Brain-scan studies of word games themselves are much harder to find. I came across very few.
 
-Here's the thing. While I was sitting there looking unhinged, my brain was running one of the most complex cognitive routines it knows how to run. Not in the hand-wavy "brain training makes you smarter" way that landed Lumosity a $50 million FTC judgment. In a specific, measurable, fMRI-evidence way.
-
-This piece walks through the actual neuroscience of word games. Real studies, real numbers. I'll also flag where the science ends and the marketing begins, because this field has a credibility problem you deserve to know about.`,
+This piece walks through the studies that come closest, and says each time what was tested and what wasn't. I'll also flag where the science ends and the marketing begins, because this field has a credibility problem you deserve to know about.`,
       },
       {
-        title: 'Your brain on word games: the fMRI evidence',
-        content: `An fMRI machine is a loud, claustrophobic tube that takes pictures of blood flow in your brain. Researchers stick volunteers inside, show them a grid of letters, and ask them to find words.
+        title: 'What fMRI can and can\'t tell us about word games',
+        content: `An fMRI machine is a loud, claustrophobic tube that tracks blood flow in your brain. Volunteers lie inside, do a small task, and the scanner shows which areas are busier than usual.
 
-A lot more lights up than you'd think.
+The tasks are rarely games. [A 2021 systematic review in AIMS Neuroscience](https://doi.org/10.3934/Neuroscience.2021001) gathered 20 fMRI articles on how language and working memory work together. The volunteers did language tasks, and nobody searched a letter grid. Still, the areas that kept coming up are a fair guide to what a word game leans on.
 
-A 2021 systematic review in AIMS Neuroscience pulled the fMRI literature on word processing together and found four brain regions firing in parallel during search.
+Broca's and Wernicke's areas, two classic language regions, came up as the main home of the phonological loop. That's the name for the short-term store you use when you repeat a phone number in your head until you've dialed it. In a word game, it's the inner voice going "GRAT? no. GRATE? yes."
 
-Broca's area sounds the letters out. Even when you read silently this area activates, because your brain subvocalizes. You can almost feel it: the slight motion of your lips, the inner voice trying combinations.
+Other parts of the prefrontal cortex came up too. They are usually linked with planning and with keeping your attention where you want it.
 
-Wernicke's area handles meaning. The part that says "GRAT? no. GRATE? yes." It cross-references your mental dictionary at a speed I find hard to believe.
+So did structures deep in the brain, the basal ganglia in particular.
 
-The dorsolateral prefrontal cortex is the air traffic controller. It decides which leads to follow, when to abandon a dead end, and how to allocate attention across the grid.
+One study did put word game players in a scanner. [It compared 12 Scrabble experts with 12 other people](https://doi.org/10.1016/j.cortex.2015.03.015) while they did a word recognition task. The experts also used areas tied to working memory and visual perception, areas that aren't usually linked with getting at a word's meaning. Twelve people is a small group, but it suggests that years of play can change how someone goes about recognizing a word.
 
-The basal ganglia jump in when things get hard. CAT is easy, so they relax. CATASTROPHE makes them work overtime.
+You can feel the phonological loop for yourself. Play a practice round while counting backwards from 100 by sevens, and notice what happens to your inner voice. Then play one in a room where people are talking. [Experiments on background sound](https://doi.org/10.1038/s41598-025-85855-w) show that it disturbs short-term memory for sequences of words or letters, and that speech disturbs it more than other sounds. If a noisy café seems to wreck your score, that's a likely part of the reason.
 
-There's a fifth player nobody talks about: the phonological loop. This is your brain's RAM for language. It holds a few syllables active by silently rehearsing them, the way you repeat a phone number until you dial it. When you scan a letter grid, you're running dozens of candidate combinations through this loop every second.
-
-I tested this once. I tried playing while counting backwards from 100 by sevens. Brutal. My score dropped about 60%. Counting backwards hijacks the same loop word-finding needs, and the loop can only do one job at a time. That's also why a noisy room kills your score. Other people's words intrude on the loop whether you want them to or not.
-
-A 2019 meta-analysis of 42 fMRI studies in Frontiers in Human Neuroscience adds a twist. Verbal working memory doesn't sit only in the left hemisphere, as people long assumed. It runs on a network across both frontal lobes, the left parietal cortex and the cerebellum, and all of it is busy while you hunt for STRANGE.`,
+[A 2019 meta-analysis of 42 studies](https://doi.org/10.3389/fnhum.2019.00180) in Frontiers in Human Neuroscience adds a twist. Verbal working memory isn't tucked away in the left half of the brain. It involves both frontal lobes, parietal areas mostly on the left, and the cerebellum mostly on the right.`,
       },
       {
-        title: 'Hard mode, and Hagoort\'s three-engine model',
-        content: `Studies consistently show a direct, measurable link between how hard a word task is and how much brain gets recruited. Easy words: a few regions handle it. A long, weird, multi-directional word: your brain calls in reinforcements. Pre-motor regions activate. The cerebellum, usually filed under balance and coordination, gets pulled into the cognitive coordination.
+        title: 'Hard mode, and Hagoort\'s three-part model',
+        content: `The same meta-analysis looked at what happens when the task gets harder and people have to hold more in mind. Activity rose across a wide set of areas: the prefrontal cortex, the parietal cortex, a visual region called the fusiform gyrus, and parts of the cerebellum, which most of us know for balance and coordination.
 
-This is why a hard word game feels physically different. Your forehead tenses. You lean forward. Same legs, very different intensity from a casual walk.
+Those were verbal memory tasks in a lab. It's reasonable to guess that a long, awkward word on a letter grid asks more of you than CAT does, and it certainly feels that way. Your forehead tenses. You lean forward. That's only an impression, though, and no scanner has checked it.
 
-Peter Hagoort, a Dutch neuroscientist at the Max Planck Institute, proposed a model that fits word games almost perfectly. He calls it MUC: Memory, Unification, Control.
+Peter Hagoort, a Dutch neuroscientist, has proposed [a model of language](https://doi.org/10.3389/fpsyg.2013.00416) that I find handy for thinking about word games, even though he wrote it about language in general. He calls it MUC: Memory, Unification, Control.
 
-Memory is the retrieval system. It pulls candidates from your mental lexicon. You see S, T, A, R and your memory immediately serves up STAR, TARS, RATS, ARTS, and a dozen others.
+Memory is where your words are stored and fetched from. You see S, T, A, R, and you get STAR, TARS, RATS and ARTS.
 
-Unification happens in Broca's area. Candidates get tested against phonological rules, morphological patterns, and meaning. The QA department.
+Unification is putting pieces together into something bigger. In ordinary language that means building a sentence. In a game, I think of it as trying letters and word parts against each other until something fits.
 
-Control sits in the DLPFC. It picks where to focus, which candidate to chase, when to bail on a path. This is the strategic layer that makes you better over time as you learn search patterns.
+Control is about choosing: which language you're using, what to say, when to take your turn. In a game, that would be deciding where to look, which lead to follow and when to give up on a corner.
 
-All three engines run at once. Retrieve, test, strategize, in parallel. The fact that your brain manages this while you sit there muttering "hmm, what about... no, that's not a word" is genuinely staggering. Next time someone calls word games a silly pastime, remind them.`,
+The comparison with games is mine and not Hagoort's. But it does help in practice, because it tells you what went wrong. If you didn't know the word, that's memory, and you can learn it. If you knew it and never saw it, work on your search: start from another letter, read backwards, try common endings.`,
       },
       {
         title: 'The Lumosity scandal you should know about',
-        content: `In 2016 the Federal Trade Commission hit Lumosity, then the biggest name in brain training, with a $50 million judgment. Fifty. Million. Dollars. Most of it was suspended because the company couldn't pay, and Lumosity settled by paying $2 million back to its customers.
+        content: `In 2016 the Federal Trade Commission hit Lumosity, then the biggest name in brain training, with a $50 million judgment. Fifty. Million. Dollars. Most of it was suspended because of the company's finances, and Lumosity settled by paying $2 million back to its customers.
 
-The reason: Lumosity claimed their games could help users perform better at work and school, delay age-related cognitive decline, and reduce impairment associated with Alzheimer's. The FTC found those claims unsupported by the evidence and stated that Lumosity "preyed on consumers' fears about age-related cognitive decline."
+The reason: Lumosity claimed its games could improve performance at school, at work and in sports, delay age-related cognitive decline, and protect against dementia and Alzheimer's disease. It also claimed they could reduce cognitive impairment linked to conditions such as stroke, traumatic brain injury, PTSD and ADHD. The FTC said the company didn't have the science to support its ads, and that Lumosity "preyed on consumers' fears about age-related cognitive decline."
 
 This is essential context for everything else here. The brain-training industry has a credibility problem. Too many companies have sold vague promises about "neuroplasticity" without research to back them up.
 
 So to be clear: I am not telling you word games will make you smarter, prevent Alzheimer's, or boost your IQ. Anyone telling you that is either uninformed or selling something.
 
-What I am telling you is what neuroscience actually shows about what happens in your brain while you play. Different conversation entirely.`,
+What I can tell you is what researchers have found about language, memory and word puzzles, and how far each finding goes.`,
       },
       {
         title: 'What the research actually shows',
         content: `With the caveat in place, here is what we can say with reasonable confidence.
 
-Verghese and colleagues published a landmark study in the New England Journal of Medicine in 2003 that followed 469 adults over 75 for a median of five years. People who often read, played board games, played music or danced were less likely to develop dementia, and each extra day a week of mentally active hobbies came with about a 7% lower risk. The result was correlational, not causal, and the authors themselves called for controlled trials.
+Verghese and colleagues published [a well-known study in the New England Journal of Medicine](https://doi.org/10.1056/NEJMoa022252) in 2003 that followed 469 adults over 75 for a median of five years. People who often read, played board games, played music or danced were less likely to develop dementia, and each extra day a week of mentally active hobbies came with about a 7% lower risk. That's a link between the two. It doesn't show that the hobbies caused the lower risk.
 
-The PROTECT study out of the University of Exeter and King's College London (2019) added another data point. Over 19,000 adults aged 50 to 93 reported how often they did word puzzles, then sat for cognitive tests. The more often people did puzzles, the better they scored on attention, reasoning and memory. On a grammatical reasoning test, the most regular puzzlers scored like people about ten years younger, and on short-term memory like people about eight years younger.
+[The PROTECT study](https://doi.org/10.1002/gps.5033) out of the University of Exeter and King's College London (2019) added another data point. Over 19,000 adults aged 50 to 93 reported how often they did word puzzles, then took cognitive tests online. The more often people did puzzles, the better they tended to score. According to [the university's press release](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), puzzle fans scored on a grammatical reasoning test like people about ten years younger, and on short-term memory like people about eight years younger.
 
 Both studies are correlational. They cannot prove word puzzles caused the better performance. People who are already sharper might just be more likely to enjoy word puzzles. Chicken-and-egg.
 
-But the pattern is too consistent to wave away. A lower dementia risk in one study and a ten-year gap on reasoning in another are not statistical noise.
+There's one more limit. PROTECT asked everyone at a single point in time, so it can't show how anyone changed over the years. The authors say that future work has to find out whether puzzles affect that.
 
-My honest read: even if word games do not make you "smarter" in any measurable way, sustained focused linguistic effort is almost certainly better for your brain than passive scrolling. The bar is not "does this cure dementia". The bar is "is this a good use of my mental energy". Yeah. I think it is.`,
+My honest read: nobody has shown that word games protect your brain, and nobody has shown that they're a waste of time either. For a hobby, the question I'd ask is simpler. Is this a good use of half an hour? If you enjoy it, yeah, I think it is. If you're worried about your memory, see a doctor and keep the puzzles for fun.`,
       },
       {
         title: 'Why word games hit different (and the multilingual twist)',
-        content: `Not all cognitive activities are equal. Word games have something Sudoku and pattern-matching don't.
+        content: `Word games have something Sudoku doesn't: what you work with is useful outside the game. Every word you pick up can turn up again in a book, a conversation or an email.
 
-Language is woven through the whole brain. It's not a module in one corner. Memory, motor control, emotional processing, social cognition, abstract reasoning all get touched. When you play a word game you engage a distributed network rather than one isolated pathway. Compound exercise, not isolation curl.
+It won't happen by itself, though. A word that flashes past in a results screen is gone by dinner. To keep one, look it up, say a sentence with it, and try to recall it the next day. Take QUAFF, a fine word for drinking something in big gulps. Say "she quaffed her tea and ran for the bus" out loud tonight, and see if the word is still there on Friday.
 
-There's also a vocabulary payoff. Every word you encounter that you didn't know, or rediscover after forgetting, strengthens a neural connection. Unlike most brain-training tasks, that has real-world use. A bigger vocabulary helps you read faster, write clearer, follow more nuanced argument. I learned QUAFF from a word game three years ago. Used it six times since. Worth three hours of one Tuesday? Debatable. Mine now.
+The multilingual angle is where it gets interesting. If you speak two languages, [both of them are active at the same time](https://doi.org/10.1080/14790718.2017.1423073), and keeping the other one in check is part of everyday life for bilinguals. Anyone who has played in their second language knows the feeling. You spot a beautiful six-letter word, and it belongs to the wrong dictionary.
 
-The multilingual angle is where it gets interesting. For bilingual or multilingual players, the brain has to manage not just word search but also language selection, keeping it hunting in the right lexicon. That extra control demand recruits more prefrontal cortex and the anterior cingulate cortex, the region that resolves conflict between competing options.
+Does that make bilingual brains better at control in general? People used to say so with confidence. Then [a 2018 meta-analysis of 152 studies](https://doi.org/10.1037/bul0000142) found no evidence of an advantage once it corrected for bias in the published results.
 
-Bialystok and colleagues at York University published a study in Neuropsychologia in 2007 that tracked 184 patients at a memory clinic. Bilinguals showed Alzheimer's symptoms about four years later than monolinguals, even after controlling for education and immigration history. Correlation again, but four years is a long time.
+There is also a well-known finding about dementia. Bialystok and colleagues [looked at the records of 184 patients](https://doi.org/10.1016/j.neuropsychologia.2006.10.009) who had been diagnosed with it, about half of them bilingual. The bilingual patients had shown their first symptoms about four years later. That's a striking gap, but it comes from patient records, and it's about a lifetime of using two languages. A few rounds in Spanish are a different thing.
 
-LexiClash runs in English, Hebrew, Swedish, Japanese, Spanish, and Russian. A bilingual player who switches between two boards in one session is doing the cognitive equivalent of adding plates to a barbell. Same lift, more weight.`,
+LexiClash runs in English, Hebrew, Swedish, Japanese, Spanish, and Russian. If you're learning one of them, try a round in it. Stick to short words at first, three or four letters, and look up two afterwards. It's harder, your score will be humbling, and you'll meet words your textbook never mentioned.`,
       },
       {
         title: 'Should you play more word games?',
-        content: `I'm biased. I spent three hours on one word and called it a good Tuesday. Strip out the bias and here is the honest read.
+        content: `I'm biased. I make a word game, so of course I'd like the answer to be yes. Strip out the bias and here is the honest read.
 
-The neuroscience is solid. Word games activate complex, distributed brain networks. Memory retrieval, phonological processing, executive control, motor systems. Not disputed.
+There's a lot of brain research on language and memory. Handling words involves many parts of the brain, and harder verbal tasks involve more of them. I found very little that put word game players in a scanner.
 
-The cognitive benefits are suggestive but not proven. Large studies show correlations between word-puzzle engagement and better cognitive outcomes. Causation is unclear.
+The benefits aren't proven. Older adults who do a lot of word puzzles tend to score better on thinking tests. Whether the puzzles are the reason is unclear.
 
-The brain-training industry has earned its skepticism. After Lumosity's $50 million lesson, anyone making big claims should be eyed carefully. "Brain training" is marketing, not science.
+The brain-training industry has earned its skepticism. After Lumosity's $50 million lesson, anyone making big claims should be eyed carefully. "Brain training" is first of all an advertising phrase.
 
-But word games are one of the few activities that are simultaneously hard, linguistically enriching, genuinely fun, and social if you play with someone. That combination is rare.
+But I like what word games put together. They're hard, they teach you a word now and then, they're fun, and they're social if you play with someone.
 
-You don't need neuroscience to justify playing. They're fun. That's enough. But if you wanted to know that something genuinely interesting is happening in your skull while you hunt for that seven-letter word, now you do.
+You don't need neuroscience to justify playing. Fun is enough. And if you ever wondered why you mutter letters under your breath while you hunt for that seven-letter word, now you have a pretty good idea.
 
 Anyway, I've got a grid waiting.`,
       },
@@ -135,8 +129,13 @@ Anyway, I've got a grid waiting.`,
 - [Emch, M. et al. "Neural Correlates of Verbal Working Memory: An fMRI Meta-Analysis": Frontiers in Human Neuroscience (2019)](https://doi.org/10.3389/fnhum.2019.00180)
 - [Verghese, J. et al. "Leisure Activities and the Risk of Dementia in the Elderly": New England Journal of Medicine (2003)](https://doi.org/10.1056/NEJMoa022252), n=469, median follow-up 5.1 years
 - [Brooker, H. et al. PROTECT study of word puzzle use, 19,078 adults aged 50 to 93: International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [University of Exeter: press release on the puzzle study (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Scrabble experts and other readers in an fMRI scanner: Cortex (2015)](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Background sound and short-term memory for verbal sequences: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. "MUC (Memory, Unification, Control) and beyond": Frontiers in Psychology (2013)](https://doi.org/10.3389/fpsyg.2013.00416)
 - [Bialystok, E., Craik, F. I. M., and Freedman, M. "Bilingualism as a protection against the onset of symptoms of dementia": Neuropsychologia (2007)](https://doi.org/10.1016/j.neuropsychologia.2006.10.009), n=184
+- [Bartolotti and Marian: both languages of bilinguals are active in parallel (2017)](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonen et al.: bilingualism and executive functioning, 152 studies: Psychological Bulletin (2018)](https://doi.org/10.1037/bul0000142)
 - [FTC v. Lumos Labs (Lumosity): $50M judgment, $2M paid, for deceptive advertising (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
@@ -146,148 +145,131 @@ Anyway, I've got a grid waiting.`,
   },
   he: {
     title: 'המדע מאחורי משחקי מילים: מה באמת קורה במוח שלכם',
-    subtitle: 'סריקות fMRI, שערורייה של 50 מיליון דולר, ולמה יכול להיות שלסבתא שלכם יש נקודה עם התשבצים שלה.',
+    subtitle: 'סריקות fMRI, שערורייה של 50 מיליון דולר, ולמה ייתכן שסבתא שלכם צודקת עם התשבצים שלה.',
     category: 'מדע',
     readTime: 'זמן קריאה: 9 דקות',
     authorName: 'אוהד פישר',
-    authorBio: 'שחקן משחקי מילים אובססיבי, קורא חובב של מדעי המוח, והבן אדם שהורס את ערב המשחקים כי הוא לוקח יותר מדי זמן בתור שלו.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `צריך להתוודות. שבת שעות (כן, שש, לא שלוש) בוהה בלוח 4x4 של אותיות לחיפוש מילה אחת. וקיבלתי אותה. הנפתי את האגרוף כמו זה היה גמר גביע העולם.
+        content: `דמיינו לוח אותיות של 4x4. אתם בטוחים שמסתתרת בו מילה של שבע אותיות. הקפה כבר התקרר, את אותה פינה קראתם עשר פעמים, ואז היא פתאום שם: מתפתלת לאורך הלוח, כאילו חיכתה לכם כל הזמן.
 
-בן הזוג נתן לי מבט שאומר "אתה צריך עזרה מקצועית".
+מה קורה בראש בזמן החיפוש הזה? חוקרים יודעים לא מעט על הדרך שבה המוח מטפל במילים, על איך הוא מחזיק כמה אותיות בזיכרון ועל מה שקורה כשמשימה נעשית קשה יותר. מחקרי סריקה על משחקי מילים עצמם קשה הרבה יותר למצוא. אני מצאתי מעט מאוד.
 
-אבל בזמן שישבתי שם נראיתי קצת מטורף, המוח שלי עשה משהו מדהים. ולא בצורה מעורפלת של "אימון מוח גורם לך להיות חכם יותר" — אני מתכוון שמדעני מוח הכניסו אנשים לתוך מכשירי fMRI בזמן שהם משחקים משחקי מילים. מה שהם מצאו? די מטריף.
-
-הנושא הזה, דרך אגב, לא כל כך נקי. יש שערוריות של חברות שטענו דברים שלא מתמכים בראיות. אני אספר לך את הסיפור הזה בדרך, ואתה תבין את ההבדל בין מדע אמיתי לבין פרסום כוזב.`,
+בכתבה הזאת אעבור על המחקרים הקרובים ביותר לנושא, ואגיד בכל פעם מה נבדק ומה לא. אספר גם על חברה שהבטיחה יותר ממה שהמדע תמך בו, כי בתחום הזה כדאי לדעת להבדיל בין מחקר לפרסומת.`,
       },
       {
-        title: 'מוח על משחקי מילים: מה fMRI מראה באמת',
-        content: `תדמיינו: אתם בתוך צינור מכונת fMRI (אם אתם בהפעם הראשונה — זה רועם, זה מלחיץ, וזה יוצר תמונות של זרימת דם במוח). חוקרים שמים לפניכם רשת אותיות, ואתם חייבים למצוא מילים.
+        title: 'מה fMRI יכול לספר על משחקי מילים, ומה לא',
+        content: `מכונת fMRI היא צינור רועש וצפוף שעוקב אחרי זרימת הדם במוח. מתנדבים שוכבים בתוכה ועושים משימה קטנה, והסורק מראה אילו אזורים עסוקים מהרגיל.
 
-איזו חלק מהמוח מתעורר?
+המשימות האלה הן כמעט אף פעם לא משחקים. [סקירה שיטתית מ-2021 בכתב העת AIMS Neuroscience](https://doi.org/10.3934/Neuroscience.2021001) ריכזה 20 מאמרי fMRI על הקשר בין שפה לזיכרון עבודה. המשתתפים עשו משימות שפה, ואף אחד לא חיפש מילים בלוח אותיות. ובכל זאת, האזורים שחזרו שם שוב ושוב נותנים מושג על מה משחק מילים נשען:
 
-הרבה יותר ממה שהייתם מחשבים.
+אזור ברוקה ואזור ורניקה, שני אזורי שפה מוכרים, זוהו בעיקר עם הלולאה הפונולוגית, הקול הפנימי שחוזר על מילים כדי לא לשכוח אותן.
 
-סקירה שיטתית של מחקרי fMRI (AIMS Neuroscience, 2021) הראתה שחיפוש מילים מפעיל לפחות ארבעה אזורים מוחיים בתרגיל אחד בו-זמנית:
+חלקים אחרים של הקורטקס הקדם-מצחי, שמקשרים בדרך כלל לתכנון ולשליטה בקשב.
 
-אזור ברוקה — זה אחראי על העיבוד הצליל. אתם ממש לוחשים למילים בתוך הראש, גם כשאתם קוראים בשקט. המוח שלכם לא יכול להישמר.
+ומבנים עמוקים במוח, ובמיוחד גרעיני הבסיס.
 
-אזור ורניקה — זה הדבר שאומר "רגע, זה מילה בעברית? כן או לא?" הוא משווה כל צירוף מול אוצר המילים שלכם בקצב מטורף.
-
-הקורטקס הפרה-פרונטלי הדורסו-לטרלי (DLPFC) — זה כמו בקר התעבורה של המוח. הוא מנהל שהכל יעבוד ביחד.
-
-וגנגליה בזאלית — כשהמשחק הופך קשה, היא קופצת פנימה.
-
-מה שהפתיע אותי? זה לא אזור אחד שעושה דבר אחד. זו תזמורת עצבית מלאה — חלקים שונים באים והולכים בהתאם לקושי. ככל שהמשחק קשה יותר, ככה חלק גדול יותר מהמוח שלכם משחק.`,
+מחקר אחד כן הכניס שחקני מילים לסורק. הוא [השווה בין 12 מומחי סקרבל ל-12 אנשים אחרים](https://doi.org/10.1016/j.cortex.2015.03.015) בזמן שזיהו מילים. המומחים השתמשו גם באזורים שקשורים לזיכרון עבודה ולתפיסה חזותית, ולא רק באלה שקשורים למשמעות של מילים. שנים עשר איש זו קבוצה קטנה, אבל זה רמז לכך ששנים של משחק יכולות לשנות את הדרך שבה מזהים מילה.`,
       },
       {
         title: 'הלולאה הפונולוגית — למה אתם ממלמלים',
-        content: `כשאתם משחקים משחק מילים בתוך ממש, ממש, ממש מתמקדים — שפתיכם זזות. זה לא הרגל גרידא.
+        content: `קרה לכם שהשפתיים זזו קצת באמצע משחק, או שתפסתם את עצמכם ממלמלים צירופי אותיות?
 
-זוהי הלולאה הפונולוגית שלכם בפעולה. זה בעצם RAM של המוח שלכם עבור שפה.
+זו הלולאה הפונולוגית. אפשר לחשוב עליה כעל פתק קטן בראש: היא מחזיקה כמה צלילים או אותיות בכך שהיא חוזרת עליהם, כמו כשאתם ממלמלים מספר טלפון עד שמסיימים לחייג.
 
-מטא-אנליזה של 42 מחקרי fMRI (Frontiers in Human Neuroscience, 2019) מצאה שזיכרון העבודה המילולי, זה שמחזיק אותיות בראש בזמן שאתם סורקים את הלוח, לא יושב רק בצד שמאל של המוח כמו שחשבו פעם. הוא מפעיל רשת שלמה: שתי האונות הקדמיות, הקורטקס הקודקודי השמאלי והמוחון.
+[מטא-אנליזה של 42 מחקרים מ-2019](https://doi.org/10.3389/fnhum.2019.00180) מצאה שזיכרון העבודה המילולי לא יושב רק בצד שמאל של המוח. הוא מערב את שתי האונות הקדמיות, אזורים קודקודיים בעיקר משמאל, ואת המוחון בעיקר מימין.
 
-יש רק אחת מהלולאות הללו. אם אתם מנסים לספור לאחור (תנסו) והלולאה היא תפוסה — הציון שלכם יורד 60% בנוקדם. לא לכן משחקי מילים בחדר רועש זה קשה. קולות אחרים פולשים ללולאה שלכם. המוח לא יכול בכל פשוט לא לעבד אותם.`,
+אתם יכולים להרגיש את הלולאה בעצמכם. שחקו סיבוב תרגול תוך כדי ספירה לאחור מ-100 בקפיצות של שבע, ושימו לב מה קורה לקול הפנימי.
+
+אחר כך נסו סיבוב בחדר שאנשים מדברים בו. [ניסויים על רעשי רקע](https://doi.org/10.1038/s41598-025-85855-w) מראים שהם פוגעים בזיכרון לטווח קצר של רצפי מילים ואותיות, ושדיבור מפריע יותר מצלילים אחרים. אם קשה לכם לשחק בבית קפה רועש, זה כנראה חלק מהסיבה.`,
       },
       {
         title: 'כשהמוח עובר ל"מצב קשה"',
-        content: `יש מתאם ישיר וברור: ככל שהמשחק קשה יותר, יותר מהמוח עובד.
+        content: `מה קורה כשמשימה נעשית קשה יותר?
 
-מילה קלה? כמה אזורים מטפלים בה בנקל.
+אותה מטא-אנליזה בדקה גם את זה. כשאנשים היו צריכים להחזיק יותר פריטים בזיכרון המילולי, הפעילות עלתה באזורים רבים: בקורטקס הקדם-מצחי, באונה הקודקודית, באזור חזותי שנקרא הפיתול הפוזיפורמי ובחלקים של המוחון, שרובנו מכירים בהקשר של שיווי משקל.
 
-מילה בת שמונה אותיות? בדק כיוונים שונים? המוח קורא לתגבורות. אזורים שמתכננים תנועות יוצאים לפעולה (גם כשאתם רק חושבים). המוחון — שמסורתית קשור לשיווי משקל — מתערב בתיאום הקוגניטיבי.
+אלה היו משימות זיכרון במעבדה ולא משחקים. סביר לנחש שמילה ארוכה ומוזרה דורשת מכם יותר ממילה של שלוש אותיות, וככה זה גם מרגיש. מילים קצרות באות כמעט לבד. כשרודפים אחרי מילה של שבע אותיות, המצח מתכווץ והגוף נשען קדימה. זה רק רושם, ואף סורק לא בדק אותו.
 
-לכן משחק קשה מרגיש קשה. לא בראש שלכם — המוח באמת מפעיל יותר שטח.
-
-אני רואה את זה בעצמי. כשאני מוצא מילים של שלוש אותיות זה כמעט אוטומטי. אבל מילה בת שבע? אני מרגיש את המאמץ בגוף. המצח מתכווץ. אני נשען קדימה. זו כמו ההפרש בין הליכה נינוחה לספרינט.`,
+אם אתם נתקעים על מילים ארוכות, תנו לעצמכם פחות להחזיק בראש. התחילו משורש של שלוש אותיות, ואז בדקו מה אפשר להוסיף לפניו ואחריו.`,
       },
       {
-        title: 'מודל MUC של הגורט — שלושת מנועי השפה',
-        content: `פיטר הגורט (מכון מקס פלאנק) הציע מודל יפה שמתאים למשחקי מילים בדיוק.
+        title: 'מודל MUC של הגורט: שלושה חלקים של שפה',
+        content: `פיטר הגורט, חוקר מוח הולנדי, הציע [מודל של שפה](https://doi.org/10.3389/fpsyg.2013.00416) שנוח לי לחשוב דרכו על משחקי מילים, למרות שהוא נכתב על שפה בכלל.
 
-הוא קראה לזה MUC: זיכרון (Memory), איחוד (Unification), בקרה (Control).
+הוא קורא לו MUC: זיכרון (Memory), איחוד (Unification), בקרה (Control).
 
-זיכרון הוא מה שמשלח מילים. אתם רואים כ-א-כ? המוח מיד מציע: כך, אך, כא. עשרות אפשרויות.
+זיכרון הוא המקום שממנו נשלפות מילים. אתם רואים ש, מ, ר, וצצות שמר, רשם ורמש.
 
-איחוד קורה באזור ברוקה. כאן בודקים: זה מילה? זה עומד בחוקי המשחק? זה בקרת איכות.
+איחוד הוא הרכבה של חלקים לדבר גדול יותר. בשפה רגילה זה משפט. במשחק אני חושב על זה כעל ניסיון לחבר אותיות עד שמשהו מתאים.
 
-בקרה זו ה-DLPFC. זה מחליט: איך א אם הזו טובה? אני רודף אותה או משנה כיוון? זו הקדמה שהופכת אתכם לשחקנים טובים יותר עם זמן.
+בקרה היא הבחירה: באיזו שפה מדברים, מה אומרים ומתי. במשחק אלה ההחלטות איפה לחפש ומתי לעזוב פינה.
 
-שלוש המנועים רצים בו-זמנית. אתם מאחזרים, בודקים, ומתכננים בהקבלה. זה יצור נוירולוגי מגניב של ממש.`,
+ההשוואה למשחקים היא שלי ולא של הגורט, אבל היא שימושית. לא הכרתם את המילה? זה זיכרון, ואפשר ללמוד אותה. הכרתם ולא ראיתם? עבדו על החיפוש: התחילו מאות אחרת, קראו הפוך, נסו סיומות נפוצות.`,
       },
       {
-        title: 'הפיל בחדר: שערורית Lumosity',
-        content: `2016. Lumosity, החברה הגדולה בתחום "אימון מוח", חטפה מהנציבות הפדרלית למסחר (FTC) פסק דין של 50 מיליון דולר. רוב הסכום הושעה כי החברה לא יכלה לשלם, ובסוף היא שילמה 2 מיליון דולר שהוחזרו ללקוחות.
+        title: 'הפיל בחדר: שערוריית Lumosity',
+        content: `ב-2016 קיבלה Lumosity, השם הכי גדול בתחום "אימון המוח", פסק דין של 50 מיליון דולר בתביעה של [ועדת הסחר הפדרלית בארה"ב (FTC)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program). רוב הסכום הושעה, ובסוף היא שילמה 2 מיליון דולר שנועדו להחזרים ללקוחות.
 
-למה? כי הם טענו שהמשחקים שלהם מונעים דמנציה ומשפרים ביצועים בעבודה ובלימודים. לא היו להם ראיות.
+למה? כי הפרסומות שלה רמזו שהמשחקים משפרים ביצועים בעבודה ובלימודים ויכולים לעכב אובדן זיכרון ודמנציה. לפי ה-FTC, לא היה לחברה מדע שתומך בזה, והיא ניצלה את הפחד של צרכנים מירידה קוגניטיבית בגיל מבוגר.
 
-FTC מצאה שהם טרפו על פחדים של אנשים מדעיכה קוגניטיבית הקשורה לגיל.
+זה הקשר חשוב לכל מה שכתוב כאן. אם מישהו אומר לכם שמשחקי מילים יעלו את ה-IQ שלכם או ימנעו אלצהיימר, או שהוא לא יודע או שהוא מנסה למכור לכם משהו.
 
-כאן מתחיל הנושא המעניין: תעשיית "אימון המוח" סובלת מבעיית אמינות ענקית. אם מישהו אומר לך שמשחקי מילים ישפרו את ה-IQ שלך או ימנעו אלצהיימר — הוא או לא יודע או מנסה למכור לך משהו.
-
-אני לא אומר זאת. אני אומר מה המדע באמת מראה על מה שקורה במוח שלכם.`,
+אני לא אומר את זה. אני מספר מה חוקרים מצאו על שפה, זיכרון וחידות מילים, ועד לאן כל ממצא מגיע.`,
       },
       {
         title: 'מה המחקר בעצם מוצא',
-        content: `סדר. עם זה מיושב, מה אנחנו יודעים?
+        content: `אז מה כן יודעים?
 
-באוניברסיטת אקסטר ובקינגס קולג' לונדון בדקו יותר מ-19,000 אנשים בני 50 עד 93. ככל שאנשים פתרו חידות מילים לעיתים קרובות יותר, כך הם הצליחו יותר במבחנים הקוגניטיביים. במבחן הסקה דקדוקית, מי שפתרו הכי הרבה קיבלו ציונים של אנשים צעירים מהם בכ-10 שנים, ובזיכרון לטווח קצר בכ-8 שנים.
+[במחקר של אוניברסיטת אקסטר וקינגס קולג' לונדון](https://doi.org/10.1002/gps.5033) השתתפו 19,078 בני 50 עד 93. הם דיווחו באיזו תדירות הם פותרים חידות מילים ועשו מבחנים קוגניטיביים באינטרנט. מי שפתר יותר נטה להצליח יותר. לפי [ההודעה של אוניברסיטת אקסטר](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), במבחן של חשיבה דקדוקית התוצאות של חובבי החידות התאימו לאנשים צעירים מהם בכ-10 שנים, ובזיכרון לטווח קצר בכ-8 שנים.
 
-זוהי מחקר שהשפעה? כן. אבל האם זה הוכיח שחידות מילים גרמו לזה? לא. יכול להיות שאנשים חכמים יותר פשוט אוהבים חידות.
+האם החידות גרמו לזה? המחקר לא יכול לדעת. הוא בדק את כולם בנקודת זמן אחת, וייתכן שאנשים חדים פשוט אוהבים חידות.
 
-ובכל זאת: פער של 10 שנים במבחן הסקה זה לא עניין של מה בכך.
+יש גם את [ניסוי INHANCE מ-2025](https://doi.org/10.2196/75161). 92 מבוגרים בריאים בני 65 ומעלה התאמנו עשרה שבועות: חלקם בתרגילי מחשב של מהירות, וחלקם במשחקים כמו סוליטר. הוא בדק את האצטילכולין, חומר שמעביר מסרים במוח. משחקי מילים לא היו שם, אז עליהם הוא לא אומר כלום.
 
-יש גם את ניסוי INHANCE (מקגיל, 2025): מבוגרים שתרגלו במשך עשרה שבועות שני תרגילי מחשב של מהירות וקשב הראו עלייה של 2.3% בפעילות האצטילכולין, נוירוטרנסמיטר שחיוני לזיכרון וללמידה. הקבוצה ששיחקה במשחקי מחשב רגילים לא הראתה עלייה. התרגילים לא היו משחקי מילים, אז על משחקי מילים המחקר הזה עוד לא אומר כלום.
-
-אני מסכים עם זה: משחקי מילים לא יהפכו אתכם לחכמים יותר בצורה מדידה. אבל לשחק משחק קשה וממוקד? בטוח שזה טוב יותר מגלילה בפייסבוק.`,
+המסקנה הכנה שלי: אף אחד לא הראה שמשחקי מילים מגינים על המוח. אם אתם נהנים מהם, הם דרך טובה להעביר חצי שעה. ואם הזיכרון מדאיג אתכם, לכו לרופא ותשאירו את החידות בשביל הכיף.`,
       },
       {
         title: 'למה משחקי מילים שונים',
-        content: `לא כל משחקי מוח זהים. משחקי מילים בעלי משהו שסודוקו אין.
+        content: `למשחקי מילים יש משהו שאין לסודוקו: החומר שאתם משחקים איתו שימושי גם מחוץ למשחק. כל מילה שלמדתם יכולה לצוץ שוב בספר, בשיחה או במייל.
 
-שפה מעוקרת בעומק בתוך הקוגניציה. היא בכל מקום: זיכרון, תנועה, רגשות, חברה, הגיון.
+אבל זה לא קורה לבד. מילה שחולפת במסך התוצאות נשכחת עד ארוחת הערב. כדי לשמור אותה, חפשו מה היא אומרת, אמרו איתה משפט, ולמחרת נסו להיזכר בה בלי להציץ.
 
-כשאתם משחקים משחק מילים, אתם לא מאמנים רק "אזור השפה". אתם מפעילים רשת שנוגעת בכמעט כל מערכת מוחית. הלולאה הפונולוגית, אחזור משמעות, תכנון אסטרטגי — הכל.
-
-משחקי מילים הם כמו deadlift בחדר כושר. לעומת זה, bicep curl הוא צר.
-
-וכל פעם שאתם נתקלים במילה שלא הכרתם? אתם מחזקים נתיב עצבי. בניגוד לכרטיסיות, זה יעיל בחיים האמיתיים. אוצר מילים גדול עוזר לתקשורת בעולם האמיתי.`,
+שיטה פשוטה: בסוף כל משחק בחרו שתי מילים שלא הכרתם ורשמו אותן בפתק בטלפון. פעם בשבוע עברו על הפתק ומחקו את מה שכבר יושב טוב. שתי מילים ביום נשמע מעט, ואחרי חודש זו כבר רשימה יפה.`,
       },
       {
-        title: 'המימד רב-לשוני',
-        content: `כשאתם משחקים משחק מילים בשפה שלא היא הראשונה שלכם? זה קשה יותר נוירולוגית.
+        title: 'הממד הרב-לשוני',
+        content: `ומה קורה כשמשחקים בשפה שהיא לא שפת האם?
 
-המוח צריך לנהל לא רק את חיפוש המילים אלא גם בחירת שפה — לוודא שהוא מחפש בלקסיקון הנכון. ודרישה נוספת זו מפעילה את ה-DLPFC עוד יותר.
+אצל דוברי שתי שפות [שתי השפות פעילות במקביל](https://doi.org/10.1080/14790718.2017.1423073), וחלק מהאתגר היומיומי שלהם הוא להחזיק את השפה השנייה ברקע. מי ששיחק באנגלית ומצא פתאום מילה נהדרת בעברית מכיר את זה.
 
-אם אתם משחקים בכמה שפות (שאם אתם כאן, בטוח אתם), אתם בעצם מוסיפים משקל לבדיקת המוח. הבסיס זהה, אבל העומס כבד יותר.
+האם זה הופך דוברי שתי שפות לטובים יותר בשליטה ובקשב באופן כללי? פעם אמרו את זה בביטחון. [מטא-אנליזה של 152 מחקרים מ-2018](https://doi.org/10.1037/bul0000142) לא מצאה ראיות ליתרון כזה אחרי תיקון להטיות במה שמתפרסם.
 
-כמו שהוא, משחקי מילים בשפה שניה היא אחת הדרכים הכי כיף להשמר ולשפר שפה. בניגוד לאפליקציות פלאש.`,
+ועדיין, סיבוב בשפה שנייה הוא דרך נחמדה לפגוש מילים. התחילו ממילים קצרות של שלוש או ארבע אותיות, ואחרי הסיבוב חפשו שתיים שלא הכרתם. הניקוד יהיה נמוך יותר, וזה בסדר.`,
       },
       {
-        title: 'אז... צריכים לשחק יותר?',
-        content: `אני בוודאי משוחד (שלוש שעות למילה אחת). אבל הכנה?
+        title: 'אז... כדאי לשחק יותר?',
+        content: `אני משוחד, כמובן. אני בונה משחק מילים, אז ברור איזו תשובה הייתי רוצה לתת.
 
-המדע אמיתי. משחקי מילים מפעילים רשתות מוחיות מורכבות. אי שוויון.
+מה שאפשר לומר בכנות: יש הרבה מחקר על שפה וזיכרון במוח, ומצאתי בו מעט מאוד על משחקי מילים. מבוגרים שפותרים הרבה חידות מילים נוטים להצליח יותר במבחני חשיבה, ולא ידוע אם החידות הן הסיבה. ותעשיית אימון המוח הרוויחה את הספקנות שלנו ביושר.
 
-היתרונות הקוגניטיביים מסומנים אבל לא מוכחים. אנחנו לא יכולים להגיד בהחלטיות שחידות גרמו לתוצאות.
+ומה שאני אוהב במשחקי מילים לא תלוי בכל זה. הם קשים, הם מלמדים מדי פעם מילה חדשה, והם כיפיים, במיוחד עם עוד מישהו.
 
-תעשיית אימון המוח הרוויחה את הספקנות שלנו.
-
-מה שאני חוזר אליו תמיד: משחקי מילים הם אחת מהפעילויות הבודדות שהן בו-זמנית תובעניות, מעשירות לשונית, אמיתית כיף, וחברתיות. השילוב הזה נדיר.
-
-אתם לא צריכים להצדיק משחקי מילים עם מדע. זה כיף. זה מספיק.
-
-אבל אם אתם רוצים לדעת שמשהו מדהים קורה בגולגולת שלכם בעת ציד מילה בת שבע — עכשיו אתם יודעים. המוח שלכם מנגן סימפוניה.`,
+אתם לא צריכים מדע כדי להצדיק משחק. כיף זה מספיק. ואם אי פעם תהיתם למה אתם ממלמלים אותיות בזמן שאתם מחפשים מילה של שבע, עכשיו יש לכם מושג די טוב.`,
       },
       {
         content: `מקורות:
 - [סקירה שיטתית של מחקרי fMRI על שפה וזיכרון עבודה (Deldar ועמיתים): AIMS Neuroscience (2021)](https://doi.org/10.3934/Neuroscience.2021001)
 - [מטא-אנליזה של 42 מחקרי fMRI על זיכרון עבודה מילולי (Emch ועמיתים): Frontiers in Human Neuroscience (2019)](https://doi.org/10.3389/fnhum.2019.00180)
+- [מומחי סקרבל בסורק fMRI: Cortex (2015)](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [רעשי רקע וזיכרון לטווח קצר: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. — מודל MUC (זיכרון, איחוד, בקרה): Frontiers in Psychology (2013)](https://doi.org/10.3389/fpsyg.2013.00416)
 - [אוניברסיטת אקסטר וקינגס קולג' לונדון, מחקר PROTECT על חידות מילים (19,078 משתתפים): International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [אוניברסיטת אקסטר: הודעה לעיתונות על מחקר החידות (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
 - [ניסוי INHANCE, אוניברסיטת מקגיל — אימון מהירות ואצטילכולין: JMIR Serious Games (2025)](https://doi.org/10.2196/75161)
+- [Bartolotti ו-Marian: שתי השפות פעילות במקביל אצל דו-לשוניים (2017)](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonen ועמיתים: דו-לשוניות ותפקודים ניהוליים, 152 מחקרים: Psychological Bulletin (2018)](https://doi.org/10.1037/bul0000142)
 - [FTC נ' Lumos Labs (Lumosity) — פסק דין של 50 מיליון דולר, מתוכם שולמו 2 מיליון (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
@@ -301,166 +283,173 @@ FTC מצאה שהם טרפו על פחדים של אנשים מדעיכה קוג
     category: 'Vetenskap',
     readTime: '9 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Besatt ordspelsspelare, amatörneurovetenskap-nörd, och den personen som förstör spelkvällen genom att ta alldeles för lång tid på sin tur.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Jag behöver erkänna något. Jag tillbringade tre timmar förra tisdagen med att stirra på ett 4x4-rutnät av bokstäver och försöka hitta ett sjubokstavsord. Tre timmar. Mitt kaffe blev kallt. Min katt gav upp hoppet om middag. Och när jag äntligen hittade det — ett ord som skar diagonalt över brädet — höjde jag näven som om jag just vunnit VM-finalen.
+        content: `Tänk dig ett rutnät med 4x4 bokstäver. Du är säker på att det gömmer sig ett ord på sju bokstäver där någonstans. Kaffet har kallnat och du har läst samma hörn tio gånger. Så plötsligt ser du det, ett ord som slingrar sig tvärs över brädet och som har funnits där hela tiden.
 
-Min partner tittade på mig som om jag behövde professionell hjälp.
+Vad händer i huvudet medan du letar? Forskare vet en hel del om hur hjärnan hanterar ord, hur den håller kvar en handfull bokstäver och vad som händer när en uppgift blir svårare. Studier där man har skannat hjärnan på ordspelare är mycket svårare att hitta. Jag hittade väldigt få.
 
-Medan jag satt där och såg lite galen ut, gjorde min hjärna något genuint anmärkningsvärt. Och jag menar inte det på ett luddigt "hjärnträning gör dig smartare"-sätt. Jag menar att neuroforskare har stoppat in folk i fMRI-maskiner medan de spelar ordspel, och det de hittade är ganska vilt.
-
-Låt mig gå igenom det. Rättvis varning: jag kommer att citera riktig forskning, men jag tänker också berätta var vetenskapen slutar och marknadsföringshypet börjar. För det här fältet har en rörig historia, och du förtjänar att veta om det.`,
+Här går jag igenom de studier som kommer närmast och säger varje gång vad som testades och vad som inte gjorde det. Jag berättar också var vetenskapen slutar och marknadsföringen börjar, för det här fältet har en rörig historia, och du förtjänar att veta om det.`,
       },
       {
-        title: 'Din hjärna på ordspel: fMRI-bevisen',
-        content: `Så tänk dig detta. Du ligger i en fMRI-maskin (som, om du aldrig varit i en, i princip är ett väldigt högt, väldigt klaustrofobiskt rör som tar bilder av blodflödet i din hjärna). Forskare visar dig ett rutnät av bokstäver och ber dig hitta ord.
+        title: 'Vad fMRI kan säga om ordspel, och vad den inte kan säga',
+        content: `En fMRI-maskin är ett högljutt och trångt rör som följer blodflödet i hjärnan. Frivilliga ligger där inne och gör en liten uppgift, och skannern visar vilka områden som är mer aktiva än vanligt.
 
-Vad tänds upp?
+Uppgifterna är nästan aldrig spel. [En systematisk översikt från 2021 i AIMS Neuroscience](https://doi.org/10.3934/Neuroscience.2021001) samlade 20 fMRI-artiklar om hur språk och arbetsminne hänger ihop. Deltagarna gjorde språkuppgifter, och ingen letade ord i ett bokstavsrutnät. Ändå ger de områden som återkom en rimlig bild av vad ett ordspel lutar sig mot:
 
-Allting. Nåja, inte bokstavligen allting, men MYCKET mer än du hade förväntat dig.
+Brocas och Wernickes områden, två klassiska språkområden, pekades ut som den fonologiska loopens främsta hemvist. Loopen är den inre röst som säger "GRATI? Nej. GRATIS? Ja!"
 
-Enligt en systematisk genomgång av fMRI-studier publicerad i AIMS Neuroscience (2021), aktiverar ordsökning minst fyra stora hjärnregioner samtidigt:
+Andra delar av prefrontala cortex, som brukar förknippas med planering och med att hålla uppmärksamheten där man vill ha den.
 
-Brocas område hanterar den fonologiska bearbetningen, det ljudar ut bokstavskombinationerna i ditt huvud. Även när du läser tyst aktiveras detta område eftersom din hjärna subvokaliserar. Du viskar bokstavligen orden till dig själv inne i skallen.
+Strukturer djupt inne i hjärnan, framför allt de basala ganglierna.
 
-Wernickes område hanterar betydelse. Det är den delen som säger "vänta, är GRAT ett ord? Nej. GRÄV? Ja!" Den korskör ditt mentala lexikon i otrolig hastighet.
+En studie har faktiskt lagt ordspelare i en skanner. Den [jämförde 12 Scrabble-experter med 12 andra personer](https://doi.org/10.1016/j.cortex.2015.03.015) medan de gjorde en uppgift där de skulle känna igen ord. Experterna använde också områden som hör till arbetsminnet och till att tolka det man ser, alltså områden som vanligtvis inte kopplas till ordens betydelse.
 
-Dorsolateral prefrontal cortex (DLPFC, försök säga det fem gånger snabbt) fungerar som den verkställande koordinatorn. Den är flygledaren som ser till att alla dessa processer inte krockar med varandra.
+Tolv personer är en liten grupp, men resultatet tyder på att åratal av spelande kan förändra hur man går till väga för att känna igen ett ord.
 
-Och sedan hoppar basala ganglierna in när saker blir komplicerade. Hitta KAT? De tar det lugnt. Hitta KATASTROFAL? De jobbar övertid.
-
-Här är det som överraskade mig mest: det är inte ett område som gör en sak. Det är en synkroniserad neural orkester, med olika sektioner som kommer in och ut beroende på svårighetsgrad. Ju svårare ordspel, desto mer av din hjärna deltar.`,
+Det är värt att komma ihåg vad sådana bilder visar. Att ett område är aktivt betyder att det arbetar med uppgiften. Det betyder inte att området blir starkare, och inte heller att du blir smartare.`,
       },
       {
         title: 'Den fonologiska loopen (eller: Varför du mumlar för dig själv)',
-        content: `Har du någonsin märkt att när du verkligen koncentrerar dig på ett ordspel, rör sig dina läppar lite? Eller att du ertappar dig själv med att tyst mumla bokstavskombinationer?
+        content: `Har du märkt att läpparna rör sig lite när du verkligen koncentrerar dig på ett ordspel? Eller kommit på dig själv med att mumla bokstavskombinationer?
 
-Det är ingen tic. Det är din fonologiska loop i arbete.
+Det är din fonologiska loop som jobbar. Man kan se den som en liten minneslapp i huvudet. Den håller kvar några ljud eller bokstäver genom att upprepa dem, ungefär som när du mumlar ett telefonnummer tills du har slagit det.
 
-En metaanalys av 42 fMRI-studier i Frontiers in Human Neuroscience (2019) fann att verbalt arbetsminne (det du använder när du håller bokstäver i huvudet medan du letar efter ord) inte bara sitter i vänster hjärnhalva, som man länge trott. Det använder ett nätverk i båda pannloberna, vänster hjässlob och lillhjärnan.
+[En metaanalys av 42 studier](https://doi.org/10.3389/fnhum.2019.00180) i Frontiers in Human Neuroscience (2019) visade att det verbala arbetsminnet inte bara sitter i vänster hjärnhalva. Det engagerar båda pannloberna, områden i hjässloben främst på vänster sida och lillhjärnan främst på höger sida.
 
-Den fonologiska loopen är i princip din hjärnas RAM-minne för språk. Det är en repetitionsmekanism som håller information aktiv genom att upprepa den. När du skannar ett bokstavsrutnät, kör du dussintals bokstavskombinationer genom denna loop varje sekund, och testar var och en mot ditt ordförråd.
+Du kan känna av loopen själv. Spela en övningsomgång medan du räknar baklänges från 100 med sju i taget, och lägg märke till vad som händer med din inre röst. Det brukar bli trångt där inne.
 
-Jag testade detta på mig själv en gång. Jag försökte spela ett ordspel samtidigt som jag räknade baklänges från 100 med steg om sju. Det var brutalt. Min poäng sjönk med ungefär 60%. Varför? Eftersom bakåträkning kapar samma fonologiska loop som ordsökning behöver. Det finns bara en loop, och den kan inte göra två saker samtidigt.
+Prova sedan en omgång i ett rum där folk pratar. [Experiment med bakgrundsljud](https://doi.org/10.1038/s41598-025-85855-w) visar att ljudet stör korttidsminnet för följder av ord och bokstäver, och att tal stör mer än andra ljud. Om ett stimmigt kafé verkar förstöra dina poäng är det troligen en del av förklaringen.
 
-Det är också därför det är svårare att spela ordspel i en bullrig miljö där folk pratar. Deras ord tränger in i din fonologiska loop. Din hjärna kan inte låta bli att bearbeta det inkommande språket, vilket stjäl resurser från ordletningsuppgiften.`,
+Det går att göra något åt det. Spela i ett tyst rum när det är viktigt för dig, eller byt podden mot musik utan sång. Skriv ner halva ord på ett papper om spelet tillåter det, så slipper du hålla dem i huvudet. Och mumla gärna. Det ser lite konstigt ut på bussen, men det är ett helt rimligt sätt att hålla ordning på bokstäverna.`,
       },
       {
         title: 'När din hjärna går till "svårt läge"',
-        content: `Här är något studierna konsekvent visar: det finns ett direkt, mätbart samband mellan hur svår en ordspelsuppgift är och hur stor del av din hjärna som rekryteras.
+        content: `Vad händer när en uppgift blir svårare?
 
-Lätt ord? Några områden hanterar det effektivt.
+Samma metaanalys tittade på det också. När folk behövde hålla mer i det verbala minnet ökade aktiviteten i en rad områden: prefrontala cortex, hjässloben, ett synområde som heter gyrus fusiformis och delar av lillhjärnan, som de flesta av oss förknippar med balans och koordination.
 
-Svårt ord, långt, ovanligt, kräver att man skannar åt flera håll? Din hjärna börjar kalla in förstärkningar. Premotoriska regioner aktiveras (områden som planerar fysiska rörelser, fast du bara tänker). Lillhjärnan, traditionellt associerad med balans och koordination, engagerar sig i den kognitiva koordinationen.
+Det var minnesuppgifter i ett labb och inga spel. Det är ändå rimligt att gissa att ett långt och krångligt ord kräver mer av dig än KAT.
 
-Det är därför ett utmanande ordspel genuint känns annorlunda än ett enkelt. Det är inte bara subjektivt. Din hjärna rekryterar bokstavligen mer neuralt utrymme.
+Så känns det i alla fall. Ord på tre eller fyra bokstäver kommer nästan av sig själva. Det är till och med avkopplande. Men när du jagar ett ord på sju bokstäver spänns pannan och du lutar dig framåt, ungefär som när en promenad övergår i en sprint. Det är bara ett intryck, och ingen skanner har kontrollerat det.
 
-Jag märker detta i mitt eget spelande. När jag hittar tre- och fyrbokstavsord känns det nästan automatiskt. Till och med avkopplande. Men när jag jagar det svårfångade sex- eller sjubokstavsordet, finns det en fysisk känsla av ansträngning. Min panna spänns. Jag lutar mig framåt. Det är som skillnaden mellan en avslappnad promenad och en sprint. Samma ben, väldigt olika intensitet.`,
+Fastnar du ofta på de långa orden? Försök hålla mindre i huvudet på en gång. Börja med en kort stam som du redan har hittat och fråga vad som går att sätta före eller efter. Av SPEL blir det SPELA, SPELAR och SPELARE. Då bygger du ordet bit för bit och slipper gissa hela på en gång.`,
       },
       {
-        title: 'Hagoorts MUC-modell: Språkets tre motorer',
-        content: `Okej, här blir det verkligen coolt. Peter Hagoort, en holländsk neuroforskare vid Max Planck-institutet, föreslog en modell för hur hjärnan bearbetar språk som passar ordspel nästan perfekt.
+        title: 'Hagoorts MUC-modell: språkets tre delar',
+        content: `Peter Hagoort, en nederländsk hjärnforskare, har föreslagit [en modell för hur hjärnan hanterar språk](https://doi.org/10.3389/fpsyg.2013.00416). Den handlar om språk i allmänhet, men jag tycker att den är praktisk att tänka med när man spelar ordspel.
 
-Han kallar den MUC-modellen: Minne (Memory), Enande (Unification), Kontroll (Control).
+Han kallar den MUC: minne (Memory), sammanfogning (Unification) och kontroll (Control).
 
-Minne är hämtningssystemet. Det drar upp ord från ditt mentala lexikon, det enorma ordförråd som lagras i tinningloben. När du ser bokstäverna S, T, A, R, börjar minnessystemet omedelbart servera kandidater: STAR, TSAR, RAST, RATS, och dussintals fler.
+Minnet är förrådet där orden finns. Du ser K, A, R, T och A, och fram kommer KARTA, KARAT, RAKA och RAKT.
 
-Enande sker i Brocas område. Det är här kandidaterna testas. Bildar denna bokstavskombination faktiskt ett riktigt ord? Följer den spelets regler? Enande är kvalitetskontrollavdelningen som kontrollerar varje kandidat mot fonologiska regler, morfologiska mönster och semantisk betydelse.
+Sammanfogningen sätter ihop delar till något större. I vanligt språk blir det en mening. I ett spel tänker jag på det som att pröva bokstäver och orddelar mot varandra tills något passar.
 
-Kontroll hanteras av DLPFC. Den bestämmer var man ska fokusera uppmärksamheten, vilka kandidater man ska följa upp och när man ska ge upp en väg och prova en annan. Det är det strategiska lagret, den del som gör dig till en bättre spelare med tiden när du utvecklar bättre sökstrategier.
+Kontrollen handlar om att välja: vilket språk du använder, vad du ska säga och när det är din tur. I ett spel motsvarar det var du letar, vilket spår du följer och när du ger upp ett hörn.
 
-Alla tre motorerna körs samtidigt när du spelar ett ordspel. Du hämtar, testar och strategiserar parallellt. Att din hjärna kan göra allt detta medan du sitter och tänker "hmm, vad sägs om... nej, det är inget ord" är ärligt talat häpnadsväckande.
+Jämförelsen med spel är min egen och inte Hagoorts. Men den är användbar, för den hjälper dig att se vad som gick fel efter en omgång.
 
-Jag tänker på det varje gång någon avfärdar ordspel som "bara en dum förströelse." Du kör en av de mest komplexa kognitiva operationerna din hjärna klarar av. Ge dig själv lite kredit.`,
+Kunde du inte ordet? Då är det en fråga om minne, och ordet går att lära sig. Slå upp det och använd det i en mening.
+
+Kunde du ordet men såg det aldrig? Då är det sökandet du ska öva på. Börja från en annan bokstav, läs baklänges eller leta efter vanliga ändelser.
+
+Såg du ordet för sent? Bestäm i förväg hur länge du stannar i ett hörn innan du går vidare.`,
       },
       {
         title: 'Elefanten i rummet: Lumosity-skandalen',
         content: `Okej. Dags att prata om det obekväma.
 
-2016 fick Lumosity, det största namnet inom "hjärnträning", en dom på 50 miljoner dollar från Federal Trade Commission (FTC). Femtio. Miljoner. Dollar. Det mesta av beloppet sköts upp eftersom företaget inte hade råd att betala, och Lumosity betalade till slut 2 miljoner dollar som gick tillbaka till kunderna.
+2016 fick Lumosity, det största namnet inom "hjärnträning", en dom på 50 miljoner dollar från Federal Trade Commission (FTC). Femtio. Miljoner. Dollar. Med hänvisning till företagets ekonomi slapp Lumosity betala det mesta av beloppet. Till slut betalade företaget 2 miljoner dollar, avsedda som ersättning till kunderna.
 
-Varför? Eftersom de hävdade att deras spel kunde hjälpa användare att prestera bättre på jobbet och i skolan, fördröja åldersrelaterad kognitiv nedgång, och till och med minska kognitiv funktionsnedsättning kopplad till tillstånd som Alzheimers. Dessa påståenden stöddes inte av deras bevis.
+Varför? Företaget hade hävdat att spelen kunde ge bättre resultat i skolan, på jobbet och i idrott, fördröja åldersrelaterad kognitiv nedgång och skydda mot demens och Alzheimers sjukdom. Det hävdade också att de kunde minska kognitiva besvär kopplade till bland annat stroke, traumatisk hjärnskada, PTSD och adhd.
 
-FTC fann att Lumosity "utnyttjade konsumenternas rädsla för åldersrelaterad kognitiv nedgång" och antydde att deras spel kunde förebygga minnesförlust och demens. Vetenskapen fanns helt enkelt inte där.
+Enligt FTC hade Lumosity "utnyttjat konsumenternas rädsla för åldersrelaterad kognitiv nedgång". Forskningen som skulle stödja reklamen fanns inte, menade myndigheten.
 
-Detta är viktigt sammanhang för allt jag berättar för dig. Hjärnträningsindustrin har ett trovärdighetsproblem. Alltför många företag har sålt vaga löften om "neuroplasticitet" och "kognitiv förbättring" utan forskning att backa upp det.
+Det är bra att ha i bakhuvudet när du läser resten. Hjärnträningsindustrin har ett trovärdighetsproblem. Alltför många företag har sålt vaga löften om "neuroplasticitet" och "kognitiv förbättring" utan forskning som stöder dem.
 
 Så låt mig vara riktigt tydlig: jag säger INTE att ordspel kommer att göra dig smartare, förebygga Alzheimers eller höja din IQ. Den som säger det till dig är antingen oinformerad eller försöker sälja något.
 
-Vad jag SÄGER är vad neurovetenskapen faktiskt visar om vad som händer i din hjärna under ordspel. Det är en helt annan konversation.`,
+Det jag kan berätta är vad forskare har funnit om språk, minne och ordpussel, och hur långt varje resultat räcker.`,
       },
       {
         title: 'Vad forskningen faktiskt visar (ärligt)',
-        content: `Okej, med det förbehållet ordentligt på plats, här är vad vi kan säga med rimlig säkerhet.
+        content: `Med det förbehållet på plats, här är vad vi kan säga.
 
-Den största nyare studien kommer från University of Exeter och King's College London. De testade över 19 000 deltagare mellan 50 och 93 år och frågade hur ofta de löste ordpussel. Ju oftare folk löste ordpussel, desto bättre gick de kognitiva testerna. På ett test i grammatiskt resonerande låg de flitigaste pusslarna i nivå med personer ungefär tio år yngre, och på korttidsminne ungefär åtta år yngre.
+[PROTECT-studien](https://doi.org/10.1002/gps.5033) från University of Exeter och King's College London (2019) omfattade 19 078 personer mellan 50 och 93 år. De fick berätta hur ofta de löste ordpussel och gjorde sedan kognitiva tester på nätet. De som löste pussel oftare fick i regel bättre resultat. Enligt [universitetets pressmeddelande](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html) låg pussellösarna på ett test i grammatiskt resonerande i nivå med personer som var ungefär tio år yngre, och på korttidsminne ungefär åtta år yngre.
 
-Nu, ett massivt förbehåll: detta är en korrelationsstudie. Den bevisar inte att ordpussel orsakade de bättre resultaten. Kanske är personer som redan är kvickare helt enkelt mer benägna att tycka om ordpussel. Hönan eller ägget.
+Nu ett stort förbehåll: studien visar ett samband. Den bevisar inte att pusslen orsakade de bättre resultaten. Kanske tycker personer som redan är kvicka i tanken helt enkelt bättre om ordpussel. Hönan eller ägget.
 
-Men effekten var tillräckligt stor för att vara anmärkningsvärd. Tio års skillnad i grammatiskt resonerande är ingen marginell förändring.
+Den var också en ögonblicksbild. Alla fick frågorna vid ett tillfälle, så studien kan inte visa hur någon förändrades med åren. Forskarna skriver själva att det är en uppgift för framtida studier.
 
-Sedan finns INHANCE-studien från McGill University (2025). Äldre vuxna som tränade två datorövningar för snabbhet och uppmärksamhet i tio veckor fick 2,3 % högre acetylkolinaktivitet. Acetylkolin är en signalsubstans som är avgörande för minne och inlärning. Gruppen som spelade vanliga datorspel fick ingen ökning. Övningarna var inga ordspel, så om ordspel säger studien ännu ingenting.
+Sedan finns [INHANCE-studien från 2025](https://doi.org/10.2196/75161), där 92 friska personer som var 65 år eller äldre deltog. Under tio veckor gjorde en del av dem datorövningar som tränar snabbhet, medan andra spelade spel som patiens. Forskarna var intresserade av acetylkolin, en signalsubstans i hjärnan. Övningarna var inga ordspel, så om ordspel säger studien ingenting.
 
-Och detta är kritiskt: ingen av dessa studier säger "spela ordspel så förbättras din hjärna." Vad de antyder är att kognitivt krävande språkliga aktiviteter engagerar verkliga neurala system på sätt som korrelerar med bättre kognitiva utfall. Mekanismen är inte helt förstådd ännu.
+Ingen av studierna säger alltså "spela ordspel så förbättras din hjärna".
 
-Här är min personliga uppfattning, för vad den är värd: även om ordspel inte gör dig "smartare" på något mätbart sätt, är det att ägna sig åt fokuserad, utmanande kognitiv aktivitet nästan säkert bättre för din hjärna än att passivt scrolla sociala medier. Ribban är inte "botar detta demens?" Ribban är "är detta bra användning av min mentala energi?" Och ja, det tycker jag.`,
+Min egen uppfattning, för vad den är värd: ingen har visat att ordspel skyddar hjärnan, och ingen har heller visat att de är slöseri med tid. För en hobby räcker en enklare fråga. Är det här ett bra sätt att använda en halvtimme? Tycker du om det är svaret ja. Är du orolig för ditt minne ska du prata med en läkare och behålla pusslen för nöjes skull.`,
       },
       {
         title: 'Varför ordspel är annorlunda än andra hjärnspel',
-        content: `Inte alla kognitiva aktiviteter är skapade lika. Och ordspel har något speciellt som Sudoku och mönstermatchningsspel saknar.
+        content: `Ordspel har något som Sudoku saknar: materialet du spelar med går att använda utanför spelet. Ett ord du lär dig kan dyka upp igen i en bok, i ett samtal eller i ett mejl.
 
-Språk är djupt och fundamentalt integrerat i mänsklig kognition. Det är inte en modul som sitter i ett hörn av hjärnan. Det är invävt i allt: minne, motorisk kontroll, emotionell bearbetning, social kognition, abstrakt resonemang.
+Det händer dock inte av sig självt. Ett ord som blinkar förbi på resultatskärmen är glömt före middagen. Vill du behålla det kan du göra så här:
 
-När du spelar ett ordspel tränar du inte bara "språkområdet." Du engagerar ett distribuerat nätverk som berör nästan varje stort hjärnsystem. Den fonologiska loopen arbetar med din auditiva bearbetning. Semantisk hämtning använder minnessystem. Strategisk planering engagerar exekutiva funktioner. Och som vi diskuterade dras även motoriska områden in.
+Slå upp vad det betyder direkt efter omgången.
 
-Jämför det med, säg, ett enkelt reaktionstidsspel. De testar främst en väg: stimulusigenkänning till motoriskt svar. Användbart, men smalt.
+Säg en mening med det, gärna en fånig. Fåniga meningar är roligare att komma ihåg.
 
-Ordspel är som sammansatta övningar på gymmet. En bicepscurl isolerar en muskel. Ett marklyft tränar hela din bakre kedja. Ordspel är den kognitiva världens marklyft. (Jag dör hellre än att ge upp den liknelsen.)
+Försök plocka fram ordet ur minnet nästa dag innan du tittar på lappen.
 
-Det finns också vokabuläraspekten. Varje gång du stöter på ett ord du inte kände till, eller återupptäcker ett du glömt, stärker du en neural koppling. Och till skillnad från de flesta hjärnträningsuppgifter har detta direkt nytta i verkligheten. Ett större ordförråd hjälper dig faktiskt att kommunicera bättre, läsa snabbare och förstå mer nyanserad information.
+Välj högst två ord per omgång. Två blir av, tjugo blir en läxa som ingen gör.
 
-Jag lärde mig ordet "galanteri" från ett ordspel för tre år sedan. Jag har använt det i konversation minst sex gånger sedan dess. Var det värt tre timmar? Diskutabelt. Men det är mitt nu, och ingen kan ta det ifrån mig.`,
+Ta ordet "galanteri", som betyder utsökt artighet. Säg "han höll upp dörren med överdrivet galanteri" högt en gång, och känn efter på fredag om ordet sitter kvar. Gör det inte det är det bara att slå upp det igen.
+
+Den andra skillnaden är att ord är lätta att dela. Det är svårt att berätta om en lyckad Sudoku-ruta vid middagsbordet. Ett märkligt ord kan däremot hålla igång ett samtal en bra stund, särskilt om någon vid bordet vägrar tro att det finns.`,
       },
       {
         title: 'Den flerspråkiga dimensionen',
-        content: `Här är något som ordspelsforskare börjar ägna mer uppmärksamhet: vad händer när du spelar på ett språk som inte är ditt modersmål?
+        content: `Vad händer när du spelar på ett språk som inte är ditt modersmål?
 
-För två- eller flerspråkiga spelare blir ordspel ännu mer neurologiskt intressanta. Din hjärna måste hantera inte bara ordletningsuppgiften, utan även språkval, att se till att den söker i rätt lexikon. Denna extra kontrollkrav aktiverar ytterligare prefrontal cortex och anteriora cingulate cortex, som hanterar konflikter mellan konkurrerande alternativ.
+Hos tvåspråkiga är [båda språken aktiva samtidigt](https://doi.org/10.1080/14790718.2017.1423073), och att hålla det ena i schack är en av de stora utmaningarna i vardagen. Den som har spelat på engelska känner igen det. Man hittar ett underbart ord på sex bokstäver, och sedan visar det sig att det är svenska.
 
-Om du spelar ordspel på flera språk (vilket, om du läser detta på LexiClash, du förmodligen gör), lägger du i princip på vikt till den kognitiva skivstången. Grundövningen är densamma, men belastningen är tyngre.
+Gör det tvåspråkiga bättre på uppmärksamhet och självkontroll i allmänhet? Det sa man länge med stor säkerhet. Sedan kom [en metaanalys från 2018 av 152 studier](https://doi.org/10.1037/bul0000142), och den fann inga belägg för någon sådan fördel när man hade korrigerat för snedvridning i det som publiceras.
 
-Viss forskning antyder att tvåspråkiga ordspelsspelare visar förbättrade exekutiva funktioner jämfört med enspråkiga spelare, men återigen gäller korrelation mot orsakssamband. Det kan vara att personer med starkare exekutiva funktioner helt enkelt är bättre på att lära sig flera språk från början.
+Så jag lovar inget om hjärnan här heller. Men ordspel på ditt andra eller tredje språk är ett trevligt sätt att hålla det levande, och det känns inte som läxor.
 
-Ändå är ordspel på ditt andra eller tredje språk ett av de mest njutbara sätten att upprätthålla och förbättra dessa språkfärdigheter. Och till skillnad från flashkort-appar känns det inte som läxor.`,
+Börja med korta ord på tre eller fyra bokstäver. Räkna med lägre poäng än du är van vid. Slå upp ett par av orden du missade, och spela gärna mot någon som har språket som modersmål och kan förklara varför ditt fina ord inte finns.
+
+LexiClash finns på svenska, engelska, hebreiska, japanska, spanska och ryska, så det är bara att välja.`,
       },
       {
         title: 'Så... borde du spela mer ordspel?',
-        content: `Lyssna, jag är uppenbart partisk. Jag är personen som spenderade tre timmar på att hitta ett ord och ansåg det vara väl använd tid.
+        content: `Jag är uppenbart partisk. Jag bygger ett ordspel, så det är klart att jag helst vill svara ja.
 
-Men här är min ärliga bedömning, avskalad från hype:
+Men här är min ärliga bedömning:
 
-Neurovetenskapen är verklig. Ordspel aktiverar komplexa, distribuerade hjärnnätverk. De engagerar minnesåtervinning, fonologisk bearbetning, exekutiv kontroll och till och med motoriska system. Detta är inte omtvistat.
+Det finns mycket hjärnforskning om språk och minne. Att hantera ord engagerar många delar av hjärnan, och svårare verbala uppgifter engagerar fler. Om just ordspel hittade jag väldigt lite.
 
-De kognitiva fördelarna är antydda men inte bevisade. Stora studier visar korrelationer mellan ordpusselengagemang och bättre kognitiva resultat, men vi kan inte definitivt säga att det ena orsakar det andra. INHANCE-studiens acetylkolinfynd är lovande men preliminära.
+Nyttan är inte bevisad. Äldre som ofta löser ordpussel brukar få bättre resultat på kognitiva tester, men vi vet inte om pusslen är orsaken.
 
-Hjärnträningsindustrin har förtjänat sin skepticism. Efter Lumositys 50-miljonerlektion borde vi alla vara försiktiga med överdrivna påståenden. "Hjärnträning" är en marknadsföringsterm, inte en vetenskaplig.
+Hjärnträningsindustrin har förtjänat sin skepticism. Efter Lumositys 50-miljonerlektion borde vi alla vara försiktiga med stora löften. "Hjärnträning" är i första hand ett ord från reklamen.
 
-Men det jag alltid kommer tillbaka till: ordspel är en av få aktiviteter som samtidigt är kognitivt krävande, språkligt berikande, genuint roliga och sociala (om du spelar med andra). Den kombinationen är sällsynt.
+Det jag alltid kommer tillbaka till är att ordspel förenar flera saker jag gillar. De är kluriga, de lär mig ett ord då och då, de är roliga, och de är sociala om man spelar med någon.
 
-Du behöver inte rättfärdiga ordspel med neurovetenskap. De är roliga. Det räcker. Men om du vill veta att något genuint intressant händer i din skalle medan du jagar det sjubokstavsordet — ja, nu vet du.
+Du behöver inte rättfärdiga ordspel med neurovetenskap. Att de är roliga räcker. Men om du någon gång har undrat varför du mumlar bokstäver medan du jagar det där sjubokstavsordet har du nu en ganska god idé.
 
-Din hjärna kör en symfoni varje gång du spelar. Huruvida den symfonin gör dig "smartare" är nästan bredvid poängen. Det är en anmärkningsvärd kognitiv prestation, och du borde njuta av den.
-
-Hur som helst, jag har ett rutnät som väntar och jag har redan lagt för lång tid på att skriva om ordspel istället för att spela dem.`,
+Och nu får det räcka med läsning om ordspel. Det är roligare att spela dem.`,
       },
       {
         content: `Källor:
 - [Systematisk genomgång av fMRI-studier om språk och arbetsminne (Deldar m.fl.): AIMS Neuroscience (2021)](https://doi.org/10.3934/Neuroscience.2021001)
 - [Metaanalys av 42 fMRI-studier om verbalt arbetsminne (Emch m.fl.): Frontiers in Human Neuroscience (2019)](https://doi.org/10.3389/fnhum.2019.00180)
+- [Scrabble-experter i fMRI-skanner: Cortex (2015)](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Bakgrundsljud och korttidsminne för ord och bokstäver: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. — MUC-modellen (Memory, Unification, Control): Frontiers in Psychology (2013)](https://doi.org/10.3389/fpsyg.2013.00416)
 - [University of Exeter & King's College London — PROTECT-studien om ordpussel (19 078 deltagare): International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [University of Exeter: pressmeddelande om pusselstudien (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
 - [INHANCE-studien, McGill University — Snabbhetsträning och acetylkolin: JMIR Serious Games (2025)](https://doi.org/10.2196/75161)
+- [Bartolotti och Marian: tvåspråkigas båda språk är aktiva samtidigt (2017)](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonen m.fl.: tvåspråkighet och exekutiva funktioner, 152 studier: Psychological Bulletin (2018)](https://doi.org/10.1037/bul0000142)
 - [FTC v. Lumos Labs (Lumosity) — dom på 50 miljoner dollar, varav 2 miljoner betalades, för vilseledande reklam (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
@@ -474,166 +463,175 @@ Hur som helst, jag har ett rutnät som väntar och jag har redan lagt för lång
     category: '科学',
     readTime: '読了時間：9分',
     authorName: 'Ohad Fisher',
-    authorBio: 'ワードゲームに取り憑かれたプレイヤー、神経科学のアマチュア読者、そしてゲームナイトで自分の番に時間をかけすぎて場をシラけさせる人間。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `告白しなければならないことがあります。先週の火曜日、4x4の文字グリッドを3時間じっと見つめて、7文字の単語を探していました。3時間です。コーヒーは冷めました。猫は夕食を諦めました。そしてついに見つけたとき――ボードを斜めに横切る単語を――ワールドカップで優勝したかのようにガッツポーズをしました。
+        content: `4x4の文字グリッドを思い浮かべてください。この中に7文字の単語が隠れているはずだ、とあなたは確信しています。コーヒーはもう冷めました。同じ隅を何度も読み返しました。そしてある瞬間、ボードの上をくねくねと進む一つの単語が目に飛び込んできます。最初からずっと、そこにあったのです。
 
-パートナーは「病院に行った方がいいんじゃない？」という目で私を見ていました。
+探しているあいだ、頭の中では何が起きているのでしょう。脳が言葉をどう扱うのか、いくつかの文字をどうやって覚えておくのか、課題が難しくなると何が変わるのか。こうしたことは、かなり研究されています。一方、ワードゲームで遊ぶ人の脳を調べた研究は、ずっと見つけにくいのです。私が見つけたのは、ごくわずかでした。
 
-でもね、ここがポイントなんです。私がちょっとおかしい人に見えながら座っていたその間、私の脳は本当に驚くべきことをしていたんです。これは「脳トレで頭が良くなる」的なふわっとした話じゃありません。神経科学者たちが実際にワードゲームをプレイしている人をfMRI装置に入れて、そこで見つけたことがかなりすごいんです。
-
-順を追って説明させてください。事前に言っておきますが、実際の研究を引用しますが、科学が終わってマーケティングの誇大宣伝が始まるところもはっきり伝えます。この分野にはめちゃくちゃな歴史があって、皆さんにはそれを知る権利があります。`,
+この記事では、一番近いところを調べた研究を紹介し、そのたびに「何を調べたのか」「何は調べていないのか」を書きます。科学が終わって宣伝が始まる場所もはっきり伝えます。この分野には少々ややこしい歴史があり、皆さんにはそれを知る権利があります。`,
       },
       {
-        title: 'ワードゲーム中の脳：fMRIの証拠',
-        content: `こんな場面を想像してください。あなたはfMRI装置の中に横たわっています。体験したことがない人のために言うと、これは基本的に非常にうるさくて非常に閉所恐怖症になるチューブで、脳の血流の写真を撮るものです。研究者たちが文字のグリッドを見せて、単語を見つけるよう頼みます。
+        title: 'fMRIからわかること、わからないこと',
+        content: `fMRI装置は、脳の血流の変化を追う、うるさくて狭い筒です。ボランティアがその中に横たわって小さな課題をこなすと、いつもより忙しく働いている領域が画像に表れます。
 
-何が光るでしょう？
+その課題がゲームであることは、ほとんどありません。[AIMS Neuroscienceに載った2021年の系統的レビュー](https://doi.org/10.3934/Neuroscience.2021001)は、言語とワーキングメモリの関係を調べたfMRIの論文20本をまとめたものです。参加者がしたのは言語の課題で、文字グリッドから単語を探した人はいません。それでも、繰り返し名前が挙がった領域からは、ワードゲームが何に支えられているかをある程度推測できます。
 
-全部です。まあ、文字通り全部ではありませんが、予想よりはるかに多くの領域が活性化します。
+ブローカ野とウェルニッケ野。どちらもよく知られた言語の領域で、「音韻ループ」の中心とされました。「GRATって単語？違う。GREAT？そう！」とつぶやく、あの頭の中の声のことです。
 
-AIMS Neuroscience（2021年）に発表されたfMRI研究の系統的レビューによると、単語検索は少なくとも4つの主要な脳領域を同時に活性化します：
+前頭前皮質のほかの部分。計画を立てたり、注意を向けたい場所に保ったりする働きと結びつけられることが多い領域です。
 
-ブローカ野は音韻処理を担当しています。つまり、頭の中で文字の組み合わせを音にしています。黙読しているときでも、この領域は活性化します。脳が「内言」を行っているからです。文字通り、頭蓋骨の中で自分に単語をささやいているんです。
+脳の奥にある構造。特に大脳基底核です。
 
-ウェルニッケ野は意味を扱います。「待って、GRATって単語？いや。GREAT？はい！」と言う部分です。驚異的な速度で脳内辞書と照合しています。
+ワードゲームのプレイヤーを実際に装置に入れた研究も一つあります。[スクラブルの上級者12人と、そうでない12人を比べたもの](https://doi.org/10.1016/j.cortex.2015.03.015)で、参加者は単語を見分ける課題をしました。上級者は、ワーキングメモリや視覚に関わる領域も使っていました。ふつうは単語の意味を引き出す働きと結びつけられない領域です。
 
-背外側前頭前皮質（DLPFC）――5回早口で言ってみてください――は実行コーディネーターとして機能します。これらすべてのプロセスが衝突しないようにする航空管制官です。
+12人というのは小さな集団です。とはいえ、何年も遊び続けると単語の見分け方そのものが変わる可能性を示しています。
 
-そして、事態が複雑になると大脳基底核が参加します。「猫」を見つける？リラックスしています。「壊滅的」を見つける？残業中です。
-
-私が衝撃を受けたのはここです。一つの領域が一つのことをしているのではない。これは同期した神経オーケストラで、難易度に応じて異なるセクションが出入りします。ワードゲームが難しいほど、脳のより多くの部分が参加するのです。`,
+こうした画像の見方には注意が必要です。ある領域が活動しているというのは、その課題に参加しているという意味です。その領域が鍛えられているとか、頭が良くなっているという意味ではありません。`,
       },
       {
         title: '音韻ループ（または：なぜブツブツ独り言を言うのか）',
-        content: `ワードゲームに本当に集中しているとき、唇がわずかに動いていることに気づいたことはありますか？あるいは、静かに文字の組み合わせをつぶやいている自分に気づくことは？
+        content: `ワードゲームに集中していて、唇が少し動いていたことはありませんか。文字の組み合わせを小声でつぶやいている自分に気づいたことは？
 
-それは癖じゃありません。音韻ループが働いているんです。
+それは音韻ループが働いているしるしです。頭の中の小さなメモ用紙だと思ってください。いくつかの音や文字を、繰り返すことで覚えておきます。電話番号をかけ終わるまで口の中で唱えているときと同じです。
 
-Frontiers in Human Neuroscience（2019年）に掲載された42件のfMRI研究のメタ分析によると、言語ワーキングメモリ――単語を探しながら文字を頭に保持するときに使うもの――は、長く考えられてきたように左脳だけで働くわけではありません。左右両方の前頭葉、左の頭頂葉、そして小脳にまたがるネットワークで動いています。
+Frontiers in Human Neuroscienceに載った[42件の研究のメタ分析（2019年）](https://doi.org/10.3389/fnhum.2019.00180)によると、言葉のワーキングメモリは左脳だけで働くわけではありません。左右両方の前頭葉、主に左側の頭頂葉、主に右側の小脳が関わっています。
 
-音韻ループは基本的に言語用の脳のRAMです。情報を繰り返すことでアクティブに保つリハーサルメカニズムです。文字グリッドをスキャンしているとき、毎秒何十もの文字の組み合わせをこのループに通し、それぞれを語彙と照合しています。
+音韻ループは、自分でも感じ取れます。100から7ずつ引き算をしながら、練習ラウンドを一度やってみてください。頭の中の声がどうなるか、観察してみましょう。たいてい、かなりの渋滞になります。
 
-これを自分で試したことがあります。ワードゲームをしながら同時に100から7ずつ逆に数えてみました。残酷でした。スコアが約60%下がりました。なぜ？逆算が、単語探しに必要な同じ音韻ループを乗っ取るからです。ループは一つしかなく、二つのことを同時にはできません。
+次に、人が話している部屋で遊んでみてください。[背景音の実験](https://doi.org/10.1038/s41598-025-85855-w)では、関係のない音が単語や文字の並びの短期記憶を妨げること、そして話し声はほかの音より大きく妨げることが示されています。にぎやかなカフェでスコアが伸びないと感じるなら、これが理由の一つかもしれません。
 
-騒がしい環境で人が話しているとワードゲームが難しくなるのもこのためです。彼らの言葉があなたの音韻ループに侵入します。脳は入ってくる言語を処理せずにはいられず、単語探しタスクからリソースを奪います。`,
+対策はあります。大事な勝負のときは静かな場所を選ぶ。ポッドキャストを歌のない音楽に替える。ルール上問題がなければ、途中まで思いついた単語を紙に書いて、頭の中の荷物を減らす。そして、遠慮なくつぶやく。電車の中では少し怪しく見えますが、文字を整理する方法としては理にかなっています。`,
       },
       {
         title: '脳が「ハードモード」に入るとき',
-        content: `研究が一貫して示していることがあります：ワードゲームのタスクがどれだけ難しいかと、脳のどれだけの部分が動員されるかの間に、直接的で測定可能な関係があるということです。
+        content: `課題が難しくなると、何が起きるのでしょうか。
 
-簡単な単語？いくつかの領域が効率的に処理します。
+先ほどのメタ分析は、この点も調べています。言葉として覚えておく量が増えると、多くの領域で活動が高まりました。前頭前皮質、頭頂葉、紡錘状回という視覚に関わる領域、そして小脳の一部です。小脳といえば、バランスや体の動きの調整で知られていますね。
 
-難しい単語――長くて、珍しくて、複数の方向をスキャンする必要がある？脳は援軍を呼び始めます。運動前野（実際に考えているだけなのに、身体的な動きを計画する領域）が活性化します。小脳――伝統的にバランスと協調に関連する――が認知的な協調に関与します。
+これは実験室での記憶の課題で、ゲームではありません。それでも、長くて珍しい単語のほうが「ねこ」より手間がかかると考えるのは自然でしょう。
 
-チャレンジングなワードゲームが簡単なものと本当に違って感じられるのはこのためです。主観的なものだけではありません。脳は文字通り、より多くの神経的な不動産を動員しているのです。
+少なくとも、感覚としてはそうです。3文字や4文字の単語は、ほとんど自動的に見つかります。リラックスさえします。ところが7文字の単語を追いかけていると、額に力が入り、前のめりになります。散歩が全力疾走に変わったような感じです。ただし、これは私の印象にすぎません。装置で確かめたわけではないのです。
 
-自分のプレイでもこれを感じます。3文字や4文字の単語を見つけているときは、ほぼ自動的に感じます。リラックスさえします。でも、なかなか見つからない6文字や7文字の単語を探しているときは、努力の身体的な感覚があります。額が緊張します。前のめりになります。散歩とスプリントの違いのようなものです。同じ足で、まったく異なる強度です。`,
+長い単語でいつも行き詰まる人は、一度に抱える量を減らしてみてください。すでに見つけた短い単語から始めて、前や後ろに何を足せるかを考えます。「はな」が見つかったら「はなび」「はなみ」「はなたば」を探す。丸ごと当てようとするより、少しずつ組み立てるほうが楽です。`,
       },
       {
-        title: 'ハゴートのMUCモデル：言語の3つのエンジン',
-        content: `さて、ここからが本当に面白くなります。ピーター・ハゴート――マックス・プランク研究所のオランダの神経科学者――は、脳が言語を処理する方法のモデルを提案しました。ワードゲームにほぼ完璧に当てはまるモデルです。
+        title: 'ハゴートのMUCモデル：言語の3つの部分',
+        content: `オランダの神経科学者ピーター・ハゴートは、[脳が言語を扱う仕組みのモデル](https://doi.org/10.3389/fpsyg.2013.00416)を提案しました。言語全般についてのモデルですが、ワードゲームを考えるときにも便利です。
 
-彼はこれをMUCモデルと呼びます：記憶（Memory）、統合（Unification）、制御（Control）。
+名前はMUC。記憶（Memory）、統合（Unification）、制御（Control）の頭文字です。
 
-記憶は検索システムです。側頭葉に保存されている膨大な辞書であるメンタルレキシコンから単語を引き出します。S、T、A、Rという文字を見ると、記憶システムはすぐに候補を提供し始めます：STAR、TSAR、RATS、ARTSなど、数十個以上。
+記憶は、単語がしまわれている倉庫です。「か」「さ」「い」という文字を見ると、「かさ」「いか」「さい」「かい」が出てきます。
 
-統合はブローカ野で起こります。ここで候補がテストされます。この文字の組み合わせは実際に本物の単語を形成しますか？ゲームのルールに従っていますか？統合は品質管理部門で、各候補を音韻ルール、形態論パターン、意味論的意味と照合します。
+統合は、部品を組み合わせてもっと大きなものを作る働きです。ふだんの言葉なら、文を作ることにあたります。ゲームでは、文字や単語のかけらを当てはめながら、ぴったり合うものを探す作業だと私は考えています。
 
-制御はDLPFCが管理します。どこに注意を集中するか、どの候補を追求するか、いつ一つの道を諦めて別の道を試すかを決定します。これは戦略的な層です。より良い検索戦略を開発するにつれて、時間とともにより良いプレイヤーになる部分です。
+制御は、選ぶことに関わります。どの言語を使うか、何を言うか、いつ話し始めるか。ゲームなら、どこを探すか、どの手がかりを追うか、いつその隅をあきらめるか、といった判断です。
 
-ワードゲームをプレイしているとき、3つのエンジンすべてが同時に稼働します。検索、テスト、戦略立てを並行して行っています。「うーん、これはどうだろう…いや、単語じゃない」と座って考えている間に脳がこれすべてをできるという事実は、正直言って驚異的です。
+ゲームへの当てはめは私の考えで、ハゴートのものではありません。でも、ラウンドのあとで何がうまくいかなかったのかを整理するのに役立ちます。
 
-誰かがワードゲームを「ただの暇つぶし」と片付けるたびに、これを思い出します。脳が実行できる最も複雑な認知操作の一つを実行しているのです。自分を褒めてあげてください。`,
+その単語を知らなかった？それは記憶の問題なので、覚えれば解決します。意味を調べて、例文を一つ作ってみましょう。
+
+知っていたのに見えなかった？それなら探し方の練習です。別の文字から始める、逆から読む、よくある語尾を試す。
+
+見つけるのが遅すぎた？一つの隅に何秒かけるかを、先に決めておきましょう。`,
       },
       {
-        title: '部屋の中の象：Lumosityスキャンダル',
-        content: `さて。不快な話をする時間です。
+        title: '避けて通れない話：Lumosityスキャンダル',
+        content: `ここで、あまり気持ちのよくない話をしなければなりません。
 
 2016年、Lumosity――「脳トレ」の最大手――は連邦取引委員会（FTC）から5000万ドルの支払い命令を受けました。5000万ドルです。ただし会社の財務状況を理由に大半は猶予され、実際に支払ったのは消費者への返金にあてる200万ドルでした。
 
-なぜか？彼らのゲームがユーザーの仕事や学校でのパフォーマンスを向上させ、加齢に伴う認知機能の低下を遅らせ、アルツハイマー病などの状態に関連する認知障害を軽減できると主張したからです。これらの主張は彼らの証拠によって裏付けられていませんでした。
+なぜか？同社が、ゲームをすれば学校や仕事、スポーツでの成績が上がり、加齢に伴う認知機能の低下を遅らせ、認知症やアルツハイマー病から守ることができる、と宣伝していたからです。脳卒中、外傷性脳損傷、PTSD、ADHDなどに伴う認知機能の障害を軽くできる、ともうたっていました。
 
-FTCは、Lumosityが「加齢に伴う認知機能低下に対する消費者の恐怖につけ込み」、ゲームが記憶喪失や認知症を防げることを示唆したと認定しました。科学はそこになかったのです。
+FTCは、Lumosityが「加齢に伴う認知機能低下に対する消費者の恐怖につけ込み」、ゲームで記憶力の低下や認知症を防げるかのように宣伝していた、と指摘しました。広告を裏付ける科学的根拠を同社は持っていなかった、というのがFTCの主張です。
 
 これは私が皆さんに伝えていることすべてにとって重要な文脈です。脳トレ産業には信頼性の問題があります。あまりにも多くの企業が「神経可塑性」や「認知機能向上」について、裏付ける研究なしに曖昧な約束を売ってきました。
 
 だからはっきりさせます：ワードゲームがあなたを賢くする、アルツハイマーを予防する、IQを上げるとは言っていません。そう言う人は、情報不足か何かを売ろうとしているかのどちらかです。
 
-私が言っているのは、ワードゲーム中に脳で何が起きているかについて神経科学が実際に示していることです。それはまったく別の会話です。`,
+私にお伝えできるのは、言語、記憶、ワードパズルについて研究者が何を見つけたのか、そしてそれぞれの結果がどこまで言えるのかです。`,
       },
       {
         title: '研究が実際に示していること（正直に）',
-        content: `よし、その注意書きをしっかり置いた上で、合理的な確信を持って言えることを述べましょう。
+        content: `その注意書きを置いたうえで、言えることを整理します。
 
-最も大規模な最近の研究は、エクセター大学とキングス・カレッジ・ロンドンによるものです。50〜93歳の19,000人以上に、ワードパズルをどのくらいの頻度で解くかを尋ね、認知テストを受けてもらいました。パズルをよく解く人ほど、テストの成績が良い傾向がありました。文法的推論のテストでは、最も頻繁に解く人たちは約10歳若い人と同じくらいの成績で、短期記憶では約8歳若い人と同じくらいでした。
+エクセター大学とキングス・カレッジ・ロンドンの[PROTECT研究（2019年）](https://doi.org/10.1002/gps.5033)には、50〜93歳の19,078人が参加しました。ワードパズルを解く頻度を答え、オンラインで認知テストを受けてもらったものです。パズルをよく解く人ほど、成績が良い傾向がありました。[大学の発表](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)によると、パズル好きの人の成績は、文法的推論のテストでは約10歳、短期記憶では約8歳若い人と同じくらいでした。
 
-さて、大きな注意点：これは相関研究です。ワードパズルがより良いパフォーマンスを引き起こしたことは証明していません。すでにシャープな人がワードパズルを楽しむ傾向があるだけかもしれません。鶏が先か卵が先か問題です。
+ここで大きな注意点です。この研究が示したのは関連です。パズルのおかげで成績が上がったと証明したわけではありません。もともと頭の回転が速い人が、パズルを好きになりやすいだけかもしれません。鶏が先か、卵が先か。
 
-しかし、効果量は注目に値するほど大きかったのです。わずかな変化ではありません。文法的推論で10年分の差は実質的です。
+しかも、これはある時点の記録です。全員に一度だけ尋ねた結果なので、年月とともに誰がどう変わったかはわかりません。著者たち自身が、それは今後の研究の課題だと書いています。
 
-次に、マクギル大学のINHANCE試験（2025年）があります。高齢者が処理速度と注意力を鍛える2種類のコンピューター課題を10週間続けたところ、記憶と学習に欠かせない神経伝達物質アセチルコリンの働きが2.3%高まりました。普通のコンピューターゲームをしたグループでは変化がありませんでした。ただし使われた課題はワードゲームではないので、ワードゲームについてはまだ何も言えません。
+もう一つ、[2025年のINHANCE試験](https://doi.org/10.2196/75161)があります。65歳以上の健康な92人が10週間、処理速度を鍛えるコンピューター課題か、ソリティアのようなゲームのどちらかに取り組みました。研究者が注目したのは、脳の中で信号を伝えるアセチルコリンという物質です。使われた課題はワードゲームではないので、ワードゲームについては何も言えません。
 
-しかし――これが重要ですが――これらの研究のどちらも「ワードゲームをすれば脳が改善する」とは言っていません。認知的に要求の高い言語活動が、より良い認知的結果と相関する方法で実際の神経システムを活性化することを示唆しているのです。メカニズムはまだ完全には理解されていません。
+つまり、どちらの研究も「ワードゲームをすれば脳が良くなる」とは言っていません。
 
-個人的な見解を述べます：たとえワードゲームが何らかの測定可能な方法で「賢く」してくれなくても、集中して挑戦的な認知活動に取り組むことは、SNSを受動的にスクロールするよりほぼ確実に脳に良いでしょう。基準は「これが認知症を治すか？」ではありません。基準は「これは自分の精神的エネルギーの良い使い方か？」です。そして、はい、そうだと思います。`,
+個人的な見解を述べます。ワードゲームが脳を守ると示した人はいません。時間の無駄だと示した人もいません。趣味なら、もっと簡単な問いで十分だと思います。これは30分の良い使い方だろうか。楽しいなら、答えは「はい」です。記憶力が心配な人は医師に相談して、パズルは楽しみのために取っておいてください。`,
       },
       {
         title: 'ワードゲームが他の脳ゲームと違う理由',
-        content: `すべての認知活動が同じではありません。そしてワードゲームには、数独やパターンマッチングゲームにはない特別なものがあります。
+        content: `ワードゲームには、数独にはないものがあります。扱っている材料が、ゲームの外でも使えるのです。覚えた単語は、本や会話やメールの中でまた出てくるかもしれません。
 
-言語は人間の認知に深く根本的に統合されています。脳の隅に座っているモジュールではありません。すべてに織り込まれています。記憶、運動制御、感情処理、社会的認知、抽象的推論。
+ただし、自然に身につくわけではありません。結果画面を流れていった単語は、夕食のころには忘れています。残しておきたいなら、こんな方法があります。
 
-ワードゲームをプレイするとき、「言語領域」だけを鍛えているのではありません。ほぼすべての主要な脳システムに触れる分散ネットワークを活性化しています。音韻ループは聴覚処理を使います。意味検索は記憶システムにアクセスします。戦略的計画は実行機能を活性化します。そして議論したように、運動領域さえ引き込まれます。
+ラウンドが終わったら、すぐに意味を調べる。
 
-たとえば、シンプルな反応時間ゲームと比較してみてください。主に一つの経路をテストします：刺激認識から運動応答へ。有用ですが、狭い。
+その単語で文を一つ作る。ばかばかしい文のほうが、思い出すのも楽しくなります。
 
-ワードゲームはジムのコンパウンドエクササイズのようなものです。バイセプスカールは一つの筋肉を分離します。デッドリフトは後部チェーン全体を鍛えます。ワードゲームは認知活動のデッドリフトです。（この主張は死んでも譲りません。）
+翌日、メモを見る前に思い出してみる。
 
-語彙構築の側面もあります。知らなかった単語に出会うたび、あるいは忘れていた単語を再発見するたびに、神経経路を強化しています。そして、ほとんどの脳トレタスクとは異なり、これは現実世界で直接的に役立ちます。より豊かな語彙は、実際にコミュニケーションを向上させ、読むスピードを速め、より微妙な情報を理解するのに役立ちます。
+1ラウンドにつき、多くても2語にする。2語なら続きますが、20語だと誰もやらない宿題になります。
 
-3年前にワードゲームで「韜晦」という言葉を覚えました。それ以来、会話で少なくとも6回使いました。3時間の価値があったか？議論の余地があります。でも今やそれは私のものであり、誰にも奪えません。`,
+たとえば「韜晦（とうかい）」。自分の才能や本心を隠すことを表す言葉です。「彼はいつも冗談で韜晦する」と一度声に出して言ってみて、金曜日にまだ覚えているか確かめてみましょう。忘れていたら、もう一度調べればいいだけです。
+
+もう一つの違いは、言葉は人と分け合いやすいことです。数独のマスがうまく埋まった話を食卓で語るのは難しいでしょう。でも珍しい単語なら、しばらく会話が続きます。「そんな言葉はない」と言い張る人がいれば、なおさらです。
+
+グループで遊ぶのにも向いています。同じグリッドを囲んでも、見えるものは人によって違います。料理が好きな人は「なべ」を、山が好きな人は「みね」を見つけます。最後に答えを見せ合う時間が、私は一番好きです。`,
       },
       {
-        title: '多言語の次元',
-        content: `ワードゲーム研究者たちがより注目し始めていることがあります：母語でない言語でプレイするとどうなるか？
+        title: '母語ではない言語で遊ぶ',
+        content: `では、ふだん使わない言語で遊ぶと、どうなるのでしょうか。
 
-バイリンガルやマルチリンガルのプレイヤーにとって、ワードゲームは神経学的にさらに興味深くなります。脳は単語探しタスクだけでなく、言語選択も管理しなければなりません。正しいレキシコンを検索していることを確認するのです。この追加の制御要求は、前頭前皮質と前帯状皮質をさらに活性化します。前帯状皮質は競合するオプション間の葛藤を管理します。
+2つの言語を話す人の頭の中では、[両方の言語が同時に働いています](https://doi.org/10.1080/14790718.2017.1423073)。使わないほうを抑えておくのは、毎日の大きな課題の一つです。英語で遊んだことがある人なら、覚えがあるかもしれません。見事な単語を見つけたと思ったら、ローマ字で書いた日本語だった、というような瞬間です。
 
-複数の言語でワードゲームをプレイしている場合（LexiClashでこれを読んでいるなら、おそらくそうでしょう）、認知的バーベルに重りを追加しているようなものです。基本のエクササイズは同じですが、負荷が重くなっています。
+では、バイリンガルの人は注意力や自制心が全般的に高くなるのでしょうか。以前は自信たっぷりにそう言われていました。ところが、[152件の研究をまとめた2018年のメタ分析](https://doi.org/10.1037/bul0000142)では、発表される結果の偏りを補正すると、そうした優位性の証拠は残りませんでした。
 
-一部の研究は、バイリンガルのワードゲームプレイヤーがモノリンガルのプレイヤーと比較して向上した実行機能を示すことを示唆しています。しかし、ここでも相関と因果関係の区別が当てはまります。より強い実行機能を持つ人がそもそも複数の言語を学ぶのが得意なのかもしれません。
+ですから、ここでも脳についての約束はしません。それでも、第二言語や第三言語でワードゲームをするのは、その言語に触れ続ける楽しい方法です。宿題のような感じもしません。
 
-それでも、第二言語や第三言語でワードゲームをプレイすることは、その言語スキルを維持し向上させる最も楽しい方法の一つです。そしてフラッシュカードアプリとは違い、宿題のようには感じません。`,
+まずは3文字か4文字の短い単語から始めましょう。スコアはいつもより低くて当たり前です。見逃した単語を2つほど調べてみてください。その言語を母語とする人と遊べるなら、自信満々で出した単語がなぜ存在しないのかを教えてもらえます。
+
+LexiClashは日本語、英語、ヘブライ語、スウェーデン語、スペイン語、ロシア語で遊べます。気になる言語を選んでみてください。`,
       },
       {
         title: 'それで…もっとワードゲームをすべき？',
-        content: `正直に言って、私は明らかに偏っています。一つの単語を見つけるのに3時間費やして、それを有意義な時間の使い方だと考えた人間です。
+        content: `もちろん、私は公平な立場ではありません。ワードゲームを作っているので、答えが「はい」であってほしいと思っています。
 
-でも、誇大宣伝を削ぎ落とした正直な評価はこうです：
+それでも、誇大宣伝を削ぎ落とした評価はこうです。
 
-神経科学は本物です。ワードゲームは複雑で分散した脳ネットワークを活性化します。記憶検索、音韻処理、実行制御、さらには運動システムを活性化します。これは議論の余地がありません。
+言語と記憶については、脳の研究がたくさんあります。言葉を扱うときには脳の多くの部分が関わり、難しい課題ではさらに多くの部分が関わります。ワードゲームで遊ぶ人の脳を調べた研究は、ほとんど見つかりませんでした。
 
-認知的な利点は示唆されていますが、証明はされていません。大規模な研究はワードパズルへの取り組みとより良い認知的結果の間の相関を示していますが、一方が他方を引き起こすとは断定できません。INHANCE試験のアセチルコリンの発見は有望ですが、まだ予備的です。
+効果は証明されていません。ワードパズルをよく解く高齢の人は認知テストの成績が良い傾向にありますが、パズルが原因かどうかはわかっていません。
 
-脳トレ産業は懐疑心に値します。Lumosityの5000万ドルの教訓の後、過剰な主張には誰もが警戒すべきです。「脳トレ」はマーケティング用語であり、科学用語ではありません。
+脳トレ産業が疑いの目で見られるのは、自業自得です。Lumosityの5000万ドルの教訓のあとでは、大きな約束には用心したほうがいいでしょう。「脳トレ」は、何よりもまず広告の言葉です。
 
-でも私がいつも立ち返るのはこれです：ワードゲームは、認知的に要求が高く、言語的に豊かで、本当に楽しく、社会的（他の人とプレイする場合）であるという数少ない活動の一つです。その組み合わせは珍しい。
+それでも私がワードゲームに戻ってくるのは、好きなものがいくつも重なっているからです。難しくて、ときどき新しい言葉を教えてくれて、楽しい。誰かと一緒なら、にぎやかな時間にもなります。
 
-神経科学でワードゲームを正当化する必要はありません。楽しいんです。それで十分です。でも、7文字の単語を探している間に頭蓋骨の中で何か本当に興味深いことが起きていると知りたいなら――さあ、今や知っています。
+神経科学でワードゲームを正当化する必要はありません。楽しければ十分です。でも、7文字の単語を追いかけながらなぜ文字をつぶやいてしまうのか、不思議に思ったことがあるなら、今はだいたいの見当がついたはずです。
 
-プレイするたびに脳はシンフォニーを奏でています。そのシンフォニーがあなたを「賢く」するかどうかは、ほとんど問題ではありません。これは驚くべき認知的パフォーマンスであり、楽しむべきです。
-
-さて、グリッドが待っている。ワードゲームについて書くのに時間をかけすぎた――プレイする代わりに。`,
+ワードゲームの話を読むのはこのくらいにして、そろそろ遊びましょう。そのほうがずっと楽しいですから。`,
       },
       {
         content: `出典：
 - [言語とワーキングメモリに関するfMRI研究の系統的レビュー（Deldarら）：AIMS Neuroscience（2021年）](https://doi.org/10.3934/Neuroscience.2021001)
 - [言語ワーキングメモリに関する42件のfMRI研究のメタ分析（Emchら）：Frontiers in Human Neuroscience（2019年）](https://doi.org/10.3389/fnhum.2019.00180)
+- [fMRI装置に入ったスクラブル上級者：Cortex（2015年）](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [背景音と言葉の並びの短期記憶：Scientific Reports（2025年）](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. — MUC（記憶・統合・制御）モデル：Frontiers in Psychology（2013年）](https://doi.org/10.3389/fpsyg.2013.00416)
 - [エクセター大学＆キングス・カレッジ・ロンドン — ワードパズルに関するPROTECT研究（19,078人）：International Journal of Geriatric Psychiatry（2019年）](https://doi.org/10.1002/gps.5033)
+- [エクセター大学：パズル研究のプレスリリース（2019年）](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
 - [INHANCE試験、マクギル大学 — 処理速度トレーニングとアセチルコリン：JMIR Serious Games（2025年）](https://doi.org/10.2196/75161)
+- [BartolottiとMarian：バイリンガルの2つの言語は同時に働く（2017年）](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonenら：バイリンガリズムと実行機能、152件の研究：Psychological Bulletin（2018年）](https://doi.org/10.1037/bul0000142)
 - [FTC対Lumos Labs（Lumosity）— 欺瞞的広告に対する5000万ドルの支払い命令、うち200万ドルを支払い（2016年）](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
@@ -643,122 +641,106 @@ FTCは、Lumosityが「加齢に伴う認知機能低下に対する消費者の
   },
   ru: {
     title: 'Наука о словесных играх: что на самом деле происходит в твоём мозге',
-    subtitle: 'Сканы fMRI, скандал на 50 миллионов долларов и почему твоя бабушка может быть права со своими кроссвордами.',
+    subtitle: 'Снимки фМРТ, скандал на 50 миллионов долларов и почему твоя бабушка может быть права со своими кроссвордами.',
     category: 'Наука',
     readTime: '7 мин чтения',
     authorName: 'Ohad Fisher',
-    authorBio: 'Одержимый игрок в словесные игры, любитель нейронауки, и человек, который портит вечер игр, потому что слишком долго раздумывает над своим ходом.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Мне нужно признаться. В прошлый вторник я три часа смотрел на сетку 4x4 букв, пытаясь найти слово из семи букв. Три часа. Кофе остыл. Кот отказался от ужина. И когда я наконец его нашел — слово, идущее по диагонали через доску — я поднял кулак, как будто только что выиграл чемпионат мира.
+        content: `Представь сетку букв 4x4. Где-то в ней прячется слово из семи букв. Кофе давно остыл, один и тот же угол прочитан раз десять. И вдруг слово находится: оно петляет через всю доску и было там с самого начала.
 
-Мой партнер посмотрел на меня, как на человека, который нуждается в профессиональной помощи.
+Что происходит в голове, пока ты ищешь? Учёные неплохо знают, как мозг работает со словами, как удерживает несколько букв в памяти и что меняется, когда задача усложняется. А вот исследований, где сканировали мозг игроков в слова, найти гораздо труднее. Мне попалось совсем немного.
 
-Вот в чём дело. Пока я сидел там и выглядел немного неадекватно, мой мозг делал кое-что действительно поразительное. И я не имею в виду размытое «тренировка мозга делает тебя умнее». Я имею в виду, что нейробиологи засовывали людей в аппараты fMRI, пока они играют в словесные игры, и то, что они обнаружили, выглядит просто эпично.
-
-Дай мне объяснить. Честное предупреждение: я буду цитировать реальные исследования, но я также покажу тебе, где наука заканчивается и начинается маркетинговая шумиха. Потому что в этой области серьёзные проблемы с репутацией, и ты имеешь право это знать.`,
+Здесь я расскажу об исследованиях, которые подходят к теме ближе всего, и каждый раз буду говорить, что проверяли, а что нет. И покажу, где заканчивается наука и начинается реклама. У этой области серьёзные проблемы с репутацией, и ты имеешь право это знать.`,
       },
       {
-        title: 'Твой мозг на словесных играх: доказательства от fMRI',
-        content: `Представь вот что. Ты лежишь в аппарате fMRI — это, если ты никогда не был в нём, в принципе очень громкая и очень клаустрофобная труба, которая снимает снимки кровотока в твоём мозге. Исследователи показывают тебе сетку букв и просят найти слова.
+        title: 'Что фМРТ может рассказать о словесных играх, а что нет',
+        content: `Аппарат фМРТ — это громкая и тесная труба, которая следит за кровотоком в мозге. Добровольцы лежат внутри и выполняют небольшое задание, а сканер показывает, какие области заняты сильнее обычного.
 
-Что светится?
+Играми эти задания почти никогда не бывают. [Систематический обзор 2021 года в AIMS Neuroscience](https://doi.org/10.3934/Neuroscience.2021001) собрал 20 статей о том, как связаны язык и рабочая память. Участники выполняли языковые задания, и никто не искал слова в сетке букв. Но области, которые повторялись из работы в работу, дают представление о том, на что опирается словесная игра:
 
-Буквально всё. Ну, не совсем всё, но гораздо больше, чем ты бы ожидал.
+Области Брока и Вернике, две классические языковые зоны. Их назвали главным местом фонологической петли. Так называют внутренний голос, который повторяет телефонный номер, пока ты его набираешь, или бормочет: «Стоп, это слово? Нет. А это? Да!»
 
-Согласно систематическому обзору исследований fMRI, опубликованному в AIMS Neuroscience (2021), поиск слов активирует минимум четыре основные зоны мозга одновременно:
+Другие части префронтальной коры, которые обычно связывают с планированием и управлением вниманием.
 
-Область Брока отвечает за фонологическую обработку — по сути, ты озвучиваешь комбинации букв в своей голове. Даже когда ты читаешь молча, эта область активируется, потому что твой мозг субвокализирует. Буквально ты шепчешь себе слова в черепе.
+Структуры в глубине мозга, прежде всего базальные ганглии.
 
-Область Вернике обрабатывает значение. Это часть, которая говорит: «Стоп, это слово? Нет. А это? Да!» Она сверяет твой мысленный словарь с невероятной скоростью.
+Одно исследование всё-таки поместило в сканер игроков. В нём [сравнили 12 экспертов по Scrabble и 12 других людей](https://doi.org/10.1016/j.cortex.2015.03.015), пока те узнавали слова. Эксперты задействовали ещё и области, связанные с рабочей памятью и зрительным восприятием, а не только со значением слов. Двенадцать человек — маленькая группа, но похоже, что годы игры могут менять сам способ узнавать слово.
 
-Дорсолатеральная префронтальная кора — произнеси это пять раз быстро — работает как исполнительный контролер. Это авиадиспетчер, который следит, чтобы все эти процессы не сталкивались друг с другом.
-
-И когда становится сложнее, включаются базальные ганглии. Найти КОТА? Они расслабляются. Найти КАТАСТРОФУ? Они работают сверхурочно.
-
-Вот что меня поразило больше всего: это не одна область, делающая одно дело. Это синхронизированный нейронный оркестр, где разные секции входят и выходят в зависимости от сложности. Чем сложнее игра в словесные игры, тем больше твоего мозга в ней участвует.`,
+Петлю легко почувствовать самому. Сыграй тренировочный раунд, считая от 100 назад по семь, и обрати внимание, что станет с внутренним голосом. А потом сыграй там, где вокруг разговаривают. [Эксперименты с фоновыми звуками](https://doi.org/10.1038/s41598-025-85855-w) показывают, что они мешают кратковременной памяти на последовательности слов и букв, и речь мешает сильнее других звуков.`,
       },
       {
-        title: 'Когда мозг переходит в режим hard mode: модель MUC Хагорта',
-        content: `Исследования последовательно показывают прямую, измеримую связь: чем сложнее задача со словесной игрой, тем больше мозга в ней задействовано. Лёгкое слово? Несколько зон справляются легко. Сложное слово — длинное, необычное, требующее сканирования в разных направлениях? Твой мозг начинает вызывать подкрепление. Активируются премоторные области. Мозжечок, традиционно связанный с координацией и балансом, включается в когнитивную координацию.
+        title: 'Когда становится сложно: модель MUC Хагорта',
+        content: `Что происходит, когда задание усложняется? [Метаанализ 42 исследований 2019 года](https://doi.org/10.3389/fnhum.2019.00180) изучал вербальную рабочую память, ту самую, что держит буквы в голове. Она не сидит в одном левом полушарии: работают обе лобные доли, теменные области в основном слева и мозжечок в основном справа. А когда запоминать нужно было больше, активность росла во многих областях сразу, включая префронтальную и теменную кору и части мозжечка.
 
-Именно поэтому сложная словесная игра ощущается совсем по-другому, чем простая. Это не просто субъективное ощущение. Твой мозг буквально привлекает больше нейронных ресурсов.
+Это были задания на память в лаборатории, а не игры. Разумно предположить, что длинное редкое слово требует от тебя больше, чем КОТ. Так оно и ощущается. Слова из трёх и четырёх букв приходят почти сами, а в погоне за словом из семи букв морщишь лоб и наклоняешься вперёд. Но это только впечатление, сканер его не проверял.
 
-Я замечаю это в своей игре. Когда я нахожу трёх- и четырёхбуквенные слова, это ощущается почти автоматически. Даже расслабляющим. Но когда я охочусь за тем неуловимым шести- или семибуквенным словом, ощущается физическое напряжение. Мой лоб напрягается. Я наклоняюсь вперёд. Как разница между неспешной прогулкой и спринтом.
+Питер Хагорт, нейробиолог из Нидерландов, предложил [модель языка](https://doi.org/10.3389/fpsyg.2013.00416), через которую удобно думать и о словесных играх, хотя написана она о языке вообще. Он называет её MUC: память (Memory), объединение (Unification), контроль (Control).
 
-Питер Хагорт, нейробиолог из Института Макса Планка, предложил модель, которая почти идеально описывает словесные игры. Он называет её MUC: Память, Унификация, Контроль.
+Память — это хранилище, откуда достаются слова. Ты видишь К, Р, А, Б, О, и всплывают КРАБ, БРАК, КОРА, БАР.
 
-Память — это система поиска. Она извлекает слова из твоего ментального лексикона — огромного словаря, хранящегося в твоей височной доле. Когда ты видишь буквы С, Л, О, В, память сразу же начинает предлагать кандидаты: СЛОВО, СЛОВ, ВОЛ, ЛОВ и много других.
+Объединение складывает части во что-то большее. В обычной речи это предложение. В игре я представляю, как буквы и куски слов примеряются друг к другу, пока что-нибудь не подойдёт.
 
-Унификация происходит в области Брока. Здесь кандидаты проверяются. Образует ли эта комбинация букв настоящее слово? Соответствует ли она правилам игры? Унификация — это отдел контроля качества, проверяющий каждого кандидата против фонологических правил, морфологических паттернов и смысла.
+Контроль отвечает за выбор: на каком языке говорить, что сказать и когда вступить. В игре это решения, где искать, за какой зацепкой идти и когда бросить угол.
 
-Контроль управляется дорсолатеральной префронтальной корой. Она решает, где сосредоточить внимание, какие кандидаты преследовать, когда отказаться от одного пути и попробовать другой. Это стратегический слой — часть, которая делает тебя лучшим игроком со временем, когда ты развиваешь лучшие стратегии поиска.
-
-Все три движка работают одновременно, когда ты играешь в словесную игру. Ты ищешь, проверяешь и стратегируешь параллельно. То, что твой мозг может делать всё это, пока ты сидишь и думаешь «хм, а что если... нет, это не слово», честно говоря, потрясающе.`,
+Сравнение с играми моё, а не Хагорта. Но оно помогает понять, что пошло не так. Не знал слово? Это память, его можно выучить. Знал, но не увидел? Тренируй поиск: начни с другой буквы, читай задом наперёд, проверяй частые окончания.`,
       },
       {
         title: 'Скандал Lumosity, о котором ты должен знать',
-        content: `В 2016 году Федеральная торговая комиссия вынесла против Lumosity, самого большого имени в индустрии «тренировки мозга», решение на 50 миллионов долларов. Пятьдесят. Миллионов. Долларов. Большую часть суммы отсрочили, потому что компании было нечем платить, и в итоге Lumosity выплатила 2 миллиона долларов, которые вернули покупателям.
+        content: `В 2016 году Федеральная торговая комиссия вынесла против Lumosity, самого большого имени в индустрии «тренировки мозга», решение на 50 миллионов долларов. Пятьдесят. Миллионов. Долларов. Взыскание большей части суммы приостановили из-за финансового положения компании, и в итоге Lumosity выплатила 2 миллиона долларов, предназначенных для возврата денег покупателям.
 
-Почему? Потому что они заявляли, что их игры могут помочь пользователям лучше работать и учиться, отсрочить возрастное снижение познавательной способности и даже предотвратить нарушения когнитивных функций, связанные с болезнью Альцгеймера. Эти утверждения не поддерживались доказательствами.
+Почему? Компания заявляла, что её игры улучшают результаты в школе, на работе и в спорте, отодвигают возрастное снижение когнитивных функций и защищают от деменции и болезни Альцгеймера. А ещё обещала, что они уменьшат когнитивные нарушения, связанные с инсультом, черепно-мозговой травмой, ПТСР и СДВГ.
 
-Федеральная торговая комиссия обнаружила, что Lumosity «использовал страхи потребителей перед возрастным снижением когнитивных способностей» и наводил на мысль, что их игры могут предотвратить потерю памяти и деменцию. Науки просто не было.
+По словам комиссии, Lumosity «наживалась на страхе потребителей перед возрастным снижением когнитивных функций» и наводила на мысль, что её игры могут отодвинуть потерю памяти и деменцию. Комиссия также заявила, что научных данных в поддержку рекламы у компании не было.
 
-Это важный контекст для всего, что я тебе рассказываю. Индустрия «тренировки мозга» имеет проблемы с доверием. Слишком много компаний продавали расплывчатые обещания о «нейропластичности» и «улучшении когнитивных способностей» без исследований, чтобы это подтвердить.
+Это важный контекст для всего, что я тебе рассказываю. С доверием у индустрии «тренировки мозга» плохо. Слишком много компаний продавали расплывчатые обещания о «нейропластичности» и «улучшении когнитивных способностей» без исследований, которые бы их подтверждали.
 
-Так что дайте мне быть кристально ясным: я НЕ говорю, что словесные игры сделают тебя умнее, предотвратят болезнь Альцгеймера или повысят твой IQ. Кто это говорит — либо не знает, либо что-то пытается продать.
+Поэтому скажу прямо: я не обещаю, что словесные игры сделают тебя умнее, предотвратят болезнь Альцгеймера или повысят твой IQ. Тот, кто это обещает, либо не в курсе, либо пытается что-то продать.
 
-То, что я ГОВОРЮ — это то, что нейробиология действительно показывает о том, что происходит в твоём мозге во время словесных игр. Это совсем другой разговор.`,
+Я могу рассказать, что учёные нашли о языке, памяти и словесных головоломках и насколько далеко идёт каждый вывод.`,
       },
       {
         title: 'Что исследования действительно показывают',
-        content: `Хорошо, это предупреждение установлено. Вот что мы можем сказать с разумной уверенностью.
+        content: `С этой оговоркой вот что можно сказать.
 
-Верхезе и его коллеги опубликовали ключевое исследование в New England Journal of Medicine в 2003 году: 469 человек старше 75 лет наблюдали в среднем пять лет. Те, кто часто читал, играл в настольные игры, музицировал или танцевал, реже заболевали деменцией, а каждый дополнительный день в неделю умственно активных занятий давал примерно на 7% меньший риск. Результат корреляционный, а не причинно-следственный, и сами авторы призвали проверить его контролируемыми испытаниями.
+Вергезе и его коллеги опубликовали [известное исследование в New England Journal of Medicine](https://doi.org/10.1056/NEJMoa022252) в 2003 году: 469 человек старше 75 лет наблюдали около пяти лет (медиана). Те, кто часто читал, играл в настольные игры, музицировал или танцевал, реже заболевали деменцией, а каждый дополнительный день в неделю умственно активных занятий был связан примерно с 7% меньшим риском. Это связь. Она не показывает, что риск снизили именно хобби.
 
-Исследование PROTECT Университета Экзетера и Королевского колледжа Лондона (2019) добавило ещё одну точку данных. Более 19 000 взрослых от 50 до 93 лет рассказали, как часто решают словесные головоломки, а затем прошли когнитивные тесты. Чем чаще люди решали головоломки, тем лучше были результаты. В тесте на грамматическое рассуждение самые частые любители головоломок показали результат людей примерно на 10 лет моложе, а в тесте на кратковременную память примерно на 8 лет моложе.
+Есть и [исследование PROTECT](https://doi.org/10.1002/gps.5033) Эксетерского университета и Королевского колледжа Лондона (2019). 19 078 взрослых от 50 до 93 лет рассказали, как часто решают словесные головоломки, а затем прошли когнитивные тесты онлайн. Чем чаще люди решали головоломки, тем лучше в среднем были результаты. По [сообщению университета](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), в тесте на грамматическое мышление любители головоломок показали результат людей примерно на 10 лет моложе, а в тесте на кратковременную память примерно на 8 лет моложе.
 
-Оба исследования — корреляционные. Они не могут доказать, что головоломки со словами вызвали лучший результат. Может быть, люди, которые уже более сообразительны, просто более вероятно любят словесные головоломки. Проблема курицы и яйца.
+Ни одна из этих работ не доказывает, что дело в головоломках. Может быть, сообразительным людям они просто больше нравятся. Курица или яйцо. К тому же в PROTECT всех опросили один раз, так что исследование не показывает, как кто-то менялся с годами. Авторы сами пишут, что это предстоит выяснить.
 
-Но эта закономерность слишком устойчива, чтобы от неё отмахнуться. Меньший риск деменции в одном исследовании и разрыв в 10 лет на тесте рассуждения в другом — это не статистический шум.
-
-Моё честное мнение: даже если словесные игры не делают тебя «умнее» каким-либо измеримым способом, занятие сосредоточенной и интеллектуальной деятельностью почти определённо лучше для твоего мозга, чем пассивная прокрутка социальных сетей. Планка — не «вылечит ли это деменцию». Планка — «это хорошее использование моей ментальной энергии». Да, я думаю, что это так.`,
+Моё честное мнение: никто не показал, что словесные игры защищают мозг, и никто не показал, что это пустая трата времени. Для хобби хватает вопроса попроще. Хорошо ли я провёл эти полчаса? Если игра тебе нравится, то да. А если беспокоит память, иди к врачу, а головоломки оставь для удовольствия.`,
       },
       {
         title: 'Почему словесные игры отличаются (и многоязычный момент)',
-        content: `Не все когнитивные активности одинаковые. И словесные игры имеют что-то, что судоку и игры на совпадение паттернов не имеют.
+        content: `У словесных игр есть то, чего нет у судоку: материал, с которым ты играешь, пригодится и вне игры. Выученное слово может снова встретиться в книге, в разговоре или в письме.
 
-Язык глубоко вплетён в человеческое познание. Это не модуль в углу мозга. Это вплетено во все — память, моторный контроль, эмоциональную обработку, социальное познание, абстрактное рассуждение.
+Само собой это не происходит. Слово, которое мелькнуло на экране результатов, забудется к ужину. Чтобы его сохранить, посмотри значение, скажи с ним одно предложение, а на следующий день попробуй вспомнить, не подглядывая. Двух слов за раунд достаточно. Двадцать уже превращаются в домашнее задание.
 
-Когда ты играешь в словесную игру, ты тренируешь не просто «область языка». Ты активируешь распределённую сеть, которая касается почти всех основных систем мозга. Фонологический цикл использует твою слуховую обработку. Семантический поиск обращается к системам памяти. Стратегическое планирование задействует исполнительные функции. Моторные области привлекаются в игру.
+Теперь о нескольких языках. Если ты говоришь на двух, [оба активны одновременно](https://doi.org/10.1080/14790718.2017.1423073), и держать второй в узде приходится каждый день. Тот, кто играл на неродном языке, это знает: находишь прекрасное слово из шести букв, а оно не из того словаря.
 
-Сравни это с простой игрой на время реакции. Они в основном проверяют один путь: распознавание стимула к моторному ответу. Полезно, но узко.
+Становятся ли двуязычные люди от этого лучше в самоконтроле и внимании вообще? Раньше так говорили уверенно. Но [метаанализ 152 исследований 2018 года](https://doi.org/10.1037/bul0000142) не нашёл доказательств такого преимущества, когда учёл искажения в том, что публикуют.
 
-Словесные игры похожи на сложные упражнения в спортзале. Сгибание бицепса изолирует один мышцу. Становая тяга задействует всю заднюю цепь. Словесные игры — это становая тяга когнитивной активности.
+Есть и известный вывод о деменции. Бялисток и её коллеги [изучили данные 184 пациентов с этим диагнозом](https://doi.org/10.1016/j.neuropsychologia.2006.10.009), примерно половина из них была двуязычной. У двуязычных симптомы появились примерно на четыре года позже. Разница заметная, но речь идёт о записях пациентов и о целой жизни с двумя языками. Пара раундов на испанском — совсем другое дело.
 
-Есть также компонент расширения словарного запаса. Каждый раз, когда ты встречаешь слово, которое не знал, или заново открываешь забытое слово, ты укрепляешь нейронный путь. И в отличие от большинства задач на тренировку мозга, это имеет прямую пользу в реальной жизни. Больший словарный запас действительно помогает тебе лучше общаться, читать быстрее, понимать более тонкую информацию.
-
-Многоязычный аспект — вот где становится интересно. Для двуязычных или многоязычных игроков словесные игры становятся неврологически более интересными. Твой мозг должен управлять не только поиском слов, но и выбором языка, убедившись, что он ищет в правильном лексиконе. Эта дополнительная потребность в контроле активирует ещё больше префронтальной коры и передней поясной коры, которая обрабатывает конфликт между конкурирующими опциями.
-
-Бьялисток и её коллеги из Йоркского университета опубликовали исследование в Neuropsychologia в 2007 году, которое отслеживало 184 пациентов в клинике памяти. Двуязычные люди показывали симптомы болезни Альцгеймера примерно на четыре года позже, чем одноязычные, даже после учёта образования и истории иммиграции. Снова корреляция, но четыре года — это долгое время.
-
-LexiClash доступен на английском, иврите, шведском, японском, испанском и русском языках. Двуязычный игрок, который переключается между двумя досками в одной сессии, делает когнитивный эквивалент добавления блинов к штанге. Одно и то же упражнение, больше веса.`,
+LexiClash доступен на английском, иврите, шведском, японском, испанском и русском. Если учишь один из них, попробуй сыграть на нём. Начни с коротких слов из трёх или четырёх букв и после раунда посмотри значение двух новых. Счёт будет скромным, зато встретишь слова, которых нет в учебнике.`,
       },
       {
-        title: 'Должен ли ты играть в словесные игры больше?',
-        content: `Слушай, я явно предвзят. Я человек, который потратил три часа на поиск одного слова и считал это хорошо потраченным временем.
+        title: 'Стоит ли играть в словесные игры больше?',
+        content: `Я, конечно, пристрастен. Я делаю словесную игру, и мне хочется ответить «да».
 
 Но вот моя честная оценка, без шумихи:
 
-Нейробиология реальна. Словесные игры активируют сложные, распределённые сети мозга. Они задействуют поиск памяти, фонологическую обработку, исполнительный контроль и даже моторные системы. Это не спорно.
+О языке и памяти в мозге написано много исследований. Работа со словами задействует многие части мозга, а сложные вербальные задания ещё больше. Именно о словесных играх я нашёл очень мало.
 
-Когнитивные выгоды предполагаются, но не доказаны. Крупные исследования показывают корреляции между участием в головоломках со словами и лучшими когнитивными результатами. Но мы не можем определённо сказать, что одно вызывает другое.
+Польза не доказана. Пожилые люди, которые часто решают словесные головоломки, обычно лучше проходят тесты на мышление, но неизвестно, в головоломках ли дело.
 
-Индустрия тренировки мозга заслужила свой скепсис. После урока Lumosity на 50 миллионов долларов, все должны быть осторожны с завышенными претензиями. «Тренировка мозга» — это маркетинговый термин, не научный.
+Скепсис индустрия тренировки мозга заслужила сама. После урока Lumosity на 50 миллионов долларов к громким обещаниям стоит относиться осторожно. «Тренировка мозга» — прежде всего выражение из рекламы.
 
-Но вот к чему я всегда возвращаюсь: словесные игры — это одна из немногих активностей, которые одновременно когнитивно требовательны, лингвистически обогащают, действительно веселы и социальны (если ты играешь с кем-то). Эта комбинация редкая.
+Но мне нравится, сколько всего сходится в словесных играх. Они непростые, время от времени дарят новое слово, с ними весело, а если играть с кем-то, то ещё и не одиноко.
 
-Тебе не нужно оправдывать словесные игры нейробиологией. Они веселые. Этого достаточно. Но если ты хочешь знать, что что-то действительно интересное происходит в твоём черепе, пока ты охотишься за семибуквенным словом — ну вот, теперь ты знаешь.`,
+Оправдывать игру нейробиологией не нужно. Того, что тебе весело, достаточно. А если ты когда-нибудь задумывался, почему бормочешь буквы в погоне за семибуквенным словом, теперь у тебя есть неплохое объяснение.`,
       },
       {
         content: `Источники:
@@ -766,8 +748,13 @@ LexiClash доступен на английском, иврите, шведск
 - [Emch, M. и др. «Neural Correlates of Verbal Working Memory: An fMRI Meta-Analysis»: Frontiers in Human Neuroscience (2019)](https://doi.org/10.3389/fnhum.2019.00180)
 - [Verghese, J. et al. «Leisure Activities and the Risk of Dementia in the Elderly»: New England Journal of Medicine (2003)](https://doi.org/10.1056/NEJMoa022252), n=469, медиана наблюдения 5,1 года
 - [Brooker, H. et al. Исследование PROTECT, 19 078 взрослых от 50 до 93 лет: International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [Эксетерский университет: пресс-релиз об исследовании (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Эксперты по Scrabble в сканере фМРТ: Cortex (2015)](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Фоновые звуки и кратковременная память на слова и буквы: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. «MUC (Memory, Unification, Control) and beyond»: Frontiers in Psychology (2013)](https://doi.org/10.3389/fpsyg.2013.00416)
 - [Bialystok, E., Craik, F. I. M., and Freedman, M. «Bilingualism as a protection against the onset of symptoms of dementia»: Neuropsychologia (2007)](https://doi.org/10.1016/j.neuropsychologia.2006.10.009), n=184
+- [Bartolotti и Marian: у двуязычных оба языка активны одновременно (2017)](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonen и др.: двуязычие и исполнительные функции, 152 исследования: Psychological Bulletin (2018)](https://doi.org/10.1037/bul0000142)
 - [FTC v. Lumos Labs (Lumosity): решение на 50 млн долларов, выплачено 2 млн, за обманчивую рекламу (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
@@ -781,166 +768,175 @@ LexiClash доступен на английском, иврите, шведск
     category: 'Ciencia',
     readTime: '9 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jugador obsesivo de juegos de palabras, lector amateur de neurociencia, y la persona que arruina la noche de juegos por tomarse demasiado tiempo en su turno.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Necesito confesar algo. Pasé tres horas el martes pasado mirando una cuadrícula de 4x4 letras intentando encontrar una palabra de siete letras. Tres horas. Mi café se enfrió. Mi gato renunció a cenar. Y cuando finalmente la encontré — una palabra cortando diagonalmente a través del tablero — levanté el puño como si acabara de ganar la Copa del Mundo.
+        content: `Imagina una cuadrícula de 4x4 letras. Sabes que esconde una palabra de siete. El café ya se enfrió y has leído la misma esquina diez veces. De pronto, ahí está: una palabra que serpentea por todo el tablero y que llevaba ahí desde el principio.
 
-Mi pareja me miró como si necesitara ayuda profesional.
+¿Qué pasa en tu cabeza mientras buscas? Los investigadores saben bastante sobre cómo maneja el cerebro las palabras, cómo retiene un puñado de letras y qué ocurre cuando una tarea se complica. Los estudios que escanean el cerebro de quienes juegan con palabras son mucho más difíciles de encontrar. Yo encontré muy pocos.
 
-Pero mientras estaba sentado ahí viéndome un poco desquiciado, mi cerebro estaba haciendo algo genuinamente extraordinario. Y no lo digo de forma vaga como "el entrenamiento cerebral te hace más inteligente". Me refiero a que neurocientíficos han metido gente en máquinas de fMRI mientras juegan juegos de palabras, y lo que encontraron es bastante impresionante.
-
-Déjame explicártelo. Advertencia justa: voy a citar investigación real, pero también te voy a decir dónde termina la ciencia y empieza el marketing exagerado. Porque este campo tiene una historia complicada, y mereces saberlo.`,
+Aquí repaso los estudios que más se acercan y digo en cada caso qué se probó y qué no. También te cuento dónde termina la ciencia y empieza el marketing, porque este campo tiene una historia complicada y mereces saberlo.`,
       },
       {
-        title: 'Tu cerebro con juegos de palabras: La evidencia del fMRI',
-        content: `Imagina esto. Estás acostado en una máquina de fMRI — que, si nunca has estado en una, es básicamente un tubo muy ruidoso y muy claustrofóbico que toma fotos del flujo sanguíneo en tu cerebro. Los investigadores te muestran una cuadrícula de letras y te piden que encuentres palabras.
+        title: 'Qué puede decir la fMRI sobre los juegos de palabras, y qué no',
+        content: `Una máquina de fMRI es un tubo ruidoso y estrecho que sigue el flujo de sangre en el cerebro. Los voluntarios se tumban dentro, hacen una tarea pequeña y el escáner muestra qué zonas trabajan más de lo habitual.
 
-¿Qué se ilumina?
+Esas tareas casi nunca son juegos. [Una revisión sistemática de 2021 en AIMS Neuroscience](https://doi.org/10.3934/Neuroscience.2021001) reunió 20 artículos de fMRI sobre la relación entre el lenguaje y la memoria de trabajo. Los participantes hicieron tareas de lenguaje, y nadie buscó palabras en una cuadrícula. Aun así, las zonas que se repetían dan una idea razonable de en qué se apoya un juego de palabras:
 
-Todo. Bueno, no literalmente todo, pero MUCHO más de lo que esperarías.
+Las áreas de Broca y de Wernicke, dos zonas clásicas del lenguaje, aparecieron como la sede principal del bucle fonológico. Es esa voz interior que dice "¿GRAT? No. ¿GRATO? ¡Sí!"
 
-Según una revisión sistemática de estudios fMRI publicada en AIMS Neuroscience (2021), la búsqueda de palabras activa al menos cuatro regiones cerebrales principales simultáneamente:
+Otras partes de la corteza prefrontal, que suelen relacionarse con planificar y con mantener la atención donde uno quiere.
 
-El área de Broca maneja el procesamiento fonológico — básicamente, está sonorizando las combinaciones de letras en tu cabeza. Incluso cuando lees en silencio, esta área se activa porque tu cerebro está subvocalizando. Literalmente te susurras las palabras a ti mismo dentro del cráneo.
+Y estructuras profundas del cerebro, sobre todo los ganglios basales.
 
-El área de Wernicke se ocupa del significado. Es la parte que dice "espera, ¿GRAT es una palabra? No. ¿GRATO? ¡Sí!" Está cruzando referencias con tu diccionario mental a una velocidad increíble.
+Hay un estudio que sí metió a jugadores en el escáner. [Comparó a 12 expertos en Scrabble con otras 12 personas](https://doi.org/10.1016/j.cortex.2015.03.015) mientras reconocían palabras. Los expertos usaron también zonas ligadas a la memoria de trabajo y a la percepción visual, que normalmente no se asocian con llegar al significado de una palabra.
 
-La corteza prefrontal dorsolateral (DLPFC) — intenta decirlo cinco veces rápido — actúa como el coordinador ejecutivo. Es el controlador de tráfico aéreo que se asegura de que todos estos procesos no choquen entre sí.
+Doce personas son un grupo pequeño, pero el resultado sugiere que años de juego pueden cambiar la manera de reconocer una palabra.
 
-Y luego los ganglios basales entran cuando las cosas se complican. ¿Encontrar GATO? Están relajados. ¿Encontrar CATASTRÓFICO? Están trabajando horas extra.
-
-Lo que me voló la cabeza: no es un área haciendo una cosa. Es una orquesta neural sincronizada, con diferentes secciones entrando y saliendo según la dificultad. Cuanto más difícil el juego de palabras, más de tu cerebro participa.`,
+Conviene recordar qué enseñan esas imágenes. Que una zona esté activa quiere decir que participa en la tarea. No quiere decir que se esté fortaleciendo, ni que tú te estés volviendo más inteligente.`,
       },
       {
-        title: 'El bucle fonológico (O: Por qué murmuras para ti mismo)',
-        content: `¿Alguna vez has notado que cuando realmente te concentras en un juego de palabras, tus labios se mueven ligeramente? ¿O que te atrapas murmurando combinaciones de letras en voz baja?
+        title: 'El bucle fonológico (o por qué murmuras mientras juegas)',
+        content: `¿Alguna vez has notado que los labios se te mueven un poco cuando te concentras en un juego de palabras? ¿O te has sorprendido murmurando combinaciones de letras?
 
-Eso no es una manía. Es tu bucle fonológico en acción.
+Es tu bucle fonológico trabajando. Puedes imaginarlo como una notita dentro de la cabeza: guarda unos pocos sonidos o letras a base de repetirlos, igual que cuando murmuras un número de teléfono hasta terminar de marcarlo.
 
-Un metaanálisis de 42 estudios fMRI publicado en Frontiers in Human Neuroscience (2019) encontró que la memoria de trabajo verbal (la que usas cuando mantienes letras en mente mientras buscas palabras) no vive solo en el hemisferio izquierdo, como se pensó durante años. Funciona como una red que abarca ambos lóbulos frontales, la corteza parietal izquierda y el cerebelo.
+[Un metaanálisis de 42 estudios](https://doi.org/10.3389/fnhum.2019.00180) publicado en Frontiers in Human Neuroscience (2019) encontró que la memoria de trabajo verbal no vive solo en el hemisferio izquierdo. Participan los dos lóbulos frontales, zonas parietales sobre todo del lado izquierdo y el cerebelo sobre todo del derecho.
 
-El bucle fonológico es básicamente la RAM de tu cerebro para el lenguaje. Es un mecanismo de ensayo que mantiene la información activa repitiéndola. Cuando escaneas una cuadrícula de letras, estás pasando docenas de combinaciones de letras por este bucle cada segundo, probando cada una contra tu vocabulario.
+Puedes notar el bucle tú mismo. Juega una ronda de práctica mientras cuentas hacia atrás desde 100 de siete en siete y fíjate en qué le pasa a tu voz interior. Suele haber un buen atasco ahí dentro.
 
-Probé esto conmigo mismo una vez. Intenté jugar un juego de palabras mientras simultáneamente contaba hacia atrás desde 100 de siete en siete. Fue brutal. Mi puntuación bajó un 60%. ¿Por qué? Porque contar hacia atrás secuestra el mismo bucle fonológico que la búsqueda de palabras necesita. Solo hay un bucle, y no puede hacer ambas cosas a la vez.
+Después juega otra en una habitación donde haya gente hablando. [Los experimentos con sonido de fondo](https://doi.org/10.1038/s41598-025-85855-w) muestran que el ruido perjudica la memoria a corto plazo para secuencias de palabras o letras, y que el habla molesta más que otros sonidos. Si un café ruidoso parece hundir tu puntuación, seguramente sea parte del motivo.
 
-Por esto también es más difícil jugar juegos de palabras en un ambiente ruidoso con gente hablando. Sus palabras invaden tu bucle fonológico. Tu cerebro no puede evitar procesar el lenguaje entrante, lo que roba recursos de la tarea de búsqueda de palabras.`,
+Algo se puede hacer. Busca un sitio tranquilo cuando la partida te importe, o cambia el pódcast por música sin letra. Si el juego lo permite, apunta medias palabras en un papel para no tener que llevarlas todas en la cabeza. Y murmura sin vergüenza. En el autobús queda un poco raro, pero es una forma muy razonable de mantener las letras en orden.`,
       },
       {
         title: 'Cuando tu cerebro entra en "modo difícil"',
-        content: `Aquí hay algo que los estudios muestran consistentemente: hay una relación directa y medible entre cuán difícil es una tarea de juego de palabras y cuánto de tu cerebro se recluta.
+        content: `¿Qué pasa cuando una tarea se vuelve más difícil?
 
-¿Palabra fácil? Unas pocas áreas la manejan eficientemente.
+El mismo metaanálisis también miró eso. Cuando había que retener más cosas en la memoria verbal, la actividad aumentaba en muchas zonas a la vez: la corteza prefrontal, la corteza parietal, una región visual llamada giro fusiforme y partes del cerebelo, que casi todos conocemos por el equilibrio y la coordinación.
 
-¿Palabra difícil — larga, inusual, requiere escanear múltiples direcciones? Tu cerebro empieza a llamar refuerzos. Las regiones premotoras se activan (las áreas que planifican movimientos físicos, aunque solo estés pensando). El cerebelo — tradicionalmente asociado con el equilibrio y la coordinación — se involucra en la coordinación cognitiva.
+Eran tareas de memoria en un laboratorio y no juegos. De todos modos, es razonable suponer que una palabra larga y rara te exige más que GATO.
 
-Por esto un juego de palabras desafiante genuinamente se siente diferente a uno fácil. No es solo subjetivo. Tu cerebro literalmente está reclutando más bienes raíces neurales.
+Así se siente, al menos. Las palabras de tres y cuatro letras salen casi solas. Hasta relajan. Pero cuando vas detrás de una de siete letras se te tensa la frente y te inclinas hacia adelante, como si pasaras de un paseo a una carrera. Es solo una impresión, y ningún escáner la ha comprobado.
 
-Lo noto en mi propio juego. Cuando encuentro palabras de tres y cuatro letras, se siente casi automático. Hasta relajante. Pero cuando estoy cazando esa elusiva palabra de seis o siete letras, hay una sensación física de esfuerzo. Mi frente se tensa. Me inclino hacia adelante. Es como la diferencia entre un paseo casual y un sprint — mismas piernas, intensidad muy diferente.`,
+Si te atascas con las palabras largas, intenta cargar con menos cosas a la vez. Parte de una raíz corta que ya hayas encontrado y pregúntate qué puede ir delante o detrás. De MAR salen MARES, MAREA y MAREO. Así construyes la palabra por partes en lugar de adivinarla entera.`,
       },
       {
-        title: 'El modelo MUC de Hagoort: Los tres motores del lenguaje',
-        content: `Bien, aquí es donde se pone realmente genial. Peter Hagoort — un neurocientífico holandés del Instituto Max Planck — propuso un modelo de cómo el cerebro procesa el lenguaje que encaja casi perfectamente con los juegos de palabras.
+        title: 'El modelo MUC de Hagoort: tres partes del lenguaje',
+        content: `Peter Hagoort, un neurocientífico neerlandés, propuso [un modelo de cómo maneja el cerebro el lenguaje](https://doi.org/10.3389/fpsyg.2013.00416). Habla del lenguaje en general, pero a mí me resulta práctico para pensar en los juegos de palabras.
 
-Lo llama el Modelo MUC: Memoria (Memory), Unificación (Unification), Control.
+Lo llama MUC: memoria (Memory), unificación (Unification) y control (Control).
 
-Memoria es el sistema de recuperación. Extrae palabras de tu léxico mental — el vasto diccionario almacenado en tu lóbulo temporal. Cuando ves las letras M, A, R, S, el sistema de memoria inmediatamente empieza a servir candidatos: MARS, ARMAS, RAMAS, MARAS, y docenas más.
+La memoria es el almacén de donde salen las palabras. Ves A, M, O y R, y aparecen AMOR, RAMO, MORA y MAR.
 
-Unificación ocurre en el área de Broca. Aquí es donde los candidatos se prueban. ¿Esta combinación de letras realmente forma una palabra real? ¿Sigue las reglas del juego? La unificación es el departamento de control de calidad, verificando cada candidato contra reglas fonológicas, patrones morfológicos y significado semántico.
+La unificación junta piezas para formar algo más grande. En el lenguaje normal, eso es una frase. En un juego, yo la imagino como probar letras y trozos de palabra unos contra otros hasta que algo encaja.
 
-Control es gestionado por el DLPFC. Decide dónde enfocar la atención, qué candidatos perseguir, y cuándo abandonar un camino e intentar otro. Es la capa estratégica — la parte que te hace mejor jugador con el tiempo a medida que desarrollas mejores estrategias de búsqueda.
+El control tiene que ver con elegir: en qué idioma hablas, qué dices y cuándo te toca. En un juego serían las decisiones de dónde buscar, qué pista seguir y cuándo abandonar una esquina.
 
-Los tres motores funcionan simultáneamente cuando juegas un juego de palabras. Estás recuperando, probando y estrategizando en paralelo. El hecho de que tu cerebro pueda hacer todo esto mientras estás sentado pensando "hmm, ¿y esto?... no, eso no es una palabra" es honestamente asombroso.
+La comparación con los juegos es mía y no de Hagoort. Pero sirve, porque ayuda a ver qué falló al terminar una ronda.
 
-Pienso en esto cada vez que alguien descarta los juegos de palabras como "solo un pasatiempo tonto". Estás ejecutando una de las operaciones cognitivas más complejas que tu cerebro es capaz de hacer. Date algo de crédito.`,
+¿No conocías la palabra? Es cuestión de memoria, y se puede aprender. Búscala y úsala en una frase.
+
+¿La conocías y no la viste? Entonces practica la búsqueda. Empieza por otra letra, lee al revés o prueba terminaciones frecuentes como ADO, ERA o CIÓN.
+
+¿La viste demasiado tarde? Decide de antemano cuánto tiempo le das a cada esquina antes de pasar a la siguiente.`,
       },
       {
-        title: 'El elefante en la habitación: El escándalo de Lumosity',
+        title: 'El elefante en la habitación: el escándalo de Lumosity',
         content: `Bien. Es hora de hablar de lo incómodo.
 
-En 2016, la Comisión Federal de Comercio (FTC) impuso a Lumosity, el nombre más grande en "entrenamiento cerebral", una sentencia de 50 millones de dólares. Cincuenta. Millones. De dólares. La mayor parte quedó en suspenso porque la empresa no podía pagarla, y Lumosity terminó pagando 2 millones de dólares que se devolvieron a sus clientes.
+En 2016, la Comisión Federal de Comercio (FTC) impuso a Lumosity, el nombre más grande en "entrenamiento cerebral", una sentencia de 50 millones de dólares. Cincuenta. Millones. De dólares. La mayor parte quedó en suspenso por la situación económica de la empresa, y Lumosity terminó pagando 2 millones de dólares, destinados a compensar a sus clientes.
 
-¿Por qué? Porque afirmaron que sus juegos podían ayudar a los usuarios a rendir mejor en el trabajo y la escuela, retrasar el deterioro cognitivo relacionado con la edad, e incluso reducir el deterioro cognitivo asociado con condiciones como el Alzheimer. Estas afirmaciones no estaban respaldadas por su evidencia.
+¿Por qué? La empresa afirmaba que sus juegos podían mejorar el rendimiento en la escuela, en el trabajo y en el deporte, retrasar el deterioro cognitivo relacionado con la edad y proteger contra la demencia y el Alzheimer. También decía que podían reducir el deterioro cognitivo asociado a problemas como el ictus, las lesiones cerebrales traumáticas, el estrés postraumático o el TDAH.
 
-La FTC encontró que Lumosity "se aprovechó de los miedos de los consumidores sobre el deterioro cognitivo relacionado con la edad" y sugirió que sus juegos podían prevenir la pérdida de memoria y la demencia. La ciencia simplemente no estaba ahí.
+Según la FTC, Lumosity "se aprovechó de los miedos de los consumidores sobre el deterioro cognitivo relacionado con la edad" y no tenía la base científica necesaria para respaldar su publicidad.
 
-Este es un contexto importante para todo lo que te estoy contando. La industria del entrenamiento cerebral tiene un problema de credibilidad. Demasiadas empresas han vendido promesas vagas sobre "neuroplasticidad" y "mejora cognitiva" sin la investigación para respaldarlo.
+Conviene tenerlo presente al leer todo lo demás. La industria del entrenamiento cerebral tiene un problema de credibilidad. Demasiadas empresas han vendido promesas vagas sobre "neuroplasticidad" y "mejora cognitiva" sin investigación que las respalde.
 
-Así que déjame ser muy claro: NO te estoy diciendo que los juegos de palabras te harán más inteligente, prevendrán el Alzheimer, o aumentarán tu CI. Quien te diga eso está desinformado o intentando venderte algo.
+Así que quiero ser muy claro: no te estoy diciendo que los juegos de palabras te vayan a hacer más inteligente, a prevenir el Alzheimer o a subirte el CI. Quien te diga eso está mal informado o intenta venderte algo.
 
-Lo que SÍ te estoy diciendo es lo que la neurociencia realmente muestra sobre lo que ocurre en tu cerebro durante los juegos de palabras. Esa es una conversación completamente diferente.`,
+Lo que sí puedo contarte es lo que los investigadores han encontrado sobre el lenguaje, la memoria y los pasatiempos de palabras, y hasta dónde llega cada resultado.`,
       },
       {
         title: 'Lo que la investigación realmente muestra (honestamente)',
-        content: `De acuerdo, con esa advertencia firmemente establecida, aquí está lo que podemos decir con confianza razonable.
+        content: `Con esa advertencia por delante, esto es lo que podemos decir.
 
-El estudio reciente más grande viene de la Universidad de Exeter y King's College London. Evaluaron a más de 19,000 personas de 50 a 93 años y les preguntaron con qué frecuencia hacían puzzles de palabras. Cuanto más a menudo los hacían, mejor les iba en las pruebas cognitivas. En una prueba de razonamiento gramatical, quienes más puzzles hacían puntuaban como personas unos 10 años más jóvenes, y en memoria a corto plazo, como personas unos 8 años más jóvenes.
+[El estudio PROTECT](https://doi.org/10.1002/gps.5033), de la Universidad de Exeter y King's College London (2019), contó con 19.078 personas de entre 50 y 93 años. Dijeron con qué frecuencia hacían pasatiempos de palabras y después completaron pruebas cognitivas por internet. Quienes los hacían más a menudo tendían a sacar mejores resultados. Según [el comunicado de la universidad](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), en una prueba de razonamiento gramatical los aficionados rendían como personas unos 10 años más jóvenes, y en memoria a corto plazo, como personas unos 8 años más jóvenes.
 
-Ahora, una advertencia masiva: este es un estudio correlacional. No prueba que los puzzles de palabras causaron el mejor rendimiento. Quizás las personas que ya son más agudas simplemente son más propensas a disfrutar los puzzles de palabras. El problema del huevo y la gallina.
+Ahora, una advertencia grande: el estudio muestra una relación. No prueba que los pasatiempos causaran el mejor rendimiento. Quizás a las personas que ya son ágiles les gustan más. El huevo y la gallina.
 
-Pero el tamaño del efecto fue lo suficientemente grande como para ser notable. No estamos hablando de un cambio marginal. Diez años de diferencia en razonamiento gramatical es sustancial.
+Además fue una foto de un momento. A todos se les preguntó una sola vez, así que no puede mostrar cómo cambió nadie con los años. Los propios autores dicen que eso queda para estudios futuros.
 
-Luego está el Ensayo INHANCE de la Universidad McGill (2025). Adultos mayores que practicaron durante diez semanas dos ejercicios de ordenador de velocidad y atención mostraron un aumento del 2.3% en la actividad de la acetilcolina, un neurotransmisor clave para la memoria y el aprendizaje. El grupo que jugó a juegos de ordenador normales no mostró ningún aumento. Los ejercicios no eran juegos de palabras, así que sobre los juegos de palabras este estudio todavía no dice nada.
+Luego está [el ensayo INHANCE, de 2025](https://doi.org/10.2196/75161), con 92 adultos sanos de 65 años o más. Durante diez semanas, unos hicieron ejercicios de ordenador que entrenan la velocidad y otros jugaron a cosas como el solitario. A los investigadores les interesaba la acetilcolina, un mensajero químico del cerebro. Los ejercicios no eran juegos de palabras, así que sobre los juegos de palabras este ensayo no dice nada.
 
-Sin embargo — y esto es crítico — ninguno de estos estudios dice "juega juegos de palabras y tu cerebro mejorará." Lo que sugieren es que las actividades lingüísticas cognitivamente exigentes involucran sistemas neurales reales de maneras que se correlacionan con mejores resultados cognitivos. El mecanismo aún no se entiende completamente.
+Ninguno de estos estudios dice "juega a juegos de palabras y tu cerebro mejorará".
 
-Aquí va mi opinión personal, por lo que valga: incluso si los juegos de palabras no te hacen "más inteligente" de alguna forma medible, el acto de participar en actividad cognitiva enfocada y desafiante es casi seguramente mejor para tu cerebro que desplazarte pasivamente por redes sociales. La vara no es "¿esto cura la demencia?" La vara es "¿es esto un buen uso de mi energía mental?" Y sí, creo que sí.`,
+Mi opinión personal, por lo que valga: nadie ha demostrado que los juegos de palabras protejan el cerebro, y nadie ha demostrado tampoco que sean una pérdida de tiempo. Para un pasatiempo me basta una pregunta más sencilla. ¿Es una buena forma de pasar media hora? Si te gusta, sí. Y si te preocupa tu memoria, habla con un médico y deja los pasatiempos para disfrutar.`,
       },
       {
         title: 'Por qué los juegos de palabras son diferentes a otros juegos cerebrales',
-        content: `No todas las actividades cognitivas son iguales. Y los juegos de palabras tienen algo especial que el Sudoku y los juegos de coincidencia de patrones no tienen.
+        content: `Los juegos de palabras tienen algo que el sudoku no tiene: lo que manejas sirve también fuera del juego. Una palabra que aprendes puede reaparecer en un libro, en una conversación o en un correo.
 
-El lenguaje está profunda y fundamentalmente integrado en la cognición humana. No es un módulo que está en una esquina del cerebro. Está tejido a través de todo — memoria, control motor, procesamiento emocional, cognición social, razonamiento abstracto.
+Eso no pasa solo, claro. Una palabra que cruza la pantalla de resultados está olvidada antes de la cena. Si quieres quedarte con ella, prueba esto:
 
-Cuando juegas un juego de palabras, no solo estás ejercitando "el área del lenguaje." Estás activando una red distribuida que toca casi todos los sistemas cerebrales principales. El bucle fonológico trabaja tu procesamiento auditivo. La recuperación semántica accede a sistemas de memoria. La planificación estratégica involucra funciones ejecutivas. Y como discutimos, hasta las áreas motoras se ven atraídas.
+Busca qué significa nada más terminar la ronda.
 
-Compara eso con, digamos, un juego simple de tiempo de reacción. Esos principalmente prueban un camino: reconocimiento de estímulo a respuesta motora. Útil, pero estrecho.
+Di una frase con ella, mejor si es absurda. Las frases absurdas son más divertidas de recordar.
 
-Los juegos de palabras son como ejercicios compuestos en el gimnasio. Un curl de bíceps aísla un músculo. Un peso muerto trabaja toda tu cadena posterior. Los juegos de palabras son el peso muerto de las actividades cognitivas. (Moriré en esta colina.)
+Al día siguiente, intenta sacarla de la memoria antes de mirar tus notas.
 
-También está el ángulo de la construcción de vocabulario. Cada vez que encuentras una palabra que no conocías — o redescubres una que habías olvidado — estás fortaleciendo una vía neural. Y a diferencia de la mayoría de las tareas de entrenamiento cerebral, esto tiene utilidad directa en el mundo real. Un vocabulario más grande realmente te ayuda a comunicarte mejor, leer más rápido y entender información más matizada.
+Quédate con dos palabras por ronda como mucho. Dos se aprenden. Veinte se convierten en unos deberes que nadie hace.
 
-Aprendí la palabra DITIRAMBO de un juego de palabras hace tres años. La he usado en conversación al menos seis veces desde entonces. ¿Valió las tres horas? Discutible. Pero ahora es mía, y nadie me la puede quitar.`,
+Por ejemplo, DITIRAMBO, que es un elogio exagerado. Di en voz alta "el discurso fue un ditirambo al jefe" y comprueba el viernes si todavía te acuerdas. Si no, la buscas otra vez y listo.
+
+Hay otra diferencia: las palabras se comparten con facilidad. Cuesta contar en la mesa lo bien que te quedó una casilla del sudoku. Una palabra rara, en cambio, puede sostener una conversación un buen rato, sobre todo si alguien se niega a creer que existe.
+
+También se prestan a jugar en grupo. Con una cuadrícula en medio de la mesa, cada persona ve cosas distintas: quien cocina encuentra CAZO, quien lee poesía encuentra OCASO, y siempre hay alguien que insiste en un nombre propio que no vale. Comparar las listas al final es, para mí, la mejor parte.`,
       },
       {
         title: 'La dimensión multilingüe',
-        content: `Aquí hay algo a lo que los investigadores de juegos de palabras están empezando a prestar más atención: ¿qué pasa cuando juegas en un idioma que no es tu lengua materna?
+        content: `¿Qué pasa cuando juegas en un idioma que no es tu lengua materna?
 
-Para jugadores bilingües o multilingües, los juegos de palabras se vuelven aún más interesantes neurológicamente. Tu cerebro tiene que gestionar no solo la tarea de encontrar palabras, sino también la selección de idioma — asegurarse de que está buscando en el léxico correcto. Esta demanda adicional de control activa aún más la corteza prefrontal y la corteza cingulada anterior, que gestiona conflictos entre opciones competidoras.
+En las personas bilingües, [los dos idiomas están activos a la vez](https://doi.org/10.1080/14790718.2017.1423073), y mantener a raya el que no toca es uno de sus grandes retos diarios. Si has jugado en inglés, lo conoces. Encuentras una palabra preciosa de seis letras y resulta que es española.
 
-Si juegas juegos de palabras en múltiples idiomas (lo cual, si estás leyendo esto en LexiClash, probablemente haces), esencialmente estás añadiendo peso a la barra cognitiva. El ejercicio base es el mismo, pero la carga es mayor.
+¿Hace eso que los bilingües tengan mejor atención o más autocontrol en general? Durante años se dijo con mucha seguridad. Después llegó [un metaanálisis de 2018 con 152 estudios](https://doi.org/10.1037/bul0000142), que no encontró pruebas de esa ventaja una vez corregidos los sesgos de lo que se publica.
 
-Algunas investigaciones sugieren que los jugadores bilingües de juegos de palabras muestran funciones ejecutivas mejoradas en comparación con los jugadores monolingües — pero de nuevo, correlación versus causalidad aplica. Podría ser que las personas con funciones ejecutivas más fuertes son simplemente mejores aprendiendo múltiples idiomas en primer lugar.
+Así que tampoco aquí prometo nada sobre el cerebro. Pero jugar en tu segundo o tercer idioma es una manera agradable de mantenerlo vivo, y no se siente como tarea.
 
-Aun así, jugar juegos de palabras en tu segundo o tercer idioma es una de las formas más agradables de mantener y mejorar esas habilidades lingüísticas. Y a diferencia de las apps de tarjetas de memoria, no se siente como tarea.`,
+Empieza con palabras cortas, de tres o cuatro letras. Cuenta con puntuar menos de lo normal. Busca un par de las palabras que se te escaparon. Y si puedes, juega con alguien que tenga ese idioma como lengua materna y te explique por qué tu palabra tan bonita no existe.
+
+LexiClash está en español, inglés, hebreo, sueco, japonés y ruso, así que puedes elegir.`,
       },
       {
         title: 'Entonces... ¿deberías jugar más juegos de palabras?',
-        content: `Mira, claramente estoy sesgado. Soy la persona que pasó tres horas encontrando una palabra y lo consideró tiempo bien empleado.
+        content: `No soy imparcial, claro. Hago un juego de palabras, así que me gustaría contestar que sí.
 
-Te doy mi evaluación honesta, despojada del bombo:
+Aun así, esta es mi valoración honesta:
 
-La neurociencia es real. Los juegos de palabras activan redes cerebrales complejas y distribuidas. Involucran recuperación de memoria, procesamiento fonológico, control ejecutivo e incluso sistemas motores. Esto no está en disputa.
+Hay mucha investigación sobre el lenguaje y la memoria en el cerebro. Manejar palabras implica muchas partes del cerebro, y las tareas verbales más difíciles implican más. Sobre los juegos de palabras en concreto encontré muy poco.
 
-Los beneficios cognitivos son sugestivos pero no probados. Grandes estudios muestran correlaciones entre la participación en puzzles de palabras y mejores resultados cognitivos, pero no podemos decir definitivamente que uno causa lo otro. Los hallazgos de acetilcolina del ensayo INHANCE son prometedores pero preliminares.
+Los beneficios no están demostrados. Las personas mayores que hacen muchos pasatiempos de palabras suelen sacar mejores resultados en las pruebas cognitivas, pero no sabemos si los pasatiempos son la causa.
 
-La industria del entrenamiento cerebral se ha ganado su escepticismo. Después de la lección de 50 millones de dólares de Lumosity, todos deberíamos ser cautelosos con las afirmaciones excesivas. "Entrenamiento cerebral" es un término de marketing, no científico.
+La industria del entrenamiento cerebral se ha ganado el escepticismo. Después de la lección de 50 millones de dólares de Lumosity, conviene desconfiar de las grandes promesas. "Entrenamiento cerebral" es, ante todo, una expresión publicitaria.
 
-Pero a lo que sigo volviendo es esto: los juegos de palabras son una de las pocas actividades que son simultáneamente cognitivamente exigentes, lingüísticamente enriquecedoras, genuinamente divertidas y sociales (si juegas con otros). Esa combinación es rara.
+Lo que siempre me hace volver es todo lo que se junta en un juego de palabras. Es difícil, de vez en cuando te enseña una palabra, es divertido y, si juegas con alguien, también es un rato en compañía.
 
-No necesitas justificar los juegos de palabras con neurociencia. Son divertidos. Eso es suficiente. Pero si quieres saber que algo genuinamente interesante está pasando en tu cráneo mientras cazas esa palabra de siete letras — bueno, ahora lo sabes.
+No necesitas justificar los juegos de palabras con neurociencia. Que te diviertan es suficiente. Pero si alguna vez te has preguntado por qué murmuras letras mientras persigues esa palabra de siete, ahora tienes una idea bastante buena.
 
-Tu cerebro está dirigiendo una sinfonía cada vez que juegas. Si esa sinfonía te hace "más inteligente" es casi irrelevante. Es una actuación cognitiva notable, y deberías disfrutarla.
-
-En fin, tengo una cuadrícula esperándome y ya pasé demasiado tiempo escribiendo sobre juegos de palabras en vez de jugarlos.`,
+Y ya está bien de leer sobre juegos de palabras. Es más divertido jugarlos.`,
       },
       {
         content: `Fuentes:
 - [Revisión sistemática de estudios fMRI sobre lenguaje y memoria de trabajo (Deldar y otros): AIMS Neuroscience (2021)](https://doi.org/10.3934/Neuroscience.2021001)
 - [Metaanálisis de 42 estudios fMRI sobre memoria de trabajo verbal (Emch y otros): Frontiers in Human Neuroscience (2019)](https://doi.org/10.3389/fnhum.2019.00180)
+- [Expertos en Scrabble en un escáner de fMRI: Cortex (2015)](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Sonido de fondo y memoria a corto plazo para secuencias verbales: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
 - [Hagoort, P. — Modelo MUC (Memoria, Unificación, Control): Frontiers in Psychology (2013)](https://doi.org/10.3389/fpsyg.2013.00416)
-- [Universidad de Exeter y King's College London — Estudio PROTECT sobre puzzles de palabras (19,078 participantes): International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [Universidad de Exeter y King's College London — Estudio PROTECT sobre pasatiempos de palabras (19.078 participantes): International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [Universidad de Exeter: nota de prensa sobre el estudio (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
 - [Ensayo INHANCE, Universidad McGill — Entrenamiento de velocidad y acetilcolina: JMIR Serious Games (2025)](https://doi.org/10.2196/75161)
+- [Bartolotti y Marian: los dos idiomas de los bilingües están activos en paralelo (2017)](https://doi.org/10.1080/14790718.2017.1423073)
+- [Lehtonen y otros: bilingüismo y funciones ejecutivas, 152 estudios: Psychological Bulletin (2018)](https://doi.org/10.1037/bul0000142)
 - [FTC v. Lumos Labs (Lumosity) — Sentencia de 50 millones de dólares, de los que se pagaron 2, por publicidad engañosa (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],

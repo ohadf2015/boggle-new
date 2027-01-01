@@ -4,6 +4,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -21,112 +22,115 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   es: {
     title: 'Juegos de Palabras Gratis 2026: Cómo Detectar las Trampas en 30 Segundos',
-    subtitle: 'No todos los "gratis" son gratis. Esta es la guía honesta para identificar trampas de pago y encontrar juegos de palabras que respetan tu tiempo y tu billetera.',
+    heading: 'Juegos de palabras gratis: cómo detectar las trampas',
+    subtitle: 'No todos los "gratis" son gratis. Una guía para reconocer las trampas de pago y encontrar juegos de palabras que respeten tu tiempo y tu billetera.',
     category: 'Guía',
     readTime: '10 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Ha instalado y desinstalado más aplicaciones "gratuitas" de palabras de las que le gustaría admitir. Ahora escribe sobre cuáles realmente merecen tus toques.',
+    authorBio: 'Desarrollo LexiClash, un juego de palabras gratuito, así que tengo una opinión interesada. Por eso aquí doy criterios y no una lista de ganadores.',
     sections: [
       {
-        content: `Empecemos con una verdad incómoda: la mayoría de los juegos de palabras "gratis" en las tiendas de aplicaciones no son gratis. Son demos.
+        content: `Muchos juegos de palabras "gratis" se descargan gratis y se juegan a medias.
 
-Juegas tres partidas. La aplicación amablemente te informa que necesitas esperar seis horas para que tu "energía" se recargue. Un anuncio te ofrece comprar una recarga por 4.99 euros. Eso no es un juego. Eso es una máquina tragamonedas disfrazada de diccionario.
+La escena típica es esta. Juegas unas cuantas partidas y la aplicación te avisa de que se acabó tu "energía" y toca esperar unas horas. O pagar. En ese momento dejas de tener un juego y pasas a tener una sala de espera con caja registradora.
 
-He probado más de cuarenta aplicaciones de palabras en español durante los últimos cinco años. La mayoría me hicieron arrepentirme. Algunas eran genuinamente gratuitas. Este artículo es para que tú no pierdas el tiempo que yo perdí. Sin enlaces de afiliados. Sin "top 10" de relleno.`,
+No todos funcionan así. Hay juegos que se pueden disfrutar completos sin sacar la tarjeta, y suelen dar pistas bastante claras de que son de los buenos. Este artículo reúne esas pistas. No hay enlaces de afiliados ni un "top 10". Sí hay algo que debes saber: yo desarrollo LexiClash, uno de los juegos que menciono, así que aplícale las mismas preguntas que a los demás.`,
       },
       {
         title: 'Las cinco señales de alerta',
-        content: `Antes de instalar cualquier aplicación de palabras, hazle estas cinco preguntas. Dos minutos por aplicación. Vas a filtrar el 80% de la basura.
+        content: `Antes de instalar una aplicación de palabras, hazle estas cinco preguntas. Con la ficha de la tienda y un par de reseñas suele bastar para contestar casi todas.
 
-Primero: ¿tiene sistema de energía? Busca palabras como "vidas," "estrellas," "corazones," "espera para jugar más." Si las encuentras, sal y no vuelvas. Los sistemas de energía no existen porque mejoran los juegos. Existen porque hacen que la gente pague. Un juego con energía es un juego que no confía en sí mismo para mantenerte interesado.
+Primero: ¿tiene sistema de energía? Busca palabras como "vidas", "corazones" o "espera para jugar más". Un sistema así limita cuánto puedes jugar y luego te vende la salida. Si quieres jugar a tu ritmo, es motivo suficiente para buscar otro.
 
-Segundo: ¿se venden "ayudas" que te dan ventaja? Pistas que te muestran la mejor jugada, intercambios de fichas, tiempo extra en el cronómetro. Si puedes pagar dinero para jugar mejor, el juego se está vendiendo a sí mismo en pedazos. El diseño original no era lo suficientemente bueno, así que te venden atajos para evitarlo.
+Segundo: ¿se venden ventajas contra otros jugadores? Una pista en solitario no le hace daño a nadie. Otra cosa es pagar para ver la mejor jugada o ganar tiempo extra en una partida contra alguien que no pagó.
 
-Tercero: ¿con qué frecuencia interrumpe con anuncios? Un anuncio al abrir la aplicación y una pancarta durante el juego es razonable. Anuncios de video obligatorios entre cada partida significa que el modelo de negocio es tu atención, no tu diversión.
+Tercero: ¿con qué frecuencia interrumpe con anuncios? Un banner o un anuncio de vez en cuando es el precio normal de un juego gratuito. Un video obligatorio después de cada partida corta ya es demasiado.
 
-Cuarto: ¿tiene un modo diario? Una partida nueva cada día, la misma para todos, terminada en cinco minutos. Esta es la señal más fuerte de que el equipo de desarrollo confía en su juego. Las aplicaciones sin modo diario suelen depender de trucos psicológicos como la energía o las rachas falsas para que vuelvas.
+Cuarto: ¿tiene un modo diario? Una partida nueva cada día, la misma para todos y terminada en pocos minutos. Es un formato que no necesita retenerte, y por eso suele ser buena señal.
 
-Quinto: ¿respeta los acentos? Si escribes "AVION" sin tilde y el juego lo acepta como si fuera "AVIÓN," el equipo de desarrollo no pensó en el español. Eso suele indicar un equipo que tampoco pensó en otras cosas importantes.`,
+Quinto: ¿entiende el español? Mira si la Ñ existe como letra propia y si el juego explica qué hace con las tildes. Más abajo hay un apartado sobre esto.`,
       },
       {
         title: 'El modelo del juego diario: cinco minutos honestos',
-        content: `El formato de juego que más respeta a sus jugadores es también el más simple: una partida al día.
+        content: `Uno de los formatos más respetuosos con el jugador es también de los más simples: una partida al día.
 
-Wordle popularizó este formato en 2021. Una página web, una palabra de cinco letras, seis intentos, listo. No había aplicación. No había cuenta. No había anuncios. Lo único que tenías que hacer era visitar el sitio web una vez al día y jugar. Si querías compartir tu resultado con amigos, copiabas los cuadrados de colores en WhatsApp.
+Wordle lo hizo famoso a finales de 2021. Una página web, una palabra de cinco letras, seis intentos. Sin aplicación y sin cuenta. Según [los datos que recoge Wikipedia](https://en.wikipedia.org/wiki/Wordle), pasó de 90 jugadores el 1 de noviembre de 2021 a más de 300.000 el 2 de enero de 2022, y a más de dos millones una semana después.
 
-¿Por qué funcionaba? Porque la limitación era la característica. No podías abusar del juego. No podías comprar tu camino al éxito. Jugabas la misma partida que tu hermana en Buenos Aires y tu jefe en Madrid, y esa experiencia compartida fue lo que hizo que el formato se volviera viral.
+¿Por qué funcionó? En parte, creo, por el límite. No podías jugar más ni pagar para avanzar. Resolvías la misma palabra que tu hermana en Buenos Aires y tu jefe en Madrid, y los cuadrados de colores permitían comparar sin arruinarle la sorpresa a nadie.
 
-Hoy, las mejores aplicaciones de palabras gratis copian este formato. LexiClash tiene un modo "Palabra del Día" en seis idiomas, incluyendo español con acentos correctos y vocabulario regional. Otras aplicaciones tienen formatos similares. Todas comparten una característica: terminan rápido y te dejan en paz hasta mañana.
+Hoy muchos juegos usan ese formato. LexiClash tiene retos diarios en seis idiomas, entre ellos el español, y hay otras opciones parecidas. Lo que comparten es que terminan pronto y te dejan en paz hasta mañana.
 
-Si el formato te enganchó después de una semana, encontraste un hábito gratis. Si no, perdiste cinco minutos al día por siete días. Es una apuesta de bajo riesgo.`,
+Si quieres probar, dale una semana. Si al séptimo día lo sigues abriendo con ganas, ya tienes un pequeño hábito gratis. Si no, perdiste unos minutos al día.`,
       },
       {
-        title: 'Multijugador real vs. multijugador falso',
-        content: `Esta es una trampa específica que merece su propia sección. Muchas aplicaciones marcan "multijugador" pero el oponente es un bot.
+        title: 'Multijugador: ¿contra quién juegas?',
+        content: `"Multijugador" puede significar varias cosas. A veces juegas contra una persona conectada en ese momento. A veces contra alguien que responderá mañana. Y a veces contra un bot.
 
-Cómo detectar bots: los nombres son convincentes pero genéricos ("Marta_92," "JorgeM"). Las partidas siempre se ganan o pierden por márgenes similares. El oponente "casualmente" siempre está disponible cuando tú lo estás. Nunca duda. Nunca tarda. Sus palabras son consistentemente buenas pero nunca espectaculares.
+Un bot no es malo por sí mismo. Sirve para practicar y para llenar una sala cuando no hay nadie más. El problema aparece cuando el juego lo presenta como una persona y no te lo dice.
 
-Cómo detectar humanos: hay pausas inconsistentes — a veces el oponente piensa cinco segundos, a veces treinta. Algunas partidas se ganan por una diferencia enorme, otras son apretadísimas. El oponente a veces escribe mal y corrige (los bots no cometen errores). El emparejamiento puede tardar un minuto en encontrar a alguien — los bots están siempre listos al instante.
+Desde fuera es difícil estar seguro, pero hay indicios. El rival aparece al instante a cualquier hora. Responde siempre con el mismo ritmo. Las partidas terminan casi siempre con diferencias parecidas. Una persona, en cambio, duda, se equivoca y tiene días malos. Ninguna de estas señales prueba nada por separado.
 
-Por qué importa: jugar contra un bot durante semanas y pensar que es un humano es deprimente cuando descubres la verdad. Y hay aplicaciones que cobran por funciones "premium" del multijugador donde el oponente es un algoritmo. Eso es fraude, aunque legal.
+Lo más práctico es buscar la información. Mira si la ayuda del juego habla de bots, si los marca con una etiqueta y si puedes crear una sala privada con un código. Esa última es la mejor garantía: si invitas a tu prima, sabes contra quién juegas.
 
-Los juegos con multijugador real son más difíciles de hacer y más difíciles de monetizar. Por eso son raros. Pero existen, y la experiencia de competir contra una persona real — incluso una completamente desconocida — es cualitativamente diferente.`,
+Y si la aplicación cobra por funciones de multijugador, pregunta antes de pagar quién está al otro lado. Jugar contra una persona, aunque sea una desconocida, tiene otra gracia.`,
       },
       {
         title: 'Sin descargar: el navegador es tu amigo',
-        content: `Aquí hay algo que las tiendas de aplicaciones no quieren que sepas: no necesitas instalar nada para jugar juegos de palabras en tu celular.
+        content: `Para jugar a las palabras en el celular muchas veces no hace falta instalar nada.
 
-Los juegos web modernos funcionan en el navegador. Cargan rápido. No piden permisos. No ocupan espacio. Si te gustan, puedes "agregarlos a la pantalla de inicio" desde tu navegador y actúan como aplicaciones normales. Si no te gustan, cierras la pestaña y desaparecen sin dejar rastro. Esto se llama Progressive Web App (PWA) y es una de las pocas cosas verdaderamente buenas del internet moderno.
+Los juegos web funcionan en el navegador. Abres la página y juegas. Si te gusta, puedes agregarla a la pantalla de inicio y abrirla desde un icono, como cualquier aplicación. Si el sitio está preparado para eso, se le llama Progressive Web App, o PWA. Si no te gusta, cierras la pestaña.
 
-La trampa de las aplicaciones nativas: una vez instaladas, son mucho más difíciles de quitar emocionalmente. Te pidieron permisos. Tienen tu cuenta. Te recuerdan con notificaciones. La fricción para deshacerse de ellas está diseñada a propósito. Una pestaña del navegador no tiene esa fricción. Si el juego es malo, la cierras y listo.
+Con una aplicación instalada hay algo más de roce. Puede pedirte permiso para mandarte notificaciones, ocupa espacio y se queda ahí hasta que te acuerdas de borrarla. Nada de eso es grave, pero para probar un juego que quizá no te convenza, la web es más cómoda.
 
-LexiClash funciona como PWA. La mayoría de los juegos web buenos también. Si encuentras una reseña de un juego de palabras y sientes el peso de "tengo que instalar otra aplicación," busca primero si hay versión web. Casi siempre la hay.
+LexiClash se juega en el navegador y se puede agregar a la pantalla de inicio. Otros juegos de palabras también tienen versión web, así que vale la pena buscarla antes de ir a la tienda.
 
-Una nota técnica relevante: las PWA también suelen tener modelos de negocio más limpios porque no pueden esconder suscripciones en menús ocultos como hacen muchas aplicaciones nativas. La transparencia tiene una causa estructural.`,
+Eso sí: que algo esté en la web no lo hace honesto. Una página también puede estar llena de anuncios o esconder una suscripción. Las cinco preguntas de antes valen igual.`,
       },
       {
         title: 'La diferencia entre "con publicidad" y "pago para ganar"',
-        content: `No todos los modelos de monetización son iguales. Hay una diferencia crucial entre "este juego se sostiene con publicidad" y "este juego me obliga a pagar para ser bueno."
+        content: `Los juegos gratuitos tienen que pagar sus servidores de alguna manera. Lo que cambia es cómo lo hacen.
 
-Un juego honesto con publicidad muestra anuncios. Eso es todo. Tal vez uno al abrir la aplicación. Una pancarta durante el juego. Ocasionalmente un video corto entre partidas. Si esto te molesta mucho, puedes pagar una vez (5-10 euros) y se quita la publicidad para siempre. Eso es un trato justo: tu atención o tu dinero, tú eliges.
+Un juego con publicidad muestra anuncios. Puede ser un banner, o un video corto de vez en cuando entre partidas. Algunos ofrecen quitarlos pagando. Es un trato fácil de entender: pones tu atención o pones dinero, y el juego es el mismo.
 
-Un juego de pago-para-ganar usa la publicidad para presionarte. Si quieres una pista, mira un anuncio. Si quieres más tiempo, mira un anuncio. Si quieres saltarte un obstáculo difícil, mira un anuncio o paga directamente. La publicidad y las compras integradas se mezclan hasta que no puedes distinguirlas. Cada decisión en el juego implica una micro-transacción potencial.
+Un juego de pago para ganar funciona de otra forma. Lo que compras cambia el resultado: más tiempo, mejores letras, la jugada ya resuelta. Si el rival no compró lo mismo, la partida dejó de ser pareja.
 
-La prueba simple: en un juego honesto, los anuncios son un costo de hacer negocio. En un juego depredador, los anuncios son la mecánica de juego. Si te encuentras viendo más anuncios de los que juegas, estás en un juego depredador, no en un juego.
+Entre los dos extremos hay una zona gris. Ver un anuncio, si quieres, para recibir una pista en un modo en solitario es una opción que puedes ignorar. Si la dificultad está calculada para que no puedas avanzar sin verlo, ya es presión.
 
-Conclusión práctica: prefiere los juegos donde puedes pagar una vez para quitar toda la publicidad. Ese modelo está alineado con tu interés. Los modelos donde puedes pagar para "saltarte" partes del juego están alineados en contra de ti.`,
+Una prueba sencilla: juega unos días sin gastar y sin aceptar ningún anuncio opcional. Si el juego sigue siendo divertido, está bien hecho. Si se vuelve una lista de obstáculos con precio, ya sabes qué te están vendiendo.
+
+Y antes de pagar por quitar la publicidad, mira si es un pago único o una suscripción. Las dos cosas pueden ser razonables, pero conviene saber cuál estás aceptando.`,
       },
       {
         title: 'Recomendaciones específicas para hispanohablantes',
-        content: `El español tiene desafíos únicos que las aplicaciones honestas respetan y las aplicaciones perezosas ignoran.
+        content: `El español plantea algunas preguntas que el inglés no tiene. Conviene saber cómo las resuelve cada juego.
 
-Acentos: una aplicación que trata "ÁNGEL" y "ANGEL" como la misma palabra es una aplicación que no se molestó en pensar en español. Esto es señal de pereza, no de simplicidad amigable. Los acentos cambian el significado en muchas palabras y tu juego debería distinguirlas.
+Tildes: muchos juegos las ignoran y usan la misma ficha para A y Á. Es práctico y no es un error, porque en los juegos de letras es la costumbre. Lo importante es que la regla sea clara y que se aplique siempre igual.
 
-Eñe: si la "Ñ" no aparece como una letra disponible, o si el juego trata "MAÑANA" y "MANANA" como equivalentes, ese juego no es realmente en español. Es inglés con tilde añadida.
+Eñe: aquí no hay discusión. La Ñ es una letra del alfabeto español, y "año" y "ano" son palabras distintas. Un juego que no la tenga como letra propia no está pensado para el español.
 
-Variantes regionales: el español de España y el de Latinoamérica tienen diferencias léxicas reales. "Computadora" vs. "ordenador." "Carro" vs. "coche." "Plátano" vs. "banana." Una aplicación bien hecha acepta ambas o te permite elegir tu variante. Una aplicación perezosa usa solo el vocabulario peninsular y te penaliza por usar el tuyo.
+Variantes regionales: "computadora" y "ordenador", "carro" y "coche", "papa" y "patata". Un buen diccionario acepta todas. Haz la prueba con dos o tres palabras de tu país que no se usen en otros.
 
-Diccionarios: la Real Academia Española (RAE) publica el diccionario oficial. Las aplicaciones que se basan en él son más estrictas pero más respetadas. Las aplicaciones que tienen su propio diccionario "casero" suelen aceptar palabras dudosas o rechazar palabras válidas. Pregunta en su FAQ qué diccionario usan. Si no contestan, sospecha.
+Diccionario: la Real Academia Española publica, junto con las demás academias, el Diccionario de la lengua española, que muchos usan como referencia. Otros juegos tienen listas propias. Ninguna es perfecta. Busca en la ayuda de dónde salen las palabras y si hay una forma de avisar cuando falta una.
 
-Estas tres preguntas — acentos, eñe, regional — son lo que separan a las aplicaciones que respetan el español de las que lo tratan como una versión "exótica" del inglés.`,
+Conjugaciones y plurales: pregunta también por esto. Que valgan "cantábamos" o "relojes" cambia mucho la partida, y cada juego decide por su cuenta.`,
       },
       {
         title: 'Por dónde empezar (hoy)',
-        content: `Si estás empezando desde cero y quieres encontrar juegos de palabras gratis que realmente valgan la pena, aquí está el orden que recomiendo.
+        content: `Si empiezas desde cero, este orden es cómodo.
 
-Empieza con un juego diario. Cinco minutos al día. Si después de una semana sigues abriéndolo, encontraste algo bueno. Si no, intenta otro. El compromiso semanal es bajo.
+Empieza con un juego diario. Son unos minutos al día y no hay que aprender casi nada. Después de una semana sabrás si te apetece seguir.
 
-Después del juego diario, prueba multijugador en tiempo real. Esto es donde sentirás la diferencia entre un juego de relleno y un juego real. Las partidas contra humanos reales son emocionalmente distintas a cualquier modo solitario.
+Luego prueba una partida en tiempo real, mejor con alguien que conozcas. Crear una sala e invitar a un amigo te enseña más sobre un juego que cualquier reseña.
 
-Si tienes familia o amigos que también quieren jugar, busca juegos con modo "fiesta" o pantalla compartida. Estos son los menos comunes pero también los más memorables. Una noche jugando un juego de palabras con la familia ronda los recuerdos durante años.
+Si en casa hay más gente con ganas, busca un juego con salas para grupos o que se pueda ver en la televisión. Una partida corta después de cenar es una buena manera de saber si funciona para todas las edades.
 
-Si después de un mes te encanta un juego, considera pagar la versión sin anuncios. Suele costar lo mismo que un café y elimina la fricción para siempre. Esto es lo único que vale la pena pagar — la versión sin publicidad de un juego que ya sabes que disfrutas, no funciones "premium" en un juego que apenas conoces.
+Y si después de un mes hay un juego que te encanta, piensa si quieres pagar por quitar los anuncios. Es un gasto más sensato que comprar ventajas en un juego que apenas conoces, y además ayuda a que siga existiendo.
 
-Cinco preguntas, dos minutos por aplicación, y un mes de prueba con el modo diario. Eso es todo lo que necesitas para encontrar los juegos de palabras gratis que valen la pena en 2026.`,
+Así que: cinco preguntas antes de instalar, una semana de prueba y nada de pagar el primer día. Con eso evitas la mayoría de los disgustos.`,
       },
     ],
-    backToBlog: 'Volver al Blog',
-    playDaily: 'Prueba la Palabra del Día',
-    startPracticing: 'Jugar Ahora',
+    backToBlog: 'Volver al blog',
+    playDaily: 'Prueba la palabra del día',
+    startPracticing: 'Jugar ahora',
   },
 };

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { EducationKitLanding } from '@/components/landing/education/EducationKitLanding';
+import { BrandIndependenceNote } from '@/components/seo/BrandIndependenceNote';
 import { buildEducationLandingMetadata } from '@/lib/seo/educationLanding';
 import { getBoggleForKidsContent } from './content';
 
@@ -19,5 +20,5 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function Page({ params }: PageProps) {
   const { locale } = await params;
-  return <EducationKitLanding locale={locale} path={PATH} content={getBoggleForKidsContent(locale)} />;
+  return <EducationKitLanding locale={locale} path={PATH} content={getBoggleForKidsContent(locale)} heroNote={<BrandIndependenceNote locale={locale} />} />;
 }

@@ -40,6 +40,7 @@ export function buildTeacherProProductJsonLd(locale: string, input: ProductInput
     name: input.name,
     description: input.description,
     url,
+    image: `${BASE_URL}/og-image-${lang}.webp`,
     brand: {
       '@type': 'Brand' as const,
       name: 'LexiClash',

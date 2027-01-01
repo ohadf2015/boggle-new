@@ -124,7 +124,7 @@
     },
     {
       "@type": "Question",
-      "name": "Kommer detta att distraera eleverna från lektionen?",
+      "name": "Kommer detta att distrahera eleverna från lektionen?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Bara om du inte sätter en tydlig gräns. Säg från början: \"Vi spelar i 3 minuter, sedan telefoner in.\" När eleverna vet gränsen, fokuserar de om mer lätt."

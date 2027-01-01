@@ -21,7 +21,7 @@ export default function ClassicStrategyPageClient(): React.ReactElement {
       backLabel={content.backToGuides}
       category={content.category}
       categoryTone="lime"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       byline="Ohad Fisher"
       readTime={content.readTime}

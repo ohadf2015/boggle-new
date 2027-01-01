@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,120 +21,101 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'I Learned 500 New Words in 30 Days. The Method Is Embarrassingly Simple.',
+    heading: 'A 30-Day Plan for Learning New Words',
     subtitle: 'Spaced repetition, active recall, morphology hacks, and the daily routines that actually stick. No flashcard apps required.',
     category: 'Learning',
     readTime: '7 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Self-taught vocabulary obsessive who keeps a word journal, plays word games competitively, and once cried tears of joy over the word "defenestration."',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `Thirty days ago, I started an experiment. Learn as many new words as possible using only word games and cognitive science. No flashcard apps. No tutors. No language courses. Just me, a notebook, a timer, and an embarrassing amount of Boggle.
+        content: `Picture a month with one goal: learn as many new words as you can, using word games, a notebook and a timer. No tutor, no language course, no flashcard app. Five hundred words in 30 days works out at about 17 a day. That is a stretch, and the same method works with a smaller number.
 
-Result: 523 words. Not "I vaguely recognize this." Words I can spell, define, use in a sentence, and deploy to make my friends regret challenging me in word games.
+Be strict about what "learned" means. Looking at a word and thinking "that seems familiar" doesn't count. You should be able to spell it, define it, use it in a sentence and play it against a friend who is likely to challenge it.
 
-What made this different: I didn't brute force it with hours of flashcards. Instead, I combined research-backed techniques that psychologists have been refining for over a century. Most people have never heard of them, even though the evidence is overwhelming.
+The method is simple because it leans on ideas psychologists have studied for over a century. Spread your reviews out. Pull words out of memory instead of rereading them. Learn words in families, so each new one has something to hold on to.
 
-Why this matters: Most vocabulary-building advice is useless. Spend 30 minutes reading and you'll encounter maybe 5-10 new words. Spend 30 minutes with spaced repetition and active recall, and you'll retain 4x as many. The gap between common wisdom and actual science is absurd.
-
-I'll walk you through what worked, why it works, and how to replicate it. Full citations so you can fact-check. I'm a word nerd, not a neuroscientist—but I can tell you exactly what the research shows.`,
+What follows is a plan you can try, with links to the research so you can check it. Your own number will depend on how many of the words are really new to you, how often you review and how honest you are when you test yourself. I build a word game, so discount my enthusiasm for that part accordingly.`,
       },
       {
         title: 'The forgetting curve (and why it matters)',
-        content: `In 1885, a German psychologist named Hermann Ebbinghaus did something radical: he systematically measured how fast humans forget. His method was brutal—memorizing nonsense syllables (DAX, BUP, ZOL) and testing himself at increasing intervals.
+        content: `In 1885, a German psychologist named Hermann Ebbinghaus published something unusual: systematic measurements of how fast he forgot. He memorized lists of nonsense syllables (think DAX, BUP, ZOL) and tested himself after longer and longer gaps.
 
-What he found: without review, you lose 70% of new information in 24 hours. Within a week, 90%.
+In 2015, [researchers repeated his experiment](https://doi.org/10.1371/journal.pone.0120644) with one person and got a similar curve. Forgetting is fast at first and then slows down. Both experiments used nonsense syllables, so don't expect the same percentages for real words, which are easier to hang on to.
 
-But here's the magic part. Each time you review the information at the right moment, the curve flattens. The memory gets stronger. The intervals get longer.
+The practical answer is to review before the word is gone, and to let the gaps grow. [A review of 317 experiments](https://doi.org/10.1037/0033-2909.132.3.354) on spaced practice found that the best gap between reviews gets longer the longer you want to remember something.
 
-Cepeda et al.'s 2006 meta-analysis (254 studies, 14,000+ participants) proved it: spaced practice beats cramming across every age group and material type.
+For a 30-day plan, a reasonable schedule is to look at each new word again after 1, 3, 7, 14 and 28 days. Those exact numbers are a convenient rule of thumb, and you can shift them to fit your week. You don't need an app for this. A notebook and a calendar will do.
 
-For my experiment, I reviewed every new word at 1, 3, 7, 14, and 28 days. No app—just a notebook and a calendar. Result: 85.5% retention at day 30. In previous attempts without spacing, I'd forget 15 of 20 words by the next week.
-
-This single principle accounts for most of the gain.`,
+If you take one thing from this article, take this one.`,
       },
       {
-        title: 'Active recall: why struggle makes memory',
-        content: `For years I thought reading was the best vocabulary builder. Encounter a word in context, look it up, move on. Natural, organic growth.
+        title: 'Active recall: pull the word out yourself',
+        content: `Reading feels like the natural way to build vocabulary. You meet a word in context, look it up and move on. It does work, but slowly, and a word you looked up once is easy to lose again.
 
-It doesn't work. Reading is passive. Your brain does the minimum work to extract meaning—not enough to create strong memories.
+Active recall adds the missing step. You cover the definition and try to say it, or you start from the meaning and try to produce the word. Word games ask for a version of this. You see the letters A, E, L, N, R in a jumble and have to come up with LEARN or RENAL yourself.
 
-Active recall is the opposite. Instead of recognizing a word's meaning, you produce it. You see AELNR scrambled and force your brain to spit out LEARN, RENAL, ALIEN. That's exactly what word games do.
+[Karpicke and Roediger (2008)](https://doi.org/10.1126/science.1152408) had students learn foreign vocabulary. Repeated testing greatly improved what they could recall later. Going on studying a word they had already learned did not.
 
-Karpicke and Roediger (2008, Science) showed that retrieval practice produced 80% better retention than repeated studying. Eighty percent. The act of struggling to pull a word from memory is what cements it.
+Wrong answers can help as well. [Kornell, Hays and Bjork (2009)](https://doi.org/10.1037/a0015729) found that trying to answer, failing and then seeing the correct answer led to better learning than reading the question and the answer together. The second half of that matters: you need to see the right answer.
 
-This is why word games are so effective. Every time you scan a letter grid and hunt down EPHEMERAL, you're doing active recall. The struggle is the point.
-
-The counterintuitive bit: failed retrieval attempts, followed by correct feedback, create stronger memories than easy retrieval. Kornell, Hays, and Bjork (2009) proved it. I confirmed it. QUAHOG (a type of clam) stuck instantly because I played it as a desperate guess. SANGUINE, which I casually looked up in a novel, took three separate sessions.
-
-The harder you fail, the stronger you remember.`,
+So if you take a desperate guess at QUAHOG and it turns out to be a real word, look it up at once. It's a type of clam, and you may well remember it better for having guessed. None of these studies tested word games, so this is an idea borrowed from them, and a cheap one to try.`,
       },
       {
         title: 'Word families: the cheat code',
-        content: `This technique made the biggest single difference.
+        content: `Morphology is the study of word parts: prefixes, suffixes and roots. English borrowed a lot of its longer words from Latin and Greek, and the borrowed parts keep turning up. Once you know that EPHEMERAL comes from a Greek word for "lasting a day," EPHEMERA and EPHEMERIS look less strange.
 
-Morphology is the study of word parts—prefixes, suffixes, roots. English is built from Latin, Greek, Germanic roots. Those roots follow patterns. Once you learn EPHEMER- (lasting briefly), you unlock EPHEMERA, EPHEMERIS, EPHEMERON. One root, three words.
+Grouping new words by root gives each one some company. MAGN- (great): MAGNIFICENT, MAGNITUDE, MAGNANIMOUS. CHRON- (time): CHRONOLOGICAL, CHRONIC, SYNCHRONIZE. When MAGNANIMOUS shows up in a crossword, you can work it out from MAGN- and the ANIM- you already know from ANIMATE. Great-spirited is close to the dictionary meaning.
 
-Nation (2001) estimated that knowledge of 20 word families per week builds vocabulary at 4x the rate of learning isolated words. Quadrupling your learning rate is not a marginal improvement—it's life-changing.
+There is classroom evidence for teaching words this way. [A review of 22 studies](https://doi.org/10.3102/0034654309359353), from preschool to grade 8, found that teaching prefixes, suffixes and roots helps literacy, more so when it is combined with other reading instruction. The studies were done with children, and I don't know of a reliable figure for how much faster it makes an adult learn.
 
-I started grouping words by roots. MAGN- (great): MAGNIFICENT, MAGNITUDE, MAGNANIMOUS. CHRON- (time): CHRONOLOGICAL, CHRONIC, SYNCHRONIZE. Each new word arrived pre-wired to words I already knew. The network was doing the cognitive work, not me.
-
-By week two, I was learning at double my initial rate. Not because I studied harder—because each new word was already connected to a network. MAGNANIMOUS in a crossword? I already knew MAGN- (great) from previous words, and ANIM- (spirit) from ANIMATE. So MAGNANIMOUS, great-spirited, practically defined itself.
-
-For word games, morphology is a superpower. If you know -TION, -SION, -MENT, -NESS, -LY are common suffixes, you can extend base words systematically. AGREE becomes AGREEMENT, AGREEABLE, AGREEABLY—three words from one root, and your opponents never see it coming.`,
+In word games the payoff is immediate. If you have found AGREE, check for AGREEMENT, AGREEABLE and AGREEABLY before you move on. Common endings such as -TION, -MENT, -NESS and -LY are worth looking for on any board.`,
       },
       {
         title: 'Bilingual leverage',
-        content: `Playing word games in multiple languages made my English vocabulary better. Sounds backwards.
+        content: `If you know some of a second language, use it. English shares a lot of vocabulary with its neighbors, and a word that resembles one you already know is easier to pick up.
 
-Kroll and Stewart (1994) proposed that words in different languages share conceptual connections. Learning a word in one language strengthens the underlying concept, which helps related words in other languages. It's not translation—it's interconnected depth.
+Swedish is a good example. HUND, HAND and VATTEN look a lot like HOUND, HAND and WATER, because both languages come from the same Germanic family. French LUMINEUX sits next to LUMINOUS. Spanish CORAZÓN and English CORDIAL both go back to the Latin word for heart. TSUNAMI came from Japanese and looks the same in English, Spanish and Swedish.
 
-I tested this in Swedish. HUND (dog), HAND (hand), VATTEN (water) were immediately recognizable Germanic cognates. Then I noticed deeper connections. Learning UNGEFAR (approximately) led me to UNFAIR, then INEQUITABLE, then INIQUITY—a chain unlocked by one Swedish word.
+[Kroll and Stewart (1994)](https://doi.org/10.1006/jmla.1994.1008) proposed a model of how this might work in memory: words in two languages are stored separately, but both link to shared concepts. On that view, a new word in another language attaches to a meaning you already have.
 
-Adesope et al.'s 2010 meta-analysis found bilingual individuals outperformed monolinguals on vocabulary tests, even in their native language. The theory: managing multiple linguistic systems creates a more flexible and interconnected mental lexicon.
+Watch out for false friends, though. Swedish GIFT means "poison" or "married," and Spanish EMBARAZADA means "pregnant."
 
-You don't need fluency. Basic exposure to cognates strengthens your vocabulary network. LUMINEUX (French bright) connects to LUMINOUS. CORAZON (Spanish heart) connects to CORONARY through Latin. Even TSUNAMI is TSUNAMI across languages.
-
-During weeks 3-4, I deliberately hunted for cross-linguistic hooks. Five minutes per review session. Retention improvement was noticeable. Words with multiple-language connections stuck better than monolingual words—more neural pathways, more retrieval routes.`,
+You don't need to be fluent for this. When you log a new word, spend a few seconds asking whether it has a relative in another language you know, and write it beside the definition. If nothing comes to mind, move on.`,
       },
       {
-        title: 'The actual daily routine (45 minutes total)',
-        content: `Science without implementation is trivia. Here's exactly what I did:
+        title: 'A daily routine (45 minutes total)',
+        content: `Here is how the plan fits into an ordinary day.
 
-Morning (15 min): Two rounds of Boggle. New words went straight into a physical notebook with definition and example sentence. I didn't overthink it—if I played a word I couldn't define, it got logged.
+Morning (15 min): Two or three rounds of a word game. Any word you can't define goes straight into a notebook, with its definition and an example sentence. That includes words you played by luck.
 
-Midday (15 min): Spaced repetition review. Cover the definition, try to recall it from memory. Words I couldn't recall got flagged for extra review the next day.
+Midday (15 min): Review. Cover the definitions and try to recall them. Mark the words you miss and look at them again the next day.
 
-Evening (15 min): Read longform journalism or nonfiction with notebook open. Any unfamiliar word got logged immediately. The physical presence of the notebook changed my reading behavior—instead of glossing over unknown words, I engaged with them.
+Evening (15 min): Read a long article or a nonfiction book with the notebook open. Log unfamiliar words as you meet them, a few at a time, so that reading stays enjoyable.
 
-The structure matters. Forty-five minutes split into three chunks beats 45 minutes at once because you get multiple retrieval opportunities per day, and spacing between sessions gives your brain time to consolidate.
+Three short sessions have a practical advantage over one long one. They give you more chances to recall each word, and they are easier to fit around the rest of your life.
 
-Key non-negotiable rules:
+A few house rules help:
 
-Write by hand. Handwriting engages motor areas that typing doesn't, creating additional memory traces (Mueller & Oppenheimer, 2014).
+Write the example sentence yourself. Making one up forces you to understand the word.
 
-Use the word within 24 hours. Forced production beats passive recognition. Text a friend, drop it in an email, say it out loud.
+Use the word within a day. Text it to a friend, put it in an email or say it out loud.
 
-Play with others 2+ times per week. Social game sessions provide competitive motivation and emotional amplification—memories stick better when emotions are involved.
+Play with other people now and then. An opponent who asks "what does that even mean?" is a good test.
 
-No cramming. When 15 minutes ended, I stopped. Even if I was on a roll.`,
+Stop when the 15 minutes are up. It's easier to come back tomorrow if today didn't drag on.`,
       },
       {
-        title: 'What the results meant',
-        content: `At day 30: 523 words logged. Cold recall test: 447/523 correct (85.5%). Boggle scores up 22%. Average word length increased from 4.2 to 5.1 letters. I wasn't just finding more words—I was finding harder words.
+        title: 'How to measure your progress',
+        content: `At the end of the month, do a cold test. Cover every definition in the notebook and go through the whole list. Count only the words you can define without help, and expect that number to be smaller than the number you wrote down. That gap is normal, and it tells you which words need another round.
 
-But the number 500 is misleading. Vocabulary isn't about accumulating discrete items like collecting stamps. It's not quantity for quantity's sake.
+You can track your game as well. Note your average score and the length of your longest words in the first week and the last. Boards differ a lot, so compare several rounds and not your single best one.
 
-It's about building a network.
+The total matters less than how the words connect. [Collins and Loftus (1975)](https://doi.org/10.1037/0033-295x.82.6.407) described memory for meaning as a network, where thinking of one concept makes related ones easier to reach. It's a theory, but a useful picture. DIURNAL is easier to keep if it sits next to NOCTURNAL than if it stands alone on a list.
 
-By day 30, words I already knew had new connections. EPHEMERAL linked to EPHEMERA, linked to DIURNAL, linked to NOCTURNAL, linked to EQUINOX. The morphological connections I'd deliberately built didn't just help me remember new words. They made my entire vocabulary more accessible—for reading, writing, thinking, communicating.
+Then pick a pace you can keep. Three new words a day is about 90 in a month and roughly 1,000 in a year, if you keep up the reviews. That sounds less exciting than 500 in 30 days, and it is much easier to live with.
 
-Collins and Loftus (1975) called this network theory: words are nodes in an interconnected system. Activate one node, related nodes partially activate through "spreading activation." More connections = easier and faster retrieval. That's not just neuroscience—it's how vocabulary actually lives in your brain.
-
-My 30 days didn't just add 500 nodes. It added thousands of new connections between existing nodes. Those connections are what make vocabulary useful beyond trivia.
-
-The good news: you don't need 30 days to start reaping rewards. Three new words per day, logged and reviewed with spacing, is 1,000 words per year. By month three, you'll be learning faster than month one because your morphological network is doing the heavy lifting.
-
-The techniques work. Word games make it fun. The only variable is whether you'll commit to the routine.`,
+Word games keep the routine from feeling like homework. The notebook is the part that does the remembering, so don't skip it.`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -142,116 +124,105 @@ The techniques work. Word games make it fun. The only variable is whether you'll
   },
   he: {
     title: 'למדתי 500 מילים חדשות ב-30 יום (הנה בדיוק איך)',
-    subtitle: 'חזרה מרווחת, שליפה אקטיבית, פריצות מורפולוגיות, ושגרות יומיות שבאמת נדבקות. לא צריך אפליקציות כרטיסיות.',
+    heading: 'תוכנית של 30 יום ללימוד מילים חדשות',
+    subtitle: 'חזרה מרווחת, שליפה אקטיבית, קיצורי דרך עם שורשים ומשפחות מילים, ושגרה יומית שאפשר להתמיד בה. לא צריך אפליקציית כרטיסיות.',
     category: 'למידה',
     readTime: 'קריאה של 12 דקות',
     authorName: 'חנון המילים',
-    authorBio: 'אובססיבי אוצר מילים אוטודידקט שמחזיק יומן מילים, משחק משחקי מילים בתחרותיות, ופעם בכה דמעות שמחה על המילה "דפנסטרציה."',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `לפני שלושים יום התחלתי ניסוי. הכללים היו פשוטים: ללמוד כמה שיותר מילים חדשות בחודש אחד תוך שימוש רק במשחקי מילים וטכניקות מבוססות מחקר. בלי קורסים יקרים. בלי מורים פרטיים. רק אני, מחברת, טיימר, וכמות מביכה של שעות בוגל.
+        content: `דמיינו חודש עם מטרה אחת: ללמוד כמה שיותר מילים חדשות בעזרת משחקי מילים, מחברת וטיימר. בלי קורסים יקרים, בלי מורה פרטי ובלי אפליקציית כרטיסיות. 500 מילים ב-30 יום הן בערך 17 מילים ביום. זה יעד שאפתני, והשיטה עובדת באותה צורה גם עם יעד קטן יותר.
 
-התוצאה? 500 מילים חדשות. לא מילים מסוג "אני מזהה את זה באופן מעורפל" — מילים שאני יכול להגדיר, לאיית, להשתמש בהן במשפט, ו(קריטי) לפרוס במשחק מילים כדי לגרום לחברים שלי להתחרט שאתגרו אותי.
+השיטה פשוטה כי היא נשענת על רעיונות שפסיכולוגים חוקרים כבר יותר ממאה שנה: לפזר את החזרות, לשלוף מילים מהזיכרון במקום לקרוא אותן שוב, וללמוד מילים במשפחות.
 
-מה שעשה את הניסוי הזה שונה מכל ניסיון קודם: לא השתמשתי בכוח גס. לא ישבתי עם כרטיסיות שעות. במקום זאת, השתמשתי בשילוב של טכניקות מדעי הקוגניציה שחוקרים משפצרים כבר מעל מאה שנה.`,
+מה שמופיע כאן הוא תוכנית שאפשר לנסות, עם קישורים למחקרים כדי שתוכלו לבדוק. כמה מילים תלמדו בפועל? זה תלוי בכמה מהן באמת חדשות לכם ובכמה תתמידו בחזרות. אני בונה משחק מילים, אז קחו את ההתלהבות שלי מהחלק הזה בערבון מוגבל.`,
       },
       {
-        title: 'ניסוי 30 היום: כללי הבסיס',
-        content: `לפני שאכנס לטכניקות, אלה הפרמטרים. כי "למדתי 500 מילים" לא אומר כלום בלי הקשר.
+        title: 'תוכנית ל-30 יום: כללי הבסיס',
+        content: `לפני שמתחילים כדאי לקבוע כללים, כי "למדתי 500 מילים" לא אומר הרבה בלי הקשר.
 
-מה זה "למדתי"? יכולתי להפיק את המילה מהזיכרון, להגדיר אותה נכון, לאיית נכון, ולהשתמש בהקשר. זה מה שחוקרים קוראים "אוצר מילים פרודוקטיבי" — בניגוד ל"אוצר מילים רצפטיבי," שהוא רק לזהות מילה כשרואים אותה.
+מה נחשב "למדתי"? שאפשר לשלוף את המילה מהזיכרון, להגדיר אותה, לאיית אותה ולהשתמש בה במשפט. זה ההבדל בין אוצר מילים פעיל לאוצר מילים סביל, שבו רק מזהים את המילה כשרואים אותה.
 
-מאיפה הגיעו המילים? בעיקר משחקי מילים (בוגל, תרגול סקרבל, תשבצים, ופאזלי מילים יומיים), בתוספת קריאה. כשנתקלתי במילה שלא הכרתי, רשמתי אותה.
+מאיפה באות המילים? ממשחקי מילים כמו בוגל, סקראבל, תשבצים וחידות יומיות, וגם מקריאה. נתקלתם במילה לא מוכרת? רשמו אותה.
 
-כמה זמן? כ-45 דקות ביום. חמש עשרה דקות משחקי מילים, חמש עשרה דקות חזרה, וחמש עשרה דקות קריאה. זה חשוב — לא בזבזתי ארבע שעות ביום על זה.
+כמה זמן? כ-45 דקות ביום: רבע שעה משחק, רבע שעה חזרה ורבע שעה קריאה. אין לכם 45 דקות? התחילו ברבע שעה וביעד קטן יותר.
 
-עד יום 30, במחברת שלי היו 523 ערכים. חלקם היו אזוטריים. חלקם היו מעשיים. וחלקם היו פשוט מענגים.`,
+במחברת כתבו לכל מילה הגדרה ומשפט לדוגמה. חלק מהמילים יהיו שימושיות, חלק מוזרות, וחלק סתם יעשו לכם חיוך.`,
       },
       {
-        title: 'חזרה מרווחת: עקומת אבינגהאוס שישנתה הכל',
-        content: `ב-1885, פסיכולוג גרמני בשם הרמן אבינגהאוס עשה משהו שאף אחד לא עשה קודם: הוא מדד באופן שיטתי כמה מהר בני אדם שוכחים דברים. השיטה שלו הייתה אכזרית — הוא שינן רשימות של הברות חסרות משמעות ואז בדק את עצמו בפרקי זמן גדלים.
+        title: 'חזרה מרווחת ועקומת השכחה',
+        content: `ב-1885 פרסם הפסיכולוג הגרמני הרמן אבינגהאוס משהו יוצא דופן: מדידה שיטתית של הקצב שבו הוא עצמו שוכח. הוא שינן רשימות של הברות חסרות משמעות ובחן את עצמו אחרי הפסקות הולכות ומתארכות.
 
-מה שהוא גילה נקרא כיום "עקומת השכחה," והיא אחת מהממצאים המשוכפלים ביותר בכל הפסיכולוגיה. בלי שום חזרה, שוכחים כ-70% מהמידע החדש תוך 24 שעות. תוך שבוע, איבדתם כ-90%.
+ב-2015 [חוקרים חזרו על הניסוי](https://doi.org/10.1371/journal.pone.0120644) עם אדם אחד וקיבלו עקומה דומה: השכחה מהירה בהתחלה ואז מאטה. בשני המקרים מדובר בהברות חסרות משמעות, ולכן אין סיבה לצפות לאותם אחוזים במילים אמיתיות, שקל יותר לזכור.
 
-אבל — וזה החלק הקריטי — כל פעם שחוזרים על המידע ברגע הנכון, העקומה משתטחת. הזיכרון מתחזק. המרווחים בין חזרות נדרשות גדלים.
+מה עושים עם זה? חוזרים על המילה לפני שהיא נעלמת, ומגדילים את המרווחים. [סקירה של 317 ניסויים](https://doi.org/10.1037/0033-2909.132.3.354) מצאה שהמרווח הטוב ביותר מתארך ככל שרוצים לזכור לזמן ארוך יותר.
 
-זו חזרה מרווחת: לחזור על מידע במרווחים גדלים בהדרגה. חזרה אחרי יום אחד, אחר כך 3 ימים, אחר כך 7, 14, 30. כל חזרה מצמיתה את הזיכרון יותר.
-
-מטא-אנליזה של סיפדה ועמיתיו (2006) ניתחה 254 מחקרים ומצאה שתרגול מרווח ייצר שימור טוב יותר משמעותית מתרגול מרוכז (דחיסה) כמעט בכל סוג חומר ובכל קבוצת גיל.`,
+בתוכנית של 30 יום אפשר לחזור על כל מילה אחרי 1, 3, 7, 14 ו-28 ימים. המספרים האלה הם כלל אצבע, ואפשר להזיז אותם לפי השבוע שלכם.`,
       },
       {
         title: 'שליפה אקטיבית: למה קריאה לא מספיקה',
-        content: `הנה טעות שעשיתי שנים: חשבתי שקריאה היא הדרך הטובה ביותר לבנות אוצר מילים. נתקלים במילה בהקשר, מחפשים אותה, ממשיכים הלאה. צמיחה טבעית ואורגנית.
+        content: `קריאה היא הדרך הטבעית להרחיב אוצר מילים: פוגשים מילה בהקשר, מחפשים אותה וממשיכים הלאה. זה עובד, אבל לאט, ומילה שחיפשתם פעם אחת נשכחת בקלות.
 
-זה לא עובד. או ליתר דיוק, זה עובד, אבל זה איטי ולא יעיל להחריד.
+שליפה אקטיבית מוסיפה את השלב החסר. מכסים את ההגדרה ומנסים לומר אותה, או מתחילים מהמשמעות ומנסים להגיע למילה. גם משחקי מילים מבקשים משהו דומה: רואים אותיות מעורבבות וצריך להוציא מהן מילה לבד.
 
-הבעיה היא שקריאה היא פסיבית. מזהים מילים, לא מייצרים אותן. המוח עושה את המינימום ההכרחי כדי לחלץ משמעות מהטקסט.
+[קרפיקה ורודיגר (2008)](https://doi.org/10.1126/science.1152408) ביקשו מסטודנטים ללמוד מילים בשפה זרה. מבחנים חוזרים שיפרו מאוד את מה שזכרו אחר כך. המשך לימוד של מילים שכבר נלמדו לא עזר.
 
-שליפה אקטיבית היא ההיפך. במקום להסתכל על מילה ולזכור את ההגדרה (זיהוי), מתחילים עם ההגדרה ומנסים להפיק את המילה (שליפה). או מסתכלים על סט אותיות מעורבל ומנסים ליצור מילים — מה שהוא, לא במקרה, בדיוק מה שמשחקי מילים עושים.
-
-קרפיקה ורודיגר (2008) פרסמו מחקר מכונן ב-Science שהראה שתרגול שליפה ייצר שימור טוב ב-80% משליפה חוזרת. שמונים אחוז! המאמץ של שליפה — ההיאבקות כדי למשוך מילה מהזיכרון — הוא מה שמחזק את עקבת הזיכרון.
-
-לכן משחקי מילים הם בוני אוצר מילים כל כך יעילים. כל פעם שסורקים לוח אותיות ומושכים מילה מהכאוס, עושים שליפה אקטיבית. המשחק הוא סשן הלמידה.`,
+המחקר הזה לא בדק משחקי מילים, כך שהחיבור ביניהם הוא היקש סביר ולא ממצא. אבל קל לנסות: אחרי כל סיבוב, כתבו מהזיכרון שלוש מילים שמצאתם ומה הן אומרות.`,
       },
       {
-        title: 'אפקט הבחינה: כישלון הוא המטרה',
-        content: `זה קשור לשליפה אקטיבית, אבל חשוב מספיק לקבל סעיף משלו. אפקט הבחינה — הנקרא גם "למידה מוגברת שליפה" — הוא הממצא שבחינה על חומר משפרת זיכרון יותר מזמן לימוד נוסף.
+        title: 'מה קורה כשלא מצליחים להיזכר',
+        content: `מה קורה כשמנסים לשלוף מילה ולא מצליחים? מתברר שגם זה יכול להועיל.
 
-הנה החלק הלא-אינטואיטיבי: אפקט הבחינה עובד גם כשעונים לא נכון. חלק מהמחקר מציע שניסיונות שליפה כושלים, ואחריהם משוב נכון, מייצרים זיכרונות חזקים יותר משליפה מוצלחת.
+[קורנל, הייס וביורק (2009)](https://doi.org/10.1037/a0015729) בדקו אנשים שניסו לענות על שאלה, טעו ואז ראו את התשובה הנכונה. הם למדו יותר ממי שקראו את השאלה ואת התשובה יחד. החלק השני חשוב לא פחות מהראשון: בלי לראות את התשובה הנכונה, הטעות לא תעזור.
 
-קורנל, הייס וביורק (2009) הדגימו את זה במחקר. משתתפים שניסו ונכשלו לענות על שאלות, ואז קיבלו את התשובה הנכונה, ביצעו טוב יותר במבחן סופי ממשתתפים שפשוט למדו את התשובות.
+אז כשאתם פוגשים במשחק מילה שנראית מוכרת וחושבים "אני מכיר את זה, מה זה אומר?", עצרו לרגע ונסו לנחש. אחר כך בדקו במילון מיד.
 
-המשמעות לבניית אוצר מילים עמוקה. כשנתקלים במילה לא מוכרת במשחק מילים וחושבים "אני מכיר את זה... ראיתי את זה קודם... מה זה אומר..." — ההיאבקות הזו, גם אם נכשלים, גורמת למוח לעבוד יותר. והעבודה הקשה יוצרת עקבת זיכרון חזקה יותר.
-
-לכן אני אומר לאנשים: אל תתייאשו כשמשחק מילים תוקע אתכם. כל מילה שלא מכירים היא הזדמנות. כל ניסיון שליפה כושל מכין את המוח לרגע שלומדים את התשובה.`,
+אותו דבר נכון לגבי המחברת. אל תציצו בהגדרה אחרי שנייה. תנו לעצמכם כמה שניות לחפש, גם אם לא תמצאו, ורק אז גלו את התשובה. ואם משחק מילים תוקע אתכם, זאת הזדמנות לגלות מילה חדשה.`,
       },
       {
-        title: 'משפחות מילים ומורפולוגיה: קוד הרמאות שאף אחד לא מדבר עליו',
-        content: `הטכניקה הזו עשתה את ההבדל הגדול ביותר בניסוי שלי, ומזעזע כמה מעט אנשים מדברים עליה.
+        title: 'משפחות מילים ומורפולוגיה',
+        content: `מורפולוגיה היא חקר חלקי המילה: תחיליות, סיומות ושורשים. בעברית זה בולט במיוחד, כי רוב הפעלים והרבה שמות עצם בנויים משורש ומתבנית.
 
-מורפולוגיה היא חקר חלקי המילה — תחיליות, סיומות ושורשים. עברית, בניגוד לאנגלית, בנויה על מערכת שורשים תלת-עיצוריים שמייצרים משפחות מילים שלמות. ברגע שלומדים את הדפוסים, מילים חדשות מפסיקות להיות מחרוזות אקראיות של אותיות ומתחילות להיות פאזלים שאפשר לפענח.
+קחו את השורש כ.ת.ב: כָּתַב, מִכְתָּב, כְּתֹבֶת, כַּתָּב, כְּתִיבָה, מַכְתֵּבָה. שורש אחד, הרבה מילים, וקל לראות מה מחבר ביניהן. כשפוגשים מילה חדשה, כדאי לשאול קודם מה השורש שלה ואילו מילים מאותו שורש כבר מכירים.
 
-דוגמה. השורש כ.ת.ב מייצר: כָּתַב, מִכְתָּב, כְּתוֹבֶת, כָּתְבָן, כְּתִיבָה, מַכְתֵּבָה. שורש אחד, מילים רבות, כולן מחוברות.
+יש לזה תמיכה מהכיתה. [סקירה של 22 מחקרים](https://doi.org/10.3102/0034654309359353), מגן הילדים ועד כיתה ח', מצאה שהוראת תחיליות, סיומות ושורשים תורמת לקריאה ולכתיבה, ובמיוחד כשהיא משולבת בהוראת קריאה אחרת. המחקרים נעשו עם ילדים, ואני לא מכיר מספר אמין לגבי כמה מהר יותר מבוגר לומד כך.
 
-ניישן (2001) העריך שידע של כ-20 משפחות מילים בשבוע יכול לבנות אוצר מילים בקצב של פי ארבע מלימוד מילים בודדות בבידוד (פי ארבע!).
-
-בשבוע השני, למדתי מילים בקצב כפול מהקצב ההתחלתי. לא כי למדתי יותר קשה, אלא כי כל מילה חדשה הגיעה מחוברת מראש למילים שכבר הכרתי. הרשת המורפולוגית עשתה את העבודה הכבדה.`,
+במשחק זה משתלם מיד: מצאתם מילה אחת? חפשו על הלוח את שאר המשפחה לפני שאתם ממשיכים.`,
       },
       {
-        title: 'העברה חוצת-שפות: היתרון הרב-לשוני',
-        content: `משהו שלא ציפיתי לו כשהתחלתי את הניסוי. משחק משחקי מילים בשפות מרובות שיפר את אוצר המילים שלי באנגלית.
+        title: 'להיעזר בשפה נוספת',
+        content: `אם אתם יודעים קצת משפה נוספת, השתמשו בה. מילה שדומה למשהו שאתם כבר מכירים קלה יותר ללמידה.
 
-זה נשמע פרדוקסלי, אבל המחקר תומך בזה. קרול וסטיוארט (1994) הציעו את המודל ההיררכי המתוקן של זיכרון דו-לשוני, שמציע שמילים בשפות שונות חולקות חיבורים מושגיים. כשלומדים מילה בשפה אחת, לא רק לומדים תווית — מחזקים את המושג הבסיסי.
+מי שלומד ערבית ימצא הרבה קרובי משפחה לעברית: שלום וסלאם, שמש ושמס. אם אתם לומדים שוודית אחרי אנגלית, HUND, HAND ו-VATTEN ייראו מוכרות, כי שתי השפות שייכות למשפחה הגרמאנית.
 
-בדקתי את זה על ידי משחק ב-LexiClash בשוודית. שוודית חולקת שורשים גרמניים עם אנגלית, אז מילים כמו HUND, HAND ו-VATTEN היו מזוהות מיד. אבל החלק המעניין היה החיבורים הפחות ברורים. מילה אחת בשוודית פתחה שלוש מילים חדשות באנגלית. זו העברה חוצת-שפות בפעולה.
+[קרול וסטיוארט (1994)](https://doi.org/10.1006/jmla.1994.1008) הציעו מודל שמתאר איך זה עשוי להיראות בזיכרון: מילים בשתי שפות נשמרות בנפרד, אבל מקושרות למושגים משותפים. לפי המודל, מילה חדשה יכולה להיתפס על משמעות שכבר יש לכם.
 
-מטא-אנליזה של אדסופה ועמיתיו (2010) מצאה שדו-לשוניים ביצעו טוב יותר באופן עקבי ממונולינגואלים במבחני אוצר מילים — גם בשפת האם שלהם. אתם לא צריכים לדבר שוטף שפה אחרת כדי להפיק תועלת. חשיפה בסיסית לקוגנטים — מילים שחולקות מקורות בין שפות — יכולה לחזק את רשת אוצר המילים.`,
+היזהרו ממילים שנראות דומות ומשמעותן שונה. GIFT בשוודית היא "רעל" או "נשוי", ולא מתנה. לא צריך לדבר שוטף בשפה השנייה. מספיק לשאול אם למילה החדשה יש קרובת משפחה, ולרשום אותה ליד ההגדרה.`,
       },
       {
-        title: 'שגרות יומיות שבאמת עובדות',
-        content: `הטכניקות למעלה הן המדע. אבל מדע בלי יישום הוא סתם טריוויה. השגרה היומית שהשתמשתי בה.
+        title: 'שגרה יומית של 45 דקות',
+        content: `כך התוכנית נראית ביום רגיל.
 
-בבוקר, חמש עשרה דקות של משחק מילים. שיחקתי שני סיבובי בוגל והשתמשתי בזמן הנותר לחפש מילים שנתקלתי בהן אבל לא יכולתי להגדיר. מילים חדשות נכנסו ישר למחברת.
+בבוקר, רבע שעה של משחק מילים. כל מילה שאתם לא יודעים להגדיר נכנסת למחברת, גם אם מצאתם אותה במקרה.
 
-בצהריים, חמש עשרה דקות של חזרה מרווחת. דפדפתי במחברת וחזרתי על מילים שהגיע זמנן לפי לוח הזמנים. כיסיתי את ההגדרה, ניסיתי לזכור, בדקתי, המשכתי.
+בצהריים, רבע שעה של חזרה. כסו את ההגדרות, נסו להיזכר ובדקו. מילים שפספסתם חוזרות למחרת.
 
-בערב, חמש עשרה דקות קריאה. קראתי חמש עשרה דקות עם המחברת פתוחה. כל מילה לא מוכרת נרשמה מיד.
+בערב, רבע שעה של קריאה עם המחברת פתוחה. רשמו כמה מילים חדשות, אבל לא כל כך הרבה שהקריאה תהפוך לעונש.
 
-זה הכל. ארבעים וחמש דקות ביום, מחולקות לשלוש פיסות. התובנה המפתח היא שתדירות חשובה יותר ממשך. שלושה סשנים של 15 דקות מנצחים סשן אחד של 45 דקות, כי כל סשן הוא הזדמנות שליפה נוספת.
+לשלוש פגישות קצרות יש יתרון מעשי על פגישה אחת ארוכה: יש יותר הזדמנויות לשלוף כל מילה, וקל יותר להכניס אותן ליום.
 
-כללי ברזל: כתבו ביד. השתמשו במילה תוך 24 שעות. שחקו עם אחרים לפחות פעמיים בשבוע. אין דחיסה.`,
+כמה כללי בית: המציאו בעצמכם את המשפט לדוגמה. השתמשו במילה בתוך יממה. שחקו מדי פעם עם אחרים, כי יריב ששואל "ומה זה בכלל אומר?" הוא מבחן מצוין. ועצרו כשהטיימר מצלצל.`,
       },
       {
-        title: 'מדידת התקדמות (ולמה זה לא מה שחושבים)',
-        content: `בסוף 30 יום, היו לי 523 מילים במחברת. אבל המספר הגולמי כמעט חסר משמעות. מה שחשוב הוא שימור ושימושיות.
+        title: 'איך מודדים התקדמות',
+        content: `בסוף החודש עשו מבחן קר: כסו את כל ההגדרות ועברו על הרשימה כולה. ספרו רק מילים שהצלחתם להגדיר בלי עזרה. המספר יהיה כנראה קטן ממספר המילים שרשמתם. זה נורמלי, והפער מראה על אילו מילים כדאי לחזור.
 
-בדקתי את עצמי בשלוש דרכים. קודם כל, שליפה קרה: עברתי על כל המחברת עם ההגדרות מכוסות. תוצאה: 447 מתוך 523 נכונות (85.5%). שנית, ביצועי משחקים: הציונים שלי בבוגל עלו ב-22%, ואורך המילה הממוצע שלי עלה מ-4.2 ל-5.1 אותיות. ושלישית, בשיחה: חברים סימנו 31 מקרים שבהם השתמשתי במילה שלא שמעו ממני קודם.
+אפשר לעקוב גם אחרי המשחק. רשמו את הניקוד הממוצע ואת אורך המילים הארוכות שלכם בשבוע הראשון ובשבוע האחרון. הלוחות שונים מאוד זה מזה, אז השוו כמה סיבובים ולא רק את השיא.
 
-אבל מה שאני באמת רוצה להדגיש: המספר 500 מרשים, אבל הוא גם מטעה. הוא מציע שבניית אוצר מילים זה על צבירת פריטים בדידים.
+המספר חשוב פחות מהקשרים בין המילים. [קולינס ולופטוס (1975)](https://doi.org/10.1037/0033-295x.82.6.407) תיארו את הזיכרון למשמעויות כרשת, שבה מחשבה על מושג אחד מקלה להגיע למושגים קרובים. זו תאוריה, אבל תמונה שימושית.
 
-זה לא. זה על בניית רשת. עד סוף הניסוי, הלקסיקון המנטלי שלי הרגיש שונה. מילים שכבר הכרתי קיבלו חיבורים חדשים. החיבורים המורפולוגיים והמושגיים לא רק עזרו לי לזכור מילים חדשות — הם הפכו את כל אוצר המילים שלי לנגיש יותר.
-
-אתם לא צריכים 30 יום כדי להתחיל לראות תוצאות. קחו מחברת. שחקו משחק מילים אחד ביום. רשמו שלוש מילים חדשות. חזרו בחזרה מרווחת. השתמשו בכל מילה חדשה תוך 24 שעות. זה הכל. חמש עשרה עד עשרים דקות ביום.`,
+אחר כך בחרו קצב שאפשר להחזיק בו. שלוש מילים ביום הן בערך 90 בחודש וכ-1,000 בשנה, אם ממשיכים לחזור עליהן. זה נשמע פחות מרשים מ-500 ב-30 יום, והרבה יותר קל לחיות עם זה.`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -260,102 +231,89 @@ The techniques work. Word games make it fun. The only variable is whether you'll
   },
   sv: {
     title: 'Jag knäckte 500 nya ord på 30 dagar. Metoden är löjligt enkel.',
-    subtitle: 'Utspridd repetition, aktiv återkallelse, morfologihacks och dagliga rutiner som faktiskt fastnar. Inga flashcard-appar krävs.',
+    heading: 'En 30-dagarsplan för att lära sig nya ord',
+    subtitle: 'Utspridd repetition, aktiv framplockning, knep med orddelar och dagliga rutiner som faktiskt håller. Du behöver ingen flashcard-app.',
     category: 'Lärande',
     readTime: '8 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Självlärd ordförrådsbesatt som för en orddagbok, spelar ordspel tävlingsinriktat och en gång grät av glädje över ordet "defenestration."',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `För trettio dagar sedan startade jag ett experiment. Reglerna var enkla: lär dig så många nya ord som möjligt på en månad med bara ordspel och vetenskap. Inga dyra kurser. Ingen lärare som vet bättre än mig. Bara jag, en anteckningsbok, en timer och en pinsam mängd Boggle.
+        content: `Tänk dig en månad med ett enda mål: att lära dig så många nya ord du kan med hjälp av ordspel, en anteckningsbok och en timer. Ingen språkkurs, ingen privatlärare, ingen flashcard-app. Femhundra ord på 30 dagar blir ungefär 17 om dagen. Det är tufft, men metoden fungerar lika bra med ett lägre mål.
 
-Resultatet? 523 ord. Inte "jag har ungefär sett det här"-ord — ord jag kan stava, definiera, använda i en mening och (avgörande) dra fram i ett ordspel för att få mina vänner att ångra att de utmanade mig.
+Var sträng med vad "kan" betyder. Att ett ord känns bekant räknas inte. Du ska kunna stava det, förklara det, använda det i en mening och våga lägga det mot en kompis som gärna protesterar.
 
-Det som gjorde detta experiment annorlunda: jag använde inte rå kraft. Jag satt inte med flashcards i timmar. Istället kombinerade jag forskningsbaserade tekniker som psykologer har förfinat i över hundra år. De flesta människor har aldrig hört talas om dem. Ändå är bevisen överväldigande.`,
+Metoden är enkel eftersom den bygger på idéer som psykologer har studerat i över hundra år: sprid ut repetitionerna, plocka fram orden ur minnet och lär dig dem i familjer. Det här är en plan att prova, med länkar till forskningen. Hur många ord det blir för dig beror på hur många som verkligen är nya och hur ofta du repeterar.`,
       },
       {
         title: 'Glömskekurvan (och varför den spelar roll)',
-        content: `1885 gjorde en tysk psykolog vid namn Hermann Ebbinghaus något radikalt: han mätte systematiskt hur snabbt människor glömmer. Hans metod var brutal — han memorerade meningslösa stavelser (DAX, BUP, ZOL) och testade sig själv vid ökande intervaller.
+        content: `År 1885 publicerade den tyske psykologen Hermann Ebbinghaus något ovanligt: systematiska mätningar av hur snabbt han själv glömde. Han memorerade meningslösa stavelser (ungefär som DAX, BUP, ZOL) och testade sig efter allt längre pauser.
 
-Det han upptäckte: utan repetition glömmer du cirka 70% av ny information på 24 timmar. Efter en vecka är omkring 90% borta.
+År 2015 [upprepade forskare experimentet](https://doi.org/10.1371/journal.pone.0120644) med en person och fick en liknande kurva. Man glömmer fort i början och sedan allt långsammare. Båda experimenten gällde meningslösa stavelser, så räkna inte med samma procentsatser för riktiga ord, som är lättare att minnas.
 
-Men här kommer det magiska. Varje gång du repeterar informationen vid rätt tidpunkt blir kurvan flytare. Minnet blir starkare. Intervallen mellan repetitioner blir längre.
+Lösningen är att repetera innan ordet är borta och låta mellanrummen växa. [En genomgång av 317 experiment](https://doi.org/10.1037/0033-2909.132.3.354) fann att det bästa mellanrummet blir längre ju längre du vill minnas något.
 
-Cepeda et al:s metaanalys från 2006 analyserade 254 studier med över 14 000 deltagare. Resultatet: utspridd repetition slag massaid övning varje gång, oavsett ålder och ämne.
+I en 30-dagarsplan kan du titta på varje nytt ord igen efter 1, 3, 7, 14 och 28 dagar. Siffrorna är en tumregel som du kan anpassa efter din vecka. Det räcker med en anteckningsbok och en kalender.
 
-I mitt experiment repeterade jag varje nytt ord efter 1, 3, 7, 14 och 28 dagar. Ingen app — bara en anteckningsbok och en kalender. Resultat: 85,5% bibehållande på dag 30. I tidigare försök utan utspridning glömde jag 15 av 20 ord redan nästa vecka.
-
-En princip. Det räcker för de flesta vinster.`,
+Om du bara tar med dig en sak härifrån, ta den här.`,
       },
       {
-        title: 'Aktiv återkallelse: varför läsning inte räcker',
-        content: `Jag trodde länge att läsning var vägen till större ordförråd. Du möter ett ord, slår upp det, går vidare. Naturligt. Organiskt.
+        title: 'Aktiv framplockning: varför läsning inte räcker',
+        content: `Läsning känns som den naturliga vägen till ett större ordförråd. Du möter ett ord, slår upp det och går vidare. Det fungerar, men långsamt, och ett ord du slagit upp en gång är lätt att tappa igen.
 
-Det fungerar inte. Läsning är passiv. Din hjärna gör minsta möjliga ansträngning för att plocka ut mening från texten — inte tillräckligt för att bygga starka minnen.
+Aktiv framplockning lägger till steget som saknas. Du täcker över förklaringen och försöker säga den, eller utgår från betydelsen och försöker få fram ordet. Ordspel kräver något liknande. Du ser bokstäverna E, N, O, R, T i en röra och måste själv komma på TENOR eller NOTER.
 
-Aktiv återkallelse är motsatsen. Istället för att titta på ett ord och komma ihåg (igenkänning), börjar du med definitionen och tvingar din hjärna att producera ordet (återkallelse). Eller så ser du bokstäver AELNR och måste forma LEARN, RENAL, ALIEN. Det är exakt vad ordspel gör.
+[Karpicke och Roediger (2008)](https://doi.org/10.1126/science.1152408) lät studenter lära sig ord på ett främmande språk. Upprepade test gjorde att de mindes betydligt mer senare. Det hjälpte däremot inte att fortsätta plugga ord de redan hade lärt sig.
 
-Karpicke och Roediger visade 2008 i Science: återkallelseövning producerade 80% bättre långsiktigt minne än upprepad läsning. Åttio procent. Ansträngningen att dra ett ord från minnet — det är vad som cementerar det.
+Fel svar kan också hjälpa. [Kornell, Hays och Bjork (2009)](https://doi.org/10.1037/a0015729) fann att den som försökte svara, misslyckades och sedan fick se rätt svar lärde sig mer än den som läste fråga och svar tillsammans. Det sista ledet är viktigt: du måste få se rätt svar.
 
-Det är därför ordspel är så effektiva. Varje gång du skannar ett rutnät och jagar fram EPHEMERAL gör du aktiv återkallelse. Spelet är själva studiesessionen.
-
-Det kontraintuitiva: misslyckade försök följda av rätt feedback skapar starkare minnen än lyckade försök. Kornell, Hays och Bjork 2009. Jag bekräftade det. QUAHOG (en typ av musla) fastnade direkt för att jag spelade det som ett desperat gissande. SANGUINE, som jag lugnt slog upp i en roman, tog tre sessioner.
-
-Ju hårdare du misslyckas, desto starkare minns du.`,
+Så om du chansar på QUAHOG i ett engelskt ordspel och det visar sig vara ett riktigt ord, slå upp det direkt. Det är en sorts mussla. Studierna testade inte ordspel, så det här är en lånad idé som är billig att prova.`,
       },
       {
         title: 'Ordfamiljer: fuskkoden',
-        content: `Den här tekniken gjorde den största skillnaden i mitt experiment.
+        content: `Morfologi är läran om ordens delar: prefix, suffix och rötter. Engelskan har lånat många av sina längre ord från latin och grekiska, och delarna återkommer hela tiden. När du vet att EPHEMERAL kommer från ett grekiskt ord för "som varar en dag" ser EPHEMERA och EPHEMERIS mindre konstiga ut.
 
-Morfologi är studiet av orddelar — prefix, suffix, rötter. Engelska är byggt på latin, grekiska och germanska. De källorna följer mönster. När du lär dig mönstren slutar nya ord att vara slumpvisa bokstavssträngar. De blir pussel du kan lösa.
+Gruppera nya ord efter rot, så får varje ord sällskap. BENE- (väl, gott): BENEVOLENT, BENEFICIAL, BENEDICTION. MAL- (illa, ont): MALEVOLENT, MALICIOUS, MALADY. CHRON- (tid): CHRONOLOGICAL, CHRONIC, SYNCHRONIZE.
 
-Du lär dig EPHEMERAL (kortvarigt). Du lär dig EPHEMER- kommer från grekiskans "ephemeros" (varar en dag). Då låser du upp en familj: EPHEMERA, EPHEMERIS, EPHEMERON. En rot. Tre ord. Alla kopplade.
+Svenskan gör det ännu lättare med sina avledningar och sammansättningar. Kan du LÄSA hittar du LÄSARE, LÄSBAR och OLÄSLIG, och SKRIV ger SKRIVARE, AVSKRIFT och SKRIVBORD.
 
-Nation 2001: kunskap om ungefär 20 ordfamiljer per vecka bygger ordförråd i ungefär fyra gånger hastigheten av att lära sig ord isolerat. Fyrdubbla din lärhastighet. Det är ingen marginell förbättring.
-
-Jag började gruppera nya ord efter rot. BENE- (bra): BENEVOLENT, BENEFICIAL, BENEDICTION. MAL- (dålig): MALEVOLENT, MALICIOUS, MALADY. CHRON- (tid): CHRONOLOGICAL, CHRONIC, SYNCHRONIZE.
-
-Vid vecka två lärde jag mig ord nästan två gånger så fort. Inte för att jag studerade hårdare. För att varje nytt ord kom förankopplat till ord jag redan kände. Nätverket gjorde jobbet.`,
+Det finns stöd för att undervisa så här. [En genomgång av 22 studier](https://doi.org/10.3102/0034654309359353), från förskolan till årskurs 8, fann att undervisning om prefix, suffix och rötter stärker läs- och skrivförmågan, särskilt ihop med annan läsundervisning. Studierna gjordes med barn, och jag känner inte till någon pålitlig siffra för hur mycket snabbare en vuxen lär sig.`,
       },
       {
-        title: 'Tvåspråkigt öppnar dörrar',
-        content: `Något överraskande: att spela ordspel på flera språk gjorde mig bättre på engelska.
+        title: 'Tvåspråkighet öppnar dörrar',
+        content: `Kan du lite av ett annat språk ska du använda det. Ett ord som liknar något du redan kan är lättare att lära sig.
 
-Kroll och Stewart 1994: ord i olika språk delar konceptuella kopplingar. Lära en ord på ett språk stärker det underliggande konceptet. Det hjälper relaterade ord på andra språk.
+Den som talar svenska har ett försprång i engelska: HUND, HAND och VATTEN liknar HOUND, HAND och WATER, eftersom språken hör till samma germanska familj. Franskans LUMINEUX ligger nära LUMINOUS. Spanskans CORAZÓN och engelskans CORDIAL går båda tillbaka på det latinska ordet för hjärta.
 
-Jag testade genom att spela på svenska. Svenska delar germanska rötter med engelska: HUND, HAND, VATTEN var omedelbar igenkännbara. Men det intressanta var de mindre uppenbara kopplingarna. Ett svenskt ord öppnade tre engelska.
+[Kroll och Stewart (1994)](https://doi.org/10.1006/jmla.1994.1008) föreslog en modell för hur detta kan se ut i minnet: ord på två språk lagras var för sig men är kopplade till gemensamma begrepp. Ett nytt ord kan då fästa vid en betydelse du redan har.
 
-Adesope et al. 2010: tvåspråkiga överträffade enspråkiga på ordförrådstest — även på sitt modersmål. Teorin: att hantera flera språkliga system skapar ett mer flexibelt mentalt lexikon.
+Se upp med falska vänner. Svenskans GIFT är inte engelskans GIFT, och spanskans EMBARAZADA betyder "gravid".
 
-Du behöver inte vara flytande. Grundläggande exponering för kognater — ord som delar ursprung — kan stärka ditt nätverk. LUMINEUX (franska) kopplar till LUMINOUS. CORAZON (spanska) kopplar till CORONARY. Flera språk, flera vägar att hämta samma ord.`,
+Du behöver inte tala språket flytande. Fråga dig bara om det nya ordet har en släkting i ett språk du kan, och skriv den bredvid förklaringen.`,
       },
       {
-        title: 'Rutinen som faktiskt fungerar (45 minuter totalt)',
-        content: `Vetenskap utan handling är bara trivia. Min dagliga rutin:
+        title: 'En daglig rutin (45 minuter totalt)',
+        content: `Så här kan planen se ut en vanlig dag.
 
-Morgon (15 min): Två omgångar Boggle. Nya ord direkt i anteckningsboken med definition och exempelmening.
+Morgon (15 min): Två eller tre omgångar av ett ordspel. Ord du inte kan förklara skrivs direkt in i anteckningsboken med betydelse och en exempelmening.
 
-Mitt på dagen (15 min): Utspridd repetition. Dölj definitionen, försök återkalla, kontrollera.
+Mitt på dagen (15 min): Repetition. Täck över förklaringarna, försök minnas dem och kontrollera. Ord du missar tar du igen nästa dag.
 
-Kväll (15 min): Läsning med anteckningsboken öppen. Okänt ord → loggat omedelbar.
+Kväll (15 min): Läs något med anteckningsboken öppen och skriv upp några okända ord.
 
-Det är allt. 45 minuter uppdelat i tre bitar slår 45 minuter på en gång. Du får flera återkallelsetillfällen per dag, plus vila mellan sessioner för konsolidering.
+Tre korta pass har en praktisk fördel framför ett långt: du får fler tillfällen att plocka fram varje ord, och de är lättare att få plats med.
 
-Ej förhandlingsbara regler: Skriv för hand — det engagerar motoriska områden som typning inte gör. Använd ordet inom 24 timmar. Spela med andra minst två gånger i veckan. Ingen pluggning när timern slutar.`,
+Några husregler: Hitta på exempelmeningen själv. Använd ordet inom ett dygn. Spela med andra ibland, för en motståndare som frågar "vad betyder det?" är ett bra test. Sluta när timern ringer.`,
       },
       {
-        title: 'Vad resultaten betydde',
-        content: `Dag 30: 523 ord loggade. Kalltest: 447 av 523 rätt (85,5%). Bogglescorer upp 22%. Genomsnittlig ordlängd från 4,2 till 5,1 bokstäver.
+        title: 'Så mäter du dina framsteg',
+        content: `Testa dig själv utan förberedelser i slutet av månaden. Täck över alla förklaringar och gå igenom hela listan. Räkna bara de ord du kan förklara utan hjälp, och räkna med att de är färre än orden du har skrivit upp. Skillnaden är normal och visar vilka ord som behöver en runda till.
 
-Men siffran 500 är vilseledande. Ordförråd handlar inte om att samla diskreta föremål. Det handlar om att bygga ett nätverk.
+Du kan följa spelandet också. Anteckna snittpoäng och längden på dina längsta ord den första och den sista veckan. Brädena varierar mycket, så jämför flera omgångar.
 
-Vid dag 30 hade redan lärt ord nya kopplingar. EPHEMERAL kopplade till EPHEMERA, till DIURNAL, till NOCTURNAL, till EQUINOX. De morfologiska kopplingar jag byggt hjälpte inte bara mig att minnas nya ord. De gjorde mitt helt ordförråd mer tillgängligt — för läsning, skrivning, tänkande, kommunikation.
+Antalet är mindre viktigt än hur orden hänger ihop. [Collins och Loftus (1975)](https://doi.org/10.1037/0033-295x.82.6.407) beskrev minnet för betydelser som ett nätverk, där en tanke på ett begrepp gör närliggande begrepp lättare att nå. Det är en teori, men en användbar bild. DIURNAL är lättare att minnas bredvid NOCTURNAL än ensamt på en lista.
 
-Collins och Loftus 1975: ord är noder i ett sammankopplat system. Aktivera en nod, närliggande noder aktiveras genom "spreading activation." Fler kopplingar = snabbare hämtning. Det är inte bara neurovetenskap. Det är hur ordförråd faktiskt fungerar i din hjärna.
-
-Mina 30 dagar lade inte bara till 500 noder. De lade till tusentals kopplingar mellan befintliga noder. De kopplingarna är vad som gör ordförråd användbart.
-
-Du behöver inte 30 dagar för att börja se resultat. Tre nya ord per dag, loggade och repeterade med utspridning, är 1 000 ord per år. Vid månad tre lär du snabbare än månad ett. Nätverket gör det tunga arbetet.`,
+Välj sedan en takt som håller. Tre nya ord om dagen blir ungefär 90 på en månad och omkring 1 000 på ett år, om du fortsätter repetera. Det låter mindre spännande än 500 på 30 dagar och är mycket lättare att leva med.`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -364,120 +322,107 @@ Du behöver inte 30 dagar för att börja se resultat. Tre nya ord per dag, logg
   },
   ja: {
     title: '30日で500の新しい単語を覚えた（具体的な方法はこれだ）',
+    heading: '新しい単語を覚える30日計画',
     subtitle: '間隔反復、能動的想起、形態素ハック、そして本当に定着する日課。フラッシュカードアプリ不要。',
     category: '学習',
     readTime: '12分で読めます',
     authorName: 'ワードオタク',
-    authorBio: '単語帳をつけ、ワードゲームを競技的にプレイし、「defenestration」という単語に感涙した独学の語彙マニア。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `30日前、実験を始めた。ルールはシンプル：ワードゲームと研究に裏付けされたテクニックだけで、1ヶ月間にできるだけ多くの新しい単語を覚える。高額なコースなし。語学講師なし。自分とノートとタイマー、そして恥ずかしいほどの時間のボグルだけ。
+        content: `目標を一つだけ決めた1か月を想像してほしい。ワードゲームとノートとタイマーを使って、新しい単語をできるだけ多く覚える。高額なコースも、講師も、フラッシュカードアプリも使わない。30日で500語なら、1日あたり約17語になる。かなり高い目標だが、もっと少ない数でもやり方は同じだ。
 
-結果？500の新しい単語。「なんとなく見覚えがある」レベルではなく、定義でき、綴れ、文中で使え、（決定的に）ワードゲームで展開して友達に挑戦したことを後悔させられる単語だ。
+方法が単純なのは、心理学者が100年以上研究してきた考え方に頼っているからだ。復習の間隔を空ける。読み返す代わりに記憶から引き出す。単語を仲間ごとにまとめて覚える。
 
-しかし、このニュイ件が過去のあらゆる語彙構築の試みと違った点：力ずくではなかった。何時間もフラッシュカードに向き合わなかった。代わりに、研究者が1世紀以上かけて洗練してきた認知科学テクニックの組み合わせを使った。`,
+ここで紹介するのは、試してみるための計画だ。確かめられるように研究へのリンクも付けた。実際に何語覚えられるかは、本当に初めて見る単語がどれだけあるか、復習をどれだけ続けるかで変わる。私はワードゲームを作っている側なので、ゲームへの熱意は少し割り引いて読んでほしい。`,
       },
       {
-        title: '30日実験：基本ルール',
-        content: `テクニックに入る前に、パラメータを示す。「500単語覚えた」は文脈なしでは意味がない。
+        title: '30日計画：基本ルール',
+        content: `始める前にルールを決めておこう。「500単語覚えた」と言っても、条件が分からなければ意味がない。
 
-「覚えた」の定義：記憶から単語を産出でき、正しく定義でき、正しく綴れ、文脈で使える。研究者はこれを「産出語彙」と呼ぶ ── 単語を見て認識するだけの「受容語彙」とは対照的だ。
+「覚えた」とは、記憶から単語を出せて、意味を説明でき、正しく綴れて、文の中で使えること。見れば分かるだけの「受容語彙」ではなく、自分で使える「産出語彙」を目指す。
 
-単語の出典：主にワードゲーム（ボグル、スクラブル練習、クロスワード、デイリーワードパズル）、読書で補完。知らない単語に出会ったら記録した。
+単語の出どころは、ボグルやスクラブル、クロスワード、日替わりのワードパズルといったゲームと、読書。知らない単語に出会ったら書き留める。
 
-時間投資：1日約45分。ワードゲーム15分、復習15分、読書15分。これは重要 ── 1日4時間費やしていない。
+時間は1日約45分。ゲーム15分、復習15分、読書15分が目安だ。45分が難しければ、15分と低めの目標から始めればいい。
 
-30日目までに、ノートには523のエントリーがあった。珍しいものもあった。実用的なものもあった。そして単純に嬉しいものもあった。`,
+ノートには、単語ごとに意味と例文を一つ書く。役に立つ単語もあれば、変わった単語も、ただ響きが楽しい単語も集まるはずだ。`,
       },
       {
-        title: '間隔反復：全てを変えたエビングハウス曲線',
-        content: `1885年、ヘルマン・エビングハウスというドイツの心理学者が誰もやったことのないことをした：人間がどれだけ速く忘れるかを体系的に測定した。彼の方法は過酷だった ── 無意味な音節のリストを暗記し、増加する間隔で自分をテストした。
+        title: '間隔反復とエビングハウスの忘却曲線',
+        content: `1885年、ドイツの心理学者ヘルマン・エビングハウスは、自分がどれだけ速く忘れるかを体系的に測った結果を発表した。意味のない音節のリストを暗記し、少しずつ間隔を延ばしながら自分をテストしたのだ。
 
-彼が発見したものは今「忘却曲線」と呼ばれ、心理学全体で最も再現されている知見の一つだ。復習なしで、24時間以内に新しい情報の約70%を忘れる。1週間以内に約90%を失う。
+2015年には[研究者が一人の参加者でこの実験を再現し](https://doi.org/10.1371/journal.pone.0120644)、似た曲線を得ている。忘れるのは最初が速く、その後はゆるやかになる。どちらも無意味な音節を使った実験なので、もっと覚えやすい本物の単語に同じ割合を当てはめることはできない。
 
-しかし ── これが決定的な部分 ── 適切な瞬間に情報を復習するたびに、曲線は平坦になる。記憶が強くなる。必要な復習の間隔が長くなる。
+対策は、消えてしまう前に復習し、間隔を少しずつ広げること。[317件の実験をまとめたレビュー](https://doi.org/10.1037/0033-2909.132.3.354)によると、長く覚えていたいほど、最適な復習の間隔も長くなる。
 
-これが間隔反復だ：徐々に増加する間隔で情報を復習する。1日後、3日後、7日後、14日後、30日後に復習。各復習が記憶をより確実に固める。
-
-Cepedaら（2006）のメタ分析は254の研究を分析し、間隔を空けた練習が詰め込み（集中練習）よりも有意に優れた長期保持を生み出すことを発見した ── 事実上あらゆるタイプの教材とあらゆる年齢層で。`,
+30日の計画なら、1日後、3日後、7日後、14日後、28日後に見直すといい。この数字は目安なので、自分の予定に合わせて動かして構わない。`,
       },
       {
         title: '能動的想起：読書だけでは足りない理由',
-        content: `何年も犯した間違い：読書が語彙を構築する最良の方法だと思っていた。文脈で単語に出会い、調べて、先に進む。自然で有機的な語彙成長。
+        content: `語彙を増やすなら読書、というのは自然な考えだ。文脈の中で単語に出会い、調べて、先へ進む。効果はあるが時間がかかるし、一度調べただけの単語はすぐに抜けてしまう。
 
-機能しない。正確には機能するが、信じられないほど遅く非効率的だ。
+能動的想起は、足りない一歩を補う。意味を隠して言ってみる。または意味から始めて単語を思い出す。ワードゲームでも似たことをしている。ばらばらの文字を見て、自分で単語を作らなければならないからだ。
 
-問題は読書が受動的であること。単語を認識しているが、産出していない。脳はテキストから意味を抽出するために必要最小限の作業をしている。
+[KarpickeとRoediger（2008年）](https://doi.org/10.1126/science.1152408)は、学生に外国語の単語を覚えさせた。繰り返しテストすると、後で思い出せる量が大きく増えた。すでに覚えた単語を勉強し続けても、増えなかった。
 
-能動的想起は逆だ。単語を見て定義を思い出す（認識）代わりに、定義から始めて単語を産出しようとする（想起）。またはシャッフルされた文字セットを見て単語を形成しようとする ── これは偶然ではなく、まさにワードゲームがやることだ。
-
-KarpickeとRoediger（2008）はScienceに画期的な研究を発表し、検索練習（記憶から能動的に情報を引き出す）が同じ教材の繰り返し学習より80%優れた長期保持を生み出すことを示した。80%だ。
-
-だからワードゲームは効果的な語彙構築ツールなのだ。文字の格子をスキャンしてランダムな文字のカオスから単語を引き出すたびに、能動的想起をしている。ゲームが学習セッション ── 楽しんでいるから気づかないだけだ。`,
+この研究はワードゲームを調べたものではないので、ゲームへの応用は筋の通った推測にすぎない。ただ、試すのは簡単だ。ラウンドが終わるたびに、見つけた単語を三つ、意味と一緒に何も見ずに書いてみよう。`,
       },
       {
-        title: 'テスト効果：失敗こそがポイント',
-        content: `テスト効果 ── 「検索強化学習」とも呼ばれる ── は、教材についてテストされることが追加の学習時間よりも記憶を改善するという知見だ。
+        title: '思い出せなかったときに起きること',
+        content: `思い出そうとして失敗したらどうなるか。実は、それも役に立つことがある。
 
-直感に反する部分：テスト効果は答えを間違えた時でも機能する。実際、一部の研究は、失敗した検索試行の後に正しいフィードバックを受けると、成功した検索よりも強い記憶を生み出すことを示唆している。
+[Kornell、Hays、Bjork（2009年）](https://doi.org/10.1037/a0015729)は、答えようとして間違え、そのあと正解を見た人のほうが、問題と答えを一緒に読んだ人よりよく学べたと報告している。大事なのは後半だ。正解を確かめなければ、間違いは生きてこない。
 
-Kornell、Hays、Bjork（2009）はこれを実証した。質問に答えようとして失敗し、その後正解を受け取った参加者は、最初に検索を試みずに単に答えを学習した参加者よりも最終テストで良い成績を収めた。
+ゲームで見覚えのある単語に出会い、「知っているはずなのに、何だっけ」と思ったら、少し止まって意味を推測してみる。それからすぐ辞書で確認する。
 
-語彙構築への含意は深い。ワードゲームで馴染みのない単語に出会い「これ知ってる...前に見た...何だっけ...」と思う時 ── その苦闘は、たとえ失敗しても、脳をより強く働かせている。
-
-だから言う：ワードゲームに行き詰まっても落胆しないで。知らない全ての単語はチャンスだ。全ての失敗した検索試行が、答えを学ぶ瞬間のために脳を準備している。`,
+ノートでも同じだ。1秒で答えをのぞかず、数秒だけ粘ってから見る。ワードゲームで行き詰まったときも、落ち込むことはない。新しい単語に出会うチャンスだと思えばいい。`,
       },
       {
-        title: '語族と形態素：誰も語らないチートコード',
-        content: `これが実験で最も大きな差を生んだテクニックだ。そして驚くほど活用されていない。
+        title: '単語の仲間と形態素',
+        content: `形態論とは、接頭辞・接尾辞・語根といった単語の部品を扱う分野だ。英語の長い単語にはラテン語やギリシャ語から来たものが多く、同じ部品が何度も出てくる。
 
-形態素論は語の部品 ── 接頭辞、接尾辞、語根の研究だ。英語はラテン語、ギリシャ語、ゲルマン語、フランス語など多くの源から構築されたフランケンシュタイン言語だ。しかしそれらの源にはパターンがある。パターンを学べば、新しい単語はランダムな文字列ではなく、解読できるパズルになる。
+たとえばEPHEMERAL（はかない）が「1日だけ続く」という意味のギリシャ語から来ていると知れば、EPHEMERAやEPHEMERISもそれほど奇妙には見えなくなる。
 
-例えば、EPHEMERAL（短命な）を学ぶ。EPHEMER-がギリシャ語の「ephemeros」（1日続く）から来ていると学べば、語族が開く：EPHEMERA、EPHEMERIS、EPHEMERON。一つの語根、複数の単語、全て接続。
+日本語では漢字が同じ役割を果たす。「学」を知っていれば、学生、学校、学問、学者、学習がつながる。
 
-日本語でも同様だ。漢字の知識は語族を自然に開く。「学」を知れば、学生、学校、学問、学者、学習が全て繋がる。
+学校での研究もある。就学前から8年生（日本の中学2年生）までを対象にした[22件の研究のレビュー](https://doi.org/10.3102/0034654309359353)では、接頭辞・接尾辞・語根を教えると読み書きの力が伸び、ほかの読みの指導と組み合わせるとさらに効果があった。対象は子どもで、大人がどれだけ速く覚えられるようになるかについて、信頼できる数字を私は知らない。
 
-Nation（2001）は、週に約20の語族の知識が、個別の単語を孤立して学ぶ速度の約4倍で語彙を構築できると推定した。
-
-2週目には、初期の速度のほぼ2倍で単語を学んでいた。より激しく勉強したからではなく、各新語が既知の単語に事前接続されていたからだ。`,
+ゲームではすぐに役立つ。AGREEを見つけたら、先へ進む前にAGREEMENTやAGREEABLEも探してみよう。`,
       },
       {
-        title: '言語間転移：多言語の利点',
-        content: `実験開始時に予想しなかったこと。複数言語でワードゲームをプレイすると、英語の語彙力が向上した。
+        title: 'ほかの言語の知識を使う',
+        content: `ほかの言語を少しでも知っているなら、それを使わない手はない。知っている単語に似た単語は覚えやすい。
 
-逆説的に聞こえるが、研究が裏付けている。KrollとStewart（1994）は、異なる言語の単語が概念的接続を共有することを示唆するバイリンガル記憶の改訂階層モデルを提案した。ある言語で単語を学ぶと、ラベルを学ぶだけでなく、基礎となる概念を強化している。
+英語を学んだ人がスウェーデン語を見ると、HUND、HAND、VATTENはHOUND、HAND、WATERに似ていると気づくだろう。どちらもゲルマン語派の言語だからだ。日本語の「津波」は、TSUNAMIとして英語でもスペイン語でも使われている。
 
-LexiClashをスウェーデン語でプレイしてテストした。スウェーデン語は英語とゲルマン語根を共有するので、HUND、HAND、VATTENはすぐに認識できた。しかし興味深いのは、より明白でない接続だった。
+[KrollとStewart（1994年）](https://doi.org/10.1006/jmla.1994.1008)は、記憶の中の仕組みについて一つのモデルを提案した。二つの言語の単語は別々に保存されているが、共通の概念につながっているというものだ。この考え方なら、新しい単語はすでに持っている意味に結びつけられる。
 
-Adesopeら（2010）のメタ分析は、バイリンガル個人がモノリンガルよりも語彙テストで一貫して優れた成績を収めることを発見した ── 母語でさえ。複数の言語システムを管理することが、より柔軟で相互接続されたメンタルレキシコンを作るという理論だ。
-
-この恩恵を受けるのに別の言語に堪能である必要はない。コグネイト ── 言語間で起源を共有する単語 ── への基本的な露出だけで語彙ネットワークを強化できる。`,
+見た目が似ていて意味が違う単語には注意したい。スウェーデン語のGIFTは「毒」や「既婚の」で、贈り物ではない。和製英語にも同じ落とし穴がある。流暢に話せる必要はない。新しい単語に仲間がいないか考え、意味の横に書いておくだけで十分だ。`,
       },
       {
-        title: '実際に機能する日課',
-        content: `上記のテクニックは科学だ。しかし実装なしの科学はただのトリビア。実際に使った日課はこれだ。
+        title: '1日45分の日課',
+        content: `普段の1日に当てはめると、こうなる。
 
-朝（15分）：ワードゲームセッション。ボグルを2ラウンドプレイし、残りの時間で出会ったが定義できない単語を調べた。新しい単語はすぐノートに入れた。
+朝（15分）：ワードゲームを2、3ラウンド。意味を説明できない単語は、偶然見つけたものも含めてノートに書く。
 
-昼（15分）：間隔反復復習。ノートをめくり、スケジュールに基づいて期日の単語を復習した。定義を隠し、想起を試み、確認し、進む。
+昼（15分）：復習。意味を隠して思い出し、答えを確認する。出てこなかった単語は翌日もう一度見る。
 
-夜（15分）：読書。ノートを開いて15分読んだ。馴染みのない単語はすぐに記録した。
+夜（15分）：ノートを開いたまま読書。知らない単語をいくつか書き留める。読むのが嫌になるほど書かなくていい。
 
-これだけ。1日45分、3つの管理可能なチャンクに分割。キーインサイトは頻度が持続時間より重要ということ。15分×3セッションが45分×1セッションに毎回勝つ。各セッションが追加の検索機会で、セッション間の間隔が脳に統合の時間を与える。
+短い時間を3回に分けると、単語を思い出す機会が増え、予定にも組み込みやすい。
 
-譲れないルール：手書きする。24時間以内に単語を使う。週2回は他の人とプレイする。詰め込みなし。`,
+いくつか決まりを作っておこう。例文は自分で考える。新しい単語は1日以内に使う。ときどきほかの人と遊ぶ。「それ、どういう意味？」と聞いてくる相手は良いテストになる。そして、タイマーが鳴ったらやめる。`,
       },
       {
-        title: '進捗の測定（そしてそれは思っているものと違う）',
-        content: `30日の終わりに、ノートに523の単語があった。しかし生の数字はほぼ無意味。重要なのは保持と実用性だ。
+        title: '進み具合の測り方',
+        content: `月末に、何も見ないテストをしよう。意味をすべて隠し、リストを最初から最後まで確認する。自力で説明できた単語だけを数える。書き留めた数より少なくなるのが普通で、その差が、もう一度復習すべき単語を教えてくれる。
 
-3つの方法で自分をテストした。コールド想起テスト：447/523正解（85.5%）。ワードゲームパフォーマンス：ボグルスコアが22%増加、平均単語長が4.2から5.1文字に増加。会話での使用：友達が31回、聞いたことのない単語の使用をフラグした。
+ゲームの記録も参考になる。最初の週と最後の週で、平均スコアと長い単語の文字数を書いておく。盤面によって差が大きいので、最高記録だけでなく何ラウンドかを比べること。
 
-しかし本当に強調したいこと。500という数字は印象的だが、誤解を招く。語彙構築が離散的なアイテムの蓄積であることを示唆している。
+数そのものより、単語どうしのつながりが大事だ。[CollinsとLoftus（1975年）](https://doi.org/10.1037/0033-295x.82.6.407)は、意味の記憶をネットワークとして描いた。ある概念を思い浮かべると、関連する概念にも手が届きやすくなるという理論で、イメージとして役に立つ。
 
-そうではない。ネットワークの構築だ。実験の終わりまでに、メンタルレキシコンが違って感じた。既知の単語に新しい接続ができた。形態素的・概念的接続は新しい単語を覚えるだけでなく、語彙全体をよりアクセスしやすくした。
-
-結果を見始めるのに30日は必要ない。物理的なノートを手に入れよう。1日1つワードゲームをプレイしよう。新しい単語を3つ記録しよう。間隔反復で復習しよう。新しい単語を24時間以内に使おう。1日15〜20分だ。`,
+最後に、続けられるペースを選ぼう。1日3語なら1か月で約90語、復習を続ければ1年で約1,000語になる。30日で500語より地味だが、ずっと続けやすい。`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -485,247 +430,219 @@ Adesopeら（2010）のメタ分析は、バイリンガル個人がモノリン
     practice: '今すぐ練習',
   },
   es: {
-    title: 'Aprendi 500 palabras nuevas en 30 dias (Asi es exactamente como)',
-    subtitle: 'Repeticion espaciada, recuerdo activo, hacks de morfologia y rutinas diarias que realmente se quedan. Sin apps de flashcards.',
+    title: 'Aprendí 500 palabras nuevas en 30 días (Así es exactamente cómo)',
+    heading: 'Un plan de 30 días para aprender palabras nuevas',
+    subtitle: 'Repetición espaciada, recuerdo activo, trucos de morfología y rutinas diarias que de verdad se mantienen. Sin apps de tarjetas.',
     category: 'Aprendizaje',
     readTime: '12 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Obsesivo del vocabulario autodidacta que mantiene un diario de palabras, juega juegos de palabras competitivamente y una vez lloro de alegria por la palabra "defenestracion."',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Hace treinta dias, empece un experimento. Las reglas eran simples: aprender tantas palabras nuevas como fuera posible en un mes usando solo juegos de palabras y tecnicas respaldadas por investigacion. Sin cursos costosos. Sin tutores. Solo yo, un cuaderno, un cronometro y una cantidad vergonzosa de horas jugando Boggle.
+        content: `Imagina un mes con un solo objetivo: aprender todas las palabras nuevas que puedas con juegos de palabras, un cuaderno y un cronómetro. Sin curso de idiomas, sin profesor particular y sin app de tarjetas. Quinientas palabras en 30 días son unas 17 al día. Es una meta exigente, y el método funciona igual con un número más bajo.
 
-El resultado? 500 palabras nuevas. No palabras de "vagamente reconozco esto" — palabras que puedo definir, deletrear, usar en una oracion y (crucialmente) desplegar en un juego de palabras para que mis amigos lamenten haberme desafiado.
+Es sencillo porque se apoya en ideas que los psicólogos llevan más de un siglo estudiando: espaciar los repasos, sacar las palabras de la memoria en lugar de releerlas y aprenderlas por familias.
 
-Pero esto es lo que hizo este experimento diferente de cualquier otro intento de construccion de vocabulario: no use fuerza bruta. No me sente con flashcards por horas. En cambio, use una combinacion de tecnicas de ciencia cognitiva que los investigadores han refinado durante mas de un siglo.`,
+Lo que sigue es un plan para probar, con enlaces a los estudios para que puedas comprobarlos. Cuántas palabras aprendas dependerá de cuántas sean realmente nuevas para ti y de tu constancia con los repasos. Yo hago un juego de palabras, así que tómate mi entusiasmo por esa parte con cierta reserva.`,
       },
       {
-        title: 'El experimento de 30 dias: Reglas basicas',
-        content: `Antes de entrar en las tecnicas, los parametros. Porque "aprendi 500 palabras" no significa nada sin contexto.
+        title: 'Un plan de 30 días: reglas básicas',
+        content: `Antes de empezar conviene fijar las reglas, porque "aprendí 500 palabras" no dice mucho sin contexto.
 
-Para que cuente como "aprendida," tenia que poder producir la palabra de memoria, definirla correctamente, deletrearla correctamente y usarla en contexto. Esto es lo que los investigadores llaman "vocabulario productivo" — en oposicion al "vocabulario receptivo," que es solo reconocer una palabra al verla.
+¿Qué cuenta como aprendida? Una palabra que puedes sacar de la memoria, definir, escribir bien y usar en una frase. Es la diferencia entre el vocabulario productivo y el receptivo, que consiste solo en reconocer la palabra cuando la ves.
 
-Las palabras venian principalmente de juegos de palabras (Boggle, practica de Scrabble, crucigramas y puzzles diarios), complementado con lectura.
+¿De dónde salen las palabras? De juegos como Boggle, Scrabble, los crucigramas y los retos diarios, y también de la lectura. Si te cruzas con una que no conoces, apúntala.
 
-La inversion de tiempo fue de aproximadamente 45 minutos al dia. Quince minutos de juegos de palabras, quince de revision y quince de lectura. Las tecnicas estan disenadas para maximizar la retencion por minuto de estudio.
+¿Cuánto tiempo? Unos 45 minutos al día: quince de juego, quince de repaso y quince de lectura. Si no los tienes, empieza con quince y una meta más modesta.
 
-Para el dia 30, mi cuaderno tenia 523 entradas. Algunas eran oscuras. Algunas eran practicas. Y algunas eran simplemente deliciosas.`,
+En el cuaderno, escribe cada palabra con su definición y una frase de ejemplo. Habrá palabras prácticas, otras rarísimas y otras que apuntarás solo porque suenan bien.`,
       },
       {
-        title: 'Repeticion espaciada: La curva de Ebbinghaus que lo cambio todo',
-        content: `En 1885, un psicologo aleman llamado Hermann Ebbinghaus hizo algo que nadie habia hecho antes: midio sistematicamente cuan rapido los humanos olvidan las cosas. Su metodo fue brutal — memorizo listas de silabas sin sentido y luego se evaluo a intervalos crecientes.
+        title: 'La repetición espaciada y la curva del olvido',
+        content: `En 1885, el psicólogo alemán Hermann Ebbinghaus publicó algo poco común: mediciones sistemáticas de lo rápido que él mismo olvidaba. Memorizaba listas de sílabas sin sentido y se ponía a prueba tras pausas cada vez más largas.
 
-Lo que descubrio ahora se llama "curva del olvido," y es uno de los hallazgos mas replicados en toda la psicologia. Sin ninguna revision, olvidas aproximadamente el 70% de la informacion nueva dentro de 24 horas. Dentro de una semana, has perdido alrededor del 90%.
+En 2015, [unos investigadores repitieron el experimento](https://doi.org/10.1371/journal.pone.0120644) con una persona y obtuvieron una curva parecida. Se olvida rápido al principio y luego más despacio. En los dos casos se trataba de sílabas sin sentido, así que no esperes los mismos porcentajes con palabras reales, que son más fáciles de recordar.
 
-Pero — y esta es la parte crucial — cada vez que revisas la informacion en el momento correcto, la curva se aplana. La memoria se fortalece. Los intervalos entre revisiones necesarias se alargan.
+La solución es repasar antes de que la palabra se pierda e ir alargando los intervalos. [Una revisión de 317 experimentos](https://doi.org/10.1037/0033-2909.132.3.354) encontró que el mejor intervalo crece cuanto más tiempo quieres recordar algo.
 
-Esto es la repeticion espaciada: revisar informacion a intervalos gradualmente crecientes. Revision despues de 1 dia, luego 3, luego 7, luego 14, luego 30 dias.
-
-Un metaanalisis de Cepeda et al. (2006) analizo 254 estudios y encontro que la practica espaciada produjo retencion a largo plazo significativamente mejor que la practica masiva en practicamente todo tipo de material y grupo de edad.`,
+En un plan de 30 días puedes volver a cada palabra a los 1, 3, 7, 14 y 28 días. Son cifras orientativas y puedes moverlas según tu semana.`,
       },
       {
-        title: 'Recuerdo activo: Por que leer no es suficiente',
-        content: `Un error que cometi por anos: pensaba que leer era la mejor forma de construir vocabulario. Encontrar una palabra en contexto, buscarla, seguir adelante. Crecimiento natural y organico.
+        title: 'Recuerdo activo: por qué leer no es suficiente',
+        content: `Leer parece la forma natural de ampliar el vocabulario. Encuentras una palabra en contexto, la buscas y sigues adelante. Funciona, pero despacio, y una palabra que buscaste una sola vez se pierde con facilidad.
 
-No funciona. O mas bien, funciona, pero es increiblemente lento e ineficiente.
+El recuerdo activo añade el paso que falta. Tapas la definición e intentas decirla, o partes del significado e intentas dar con la palabra. Los juegos de palabras piden algo parecido: ves unas letras mezcladas y tienes que sacar la palabra tú.
 
-El problema es que leer es pasivo. Estas reconociendo palabras, no produciendolas. Tu cerebro hace el minimo trabajo necesario para extraer significado del texto.
+[Karpicke y Roediger (2008)](https://doi.org/10.1126/science.1152408) pidieron a unos estudiantes que aprendieran vocabulario extranjero. Examinarse varias veces mejoró mucho lo que recordaban después. Seguir estudiando palabras ya aprendidas no sirvió de mucho.
 
-El recuerdo activo es lo opuesto. En lugar de mirar una palabra y recordar su definicion (reconocimiento), empiezas con la definicion e intentas producir la palabra (recuerdo). O miras un conjunto de letras mezcladas e intentas formar palabras — que es exactamente lo que hacen los juegos de palabras.
-
-Karpicke y Roediger (2008) publicaron un estudio historico en Science mostrando que la practica de recuperacion produjo 80% mejor retencion a largo plazo que el estudio repetido del mismo material. Ochenta por ciento.
-
-Por eso los juegos de palabras son constructores de vocabulario tan efectivos. Cada vez que escaneas una cuadricula de letras y extraes una palabra del caos, estas haciendo recuerdo activo. El juego es la sesion de estudio — solo no te das cuenta porque te estas divirtiendo.`,
+El estudio no analizó juegos de palabras, así que aplicarlo a ellos es una deducción razonable y no un resultado. Probarlo es fácil: al acabar cada ronda, escribe de memoria tres palabras que hayas encontrado y lo que significan.`,
       },
       {
-        title: 'El efecto de evaluacion: El fracaso es el punto',
-        content: `El efecto de evaluacion — tambien llamado "aprendizaje mejorado por recuperacion" — es el hallazgo de que ser evaluado sobre material mejora la memoria mas que tiempo adicional de estudio.
+        title: 'Qué pasa cuando no logras recordar',
+        content: `¿Qué pasa si intentas recordar una palabra y no te sale? Resulta que eso también puede ayudar.
 
-La parte contraintuitiva: el efecto funciona incluso cuando respondes mal. Algunas investigaciones sugieren que los intentos fallidos de recuperacion, seguidos de retroalimentacion correcta, producen memorias mas fuertes que la recuperacion exitosa.
+[Kornell, Hays y Bjork (2009)](https://doi.org/10.1037/a0015729) encontraron que quienes intentaban responder, fallaban y luego veían la respuesta correcta aprendían más que quienes leían juntas la pregunta y la respuesta. La segunda parte importa tanto como la primera: si no llegas a ver la respuesta correcta, el error no te enseña nada.
 
-Kornell, Hays y Bjork (2009) demostraron esto en un estudio. Los participantes que intentaron y fallaron en responder preguntas, y luego recibieron la respuesta correcta, rindieron mejor en un examen final que los participantes que simplemente estudiaron las respuestas.
+Así que, cuando en una partida te suene una palabra y pienses "esto lo conozco, ¿qué era?", párate un momento e intenta adivinarlo. Después búscala enseguida.
 
-La implicacion para la construccion de vocabulario es profunda. Cuando encuentras una palabra desconocida en un juego y piensas "conozco esto... lo he visto antes..." — esa lucha, incluso si fallas, hace que tu cerebro trabaje mas duro. Y ese trabajo mas duro crea una huella de memoria mas fuerte.
-
-Por eso digo: no te desanimes cuando un juego de palabras te atasca. Cada palabra que no conoces es una oportunidad. Cada intento fallido de recuperacion esta preparando tu cerebro para el momento en que aprendas la respuesta.`,
+Con el cuaderno pasa lo mismo. No mires la definición al primer segundo. Date un poco de tiempo para buscarla en la memoria, aunque no la encuentres. Y si un juego te deja atascado, no te desanimes: es una ocasión para descubrir una palabra nueva.`,
       },
       {
-        title: 'Familias de palabras y morfologia: El codigo trampa del que nadie habla',
-        content: `Esta es la tecnica que hizo la mayor diferencia individual en mi experimento. Y esta sorprendentemente subutilizada.
+        title: 'Familias de palabras y morfología',
+        content: `La morfología estudia las partes de las palabras: prefijos, sufijos y raíces. En español, la mayor parte del vocabulario viene del latín, y esas piezas se repiten una y otra vez.
 
-La morfologia es el estudio de las partes de las palabras — prefijos, sufijos y raices. El espanol, al igual que el ingles, esta construido sobre raices latinas y griegas que siguen patrones. Una vez que aprendes los patrones, las palabras nuevas dejan de ser cadenas aleatorias de letras y se convierten en puzzles que puedes decodificar.
+Por ejemplo, EFÍMERO viene de una palabra griega que significa "que dura un día". Cuando lo sabes, EFEMÉRIDE deja de parecer tan rara.
 
-Un ejemplo. Digamos que aprendes EFIMERO. Si tambien aprendes que viene del griego "ephemeros" (que dura un dia), has desbloqueado una familia: EFIMERO, EFEMERA, EFEMERIDES. Una raiz, multiples palabras, todas conectadas.
+Con los prefijos y sufijos pasa lo mismo. DES-: HACER y DESHACER, CUBRIR y DESCUBRIR, ARMAR y DESARMAR. -CIÓN: EDUCAR y EDUCACIÓN, CREAR y CREACIÓN, IMAGINAR e IMAGINACIÓN.
 
-En espanol esto es aun mas poderoso. El prefijo DES- (negacion): HACER/DESHACER, CUBRIR/DESCUBRIR, ARMAR/DESARMAR. El sufijo -CION: EDUCAR/EDUCACION, CREAR/CREACION, IMAGINAR/IMAGINACION.
+Hay estudios en las aulas que lo respaldan. [Una revisión de 22 estudios](https://doi.org/10.3102/0034654309359353), desde preescolar hasta octavo grado, encontró que enseñar prefijos, sufijos y raíces favorece la lectura y la escritura, sobre todo cuando se combina con otra enseñanza de lectura. Se hicieron con niños, y no conozco una cifra fiable de cuánto acelera el aprendizaje de un adulto.
 
-Nation (2001) estimo que el conocimiento de aproximadamente 20 familias de palabras por semana puede construir vocabulario a aproximadamente cuatro veces la velocidad de aprender palabras individuales aisladamente.
-
-Para la segunda semana, estaba aprendiendo palabras a casi el doble de mi ritmo inicial. No porque estudiara mas duro, sino porque cada nueva palabra venia preconectada a palabras que ya conocia.`,
+En una partida se nota enseguida: si encuentras una palabra, busca el resto de la familia antes de seguir.`,
       },
       {
-        title: 'Transferencia translinguistica: La ventaja multilingue',
-        content: `Algo que no esperaba: jugar juegos de palabras en multiples idiomas me hizo mejor en vocabulario ingles.
+        title: 'Aprovechar otro idioma',
+        content: `Si sabes algo de otro idioma, aprovéchalo. Una palabra que se parece a otra que ya conoces cuesta menos.
 
-Suena paradojico, pero la investigacion lo respalda. Kroll y Stewart (1994) propusieron que las palabras en diferentes idiomas comparten conexiones conceptuales. Cuando aprendes una palabra en un idioma, no solo aprendes una etiqueta — estas fortaleciendo el concepto subyacente.
+Quien habla español tiene mucho ganado con las lenguas vecinas: el francés LUMINEUX se parece a LUMINOSO, y el inglés CORDIAL y el español CORAZÓN vienen del latín. Si estudias sueco y ya sabes inglés, HUND, HAND y VATTEN te recordarán a HOUND, HAND y WATER, porque las dos son lenguas germánicas.
 
-Lo probe jugando LexiClash en sueco. El sueco comparte raices germanicas con el ingles, asi que palabras como HUND, HAND y VATTEN eran inmediatamente reconocibles. Pero la parte interesante fueron las conexiones menos obvias.
+[Kroll y Stewart (1994)](https://doi.org/10.1006/jmla.1994.1008) propusieron un modelo de cómo podría funcionar esto en la memoria: las palabras de dos idiomas se guardan por separado, pero están unidas a conceptos comunes. Según esa idea, una palabra nueva puede engancharse a un significado que ya tienes.
 
-Un metaanalisis de Adesope et al. (2010) encontro que los individuos bilingues consistentemente superaban a los monolingues en pruebas de vocabulario — incluso en su idioma nativo. La teoria es que manejar multiples sistemas linguisticos crea un lexico mental mas flexible e interconectado.
-
-No necesitas ser fluido en otro idioma para beneficiarte. La exposicion basica a cognados — palabras que comparten origenes entre idiomas — puede fortalecer tu red de vocabulario. El frances LUMINEUX se relaciona obviamente con LUMINOSO. El sueco HAND conecta con MANO a traves de raices indoeuropeas.`,
+Cuidado con los falsos amigos. En inglés, EMBARRASSED significa "avergonzado", no "embarazada". No hace falta hablar el otro idioma con fluidez. Pregúntate si la palabra nueva tiene algún pariente y apúntalo junto a la definición.`,
       },
       {
-        title: 'Rutinas diarias que realmente funcionan',
-        content: `Las tecnicas de arriba son la ciencia. Pero ciencia sin implementacion es solo trivia. Te cuento la rutina diaria que use.
+        title: 'Una rutina diaria de 45 minutos',
+        content: `Así queda el plan en un día normal.
 
-Por la manana, quince minutos de juego de palabras. Jugaba dos rondas de Boggle y usaba el tiempo restante para buscar palabras que habia encontrado pero no podia definir. Palabras nuevas iban directo al cuaderno.
+Por la mañana, quince minutos de juego. Toda palabra que no sepas definir va al cuaderno, aunque la hayas encontrado de casualidad.
 
-Al mediodia, quince minutos de repeticion espaciada. Repasaba el cuaderno y revisaba palabras que correspondian segun mi calendario. Cubria la definicion, intentaba recordarla, verificaba, seguia.
+Al mediodía, quince minutos de repaso. Tapa las definiciones, intenta recordarlas y comprueba. Las que falles vuelven al día siguiente.
 
-Y por la noche, quince minutos de lectura. Leia quince minutos con el cuaderno abierto. Cualquier palabra desconocida se registraba inmediatamente.
+Por la noche, quince minutos de lectura con el cuaderno abierto. Apunta unas cuantas palabras, sin llegar a convertir la lectura en un castigo.
 
-Eso es todo. Cuarenta y cinco minutos al dia, divididos en tres bloques manejables. La intuicion clave es que la frecuencia importa mas que la duracion. Tres sesiones de 15 minutos superan a una sesion de 45 minutos cada vez.
+Tres sesiones cortas tienen una ventaja práctica sobre una larga: te dan más ocasiones de recordar cada palabra y caben mejor en el día.
 
-Reglas innegociables: Escribir a mano. Usar la palabra dentro de 24 horas. Jugar con otros al menos dos veces por semana. Sin atiborrar.`,
+Algunas reglas de la casa: inventa tú la frase de ejemplo. Usa la palabra antes de que pase un día. Juega de vez en cuando con otras personas, porque un rival que pregunta "¿y eso qué significa?" es un buen examen. Y para cuando suene el cronómetro.`,
       },
       {
-        title: 'Medir el progreso (y por que no es lo que piensas)',
-        content: `Al final de 30 dias, tenia 523 palabras en mi cuaderno. Pero el numero bruto es casi insignificante. Lo que importa es la retencion y la usabilidad.
+        title: 'Cómo medir el progreso',
+        content: `Al final del mes, haz una prueba en frío. Tapa todas las definiciones y repasa la lista entera. Cuenta solo las palabras que puedas definir sin ayuda. Lo normal es que sean menos de las que apuntaste, y esa diferencia te dice cuáles necesitan otra vuelta.
 
-Me evalue de tres formas. En recuerdo frio, 447 de 523 correctas (85.5%). En rendimiento de juegos, mis puntajes de Boggle aumentaron un 22%, y mi longitud promedio de palabra aumento de 4.2 a 5.1 letras. En uso conversacional, amigos senalaron 31 instancias donde use una palabra que no habian escuchado de mi antes.
+También puedes seguir tus partidas. Anota la puntuación media y la longitud de tus palabras más largas en la primera semana y en la última. Las cuadrículas varían mucho, así que compara varias rondas y no solo tu récord.
 
-Pero ojo. El numero 500 es impresionante pero tambien enganoso. Sugiere que construir vocabulario se trata de acumular elementos discretos.
+El total importa menos que las conexiones. [Collins y Loftus (1975)](https://doi.org/10.1037/0033-295x.82.6.407) describieron la memoria del significado como una red en la que pensar en un concepto facilita llegar a los cercanos. Es una teoría, pero una imagen útil.
 
-No lo es. Se trata de construir una red. Al final del experimento, mi lexico mental se sentia diferente. Palabras que ya conocia tenian nuevas conexiones. Las conexiones morfologicas y conceptuales no solo me ayudaron a recordar nuevas palabras — hicieron todo mi vocabulario mas accesible.
-
-No necesitas 30 dias para empezar a ver resultados. Consigue un cuaderno fisico. Juega un juego de palabras al dia. Registra tres palabras nuevas. Revisa con repeticion espaciada. Usa cada palabra nueva dentro de 24 horas. Quince a veinte minutos al dia.`,
+Después elige un ritmo que puedas mantener. Tres palabras al día son unas 90 al mes y cerca de 1.000 al año, si sigues repasando. Suena menos emocionante que 500 en 30 días y es mucho más llevadero.`,
       },
     ],
     backToBlog: 'Volver al blog',
-    tryDaily: 'Prueba el desafio diario',
+    tryDaily: 'Prueba el desafío diario',
     practice: 'Practica ahora',
   },
   ru: {
     title: 'Выучил 500 новых слов за 30 дней — и вот как я это сделал',
+    heading: 'План на 30 дней: как учить новые слова',
     subtitle: 'Интервальное повторение, активное припоминание, морфологические трюки и ежедневные привычки, которые действительно работают. Без приложений-карточек.',
     category: 'Обучение',
     readTime: '14 минут чтения',
     authorName: 'Ohad Fisher',
-    authorBio: 'Одержимый словарным запасом, который ведёт дневник слов, играет в словесные игры на конкурсной основе, и однажды пролил слёзы радости от слова «дефенестрация».',
+    authorBio: 'Основатель LexiClash. Пишет об играх в слова, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Тридцать дней назад я начал эксперимент. Правила были простые: выучить как можно больше новых слов за месяц, используя только словесные игры и исследованиями подтверждённые техники. Без дорогих курсов. Без репетиторов. Только я, блокнот, таймер и стыдное количество часов в Boggle.
+        content: `Представьте месяц с одной целью: выучить как можно больше новых слов с помощью словесных игр, блокнота и таймера. Без дорогих курсов, без репетитора и без приложения с карточками. Пятьсот слов за 30 дней — это примерно 17 слов в день. Цель непростая, но с меньшим числом метод работает точно так же.
 
-Результат? 523 новых слова. Не слова вроде «я где-то видел это» — слова, которые я могу определить, правильно написать, использовать в предложении и (самое главное) применить в словесной игре, чтобы мои друзья пожалели, что ввязались со мной.
+Он простой, потому что опирается на идеи, которые психологи изучают больше ста лет: растягивать повторения, доставать слова из памяти, а не перечитывать их, и учить слова семьями.
 
-Но что отличало этот эксперимент от других попыток расширить словарь: я не полагался на брутальные методы. Я не сидел часами с карточками. Вместо этого я применил комбинацию техник когнитивной науки, которые исследователи совершенствовали больше ста лет.`,
+Дальше идёт план, который можно попробовать, со ссылками на исследования, чтобы вы могли всё проверить. Сколько слов получится у вас, зависит от того, сколько из них действительно новые и насколько регулярно вы повторяете. Я сам разрабатываю словесную игру, так что делайте скидку на мой энтузиазм.`,
       },
       {
-        title: 'Эксперимент на 30 дней: базовые правила',
-        content: `Прежде чем переходить к техникам, давай обозначим параметры. Потому что «выучил 500 слов» — это ничего не говорит без контекста.
+        title: 'План на 30 дней: базовые правила',
+        content: `Сначала стоит договориться о правилах, потому что «выучил 500 слов» без контекста мало что значит.
 
-Что значит «выучил»? Я мог припомнить слово из памяти, правильно его определить, правильно написать и использовать в контексте. Это то, что исследователи называют «активный словарь» — в отличие от «пассивного словаря», когда ты просто узнаёшь слово при виде.
+Что считать выученным? Слово, которое вы можете вспомнить сами, объяснить, правильно написать и употребить в предложении. В этом разница между активным словарём и пассивным, когда слово просто узнаёшь в тексте.
 
-Откуда брались слова? В основном из словесных игр (Boggle, тренировка Scrabble, кроссворды, ежедневные словесные головоломки в LexiClash), плюс чтение.
+Откуда брать слова? Из игр вроде Boggle и Scrabble, кроссвордов и ежедневных головоломок, а ещё из чтения. Встретили незнакомое слово — запишите.
 
-Время, которое я тратил: примерно 45 минут в день. Пятнадцать минут на игры, пятнадцать на повторение, пятнадцать на чтение. Техники рассчитаны на максимальное удержание в расчёте на минуту учёбы.
+Сколько времени нужно? Около 45 минут в день: пятнадцать на игру, пятнадцать на повторение, пятнадцать на чтение. Если столько нет, начните с пятнадцати минут и цели поскромнее.
 
-К 30-му дню в моём блокноте было 523 записи. Некоторые слова были экзотичные. Некоторые практичные. А некоторые просто восхитительные.`,
+В блокноте записывайте к каждому слову определение и пример. Какие-то слова пригодятся, какие-то окажутся странными, а какие-то просто приятно звучат.`,
       },
       {
-        title: 'Интервальное повторение: кривая Эббингауза, изменившая всё',
-        content: `В 1885 году немецкий психолог Герман Эббингауз сделал что-то революционное: он систематически измерил, насколько быстро люди забывают информацию. Его метод был жёсткий — он зубрил списки бессмысленных слогов и тестировал себя через растущие интервалы.
+        title: 'Интервальное повторение и кривая забывания',
+        content: `В 1885 году немецкий психолог Герман Эббингауз опубликовал необычную работу: он систематически измерил, как быстро забывает сам. Он заучивал списки бессмысленных слогов и проверял себя через всё более длинные промежутки.
 
-То, что он открыл, теперь называется «кривой забывания», и это один из самых воспроизводимых результатов во всей психологии. Без повторения ты забываешь примерно 70% новой информации за 24 часа. Через неделю теряешь примерно 90%.
+В 2015 году [исследователи повторили его эксперимент](https://doi.org/10.1371/journal.pone.0120644) с одним участником и получили похожую кривую. Сначала забывание идёт быстро, потом замедляется. В обоих случаях речь о бессмысленных слогах, поэтому переносить точные проценты на настоящие слова не стоит: их запомнить легче.
 
-Но — и это критическая часть — каждый раз, когда ты повторяешь информацию в правильный момент, кривая выравнивается. Память усиливается. Интервалы между повторениями становятся длиннее.
+Вывод простой: повторять слово, пока оно не забылось, и постепенно увеличивать промежутки. [Обзор 317 экспериментов](https://doi.org/10.1037/0033-2909.132.3.354) показал, что лучший интервал между повторениями тем длиннее, чем дольше вы хотите помнить материал.
 
-Это интервальное повторение: повторять информацию с постепенно растущими интервалами. Повторение через 1 день, потом через 3, потом 7, потом 14, потом 30 дней. Каждое повторение делает воспоминание более прочным.
-
-Метаанализ Cepeda et al. (2006) проанализировал 254 исследования и обнаружил, что интервальная практика производит значительно лучшее долгосрочное удержание, чем массивная практика (зубрёжка), почти для всех типов материала и возрастных групп.`,
+В плане на 30 дней можно возвращаться к каждому слову через 1, 3, 7, 14 и 28 дней. Это ориентир, и его можно подстроить под свою неделю.`,
       },
       {
         title: 'Активное припоминание: почему чтения недостаточно',
-        content: `Ошибка, которую я совершал годами: я думал, что чтение — лучший способ расширить словарь. Встретишь слово в контексте, посмотришь перевод, идёшь дальше. Естественный, органичный рост.
+        content: `Чтение кажется самым естественным способом расширить словарь. Встретил слово в тексте, посмотрел значение, пошёл дальше. Это работает, но медленно, а слово, которое посмотрели один раз, легко забывается.
 
-Это не работает. Вернее, работает, но невероятно медленно и неэффективно.
+Активное припоминание добавляет недостающий шаг. Вы закрываете определение и пытаетесь его назвать или, наоборот, по значению вспоминаете слово. Словесные игры требуют чего-то похожего: перед вами перемешанные буквы, и слово из них нужно достать самому.
 
-Проблема в том, что чтение пассивно. Ты узнаёшь слова, не производя их. Мозг делает минимум, необходимый для извлечения смысла.
+[Карпике и Рёдигер (2008)](https://doi.org/10.1126/science.1152408) просили студентов учить иностранные слова. После повторных проверок студенты потом вспоминали намного больше слов. Продолжать зубрить уже выученные слова пользы не давало.
 
-Активное припоминание — противоположность. Вместо того чтобы посмотреть на слово и вспомнить определение (узнавание), ты начинаешь с определения и пытаешься произвести слово (припоминание). Или видишь перемешанные буквы и пытаешься составить слова — именно это делают словесные игры.
-
-Karpicke и Roediger (2008) опубликовали во время исследование в Science, которое показало, что практика припоминания дала на 80% лучшее долгосрочное удержание, чем повторное изучение того же материала. 80 процентов! Усилие припомнить слово из памяти — вот что закрепляет его.
-
-Поэтому словесные игры — такие эффективные инструменты для расширения словаря. Каждый раз, когда ты сканируешь сетку букв и вытягиваешь слово из хаоса, ты занимаешься активным припоминанием. Игра — это учебная сессия. Просто ты не замечаешь этого, потому что веселишься.`,
+Словесные игры в этом исследовании не проверяли, поэтому перенос на них — разумное предположение, а не результат. Попробовать легко: после каждого раунда запишите по памяти три найденных слова и их значения.`,
       },
       {
-        title: 'Эффект тестирования: неудача — это цель',
-        content: `Эффект тестирования — также называемый «обучение, усиленное припоминанием» — это открытие, что тестирование на материале улучшает память лучше, чем дополнительное время на учёбу.
+        title: 'Что происходит, когда вспомнить не удалось',
+        content: `А что, если вспомнить не получилось? Оказывается, и это может помочь.
 
-Контринтуитивная часть: эффект работает даже когда ты отвечаешь неправильно. Некоторые исследования предполагают, что неудачные попытки припомнить, за которыми следует правильная обратная связь, создают более сильные воспоминания, чем успешное припоминание.
+[Корнелл, Хейс и Бьорк (2009)](https://doi.org/10.1037/a0015729) обнаружили, что люди, которые пытались ответить, ошибались и затем видели правильный ответ, учились лучше тех, кто просто читал вопрос вместе с ответом. Вторая часть не менее важна, чем первая: если правильный ответ так и не увидеть, от ошибки мало толку.
 
-Kornell, Hays и Bjork (2009) доказали это в исследовании. Участники, которые пытались и не смогли ответить на вопросы, а потом получили правильный ответ, показали лучше результаты на финальном тесте, чем участники, которые просто изучили ответы.
+Поэтому, когда в игре попадается знакомое на вид слово и вы думаете «где-то я его видел, что же оно значит», остановитесь и попробуйте угадать. А потом сразу загляните в словарь.
 
-Смысл для расширения словаря глубок. Когда ты встречаешь незнакомое слово в игре и думаешь «я его знаю... где-то видел... что это значит...» — эта борьба, даже если ты проиграешь, заставляет мозг работать интенсивнее. И интенсивная работа создаёт более прочную память.
-
-Поэтому я говорю: не отчаивайся, когда словесная игра тебя ставит в тупик. Каждое незнакомое слово — это возможность. Каждая неудачная попытка припомнить подготавливает мозг к моменту, когда ты узнаешь правильный ответ.`,
+С блокнотом то же самое. Не подглядывайте через секунду, дайте себе немного времени поискать ответ в памяти. И не расстраивайтесь, если игра поставила вас в тупик: это повод узнать новое слово.`,
       },
       {
-        title: 'Словесные семейства: хак, о котором никто не говорит',
-        content: `Это техника сделала наибольшую разницу в моём эксперименте. И её удивительно мало используют.
+        title: 'Семьи однокоренных слов',
+        content: `Морфология изучает части слова: приставки, корни и суффиксы. В русском языке они видны особенно хорошо, и один знакомый корень помогает понять целую группу слов.
 
-Морфология — это изучение частей слов: приставок, суффиксов, корней. Русский язык, как и английский, построен на латинских, греческих и славянских корнях, которые следуют паттернам. Раз ты узнаёшь паттерны, новые слова перестают быть случайной цепочкой букв и становятся головоломками, которые ты можешь разгадать.
+Возьмите корень ВОД-: ВОДА, ВОДНЫЙ, ПОДВОДНЫЙ, ВОДОВОЗ, ВОДОПАД. Или суффикс -ОСТЬ, который делает из прилагательного существительное: МУДРЫЙ и МУДРОСТЬ, ЧЕСТНЫЙ и ЧЕСТНОСТЬ. С заимствованиями это тоже работает: ЭФЕМЕРНЫЙ происходит от греческого слова «однодневный», и после этого ЭФЕМЕРИДЫ уже не кажутся такими странными.
 
-Пример. Допустим, ты выучил слово ЭФЕМЕРНЫЙ. Если ты также узнаёшь, что оно приходит от греческого «ephemeros» (длящийся день), ты разблокировал семейство: ЭФЕМЕРНЫЙ, ЭФЕМЕРИДНЫЙ. Один корень, несколько слов, все связанные.
+У этого подхода есть подтверждения из школьной практики. [Обзор 22 исследований](https://doi.org/10.3102/0034654309359353), от дошкольников до восьмого класса, показал, что изучение приставок, суффиксов и корней помогает чтению и письму, особенно вместе с другими занятиями по чтению. Исследования проводились с детьми, и надёжной цифры о том, насколько быстрее так учится взрослый, я не знаю.
 
-На русском это ещё более мощно. Приставка ПРЕ-: ПРЕВОСХОДНЫЙ, ПРЕИМУЩЕСТВО, ПРЕВРАТНЫЙ. Суффикс -НОСТЬ: КРАСОТА/КРАСИВОСТЬ, МУДРОСТЬ, ЧЕСТНОСТЬ. Корень ВОДА: ВОДА, ВОДНЫЙ, ПОДВОДНЫЙ, ВОДОВОД, ВОДОВОЗ.
-
-Nation (2001) оценивал, что знание примерно 20 словесных семейств в неделю может расширять словарь примерно в четыре раза быстрее, чем изучение отдельных слов в изоляции.
-
-На второй неделе я учил слова почти в два раза быстрее, чем в начале. Не потому что учился интенсивнее, а потому что каждое новое слово приходило уже связанным с известными мне словами. Сеть делала тяжёлую работу.`,
+В игре польза видна сразу: нашли слово — поищите на поле его родственников.`,
       },
       {
-        title: 'Языковой перенос: преимущество многоязычия',
-        content: `Что-то неожиданное: игра в словесные игры на нескольких языках улучшила мой английский словарь.
+        title: 'Как помогает другой язык',
+        content: `Если вы немного знаете другой язык, пользуйтесь этим. Слово, похожее на уже знакомое, выучить легче.
 
-Звучит парадоксально, но исследования это поддерживают. Kroll и Stewart (1994) предложили, что слова на разных языках разделяют концептуальные связи. Когда ты учишь слово на одном языке, ты не только учишь ярлык — ты укрепляешь основную концепцию.
+Русские ВОДА, СЕСТРА и ТРИ — родственники английских WATER, SISTER и THREE, потому что оба языка происходят от общего индоевропейского предка. А тем, кто учит шведский после английского, HUND, HAND и VATTEN напомнят HOUND, HAND и WATER.
 
-Я тестировал это, играя в LexiClash на шведском. Шведский разделяет германские корни с английским, поэтому слова как HUND, HAND, VATTEN были сразу узнаваемы. Но интересная часть была менее очевидные связи. Одно шведское слово открывало несколько английских.
+[Кролл и Стюарт (1994)](https://doi.org/10.1006/jmla.1994.1008) предложили модель того, как это может быть устроено в памяти: слова двух языков хранятся отдельно, но связаны с общими понятиями. Тогда новое слово может прикрепиться к значению, которое у вас уже есть.
 
-Метаанализ Adesope et al. (2010) обнаружил, что двуязычные люди постоянно перевосходили одноязычных на тестах словаря — даже на родном языке. Теория: управление несколькими языковыми системами создаёт более гибкий и взаимосвязанный ментальный лексикон.
-
-Тебе не нужно быть беглым в другом языке, чтобы получить пользу. Базовое знакомство с когнатами — словами, которые разделяют происхождение между языками — может укрепить твою словесную сеть. Французское LUMINEUX явно связано с английским LUMINOUS. Русское ВОДА связано с английским WATER через индоевропейские корни.`,
+Остерегайтесь ложных друзей переводчика: английское MAGAZINE — это журнал, а не магазин. Свободно говорить на втором языке не нужно. Просто спросите себя, есть ли у нового слова родственник, и запишите его рядом с определением.`,
       },
       {
-        title: 'Ежедневные привычки, которые действительно работают',
-        content: `Техники выше — это наука. Но наука без реализации — просто мелочи. Вот ежедневная рутина, которую я использовал.
+        title: 'Распорядок на 45 минут в день',
+        content: `Вот как план выглядит в обычный день.
 
-Утро (15 минут): Сессия словесной игры. Я играл два раунда Boggle и использовал оставшееся время, чтобы найти слова, которые я встретил, но не мог определить. Новые слова шли сразу в блокнот.
+Утро (15 минут): словесная игра. Каждое слово, которое вы не можете объяснить, отправляется в блокнот, даже если вы нашли его случайно.
 
-День (15 минут): Интервальное повторение. Я просматривал блокнот и повторял слова, которые были запланированы по моему графику. Закрывал определение, пытался вспомнить, проверял, продолжал.
+День (15 минут): повторение. Закройте определения, попробуйте вспомнить и проверьте себя. К словам, которые не вспомнились, вернитесь завтра.
 
-Вечер (15 минут): Чтение. Я читал 15 минут с открытым блокнотом. Любое незнакомое слово записывалось сразу.
+Вечер (15 минут): чтение с открытым блокнотом. Выпишите несколько незнакомых слов, но не столько, чтобы чтение превратилось в наказание.
 
-Вот и всё. 45 минут в день, разделённые на три управляемых блока. Ключевое понимание: частота важнее длительности. Три 15-минутные сессии бьют одну 45-минутную каждый раз.
+У трёх коротких занятий есть практическое преимущество перед одним длинным: больше возможностей вспомнить каждое слово, и их проще вписать в день.
 
-Железные правила: Пиши вручную. Используй слово в течение 24 часов. Играй с другими хотя бы два раза в неделю. Без зубрёжки.`,
+Несколько домашних правил: придумывайте примеры сами. Используйте новое слово в течение суток. Иногда играйте с другими людьми, ведь соперник, который спрашивает «а что это значит?», — отличная проверка. И останавливайтесь, когда сработал таймер.`,
       },
       {
-        title: 'Измерение прогресса (и почему это не то, что ты думаешь)',
-        content: `На 30-й день я имел 523 слова в блокноте. Но сырое число почти ничего не значит. Что важно — это удержание и практичность.
+        title: 'Как измерить прогресс',
+        content: `В конце месяца устройте проверку без подготовки. Закройте все определения и пройдите весь список. Считайте только те слова, которые смогли объяснить без подсказки. Скорее всего, их будет меньше, чем записано. Это нормально, и разница покажет, что стоит повторить ещё раз.
 
-Я себя тестировал тремя способами. Холодное припоминание: 447 из 523 правильно (85.5%). Производительность в игре: мои очки в Boggle выросли на 22%, средняя длина слова выросла с 4.2 до 5.1 букв. Использование в беседе: друзья отметили 31 случай, когда я использовал слово, которое они от меня не слышали раньше.
+Можно следить и за игрой. Запишите средний счёт и длину самых длинных слов в первую и в последнюю неделю. Поля сильно отличаются друг от друга, поэтому сравнивайте несколько раундов, а не только рекорд.
 
-Но вот что: число 500 впечатляет, но и обманчиво. Оно предполагает, что расширение словаря — это накопление дискретных элементов.
+Общее число не так важно, как связи между словами. [Коллинз и Лофтус (1975)](https://doi.org/10.1037/0033-295x.82.6.407) описали память на значения как сеть: мысль об одном понятии облегчает доступ к соседним. Это теория, но образ полезный.
 
-Это не так. Это построение сети. К концу эксперимента мой ментальный лексикон ощущался по-другому. Слова, которые я уже знал, получили новые связи. Морфологические и концептуальные связи не только помогли мне вспомнить новые слова — они сделали весь мой словарь более доступным.
-
-Тебе не нужно 30 дней, чтобы начать видеть результаты. Возьми физический блокнот. Играй в словесную игру один раз в день. Запиши три новых слова. Повтори с интервальным повторением. Используй каждое новое слово в течение 24 часов. 15-20 минут в день.`,
+А потом выберите темп, который сможете держать. Три слова в день — это около 90 за месяц и примерно 1000 за год, если продолжать повторять. Звучит скромнее, чем 500 за 30 дней, зато с этим гораздо легче жить.`,
       },
     ],
     backToBlog: 'Вернуться в блог',
-    tryDaily: 'Попробуй ежедневный вызов',
-    practice: 'Практикуйся сейчас',
+    tryDaily: 'Попробуйте ежедневный вызов',
+    practice: 'Начать практику',
   },
 };

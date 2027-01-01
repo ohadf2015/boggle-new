@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
 import Link from 'next/link';
 import { CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Prose, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         'es-CO': `${BASE_URL}/es/lexiclash-contra-wordle`,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: hasBodyInLocale('/lexiclash-neged-wordle', locale), follow: true },
   };
 }
 

@@ -350,21 +350,21 @@ const es: LocaleContent = {
   ogDescription: 'Juegos de palabras multijugador en vivo a los que se unen con un codigo. Sin descarga, sin registro. Cualquier dispositivo. 7 días gratis.',
   twitterTitle: 'Juegos de palabras para el aula — Gratis',
   twitterDescription: 'Juegos de palabras multijugador en vivo. Sin inicio de sesion, sin descargas. 7 días gratis.',
-  heroTitle: 'Juegos de palabras para el aula — sin inicio de sesion, sin descargas, sin preparacion.',
-  intro: 'La mayoria de los juegos de aula requieren cuentas de estudiantes, una instalacion de aplicacion, o ambos. LexiClash solo necesita un codigo de 6-characteros. Proyectalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase esta jugando un juego de palabras en vivo en segundos — basado en navegador, nada que instalar. La mecanica de juego de formacion de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografia y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparacion realmente cero. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
-  geoQuestion: 'Como se juegan juegos de palabras en el aula sin cuentas de estudiantes?',
+  heroTitle: 'Juegos de palabras para el aula — sin inicio de sesión, sin descargas, sin preparación.',
+  intro: 'La mayoría de los juegos de aula requieren cuentas de estudiantes, una instalación de aplicación, o ambos. LexiClash solo necesita un código de 6 caracteres. Proyéctalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase está jugando un juego de palabras en vivo en segundos — basado en navegador, nada que instalar. La mecánica de juego de formación de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografía y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparación realmente cero. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
+  geoQuestion: '¿Cómo se juegan juegos de palabras en el aula sin cuentas de estudiantes?',
   ctaStart: 'Prueba una partida de clase',
   ctaCduel: 'Ejecutar un duelo 1v1',
   ctaMiddleSchool: 'Juegos de escuela secundaria',
-  fitsTitle: 'Disenado para aulas reales',
+  fitsTitle: 'Diseñado para aulas reales',
   fits: [
     {
       title: 'Juega en menos de un minuto',
-      desc: 'Sin registro de cuenta, sin instalacion de aplicacion, sin flujo de aprobacion. Genera un codigo, proyectalo, los estudiantes se unen e inmediatamente juegan.'
+      desc: 'Sin registro de cuenta, sin instalación de aplicación, sin flujo de aprobación. Genera un código, proyéctalo, los estudiantes se unen e inmediatamente juegan.'
     },
     {
       title: 'En cualquier dispositivo',
-      desc: 'Telefonos, tabletas, laptops o una mezcla en una sala. Sin WiFi necesario — funciona en punto de acceso, red escolar, o internet en casa.'
+      desc: 'Teléfonos, tabletas, laptops o una mezcla en una sala. Sin WiFi necesario — funciona en punto de acceso, red escolar, o internet en casa.'
     },
     {
       title: 'Construye con tus propias palabras',
@@ -372,15 +372,15 @@ const es: LocaleContent = {
     },
     {
       title: 'Retroalimentacion en tiempo real',
-      desc: 'Ve cada palabra a medida que llega. Revisa los resultados juntos — a los ninos les encanta ver las puntuaciones mas altas y ver quien obtuvo las palabras dificiles.'
+      desc: 'Ve cada palabra a medida que llega. Revisa los resultados juntos — a los niños les encanta ver las puntuaciones más altas y ver quién obtuvo las palabras difíciles.'
     },
     {
       title: 'Todas las edades bienvenidas',
-      desc: 'Primaria (practica de ortografia), secundaria (raices de palabras, vocabulario), preparatoria (anagramas y patrones), ESL. Un mecanismo, dificultad infinita.'
+      desc: 'Primaria (práctica de ortografía), secundaria (raíces de palabras, vocabulario), preparatoria (anagramas y patrones), ESL. Un mecanismo, dificultad infinita.'
     },
     {
       title: 'Funciona en tecnologia antigua',
-      desc: 'Sin GPU requerida, sin graficos sofisticados. Se ejecuta sin problemas en cualquier navegador escolar de los ultimos 10 anos.'
+      desc: 'Sin GPU requerida, sin gráficos sofisticados. Se ejecuta sin problemas en cualquier navegador escolar de los últimos 10 años.'
     }
   ],
   stepsTitle: 'En vivo en tres pasos',
@@ -390,58 +390,58 @@ const es: LocaleContent = {
       d: 'Usa un banco de palabras integrado (6 idiomas, todas las edades) o carga tu propio CSV en segundos.'
     },
     {
-      t: 'Proyecta el codigo',
-      d: 'Obtiene un codigo de sala de 6-characteros. Lanzalo en la pizarra, pantalla, o dictalo en voz alta. Los estudiantes lo escriben para unirse.'
+      t: 'Proyecta el código',
+      d: 'Obtiene un código de sala de 6 caracteres. Lánzalo en la pizarra, pantalla, o díctalo en voz alta. Los estudiantes lo escriben para unirse.'
     },
     {
       t: 'Juega + revisa',
-      d: 'El temporizador comienza, los ninos compiten para encontrar palabras. Despues de la ronda, revisa el tablero en vivo — todos ven lo que se perdio, lo que se encontro, lo que fue dificil.'
+      d: 'El temporizador comienza, los niños compiten para encontrar palabras. Después de la ronda, revisa el tablero en vivo — todos ven lo que se perdió, lo que se encontró, lo que fue difícil.'
     }
   ],
   faqTitle: 'Preguntas frecuentes',
   faqs: [
     {
-      q: 'Necesitan los estudiantes crear una cuenta?',
-      a: 'No. Solo escriben el codigo de sala de 6-characteros en la pantalla de union. Cero friccion, cero configuracion.'
+      q: '¿Necesitan los estudiantes crear una cuenta?',
+      a: 'No. Solo escriben el código de sala de 6 caracteres en la pantalla de unión. Cero fricción, cero configuración.'
     },
     {
-      q: 'Que pasa si los estudiantes no tienen un dispositivo?',
-      a: 'Un dispositivo por pareja o grupo pequeno funciona bien. Los juegos multijugador (Boggle, Word Hunt) son cooperativos o competitivos por equipo, no individuales.'
+      q: '¿Qué pasa si los estudiantes no tienen un dispositivo?',
+      a: 'Un dispositivo por pareja o grupo pequeño funciona bien. Los juegos multijugador (Boggle, Word Hunt) son cooperativos o competitivos por equipo, no individuales.'
     },
     {
-      q: 'Puedo usar mi propia lista de palabras?',
-      a: 'Si. Carga un archivo CSV o pega una lista antes de jugar. El juego la usara para esa sesion. Excelente para unidades de vocabulario, pruebas de ortografia, o temas de ESL.'
+      q: '¿Puedo usar mi propia lista de palabras?',
+      a: 'Sí. Carga un archivo CSV o pega una lista antes de jugar. El juego la usará para esa sesión. Excelente para unidades de vocabulario, pruebas de ortografía, o temas de ESL.'
     },
     {
-      q: 'Que idiomas son compatibles?',
-      a: 'Ingles, hebreo (RTL), sueco, japones, espanol y ruso. Todos los juegos, todas las listas de palabras, i18n completo.'
+      q: '¿Qué idiomas son compatibles?',
+      a: 'Inglés, hebreo (RTL), sueco, japonés, español y ruso. Todos los juegos, todas las listas de palabras, i18n completo.'
     },
     {
-      q: 'Cuanto cuesta?',
+      q: '¿Cuánto cuesta?',
       a: 'El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles.'
     },
     {
-      q: 'Funcionara en nuestro WiFi escolar?',
-      a: 'Casi con seguridad. Es una aplicacion web estandar (sin WebGL, sin peer-to-peer). Si tu escuela permite YouTube o Google Classroom, LexiClash funciona.'
+      q: '¿Funcionará en nuestro WiFi escolar?',
+      a: 'Casi con seguridad. Es una aplicación web estándar (sin WebGL, sin peer-to-peer). Si tu escuela permite YouTube o Google Classroom, LexiClash funciona.'
     }
   ],
-  moreTitle: 'Mas para maestros',
+  moreTitle: 'Más para maestros',
   moreCards: [
     {
       title: 'Juegos de maestro sustituto',
-      sub: 'Juegos de palabras sin preparacion para cualquier clase en menos de 2 minutos. Funciona en cualquier dispositivo.'
+      sub: 'Juegos de palabras sin preparación para cualquier clase en menos de 2 minutos. Funciona en cualquier dispositivo.'
     },
     {
       title: 'Juegos de palabras de campana sonadora',
-      sub: 'Desafios de palabras diarios rapidos — perfecto para descansos cerebrales y ejercicios de vocabulario.'
+      sub: 'Desafíos de palabras diarios rápidos — perfecto para descansos cerebrales y ejercicios de vocabulario.'
     },
     {
       title: 'Centro de educacion',
-      sub: 'Guias de juegos de palabras, estrategias de ensenanza, y planes de lecciones comunitarias.'
+      sub: 'Guías de juegos de palabras, estrategias de enseñanza, y planes de lecciones comunitarias.'
     }
   ],
   finalTitle: 'Comienza uno ahora',
-  finalBody: 'Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Elige una lista de palabras, proyecta el codigo de sala, y la sala esta jugando en menos de un minuto.',
+  finalBody: 'Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Elige una lista de palabras, proyecta el código de sala, y la sala está jugando en menos de un minuto.',
   finalCta: 'Prueba una partida de clase'
 };
 

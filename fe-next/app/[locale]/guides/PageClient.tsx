@@ -168,14 +168,14 @@ const guidesContent: Record<string, {
     },
   },
   es: {
-    title: 'Guias de Estrategia LexiClash',
-    subtitle: 'Domina cada modo de juego con estrategias expertas, consejos y tecnicas.',
+    title: 'Guías de Estrategia LexiClash',
+    subtitle: 'Domina cada modo de juego con estrategias expertas, consejos y técnicas.',
     quickStart: '¿Nuevo en LexiClash? Empieza con el modo Clásico. Es la forma más rápida de aprender el escaneo de cuadrícula bajo presión de tiempo. Blast tiene más sentido después de algunas partidas Clásicas — el sistema de combos encaja en cuanto ya sabes encontrar palabras. Word Hunt funciona con una lógica distinta; recompensa la paciencia sobre la velocidad. Cada guía cubre patrones de puntuación específicos para ese modo.',
     generalTips: 'En todos los modos, las letras E, A, O, S, R y N son las más frecuentes — entrena el ojo para detectarlas primero. Los sufijos -AR, -ER, -ANDO y -CIÓN son puntos rápidos sobre cualquier raíz. Si te quedas bloqueado después de 30 segundos, revisa el centro del tablero. La mayoría de jugadores escanea los bordes primero y pierde palabras en el medio. Dos patrones más que vale la pena aprender: los plurales son puntos gratis — si encontraste GATO, busca GATOS de inmediato. Antes de que se acabe el tiempo, un rápido vistazo a palabras cortas (ES, UN, SI, YA, VA) puede sumar 10–20 puntos extra. Estos pequeños hábitos se acumulan rápido, especialmente en Blast donde cada segundo entre palabras alimenta el multiplicador de combo.',
     guides: [
-      { slug: 'classic-strategy', title: 'Estrategia Modo Clasico', description: 'Aprende patrones de escaneo, gestion del tiempo y estrategias de puntuacion.', icon: 'classic' },
+      { slug: 'classic-strategy', title: 'Estrategia Modo Clásico', description: 'Aprende patrones de escaneo, gestión del tiempo y estrategias de puntuación.', icon: 'classic' },
       { slug: 'blast-strategy', title: 'Dominio Modo Blast', description: 'Desbloquea el sistema de combos, domina efectos de fichas y encadena puntajes masivos.', icon: 'blast' },
-      { slug: 'word-hunt-strategy', title: 'Estrategia Word Hunt', description: 'Domina la eliminacion, colocacion de vocales e interpretacion de pistas.', icon: 'wordHunt' },
+      { slug: 'word-hunt-strategy', title: 'Estrategia Word Hunt', description: 'Domina la eliminación, colocación de vocales e interpretación de pistas.', icon: 'wordHunt' },
     ],
     faqHeading: 'Preguntas frecuentes',
     faq: [
@@ -200,7 +200,7 @@ const guidesContent: Record<string, {
         { label: 'Mejores alternativas a Boggle en 2026', href: '/en/blog/best-boggle-alternatives-2026' },
         { label: 'Boggle vs. Scrabble — ¿cuál es mejor?', href: '/en/blog/boggle-vs-scrabble' },
         { label: 'Los mejores juegos de palabras online', href: '/en/best-online-word-games' },
-        { label: 'Herramienta de resolucion de palabras y anagramas', href: '/es/tools/word-solver' },
+        { label: 'Herramienta de resolución de palabras y anagramas', href: '/es/tools/word-solver' },
       ],
     },
   },

@@ -23,11 +23,11 @@ const metaTitles: Record<string, string> = {
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'What spelling bee champions know that classrooms don\'t: orthographic mapping, retrieval practice, and the pressure paradox. Science-backed vocabulary strategies for students and teachers.',
-  he: 'מה שמנצחי חידוני האיות יודעים שהכיתות לא: מיפוי אורתוגרפי, תרגול אחזור ופרדוקס הלחץ. אסטרטגיות אוצר מילים מבוססות מחקר.',
-  sv: 'Vad stavningsmästare vet som klassrum inte vet: ortografisk kartläggning, återhämtningsträning och tryckets paradox. Forskningsbaserade vokabylärstrategier.',
-  ja: 'スペリングビーチャンピオンが知っていること：正書法マッピング、検索練習、そしてプレッシャーの逆説。科学的根拠のある語彙戦略。',
-  es: 'Lo que los campeones de ortografía saben y las aulas no: mapeo ortográfico, práctica de recuperación y la paradoja de la presión. Estrategias de vocabulario basadas en ciencia.',
+  en: 'What spelling bees can teach about memory: how spelling, sound and meaning connect, why testing yourself helps, and study ideas for students and teachers.',
+  he: 'מה חידוני איות מלמדים על הזיכרון: איך איות, צליל ומשמעות מתחברים, למה כדאי לבחון את עצמנו, ורעיונות לתלמידים ולמורים.',
+  sv: 'Vad stavningstävlingar lär oss om minnet: hur stavning, ljud och betydelse hänger ihop, varför det hjälper att testa sig själv, och idéer för elever och lärare.',
+  ja: 'スペリングビーから学ぶ記憶のしくみ。綴り、音、意味のつながり、自分をテストする効果、生徒と先生のための学習アイデア。',
+  es: 'Qué enseñan los concursos de ortografía sobre la memoria: cómo se unen letras, sonido y significado, por qué ayuda ponerse a prueba, e ideas para clase.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -69,29 +69,39 @@ export default async function SpellingBeeSciencePage({ params }: PageProps) {
         dateModified={DATE_MODIFIED}
         citations={[
           {
-            title: 'Orthographic mapping in the acquisition of sight word reading, spelling memory, and vocabulary learning — Ehri (2014)',
-            url: 'https://www.researchgate.net/publication/265850163',
-            publisher: 'Scientific Studies of Reading',
+            title: 'Orthographic Mapping in the Acquisition of Sight Word Reading, Spelling Memory, and Vocabulary Learning',
+            url: 'https://doi.org/10.1080/10888438.2013.819356',
+            publisher: 'Scientific Studies of Reading (Ehri, 2014)',
           },
           {
-            title: 'The Power of Testing Memory: Basic Research and Implications for Educational Practice — Roediger & Karpicke (2006)',
-            url: 'https://journals.sagepub.com/doi/10.1111/j.1467-9280.2006.01693.x',
-            publisher: 'Psychological Science in the Public Interest',
+            title: 'Deliberate Practice Spells Success: Why Grittier Competitors Triumph at the National Spelling Bee',
+            url: 'https://doi.org/10.1177/1948550610385872',
+            publisher: 'Social Psychological and Personality Science (Duckworth et al., 2010)',
           },
           {
-            title: '2024 Scripps National Spelling Bee — Bruhat Soma wins championship',
-            url: 'https://spellingbee.com/2024-results',
-            publisher: 'Scripps National Spelling Bee',
+            title: 'Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention',
+            url: 'https://doi.org/10.1111/j.1467-9280.2006.01693.x',
+            publisher: 'Psychological Science (Roediger & Karpicke, 2006)',
           },
           {
-            title: 'The Yerkes-Dodson Law: Performance and Arousal — classic review',
-            url: 'https://www.sciencedirect.com/science/article/pii/S0149763413001012',
-            publisher: 'Neuroscience & Biobehavioral Reviews',
+            title: 'The Critical Importance of Retrieval for Learning',
+            url: 'https://doi.org/10.1126/science.1152408',
+            publisher: 'Science (Karpicke & Roediger, 2008)',
           },
           {
-            title: 'r/languagelearning — community discussion on retrieval practice and vocabulary',
-            url: 'https://www.reddit.com/r/languagelearning/',
-            publisher: 'Reddit',
+            title: 'Unsuccessful retrieval attempts enhance subsequent learning',
+            url: 'https://doi.org/10.1037/a0015729',
+            publisher: 'Journal of Experimental Psychology: Learning, Memory, and Cognition (Kornell, Hays & Bjork, 2009)',
+          },
+          {
+            title: 'The Effects of Morphological Instruction on Literacy Skills: A Systematic Review of the Literature',
+            url: 'https://doi.org/10.3102/0034654309359353',
+            publisher: 'Review of Educational Research (Bowers, Kirby & Deacon, 2010)',
+          },
+          {
+            title: 'A 12-year-old from Florida has won this year\'s Scripps National Spelling Bee',
+            url: 'https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner',
+            publisher: 'NPR',
           },
         ]}
       />

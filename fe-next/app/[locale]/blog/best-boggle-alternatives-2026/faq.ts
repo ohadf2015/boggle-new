@@ -14,7 +14,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'What happened to Boggle With Friends?',
-      answer: 'Boggle With Friends is still available but widely criticized for pay-to-win power-ups that let paying players freeze time and reveal words. Thousands of 1-star reviews cite it as "great game ruined by monetization." Many players have switched to alternatives like LexiClash.',
+      answer: 'Boggle With Friends is still available from Zynga. It is free to download, with in-app purchases. It used to be called Word Streak, and it includes power-ups that can stop the clock or highlight a word you have not found yet.',
     },
     {
       question: "What's the best word game without pay-to-win?",
@@ -22,11 +22,11 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Can you play Boggle online with friends?',
-      answer: 'The official Boggle With Friends app lets you play online but includes pay-to-win power-ups. LexiClash offers real-time multiplayer word games on a shared grid without power-ups — the closest experience to physical Boggle you can get online for free.',
+      answer: 'Yes. The official Boggle With Friends app lets you play online, and it includes power-ups. LexiClash is a free option in the browser: everyone plays the same grid at the same time, and no advantage is for sale during a live match.',
     },
     {
       question: 'What is the best Boggle alternative in 2026?',
-      answer: 'Based on our hands-on testing: LexiClash for real-time multiplayer depth, Wordle for daily puzzles, and Word Blitz for pure speed. LexiClash stands out with boss battles, multiple game modes, and no pay-to-win — the only one the reviewer still plays daily after 3 months.',
+      answer: 'It depends on what you want. Wordle is good for one puzzle a day, Word Blitz for quick matches, and LexiClash for live rounds on a shared grid with several game modes. The author of this article builds LexiClash, so compare them yourself.',
     },
     {
       question: 'Is there a Boggle game on Netflix?',
@@ -49,7 +49,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'מה קרה ל-Boggle With Friends?',
-      answer: 'Boggle With Friends עדיין זמין אבל זכה לביקורת נרחבת על פאוור-אפים של pay-to-win שמאפשרים לשחקנים משלמים להקפיא זמן ולחשוף מילים. אלפי ביקורות של כוכב אחד מתארות אותו כ"משחק מעולה שנהרס על ידי מוניטיזציה."',
+      answer: 'Boggle With Friends עדיין זמין מבית Zynga. ההורדה חינמית ויש רכישות בתוך האפליקציה. בעבר הוא נקרא Word Streak, ויש בו פאוור-אפים שעוצרים את השעון או מסמנים מילה שעוד לא מצאתם.',
     },
     {
       question: 'מה משחק המילים הכי טוב בלי pay-to-win?',
@@ -57,11 +57,11 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'אפשר לשחק באגל אונליין עם חברים?',
-      answer: 'האפליקציה הרשמית Boggle With Friends מאפשרת משחק אונליין אבל כוללת פאוור-אפים של pay-to-win. LexiClash מציע משחקי מילים מולטיפלייר בזמן אמת על לוח משותף בלי פאוור-אפים — החוויה הקרובה ביותר לבאגל פיזי שאפשר למצוא אונליין בחינם.',
+      answer: 'כן. האפליקציה הרשמית Boggle With Friends מאפשרת משחק אונליין, ויש בה פאוור-אפים. LexiClash היא אפשרות חינמית בדפדפן: כולם משחקים על אותו לוח באותו זמן, ובמשחק חי לא נמכר שום יתרון.',
     },
     {
       question: 'מה החלופה הכי טובה לבאגל ב-2026?',
-      answer: 'על סמך הבדיקות שלנו: LexiClash למולטיפלייר בזמן אמת, Wordle לחידות יומיות, Word Blitz למהירות טהורה. LexiClash בולט עם קרבות בוסים, מצבי משחק מרובים ובלי pay-to-win — היחיד שהכותב עדיין משחק כל יום אחרי 3 חודשים.',
+      answer: 'תלוי מה אתם מחפשים. Wordle טוב לחידה אחת ביום, Word Blitz למשחקים קצרים, ו-LexiClash לסיבובים חיים על לוח משותף עם כמה מצבי משחק. כותב המאמר בונה את LexiClash, אז כדאי להשוות בעצמכם.',
     },
   ],
 
@@ -72,7 +72,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Vad hände med Boggle With Friends?',
-      answer: 'Boggle With Friends finns fortfarande men kritiseras brett för pay-to-win power-ups som låter betalande spelare frysa tid och avslöja ord. Tusentals 1-stjärniga recensioner beskriver det som "bra spel förstört av monetarisering."',
+      answer: 'Boggle With Friends finns fortfarande och ges ut av Zynga. Det är gratis att ladda ner och har köp i appen. Tidigare hette det Word Streak, och det innehåller power-ups som kan stoppa klockan eller markera ett ord du inte har hittat.',
     },
     {
       question: 'Vilket ordspel är bäst utan pay-to-win?',
@@ -80,11 +80,11 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Kan man spela Boggle online med vänner?',
-      answer: 'Den officiella Boggle With Friends-appen låter dig spela online men inkluderar pay-to-win power-ups. LexiClash erbjuder ordspel i realtid på ett delat rutnät utan power-ups — den närmaste upplevelsen av fysisk Boggle du kan få online gratis.',
+      answer: 'Ja. Den officiella appen Boggle With Friends låter dig spela online och innehåller power-ups. LexiClash är ett gratis alternativ i webbläsaren: alla spelar samma rutnät samtidigt, och inga fördelar säljs under en livematch.',
     },
     {
       question: 'Vad är det bästa Boggle-alternativet 2026?',
-      answer: 'Baserat på våra tester: LexiClash för realtidsmultiplayer, Wordle för dagliga pussel, Word Blitz för ren hastighet. LexiClash sticker ut med boss-strider, flera spellägen och ingen pay-to-win — det enda recensenten fortfarande spelar dagligen efter 3 månader.',
+      answer: 'Det beror på vad du vill ha. Wordle passar för ett pussel om dagen, Word Blitz för snabba matcher och LexiClash för liverundor på ett gemensamt rutnät med flera spellägen. Artikelns författare bygger LexiClash, så jämför gärna själv.',
     },
   ],
 
@@ -95,7 +95,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Boggle With Friendsはどうなった？',
-      answer: 'Boggle With Friendsはまだ利用可能ですが、時間凍結や単語表示などの課金勝利パワーアップで広く批判されています。何千もの1つ星レビューが「課金で台無しにされた良いゲーム」と評しています。',
+      answer: 'Boggle With Friendsは現在もZyngaから提供されています。ダウンロードは無料で、アプリ内購入があります。以前はWord Streakという名前でした。時計を止めたり、まだ見つけていない単語を示したりするパワーアップがあります。',
     },
     {
       question: '課金勝利なしの最高のワードゲームは？',
@@ -103,11 +103,11 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'オンラインで友達とBoggleをプレイできる？',
-      answer: '公式のBoggle With Friendsアプリでオンラインプレイは可能ですが、課金勝利パワーアップが含まれています。LexiClashはパワーアップなしで共有グリッド上のリアルタイムマルチプレイヤーワードゲームを提供 — オンラインで無料で得られる物理的Boggleに最も近い体験です。',
+      answer: 'はい。公式のBoggle With Friendsアプリでオンライン対戦ができ、パワーアップもあります。LexiClashはブラウザで遊べる無料の選択肢で、全員が同じグリッドを同時にプレイし、ライブ対戦中に有利になるアイテムは販売していません。',
     },
     {
       question: '2026年のベストBoggle代替は？',
-      answer: '実際にテストした結果：リアルタイムマルチプレイヤーの深さならLexiClash、日常パズルならWordle、純粋なスピードならWord Blitz。LexiClashはボスバトル、複数のゲームモード、課金勝利なしで際立っている — レビュアーが3ヶ月後もまだ毎日プレイしている唯一のゲーム。',
+      answer: '何を求めるかによります。1日1問ならWordle、短い対戦ならWord Blitz、同じグリッドでのライブ対戦といろいろなモードならLexiClash。この記事の筆者はLexiClashの開発者なので、ご自身で比べてみてください。',
     },
   ],
 };

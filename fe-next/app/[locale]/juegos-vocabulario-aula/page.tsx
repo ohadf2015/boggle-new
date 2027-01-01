@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
 import { CheckList, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, Mark, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
 
@@ -10,7 +11,7 @@ const BASE_URL = 'https://www.lexiclash.live';
 const PAGE_PATH = '/juegos-vocabulario-aula';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  await params;
+  const { locale } = await params;
   const pageUrl = `${BASE_URL}/es${PAGE_PATH}`;
   return {
     title: 'Juegos de Vocabulario para el Aula - Gratis, Sin Registro | LexiClash',
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         'es-US': pageUrl,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: hasBodyInLocale('/juegos-vocabulario-aula', locale), follow: true },
   };
 }
 

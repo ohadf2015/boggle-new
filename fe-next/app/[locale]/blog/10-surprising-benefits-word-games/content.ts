@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,109 +21,119 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
 en: {
     title: 'I Played Word Games Every Day for a Year. The Science Says My Brain Should Be Different Now.',
-    subtitle: 'Spoiler: some of it actually did.',
+    heading: 'Is It Worth Playing Word Games Every Day? What the Studies Say',
+    subtitle: 'Spoiler: the studies are more careful than the headlines.',
     category: 'Research',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur neuroscience reader, and the person who ruins game night by taking too long on their turn.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `I'll tell you about the dumbest experiment I've ever run on myself.
+        content: `I really like finding words in jumbled letters. I'd want a daily round even if somebody proved it did nothing for me, and I should say right away that my liking it isn't evidence of anything. One person having fun is not a study.
 
-Last January, I decided to play at least one word game every single day for a full year. Not because I wanted to "optimize my brain" or whatever LinkedIn gurus are selling these days. I just... really like finding words in jumbled letters. Always have. But somewhere around month three, I started reading the research, and honestly, some of it blew my mind and some of it made me roll my eyes. What follows is what's real and what's marketing.`,
+The research is another matter. People have tested crosswords, Scrabble experts and learning games, and some of those papers are fascinating. Others get quoted for things they never said. What follows is what the studies found, how far you can trust each one, and where the marketing starts.`,
       },
       {
-        title: 'The study that made me take this seriously',
-        content: `In 2019, researchers from the University of Exeter and King's College London published a study in the International Journal of Geriatric Psychiatry that tracked 19,000 adults aged 50 to 93.
+        title: 'The big study behind the headlines',
+        content: `In 2019, researchers from the University of Exeter and King's College London published [a study of 19,078 adults aged 50 to 93](https://doi.org/10.1002/gps.5033) in the International Journal of Geriatric Psychiatry. The participants said how often they did word puzzles, then took a set of thinking and memory tests online.
 
-The people who regularly solved word puzzles showed reasoning abilities equivalent to someone ten years younger, and short-term memory of someone eight years younger. That's a full decade of cognitive difference, which is a lot more than a marginal edge.
+The more often people did puzzles, the better they tended to score. According to [the university's summary](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), the puzzlers' results matched people about ten years younger on grammatical reasoning, and about eight years younger on short-term memory.
 
-Professor Keith Wesnes summed it up: "Performance was consistently better in those who reported engaging in puzzles, and generally improved incrementally with the frequency of puzzle use."
+Those are striking numbers, and they need one big footnote. This was a snapshot. Everyone was asked and tested at roughly the same point, and the analysis compared people who do puzzles with people who don't. Nobody was given a year of crosswords to see what would change. The authors themselves say that future work has to find out whether puzzles can affect how thinking changes over time.
 
-In plain English: the more you play, the sharper you stay. And the effect isn't small.
-
-Now, before you get too excited, this was an observational study. They didn't lock people in a room and force them to do crosswords. Which brings us to the part most word game articles conveniently skip over.`,
+So the fair reading is that puzzle fans over 50 tend to do well on these tests. Why they do well is an open question.`,
       },
       {
         title: 'The dementia question',
-        content: `Every single article about word games eventually makes this claim: "Word games can help prevent dementia!" Usually with an exclamation mark and a stock photo of a smiling elderly person.
+        content: `Sooner or later, articles about word games tend to arrive at this claim: "Word games can help prevent dementia!" Usually with an exclamation mark and a stock photo of a smiling elderly person.
 
-The truth: Dr. Anne Corbett, one of the lead researchers from Exeter, specifically said: "We can't say that playing these puzzles necessarily reduces the risk of dementia in later life."
+Dr. Anne Corbett, one of the lead researchers from Exeter, was much more careful: "We can't say that playing these puzzles necessarily reduces the risk of dementia in later life." She added that the research supports earlier findings that regular word and number puzzles help keep our brains working better for longer.
 
-And she's right to be cautious. The studies show correlation. People who do puzzles tend to have better cognitive function. But that doesn't prove the puzzles caused it. Maybe people with naturally sharper minds are just more drawn to word games in the first place. Maybe it's the kind of person who does puzzles daily, not the puzzles themselves.
+She's right to be cautious. The study shows that two things go together. It can't tell you which one came first. Maybe puzzles keep people sharp. Maybe sharp people enjoy puzzles. Maybe both come from something else, like years of education or plenty of free time.
 
-I was disappointed by that too, but I'd rather tell you what the research actually says than repeat a comforting claim some blog made up for clicks.
-
-What is clear, and this part is solid, is that word games are linked to better cognitive function right now, in the present, and that's worth something on its own.`,
+That may be a little disappointing. Still, I'd rather pass on what the researchers said than repeat a comforting claim some blog made up for clicks. If you're worried about your memory, or a parent's, that's a conversation for a doctor. A puzzle book is a nice thing to bring along to the waiting room.`,
       },
       {
         title: 'Crosswords vs. brain training apps',
-        content: `This study from Columbia and Duke universities made me put my phone down and stare at the wall for a minute.
+        content: `This one comes closer to a real test, because people were assigned to a group instead of choosing for themselves.
 
-They took 107 older adults with mild cognitive impairment and split them into two groups. Half got computerized crosswords. The other half got those slick digital "brain training" games, the kind advertised on podcasts with phrases like "train your brain in just 10 minutes a day!"
+Researchers at Columbia and Duke took [107 older adults with mild cognitive impairment](https://doi.org/10.1056/EVIDoa2200121) and split them in two. One group got computerized crosswords, the other got computer games built to train thinking skills. Everybody trained intensively for 12 weeks, with a few booster sessions later on. At week 78, the crossword group had improved slightly on the main test and the games group had slipped slightly.
 
-After 78 weeks, a year and a half, the crossword group showed cognitive improvement. The brain games group showed decline.
+Dr. D.P. Devanand of Columbia said in [the university's announcement](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment): "The benefits were seen not only in cognition but also in daily activities, with indications of brain shrinkage on MRI, which suggests that the effects are clinically meaningful."
 
-Read that again. The brain games group got worse.
+Now the limits. It was a small trial and the difference between the groups was small too. Everyone in it already had memory or thinking problems, so it says nothing about a healthy 30-year-old with a phone. And there was no group that did neither, so we can't tell how people would have done without any training. The authors want to see it repeated with one.
 
-Dr. D.P. Devanand from Columbia said the gains reached people's daily activities as well as their test scores, and that the MRI evidence on brain shrinkage "suggests the effects are clinically meaningful."
-
-It was the first study to document long-term benefits of home-based crossword training, and I felt stupidly vindicated for every time someone told me I was "wasting time" playing word games instead of using Lumosity.`,
+I like the result anyway. Crosswords are cheap, old and a bit dusty, and here they held up well against software designed for the job.`,
       },
       {
         title: 'Who benefits most',
-        content: `The Columbia-Duke study gets more interesting. At a very early stage of cognitive impairment, both crosswords and brain games help about equally. But at later stages, crosswords pull ahead by a wide margin.
+        content: `The same Columbia-Duke trial has a detail that often gets lost. For people at an earlier stage of impairment, crosswords and games did about equally well. The advantage for crosswords showed up in those at a later stage.
 
-A separate 2024 study from Texas A&M backed this up, finding that games, puzzles, and reading slow cognitive decline even in people who already have mild impairment. They slow it down rather than prevent it, and that's still a big deal.
+A separate [2024 analysis from Texas A&M](https://www.sciencedaily.com/releases/2024/09/240910155904.htm) looked at data on 5,932 people aged 50 and over with mild cognitive impairment. Those who took part most in activities such as word games, reading and hobbies consistently had higher cognitive function. Nobody was told what to do here, so the same question comes back: did the activities help, or were the people who felt better more able to do them?
 
-A personal observation: I'm nowhere near 50, but the pattern-recognition improvements I noticed after months of daily play were dramatic enough that I'm convinced this isn't just an "older adults" thing. Your brain is plastic at any age, so what matters is giving it something interesting to chew on.`,
+And younger players? These three studies don't cover them. If you're 25 and hoping for a sharper brain, I can't point to anything above that promises one. What you will get better at is the game itself, because that's what you're practicing. Honestly, for a hobby, that's a fine deal.`,
       },
       {
         title: 'The vocabulary trick',
-        content: `This might be my favorite piece of research.
+        content: `This might be my favorite corner of the research, because it matches how words seem to stick.
 
-A systematic review of 17 studies on learning words through games found something beautifully counterintuitive: your brain remembers words better when it discovers them during problem-solving than when you read them off a list.
+[A 2021 review of 17 papers](https://doi.org/10.17507/tpls.1102.01) on learning foreign-language words through games asked what makes a game useful for vocabulary. The answer was a list of ordinary things: motivation, repetition, feedback, interactivity, and meeting a word in more than one form. A good game happens to bundle many of them.
 
-I can't name a single word I learned from a vocabulary flashcard, but I remember the weird ones I stumbled into during games: "QANAT," "ETUI," "ZAX." Those stick because your brain met them in context, during a challenge, while it was solving a problem and you actually cared.
+There's also an older idea called the generation effect. You tend to remember something better when you produced it yourself than when you only read it. [A review of 86 studies](https://doi.org/10.3758/BF03193441) put the advantage at almost half a standard deviation, which is a solid difference for a memory trick. Those were memory experiments and they weren't about games. Still, digging a word out of a pile of letters is a kind of producing it.
 
-Games provide what researchers clinically call "rich contexts, cognitive engagement, and virtual learning situations." Fancy way of saying: your brain pays more attention when it's having fun.
-
-I've personally learned more obscure English words from Scrabble and word games than from four years of formal education, which says more about how I studied than about me.`,
+Here's how to use that. When a game shows you a word you've never seen, like "QANAT," "ETUI" or "ZAX," look it up right then. Say a sentence with it out loud. Write it down, and try to recall it the next day before you check. The game gives you the meeting. Remembering the word takes those extra thirty seconds.`,
       },
       {
-        title: 'What I actually noticed after a year',
-        content: `I'm not going to pretend I ran a controlled experiment on myself. No fMRI scans, no reaction time measurements. But what I honestly noticed after 365 days of daily word games:
+        title: 'What practice changes, and how to try it',
+        content: `If you play often, what should you expect? The clearest evidence comes from people who play a lot more than any of us.
 
-The speed thing was dramatic. By month three, letter patterns started jumping out at me. I'd glance at a scrambled set of letters and words would just... appear. The research calls this "chunking." Your brain stops processing individual letters and starts seeing groups. "TH" becomes a unit. "ING" becomes a unit. You stop reading a grid of 16 letters and start reading 5-6 building blocks. Hard to describe, but once it clicks, you can't un-see it.
+[A study of competitive Scrabble players](https://doi.org/10.3758/s13421-011-0137-5) found that they recognize words in an unusual way. They lean less on meaning and more on how a word looks, and they're quicker with words written vertically. Outside the skills Scrabble trains, such as anagrams, they were much like everyone else. That fits something else about the game: [many Scrabble players admit](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions) they don't know what many of their words mean. They just know the words are good.
 
-My vocabulary grew in weird ways. I now know words I couldn't define but instantly recognize as "real." Turns out competitive Scrabble players have the same experience. Only 6.4% say they "always" learn word meanings. They just know the words exist.
+You can work on the same skill in small steps:
 
-The one that surprised me most: the daily game became a form of meditation. Five minutes of absolute focus with no notifications and no scrolling, just me and the letters. In a world that's constantly screaming for your attention, that five minutes of flow state is worth more than any brain-health benefit.`,
+Look for chunks first. "TH," "ING," "ER" and "ST" are building blocks, and a grid of sixteen letters is easier to handle as five or six pieces.
+
+Read backwards and diagonally. Most of us scan left to right out of habit and miss whatever runs the other way.
+
+Take a found word and stretch it. PLAY gives you PLAYS, PLAYED, PLAYER and REPLAY if the letters are there.
+
+After the round, go through the words you missed and pick two. Two is enough to remember, and twenty is homework.
+
+If you're curious whether it works for you, keep a note of your scores for a few weeks. Just treat it as a game diary. Scores jump around from board to board, and a lucky grid proves very little.`,
       },
       {
-        title: 'The honest downsides',
-        content: `Since we're being real with each other:
+        title: 'The downsides',
+        content: `Word games have limits, and some of them are easy to forget.
 
-Word games won't replace exercise. Your brain needs blood flow, and no amount of crosswords replaces a walk. They won't substitute for social connection. Your brain needs other humans, not just consonants and vowels. And they won't fix bad sleep.
+They won't replace exercise. No amount of crosswords does the job of a walk. They won't substitute for company either, although playing with someone gets you partway there. And they won't fix bad sleep.
 
-Also, if word games stress you out, you might be doing it wrong. The fight-or-flight response shuts down your prefrontal cortex, which is the exact part of your brain you're trying to exercise. If the daily challenge ranking is raising your blood pressure, try free play mode. Seriously.
+If a game stresses you out, change how you play it. Skip the ranking for a week, or open a practice round instead of the daily challenge. A hobby that ruins your mood before breakfast isn't doing what a hobby is for.
 
-One more thing: there's a real risk of getting obsessive about it. Ask my partner. Some nights I stayed up way too late chasing a high score when I should have been sleeping, which, ironically, probably undid whatever cognitive benefits I earned that day.`,
+There's also the "one more round" problem. It's very easy to stay up too late chasing a high score, and the next morning you'll miss the sleep more than you'll remember the score. Pick a stopping point before you start, and tie it to something outside the game. "When the kettle boils" is harder to argue with than "after this board."
+
+And be suspicious of anyone who sells you a game as medicine, including a website with a word game on it. Like, say, this one.`,
       },
       {
         title: 'So is it worth playing every day?',
-        content: `Yeah, I think so, though maybe not for the reasons you'd expect.
+        content: `Yeah, I think so, as long as you like it.
 
-The neuroscience is real: the Exeter study with 19,000 people, the Columbia-Duke trial where crosswords beat brain games over 78 weeks, and the vocabulary research across 17 studies all point the same way.
+The research gives you a few modest reasons. Older adults who do word puzzles often tend to score well on thinking tests. In one small trial, crosswords did slightly better than computer games for people with mild impairment. Games can be a decent way to pick up vocabulary. None of that adds up to a promise about your brain, and it would be silly of me to make one.
 
-My best reason to play every day is simpler than the science: five minutes of doing something slightly challenging that happens to be fun. Not everything needs a neuroscience justification.
+The better reason is simpler: five minutes of doing something slightly challenging that happens to be fun. Not everything needs a neuroscience justification.
 
-Play because it's enjoyable. The brain benefits are a bonus.
-
-Now if you'll excuse me, I have a daily challenge to finish. I'm currently on a 47-day streak and my partner has already threatened to hide my phone if I don't come to dinner.`,
+So play today's board if you feel like it, look up one word you didn't know, and go have dinner.`,
       },
       {
-        content: `Research cited: International Journal of Geriatric Psychiatry (2019) — University of Exeter PROTECT Study, 19,000 participants. NEJM Evidence (2022) — Columbia & Duke University, 107 participants over 78 weeks. Systematic review of 17 studies on game-based vocabulary acquisition. Texas A&M University (2024) — cognitive decline and leisure activities.`,
+        content: `Sources:
+- [PROTECT study: word puzzle use and cognitive function in adults aged 50 to 93, International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [University of Exeter: press release on the puzzle study (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Devanand et al.: crosswords and computer games in mild cognitive impairment, NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)
+- [Columbia Psychiatry: announcement of the crossword trial](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [Texas A&M: activities and cognitive function in 5,932 older adults, via ScienceDaily (2024)](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani: why digital games can help vocabulary learning (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [The generation effect: a review of 86 studies](https://doi.org/10.3758/BF03193441)
+- [Word recognition in competitive Scrabble players, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest: Scrabble and crossword champions compared](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -131,109 +142,119 @@ Now if you'll excuse me, I have a daily challenge to finish. I'm currently on a 
   },
   he: {
     title: 'שיחקתי משחקי מילים כל יום במשך שנה. הנה מה שהמדע אומר שהיה צריך לקרות.',
-    subtitle: 'ספוילר: חלק מזה באמת קרה.',
+    heading: 'שווה לשחק משחקי מילים כל יום? מה המחקרים אומרים',
+    subtitle: 'ספוילר: המחקרים זהירים יותר מהכותרות.',
     category: 'מחקר',
     readTime: 'זמן קריאה: 9 דקות',
     authorName: 'חנון המילים',
-    authorBio: 'שחקן משחקי מילים אובססיבי, קורא חובבני של מחקרי מוח, והאדם שהורס ערב משחקים כי לוקח לו יותר מדי זמן בתור.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `בואו אספר לכם על הניסוי הכי מטופש שעשיתי על עצמי.
+        content: `אני ממש אוהב למצוא מילים באותיות מעורבבות. הייתי רוצה סיבוב יומי גם אם היו מוכיחים לי שהוא לא עושה כלום, וכדאי לומר מיד: זה שאני אוהב את זה לא מוכיח שום דבר. אדם אחד שנהנה הוא לא מחקר.
 
-בינואר שעבר החלטתי לשחק לפחות משחק מילים אחד כל יום, במשך שנה שלמה. לא בגלל שרציתי "לאמן את המוח" או מה שגורואים של לינקדאין מוכרים בימים האלה. פשוט... אני ממש אוהב למצוא מילים באותיות מעורבבות. תמיד אהבתי. אבל אז, איפשהו סביב חודש שלוש, התחלתי לקרוא את המחקרים. ובכנות, חלק מהם פוצצו לי את הראש וחלק גרמו לי לגלגל עיניים. בואו נעבור על מה שאמיתי ומה שזה שיווק.`,
+המחקרים עצמם הם כבר סיפור אחר. בדקו תשבצים, שחקני סקראבל מקצועיים ומשחקי למידה, וחלק מהמאמרים מרתקים. אחרים מצוטטים על דברים שמעולם לא אמרו. בואו נעבור על מה שנמצא, כמה אפשר לסמוך על כל ממצא, ואיפה מתחיל השיווק.`,
       },
       {
-        title: 'המחקר שגרם לי לקחת את זה ברצינות',
-        content: `ב-2019, חוקרים מאוניברסיטת אקסטר וקינגס קולג׳ לונדון פרסמו מחקר ב-International Journal of Geriatric Psychiatry שעקב אחרי — תחזיקו חזק — 19,000 מבוגרים בגילאי 50 עד 93. זו לא שגיאת כתיב. תשע עשרה אלף בני אדם.
+        title: 'המחקר הגדול שמאחורי הכותרות',
+        content: `ב-2019 פרסמו חוקרים מאוניברסיטת אקסטר ומקינגס קולג׳ לונדון [מחקר על 19,078 מבוגרים בני 50 עד 93](https://doi.org/10.1002/gps.5033) בכתב העת International Journal of Geriatric Psychiatry. המשתתפים סיפרו באיזו תדירות הם פותרים חידות מילים, ואז עשו מבחני חשיבה וזיכרון באינטרנט.
 
-מי שפתר חידות מילים באופן קבוע הראה יכולת חשיבה לוגית של מישהו עשר שנים צעיר ממנו. וזיכרון לטווח קצר של מישהו צעיר ממנו בשמונה שנים. מדובר בעשור שלם של הבדל קוגניטיבי, הרבה מעבר לשיפור קטן.
+מי שפתר חידות לעיתים קרובות יותר נטה לקבל ציונים טובים יותר. לפי [הסיכום של האוניברסיטה](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), התוצאות של חובבי החידות התאימו לאנשים צעירים מהם בכעשר שנים במבחן של חשיבה דקדוקית, ובכשמונה שנים במבחן של זיכרון לטווח קצר.
 
-פרופ׳ קית׳ וסנס סיכם את זה: "הביצועים היו טובים יותר באופן עקבי אצל מי שדיווח על פתרון חידות, והשתפרו בהדרגה עם תדירות השימוש."
+מספרים מרשימים, עם הערת שוליים גדולה אחת. זו תמונת מצב. שאלו אנשים ובחנו אותם בערך באותה נקודת זמן, והשוו בין מי שפותר חידות למי שלא. אף אחד לא קיבל שנה של תשבצים כדי לראות מה ישתנה. גם החוקרים כותבים שצריך מחקר נוסף כדי לדעת אם חידות יכולות להשפיע על החשיבה לאורך זמן.
 
-בעברית פשוטה: ככל שאתה משחק יותר, אתה נשאר חד יותר. וההשפעה לא קטנה.
-
-עכשיו — לפני שאתם מתרגשים יותר מדי — זה היה מחקר תצפיתי. הם לא נעלו אנשים בחדר ואילצו אותם לפתור תשבצים. מה שמביא אותנו לחלק שרוב המאמרים על משחקי מילים בנוחות מדלגים עליו.`,
+אז הקריאה ההוגנת היא כזו: חובבי חידות מעל גיל 50 נוטים להצליח במבחנים האלה. למה? זו שאלה פתוחה.`,
       },
       {
-        title: 'שאלת הדמנציה (בואו נהיה כנים)',
-        content: `כל מאמר על משחקי מילים מגיע בסוף לטענה הזו: "משחקי מילים יכולים למנוע דמנציה!" בדרך כלל עם סימן קריאה ותמונת סטוק של קשיש מחייך.
+        title: 'שאלת הדמנציה',
+        content: `מאמרים על משחקי מילים נוטים להגיע בסוף לטענה הזו: "משחקי מילים יכולים למנוע דמנציה!" בדרך כלל עם סימן קריאה ותמונת סטוק של קשיש מחייך.
 
-הנה האמת. ד״ר אן קורבט, אחת החוקרות המובילות מאקסטר, אמרה במפורש: "אנחנו לא יכולים לומר שפתרון חידות בהכרח מפחית את הסיכון לדמנציה בגיל מאוחר."
+ד״ר אן קורבט, אחת החוקרות המובילות מאקסטר, הייתה זהירה בהרבה. היא אמרה שאי אפשר לטעון שפתרון חידות בהכרח מפחית את הסיכון לדמנציה בגיל מבוגר, ושהמחקר תומך בממצאים קודמים שלפיהם שימוש קבוע בחידות מילים ומספרים עוזר למוח לתפקד טוב יותר לאורך זמן רב יותר.
 
-והיא צודקת שהיא נזהרת. המחקרים מראים קורלציה — אנשים שפותרים חידות נוטים להראות תפקוד קוגניטיבי טוב יותר. אבל זה לא מוכיח שהחידות גרמו לזה. אולי אנשים עם מוח חד מטבעו פשוט נמשכים יותר למשחקי מילים מלכתחילה. אולי זה הסוג של אדם שפותר חידות, לא החידות עצמן.
+והיא צודקת שהיא נזהרת. המחקר מראה ששני דברים הולכים יחד, והוא לא יכול לומר מה בא קודם. אולי החידות שומרות על חדות. אולי אנשים חדים אוהבים חידות. ואולי שניהם באים ממשהו שלישי, כמו שנים של לימודים או הרבה זמן פנוי.
 
-גם אני התאכזבתי, אבל אני מעדיף לספר לכם מה המחקר באמת אומר מאשר לחזור על הבטחה נעימה שאיזה בלוג המציא בשביל קליקים.
-
-מה שכן ברור — והחלק הזה מוצק — משחקי מילים קשורים לתפקוד קוגניטיבי טוב יותר כבר עכשיו, וזה שווה משהו בפני עצמו.`,
+אולי זה קצת מאכזב. ובכל זאת, אני מעדיף להעביר הלאה את מה שהחוקרים אמרו מאשר לחזור על הבטחה נעימה שאיזה בלוג המציא בשביל קליקים. אם הזיכרון שלכם או של ההורים מדאיג אתכם, זו שיחה עם רופא.`,
       },
       {
-        title: 'תשבצים נגד אפליקציות אימון מוח (זה באמת הפתיע אותי)',
-        content: `אוקיי, המחקר הזה מקולומביה ודיוק גרם לי להניח את הטלפון ולהסתכל על הקיר לדקה.
+        title: 'תשבצים מול אפליקציות לאימון המוח',
+        content: `המחקר הזה כבר קרוב יותר למבחן אמיתי, כי את המשתתפים חילקו לקבוצות והם לא בחרו בעצמם.
 
-הם לקחו 107 מבוגרים עם ליקוי קוגניטיבי קל וחילקו אותם לשתי קבוצות. חצי קיבלו תשבצים ממוחשבים. החצי השני קיבל את אותם משחקי "אימון מוח" דיגיטליים מבריקים — אתם יודעים, אלה עם הפרסומות שאומרות "אמן את המוח שלך ב-10 דקות ביום!"
+חוקרים מקולומביה ומדיוק לקחו [107 מבוגרים עם ליקוי קוגניטיבי קל](https://doi.org/10.1056/EVIDoa2200121) וחילקו אותם לשניים. קבוצה אחת קיבלה תשבצים ממוחשבים, והשנייה משחקי מחשב שנועדו לאמן יכולות חשיבה. כולם התאמנו באופן אינטנסיבי 12 שבועות, עם כמה מפגשי חיזוק בהמשך. בשבוע ה-78 קבוצת התשבצים השתפרה מעט במבחן המרכזי, וקבוצת המשחקים ירדה מעט.
 
-אחרי 78 שבועות — שנה וחצי של מעקב — קבוצת התשבצים הראתה שיפור קוגניטיבי. קבוצת משחקי המוח הראתה ירידה.
+ד״ר דבננד מקולומביה אמר [בהודעה של האוניברסיטה](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment) שהתועלת נראתה גם בפעילויות היומיום, ושממצאי ה-MRI על התכווצות המוח מרמזים שלהשפעה יש משמעות קלינית.
 
-קראו את זה שוב. הקבוצה של משחקי המוח נהייתה פחות טובה.
+ועכשיו המגבלות. הניסוי היה קטן, וגם ההפרש בין הקבוצות היה קטן. לכל המשתתפים כבר היו קשיי זיכרון או חשיבה, אז הוא לא אומר כלום על אדם בריא בן 30 עם טלפון. ולא הייתה קבוצה שלא עשתה כלום, כך שאי אפשר לדעת מה היה קורה בלי אימון בכלל. החוקרים עצמם רוצים לחזור על הניסוי עם קבוצה כזו.
 
-ד״ר דבננד מקולומביה אמר שהשיפור הגיע גם לפעילויות היומיומיות של המשתתפים, ושממצאי ה-MRI על התכווצות המוח מרמזים שההשפעות משמעותיות קלינית.
-
-זה היה המחקר הראשון שתיעד יתרונות ארוכי טווח לאימון תשבצים ביתי. ובכנות, הרגשתי מוצדק באופן מטופש על כל פעם שמישהו אמר לי שאני "מבזבז זמן" על משחקי מילים במקום להשתמש ב-Lumosity.`,
+ובכל זאת התוצאה מוצאת חן בעיניי. תשבץ הוא דבר זול, ישן וקצת מאובק, והוא עמד יפה מול תוכנה שנבנתה בדיוק בשביל זה.`,
       },
       {
-        title: 'למי זה הכי עוזר? (לא למי שחשבתם)',
-        content: `פה המחקר של קולומביה-דיוק נהיה אפילו יותר מעניין. אם אתם בשלב מאוד מוקדם של ליקוי קוגניטיבי, גם תשבצים וגם משחקי מוח עוזרים בערך באותה מידה. אבל בשלבים מאוחרים יותר, התשבצים עוקפים — משמעותית.
+        title: 'למי זה הכי עוזר?',
+        content: `באותו ניסוי של קולומביה ודיוק יש פרט שנוטים לשכוח. אצל אנשים בשלב מוקדם יותר של הליקוי, התשבצים והמשחקים עזרו בערך באותה מידה. היתרון של התשבצים הופיע אצל מי שהיו בשלב מתקדם יותר.
 
-מחקר נפרד מ-2024 מטקסס A&M גיבה את זה, וגילה שמשחקים, חידות וקריאה מאטים ירידה קוגניטיבית גם אצל אנשים שכבר יש להם ליקוי קל. הם לא מונעים אותה, רק מאטים, וגם זה עניין גדול.
+[ניתוח נפרד מ-2024, מטקסס A&M](https://www.sciencedaily.com/releases/2024/09/240910155904.htm), הסתכל על 5,932 בני 50 ומעלה עם ליקוי קוגניטיבי קל. מי שהרבו להשתתף בפעילויות כמו משחקי מילים, קריאה ותחביבים הראו תפקוד קוגניטיבי גבוה יותר באופן עקבי. גם כאן אף אחד לא אמר להם מה לעשות, אז חוזרת אותה שאלה: הפעילות עזרה, או שמי שהרגיש טוב יותר פשוט היה מסוגל לעשות יותר?
 
-ותצפית אישית: אני רחוק מגיל 50, אבל שיפורי זיהוי הדפוסים שהרגשתי אחרי חודשים של משחק יומי היו דרמטיים מספיק שאני משוכנע שזה לא רק "עניין של מבוגרים". המוח פלסטי בכל גיל — השאלה היא אם אתה נותן לו משהו מעניין ללעוס.`,
+ומה עם שחקנים צעירים? שלושת המחקרים האלה לא עוסקים בהם. אם אתם בני 25 ומקווים למוח חד יותר, אין כאן שום דבר שמבטיח את זה. מה שכן ישתפר הוא המשחק עצמו, כי אותו אתם מתרגלים. בשביל תחביב, זו עסקה לא רעה.`,
       },
       {
-        title: 'הטריק של אוצר המילים שאף אחד לא מדבר עליו',
-        content: `זה אולי המחקר האהוב עליי.
+        title: 'למה מילים ממשחק נשארות בזיכרון',
+        content: `זו אולי הפינה האהובה עליי במחקר.
 
-סקירה שיטתית של 17 מחקרים על למידת מילים דרך משחקים מצאה משהו נהדר ולא אינטואיטיבי: המוח זוכר מילים טוב יותר כשהוא מגלה אותן תוך כדי פתרון בעיות מאשר כשהוא קורא אותן מרשימה.
+[סקירה מ-2021 של 17 מאמרים](https://doi.org/10.17507/tpls.1102.01) על לימוד מילים בשפה זרה דרך משחקים שאלה מה הופך משחק למועיל לאוצר המילים. התשובה הייתה רשימה של דברים די רגילים: מוטיבציה, חזרה, משוב, אינטראקטיביות ופגישה עם המילה ביותר מצורה אחת. משחק טוב פשוט אורז הרבה מהם יחד.
 
-מתי בפעם האחרונה זכרתם מילה מכרטיס אוצר מילים? באמת תחשבו על זה. עכשיו תחשבו על המילה האחרונה המשונה שנתקלתם בה במשחק. "QANAT." "ETUI." "ZAX." אלה נדבקות כי המוח נתקל בהן בהקשר — במהלך אתגר, תוך כדי פתרון בעיות, כשרגשות היו מעורבים.
+יש גם רעיון ותיק יותר שנקרא "אפקט ההפקה": נוטים לזכור טוב יותר משהו שהפקתם בעצמכם מאשר משהו שרק קראתם. [סקירה של 86 מחקרים](https://doi.org/10.3758/BF03193441) מצאה יתרון של כמעט חצי סטיית תקן, וזה לא מעט. אלה היו ניסויי זיכרון ולא משחקים, אבל לחלץ מילה מערימת אותיות זו דרך להפיק אותה בעצמכם.
 
-משחקים מספקים מה שחוקרים קוראים בשפה קלינית "הקשרים עשירים, מעורבות קוגניטיבית, וסיטואציות למידה וירטואליות." שזה פשוט דרך מפוצצת לומר: המוח מקשיב יותר כשכיף לו.
-
-אני אישית למדתי יותר מילים אובסקוריות באנגלית מסקראבל ומשחקי מילים מאשר מארבע שנות לימודים פורמליים, וזה אומר יותר על הדרך שבה למדתי מאשר עליי.`,
+אז איך משתמשים בזה? כשמשחק מראה לכם מילה שלא הכרתם, חפשו אותה באותו רגע. אמרו איתה משפט בקול. רשמו אותה, ולמחרת נסו להיזכר בה לפני שאתם מציצים. המשחק מפגיש אתכם עם המילה. כדי לזכור אותה צריך את חצי הדקה הנוספת.`,
       },
       {
-        title: 'מה באמת שמתי לב אליו אחרי שנה',
-        content: `תשמעו, אני לא מתיימר שרצתי ניסוי מבוקר על עצמי. לא עשיתי fMRI ולא מדדתי זמני תגובה. אבל הנה מה שבאמת שמתי לב אליו אחרי 365 ימים של משחקי מילים:
+        title: 'מה התרגול משנה, ואיך לנסות',
+        content: `למה אפשר לצפות אם משחקים הרבה? העדות הברורה ביותר מגיעה מאנשים שמשחקים הרבה יותר מכולנו.
 
-עניין המהירות היה דרמטי. בחודש שלוש, דפוסי אותיות התחילו לקפוץ לי. הסתכלתי על סט אותיות מעורבבות ומילים פשוט... הופיעו. המחקר קורא לזה "chunking" — המוח מפסיק לעבד אותיות בודדות ומתחיל לראות קבוצות. "ת-ה" הופך ליחידה. "ים" הופך ליחידה. מפסיקים לקרוא רשת של 16 אותיות ומתחילים לקרוא 5-6 אבני בניין. קשה לתאר, אבל ברגע שזה נכנס, אי אפשר לא לראות את זה.
+[מחקר על שחקני סקראבל תחרותיים](https://doi.org/10.3758/s13421-011-0137-5) מצא שהם מזהים מילים בדרך קצת אחרת. הם נשענים פחות על המשמעות ויותר על המראה של המילה, ומהירים יותר במילים שכתובות במאונך. מחוץ לכישורים שהמשחק מאמן, כמו אנגרמות, הם היו די דומים לכל השאר. וזה מתחבר לעוד משהו: [שחקני סקראבל רבים מודים](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions) שהם לא יודעים מה המשמעות של הרבה מהמילים שהם מניחים. הם פשוט יודעים שהמילה תקינה.
 
-אוצר המילים שלי גדל בדרכים מוזרות. עכשיו אני מכיר מילים שאני לא יכול להגדיר אבל מיד מזהה כ"אמיתיות". מסתבר ששחקני סקראבל תחרותיים חווים את אותו דבר — רק 6.4% מהם אומרים שהם "תמיד" לומדים משמעויות מילים. הם פשוט יודעים שהמילים קיימות.
+אפשר לעבוד על אותה מיומנות בצעדים קטנים:
 
-ומה שהפתיע אותי הכי הרבה: המשחק היומי הפך לסוג של מדיטציה. חמש דקות של ריכוז מוחלט. בלי נוטיפיקציות, בלי סקרולינג, בלי מולטיטאסקינג — רק אני ואותיות. בעולם שכל הזמן צועק לתשומת הלב שלך, חמש הדקות האלה של flow state שוות יותר מכל תועלת בריאותית למוח.`,
+חפשו קודם צירופים. בעברית "ים", "ות" ו"הת" הם אבני בניין, ולוח של 16 אותיות קל יותר כשרואים בו חמישה או שישה חלקים.
+
+קראו גם הפוך ובאלכסון. רובנו סורקים מתוך הרגל לכיוון אחד ומפספסים את השאר.
+
+קחו מילה שמצאתם ומתחו אותה. מ"ספר" אפשר להגיע ל"ספרים", "ספרות" ו"ספרייה", אם האותיות שם.
+
+אחרי הסיבוב עברו על המילים שפספסתם ובחרו שתיים. שתיים אפשר לזכור, עשרים זה כבר שיעורי בית.
+
+ואם אתם סקרנים, רשמו תוצאות במשך כמה שבועות, בתור יומן משחק. הניקוד קופץ מלוח ללוח, ולוח אחד עם מזל לא מוכיח הרבה.`,
       },
       {
-        title: 'החסרונות הכנים (כי אף אחד לא מזכיר אותם)',
-        content: `כבר שאנחנו כנים אחד עם השני:
+        title: 'החסרונות',
+        content: `למשחקי מילים יש גבולות, וקל לשכוח חלק מהם.
 
-משחקי מילים לא מחליפים פעילות גופנית. המוח צריך זרימת דם, ושום כמות של תשבצים לא מחליפה הליכה. הם לא מחליפים קשר חברתי — המוח צריך בני אדם אחרים, לא רק עיצורים ותנועות. והם בהחלט לא יתקנו שינה גרועה.
+הם לא מחליפים פעילות גופנית. שום כמות של תשבצים לא עושה את העבודה של הליכה. הם לא מחליפים חברה, אם כי משחק עם מישהו כבר מקרב אתכם לשם. והם בהחלט לא יתקנו שינה גרועה.
 
-וגם — ואני חושב שזה חשוב — אם משחקי מילים מלחיצים אתכם, יכול להיות שאתם עושים את זה לא נכון. אותה תגובת "ברח או הילחם" שעזרה לאבות שלנו לברוח מטורפים? היא מכבה את הקורטקס הפרה-פרונטלי, שזה בדיוק החלק במוח שאתם מנסים לאמן. אם דירוג האתגר היומי מעלה לכם את לחץ הדם, נסו משחק חופשי. ברצינות.
+אם המשחק מלחיץ אתכם, שנו את הדרך שבה אתם משחקים. עזבו את הדירוג לשבוע, או פתחו סיבוב תרגול במקום האתגר היומי. תחביב שמקלקל לכם את מצב הרוח לפני ארוחת הבוקר לא ממלא את תפקידו.
 
-ועוד דבר אחד: יש סיכון אמיתי להיות אובססיביים לגבי זה. תשאלו את בת/בן הזוג שלי. יש לילות שנשארתי ער יותר מדי בעקבות שיא חדש כשהייתי צריך לישון — מה שבאירוניה, כנראה ביטל כל תועלת קוגניטיבית שהרווחתי באותו יום.`,
+ויש את בעיית ה"עוד סיבוב". קל מאוד להישאר ערים עד מאוחר בגלל שיא, ובבוקר השינה תחסר לכם הרבה יותר מהניקוד. קבעו נקודת עצירה לפני שמתחילים.
+
+ותחשדו בכל מי שמוכר לכם משחק בתור תרופה, כולל אתר שיש בו משחק מילים. כמו האתר הזה, למשל.`,
       },
       {
         title: 'אז, שווה לשחק כל יום?',
-        content: `כן, אני חושב שכן, אבל אולי לא מהסיבות שציפיתם.
+        content: `כן, אני חושב שכן, כל עוד אתם נהנים.
 
-המדע אמיתי: מחקר אקסטר עם 19,000 אנשים, הניסוי של קולומביה-דיוק שבו תשבצים ניצחו משחקי מוח לאורך 78 שבועות, וסקירת אוצר המילים של 17 מחקרים מצביעים כולם לאותו כיוון.
+המחקר נותן כמה סיבות צנועות. מבוגרים שפותרים הרבה חידות מילים נוטים להצליח במבחני חשיבה. בניסוי קטן אחד תשבצים היו מעט טובים יותר ממשחקי מחשב אצל אנשים עם ליקוי קל. ומשחקים יכולים לעזור ללמוד מילים. מכל זה לא יוצאת הבטחה לגבי המוח שלכם, ויהיה טיפשי מצדי לתת אחת.
 
-הסיבה הכי טובה שלי לשחק כל יום פשוטה יותר: חמש דקות של משהו קצת מאתגר שבמקרה גם כיף. לא הכל צריך הצדקה נוירומדעית. לא כל הרגל צריך חישוב ROI.
+הסיבה הטובה יותר פשוטה: חמש דקות של משהו קצת מאתגר שבמקרה גם כיף. לא הכול צריך הצדקה ממדעי המוח.
 
-תשחקו כי זה מהנה. התועלות למוח הן בונוס.
-
-ועכשיו אם תסלחו לי, יש לי אתגר יומי לסיים. אני כרגע בסטריק של 47 ימים ובת הזוג שלי כבר איימה להחביא לי את הטלפון אם אני לא בא לארוחת ערב.`,
+אז שחקו את הלוח של היום אם מתחשק לכם, בדקו מילה אחת שלא הכרתם, ולכו לאכול ארוחת ערב.`,
       },
       {
-        content: `מחקרים שצוטטו: International Journal of Geriatric Psychiatry (2019) — מחקר PROTECT של אוניברסיטת אקסטר, 19,000 משתתפים. NEJM Evidence (2022) — אוניברסיטאות קולומביה ודיוק, 107 משתתפים ב-78 שבועות. סקירה שיטתית של 17 מחקרים על רכישת אוצר מילים מבוססת משחקים. אוניברסיטת טקסס A&M (2024) — ירידה קוגניטיבית ופעילויות פנאי.`,
+        content: `מקורות:
+- [מחקר PROTECT: חידות מילים ותפקוד קוגניטיבי אצל בני 50 עד 93, International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [אוניברסיטת אקסטר: הודעה לעיתונות על מחקר החידות (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [תשבצים ומשחקי מחשב אצל אנשים עם ליקוי קוגניטיבי קל, NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)
+- [המחלקה לפסיכיאטריה בקולומביה: הודעה על ניסוי התשבצים](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [טקסס A&M: פעילויות ותפקוד קוגניטיבי אצל 5,932 מבוגרים, דרך ScienceDaily (2024)](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani: למה משחקים דיגיטליים יכולים לעזור ללמוד מילים (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [אפקט ההפקה: סקירה של 86 מחקרים](https://doi.org/10.3758/BF03193441)
+- [זיהוי מילים אצל שחקני סקראבל תחרותיים, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest: השוואה בין אלופי סקראבל לאלופי תשבצים](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -242,109 +263,119 @@ Now if you'll excuse me, I have a daily challenge to finish. I'm currently on a 
   },
   sv: {
     title: 'Jag spelade ordspel varje dag i ett år. Här är vad forskningen säger borde ha hänt.',
-    subtitle: 'Spoiler: en del av det hände faktiskt.',
+    heading: 'Är det värt att spela ordspel varje dag? Vad studierna säger',
+    subtitle: 'Spoiler: studierna är försiktigare än rubrikerna.',
     category: 'Forskning',
     readTime: '9 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Besatt ordspelare, amatörneurovetenskap-läsare, och personen som förstör spelkvällen genom att ta för lång tid på sin tur.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Låt mig berätta om det dummaste experimentet jag någonsin gjort på mig själv.
+        content: `Jag gillar verkligen att hitta ord bland omkastade bokstäver. Jag skulle vilja ha en daglig omgång även om någon bevisade att den inte gör någon nytta alls, och det är lika bra att säga direkt: att jag tycker om det bevisar ingenting. En person som har roligt är ingen studie.
 
-I januari förra året bestämde jag mig för att spela minst ett ordspel varje dag i ett helt år. Inte för att jag ville "optimera min hjärna" eller vad LinkedIn-guruer nu säljer för tiden. Jag bara... gillar verkligen att hitta ord i blandade bokstäver. Har alltid gjort det. Men någonstans runt månad tre började jag läsa forskningen. Och ärligt talat sprängde en del av den mitt sinne, medan en del fick mig att himla med ögonen. Låt mig gå igenom vad som är verkligt och vad som är marknadsföring.`,
+Forskningen är en annan sak. Man har undersökt korsord, Scrabble-experter och spel för inlärning, och en del av artiklarna är fascinerande. Andra citeras för saker de aldrig har sagt. Här går jag igenom vad studierna fann, hur mycket man kan lita på dem och var marknadsföringen tar vid.`,
       },
       {
-        title: 'Studien som fick mig att ta det här på allvar',
-        content: `År 2019 släppte forskare från University of Exeter och King's College London en studie i International Journal of Geriatric Psychiatry som följde — håll i er — 19 000 vuxna i åldern 50 till 93. Det är inte ett skrivfel. Nittontusen personer.
+        title: 'Den stora studien bakom rubrikerna',
+        content: `År 2019 publicerade forskare från University of Exeter och King's College London [en studie av 19 078 vuxna mellan 50 och 93 år](https://doi.org/10.1002/gps.5033) i International Journal of Geriatric Psychiatry. Deltagarna fick berätta hur ofta de löste ordpussel och gjorde sedan tankeprov och minnestest på nätet.
 
-De som regelbundet löste ordpussel visade resonemangförmåga motsvarande någon TIO år yngre. Och korttidsminne som någon åtta år yngre. Det är ett helt decennium av kognitiv skillnad, långt mer än en marginell förbättring.
+De som löste pussel oftare fick i regel bättre resultat. Enligt [universitetets sammanfattning](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html) låg pussellösarna i nivå med personer som var ungefär tio år yngre på ett test i grammatiskt resonerande, och ungefär åtta år yngre när det gällde korttidsminne.
 
-Professor Keith Wesnes sammanfattade det: "Prestationen var konsekvent bättre hos dem som rapporterade att de sysslade med pussel, och förbättrades generellt stegvis med frekvensen av pusselanvändning."
+Det är slående siffror, och de behöver en stor fotnot. Studien är en ögonblicksbild. Man frågade och testade folk vid ungefär samma tillfälle och jämförde sedan dem som löser pussel med dem som inte gör det. Ingen fick ett års korsordslösande för att man skulle se vad som förändrades. Forskarna skriver själva att det behövs fler studier för att veta om pussel kan påverka hur tänkandet utvecklas över tid.
 
-På ren svenska: ju mer du spelar, desto skarpare förblir du. Och effekten är inte liten.
-
-Nu — innan du blir för exalterad — detta var en observationsstudie. De låste inte in folk i ett rum och tvingade dem göra korsord. Vilket leder oss till den del som de flesta ordspelsartiklar bekvämt hoppar över.`,
+En rimlig läsning är alltså att pusselfantaster över 50 ofta klarar sådana test bra. Varför de gör det vet vi inte.`,
       },
       {
-        title: 'Demensfrågan (låt oss vara ärliga)',
-        content: `Varje artikel om ordspel kommer till slut med det här påståendet: "Ordspel kan hjälpa till att förebygga demens!" Vanligtvis med ett utropstecken och ett stockfoto på en leende äldre person.
+        title: 'Demensfrågan',
+        content: `Förr eller senare brukar artiklar om ordspel komma med det här påståendet: "Ordspel kan förebygga demens!" Oftast med utropstecken och en arkivbild på en leende äldre person.
 
-Här är sanningen. Dr. Anne Corbett, en av de ledande forskarna från Exeter, sa specifikt: "Vi kan inte säga att dessa pussel nödvändigtvis minskar risken för demens senare i livet."
+Dr Anne Corbett, en av de ledande forskarna i Exeter, var mycket försiktigare. Hon sa att man inte kan påstå att sådana pussel nödvändigtvis minskar risken för demens senare i livet. Däremot menade hon att studien stödjer tidigare resultat som tyder på att den som regelbundet löser ord- och sifferpussel håller hjärnan i bättre form längre.
 
-Och hon har rätt att vara försiktig. Studierna visar korrelation — personer som gör pussel tenderar att ha bättre kognitiv funktion. Men det bevisar inte att pusslen orsakade det. Kanske dras personer med naturligt skarpare sinnen helt enkelt mer till ordspel. Kanske är det typen av person som gör pussel dagligen, inte pusslen i sig.
+Hon gör rätt i att vara försiktig. Studien visar att två saker följs åt, men inte vilken som kom först. Kanske håller pussel folk skarpa. Kanske gillar skarpa personer pussel. Kanske beror båda på något annat, som många år i skolan eller gott om fritid.
 
-Jag blev också besviken, men jag berättar hellre vad forskningen faktiskt säger än upprepar ett bekvämt påstående som någon blogg hittat på för klick.
-
-Det som ÄR klart — och den här delen är solid — är att ordspel är kopplade till bättre kognitiv funktion redan nu, och det är värt något i sig.`,
+Det är kanske lite av en besvikelse. Men jag återger hellre vad forskarna sa än upprepar ett behagligt löfte som någon blogg hittat på för klickens skull. Är du orolig för ditt eget eller en förälders minne är det läkaren du ska prata med.`,
       },
       {
-        title: 'Korsord mot hjärnträningsappar (den här överraskade mig genuint)',
-        content: `OK, den här studien från Columbia och Duke genuint fick mig att lägga ner telefonen och stirra på väggen i en minut.
+        title: 'Korsord mot hjärnträningsappar',
+        content: `Den här studien ligger närmare ett riktigt test, eftersom deltagarna delades in i grupper och inte fick välja själva.
 
-De tog 107 äldre vuxna med mild kognitiv nedsättning och delade dem i två grupper. Hälften fick datoriserade korsord. Andra hälften fick de där snygga digitala "hjärntränings"-spelen — du vet, den typ som annonseras med fraser som "träna din hjärna på bara 10 minuter om dagen!"
+Forskare vid Columbia och Duke tog [107 äldre med lindrig kognitiv störning](https://doi.org/10.1056/EVIDoa2200121) och delade dem i två grupper. Den ena fick datoriserade korsord, den andra datorspel gjorda för att träna tänkandet. Alla tränade intensivt i 12 veckor och hade några repetitionspass senare. Vecka 78 hade korsordsgruppen blivit lite bättre på huvudtestet och spelgruppen lite sämre.
 
-Efter 78 veckor — det är ett och ett halvt år — visade korsordgruppen kognitiv FÖRBÄTTRING. Hjärnspelgruppen visade FÖRSÄMRING.
+Dr D.P. Devanand vid Columbia sa i [universitetets pressmeddelande](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment) att nyttan syntes även i vardagssysslorna, och att tecknen på hjärnkrympning på MR-bilderna tyder på att effekterna har klinisk betydelse.
 
-Läs det igen. Hjärnspelgruppen blev sämre.
+Nu till begränsningarna. Försöket var litet, och det var skillnaden mellan grupperna också. Alla som deltog hade redan problem med minne eller tänkande, så resultatet säger ingenting om en frisk 30-åring med en mobil. Det fanns inte heller någon grupp som lät bli båda, så vi vet inte hur det hade gått utan träning. Forskarna vill själva se försöket upprepat med en sådan grupp.
 
-Dr. D.P. Devanand från Columbia sa att förbättringen märktes i deltagarnas dagliga aktiviteter också, och att MRI-fynden om hjärnkrympning tyder på att effekterna är kliniskt meningsfulla.
-
-Detta var den första studien som dokumenterade långsiktiga fördelar av hembaserad korsordträning. Och det fick mig att känna mig löjligt rättfärdigad för varje gång någon sa att jag "slösade tid" på ordspel istället för att använda Lumosity.`,
+Jag tycker ändå om resultatet. Korsord är billiga, gamla och lite dammiga, och här stod de sig väl mot program som byggts för just den uppgiften.`,
       },
       {
-        title: 'Vem har mest nytta? (Inte den du tror)',
-        content: `Här blir Columbia-Duke-studien ännu mer intressant. Om du är i ett mycket tidigt skede av kognitiv nedsättning hjälper både korsord och hjärnspel ungefär lika mycket. Men i senare stadier drar korsorden ifrån — avsevärt.
+        title: 'Vem har mest nytta?',
+        content: `I samma försök finns en detalj som ofta tappas bort. För dem som var i ett tidigare skede fungerade korsord och spel ungefär lika bra. Korsordens försprång syntes hos dem som hade kommit längre i sin nedsättning.
 
-En separat studie från Texas A&M 2024 bekräftade detta, och fann att spel, pussel och läsning bromsar kognitiv nedgång även hos personer som redan har mild nedsättning. De bromsar nedgången snarare än förebygger den, och det är fortfarande en stor grej.
+[En separat analys från Texas A&M 2024](https://www.sciencedaily.com/releases/2024/09/240910155904.htm) gällde 5 932 personer över 50 med lindrig kognitiv störning. De som oftast ägnade sig åt sådant som ordspel, läsning och hobbyer hade genomgående högre kognitiv funktion. Ingen hade sagt åt dem vad de skulle göra, så samma fråga dyker upp igen: hjälpte aktiviteterna, eller orkade de som mådde bättre helt enkelt göra mer?
 
-Och en personlig observation: jag är inte ens i närheten av 50, men de förbättringar i mönsterigenkänning jag märkte efter månader av dagligt spelande var dramatiska nog att jag är övertygad om att det här inte bara är en "äldre vuxna"-grej. Din hjärna är plastisk i alla åldrar — frågan är om du ger den något intressant att tugga på.`,
+Och yngre spelare? De här tre studierna handlar inte om dem. Är du 25 och hoppas på en skarpare hjärna finns det inget här ovanför som lovar det. Det du blir bättre på är själva spelet, för det är det du övar på. För en hobby är det ett helt okej utbyte.`,
       },
       {
-        title: 'Ordförrådstricket som ingen pratar om',
-        content: `Det här är kanske min favoritforskning.
+        title: 'Varför ord från ett spel fastnar',
+        content: `Det här är kanske min favorit i forskningen.
 
-En systematisk genomgång av 17 studier om ordinlärning genom spel fann något underbart kontraintuitivt: din hjärna minns ord bättre när den upptäcker dem under problemlösning än när du läser dem från en lista.
+[En översikt från 2021 av 17 artiklar](https://doi.org/10.17507/tpls.1102.01) om att lära sig ord på ett främmande språk genom spel frågade vad som gör ett spel bra för ordförrådet. Svaret blev en lista med rätt vanliga saker: motivation, repetition, återkoppling, interaktivitet och att möta ordet i mer än en form. Ett bra spel råkar samla många av dem på ett ställe.
 
-När mindes du senast ett ord från ett ordförrådskort? Tänk verkligen efter. Tänk nu på det senaste märkliga ordet du snubblade över i ett spel. De fastnar för att din hjärna stötte på dem i sammanhang — under en utmaning, mitt i problemlösning, när känslor var engagerade.
+Det finns också en äldre idé som kallas genereringseffekten. Man minns ofta något bättre om man själv har tagit fram det än om man bara har läst det. [En genomgång av 86 studier](https://doi.org/10.3758/BF03193441) kom fram till en fördel på nästan en halv standardavvikelse, och det är inte lite. Det var minnesexperiment och inte spel, men att gräva fram ett ord ur en hög med bokstäver är ett sätt att ta fram det själv.
 
-Spel ger vad forskare kliniskt kallar "rika sammanhang, kognitivt engagemang och virtuella inlärningssituationer." Vilket bara är ett fint sätt att säga: din hjärna lyssnar mer när den har kul.
-
-Jag har personligen lärt mig fler obskyra engelska ord från Scrabble och ordspel än från fyra års formell utbildning, vilket säger mer om hur jag pluggade än om mig.`,
+Så här kan du använda det. När ett spel visar dig ett ord du aldrig har sett, slå upp det direkt. Säg en mening med det högt. Skriv upp det och försök komma ihåg det dagen efter innan du tittar. Spelet ger dig mötet med ordet. För att minnas det behövs den där extra halvminuten.`,
       },
       {
-        title: 'Vad jag faktiskt märkte efter ett år',
-        content: `Hör här, jag tänker inte låtsas att jag körde ett kontrollerat experiment på mig själv. Jag gjorde inga fMRI-skanningar eller mätte reaktionstider. Men här är vad jag ärligt märkte efter 365 dagar av dagliga ordspel:
+        title: 'Vad övning förändrar, och hur du provar själv',
+        content: `Vad kan du vänta dig om du spelar ofta? De tydligaste beläggen kommer från personer som spelar mycket mer än någon av oss.
 
-Hastighetsgrejerna var dramatiska. I månad tre började bokstavsmönster hoppa ut. Jag kastade en blick på en blandad uppsättning bokstäver och ord bara... dök upp. Forskningen kallar det "chunking" — din hjärna slutar bearbeta enskilda bokstäver och börjar se grupper. "ST" blir en enhet. "NING" blir en enhet. Du slutar läsa ett rutnät med 16 bokstäver och börjar läsa 5-6 byggstenar. Det är svårt att beskriva, men när det klickar kan du inte sluta se det.
+[En studie av tävlingsspelare i Scrabble](https://doi.org/10.3758/s13421-011-0137-5) fann att de känner igen ord på ett lite annorlunda sätt. De lutar sig mindre mot betydelsen och mer mot hur ordet ser ut, och de är snabbare på ord som står lodrätt. Utanför det som spelet tränar, till exempel anagram, liknade de alla andra. Det stämmer med en annan sak: [många Scrabble-spelare medger](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions) att de inte vet vad många av deras ord betyder. De vet bara att orden är godkända.
 
-Mitt ordförråd växte på konstiga sätt. Jag känner nu till ord jag inte kan definiera men omedelbart känner igen som "riktiga". Det visar sig att tävlings-Scrabble-spelare har samma upplevelse — bara 6,4% säger att de "alltid" lär sig ordets betydelse.
+Du kan öva på samma sak i små steg:
 
-Och det som överraskade mig mest: det dagliga spelet blev en sorts meditation. Fem minuter av absolut fokus. Inga notiser, ingen scrollning, ingen multitasking — bara jag och bokstäver.`,
+Leta efter bitar först. "ST", "NING" och "ER" är byggstenar, och ett rutnät med sexton bokstäver är lättare att hantera som fem eller sex delar.
+
+Läs baklänges och på diagonalen. De flesta av oss söker från vänster till höger av gammal vana och missar resten.
+
+Ta ett ord du har hittat och töj ut det. SPEL kan bli SPELA, SPELAR och SPELET om bokstäverna finns där.
+
+Gå igenom orden du missade efter omgången och välj två. Två går att minnas, tjugo blir läxa.
+
+Är du nyfiken på om det hjälper kan du skriva upp dina poäng i några veckor. Se det som en speldagbok. Poängen hoppar från bräde till bräde, och ett turligt rutnät bevisar väldigt lite.`,
       },
       {
-        title: 'De ärliga nackdelarna (för ingen nämner dessa)',
-        content: `Eftersom vi är ärliga med varandra:
+        title: 'Nackdelarna',
+        content: `Ordspel har sina gränser, och några av dem är lätta att glömma.
 
-Ordspel ersätter inte motion. Din hjärna behöver blodflöde, och inga korsord ersätter en promenad. De ersätter inte social kontakt — din hjärna behöver andra människor, inte bara konsonanter och vokaler. Och de fixar absolut inte dålig sömn.
+De ersätter inte motion. Inga korsord i världen gör samma jobb som en promenad. De ersätter inte sällskap, även om du kommer en bit på väg om du spelar med någon. Och de fixar absolut inte dålig sömn.
 
-Och — detta tycker jag är viktigt — om ordspel stressar dig kanske du gör det fel. Stressresponsen stänger ner din prefrontala cortex, som är exakt den del av hjärnan du försöker träna. Om dagliga utmaningens ranking höjer ditt blodtryck, prova fritt spelläge. Seriöst.
+Om ett spel stressar dig, ändra hur du spelar. Strunta i rankningen en vecka, eller öppna en övningsomgång i stället för dagens utmaning. En hobby som förstör humöret före frukost gör inte sitt jobb.
 
-Och en sak till: det finns en riktig risk att bli besatt. Fråga min partner. Vissa kvällar stannade jag uppe alldeles för sent och jagade ett nytt rekord när jag borde ha sovit — vilket, ironiskt nog, troligen omintetgjorde de kognitiva fördelarna jag tjänade den dagen.`,
+Sedan har vi "en omgång till". Det är väldigt lätt att sitta uppe för länge och jaga rekord, och nästa morgon saknar du sömnen mer än du minns poängen. Bestäm när du ska sluta innan du börjar.
+
+Och var misstänksam mot alla som säljer ett spel som medicin, även en webbplats som har ett ordspel. Som den här, till exempel.`,
       },
       {
         title: 'Så, är det värt att spela varje dag?',
-        content: `Ja, det tycker jag, men kanske inte av de skäl du förväntar dig.
+        content: `Ja, det tycker jag, så länge du gillar det.
 
-Neurovetenskapen är verklig: Exeter-studien med 19 000 personer, Columbia-Duke-studien där korsord slog hjärnspel över 78 veckor och ordförrådsforskningen över 17 studier pekar alla åt samma håll.
+Forskningen ger några blygsamma skäl. Äldre som ofta löser ordpussel brukar klara tanketest bra. I ett litet försök gick det lite bättre med korsord än med datorspel för personer med lindrig kognitiv störning. Spel kan vara ett bra sätt att lära sig ord. Inget av det blir ett löfte om din hjärna, och det vore dumt av mig att ge ett.
 
-Mitt bästa skäl att spela varje dag är enklare än vetenskapen: fem minuter av något lite utmanande som råkar vara kul. Inte allt behöver en neurovetenskaplig motivering. Inte varje vana behöver en ROI-kalkyl.
+Det bättre skälet är enklare: fem minuter av något lite utmanande som råkar vara kul. Inte allt behöver en neurovetenskaplig motivering.
 
-Spela för att det är roligt. Hjärnfördelarna är en bonus.
-
-Och nu, om ni ursäktar, har jag en daglig utmaning att avsluta. Jag har en 47-dagarssvit och min partner har redan hotat att gömma min telefon om jag inte kommer till middagen.`,
+Så spela dagens bräde om du har lust, slå upp ett ord du inte kunde och gå och ät middag.`,
       },
       {
-        content: `Citerad forskning: International Journal of Geriatric Psychiatry (2019) — University of Exeter PROTECT-studien, 19 000 deltagare. NEJM Evidence (2022) — Columbia & Duke University, 107 deltagare under 78 veckor. Systematisk genomgång av 17 studier om spelbaserad ordförrådsinlärning. Texas A&M University (2024) — kognitiv nedgång och fritidsaktiviteter.`,
+        content: `Källor:
+- [PROTECT-studien: ordpussel och kognitiv funktion hos vuxna mellan 50 och 93, International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [University of Exeter: pressmeddelande om pusselstudien (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Korsord och datorspel vid lindrig kognitiv störning, NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)
+- [Columbia Psychiatry: pressmeddelande om korsordsförsöket](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [Texas A&M: aktiviteter och kognitiv funktion hos 5 932 äldre, via ScienceDaily (2024)](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani: varför digitala spel kan hjälpa ordinlärning (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Genereringseffekten: en genomgång av 86 studier](https://doi.org/10.3758/BF03193441)
+- [Ordigenkänning hos tävlingsspelare i Scrabble, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest: jämförelse mellan mästare i Scrabble och korsord](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'Tillbaka till Bloggen',
@@ -353,109 +384,119 @@ Och nu, om ni ursäktar, har jag en daglig utmaning att avsluta. Jag har en 47-d
   },
   ja: {
     title: '1年間毎日ワードゲームをプレイしてみた。科学が言うには、こうなるはずだった。',
-    subtitle: 'ネタバレ：一部は本当にそうなった。',
+    heading: 'ワードゲームを毎日遊ぶ価値はある？研究が示していること',
+    subtitle: 'ネタバレ：研究は世間の見出しよりずっと慎重です。',
     category: '研究',
     readTime: '読了時間：9分',
     authorName: 'ワードオタク',
-    authorBio: 'ワードゲーム中毒者、アマチュア神経科学読者、ゲームナイトで自分の番に時間をかけすぎて台無しにする人。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `自分で行った最も馬鹿げた実験について話させてください。
+        content: `バラバラの文字から言葉を見つけるのが、本当に好きなんです。「何の効果もない」と証明されたとしても、1日1ラウンドは遊びたいと思います。そして最初に言っておくと、私が好きだということは何の証拠にもなりません。一人が楽しんでいるだけでは、研究とは呼べないからです。
 
-去年の1月、丸1年間、毎日少なくとも1つのワードゲームをプレイすることにしました。「脳を最適化」したかったわけでも、LinkedInのグルたちが最近売っているものを信じたわけでもありません。ただ...バラバラの文字から言葉を見つけるのが本当に好きなんです。ずっとそうでした。でも3ヶ月目あたりで研究論文を読み始めました。正直に言うと、衝撃的なものもあれば、あきれるものもありました。何が本物で何がマーケティングなのか、一緒に見ていきましょう。`,
+研究のほうは別の話です。クロスワード、スクラブルの上級者、学習用のゲーム。いろいろな角度から調べられていて、とても面白い論文もあれば、書いてもいないことで引用されている論文もあります。何がわかったのか、どこまで信じていいのか、どこからがマーケティングなのか。順番に見ていきます。`,
       },
       {
-        title: 'これを真剣に受け止めるきっかけになった研究',
-        content: `2019年、エクセター大学とキングス・カレッジ・ロンドンの研究者たちがInternational Journal of Geriatric Psychiatryに研究を発表しました。追跡した人数は — 驚かないでください — 50歳から93歳の19,000人。打ち間違いではありません。1万9千人です。
+        title: '見出しのもとになった大規模な研究',
+        content: `2019年、エクセター大学とキングス・カレッジ・ロンドンの研究者たちが、[50歳から93歳の19,078人を対象にした研究](https://doi.org/10.1002/gps.5033)をInternational Journal of Geriatric Psychiatryに発表しました。参加者は、ワードパズルをどのくらいの頻度で解くかを答え、オンラインで思考力と記憶力のテストを受けました。
 
-定期的にワードパズルを解いていた人は、10歳若い人と同等の推論能力を示しました。短期記憶も8歳若い人と同等でした。わずかな差どころか、丸10年分の認知機能の差です。
+パズルをよく解く人ほど、成績が良い傾向がありました。[大学の発表](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)によると、パズル好きの人の成績は、文法的推論のテストでは約10歳、短期記憶のテストでは約8歳若い人に相当したそうです。
 
-キース・ウェスネス教授はこうまとめました：「パズルに取り組んでいると報告した人は一貫してパフォーマンスが良く、パズルの使用頻度に応じて段階的に改善していました。」
+目を引く数字ですが、大きな注意書きが必要です。この研究は「ある時点の記録」です。同じ時期に質問とテストを行い、パズルをする人としない人を比べました。1年間クロスワードを解いてもらって変化を調べたわけではありません。パズルが考える力の変化に影響するかどうかは今後の研究が必要だと、著者たち自身が書いています。
 
-簡単に言えば：プレイすればするほど、シャープさを保てる。そして効果は小さくない。
-
-ただし — 興奮しすぎる前に — これは観察研究でした。人を部屋に閉じ込めてクロスワードをさせたわけではありません。ここから、ほとんどのワードゲーム記事が都合よく飛ばす部分に入ります。`,
+公平に読むなら、「50歳以上のパズル好きは、こうしたテストの成績が良い傾向がある」というところまで。理由はまだわかっていません。`,
       },
       {
-        title: '認知症の問題（正直に言おう）',
-        content: `ワードゲームに関するすべての記事は、最終的にこの主張にたどり着きます：「ワードゲームは認知症予防に役立つ！」たいてい感嘆符付きで、笑顔の高齢者のストック写真と一緒に。
+        title: '認知症の問題',
+        content: `ワードゲームの記事は、最後にこの主張へたどり着くことが多いものです。「ワードゲームは認知症予防に役立つ！」たいてい感嘆符と、笑顔の高齢者のストック写真がついています。
 
-真実はこうです。エクセターの主任研究者の一人、アン・コルベット博士は明確にこう述べました：「これらのパズルをすることが必ずしも後年の認知症リスクを減らすとは言えません。」
+エクセター大学の中心的な研究者の一人、アン・コルベット博士はずっと慎重でした。こうしたパズルが将来の認知症リスクを必ず減らすとは言えない、と述べています。そのうえで、言葉や数字のパズルを習慣にすると脳がより長く良い状態で働くという、これまでの報告を支持する結果だとも話しています。
 
-そして彼女が慎重なのは正しい。研究は相関関係を示しています — パズルをする人は認知機能が良い傾向がある。しかしパズルがそれを引き起こしたとは証明されていない。もともと頭の鋭い人がワードゲームに惹かれやすいだけかもしれない。
+慎重なのは正しいと思います。研究が示したのは、2つのことが一緒に見られるということだけで、どちらが先かはわかりません。パズルのおかげで頭が冴えているのかもしれません。頭の冴えた人がパズルを好むのかもしれません。教育を受けた年数や自由な時間の多さなど、別の何かが両方に関わっている可能性もあります。
 
-私もがっかりしましたが、どこかのブログがクリック目当てで作った心地よい話を繰り返すより、研究が実際に示していることを伝えたいと思います。
-
-明確なのは — そしてこの部分は確実 — ワードゲームは今この瞬間の認知機能の向上と関連しているということで、それ自体に価値があります。`,
+少しがっかりする話かもしれません。でも、クリック目当てで作られた心地よい話を繰り返すより、研究者の言葉をそのまま伝えたいと思います。自分や親の記憶力が心配なら、相談する相手は医師です。`,
       },
       {
-        title: 'クロスワード vs 脳トレアプリ（これには本当に驚いた）',
-        content: `コロンビア大学とデューク大学のこの研究は、電話を置いて壁をじっと見つめさせるものでした。
+        title: 'クロスワード vs 脳トレアプリ',
+        content: `こちらはもう少し本格的な実験です。参加者が自分で選ぶのではなく、グループに割り振られました。
 
-軽度認知障害のある107人の高齢者を2グループに分けました。半分にはコンピューター化されたクロスワードを。もう半分にはあのおしゃれなデジタル「脳トレ」ゲームを — 「1日たった10分で脳をトレーニング！」とポッドキャストで宣伝されているやつです。
+コロンビア大学とデューク大学の研究者は、[軽度認知障害のある高齢者107人](https://doi.org/10.1056/EVIDoa2200121)を2つに分けました。片方はコンピューター版のクロスワード、もう片方は思考力を鍛えるために作られたコンピューターゲームです。全員が12週間集中的に取り組み、その後に何度か追加のセッションがありました。78週目の時点で、主なテストの成績はクロスワード群でわずかに上がり、ゲーム群でわずかに下がっていました。
 
-78週間後 — 1年半です — クロスワード群は認知機能が改善しました。脳トレゲーム群は低下しました。
+コロンビア大学のD.P.デバナンド博士は[大学の発表](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)で、良い影響は日常の活動にも見られ、MRIに表れた脳の萎縮の様子からも、効果には臨床的な意味があると考えられると述べています。
 
-もう一度読んでください。脳トレゲーム群は悪くなった。
+次に限界です。小さな試験で、グループの差も小さなものでした。参加者は全員、すでに記憶や思考に困りごとを抱えていたので、スマホを持った健康な30歳については何も言えません。どちらもしないグループがなかったため、何もしなければどうなっていたかも不明です。著者たちも、そうしたグループを加えた再試験を望んでいます。
 
-コロンビア大学のD.P.デバナンド博士によると、効果は参加者の日常活動にも表れ、脳萎縮に関するMRIの結果は効果が臨床的に意味のあるものだと示唆しています。
-
-これは自宅でのクロスワードトレーニングの長期的な利点を記録した最初の研究でした。ワードゲームで「時間を無駄にしている」と言われるたびに感じていた悔しさが、少し報われた気がしました。`,
+それでも、この結果は好きです。安くて古くて少しほこりっぽいクロスワードが、専用に作られたソフトを相手に健闘したのですから。`,
       },
       {
-        title: '誰に最も効果があるか？（予想外の答え）',
-        content: `コロンビア-デューク研究はさらに興味深くなります。軽度認知障害の非常に初期段階では、クロスワードも脳トレゲームもほぼ同じくらい効果があります。しかし後期段階では、クロスワードが大きくリードします。
+        title: '誰にいちばん効果があるのか',
+        content: `同じ試験には、見落とされがちな点があります。より早い段階の人では、クロスワードとゲームの効果はほぼ同じでした。クロスワードのほうが良かったのは、障害がもう少し進んだ段階の人です。
 
-2024年のテキサスA&M大学の別の研究でもこれが裏付けられ、ゲーム、パズル、読書は、すでに軽度の障害がある人でも認知機能の低下を遅らせることがわかりました。防ぐわけではなく遅らせるだけですが、それでも大きなことです。
+[2024年のテキサスA&M大学の分析](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)は、軽度認知障害のある50歳以上の5,932人のデータを調べました。ワードゲーム、読書、趣味などの活動に最も多く参加していた人たちは、認知機能が一貫して高めでした。ただし、誰かに指示されて活動していたわけではありません。ここでも同じ疑問が残ります。活動が役に立ったのか、それとも調子の良い人がたくさん活動できたのか。
 
-個人的な観察：私は50歳にはほど遠いのですが、数ヶ月の毎日のプレイ後に気づいたパターン認識の改善は、これが「高齢者だけの話」ではないと確信させるほど劇的でした。脳はどの年齢でも可塑的です — 問題は、脳に噛みごたえのある面白いものを与えているかどうかです。`,
+では、もっと若いプレイヤーはどうでしょう。この3つの研究は、若い人を対象にしていません。25歳の人が「頭が良くなる」と期待しても、ここまでの研究にそれを約束するものはありません。確実に上達するのはゲームそのものです。練習しているのはゲームですから。趣味としては十分だと思います。`,
       },
       {
-        title: '誰も話さない語彙のトリック',
-        content: `これは私のお気に入りの研究かもしれません。
+        title: 'ゲームで出会った単語が記憶に残る理由',
+        content: `研究の中で、ここが一番好きかもしれません。
 
-ゲームを通じた単語学習に関する17の研究の系統的レビューが、美しく直感に反することを発見しました：脳は、リストから読んだ時よりも、問題解決中に発見した時の方が単語をよく覚える。
+ゲームで外国語の単語を学ぶことについて、[17本の論文をまとめた2021年のレビュー](https://doi.org/10.17507/tpls.1102.01)があります。ゲームのどこが語彙の学習に役立つのか。答えは意外と普通のことばかりでした。やる気、繰り返し、フィードバック、自分で操作できること、一つの言葉に複数の形で出会うこと。良いゲームには、それらがまとめて入っています。
 
-最後に語彙カードから単語を覚えたのはいつですか？本当に考えてみてください。次に、ゲーム中に偶然出会った最後の変わった単語を思い出してください。それらが記憶に残るのは、脳がコンテキストの中で — チャレンジ中に、問題解決をしながら、感情が関与している時に — それらに出会ったからです。
+もう少し古い「生成効果」という考え方もあります。読んだだけのものより、自分で作り出したもののほうが覚えやすいという現象です。[86件の研究をまとめた分析](https://doi.org/10.3758/BF03193441)では、その差は標準偏差の半分近くありました。記憶の実験としては、はっきりした差です。ゲームを調べた研究ではありませんが、文字の山から単語を掘り出すのも、自分で作り出すことの一種でしょう。
 
-研究者が臨床的に「豊かなコンテキスト、認知的関与、仮想学習状況」と呼ぶものをゲームは提供します。これは「脳は楽しんでいる時にもっと注意を払う」という華麗な言い方です。
-
-私は個人的に、4年間の正式な教育よりもスクラブルやワードゲームからより多くの珍しい英単語を学びました。これは自分の学び方の問題を物語っていると思います。`,
+使い方は簡単です。知らない単語がゲームに出てきたら、その場で調べる。声に出して例文を一つ言う。書き留めておいて、翌日、見る前に思い出してみる。ゲームは単語と出会わせてくれます。覚えるには、そのあとの30秒が必要です。`,
       },
       {
-        title: '1年後に実際に気づいたこと',
-        content: `いいですか、自分で対照実験を行ったふりはしません。fMRIスキャンもしなかったし、反応時間も測りませんでした。でも365日の毎日のワードゲーム後に正直に気づいたことはこれです：
+        title: '練習で変わることと、その試し方',
+        content: `よく遊ぶ人には、何が起きるのでしょう。一番はっきりした手がかりは、私たちよりはるかに多く遊んでいる人たちの研究にあります。
 
-速度の変化は劇的でした。3ヶ月目で、文字のパターンが飛び出すようになりました。バラバラの文字セットを見ると、単語がただ...現れるんです。研究ではこれを「チャンキング」と呼びます — 脳が個々の文字の処理をやめて、グループとして見始める。16文字のグリッドを読むのではなく、5-6個の構成要素を読むようになる。説明しにくいのですが、一度わかると、見えなくなることはありません。
+[競技スクラブルの選手を調べた研究](https://doi.org/10.3758/s13421-011-0137-5)によると、選手たちは少し変わった方法で単語を見分けています。意味に頼る度合いが低く、見た目の形をよく使い、縦に並んだ単語も速く読めます。一方で、アナグラムのようにゲームで鍛えられる技能を除けば、ほかの人とあまり変わりませんでした。これに関連して、[多くの選手は](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)、自分が置く単語の多くについて意味を知らないと認めています。使える単語だと知っているだけなのです。
 
-語彙が変な方向に成長しました。定義できないけど即座に「本物」と認識できる単語を知っています。競技スクラブルプレイヤーも同じ経験をしているそうです — 「常に」単語の意味を学ぶと答えたのはわずか6.4%。
+同じ技能は、小さなステップで練習できます。
 
-そして最も驚いたこと：毎日のゲームが一種の瞑想になりました。5分間の絶対的な集中。通知なし、スクロールなし、マルチタスクなし — 私と文字だけ。`,
+まず、かたまりを探す。英語なら「TH」「ING」「ER」。日本語なら「かん」「しい」「ます」のように、よく続く文字の組み合わせです。16文字のグリッドも、5つか6つの部品として見ると扱いやすくなります。
+
+逆向きや斜めにも読む。いつもの方向だけで探していると、反対向きに並んだ言葉を見逃します。
+
+見つけた単語を伸ばす。「うみ」があったら「うみべ」も探してみる。文字がそろっていれば、もう1語増えます。
+
+ラウンドのあと、見逃した単語から2つだけ選んで覚える。2つなら覚えられますが、20個だと宿題になってしまいます。
+
+効果が気になる人は、数週間スコアを書き留めてみてください。ゲーム日記のつもりで十分です。スコアは盤面によって大きく変わるので、運の良い1回ではほとんど何もわかりません。`,
       },
       {
-        title: '正直なデメリット（誰も言及しないから）',
-        content: `お互い正直になりましょう：
+        title: 'デメリット',
+        content: `ワードゲームにも限界があります。忘れやすいものを挙げておきます。
 
-ワードゲームは運動の代わりにはなりません。脳には血流が必要で、クロスワードでは散歩の代わりになりません。社会的つながりの代わりにもなりません — 脳には子音と母音だけでなく、他の人間が必要です。そして悪い睡眠は絶対に直りません。
+まず、運動の代わりにはなりません。クロスワードをいくら解いても、散歩の代わりは務まりません。人付き合いの代わりにもなりません。誰かと一緒に遊べば、少しは近づきますが。そして、睡眠不足も解消してくれません。
 
-また — これは重要だと思います — ワードゲームがストレスなら、やり方が間違っているかもしれません。ストレス反応は前頭前皮質をシャットダウンします。これは鍛えようとしている脳の部分そのものです。デイリーチャレンジのランキングが血圧を上げているなら、フリープレイモードを試してください。本気で。
+ゲームがストレスになるなら、遊び方を変えてみてください。1週間ランキングを見ない。デイリーチャレンジの代わりに練習ラウンドを開く。朝食の前に気分を台無しにする趣味は、趣味の役目を果たしていません。
 
-もう一つ：これに取り憑かれるリスクは本当にあります。パートナーに聞いてみてください。寝るべき時にハイスコアを追いかけて遅くまで起きていた夜が何度もあります — 皮肉なことに、その日に得た認知的利益をおそらく帳消しにしていたでしょう。`,
+「もう1回」の問題もあります。ハイスコアを追いかけて夜更かしするのは簡単ですが、翌朝に残るのはスコアの記憶より眠気です。始める前に、やめる時間を決めておきましょう。
+
+それから、ゲームを薬のように売る人には気をつけてください。ワードゲームのあるサイトも例外ではありません。たとえば、このサイトとか。`,
       },
       {
         title: 'で、毎日プレイする価値はある？',
-        content: `はい、そう思います。ただ、理由は予想とは違うかもしれません。
+        content: `はい、好きならその価値はあると思います。
 
-神経科学は本物です。19,000人のエクセター研究、78週間にわたってクロスワードが脳トレゲームに勝ったコロンビア-デューク試験、17の研究にわたる語彙研究は、どれも同じ方向を指しています。
+研究がくれる理由は、どれも控えめなものです。ワードパズルをよく解く高齢の人は、思考テストの成績が良い傾向があります。ある小さな試験では、軽度認知障害のある人にとって、クロスワードがコンピューターゲームより少し良い結果でした。ゲームは単語を覚えるきっかけにもなります。これらを全部足しても、あなたの脳について約束できることはありません。私が約束するのもおかしな話です。
 
-私が毎日プレイする一番の理由はもっと単純で、ちょっと難しくてたまたま楽しいことを5分間やれるからです。すべてに神経科学的正当化が必要なわけではありません。すべての習慣にROI計算が必要なわけでもありません。
+もっといい理由は単純です。ちょっと難しくて、しかも楽しいことを5分間やれる。何をするにも神経科学の裏付けが必要、というわけではありません。
 
-楽しいからプレイしてください。脳の利益はボーナスです。
-
-では失礼します、デイリーチャレンジを終わらせないと。現在47日連続記録中で、パートナーが夕食に来ないなら携帯を隠すと脅しています。`,
+気が向いたら今日のボードで遊び、知らなかった単語を一つ調べて、それから夕食にしましょう。`,
       },
       {
-        content: `引用した研究：International Journal of Geriatric Psychiatry (2019) — エクセター大学PROTECT研究、19,000人の参加者。NEJM Evidence (2022) — コロンビア大学＆デューク大学、78週間107人の参加者。ゲームベースの語彙習得に関する17の研究の系統的レビュー。テキサスA&M大学 (2024) — 認知機能低下とレジャー活動。`,
+        content: `出典：
+- [PROTECT研究：50〜93歳のワードパズルの頻度と認知機能、International Journal of Geriatric Psychiatry（2019年）](https://doi.org/10.1002/gps.5033)
+- [エクセター大学：パズル研究のプレスリリース（2019年）](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [軽度認知障害のある人のクロスワードとコンピューターゲーム、NEJM Evidence（2022年）](https://doi.org/10.1056/EVIDoa2200121)
+- [コロンビア大学精神医学部：クロスワード試験の発表](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [テキサスA&M大学：高齢者5,932人の活動と認知機能、ScienceDaily（2024年）](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani：デジタルゲームが語彙学習に役立つ理由（2021年）](https://doi.org/10.17507/tpls.1102.01)
+- [生成効果：86件の研究の分析](https://doi.org/10.3758/BF03193441)
+- [競技スクラブル選手の単語認識、Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest：スクラブルとクロスワードのチャンピオンの比較](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -464,101 +505,115 @@ Och nu, om ni ursäktar, har jag en daglig utmaning att avsluta. Jag har en 47-d
   },
   es: {
     title: 'Jugué juegos de palabras cada día durante un año. Aquí está lo que pasó realmente.',
-    subtitle: 'Spoiler: algunos de los beneficios son auténticos.',
+    heading: '¿Vale la pena jugar a juegos de palabras cada día? Lo que dicen los estudios',
+    subtitle: 'Spoiler: los estudios son más prudentes que los titulares.',
     category: 'Investigación',
     readTime: '9 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jugador obsesionado con los juegos de palabras, lector amateur de neurociencia, y la persona que arruina las tardes de juegos por tardar tres minutos en mi turno.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `El año pasado decidí jugar al menos un juego de palabras cada día durante 365 días seguidos. No fue porque quisiera "optimizar mi cerebro" ni porque creara en los gurús motivacionales de LinkedIn. Simplemente... me encanta encontrar palabras en un montón de letras revueltas. Siempre me encantó.
+        content: `Me encanta encontrar palabras en un montón de letras revueltas. Querría mi ronda diaria aunque alguien demostrara que no sirve para nada, y conviene decirlo desde el principio: que a mí me guste no prueba nada. Una persona divirtiéndose no es un estudio.
 
-Pero alrededor del tercer mes de hacerlo, empecé a investigar la neurociencia detrás. Algunos resultados me sorprendieron y otros me parecieron exagerados. Aquí está lo que la ciencia realmente nos dice, sin el marketing.`,
+La investigación es otra cosa. Se han estudiado los crucigramas, los expertos en Scrabble y los juegos para aprender, y algunos de esos trabajos son fascinantes. Otros se citan por cosas que nunca dijeron. Aquí está lo que encontraron, cuánto podemos fiarnos y dónde empieza el marketing.`,
       },
       {
-        title: 'El estudio que cambió cómo veía todo',
-        content: `En 2019, investigadores de la Universidad de Exeter y King's College London publicaron un análisis que monitoreó a 19,000 adultos entre 50 y 93 años durante años. No es un error tipográfico. Diecinueve mil personas.
+        title: 'El gran estudio detrás de los titulares',
+        content: `En 2019, investigadores de la Universidad de Exeter y King's College London publicaron [un estudio con 19.078 adultos de entre 50 y 93 años](https://doi.org/10.1002/gps.5033) en el International Journal of Geriatric Psychiatry. Los participantes dijeron con qué frecuencia resolvían juegos de palabras y después hicieron pruebas de razonamiento y memoria por internet.
 
-Quienes resolvían puzzles de palabras de forma regular mostraban una capacidad de razonamiento equivalente a alguien diez años más joven. Y una memoria a corto plazo comparable a alguien ocho años más joven, una diferencia de casi una década.
+Quienes los resolvían más a menudo tendían a sacar mejores resultados. Según [el resumen de la universidad](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), los aficionados rendían como personas unos diez años más jóvenes en razonamiento gramatical y unos ocho años más jóvenes en memoria a corto plazo.
 
-El profesor Keith Wesnes resumió los datos: "Quienes hacen puzzles regularmente muestran un rendimiento consistentemente mejor, y esa mejora es proporcional a cuánto juegan."
+Son cifras llamativas y necesitan una gran nota al pie. El estudio es una foto de un momento. Se preguntó y se evaluó a la gente más o menos a la vez, y se comparó a quienes hacen pasatiempos con quienes no. A nadie le dieron un año de crucigramas para ver qué cambiaba. Los propios autores dicen que hacen falta más estudios para saber si estos juegos pueden influir en cómo evoluciona el pensamiento con el tiempo.
 
-Traducido al español: jugamos más, permanecemos más agudos. El efecto es real y medible.
-
-Pero antes de que te emociones demasiado, aquí viene la parte incómoda que la mayoría de artículos omite.`,
+La lectura justa es esta: los aficionados de más de 50 años suelen hacer bien estas pruebas. El porqué sigue abierto.`,
       },
       {
         title: 'Lo que el estudio NO dice sobre demencia',
-        content: `Cada blog sobre juegos de palabras termina con la misma afirmación: "¡Los juegos de palabras previenen la demencia!" Usualmente con un signo de exclamación y una foto de archivo de una persona mayor sonriendo.
+        content: `Tarde o temprano, los artículos sobre juegos de palabras suelen llegar a esta afirmación: "¡Los juegos de palabras previenen la demencia!" Normalmente con signos de exclamación y una foto de archivo de una persona mayor sonriendo.
 
-La verdad es más matizada. La Dra. Anne Corbett, una de las investigadoras principales en el estudio de Exeter, fue clara: "No podemos afirmar que jugar puzzles reduce el riesgo de demencia más adelante en la vida."
+La Dra. Anne Corbett, una de las investigadoras principales de Exeter, fue mucho más prudente. Dijo que no se puede afirmar que estos pasatiempos reduzcan necesariamente el riesgo de demencia más adelante. También explicó que el estudio apoya hallazgos anteriores, según los cuales resolver con regularidad pasatiempos de palabras y números ayuda al cerebro a funcionar mejor durante más tiempo.
 
-Y tiene razón en ser cauta. Los estudios muestran correlación, no causa. Las personas que hacen puzzles tienden a tener mejor función cognitiva. Pero eso no prueba que los puzzles lo causen. Podría ser que las personas naturalmente más agudas simplemente disfruten más de los juegos de palabras. Es el tipo de pregunta que la ciencia aún no responde completamente.
+Hace bien en ser cauta. El estudio muestra que dos cosas van juntas, pero no cuál vino primero. Quizá los pasatiempos mantienen ágil a la gente. Quizá a la gente ágil le gustan los pasatiempos. O quizá las dos cosas vienen de otra, como más años de estudios o más tiempo libre.
 
-Lo que sí sabemos con seguridad es que los juegos de palabras están conectados a una mejor función cognitiva ahora mismo, y eso por sí solo tiene valor.`,
+Puede que decepcione un poco. Aun así, prefiero contar lo que dijeron los investigadores que repetir una promesa agradable que algún blog inventó por los clics. Si te preocupa tu memoria o la de tus padres, habla con un médico.`,
       },
       {
         title: 'Crucigramas contra apps de "entrenamiento cerebral"',
-        content: `Un estudio que compara estos dos enfoques me dejó mirando la pared durante varios minutos.
+        content: `Este trabajo se acerca más a una prueba de verdad, porque a los participantes los asignaron a un grupo y no eligieron ellos.
 
-Columbia y Duke tomaron 107 adultos mayores con deterioro cognitivo leve. Dividieron al grupo por la mitad. Una mitad hizo crucigramas computarizados. La otra mitad usó esas apps glamorosas de "entrenamiento cerebral" que escuchamos en podcasts.
+Investigadores de Columbia y Duke tomaron a [107 adultos mayores con deterioro cognitivo leve](https://doi.org/10.1056/EVIDoa2200121) y los dividieron en dos. Unos recibieron crucigramas por computadora y otros, juegos digitales diseñados para entrenar el pensamiento. Todos entrenaron de forma intensiva durante 12 semanas, con algunas sesiones de refuerzo después. En la semana 78, el grupo de crucigramas había mejorado un poco en la prueba principal y el de juegos había empeorado un poco.
 
-Después de 78 semanas (más de un año), el grupo de crucigramas mostró mejora en cognición. El grupo de apps de entrenamiento mostró declive.
+El Dr. D.P. Devanand, de Columbia, dijo en [el comunicado de la universidad](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment) que los beneficios también se vieron en las actividades diarias y que los indicios de encogimiento cerebral en las resonancias sugieren que los efectos tienen importancia clínica.
 
-El Dr. D.P. Devanand de Columbia documentó que las mejoras llegaron a las actividades diarias de los participantes, y que eso sugiere que los cambios son clínicamente significativos.
+Ahora los límites. Fue un ensayo pequeño, y la diferencia entre los grupos también lo fue. Todos los participantes tenían ya problemas de memoria o de razonamiento, así que no dice nada sobre alguien sano de 30 años con un teléfono. Y no hubo un grupo sin ninguna actividad, de modo que no sabemos qué habría pasado sin entrenar. Los autores quieren repetirlo con uno.
 
-Esa fue la primera evidencia en la literatura científica de que los crucigramas en casa producen beneficios medibles a largo plazo. Debo admitir que sentí cierta satisfacción cuando vi ese resultado.`,
+Con todo, el resultado me gusta. Los crucigramas son baratos, viejos y un poco polvorientos, y aquí aguantaron bien frente a un software hecho para eso.`,
       },
       {
         title: '¿A quién le sirve más?',
-        content: `El estudio Columbia-Duke nos cuenta aún más. En etapas muy tempranas de deterioro cognitivo, tanto crucigramas como juegos cerebrales ayudan aproximadamente igual. Pero en etapas posteriores, los crucigramas se separan claramente del grupo.
+        content: `El mismo ensayo tiene un detalle que suele perderse. En las personas que estaban en una etapa más temprana, los crucigramas y los juegos funcionaron más o menos igual. La ventaja de los crucigramas apareció en quienes estaban en una etapa más avanzada.
 
-Un análisis de 2024 de Texas A&M confirmó que los juegos, puzzles y la lectura ralentizan el declive cognitivo incluso en personas que ya están perdiendo función. Lo ralentizan en lugar de prevenirlo, y eso ya es importante.
+[Un análisis de 2024 de Texas A&M](https://www.sciencedaily.com/releases/2024/09/240910155904.htm) examinó los datos de 5.932 personas de 50 años o más con deterioro cognitivo leve. Quienes más participaban en actividades como juegos de palabras, lectura y pasatiempos tenían de forma constante una función cognitiva más alta. Nadie les dijo qué hacer, así que vuelve la misma pregunta: ¿ayudaron las actividades, o quien estaba mejor podía hacer más cosas?
 
-Observación personal: tengo menos de 50 años. Pero las mejoras que noté en reconocer patrones después de meses jugando diariamente fueron tan notables que me convencieron de que esto no es solo un fenómeno de personas mayores. El cerebro es plástico a cualquier edad. La pregunta es si le estamos dando algo interesante para trabajar.`,
+¿Y los jugadores más jóvenes? Estos tres estudios no hablan de ellos. Si tienes 25 años y esperas un cerebro más ágil, nada de lo anterior lo promete. En lo que sí vas a mejorar es en el propio juego, porque es lo que practicas. Para ser un pasatiempo, no está nada mal.`,
       },
       {
-        title: 'Por qué tu cerebro recuerda palabras de un juego',
-        content: `Una revisión de 17 estudios sobre aprender vocabulario a través de juegos encontró algo hermosamente contraintuitivo: tu cerebro memoriza palabras mejor cuando las descubre mientras resuelve un problema que cuando las ve en una lista.
+        title: 'Por qué se quedan las palabras de un juego',
+        content: `[Una revisión de 2021 con 17 trabajos](https://doi.org/10.17507/tpls.1102.01) sobre aprender palabras de otro idioma con juegos se preguntó qué hace que un juego sirva para el vocabulario. La respuesta fue una lista de cosas bastante normales: motivación, repetición, retroalimentación, interactividad y encontrarse con la palabra en más de una forma. Un buen juego reúne muchas de ellas.
 
-¿Cuándo fue la última vez que aprendiste una palabra de una tarjeta de vocabulario? Piénsalo de verdad. Ahora piensa en esa palabra rara que encontraste en un juego hace poco. Esas se quedan grabadas porque tu cerebro las encontró bajo presión, durante un desafío, cuando había una razón emocional para recordarla.
+También hay una idea más antigua, el efecto de generación. Solemos recordar mejor algo que producimos nosotros mismos que algo que solo leímos. [Una revisión de 86 estudios](https://doi.org/10.3758/BF03193441) calculó la ventaja en casi media desviación estándar, que no es poco. Eran experimentos de memoria y no juegos, pero sacar una palabra de un montón de letras es una forma de producirla.
 
-Los investigadores lo llaman "contextos ricos, compromiso cognitivo y situaciones de aprendizaje significativo." Es decir: el cerebro presta más atención cuando se divierte.
-
-He aprendido más palabras oscuras en inglés jugando Scrabble que en cuatro años de educación formal, lo que dice más de cómo estudiaba que de mí.`,
+¿Cómo se aprovecha? Cuando un juego te muestre una palabra que no conocías, búscala en ese momento. Di una frase con ella en voz alta. Apúntala e intenta recordarla al día siguiente antes de mirar. El juego te presenta la palabra. Para recordarla hace falta ese medio minuto más.`,
       },
       {
-        title: 'Lo que noté después de 365 días',
-        content: `No voy a fingir que hice un experimento científico controlado. Sin resonancias magnéticas, sin mediciones de tiempo de reacción. Pero aquí está lo que honestamente observé después de un año jugando cada día:
+        title: 'Qué cambia con la práctica y cómo probarlo',
+        content: `¿Qué puedes esperar si juegas mucho? La evidencia más clara viene de gente que juega bastante más que cualquiera de nosotros.
 
-La velocidad fue dramática. Para el tercer mes, los patrones de letras empezaban a resaltar solos. Miraba un conjunto de letras revueltas y las palabras simplemente surgían. Los neurocientíficos llaman a esto "chunking": el cerebro deja de procesar letras individuales y comienza a ver unidades. Ya no ves 16 letras sueltas sino cinco o seis palabras potenciales. Es difícil de explicar, pero una vez que lo experimentas, no puedes verlo de otra manera.
+[Un estudio con jugadores de Scrabble de competición](https://doi.org/10.3758/s13421-011-0137-5) encontró que reconocen las palabras de una forma algo distinta. Se apoyan menos en el significado y más en el aspecto de la palabra, y son más rápidos con las palabras escritas en vertical. Fuera de lo que entrena el Scrabble, como los anagramas, se parecían mucho a los demás. Encaja con otra cosa: [muchos jugadores de Scrabble admiten](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions) que no saben qué significan muchas de las palabras que ponen. Solo saben que valen.
 
-Mi vocabulario creció de formas inesperadas. Ahora reconozco palabras al instante como "reales" aunque no pueda definirlas. Los jugadores competitivos de Scrabble tienen exactamente esa experiencia.
+Puedes practicar lo mismo poco a poco:
 
-Lo que más me sorprendió: el juego diario se convirtió en meditación. Cinco minutos de enfoque puro. Sin notificaciones, sin scrollear, sin hacer mil cosas a la vez. Solo yo y las letras en la pantalla.`,
+Busca primero grupos de letras. "CIÓN", "ADO", "ERA" y "TR" son piezas, y una cuadrícula de dieciséis letras se maneja mejor como cinco o seis bloques.
+
+Lee también al revés y en diagonal. Por costumbre miramos de izquierda a derecha y se nos escapa lo demás.
+
+Estira las palabras que encuentres. De CASA salen CASAS y CASADO si están las letras.
+
+Después de la ronda, repasa las palabras que se te escaparon y quédate con dos. Dos se recuerdan; veinte ya son deberes.
+
+Si tienes curiosidad, apunta tus puntuaciones unas semanas, como un diario de juego. Cambian mucho de un tablero a otro, y una cuadrícula con suerte demuestra muy poco.`,
       },
       {
-        title: 'Las desventajas que nadie menciona',
-        content: `Seamos honestos: los juegos de palabras no reemplazan el ejercicio. Tu cerebro necesita que circule sangre, y ningún crucigrama sustituye una caminata. Tampoco reemplazan la conexión social. El cerebro necesita otros humanos, no solo consonantes y vocales. Y ciertamente no arreglan una mala noche de sueño.
+        title: 'Las desventajas',
+        content: `Los juegos de palabras tienen límites, y algunos se olvidan con facilidad. No reemplazan el ejercicio. Ningún crucigrama hace el trabajo de una caminata. Tampoco reemplazan la compañía, aunque jugar con alguien ya te acerca bastante. Y tampoco arreglan una mala noche.
 
-Si los juegos de palabras te generan estrés, probablemente los estés enfocando mal. El estrés apaga la corteza prefrontal, que es exactamente la región que intentas ejercitar. Si el ranking diario te sube la presión arterial, prueba jugar sin competencia.
+Si un juego te estresa, cambia la forma de jugar. Olvida el ranking durante una semana o abre una ronda de práctica en lugar del desafío diario. Un pasatiempo que te arruina el humor antes del desayuno no está cumpliendo su función.
 
-Una última cosa: hay un riesgo real de obsesionarse. Algunas noches me quedé despierto demasiado tarde persiguiendo un récord cuando debería estar durmiendo, lo cual, irónicamente, probablemente canceló cualquier beneficio cognitivo que había ganado ese día.`,
+También está el problema de "una ronda más". Es facilísimo quedarse despierto hasta tarde persiguiendo un récord, y a la mañana siguiente echarás de menos el sueño más de lo que recordarás la puntuación. Decide cuándo parar antes de empezar.
+
+Y desconfía de quien te venda un juego como medicina, incluida una web que tenga un juego de palabras. Como esta, por ejemplo.`,
       },
       {
         title: '¿Vale la pena jugar todos los días?',
-        content: `Sí, creo que sí, aunque quizá no por las razones que esperas.
+        content: `Sí, creo que sí, siempre que te guste.
 
-La neurociencia es sólida: el estudio de Exeter con 19,000 participantes, el ensayo Columbia-Duke en el que los crucigramas superaron a las apps de entrenamiento tras 78 semanas y la revisión de 17 estudios sobre vocabulario apuntan en la misma dirección.
+La investigación da unas cuantas razones modestas. Las personas mayores que resuelven a menudo juegos de palabras suelen hacer bien las pruebas de razonamiento. En un ensayo pequeño, los crucigramas dieron un resultado algo mejor que los juegos digitales en personas con deterioro leve. Y los juegos pueden ayudar a aprender vocabulario. Con todo eso no sale una promesa sobre tu cerebro, y sería una tontería que yo la hiciera.
 
-Mi mejor razón para jugar cada día es más sencilla que la ciencia: cinco minutos de hacer algo levemente difícil que resulta ser divertido. No necesitas una justificación neurocientífica para cada hábito. No todo requiere un análisis de costo-beneficio.
+La mejor razón es más sencilla: cinco minutos de algo un poco difícil que resulta ser divertido. No necesitas una justificación neurocientífica para cada hábito.
 
-Juega porque te divierte. Los beneficios para el cerebro son un plus.
-
-Ahora, si me disculpas, tengo un desafío diario que completar. Llevo 47 días seguidos y mi pareja ya amenazó con esconder mi teléfono si no voy a cenar.`,
+Así que juega el tablero de hoy si te apetece, busca una palabra que no conocías y vete a cenar.`,
       },
       {
-        content: `Fuentes citadas: International Journal of Geriatric Psychiatry (2019) — Estudio PROTECT, Universidad de Exeter, 19,000 participantes. NEJM Evidence (2022) — Universidades de Columbia y Duke, 107 participantes en 78 semanas. Revisión sistemática de 17 estudios sobre aprendizaje de vocabulario mediante juegos. Universidad de Texas A&M (2024) — declive cognitivo y actividades de ocio.`,
+        content: `Fuentes:
+- [Estudio PROTECT: juegos de palabras y función cognitiva entre los 50 y los 93 años, International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [Universidad de Exeter: nota de prensa sobre el estudio (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Crucigramas y juegos digitales en personas con deterioro cognitivo leve, NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)
+- [Columbia Psychiatry: comunicado sobre el ensayo de crucigramas](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [Texas A&M: actividades y función cognitiva en 5.932 personas mayores, vía ScienceDaily (2024)](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani: por qué los juegos digitales pueden ayudar con el vocabulario (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [El efecto de generación: revisión de 86 estudios](https://doi.org/10.3758/BF03193441)
+- [Reconocimiento de palabras en jugadores de Scrabble de competición, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest: comparación de campeones de Scrabble y de crucigramas](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'Volver al Blog',
@@ -567,109 +622,119 @@ Ahora, si me disculpas, tengo un desafío diario que completar. Llevo 47 días s
   },
   ru: {
     title: 'Я играл в словесные игры каждый день целый год. Вот что произошло на самом деле.',
-    subtitle: 'Спойлер: часть из этого действительно произошла.',
+    heading: 'Стоит ли играть в словесные игры каждый день? Что говорят исследования',
+    subtitle: 'Спойлер: исследования осторожнее заголовков.',
     category: 'Исследование',
     readTime: 'Время чтения: 10 минут',
     authorName: 'Ohad Fisher',
-    authorBio: 'Одержимый игрок словесных игр, любитель нейронауки, и человек, который портит вечер с друзьями, слишком долго думая над своим ходом.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Расскажу об самом глупом эксперименте, который я когда-либо проводил над собой.
+        content: `Я очень люблю искать слова в перемешанных буквах. От раунда в день я бы не отказался, даже если бы кто-то доказал, что пользы от него никакой, и лучше сразу сказать: то, что мне это нравится, ничего не доказывает. Один довольный игрок — это не исследование.
 
-В январе прошлого года я решил играть в словесные игры каждый день целый год. Не потому что хотел "оптимизировать свой мозг" или верил в какого-нибудь гуру из LinkedIn. Просто... я действительно люблю искать слова в перемешанных буквах. Всегда любил. Но на третьем месяце я начал читать исследования. И честно говоря, часть из них взорвала мне мозг, а часть заставила закатить глаза. Давайте разберемся, что здесь реально, а что просто маркетинг.`,
+С наукой другое дело. Изучали кроссворды, экспертов по Scrabble и обучающие игры, и некоторые работы очень увлекательны. Другие цитируют ради того, чего в них никогда не было. Разберемся, что нашли ученые, насколько этому можно верить и где начинается маркетинг.`,
       },
       {
-        title: 'Исследование, которое заставило меня отнестись к этому серьезно',
-        content: `В 2019 году исследователи из Университета Exeter и King's College London опубликовали исследование в International Journal of Geriatric Psychiatry. Они отслеживали 19,000 взрослых в возрасте от 50 до 93 лет. Не опечатка. Девятнадцать тысяч человек.
+        title: 'Большое исследование, стоящее за заголовками',
+        content: `В 2019 году исследователи из Эксетерского университета и Королевского колледжа Лондона опубликовали [работу о 19 078 людях в возрасте от 50 до 93 лет](https://doi.org/10.1002/gps.5033) в журнале International Journal of Geriatric Psychiatry. Участники рассказали, как часто решают словесные головоломки, а потом прошли онлайн-тесты на мышление и память.
 
-Те, кто регулярно решал словесные головоломки, показали умственную работоспособность человека на десять лет моложе. И краткосрочную память человека на восемь лет моложе. Это целое десятилетие когнитивной разницы, гораздо больше, чем небольшое улучшение.
+Чем чаще люди решали головоломки, тем лучше в среднем были результаты. По [сообщению университета](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html), любители головоломок справлялись с тестом на грамматическое мышление как люди примерно на десять лет моложе, а с тестом на кратковременную память как люди примерно на восемь лет моложе.
 
-Профессор Кит Уэсес резюмировал: "Результаты были постоянно лучше у тех, кто занимался головоломками, и улучшались пропорционально частоте их использования".
+Цифры впечатляют, но к ним нужна большая сноска. Это снимок одного момента. Людей опросили и протестировали примерно в одно время, а потом сравнили тех, кто решает головоломки, с теми, кто не решает. Никому не давали год кроссвордов, чтобы посмотреть, что изменится. Сами авторы пишут, что нужны новые исследования, чтобы понять, могут ли головоломки влиять на мышление с годами.
 
-По-русски: чем больше ты играешь, тем острее остаешься. И эффект совсем не маленький.
-
-Но перед тем как ты загоришься — это было наблюдательное исследование. Они не закрывали людей в комнатах и не заставляли их решать кроссворды. Что приводит нас к части, которую большинство статей о словесных играх удобно пропускают.`,
+Честное прочтение такое: любители головоломок старше 50 обычно хорошо проходят эти тесты. Почему, пока неизвестно.`,
       },
       {
-        title: 'Вопрос о деменции (давай будем честны)',
-        content: `Каждая статья о словесных играх в итоге приходит к одному утверждению: "Словесные игры могут предотвратить деменцию!" Обычно с восклицательным знаком и стоковой фотографией улыбающегося пожилого человека.
+        title: 'Вопрос о деменции',
+        content: `Статьи о словесных играх рано или поздно приходят к одному утверждению: «Словесные игры предотвращают деменцию!» Обычно с восклицательным знаком и стоковой фотографией улыбающегося пожилого человека.
 
-Вот правда. Доктор Энн Корбет, одна из ведущих исследовательниц из Exeter, ясно сказала: "Мы не можем утверждать, что решение головоломок обязательно снижает риск деменции в более позднем возрасте".
+Доктор Энн Корбетт, одна из ведущих исследовательниц из Эксетера, была гораздо осторожнее. По ее словам, нельзя утверждать, что такие головоломки обязательно снижают риск деменции в пожилом возрасте. При этом работа подтверждает прежние данные о том, что регулярные головоломки со словами и числами помогают мозгу дольше работать лучше.
 
-И она права в своей осторожности. Исследования показывают корреляцию. Люди, которые решают головоломки, как правило, имеют лучшую когнитивную функцию. Но это не доказывает, что головоломки это вызвали. Может быть, люди от природы более острого ума просто больше тянутся к словесным играм. Может быть, это не сами игры, а тип человека, который в них играет.
+И она права в своей осторожности. Исследование показывает, что две вещи встречаются вместе, но не говорит, какая была первой. Может быть, головоломки поддерживают остроту ума. Может быть, людям с острым умом нравятся головоломки. А может, и то и другое идет от чего-то третьего: от долгой учебы или свободного времени.
 
-Я тоже разочаровался, но лучше расскажу, что на самом деле говорят исследования, чем повторю удобное обещание, которое какой-то блог придумал ради кликов.
-
-Что действительно ясно — и эта часть надежна — словесные игры связаны с лучшей когнитивной функцией прямо сейчас, и это уже чего-то стоит.`,
+Возможно, это немного разочаровывает. Но я лучше передам слова ученых, чем повторю приятное обещание, которое какой-то блог придумал ради кликов. Если тебя беспокоит память, своя или родителей, поговори с врачом.`,
       },
       {
-        title: 'Кроссворды против приложений для тренировки мозга (это меня реально удивило)',
-        content: `Исследование из Columbia и Duke заставило меня положить телефон и минуту смотреть на стену.
+        title: 'Кроссворды против приложений для тренировки мозга',
+        content: `Это уже ближе к настоящей проверке: участников распределили по группам, сами они не выбирали.
 
-Они взяли 107 пожилых людей с легким когнитивным снижением и разделили их на две группы. Одна получала компьютеризированные кроссворды. Другая — эти блестящие цифровые "тренировки мозга" — ты знаешь, с рекламой типа "тренируй мозг за 10 минут в день!".
+Исследователи из Колумбийского университета и Университета Дьюка взяли [107 пожилых людей с легким когнитивным нарушением](https://doi.org/10.1056/EVIDoa2200121) и разделили их на две группы. Одни решали кроссворды на компьютере, другие играли в компьютерные игры, созданные для тренировки мышления. Все интенсивно занимались 12 недель, потом было несколько дополнительных занятий. На 78-й неделе группа кроссвордов немного улучшила результат в главном тесте, а группа игр немного ухудшила.
 
-Через 78 недель — полтора года — группа кроссвордов показала улучшение когнитивной функции. Группа "тренировок мозга" показала снижение.
+Доктор Д. П. Девананд из Колумбийского университета сказал в [сообщении университета](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment), что польза была видна и в повседневных делах, а признаки уменьшения объема мозга на МРТ позволяют считать эффект клинически значимым.
 
-Прочитай еще раз. Группа "тренировок мозга" получила хуже.
+Теперь об ограничениях. Испытание было маленьким, разница между группами тоже. У всех участников уже были трудности с памятью или мышлением, поэтому о здоровом тридцатилетнем человеке с телефоном оно ничего не говорит. Группы, которая не занималась бы вообще ничем, тоже не было, и мы не знаем, что случилось бы без занятий. Авторы сами хотят повторить опыт с такой группой.
 
-Доктор D.P. Деванд из Columbia отметил, что улучшения дошли и до повседневной деятельности участников, а данные МРТ об уменьшении объема мозга говорят о клинической значимости эффектов.
-
-Это было первое исследование, которое задокументировало долгосрочные преимущества домашней тренировки на кроссвордах. И я чувствовал себя глупо оправданным за каждый раз, когда кто-то говорил, что я "трачу время" на словесные игры вместо Lumosity.`,
+Результат мне все равно нравится. Кроссворд — вещь дешевая, старая и немного пыльная, а против специально созданных программ выступил достойно.`,
       },
       {
-        title: 'Кому это помогает больше всего? (Не тем, кого ты думаешь)',
-        content: `Исследование Columbia-Duke становится еще интереснее. На очень ранней стадии когнитивного снижения кроссворды и "тренировки мозга" помогают примерно одинаково. Но на более поздних стадиях кроссворды значительно выходят вперед.
+        title: 'Кому это помогает больше всего?',
+        content: `В том же испытании есть деталь, которую часто теряют. У людей на более ранней стадии кроссворды и игры помогали примерно одинаково. Преимущество кроссвордов проявилось у тех, у кого нарушение зашло дальше.
 
-Отдельное исследование из Texas A&M в 2024 году подтвердило это, обнаружив, что игры, головоломки и чтение замедляют когнитивное снижение даже у людей, которые уже теряют функцию. Они замедляют снижение, а не предотвращают его, и это все равно большое дело.
+[Отдельный анализ Техасского университета A&M 2024 года](https://www.sciencedaily.com/releases/2024/09/240910155904.htm) охватил данные 5932 человек от 50 лет с легким когнитивным нарушением. У тех, кто больше других занимался словесными играми, чтением и хобби, когнитивные показатели были стабильно выше. Никто не говорил им, что делать, поэтому возникает тот же вопрос: помогли занятия или тем, кто чувствовал себя лучше, просто хватало на них сил?
 
-Личное наблюдение: мне далеко до 50, но улучшения в распознавании паттернов, которые я заметил после месяцев ежедневной игры, были настолько драматичны, что я убежден — это не просто "штука для пожилых людей". Мозг пластичен в любом возрасте — вопрос только в том, даешь ли ты ему что-то интересное для работы.`,
+А что с игроками помоложе? Эти три работы не о них. Если тебе 25 и ты надеешься на более острый ум, ничто из сказанного выше его не обещает. Лучше ты станешь играть в саму игру, потому что именно ее и тренируешь. Для хобби вполне честная сделка.`,
       },
       {
-        title: 'Трюк со словарным запасом, о котором никто не говорит',
-        content: `Это может быть мое любимое исследование.
+        title: 'Почему слова из игры запоминаются',
+        content: `Это, пожалуй, мой любимый уголок науки.
 
-Систематический обзор 17 исследований по обучению словам через игры обнаружил что-то красиво противоинтуитивное: твой мозг запоминает слова лучше, когда открывает их во время решения задачи, чем когда видит их в списке.
+[Обзор 17 работ 2021 года](https://doi.org/10.17507/tpls.1102.01) об изучении иностранных слов через игры задался вопросом, чем игра полезна для словарного запаса. Ответом стал список довольно обычных вещей: мотивация, повторение, обратная связь, интерактивность и встреча со словом в разных видах. Хорошая игра просто собирает многое из этого вместе.
 
-Когда в последний раз ты запомнил слово из карточки словаря? Правда подумай. Теперь вспомни то странное слово, которое недавно встретил в игре. Они застревают в памяти, потому что мозг встретил их в контексте. Во время вызова. Во время решения проблемы. Когда задействованы эмоции.
+Есть и более старая идея, эффект генерации. То, что ты придумал или вывел сам, обычно запоминается лучше, чем то, что ты просто прочитал. [Обзор 86 исследований](https://doi.org/10.3758/BF03193441) оценил преимущество почти в половину стандартного отклонения, и это немало. Там изучали память, а не игры, но выудить слово из кучи букв тоже значит создать его самому.
 
-Исследователи называют это "богатые контексты, когнитивная вовлеченность и виртуальные ситуации обучения". Красивый способ сказать: твой мозг больше внимания уделяет, когда ему весело.
-
-Я лично выучил больше редких английских слов из Scrabble и словесных игр, чем за четыре года формального образования, и это говорит скорее о том, как я учился.`,
+Как этим пользоваться? Если игра показала незнакомое слово, сразу посмотри, что оно значит. Скажи с ним вслух одно предложение. Запиши и на следующий день попробуй вспомнить, не подглядывая. Игра знакомит тебя со словом, а чтобы его запомнить, нужны эти лишние полминуты.`,
       },
       {
-        title: 'Что я реально заметил через год',
-        content: `Слушай, я не буду делать вид, что проводил контролируемый эксперимент над собой. Никаких fMRI-сканов, никаких измерений времени реакции. Но вот что я честно заметил через 365 дней ежедневных словесных игр:
+        title: 'Что меняет практика и как это попробовать',
+        content: `Чего ждать, если играешь часто? Самые ясные данные дают люди, которые играют гораздо больше любого из нас.
 
-Скорость была драматичной. К третьему месяцу буквенные паттерны начали выпрыгивать мне в глаза. Посмотрю на набор перемешанных букв — и слова просто... появляются. Исследователи называют это "чанкинг" — мозг перестает обрабатывать отдельные буквы и начинает видеть группы. "СТ" становится единицей. "НГ" становится единицей. Вместо того чтобы читать сетку из 16 букв, ты читаешь 5-6 строительных блоков. Сложно описать, но когда это щелкает, ты не можешь это не видеть.
+[Исследование игроков в Scrabble, выступающих на турнирах](https://doi.org/10.3758/s13421-011-0137-5), показало, что они узнают слова немного иначе. Они меньше опираются на значение и больше на внешний вид слова, а слова, написанные вертикально, читают быстрее других. Во всем, что игра не тренирует, они мало отличались от остальных. С этим связано и другое: [многие игроки в Scrabble признаются](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions), что не знают значения многих своих слов. Они просто знают, что слово засчитают.
 
-Словарный запас рос необычными способами. Я теперь знаю слова, которые не смогу определить, но сразу узнаю как "настоящие". Оказывается, конкурентные игроки в Scrabble испытывают то же самое. Только 6,4% говорят, что они "всегда" учат значения слов. Они просто знают, что слова существуют.
+Этот же навык можно развивать маленькими шагами:
 
-И что меня больше всего удивило: ежедневная игра стала чем-то вроде медитации. Пять минут абсолютной концентрации. Без уведомлений, без скроллинга, без мультитаскинга. Только я и буквы. В мире, который постоянно кричит за твое внимание, эти пять минут потока стоят больше, чем любая польза для здоровья мозга.`,
+Сначала ищи сочетания букв. «СТ», «ПРО», «ОСТЬ» и «ЕНИЕ» — готовые детали, и сетка из 16 букв проще, когда видишь в ней пять или шесть частей.
+
+Читай задом наперед и по диагонали. По привычке мы ведем взгляд слева направо и пропускаем остальное.
+
+Растягивай найденные слова. Из слова ЛЕС получаются ЛЕСА, ЛЕСОК и ЛЕСНОЙ, если нужные буквы рядом.
+
+После раунда просмотри пропущенные слова и выбери два. Два запомнить легко, двадцать уже похоже на домашнее задание.
+
+Если любопытно, записывай счет несколько недель, как игровой дневник. Очки сильно прыгают от поля к полю, и одна удачная сетка почти ничего не доказывает.`,
       },
       {
-        title: 'Честные недостатки (потому что никто их не упоминает)',
-        content: `Давайте будем честны друг с другом:
+        title: 'Недостатки',
+        content: `У словесных игр есть пределы, и о некоторых легко забыть.
 
-Словесные игры не заменяют физические упражнения. Мозгу нужна кровь, и никакие кроссворды не заменят прогулку. Они не заменяют социальное общение. Мозгу нужны другие люди, не только согласные и гласные. И они точно не исправят плохой сон.
+Они не заменяют физические упражнения. Никакой кроссворд не сделает работу прогулки. Общения они тоже не заменят, хотя игра вдвоем уже ближе к делу. И плохой сон они точно не исправят.
 
-И еще — я думаю это важно — если словесные игры вызывают у тебя стресс, может быть, ты делаешь это неправильно. Стрессовая реакция отключает префронтальную кору — ровно ту часть мозга, которую ты пытаешься тренировать. Если рейтинг ежедневного вызова поднимает тебе давление, попробуй свободную игру. Серьезно.
+Если игра вызывает стресс, поменяй то, как ты играешь. Забудь на неделю про рейтинг или открой тренировочный раунд вместо ежедневного. Хобби, которое портит настроение до завтрака, со своей задачей не справляется.
 
-И еще одно: есть реальный риск одержимости. Спросишь у моего партнера. Были ночи, когда я не спал слишком долго, преследуя новый рекорд, когда должен был спать — что, иронично, вероятно, отменило все когнитивные выгоды, которые я получил в тот день.`,
+И еще есть «ну последний раунд». Очень легко засидеться допоздна в погоне за рекордом, а утром недосып ты заметишь быстрее, чем вспомнишь счет. Реши, когда остановишься, еще до начала.
+
+И не верь тем, кто продает игру как лекарство, в том числе сайтам со словесной игрой. Например, этому.`,
       },
       {
         title: 'Так что, стоит ли играть каждый день?',
-        content: `Да, я думаю, что да, но может быть, не по тем причинам, которые ты ожидаешь.
+        content: `Да, думаю, стоит, если тебе нравится.
 
-Нейронаука реальна: исследование Exeter с 19,000 людьми, испытание Columbia-Duke, где кроссворды победили "тренировки мозга" за 78 недель, и обзор 17 работ о словарном запасе указывают в одном направлении.
+Наука дает несколько скромных поводов. Люди старшего возраста, которые часто решают словесные головоломки, обычно хорошо проходят тесты на мышление. В одном небольшом испытании кроссворды оказались чуть лучше компьютерных игр для людей с легким нарушением. Игры могут помочь учить слова. Обещания насчет твоего мозга из этого не складывается, и с моей стороны было бы глупо его давать.
 
-Моя главная причина играть каждый день проще науки: пять минут чего-то немного сложного, что оказывается еще и забавным. Не все нуждается в оправдании нейронаукой. Не каждая привычка нуждается в расчете ROI.
+Главная причина проще: пять минут чего-то немного сложного и при этом веселого. Не все нуждается в оправдании нейронаукой.
 
-Играй потому что это весело. Выгода для мозга — это бонус.
-
-А теперь, если позволишь, мне нужно завершить ежедневный вызов. У меня сейчас серия из 47 дней, и партнер уже пригрозил спрятать мой телефон, если я не приду на ужин.`,
+Так что сыграй сегодняшнюю доску, если хочется, посмотри значение одного незнакомого слова и иди ужинать.`,
       },
       {
-        content: `Цитируемые исследования: International Journal of Geriatric Psychiatry (2019) — PROTECT исследование Университета Exeter, 19,000 участников. NEJM Evidence (2022) — Университеты Columbia и Duke, 107 участников за 78 недель. Систематический обзор 17 исследований по обучению словарному запасу через игры. Университет Texas A&M (2024) — когнитивное снижение и досуговая деятельность.`,
+        content: `Источники:
+- [PROTECT: словесные головоломки и когнитивные функции у людей от 50 до 93 лет, International Journal of Geriatric Psychiatry (2019)](https://doi.org/10.1002/gps.5033)
+- [Эксетерский университет: пресс-релиз об исследовании (2019)](https://news-archive.exeter.ac.uk/2019/may/title_716265_en.html)
+- [Кроссворды и компьютерные игры при легком когнитивном нарушении, NEJM Evidence (2022)](https://doi.org/10.1056/EVIDoa2200121)
+- [Columbia Psychiatry: сообщение об испытании с кроссвордами](https://www.columbiapsychiatry.org/news/crossword-puzzles-superior-computer-video-games-slowing-memory-loss-older-adults-mild-cognitive-impairment)
+- [Texas A&M: занятия и когнитивные функции у 5932 пожилых людей, ScienceDaily (2024)](https://www.sciencedaily.com/releases/2024/09/240910155904.htm)
+- [Rasti-Behbahani: почему цифровые игры могут помогать учить слова (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Эффект генерации: обзор 86 исследований](https://doi.org/10.3758/BF03193441)
+- [Узнавание слов у турнирных игроков в Scrabble, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [BPS Research Digest: сравнение чемпионов по Scrabble и по кроссвордам](https://www.bps.org.uk/research-digest/psychologists-compare-mental-abilities-scrabble-and-crossword-champions)`,
       },
     ],
     backToBlog: 'Вернуться к блогу',

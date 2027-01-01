@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Crawls the live sitemap and fails on what a content reviewer or Googlebot would hold against it.
 // Usage: node scripts/seo/check-adsense-readiness.mjs [origin]
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 
 const origin = (process.argv[2] ?? 'https://www.lexiclash.live').replace(/\/$/, '');
 const SCRIPTS = { he: /[֐-׿]/g, ru: /[Ѐ-ӿ]/g, ja: /[぀-ヿ一-鿿]/g };
@@ -10,7 +10,7 @@ const STOPWORDS = {
   es: new Set('el la de que y en los las para con una un por del es tu juego palabras se más al lo como'.split(' ')),
   sv: new Set('och att det som för med en ett på är du av till spel ord de vi har kan inte om'.split(' ')),
 };
-const MIN_WORDS = 40;
+const MIN_WORDS = 150;
 const APP_SCREENS = [
   ...readFileSync(new URL('../../lib/seo/appScreens.ts', import.meta.url), 'utf8')
     .match(/APP_SCREEN_PATHS = \[([\s\S]*?)\]/)[1]
@@ -27,6 +27,13 @@ const bodyText = (html) =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[#\w]+;/g, ' ')
     .replace(/\s+/g, ' ');
+const mainText = (html) => {
+  const body = html.slice(html.indexOf('<body'));
+  const main = body.match(/<main\b[\s\S]*<\/main>/i)?.[0] ?? body;
+  return bodyText(`<body>${main.replace(/<(nav|header|footer)\b[\s\S]*?<\/\1>/gi, ' ')}`);
+};
+const isNoindex = (res, html) =>
+  /noindex/i.test(`${attr(tagWith(html, 'name="robots"'), 'content') ?? ''} ${res.headers.get('x-robots-tag') ?? ''}`);
 const count = (text, re) => text.match(re)?.length ?? 0;
 
 export function languageProblem(locale, text) {
@@ -42,19 +49,21 @@ export function languageProblem(locale, text) {
   return words.length > 60 && hits(STOPWORDS.en) > hits(STOPWORDS[locale]) * 1.2 ? 'body is not in the page language' : null;
 }
 
-async function check(url) {
+async function check(url, listed) {
   const { pathname } = new URL(url);
   const res = await fetch(`${origin}${pathname}`, { redirect: 'manual', signal: AbortSignal.timeout(40_000) });
-  if (res.status !== 200) return [`status ${res.status}`];
+  if (res.status !== 200) return listed ? [`status ${res.status}`] : [];
   const html = await res.text();
-  const problems = isAppScreen(pathname) ? ['app screen listed in the sitemap'] : [];
-  if (/noindex/i.test(attr(tagWith(html, 'name="robots"'), 'content') ?? '')) problems.push('noindex');
+  const noindex = isNoindex(res, html);
+  if (noindex && !listed) return [];
+  const problems = isAppScreen(pathname) ? ['app screen is listed or indexable'] : [];
+  if (noindex) problems.push('noindex');
   const canonical = attr(tagWith(html, 'rel="canonical"'), 'href');
   if (canonical && canonical.replace(/\/$/, '') !== url.replace(/\/$/, '')) problems.push(`canonical is ${canonical}`);
   const locale = pathname.split('/')[1];
-  const text = bodyText(html);
+  const text = mainText(html);
   const words = locale === 'ja' ? count(text, SCRIPTS.ja) / 2 : count(text, /[\p{L}\p{N}]+/gu);
-  if (words < MIN_WORDS) problems.push(`only ${Math.round(words)} words in the HTML`);
+  if (words < MIN_WORDS) problems.push(`only ${Math.round(words)} words of main content`);
   const language = languageProblem(locale, text);
   if (language) problems.push(language);
   return problems;
@@ -66,24 +75,25 @@ if (urls.length === 0) {
   console.error('No URLs found in the sitemap.');
   process.exit(1);
 }
+// A reviewer follows links, not the sitemap, so public routes left out of it meet the same bar unless noindex.
+const listed = new Set(urls.map((u) => new URL(u).pathname));
+const routes = globSync('**/page.tsx', { cwd: new URL('../../app/[locale]/', import.meta.url) })
+  .map((file) => `/${file}`.replace(/\/page\.tsx$/, '').replace(/\/\([^)]+\)/g, ''))
+  .filter((path) => !/\[|^\/(admin|dev)(\/|$)/.test(path));
+const site = new URL(urls[0]).origin;
+const unlisted = [...new Set([...routes, ...APP_SCREENS])]
+  .flatMap((path) => ['en', 'he', 'sv', 'ja', 'es', 'ru'].map((locale) => `/${locale}${path}`))
+  .filter((path) => !listed.has(path));
+const queue = [...urls.map((url) => [url, true]), ...unlisted.map((path) => [`${site}${path}`, false])];
 const failures = [];
-let next = 0;
 await Promise.all(
-  Array.from({ length: 4 }, async () => {
-    while (next < urls.length) {
-      const url = urls[next++];
-      const problems = await check(url).catch((e) => [`fetch failed: ${e.message}`]);
-      if (problems.length) failures.push(`${url}  ${problems.join('; ')}`);
+  Array.from({ length: 16 }, async () => {
+    for (let item = queue.shift(); item; item = queue.shift()) {
+      const problems = await check(...item).catch((e) => [`fetch failed: ${e.message}`]);
+      if (problems.length) failures.push(`${item[0]}  ${problems.join('; ')}`);
     }
   }),
 );
-for (const path of APP_SCREENS) {
-  for (const locale of ['en', 'he']) {
-    const res = await fetch(`${origin}/${locale}${path}`, { signal: AbortSignal.timeout(40_000) }).catch(() => null);
-    const robots = res?.ok ? attr(tagWith(await res.text(), 'name="robots"'), 'content') ?? '' : '';
-    if (res?.ok && !/noindex/i.test(robots)) failures.push(`${origin}/${locale}${path}  app screen is indexable`);
-  }
-}
 console.log(failures.sort().join('\n'));
-console.log(`${urls.length} sitemap URLs checked, ${failures.length} with problems.`);
+console.log(`${urls.length} sitemap URLs and ${unlisted.length} unlisted routes checked, ${failures.length} with problems.`);
 process.exit(failures.length ? 1 : 0);

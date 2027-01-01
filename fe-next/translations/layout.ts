@@ -102,6 +102,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "Skip to main content"
     },
     "nav": {
+      "trademarkNotice": "LexiClash is an independent game. Boggle, Scrabble, Wordle, Kahoot! and other product names are trademarks of their owners, who are not affiliated with LexiClash and do not endorse it.",
       "howToPlay": "How to Play",
       "blog": "Blog",
       "faq": "FAQ",
@@ -213,6 +214,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "דלג לתוכן הראשי"
     },
     "nav": {
+      "trademarkNotice": "LexiClash הוא משחק עצמאי. Boggle, Scrabble, Wordle, Kahoot! ושמות מוצרים אחרים הם סימני מסחר של בעליהם, שאינם קשורים ל-LexiClash ואינם נותנים לו חסות.",
       "howToPlay": "איך לשחק",
       "blog": "בלוג",
       "faq": "שאלות נפוצות",
@@ -324,6 +326,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "Hoppa till huvudinnehåll"
     },
     "nav": {
+      "trademarkNotice": "LexiClash är ett fristående spel. Boggle, Scrabble, Wordle, Kahoot! och andra produktnamn är varumärken som tillhör sina ägare. De har ingen koppling till LexiClash och står inte bakom spelet.",
       "howToPlay": "Hur man spelar",
       "blog": "Blogg",
       "faq": "Vanliga frågor",
@@ -435,6 +438,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "メインコンテンツへスキップ"
     },
     "nav": {
+      "trademarkNotice": "LexiClashは独立したゲームです。Boggle、Scrabble、Wordle、Kahoot!などの製品名は各所有者の商標であり、各所有者はLexiClashと提携しておらず、LexiClashを推奨するものでもありません。",
       "howToPlay": "遊び方",
       "blog": "ブログ",
       "faq": "よくある質問",
@@ -546,6 +550,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "Saltar al contenido principal"
     },
     "nav": {
+      "trademarkNotice": "LexiClash es un juego independiente. Boggle, Scrabble, Wordle, Kahoot! y otros nombres de productos son marcas de sus propietarios, que no están afiliados a LexiClash ni lo respaldan.",
       "howToPlay": "Cómo jugar",
       "blog": "Blog",
       "faq": "Preguntas frecuentes",
@@ -657,6 +662,7 @@ export const layoutTranslations: Record<string, any> = {
       "skipToMain": "Перейти к основному контенту"
     },
     "nav": {
+      "trademarkNotice": "LexiClash — независимая игра. Boggle, Scrabble, Wordle, Kahoot! и другие названия продуктов являются товарными знаками их владельцев, которые не связаны с LexiClash и не поддерживают её.",
       "howToPlay": "Как играть",
       "blog": "Блог",
       "faq": "ЧЗВ",

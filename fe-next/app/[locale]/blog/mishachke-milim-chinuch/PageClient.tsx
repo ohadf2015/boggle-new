@@ -29,7 +29,7 @@ export default function MishachkeMilimChinuchPageClient(): React.ReactElement {
     { slug: 'multilingual-word-learning', title: 'Multilingual Word Learning Through Games', excerpt: '', readTime: '8 min read', category: 'Language', image: '' },
     { slug: 'vocabulary-building-strategies', title: 'Vocabulary Building Strategies', excerpt: '', readTime: '8 min read', category: 'Learning', image: '' },
     { slug: 'science-behind-word-games', title: 'The Science Behind Word Games', excerpt: '', readTime: '6 min read', category: 'Science', image: '' },
-    { slug: '10-surprising-benefits-word-games', title: '10 Surprising Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
+    { slug: '10-surprising-benefits-word-games', title: 'Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
     { slug: 'why-word-games-are-addictive', title: 'Why You Can\'t Stop Playing Word Games', excerpt: '', readTime: '11 min read', category: 'Psychology', image: '' },
   ];
 
@@ -39,7 +39,7 @@ export default function MishachkeMilimChinuchPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="purple"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2026-05-11"
       readTime={content.readTime}
@@ -60,7 +60,7 @@ export default function MishachkeMilimChinuchPageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

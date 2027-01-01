@@ -15,21 +15,21 @@ const SLUG = 'science-behind-word-games';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'Word Games & Brain Health - Scientific Benefits Explained',
+  en: 'Word Games & Brain Health: What the Science Says',
   he: 'המדע מאחורי משחקי מילים ובריאות המוח',
-  sv: 'Vetenskapen Bakom Ordspel och Hjärnhälsa',
-  ja: 'ワードゲームと脳の健康 - 科学的根拠を解説',
-  es: 'Ciencia de los Juegos de Palabras y Salud Cerebral',
+  sv: 'Vetenskapen bakom ordspel och hjärnhälsa',
+  ja: 'ワードゲームと脳の健康：科学でわかっていること',
+  es: 'La ciencia de los juegos de palabras y la salud cerebral',
   ru: 'Наука о словесных играх и здоровье мозга',
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'Explore the cognitive science behind word games. Learn how Boggle, Wordle, and word puzzles improve memory, vocabulary, and mental agility backed by research.',
-  he: 'חקרו את המדע הקוגניטיבי מאחורי משחקי מילים. גלו כיצד משחקים כמו בוגל ווורדל משפרים זיכרון, אוצר מילים וחדות מנטלית.',
-  sv: 'Utforska den kognitiva vetenskapen bakom ordspel. Lär dig hur ordpussel förbättrar minne, ordförråd och mental smidighet.',
-  ja: 'ワードゲームの認知科学を探求。ボグルやワードルが記憶力、語彙力、精神の鋭さをどう向上させるか科学的に解説。',
-  es: 'Explora la ciencia cognitiva detrás de los juegos de palabras. Descubre cómo mejoran la memoria, el vocabulario y la agilidad mental.',
-  ru: 'Исследуй когнитивную науку словесных игр. Узнай, как головоломки со словами улучшают память, словарный запас и остроту ума.',
+  en: 'What brain research says about language, memory and word puzzles like Boggle and Wordle: what has been tested, what has not, and links to the studies.',
+  he: 'מה חקר המוח אומר על שפה, זיכרון ומשחקים כמו בוגל ווורדל: מה נבדק, מה עוד לא, וקישורים למחקרים.',
+  sv: 'Vad hjärnforskningen säger om språk, minne och ordpussel: vad som har testats, vad som inte har det, och länkar till studierna.',
+  ja: '言語、記憶、ボグルやWordleのようなパズルについて脳の研究が示すこと。調べられたこと、まだのこと、研究へのリンク付き。',
+  es: 'Qué dice la investigación sobre el lenguaje, la memoria y los juegos de palabras: qué se ha probado, qué no, y enlaces a los estudios.',
+  ru: 'Что исследования мозга говорят о языке, памяти и словесных головоломках: что проверяли, чего ещё нет, и ссылки на работы.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -66,8 +66,8 @@ export default async function SciencePage({ params }: PageProps) {
             publisher: 'New England Journal of Medicine (Verghese et al., 2003)',
           },
           {
-            title: 'PROTECT study: word puzzle engagement and cognitive performance in adults aged 50+',
-            url: 'https://onlinelibrary.wiley.com/doi/10.1002/gps.5085',
+            title: 'An online investigation of the relationship between the frequency of word puzzle use and cognitive function in a large sample of older adults',
+            url: 'https://doi.org/10.1002/gps.5033',
             publisher: 'International Journal of Geriatric Psychiatry (Brooker et al., 2019)',
           },
           {
@@ -76,8 +76,8 @@ export default async function SciencePage({ params }: PageProps) {
             publisher: 'Neuropsychologia (Bialystok, Craik & Freedman, 2007)',
           },
           {
-            title: 'FTC v. Lumos Labs: $2M settlement and $50M penalty judgment for deceptive advertising',
-            url: 'https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges',
+            title: 'Lumosity to Pay $2 Million to Settle FTC Deceptive Advertising Charges for Its "Brain Training" Program',
+            url: 'https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program',
             publisher: 'U.S. Federal Trade Commission (2016)',
           },
         ]}

@@ -1,3 +1,4 @@
+import { isNearDuplicate, isNearDuplicateUrl } from './nearDuplicatePages';
 import type { Metadata } from 'next';
 import { hreflangAlternates } from './hreflang';
 import { enOnlyAlternates } from './enOnlyAlternates';
@@ -89,6 +90,8 @@ export type EducationSection =
 
 export type EducationLandingContent = {
   accent: EducationAccent;
+  /** JSON-LD name when `meta.title` is a search phrase that isn't the page's real name. */
+  schemaName?: string;
   meta: {
     title: string;
     description: string;
@@ -258,7 +261,9 @@ export function buildEducationLandingMetadata(input: BuildArgs): Metadata {
   const { meta } = content;
 
   // Same map the sitemap emits — see lib/seo/hreflang.ts for why that matters.
-  const languages = hreflangAlternates(path);
+  const languages = Object.fromEntries(
+    Object.entries(hreflangAlternates(path)).filter(([, target]) => !isNearDuplicateUrl(target)),
+  );
   const enOnly = content.enOnlyHreflang === true;
 
   return {
@@ -282,7 +287,7 @@ export function buildEducationLandingMetadata(input: BuildArgs): Metadata {
     },
     alternates: enOnly ? enOnlyAlternates(path) : { canonical: url, languages },
     robots:
-      (enOnly ? locale === 'en' : supported)
+      (enOnly ? locale === 'en' : supported && !isNearDuplicate(path, locale))
         ? { index: true, follow: true }
         : { index: false, follow: true },
   };
@@ -301,8 +306,8 @@ export function buildEducationLandingJsonLd(input: BuildArgs): JsonLdNode[] {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       '@id': `${url}#page`,
-      name: meta.title,
-      description: meta.description,
+      name: content.schemaName ?? meta.title,
+      description: (content.schemaName && answer?.answer) || meta.description,
       url,
       inLanguage: lang,
       isPartOf: { '@id': `${EDUCATION_BASE_URL}/${lang}/education#org` },
@@ -339,7 +344,7 @@ export function buildEducationLandingJsonLd(input: BuildArgs): JsonLdNode[] {
       '@context': 'https://schema.org',
       '@type': 'LearningResource',
       '@id': `${url}#resource`,
-      name: learning.name ?? meta.title,
+      name: learning.name ?? content.schemaName ?? meta.title,
       description: answer?.answer ?? meta.description,
       url,
       inLanguage: lang,

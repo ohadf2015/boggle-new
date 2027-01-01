@@ -19,7 +19,7 @@ export default function BrainTrainingPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="cyan"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2025-12-20"
       readTime={content.readTime}
@@ -34,7 +34,7 @@ export default function BrainTrainingPageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

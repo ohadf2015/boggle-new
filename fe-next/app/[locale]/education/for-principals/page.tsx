@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPrincipalContent } from './content';
 import { hreflangAlternates } from '@/lib/seo/hreflang';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { withBodyLocales } from '@/lib/seo/bodyLocales';
 import { educationBreadcrumbJsonLd, educationFaqJsonLd } from '@/lib/seo/educationLanding';
 import {
@@ -154,6 +155,7 @@ export default async function Page({ params }: PageProps) {
           art={LANDING_ART.trophy('')}
         />
       </LandingPage>
+      <EducationFooter />
     </>
   );
 }

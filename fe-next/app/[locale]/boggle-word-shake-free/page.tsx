@@ -13,6 +13,7 @@ import {
   Steps,
   TileGrid,
 } from '@/components/landing/kit';
+import { BrandIndependenceNote } from '@/components/seo/BrandIndependenceNote';
 import { LANDING_ART } from '@/components/landing/kit/art';
 import BoggleWordShakeGameClient from './PageClient';
 import { EXAMPLE_BOARD, EXAMPLE_WORDS, pointsForLength } from './exampleBoard';
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const WORDPLAY_BOGGLE_SHAKE_ANSWER =
-  '"Boggle shake" is the opening move of classic Boggle, the letter-cube game Allan Turoff designed and Parker Brothers released in 1973. Sixteen letter cubes sit in a 4x4 grid under a clear dome. Players shake the dome so each cube shows one letter, then have 3 minutes to find words of at least 3 letters by linking letters that touch on a side or a corner. A cube may be used only once in a word, and the Qu face counts as two letters. Classic Boggle scoring is 1 point for a 3- or 4-letter word, 2 points for 5 letters, 3 for 6, 5 for 7, and 11 for 8 or more. LexiClash plays that same shake-and-find game free in the browser at lexiclash.live, with no download, no signup, 5×5, 6×6 and 7×7 boards, and live rooms for up to 50 players. Wordplay boggle shake is the game you shake, not the dictionary verb boggle (to be overwhelmed, from the old word bogle).';
+  '"Boggle shake" is the opening move of classic Boggle, the letter-cube game Allan Turoff designed and Parker Brothers released in 1973. Sixteen letter cubes sit in a 4x4 grid under a clear dome. Players shake the dome so each cube shows one letter, then have 3 minutes to find words of at least 3 letters by linking letters that touch on a side or a corner. A cube may be used only once in a word, and the Qu face counts as two letters. Classic Boggle scoring is 1 point for a 3- or 4-letter word, 2 points for 5 letters, 3 for 6, 5 for 7, and 11 for 8 or more. LexiClash is a separate, Boggle-style letter-grid game, free in the browser at lexiclash.live, with no download, no signup, 5×5, 6×6 and 7×7 boards, and live rooms for up to 50 players. Wordplay boggle shake is the game you shake, not the dictionary verb boggle (to be overwhelmed, from the old word bogle).';
 
 const classicBoggleScoring = [
   { letters: '3-4', points: '1' },
@@ -81,22 +82,22 @@ const faqs = [
   },
   {
     q: 'What is Boggle Word Shake?',
-    a: 'Boggle Word Shake is a word-finding game where letters are scrambled on a grid and you find words by connecting adjacent letters. LexiClash brings this classic gameplay online — free, no download, with rooms for up to 50 players.',
+    a: 'Boggle Word Shake is a word-finding game where letters are scrambled on a grid and you find words by connecting adjacent letters. LexiClash is an independent game in that style — free, no download, with rooms for up to 50 players.',
   },
   {
     q: 'Can I play Boggle Word Shake free with no download?',
-    a: 'Yes! LexiClash runs entirely in your browser. No app download, no signup. Just visit the site and start playing instantly on phone, tablet, or desktop.',
+    a: 'You can play LexiClash, a free Boggle-style word shake game, entirely in your browser. No app download, no signup. Just visit the site and start playing instantly on phone, tablet, or desktop.',
   },
   {
     q: 'How is this different from the original Boggle Word Shake app?',
-    a: 'LexiClash offers the same word-shake gameplay plus real-time multiplayer for up to 50 players, three board sizes (5×5, 6×6 and 7×7), daily challenges, combo scoring, and 6-language support — all free with no pay-to-win boosts.',
+    a: 'LexiClash is a separate game. It has similar word-shake gameplay plus real-time multiplayer for up to 50 players, three board sizes (5×5, 6×6 and 7×7), daily challenges, combo scoring, and 6-language support — all free with no pay-to-win boosts.',
   },
   {
     q: 'Can I play Boggle Word Shake with friends online?',
-    a: 'Absolutely! Create a room, share the link, and everyone plays the same scrambled grid simultaneously. No waiting for turns — everyone races to find words at the same time.',
+    a: 'On LexiClash, our Boggle-style game, you can. Create a room, share the link, and everyone plays the same scrambled grid simultaneously. No waiting for turns — everyone races to find words at the same time.',
   },
   {
-    q: 'Is there a daily Boggle Word Shake challenge?',
+    q: 'Is there a daily word shake challenge?',
     a: 'Not on this page: the game here deals a new board every time you play. LexiClash has two daily puzzles instead, the Daily Word Wheel and Word Hunt. Everyone gets the same one, and a new one starts at midnight UTC.',
   },
 ];
@@ -115,8 +116,8 @@ const faqJsonLd = JSON.stringify({
 const howToJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to Play Boggle Word Shake Free Online',
-  description: 'Start playing free online Boggle Word Shake in 3 simple steps.',
+  name: 'How to Play LexiClash, a Boggle-Style Word Shake Game',
+  description: 'Start playing a free online Boggle-style word shake game in 3 simple steps.',
   totalTime: 'PT1M',
   step: [
     { '@type': 'HowToStep', name: 'Open LexiClash', text: 'Visit lexiclash.live in any browser. No download or signup needed.' },
@@ -135,8 +136,8 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />
 
       <LandingHero
-        title="Boggle Shake Free Online — Play in Browser, No Download"
-        lead="LexiClash is a free online Boggle Word Shake game: shake a letter grid, find hidden words, and compete live with friends — no download, no signup."
+        title="Free Boggle-Style Word Shake Game Online, No Download"
+        lead="LexiClash is a free online Boggle-style word shake game: shake a letter grid, find hidden words, and compete live with friends — no download, no signup."
         actions={
           <>
             <LandingButton href={`/${locale}/quick-play`}>Play Word Shake Solo — Free</LandingButton>
@@ -148,6 +149,7 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         art={LANDING_ART.solver('A LexiClash mascot hunting for words on a shaken letter grid')}
         artTone="yellow"
       >
+        <BrandIndependenceNote locale="en" />
         <Link href={`/${locale}/daily-word-wheel`} className="font-bold text-neo-lime underline underline-offset-4">
           Daily Word Wheel →
         </Link>
@@ -158,9 +160,9 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
           <h2 id="wordplay-boggle-shake">What is wordplay boggle shake?</h2>
           <p>{WORDPLAY_BOGGLE_SHAKE_ANSWER}</p>
           <p>
-            Miss the classic Boggle Shake game? LexiClash brings the same scramble-and-find gameplay to your browser —
+            Miss the classic Boggle Shake game? LexiClash has a similar scramble-and-find round in your browser,
             completely free, no download required. Shake up a grid of letters, find as many words as you can, and compete
-            against friends or AI bots in real-time. Looking for free boggle online no download? You found it. Choose from
+            against friends or AI bots in real-time. Choose from
             5×5, 6×6 or 7×7 boards with combo scoring for extra challenge.
           </p>
         </Prose>
@@ -175,12 +177,12 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Live playable Boggle Word Shake game: the shell holds the space until the game mounts as a full-screen layer */}
-      <section aria-label="Play Boggle Word Shake" className="relative flex w-full flex-col [&_[data-phase=playing]]:h-0 [&_[data-phase=playing]]:min-h-0">
+      {/* Live playable word shake round: the shell holds the space until the game mounts as a full-screen layer */}
+      <section aria-label="Play a LexiClash word shake round" className="relative flex w-full flex-col [&_[data-phase=playing]]:h-0 [&_[data-phase=playing]]:min-h-0">
         <BoggleWordShakeGameClient />
       </section>
 
-      <Section title="How to Play Boggle Word Shake Online">
+      <Section title="How to Play Word Shake on LexiClash">
         <Steps
           items={[
             { title: 'Open LexiClash', body: 'Visit lexiclash.live — works on any device. No download or signup.' },
@@ -190,7 +192,7 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         />
       </Section>
 
-      <Section title="Boggle Examples: Four Words on One Board">
+      <Section title="Boggle-Style Examples: Four Words on One Board">
         <Prose>
           <p>
             All four words are on this board. Each letter has to touch the next one, on a side or at a
@@ -234,10 +236,10 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         />
       </Section>
 
-      <Section title="Why LexiClash Beats the Original Word Shake">
+      <Section title="What LexiClash Adds to Word Shake">
         <CheckList
           items={[
-            'Same scramble-and-find gameplay you love',
+            'Scramble-and-find rounds in the Boggle style',
             'Real-time multiplayer for up to 50 players',
             'Three board sizes: 5×5, 6×6, 7×7',
             'Combo scoring for fast word chains',
@@ -257,7 +259,7 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { href: `/${locale}/play-boggle-online-free`, title: 'Play Boggle Online Free', body: 'The full free Boggle experience' },
+            { href: `/${locale}/play-boggle-online-free`, title: 'Free Boggle-Style Game', body: 'Every mode, solo and multiplayer' },
             { href: `/${locale}/daily-word-wheel`, title: 'Daily Word Wheel', body: 'New puzzle every day' },
             { href: '/en/words-with-friends-alternative', title: 'vs Words With Friends', body: 'Real-time, not turn-based' },
           ]}
@@ -269,11 +271,10 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
         title="Start Shaking Words Now"
         body={
           <>
-            No need to search for &quot;boggle word shake free no download&quot; anymore — you found it.
-            Play the best free Boggle Word Shake alternative right now in your browser.
+            LexiClash is a free alternative to Boggle Word Shake. It plays right in your browser, with no download.
           </>
         }
-        actions={<LandingButton href={`/${locale}/quick-play`}>Play Boggle Word Shake Free</LandingButton>}
+        actions={<LandingButton href={`/${locale}/quick-play`}>Play Word Shake Free</LandingButton>}
         art={LANDING_ART.trophy('')}
       />
     </LandingPage>

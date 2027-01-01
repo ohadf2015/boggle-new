@@ -31,9 +31,9 @@ describe('buildBlogRss', () => {
     expect(firstItem).toContain(`<media:content url="${newest.images[0]}"`);
   });
 
-  it('escapes titles (the English feed has an apostrophe-quoted word)', () => {
+  it('escapes titles (the English feed has one with an apostrophe)', () => {
     const xml = buildBlogRss('en')!;
-    expect(xml).toContain('&apos;QI.&apos;');
+    expect(xml).toContain('Can&apos;t');
     expect(xml).not.toMatch(/<title>[^<]*'[^<]*<\/title>/);
   });
 

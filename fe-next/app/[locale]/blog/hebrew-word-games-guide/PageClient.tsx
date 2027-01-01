@@ -25,11 +25,11 @@ export default function HebrewGuidePageClient(): React.ReactElement {
 
   const blogIndexContent = {
     en: {
-      'science-behind-word-games': { title: 'The Science Behind Word Games and Brain Health', excerpt: 'Explore the cognitive benefits backed by neuroscience.', readTime: '9 min read', category: 'Science' },
-      'multilingual-word-learning': { title: 'Multilingual Word Learning Through Games', excerpt: 'How playing in multiple languages supercharges your brain.', readTime: '8 min read', category: 'Language' },
-      'word-games-and-mental-health': { title: 'How Word Games Became My Anxiety Hack', excerpt: 'Flow states, digital meditation, and the line between coping and avoidance.', readTime: '11 min read', category: 'Mental Health' },
-      'improve-word-game-skills': { title: 'How to Improve Your Word Game Skills', excerpt: 'Proven strategies from vocabulary expansion to pattern recognition.', readTime: '8 min read', category: 'Strategy' },
-      'daily-challenge-strategies': { title: '7 Proven Daily Challenge Strategies', excerpt: 'Master expert tactics to maximize your score.', readTime: '7 min read', category: 'Strategy' },
+      'science-behind-word-games': { title: 'The Science Behind Word Games and Brain Health', excerpt: 'What brain research says about language, memory and word puzzles.', readTime: '9 min read', category: 'Science' },
+      'multilingual-word-learning': { title: 'Multilingual Word Learning Through Games', excerpt: 'What happens when you play in more than one language.', readTime: '8 min read', category: 'Language' },
+      'word-games-and-mental-health': { title: 'Word Games and Mental Health', excerpt: 'Flow, stress, and the line between a break and avoidance.', readTime: '11 min read', category: 'Mental Health' },
+      'improve-word-game-skills': { title: 'How to Improve Your Word Game Skills', excerpt: 'Practice ideas, from letter clusters to reading backward.', readTime: '8 min read', category: 'Strategy' },
+      'daily-challenge-strategies': { title: 'Daily Challenge Strategies', excerpt: 'Simple habits for finding more words on the daily board.', readTime: '7 min read', category: 'Strategy' },
       'why-word-games-are-addictive': { title: 'Why You Can\'t Stop Playing Word Games', excerpt: 'Dopamine, flow states, and the psychology of "one more round."', readTime: '11 min read', category: 'Psychology' },
     },
   };
@@ -67,7 +67,7 @@ export default function HebrewGuidePageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

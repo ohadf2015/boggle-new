@@ -9,7 +9,7 @@ import { CompareTable, LandingButton, Mark, Prose, Section, Steps } from '@/comp
  * Admin-gated modes that are not in that rotation are omitted on purpose.
  */
 export const FRIENDS_ANSWER =
-  'To play Boggle online with friends on LexiClash, open Multiplayer and create a room. The lobby shows a 4-letter room code, a QR of the join link, and a share button. Friends open that link in any browser, or type the code, and join the same live grid. No download and no account.';
+  'LexiClash is a free Boggle-style game you can play online with friends. Open Multiplayer and create a room. The lobby shows a 4-letter room code, a QR of the join link, and a share button. Friends open that link in any browser, or type the code, and join the same live grid. No download and no account.';
 
 export const FRIENDS_MODES: ReadonlyArray<{
   mode: string;
@@ -61,7 +61,7 @@ export function PlayBoggleWithFriendsSection({ locale }: { locale: string }) {
           id="play-with-others-title"
           className="font-neo-display text-2xl font-bold leading-tight text-balance sm:text-3xl"
         >
-          How to play Boggle online <Mark tone="pink">with others</Mark>.
+          How to play a Boggle-style game online <Mark tone="pink">with others</Mark>.
         </h2>
         <p className="max-w-3xl text-lg leading-relaxed text-neo-white/85" data-answer="friends">
           {FRIENDS_ANSWER}

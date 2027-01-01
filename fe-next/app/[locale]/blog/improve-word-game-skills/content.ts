@@ -19,86 +19,96 @@ export type LocaleContent = {
 
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
-    title: 'I Spent 3 Years Getting Better at Word Games. Most of What I Tried Was Useless',
+    title: 'How to Get Better at Word Games: Practice That Makes Sense',
     subtitle: 'The actually useful stuff fits on a napkin. The rest is ego and Scrabble Twitter drama.',
     category: 'Techniques',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur neuroscience reader, and the person who ruins game night by taking too long on their turn.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `I have a confession that will make competitive word game players groan. For my first year of "serious" play, I memorized two-letter Scrabble words. All of them. QI, ZA, XI, JO, the works. I crammed hundreds of words into my head like I was training for a spelling bee.
+        content: `When you decide to get "serious" about word games, the obvious first step is a list. You look up the two-letter Scrabble words, QI, ZA, XI, JO and the rest, and cram them as if there were a test on Friday.
 
-Know what happened? I got marginally better at Scrabble specifically, and absolutely no better at any other word game. My Boggle scores didn't budge. My anagram-solving speed stayed the same. I had stuffed data into my head without actually improving the skill I cared about: seeing words in chaos.
+It's not a useless thing to know. In Scrabble, those little words get you out of trouble all the time. But they only help where two-letter words help. They don't show you the six-letter word sitting in the corner of a letter grid, and that's the skill most of us actually want: seeing words in chaos.
 
-Then I read about Nigel Richards, and everything fell apart.`,
+So how do you practice that? A good place to start is a man who has won world titles in languages he doesn't speak.`,
       },
       {
-        title: 'Pattern recognition beats memorization',
-        content: `Nigel Richards won the French-language Scrabble World Championship. Twice. He does not speak French. He memorized roughly 386,000 French words as pure letter patterns, with no idea what they meant. He also won the Spanish championship. Does not speak Spanish. His tournament winnings make him arguably the greatest board game player alive.
+        title: 'What Nigel Richards can teach the rest of us',
+        content: `Nigel Richards is a New Zealander with [five English-language world titles in Scrabble](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s). In 2015 he became the French-language world champion without speaking French, after studying the word list for nine weeks. He won the French title again in 2018. In 2024 he took the Spanish world title after about a year of study. He doesn't speak Spanish either.
 
-When I first heard this, I thought it proved memorization was the answer. I was wrong. What it actually proved is that Richards does not just memorize words—he recognizes letter patterns at a level most people simply cannot perceive. French-language Scrabble players who interviewed him said he spots valid seven-letter plays faster than native speakers. He is not retrieving definitions from memory. He is seeing structural patterns that most brains cannot parse.
+It would be easy to read that as proof that memorizing is everything. And yes, he clearly learned an enormous number of words. But knowing that a word exists is only half of the job. You also have to find it in a jumble of seven tiles while a clock is running.
 
-That distinction changed everything about how I practice. Pattern recognition, not raw recall, is the bottleneck. Your brain needs to see SATIRE hiding inside ASTRIDE, not remember that SATIRE is a word.`,
+Most of us will never learn a whole dictionary, in any language. The second half is where we can improve. You probably already know both ASTRIDE and SATIRE. The question is whether you notice that the letters of SATIRE are all sitting inside ASTRIDE.`,
       },
       {
-        title: 'What your brain actually does when searching',
-        content: `Researchers studying competitive Scrabble players with fMRI found something counterintuitive. Expert players activate visual processing areas, not language processing regions, when they scan tiles. Their brains treat letter arrangements like spatial puzzles, not linguistic problems.
+        title: 'What research says about finding words',
+        content: `Researchers have put competitive Scrabble players in an fMRI scanner. [The study compared 12 experts with 12 other people](https://doi.org/10.1016/j.cortex.2015.03.015) as they judged whether strings of letters were words. The experts used brain regions linked with working memory and visual perception, rather than the ones usually linked with looking up a word's meaning.
 
-The best word finders in the world are not thinking about words. They are seeing them. The way you spot a face in a crowd, they spot patterns.
+[An earlier study of competitive players](https://doi.org/10.3758/s13421-011-0137-5) points the same way. Meaning played a smaller part when experts recognized words. It also found a limit: they differed from other people only in Scrabble-specific skills, such as solving anagrams.
 
-A 2021 systematic review in AIMS Neuroscience identified four brain regions firing simultaneously during word search. Broca's area handles phonological sounding—your inner voice testing combinations. Wernicke's area checks meaning, cross-referencing candidates against your mental dictionary at speeds I find hard to believe. The dorsolateral prefrontal cortex acts as traffic control, deciding which leads to follow and when to abandon dead ends. The basal ganglia jump in when the task gets hard: CAT is easy, so they relax; CATASTROPHE makes them work overtime.
+I take two practical things from that. Learn to look at letters as shapes that go together, and practice the exact game you want to be good at.
 
-There is also your phonological loop—the brain's RAM for language. It holds a few syllables active by silently rehearsing them, the way you repeat a phone number until you dial it. When you scan a letter grid, you are running dozens of candidate combinations through this loop every second. I tested this once. I tried playing while counting backward from 100 by sevens. My score dropped 60%. Counting backward hijacks the same loop word-finding needs, and the loop can only do one job at a time.
+Working memory matters too, and it's small. [A well-known review by Nelson Cowan](https://doi.org/10.1017/S0140525X01003922) puts the limit at around four chunks on average. If every loose letter takes up one of those places, you run out at once. If -TION counts as a single chunk, you have room left to think.
 
-This is why memorizing word lists feels productive but is not. You are adding database entries. What you actually need is better pattern-matching firmware. Carnegie Mellon professor Michael Ramscar teaches cognitive science through Scrabble, demonstrating exactly this: humans chunk letters into familiar groups and test those chunks against known patterns. Massively more efficient than checking every permutation. But it only works if you have built those chunks through experience.`,
+That small space is also easy to disturb. [Studies of background sound](https://doi.org/10.1038/s41598-025-85855-w) show that irrelevant noise, and speech in particular, makes it harder to remember a sequence of words or letters. So if a board matters to you, pause the podcast. If you're playing in front of the TV and wondering why you can't see anything, you have a likely suspect.`,
       },
       {
         title: 'Deliberate practice: the unglamorous truth',
-        content: `You have heard about the 10,000 hours rule. K. Anders Ericsson researched it, the internet mangled it. Here is what he actually found: it is not about hours. It is about deliberate practice. Working on specific weaknesses with immediate feedback, at the edge of your ability. A chess player playing 10,000 hours of casual blitz will improve far less than someone who studies specific positions for 2,000 hours with a coach.
+        content: `You have heard about the 10,000 hours rule. The idea it grew out of is more interesting than the number. [K. Anders Ericsson's overview of deliberate practice](https://doi.org/10.1111/j.1553-2712.2008.00227.x) describes work aimed at improving one particular task, with immediate feedback, time to solve the problem and evaluate it, and chances to do it again.
 
-Same applies to word games. I played casually for years. Got marginally better. Hit a wall. Played more. Stayed exactly where I was. Frustration mounting. Thinking maybe I had hit my ceiling.
+Playing round after round has some of that, but not much. You finish, you see a score, you press play. Nothing tells you what you missed or why, and you never get a second try at the same board.
 
-Then I changed my approach entirely. Instead of just playing games, I did targeted fifteen-minute anagram drills with a timer. Not to memorize answers, but to force my brain to process letter combinations faster. When I got stuck on a set of letters, I stopped and studied why. Was it an unfamiliar consonant pair? A suffix I kept overlooking? A vowel-heavy arrangement that made me panic?
+Here's a drill that fits the description better. Take seven random letters and set a timer for two minutes. Write down every word you can find. Then put the same letters into an anagram solver and look at the words you missed. Don't try to memorize them. Ask why you missed them. Was it an unfamiliar consonant pair? A suffix you kept overlooking? A vowel-heavy arrangement that made you panic?
 
-The improvement was immediate. Not dramatic, but within two weeks I was finding words 20-30% faster. After a month, I was beating scores I had been stuck on for years. The difference was not knowing more words. It was seeing them faster.
+Now do the same seven letters again the next day. That's your second attempt, and it's the part people skip.
 
-This is the core principle Ericsson identified: working at the edge of your ability, with a specific weakness in focus, produces measurable gains. Passive repetition does almost nothing. Active struggle, with attention to what you are missing, changes your brain.`,
+Ten or fifteen minutes of this is plenty for one sitting. Keep a short note of what you tend to miss. After a few sessions, you'll probably see the same thing come up again and again, and then you know what to work on. It might be words that start with a vowel, or plurals, or anything with a K in it.`,
       },
       {
-        title: 'Visual chunking and the backward reading trick',
-        content: `Researchers studying anagram solving have identified two distinct strategies. Sequential scanning means checking one letter combination at a time. A with B, then A with C, then A with D. Slow. Exhausting. This is what beginners do.
+        title: 'Chunking and the backward reading trick',
+        content: `[Researchers who studied anagram solving](https://doi.org/10.1080/02724980244000288) describe two ways an answer can arrive. One is a search: you test a combination, reject it, and test the next. A with B, then A with C. It's slow and tiring. The other is a pop-out, where the word seems to appear by itself. The authors suggest that pop-outs, especially in highly skilled solvers, may come from processing many letter relationships at the same time.
 
-Visual chunking means your brain automatically groups letters into recognized clusters and evaluates multiple combinations simultaneously. TH gets recognized instantly as a unit. -TION at the end of a letter group jumps out. You do not consciously think "T and H often appear together." Your visual system does it before you are even aware.
+You can't decide to have a pop-out. You can make the pieces more familiar, though. TH, CH, ST and STR at the start or middle. -ING, -ED, -ER, -LY and -TION at the end. RE-, UN- and DIS- at the beginning. Choose two or three for a week and look for them first on every board.
 
-This cannot be shortcut. You cannot read about chunking and suddenly start doing it. It is a perceptual skill that develops through repeated exposure, like a radiologist learning to spot tumors in X-rays. The radiologist does not memorize what every tumor looks like. They develop sensitivity to anomalies through thousands of hours of looking.
+It won't happen because you read about it, in the same way that nobody learns to read music from a description. You have to look at a lot of letters and pay attention to the ones you missed.
 
-But not all looking is equal. Mindless repetition barely moves the needle. You need active engagement, pushing past comfortable patterns, paying attention to what you miss.
+One practical trick for when you feel stuck: read the letters backward. Or rearrange them in your head. Or cover half with your hand and look at the remaining ones. A row of letters tends to settle into one reading, and then it's hard to see another. Stare at R-E-D-N-A-G and it's noise. Read it from the other end and there's a GANDER. Shuffle the same six letters and you get GARDEN, and with a little more work, DANGER.
 
-One practical trick: when you feel stuck, read the letters backward. Or rearrange them in your head. Or cover half with your hand and look at the remaining ones. You are breaking what psychologists call functional fixedness—your perception locked into one organizational framework. Reorganizing the same information in a new configuration lets different chunks emerge. The word GARDEN might be invisible when staring at R-E-D-N-A-G, but read those letters backward and it appears.`,
+If your game has a shuffle button, press it earlier than you think you need to. It does the same job.`,
       },
       {
         title: 'Timing, plateaus, and breaking through',
-        content: `I tracked my scores for six months alongside when I played. Morning scores—within two hours of waking—ran 15-25% higher than evening scores. This tracks with chronobiology research showing that most people's cognitive performance peaks in the mid-morning. Working memory, attention, and pattern recognition are all measurably sharper at that window.
+        content: `When should you play? It depends on you. [A review of 65 studies on time of day](https://doi.org/10.1080/07420528.2025.2490495) looked at whether people do better at the hours that suit their type, morning people in the morning and evening people in the evening. In adults aged 18 to 45, 29 of 64 studies found that effect. So it's real for some people and some tasks, and it isn't a rule that mornings are better.
 
-The reverse is also true. After a bad night of sleep, my scores dropped by a third or more. Pattern recognition is one of the first cognitive abilities to suffer from fatigue. This is not exactly shocking, but the magnitude surprised me. If you are playing a competitive daily challenge, play it when you are fresh. Do not squeeze it in at midnight after a long day and then wonder why your scores are terrible.
+Sleep is a clearer story. [An analysis of 70 articles](https://doi.org/10.1037/a0018883) found that short-term sleep loss hurts most kinds of mental performance, with the largest effect on simple attention. Missing what's in front of you is exactly the wrong problem to have in a word game. If you're playing a competitive daily challenge, play it when you're fresh. Don't squeeze it in at midnight after a long day and then wonder why your score is terrible.
 
-Around month eight of deliberate practice, I hit a wall. My scores stopped improving. I was doing everything right. Targeted practice. Pattern exercises. Playing at peak hours. Nothing moved. I seriously considered quitting.
+Then there are plateaus. At some point your scores will stop moving, and it's annoying, because you're doing the same things that used to work. That's usually a good moment to change what you practice. If you always start with short words, spend a week hunting for the longest one first. If you always play with a generous timer, shorten it.
 
-Then I read that Ericsson said skill plateaus are not signs of reaching your limit. They are signs that your current practice strategy has extracted all the improvement it can. You need to change the challenge.
+You can also change the board. Going from a small grid to a larger one is overwhelming at first. There are more letters, more paths, and more places to forget to look. Expect lower scores relative to what's possible, and treat it as practice in scanning. When you go back to the smaller board, see if it feels any calmer.
 
-So I did something uncomfortable. I switched from my usual 4x4 grids to 5x5. The larger board was overwhelming at first. My scores cratered. But within three weeks, something shifted. When I returned to 4x4, it felt almost easy. The letters had not changed. My ability to scan larger visual fields had improved.
-
-This is the principle behind overlearning: training at a harder level than what you will face in actual competition. Athletes do it. Musicians do it. It works for word games too. When you hit a plateau, do not quit—make it harder.`,
+And some plateaus just need a few days off. It's a game. It will wait.`,
       },
       {
-        content: `The honest truth: you can understand the cognitive science, learn every technique, know exactly how your brain processes language. None of it matters if you do not practice deliberately and consistently.
+        content: `You can read every study and learn every technique, and none of it will help much if you don't play with a bit of attention.
 
-The good news? Deliberate practice in word games is fun. You are not running wind sprints or practicing scales. You are playing games, just with intention instead of autopilot.
+The good news? Practicing word games is fun. You are not running wind sprints or practicing scales. You are playing games, just with intention instead of autopilot.
 
-Start with short words. Pay attention to letter clusters. Break your visual fixedness when stuck. Play when you are sharp. And when you plateau, do not quit—make it harder.
+So start with short words, keep an eye out for letter clusters, and shuffle the letters when you're stuck. Play when you're awake, and change something when your scores stop moving.
 
 That is it. Everything else is details.`,
+      },
+      {
+        content: `Sources:
+- [Nigel Richards wins the Spanish world Scrabble title: Euronews (2024)](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [fMRI study of 12 Scrabble experts and 12 controls: Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Word recognition in competitive Scrabble players: Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Cowan: the capacity limit of short-term memory, Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Background sound and verbal short-term memory: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)
+- [Ericsson: overview of deliberate practice, Academic Emergency Medicine (2008)](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [Novick and Sherman: how people solve anagrams (2003)](https://doi.org/10.1080/02724980244000288)
+- [Review of 65 studies on time of day and performance: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Meta-analysis of short-term sleep loss: Psychological Bulletin](https://doi.org/10.1037/a0018883)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -106,130 +116,150 @@ That is it. Everything else is details.`,
     tryDaily: 'Daily Challenge',
   },
   he: {
-    title: 'השקעתי 3 שנים בלהשתפר במשחקי מילים. רוב מה שניסיתי היה חסר תועלת.',
-    subtitle: 'הדברים שבאמת עובדים נכנסים על מפית. השאר זה אגו ודרמות פורומים.',
+    title: 'איך להשתפר במשחקי מילים: תרגול שיש בו היגיון',
+    subtitle: 'הדברים שבאמת עובדים נכנסים על מפית. השאר זה אגו ודרמות של פורומים.',
     category: 'טכניקות',
     readTime: 'זמן קריאה: 9 דקות',
     authorName: 'Ohad Fisher',
-    authorBio: 'שחקן משחקי מילים אובססיבי, קורא חובב מדעי המוח, והאדם שהורס את ערב המשחקים כי הוא לוקח יותר מדי זמן בתור שלו.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `יש לי הודאה שתגרום לשחקני מילים תחרותיים לגנוח. בשנה הראשונה שלי של משחק "רציני", ניסיתי לשנן רשימות של מילים קצרות. כל הקומבינציות. כל מילה בת שתי אותיות. הכל.
+        content: `כשמחליטים לשחק "ברצינות", הצעד הראשון נראה ברור: רשימה. מוצאים את כל המילים בנות שתי האותיות ומתחילים לשנן, כאילו יש מבחן ביום ראשון.
 
-יודעים מה קרה? השתפרתי שולית במשחק אחד ספציפי, ולא השתפרתי כלל באף משחק מילים אחר. מהירות פתרון האנגרמות שלי נשארה אותו דבר. דחסתי נתונים לראש בלי לשפר את המיומנות שבאמת רציתי: לראות מילים בתוך כאוס.
+זה לא ידע חסר ערך. במשחקים מסוג סקרבל, מילה קצרה מצילה אתכם מתור גרוע. אבל היא עוזרת רק איפה שמילים קצרות עוזרות. היא לא מראה לכם את המילה בת שש האותיות שמסתתרת בפינה של הלוח, וזו המיומנות שרובנו באמת רוצים: לראות מילים בתוך כאוס.
 
-ואז קראתי על נייג'ל ריצ'רדס, וכל מה שחשבתי שאני יודע על משחקי מילים התפרק.`,
+אז איך מתרגלים את זה? כדאי להתחיל מאדם אחד שזכה באליפויות עולם בשפות שהוא לא מדבר.`,
       },
       {
-        title: 'האיש ששבר את משחקי המילים (בלי להבין אותם)',
-        content: `אם לא שמעתם על נייג'ל ריצ'רדס, תתכוננו. הבחור הזה מניו זילנד? זכה באליפות העולם בסקראבל בצרפתית. פעמיים. בלי לדבר צרפתית.
+        title: 'האיש שזכה באליפות בשפה שהוא לא מדבר',
+        content: `קוראים לו נייג'ל ריצ'רדס. הוא מניו זילנד, ויש לו [חמישה תארי אליפות עולם בסקרבל באנגלית](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s).
 
-תנו לזה לשקוע. הוא שינן את כל מילון הסקראבל הצרפתי — כ-386,000 מילים — בלי לדעת מה אף אחת מהן אומרת. הוא גם זכה באליפות הסקראבל בספרדית. גם לא מדבר ספרדית. הזכיות המצטברות שלו הופכות אותו לאחד השחקנים הגדולים בהיסטוריה.
+ב-2015 הוא זכה גם באליפות העולם בצרפתית, בלי לדבר צרפתית, אחרי תשעה שבועות של לימוד רשימת המילים. ב-2018 הוא זכה בה שוב. ב-2024, אחרי כשנה של לימוד, הוא לקח את אליפות העולם בספרדית. גם ספרדית הוא לא מדבר.
 
-כשבהתחלה שמעתי את הסיפור הזה, חשבתי שזה מוכיח ששינון הוא התשובה. טעיתי. מה שזה באמת מוכיח הוא משהו מעניין הרבה יותר: ריצ'רדס לא רק משנן מילים — הוא מזהה דפוסי אותיות ברמה על-אנושית. שחקני סקראבל צרפתים שראיינו אותו אמרו שהוא מזהה מהלכים של שבע אותיות מהר יותר מדוברי שפת אם. הוא לא שלף הגדרות. הוא ראה דפוסים מבניים בסידור אותיות שרוב האנשים פשוט לא יכולים לתפוס.
+קל להסיק מזה ששינון הוא כל הסיפור. ברור שהוא למד כמות עצומה של מילים. אבל לדעת שמילה קיימת זה רק חצי מהעבודה. צריך גם למצוא אותה בתוך ערימה של שבע אותיות, כשהשעון רץ.
 
-ההבחנה הזו, זיהוי דפוסים לעומת שליפה גולמית, שינתה את הדרך שבה אני מתרגל. לחלוטין.`,
+רובנו לא נלמד מילון שלם, בשום שפה. בחצי השני אנחנו כן יכולים להשתפר. את רוב המילים שפספסתם בסיבוב האחרון אתם כנראה מכירים. פשוט לא ראיתם אותן.`,
       },
       {
-        title: 'מה המוח באמת עושה כשאתם מחפשים מילים',
+        title: 'מה המחקר אומר על חיפוש מילים',
         content: `פה זה נהיה נרדי. לא מתנצל.
 
-חוקרים שחקרו שחקני סקראבל תחרותיים עם מכשירי fMRI מצאו משהו מנוגד לאינטואיציה. שחקנים מומחים לא מפעילים בעיקר אזורי עיבוד שפה כשהם סורקים אותיות. הם מפעילים אזורי עיבוד חזותי. המוח שלהם מתייחס לסידורי אותיות יותר כמו לפאזלים מרחביים מאשר לבעיות לשוניות.
+חוקרים הכניסו שחקני סקרבל לסורק fMRI. [המחקר השווה בין 12 מומחים ל-12 אנשים אחרים](https://doi.org/10.1016/j.cortex.2015.03.015) בזמן שהחליטו אם רצף אותיות הוא מילה. המומחים נעזרו באזורים שקשורים לזיכרון עבודה ולתפיסה חזותית, ולא באלה שקשורים בדרך כלל לשליפת משמעות.
 
-תחשבו על זה. מוצאי המילים הטובים בעולם לא "חושבים על מילים" — הם רואים אותן. כמו שאתם או אני נזהה פנים בקהל, הם רואים מילים מסתתרות בתוך ערימות אותיות.
+[מחקר נוסף על שחקנים תחרותיים](https://doi.org/10.3758/s13421-011-0137-5) מצביע לאותו כיוון: למשמעות היה תפקיד קטן יותר כשהמומחים זיהו מילים. הוא מצא גם גבול. המומחים נבדלו מאנשים אחרים רק במיומנויות של סקרבל, כמו פתרון אנגרמות.
 
-אוניברסיטת קרנגי מלון אפילו יצרה קורס שמלמד מדעי קוגניציה דרך סקראבל. פרופסור מייקל רמסקר משתמש במשחק כדי להדגים איך זיהוי דפוסים אנושי עובד — ועד כמה הוא שונה מהדרך שבה מחשבים מוצאים מילים. מחשב בודק כל צירוף אפשרי. מוח אנושי מקבץ אותיות לקבוצות מוכרות ובודק את הקבוצות מול דפוסים ידועים. זה הרבה יותר יעיל, אבל זה עובד רק אם בניתם את הקבוצות האלה דרך ניסיון.
+אני לוקח מזה שני דברים מעשיים. כדאי להתרגל לראות אותיות כצורות שהולכות יחד, וכדאי לתרגל בדיוק את המשחק שאתם רוצים להשתפר בו.
 
-לכן שינון רשימות מילים מרגיש פרודוקטיבי אבל לרוב לא. אתם מוסיפים רשומות למאגר נתונים. מה שבאמת צריך זה קושחת זיהוי-דפוסים טובה יותר.`,
+גם זיכרון העבודה חשוב, והוא קטן. לפי [סקירה ידועה של נלסון קוואן](https://doi.org/10.1017/S0140525X01003922), הוא מחזיק בממוצע בערך ארבע יחידות. אם כל אות בודדת תופסת מקום, הוא מתמלא מיד. אם סיומת שלמה נחשבת ליחידה אחת, נשאר לכם מקום לחשוב.
+
+לכן שינון של רשימה ארוכה הוא לא תמיד הדבר הראשון שכדאי לעשות. לפעמים עדיף לשבת עם עשר סיומות ותחיליות, ולהכיר אותן כל כך טוב שהן קופצות לעין.`,
       },
       {
-        title: 'תרגול מכוון: החלק שכולם מפספסים',
-        content: `בטח שמעתם על כלל "10,000 השעות". מלקולם גלדוול הפך אותו למפורסם, אנדרס אריקסון חקר אותו בפועל, והאינטרנט עיוות אותו מעבר לזיהוי.
+        title: 'תרגול מכוון: החלק שקל לפספס',
+        content: `בטח שמעתם על "כלל 10,000 השעות". הרעיון שממנו הוא צמח מעניין יותר מהמספר.
 
-מה שאריקסון באמת מצא: זה לא עניין של שעות. זה עניין של תרגול מכוון. עבודה על חולשות ספציפיות עם משוב מיידי, בקצה של היכולת שלכם. שחקן שח שמשחק 10,000 שעות של משחקים מהירים ישתפר פחות ממישהו שמשקיע 2,000 שעות בלימוד עמדות ספציפיות ובניתוח הטעויות שלו.
+[סקירה של אנדרס אריקסון על תרגול מכוון](https://doi.org/10.1111/j.1553-2712.2008.00227.x) מתארת עבודה על משימה מסוימת אחת, עם משוב מיידי, זמן לפתור ולבדוק את עצמכם, והזדמנויות לחזור על אותו דבר.
 
-אותו דבר עם משחקי מילים. שיחקתי בצורה רגועה שנים. השתפרתי קצת. הגעתי לרמה. התעצבנתי. שיחקתי יותר. נשארתי באותה רמה.
+במשחק רגיל יש מזה רק קצת. הסיבוב נגמר, אתם רואים ניקוד ולוחצים שוב על "שחק". שום דבר לא מראה לכם מה פספסתם ולמה, ואין ניסיון שני על אותו לוח.
 
-ואז שיניתי את הגישה. במקום רק לשחק משחקים, התחלתי לעשות תרגילים ממוקדים. חמש עשרה דקות ביום של תרגול אנגרמות עם טיימר. לא כדי לשנן תשובות, אלא כדי לאלץ את המוח לעבד צירופי אותיות מהר יותר. כשנתקעתי על קבוצת אותיות, למדתי למה נתקעתי. צירוף לא מוכר? תחילית שפספסתי? יותר מדי תנועות שגרמו לי לפניקה?
+הנה תרגיל שמתאים יותר לתיאור. קחו שבע אותיות אקראיות והפעילו טיימר לשתי דקות. כתבו כל מילה שאתם מוצאים. אחר כך חפשו מה פספסתם, בעזרת מילון או פותר אנגרמות. אל תנסו לשנן את המילים האלה. שאלו למה לא ראיתם אותן. צירוף לא מוכר? תחילית שדילגתם עליה? יותר מדי אותיות גרוניות, ונכנסתם ללחץ?
 
-השיפור היה מיידי. לא דרמטי (לא הפכתי לנייג'ל ריצ'רדס בין לילה), אבל בתוך שבועיים מצאתי מילים 20-30% מהר יותר. אחרי חודש, עברתי בעקביות ניקודים שנתקעתי בהם שנים.
+למחרת חזרו לאותן שבע אותיות. זה הניסיון השני שלכם, והוא החלק שהכי מפתה לדלג עליו.
 
-ההבדל לא היה ידיעת יותר מילים. הוא היה לראות אותן מהר יותר.`,
+עשר או חמש עשרה דקות מספיקות לפעם אחת. רשמו לעצמכם בקצרה מה אתם נוטים לפספס. אחרי כמה פעמים כנראה תראו שאותו דבר חוזר שוב ושוב, ואז תדעו על מה לעבוד. אולי אלה מילים שמתחילות בא', אולי צורות רבים, ואולי כל מה שיש בו ט'.`,
       },
       {
-        title: 'קיבוץ חזותי: המיומנות האמיתית',
-        content: `חוקרים שלומדים פתרון אנגרמות זיהו שתי אסטרטגיות שונות. סריקה סדרתית אומרת לבדוק צירופי אותיות אחד בכל פעם — א עם ב, אז א עם ג, אז א עם ד. איטי. מתיש. ככה מתחילים עושים.
+        title: 'קיבוץ: לראות חלקי מילים במקום אותיות',
+        content: `[חוקרים שבדקו איך אנשים פותרים אנגרמות](https://doi.org/10.1080/02724980244000288) מתארים שתי דרכים שבהן תשובה מגיעה. הראשונה היא חיפוש: בודקים צירוף, פוסלים ועוברים לבא. א' עם ב', אחר כך א' עם ג'. זה איטי ומעייף. השנייה היא קפיצה, כשהמילה פשוט מופיעה. החוקרים משערים שקפיצות כאלה, במיוחד אצל פותרים מיומנים, נובעות מעיבוד של הרבה קשרים בין אותיות בבת אחת.
 
-קיבוץ חזותי אומר שהמוח מקבץ אוטומטית אותיות לצירופים מוכרים ובודק מספר אפשרויות בו-זמנית. "מת" מזוהה מיידית כיחידה. "-ות" בסוף קבוצת אותיות קופצת החוצה. אתם לא חושבים במודע "מ ו-ת מופיעות הרבה ביחד" — המערכת החזותית שלכם עושה את זה לפני שאתם מודעים.
+אי אפשר להחליט שמילה תקפוץ. אפשר להפוך את החלקים למוכרים יותר. כשאתם רואים ו' ו-ת' על הלוח, חפשו מיד מילים שנגמרות ב"-ות". כשיש י' ו-ם', חפשו רבים.
 
-והחלק המטורף? אי אפשר לקצר את זה. אי אפשר לקרוא על קיבוץ ופתאום להתחיל לעשות את זה. זו מיומנות תפיסתית שמתפתחת דרך חשיפה חוזרת, כמו רדיולוג שלומד לזהות גידולים בצילומי רנטגן. הרדיולוג לא משנן איך נראה כל גידול. הוא מפתח רגישות לחריגות דרך אלפי שעות של הסתכלות.
+לא תתחילו לעשות את זה רק כי קראתם על זה. צריך להסתכל על הרבה אותיות, ולשים לב למה שלא ראיתם.
 
-אבל — וזו התובנה המפתח מעבודתו של אריקסון — לא כל הסתכלות שווה. חזרה חסרת מחשבה כמעט לא מזיזה את המחט. צריך להיות מעורבים באופן פעיל, לדחוף מעבר לדפוסים נוחים, ולשים לב למה שאתם מפספסים.`,
+לכן כדאי לעבוד לאט. בחרו שתיים או שלוש תבניות לשבוע אחד, וחפשו אותן ראשונות בכל לוח. בשבוע הבא החליפו. אם תנסו ללמוד עשרים תבניות ביום אחד, תזכרו בעיקר שהיה יום ארוך.`,
       },
       {
-        title: 'אסטרטגיית המילים הקצרות (ולמה היא באמת עובדת)',
-        content: `כל מדריך משחקי מילים אומר "מצאו מילים קצרות קודם". רובם לא מסבירים למה זה עובד פסיכולוגית, לא רק אסטרטגית.
+        title: 'אסטרטגיית המילים הקצרות',
+        content: `כל מדריך למשחקי מילים אומר "מצאו מילים קצרות קודם". כדאי להבין למה, כי זה לא תמיד נכון.
 
-כשאתם מוצאים מילה בת שלוש אותיות, המוח מקבל מנת דופמין קטנטנה. מצאתי אחת. טוב. התגמול הזעיר הזה עושה שני דברים: הוא מפחית את החרדה מלבהות בערימת אותיות, והוא מפעיל מצב נפשי שפסיכולוגים קוראים לו "מוטיבציית גישה". המוח עובר מ"אני לא מוצא כלום" ל"אני מוצא דברים, בוא נמצא עוד".
+היתרון הראשון הוא פשוט הרגשה טובה. לוח מלא באותיות יכול לשתק. אחרי שמצאתם מילה אחת, הוא כבר נראה אפשרי. מילה בת שלוש אותיות היא דרך קלה להתחיל לזוז.
 
-בדקתי את זה על עצמי באובססיביות. בימים שבהם הכרחתי את עצמי למצוא שלוש מילים קצרות לפני שחיפשתי ארוכות, הניקוד שלי היה באופן עקבי 15-20% גבוה יותר. לא כי המילים הקצרות שוות יותר, אלא כי המומנטום הפסיכולוגי המשיך.
+היתרון השני מעשי. מילים קצרות מסתתרות בתוך ארוכות. אם מצאתם "ספר", בדקו אם יש מסביב אותיות ל"ספרים" או ל"ספרייה". אם מצאתם "שמר", חפשו "שמירה" או "משמר". כל מילה קצרה היא נקודת התחלה.
 
-יש גם זווית פרקטית. מילים בנות שלוש אותיות לעתים קרובות חולקות אותיות עם מילים ארוכות יותר. למצוא "גן" עשוי לעזור להבחין ב"גנון". למצוא "דם" עשוי להוביל ל"דמות". המוח משתמש במילים שנמצאו כפיגומים לגילוי מילים ארוכות יותר.`,
+אבל שימו לב לניקוד. בסיבוב רגיל ב-LexiClash, מילה בת שלוש אותיות שווה 10 נקודות, ומילה בת שש אותיות שווה 100. אם כבר ראיתם מילה ארוכה, שלחו אותה מיד. המילים הקצרות הן הדרך להתחיל, והארוכות הן המקום שבו נמצאות רוב הנקודות.
+
+נסו ככה: שלוש מילים קצרות לחימום, ואז בכל פעם שאתם מוצאים עוד אחת, עצרו לשנייה ושאלו אם אפשר להאריך אותה.`,
       },
       {
         title: 'טריק הקריאה לאחור (הטכניקה המוזרה האהובה עליי)',
-        content: `טוב, הטכניקה הזו נשמעת מגוחכת. אבל היא עובדת, ויש סיבה אמיתית למה.
+        content: `טוב, הטכניקה הזו נשמעת מגוחכת. שווה לנסות אותה בכל זאת.
 
-כשאתם בוהים בקבוצת אותיות, המוח ננעל לקריאה מימין לשמאל (או משמאל לימין באנגלית). זה יוצר מה שפסיכולוגים קוראים "קיבעון תפקודי", כלומר התפיסה נתקעת במסגרת ארגונית אחת.
+כשמסתכלים על שורת אותיות, היא מתקבעת אצלנו בקריאה אחת. אחרי כמה שניות קשה לראות בה משהו אחר.
 
-נסו את זה: כשאתם מרגישים תקועים, קראו את האותיות הפוך. או סדרו אותן מחדש בראש. או כסו חצי מהן עם היד.
+נסו את זה: כשאתם מרגישים תקועים, קראו את האותיות מהסוף להתחלה. או סדרו אותן מחדש בראש. או כסו חצי מהן עם היד והסתכלו רק על מה שנשאר.
 
-מה שאתם עושים זה שוברים את הקיבעון. אתם מכריחים את המערכת החזותית לארגן מחדש את אותו מידע בתצורה חדשה, מה שנותן לצירופים שונים לצוץ. מילה מסוימת אולי בלתי נראית כשאתם בוהים בסדר אחד, אבל תהפכו את הסדר ופתאום — הנה היא.
+הנה דוגמה קטנה. הסתכלו על ר-פ-ס. לא אומר הרבה. מהסוף להתחלה זה "ספר". אותן שלוש אותיות, מבט אחר. עם שש או שבע אותיות זה פחות ברור, ובדיוק בגלל זה כדאי להזיז אותן.
 
-אני משתמש בזה כל הזמן. כשאני מגיע לקיר בכל משחק מילים, אני פיזית משנה את הדרך שבה אני מסתכל על האותיות. מצמצם. מטה ראש. קורא הפוך. זה נשמע כמו אמונה טפלה, אבל זו בעצם פסיכולוגיה תפיסתית מוצקה.`,
+אפשר גם לשנות פיזית את הדרך שבה מסתכלים על הלוח. צמצמו עיניים, הטו את הראש או הרחיקו קצת את הטלפון. באוטובוס זה אולי ייראה מוזר, אבל זה לא עולה כלום, וזה עדיף על להמשיך לבהות באותו מקום. אם יש במשחק כפתור ערבוב, לחצו עליו מוקדם יותר ממה שנדמה לכם שצריך.`,
       },
       {
         title: 'צירופי אותיות נפוצים: ספריית הדפוסים שלכם',
-        content: `במקום לשנן מילים, תשננו צירופי אותיות. אלה אבני הבניין שמערכת הקיבוץ החזותי שלכם צריכה.
+        content: `במקום לשנן מילים שלמות, התחילו מהחלקים שחוזרים בהרבה מילים.
 
-בעברית, הצירופים החזקים הם: סיומות כמו "-ות", "-ים", "-ית", "-ון". תחיליות כמו "ה-", "מ-", "ל-", "ב-". ושורשים תלת-עיצוריים שחוזרים: כ-ת-ב, ש-מ-ר, ד-ב-ר.
+בעברית, הצירופים החזקים הם סיומות כמו "-ות", "-ים", "-ית" ו"-ון", ותחיליות כמו "ה-", "מ-", "ל-" ו"ב-". ויש כמובן שורשים: כ-ת-ב, ש-מ-ר, ד-ב-ר. משורש אחד אפשר להגיע ל"כתב", "מכתב", "כתיבה", "כתובת" ו"הכתבה".
 
-שגרת התרגול שלי: אני מפריד אותיות לעיצורים ותנועות, מנטלית. ואז מחפש בעיצורים צירופים מוכרים. ואז בודק את הצירופים עם התנועות הזמינות. זה לא תהליך נוקשה — אחרי מספיק תרגול זה נהיה אוטומטי. אבל בהתחלה, לעשות את זה מכוון עשה הבדל עצום.
+שגרה פשוטה ללוח חדש: קודם חפשו סיומת. אחר כך חפשו שלושה עיצורים שיכולים להיות שורש. בסוף בדקו אם אפשר להוסיף מ' או ה' בהתחלה. בהתחלה זה מרגיש איטי ומלאכותי. אחרי כמה ימים זה נהיה הרגל.
 
-המחקר תומך בזה. מחקרים על שחקני סקראבל מומחים מראים שהם מעבדים צירופי אותיות במקביל — מספר מילים פוטנציאליות נבדקות בו-זמנית — בעוד שמתחילים מעבדים אותן בזו אחר זו. בניית ספרייה עשירה של צירופי אותיות היא מה שמאפשר את העיבוד המקבילי.`,
+זכרו לבדוק במשחק שלכם אילו צורות מותרות. בחלק מהמשחקים מילה עם ה' הידיעה לא נחשבת, וחבל לגלות את זה כשנשארו חמש שניות.
+
+אפשר גם לשחק עם זה בלי מסך. ראיתם שלט ברחוב? קחו את המילה הארוכה ביותר בו ונסו למצוא שלוש מילים קצרות באותיות שלה. הפקק עובר מהר יותר.`,
       },
       {
-        title: 'מתי לשחק (כן, זה באמת משנה)',
-        content: `עקבתי אחרי הניקוד שלי במשחקי מילים במשך שישה חודשים לצד השעה ביום שבה שיחקתי. התוצאות היו ברורות באופן מביך.
+        title: 'מתי לשחק (זה תלוי בכם)',
+        content: `השעה הטובה ביותר לא זהה אצל כולם.
 
-ניקוד בוקר (בתוך שעתיים מהשכמה): באופן עקבי 15-25% גבוה יותר מניקוד ערב. זה מתיישב עם מחקרי כרונוביולוגיה שמראים שהביצועים הקוגניטיביים של רוב האנשים מגיעים לשיא בבוקר. זיכרון העבודה, הקשב וזיהוי הדפוסים — כולם חדים יותר באופן מדיד.
+[סקירה של 65 מחקרים על שעות היום](https://doi.org/10.1080/07420528.2025.2490495) בדקה אם אנשים מצליחים יותר בשעות שמתאימות להם: אנשי בוקר בבוקר ואנשי ערב בערב. אצל מבוגרים בני 18 עד 45, האפקט הזה נמצא ב-29 מתוך 64 מחקרים. כלומר, הוא קיים אצל חלק מהאנשים ובחלק מהמשימות. זה לא חוק שאומר שבבוקר משחקים טוב יותר.
 
-אבל הנה ההסתייגות: "רוב האנשים" זה לא "כל האנשים". ינשופי לילה מראים דפוס הפוך. המפתח הוא לא דווקא בוקר — אלא לשחק בחלון הקוגניטיבי המיטבי שלכם.
+אז שימו לב מתי אתם מרגישים חדים, ושחקו אז את המשחקים שחשובים לכם. ינשופי לילה לא צריכים להתנצל.
 
-גיליתי גם שהניקוד הגרוע ביותר שלי תאם ימים שבהם הייתי חסר שינה או לחוץ. לא ממש מפתיע, אבל הגודל הפתיע אותי. אחרי לילה גרוע של שינה, הניקוד ירד 30-40%. זיהוי דפוסים הוא אחת היכולות הקוגניטיביות הראשונות שנפגעות מעייפות.
+לגבי שינה התמונה ברורה יותר. [ניתוח של 70 מאמרים](https://doi.org/10.1037/a0018883) מצא שחוסר שינה לטווח קצר פוגע ברוב סוגי הביצועים המנטליים, והכי הרבה בקשב פשוט. במשחק מילים, לפספס את מה שנמצא מול העיניים זו בדיוק הבעיה שלא רוצים.
 
-התובנה המעשית: אם אתם משחקים אתגר יומי תחרותי, שחקו כשאתם רעננים. אל תדחסו את זה בחצות אחרי יום ארוך ואז תתמהו למה הניקוד נורא.`,
+ועוד דבר קטן: שקט עוזר. [מחקרים על רעשי רקע](https://doi.org/10.1038/s41598-025-85855-w) מראים שרעש לא קשור, ובמיוחד דיבור, מקשה לזכור רצף של מילים או אותיות. אז לפני לוח חשוב, עצרו את הפודקאסט.
+
+אם אתם משחקים אתגר יומי תחרותי, שחקו כשאתם רעננים. אל תדחסו אותו בחצות אחרי יום ארוך ואז תתפלאו שהניקוד נורא.`,
       },
       {
-        title: 'בעיית הרמה (ואיך סוף סוף פרצתי)',
-        content: `בערך בחודש השמיני של ניסוי התרגול המכוון שלי, פגעתי בקיר. הניקוד הפסיק להשתפר. עשיתי הכל "נכון" — תרגול ממוקד, תרגילי דפוסים, משחק בשעות שיא — אבל שום דבר לא זז.
+        title: 'כשהניקוד נתקע',
+        content: `בשלב מסוים הניקוד שלכם יפסיק לעלות. זה מעצבן, כי אתם עושים בדיוק את מה שעבד קודם.
 
-כמעט הפסקתי. ברצינות.
+בדרך כלל זה זמן טוב לשנות את התרגול. אם אתם תמיד מתחילים ממילים קצרות, נסו שבוע שבו אתם מחפשים קודם את הארוכה ביותר. אם אתם תמיד משחקים עם הרבה זמן, קצרו את הטיימר.
 
-ואז קראתי משהו שאריקסון כתב על רמות תקועות: הן לא סימן שהגעתם לגבול. הן סימן שאסטרטגיית התרגול הנוכחית שלכם שאבה את כל השיפור שהיא יכולה. צריך לשנות את האתגר.
+אפשר גם להחליף לוח. מעבר מלוח קטן לגדול מציף בהתחלה. יש יותר אותיות, יותר מסלולים ויותר פינות ששוכחים לבדוק. התייחסו לזה כתרגול של סריקה, לא כמבחן. כשתחזרו ללוח הקטן, בדקו אם הוא מרגיש רגוע יותר.
 
-אז עשיתי משהו לא נוח. עברתי מלוח 4x4 הרגיל שלי ל-5x5. הלוח הגדול יותר היה מוצף בהתחלה. הניקוד צנח. אבל בתוך שלושה שבועות, משהו השתנה. כשחזרתי ל-4x4, הרגיש כמעט קל. האותיות לא היו שונות, אבל היכולת שלי לסרוק שדות ראייה גדולים יותר השתפרה.
+רעיון אחר הוא לשחק בשפה שנייה. גם אם האנגלית שלכם לא מושלמת, לוח באנגלית מכריח אתכם להסתכל באמת על כל אות, כי ההרגלים מהעברית לא עוזרים שם.
 
-שובר הרמות השני שלי היה לשחק בשפה שנייה. אני לא שולט בשום שפה מלבד עברית, אבל התחלתי לשחק משחקי מילים באנגלית. המאבק עם דפוסי אותיות לא מוכרים הכריח את המוח למצב עיבוד פעיל במקום טייס אוטומטי.`,
+ולפעמים צריך פשוט כמה ימי חופש. זה משחק. הוא יחכה.`,
       },
       {
-        content: `האמת הכנה על להשתפר במשחקי מילים: אפשר לקרוא את כל המחקרים, ללמוד את כל הטכניקות, ולהבין בדיוק איך המוח מעבד שפה. שום דבר מזה לא משנה אם לא מתרגלים בצורה מכוונת ועקבית.
+        content: `אפשר לקרוא את כל המחקרים וללמוד את כל הטכניקות, ושום דבר מזה לא יעזור הרבה אם לא משחקים עם קצת תשומת לב.
 
-החדשות הטובות? תרגול מכוון במשחקי מילים זה כיף. זה לא כמו לתרגל סולמות על פסנתר או לרוץ ספרינטים. אתם משחקים משחקים. רק משחקים אותם עם כוונה במקום על טייס אוטומטי.
+החדשות הטובות? תרגול של משחקי מילים זה כיף. זה לא כמו לתרגל סולמות על פסנתר או לרוץ ספרינטים. אתם משחקים, רק עם כוונה במקום על טייס אוטומטי.
 
-תתחילו עם המילים הקצרות. תשימו לב לצירופי אותיות. תשברו את הקיבעון החזותי כשאתם תקועים. תשחקו כשאתם חדים. וכשאתם מגיעים לרמה — תקשו על עצמכם במקום לוותר.
+אז תתחילו עם המילים הקצרות, שימו לב לצירופי אותיות, וערבבו את האותיות כשאתם תקועים. שחקו כשאתם ערניים, וכשהניקוד נתקע, שנו משהו.
 
 זהו. זו גרסת המפית. כל השאר זה פרטים.`,
+      },
+      {
+        content: `מקורות:
+- [נייג'ל ריצ'רדס זוכה באליפות העולם בספרדית: Euronews (2024)](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [מחקר fMRI על 12 מומחי סקרבל ו-12 נבדקי השוואה: Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [זיהוי מילים אצל שחקני סקרבל תחרותיים: Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [קוואן, על מגבלת הקיבולת של הזיכרון לטווח קצר: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [אריקסון, סקירה על תרגול מכוון: Academic Emergency Medicine (2008)](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [נוביק ושרמן, איך אנשים פותרים אנגרמות (2003)](https://doi.org/10.1080/02724980244000288)
+- [סקירה של 65 מחקרים על שעות היום וביצועים: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [ניתוח של 70 מאמרים על חוסר שינה: Psychological Bulletin](https://doi.org/10.1037/a0018883)
+- [רעשי רקע וזיכרון מילולי: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -237,128 +267,144 @@ That is it. Everything else is details.`,
     tryDaily: 'אתגר יומי',
   },
   sv: {
-    title: 'Jag lade 3 år på att bli bättre på ordspel. Det mesta jag provade var meningslöst.',
+    title: 'Så blir du bättre på ordspel: övning som är värd tiden',
     subtitle: 'Det som faktiskt fungerar ryms på en servett. Resten är ego och Scrabble-drama.',
     category: 'Tekniker',
     readTime: '9 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Besatt ordspelare, amatörmässig neurovetenskapsläsare och personen som förstör spelkvällen genom att ta för lång tid på sin tur.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Jag har en bekännelse som kommer att få tävlingsinriktade ordspelare att stöna. Under mitt första år av "seriöst" spelande försökte jag memorera tvåbokstavsord från en lista. Alla. Varenda en.
+        content: `När man bestämmer sig för att spela ordspel "på allvar" känns första steget självklart: en lista. Man letar upp alla tvåbokstavsord och börjar plugga, som om det vore prov på fredag.
 
-Vet ni vad som hände? Jag blev marginellt bättre på just Scrabble, och absolut inte bättre på något annat ordspel. Min anagramlösningshastighet? Oförändrad. Jag hade tryckt in en massa data i huvudet utan att faktiskt förbättra den färdighet jag brydde mig om: att se ord i kaos.
+Det är inte bortkastad kunskap. I Scrabble räddar ett kort ord ofta en dålig tur. Men det hjälper bara där tvåbokstavsord hjälper. Det visar dig inte sexbokstavsordet som gömmer sig i hörnet av ett rutnät, och det är den färdigheten de flesta av oss egentligen vill ha: att se ord i kaos.
 
-Sedan läste jag om Nigel Richards, och allt jag trodde att jag visste om ordspel föll samman.`,
+Hur övar man på det? En bra början är en man som har vunnit VM-titlar på språk han inte talar.`,
       },
       {
-        title: 'Mönster, inte memorering',
-        content: `Nigel Richards vann franska Scrabble-VM utan att tala franska. Han memorerade 386 000 ord som rena bokstavsmönster, utan att veta vad de betydde. Och han hittade giltiga sjubokstavsdrag snabbare än modersmålstalare.
+        title: 'Vad Nigel Richards kan lära oss andra',
+        content: `Nigel Richards är en nyzeeländare med [fem engelskspråkiga VM-titlar i Scrabble](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s). År 2015 blev han världsmästare på franska utan att tala franska, efter att ha pluggat ordlistan i nio veckor. Han vann den franska titeln igen 2018. År 2024 tog han VM-titeln på spanska efter ungefär ett års studier. Spanska talar han inte heller.
 
-Poängen är inte att Richards är ett geni (det är han). Poängen är att hans försprång handlar om mönsterigenkänning, inte ordkunskap. Den distinktionen förändrade hur jag tränar. Totalt.`,
+Visst lärde han sig enormt många ord. Men att veta att ett ord finns är bara halva jobbet. Man måste hitta det också, bland sju blandade bokstäver och med klockan igång. Det är den halvan vi andra kan bli bättre på utan att plugga en hel ordbok.`,
       },
       {
-        title: 'Vad din hjärna faktiskt gör när du söker ord',
+        title: 'Vad forskningen säger om att hitta ord',
         content: `Här blir det nördigt. Förlåt. Nej, förlåt inte.
 
-Forskare som studerade tävlings-Scrabble-spelare med fMRI-maskiner fann något kontraintuitivt. Expertspelare aktiverar inte främst språkbearbetningsregioner när de skannar sina brickor. De aktiverar visuella bearbetningsområden. Deras hjärnor behandlar bokstavsarrangemang mer som rumsliga pussel än lingvistiska problem.
+Forskare har undersökt tävlingsspelare i Scrabble med fMRI. [Studien jämförde 12 experter med 12 andra personer](https://doi.org/10.1016/j.cortex.2015.03.015) medan de avgjorde om bokstavsföljder var ord. Experterna använde områden som hör ihop med arbetsminne och visuell perception, i stället för dem som vanligtvis förknippas med ordens betydelse.
 
-Tänk på det. De bästa ordfinnarna i världen "tänker inte på ord", de ser dem. På samma sätt som du eller jag kan hitta ett ansikte i en folkmassa, hittar de SKRATT gömt inuti STRYKA.
+[En annan studie av tävlingsspelare](https://doi.org/10.3758/s13421-011-0137-5) pekar åt samma håll. Betydelsen spelade mindre roll när experterna kände igen ord. Studien visade också en gräns: de skilde sig bara från andra i färdigheter som hör till Scrabble, till exempel att lösa anagram.
 
-Carnegie Mellon University skapade faktiskt en kurs som lär ut kognitionsvetenskap genom Scrabble. Professor Michael Ramscar använder spelet för att demonstrera hur mänsklig mönsterigenkänning fungerar, och hur fundamentalt annorlunda det är jämfört med hur datorer hittar ord. En dator kontrollerar varje permutation. En mänsklig hjärna klumpar ihop bokstäver i bekanta grupper och kontrollerar dessa klumpar mot kända mönster.
+Jag tar med mig två praktiska saker. Vänj dig vid att se bokstäver som former som hör ihop, och öva på just det spel du vill bli bra på. Alla bokstäver i STARK finns till exempel i SKRATT. Du kan båda orden. Frågan är om du ser det ena inuti det andra.
 
-Det är därför memorering av ordlistor känns produktivt men mest inte är det. Du lägger till poster i en databas. Vad du faktiskt behöver är bättre mönstermatchande firmware.`,
+Arbetsminnet är dessutom litet. [En känd översikt av Nelson Cowan](https://doi.org/10.1017/S0140525X01003922) landar i ungefär fyra enheter i genomsnitt. Om varje lös bokstav tar en plats blir det fullt direkt. Om -NING räknas som en enda enhet har du plats kvar att tänka.`,
       },
       {
-        title: 'Medveten övning: Delen alla gör fel',
-        content: `Du har förmodligen hört om "10 000 timmars"-regeln. Malcolm Gladwell gjorde den berömd, K. Anders Ericsson forskade faktiskt på den, och internet förvred den bortom igenkänning.
+        title: 'Medveten övning: delen som är lätt att missa',
+        content: `Du har förmodligen hört om "10 000-timmarsregeln". Tanken som den växte fram ur är intressantare än siffran.
 
-Här är vad Ericsson faktiskt fann: det handlar inte om timmar. Det handlar om medveten övning: att arbeta på specifika svagheter med omedelbar feedback, vid gränsen av din förmåga. En schackspelare som spelar 10 000 timmar casual blitz-spel förbättras långt mindre än någon som lägger 2 000 timmar på att studera specifika positioner och analysera sina misstag.
+[K. Anders Ericssons översikt om medveten övning](https://doi.org/10.1111/j.1553-2712.2008.00227.x) beskriver arbete med en bestämd uppgift, med omedelbar återkoppling, tid att lösa problemet och utvärdera det, och möjlighet att göra om det.
 
-Samma sak med ordspel. Jag spelade avslappnat i åratal. Blev lite bättre. Nådde en platå. Blev frustrerad. Spelade mer. Stannade på platån.
+I ett vanligt parti får man bara lite av det. Rundan tar slut, du ser en poäng och trycker på spela igen. Inget visar vad du missade eller varför, och du får aldrig ett andra försök på samma bräde.
 
-Sedan ändrade jag min approach. Istället för att bara spela spel började jag göra riktade övningar. Femton minuter om dagen med anagramträning och en timer. Inte för att memorera svar, utan för att tvinga hjärnan att bearbeta bokstavskombinationer snabbare.
+Här är en övning som passar beskrivningen bättre. Ta sju slumpmässiga bokstäver och ställ en timer på två minuter. Skriv ner alla ord du hittar. Ta sedan reda på vad du missade med hjälp av en ordbok eller en anagramlösare. Försök inte memorera orden. Fråga dig varför du inte såg dem. Ett ovanligt konsonantpar? En ändelse du hoppade över? Så många vokaler att du fick panik?
 
-Förbättringen var omedelbar. Inte dramatisk, men inom två veckor hittade jag ord 20-30% snabbare. Efter en månad slog jag konsekvent poäng jag hade fastnat på i åratal.
+Ta samma sju bokstäver igen dagen efter. Det är ditt andra försök, och den delen är lätt att hoppa över.
 
-Skillnaden var inte att kunna fler ord. Det var att se dem snabbare.`,
+Tio eller femton minuter räcker gott åt gången. Anteckna kort vad du brukar missa. Efter några gånger ser du förmodligen samma sak återkomma, och då vet du vad du ska jobba med.`,
       },
       {
-        title: 'Visuell gruppering: Den verkliga färdigheten',
-        content: `Forskare som studerar anagramlösning har identifierat två distinkta strategier. Sekventiell skanning innebär att kontrollera bokstavskombinationer en i taget: A med B, sedan A med C. Långsamt. Utmattande. Det är vad nybörjare gör.
+        title: 'Visuell gruppering: att se orddelar i stället för bokstäver',
+        content: `[Forskare som studerat hur människor löser anagram](https://doi.org/10.1080/02724980244000288) beskriver två sätt som ett svar kan komma på. Det ena är sökning: du provar en kombination, förkastar den och provar nästa. A med B, sedan A med C. Långsamt och tröttsamt. Det andra är att ordet plötsligt bara är där. Forskarna menar att det, särskilt hos skickliga lösare, kan bero på att många bokstavssamband bearbetas samtidigt.
 
-Visuell gruppering innebär att din hjärna automatiskt grupperar bokstäver i igenkända kluster och kontrollerar flera kombinationer samtidigt. SK identifieras omedelbart som en enhet. -ING i slutet av en bokstavsgrupp hoppar ut. Du tänker inte medvetet "S och K dyker ofta upp tillsammans"; ditt visuella system gör det innan du ens är medveten.
+Man kan inte bestämma sig för att ett ord ska dyka upp. Man kan däremot göra delarna mer bekanta. När du ser ett S och ett K, prova genast vad SK kan börja på. När du ser I, N och G, leta efter ett verb framför.
 
-Här är den vilda delen: det här går inte att ta en genväg till. Du kan inte läsa om gruppering och plötsligt börja göra det. Det är en perceptuell färdighet som utvecklas genom upprepad exponering, som en radiolog som lär sig att upptäcka tumörer i röntgenbilder.
+Det kommer inte av att du har läst om det här. Du behöver titta på många bokstäver och lägga märke till det du missade.
 
-Men all observation är inte lika. Tanklös upprepning flyttar knappt nålen. Du måste vara aktivt engagerad, pressa förbi bekväma mönster och uppmärksamma vad du missar.`,
+Ta det därför lugnt. Välj två eller tre mönster för en vecka och leta efter dem först på varje bräde. Byt veckan därpå. Den som försöker lära sig tjugo mönster på en kväll minns mest att kvällen var lång.`,
       },
       {
-        title: 'Korta-ord-strategin (och varför den faktiskt fungerar)',
-        content: `Varje ordspelsguide säger "hitta korta ord först." De flesta förklarar inte varför det fungerar psykologiskt, inte bara strategiskt.
+        title: 'Korta ord först, och när du ska låta bli',
+        content: `Varje ordspelsguide säger "hitta korta ord först". Det är ett bra råd, men det är bra att veta varför.
 
-När du hittar ett trebokstavsord får din hjärna en liten dopaminkick. Hittade ett. Bra. Den mikrobelöningen gör två saker: den minskar ångesten av att stirra på en röra av bokstäver, och den aktiverar ett mentalt tillstånd som psykologer kallar "approach-motivation." Din hjärna skiftar från "jag hittar ingenting" till "jag hittar saker, låt mig hitta fler."
+Det första skälet är att det känns bra. Ett bräde fullt av bokstäver kan kännas omöjligt. När du har hittat ett ord är det inte omöjligt längre. Ett ord på tre bokstäver är ett enkelt sätt att komma igång.
 
-Jag testade det här på mig själv besatt. Dagar när jag tvingade mig att hitta tre korta ord innan jag letade efter längre, var mina totalpoäng konsekvent 15-20% högre. Inte för att de korta orden i sig gav mer poäng, utan för att det psykologiska momentumet fortsatte.
+Det andra skälet är praktiskt. Korta ord gömmer sig i långa. Har du hittat ÅL kan du se efter om det finns bokstäver till ÅLDER. Har du hittat SKO kan det finnas en SKOLA alldeles intill.
 
-Det finns också en praktisk vinkel. Trebokstavsord delar ofta bokstäver med längre ord. Att hitta ÅL kan hjälpa dig att märka ÅLDERN. Din hjärna använder hittade ord som ställning för att upptäcka längre.`,
+Men håll ett öga på poängen. I en vanlig runda i LexiClash ger ett ord på tre bokstäver 10 poäng och ett på sex bokstäver 100. Om du redan har sett ett långt ord, skicka in det direkt. De korta orden hjälper dig igång, men det är i de långa de flesta poängen finns.
+
+Prova så här: tre korta ord som uppvärmning, och varje gång du hittar ett till stannar du en sekund och frågar om det går att bygga ut.`,
       },
       {
-        title: 'Bakåtläsningstricket (min favorit-konstig-teknik)',
-        content: `Okej, den här låter löjlig. Men den fungerar, och det finns en riktig anledning.
+        title: 'Bakåtläsningstricket (min konstiga favoritteknik)',
+        content: `Okej, den här låter löjlig. Prova den ändå.
 
-När du stirrar på en uppsättning bokstäver låser din hjärna sig till att läsa dem vänster-till-höger. Det skapar vad psykologer kallar "funktionell fixering", din uppfattning fastnar i ett organisatoriskt ramverk.
+När man stirrar på en rad bokstäver fastnar man lätt i ett enda sätt att läsa den. Efter några sekunder är det svårt att se något annat.
 
-Prova det här: när du känner dig fast, läs bokstäverna baklänges. Eller arrangera om dem i huvudet. Eller täck hälften med handen och titta på de kvarvarande.
+Prova det här: när du kör fast, läs bokstäverna baklänges. Eller flytta om dem i huvudet. Eller täck hälften med handen och titta på dem som är kvar.
 
-Vad du gör är att bryta fixeringen. Du tvingar ditt visuella system att omorganisera samma information i en ny konfiguration, vilket låter andra kluster dyka upp. Ordet GARDEN kanske är osynligt när du stirrar på N-E-D-R-A-G, men läs dessa bokstäver baklänges och...
+Ta bokstäverna N-I-D-R-A-G. Det ser inte ut som någonting. Läs dem från andra hållet så hänger det en GARDIN där.
 
-Jag använder det här konstant. När jag slår i en vägg i något ordspel ändrar jag fysiskt hur jag tittar på bokstäverna. Kisar. Lutar huvudet. Läser baklänges. Det låter som vidskepelse, men det är faktiskt solid perceptionspsykologi.`,
+Du kan också ändra rent fysiskt hur du tittar på brädet. Kisa, luta på huvudet eller håll mobilen lite längre bort. Det ser kanske konstigt ut på bussen, men det kostar ingenting och är bättre än att fortsätta stirra på samma ställe. Finns det en blandaknapp i spelet, tryck på den tidigare än du tror att du behöver.`,
       },
       {
-        title: 'Vanliga bokstavskombinationer: Ditt mönsterbibliotek',
-        content: `Istället för att memorera ord, memorera bokstavskluster. Dessa är byggstenarna som ditt visuella grupperingssystem behöver.
+        title: 'Vanliga bokstavskombinationer: ditt mönsterbibliotek',
+        content: `Börja med delarna som återkommer i många ord i stället för att plugga hela ord.
 
-På svenska är tungviktarna: SK, ST, NG, SJ för konsonantpar. -ANDE, -TION, -NING, -HET, -SKAP för suffix. FÖR-, OM-, AV-, UT-, AN- för prefix. Och vokalkluster: ÖR, ÅR, AU, ÄR.
+På svenska är det här bra att börja med: SK, ST, NG och SJ bland konsonantparen. -ANDE, -TION, -NING, -HET och -SKAP i slutet av ord. FÖR-, OM-, AV-, UT- och AN- i början. Korta bitar som ÖR, ÅR och ÄR finns också inuti många längre ord.
 
-Här är min faktiska övningsrutin: jag separerar bokstäver i konsonanter och vokaler, mentalt. Sedan letar jag efter bekanta par bland konsonanterna. Sedan testar jag de paren med tillgängliga vokaler. Det är inte en rigid process; efter tillräcklig övning blir den automatisk. Men i början gjorde det medvetna tillvägagångssättet enorm skillnad.
+En enkel rutin för ett nytt bräde: leta först efter en ändelse. Leta sedan efter ett par av konsonanter som brukar stå ihop, till exempel SK, ST eller TR. Prova dem med de vokaler som ligger bredvid. Till sist ser du efter om det går att sätta FÖR-, UT- eller O- framför. I början känns det långsamt och konstlat. Efter några dagar blir det en vana.
 
-Forskningen stöder detta. Studier på expert-Scrabble-spelare visar att de bearbetar bokstavskombinationer parallellt (flera potentiella ord utvärderas samtidigt) medan nybörjare bearbetar dem seriellt. Att bygga ett robust bibliotek av bokstavskluster är vad som möjliggör den parallella bearbetningen.`,
+Svenskan har dessutom en egen bonus: sammansättningar. Om SOL och STOL ligger intill varandra har du kanske en SOLSTOL. Kolla bara vad som gäller i spelet du spelar, för alla ordlistor godtar inte alla sammansättningar.
+
+Du kan öva utan skärm också. Ta det längsta ordet på en skylt och försök hitta tre korta ord med bokstäverna i det. Busskön går fortare då.`,
       },
       {
-        title: 'När man ska spela (ja, det spelar faktiskt roll)',
-        content: `Jag spårade mina ordspelspoäng i sex månader tillsammans med tidpunkten på dagen jag spelade. Resultaten var pinsamt tydliga.
+        title: 'När ska man spela? Det beror på dig',
+        content: `Alla har inte samma bästa tid på dagen.
 
-Morgonpoäng (inom två timmar efter uppvakning): konsekvent 15-25% högre än kvällspoäng. Det stämmer med kronobiologisk forskning som visar att de flesta har sin kognitiva topp på förmiddagen. Arbetsminne, uppmärksamhet och mönsterigenkänning, allt mätbart skarpare.
+[En genomgång av 65 studier om tid på dygnet](https://doi.org/10.1080/07420528.2025.2490495) undersökte om människor presterar bättre vid de tider som passar dem: morgonmänniskor på morgonen och kvällsmänniskor på kvällen. Bland vuxna mellan 18 och 45 år syntes effekten i 29 av 64 studier. Den finns alltså för en del människor och en del uppgifter. Det är ingen regel att man spelar bäst på morgonen.
 
-Men här är förbehållet: "de flesta" är inte "alla." Nattugglor visar det omvända mönstret. Nyckeln är inte morgonen specifikt, det är att spela under DITT kognitiva toppfönster.
+Lägg märke till när du själv känner dig pigg, och spela de partier som betyder något då. Nattugglor behöver inte be om ursäkt.
 
-Jag fann också att mina sämsta poäng korrelerade med dagar jag var sömnberövad eller stressad. Inte direkt chockerande, men storleken överraskade mig. Efter en dålig natts sömn sjönk mina poäng 30-40%.
+När det gäller sömn är bilden tydligare. [En analys av 70 artiklar](https://doi.org/10.1037/a0018883) visade att kortvarig sömnbrist försämrar de flesta sorters mental prestation, och allra mest enkel uppmärksamhet. Att missa det som ligger mitt framför ögonen är precis det man inte vill göra i ett ordspel.
 
-Det praktiska: om du spelar en tävlingsinriktad daglig utmaning, spela den när du är pigg. Kläm inte in den vid midnatt efter en lång dag.`,
+En liten sak till: tystnad hjälper. [Studier av bakgrundsljud](https://doi.org/10.1038/s41598-025-85855-w) visar att ovidkommande ljud, särskilt tal, gör det svårare att minnas en följd av ord eller bokstäver. Pausa podden före ett viktigt bräde.
+
+Spelar du en daglig utmaning med topplista, gör det när du är pigg. Kläm inte in den vid midnatt efter en lång dag.`,
       },
       {
-        title: 'Platåproblemet (och hur jag äntligen bröt igenom)',
-        content: `Runt månad åtta av mitt medvetna övningsexperiment slog jag i en vägg. Mina poäng slutade förbättras. Jag gjorde allt "rätt", riktad övning, mönsterövningar, spelade vid topptider, men ingenting rörde sig.
+        title: 'När poängen står still',
+        content: `Förr eller senare slutar dina poäng att stiga. Det är irriterande, för du gör ju samma saker som fungerade förut.
 
-Jag höll nästan på att ge upp. Allvarligt.
+Oftast är det ett bra läge att ändra på övningen. Om du alltid börjar med korta ord, ägna en vecka åt att leta efter det längsta först. Om du alltid spelar med gott om tid, korta timern.
 
-Sedan läste jag något Ericsson skrev om färdighetsplatåer: de är inte tecken på att du nått din gräns. De är tecken på att din nuvarande övningsstrategi har utvunnit all förbättring den kan. Du behöver ändra utmaningen.
+Du kan också byta bräde. Att gå från ett litet rutnät till ett större är överväldigande i början. Det finns fler bokstäver, fler vägar och fler hörn att glömma bort. Se det som träning i att skanna och inte som ett prov. När du går tillbaka till det lilla brädet, känn efter om det verkar lugnare.
 
-Så jag gjorde något obekvämt. Jag bytte från mitt vanliga 4x4-rutnät till 5x5. Det större brädet var överväldigande först. Mina poäng störtdök. Men inom tre veckor skiftade något. När jag gick tillbaka till 4x4 kändes det nästan lätt.
+En annan idé är att spela på ett andra språk. Ett engelskt bräde tvingar dig att verkligen titta på varje bokstav, eftersom vanorna från svenskan inte hjälper där.
 
-Det här är principen bakom "överinlärning", att träna på en svårare nivå än vad du möter i prestation. Idrottare gör det. Musiker gör det. Och det fungerar absolut för ordspel.
-
-Min andra platåbrytare var att spela på ett andra språk. Jag började spela casual ordspel på engelska. Kampen med obekanta bokstavsmönster tvingade min hjärna till aktivt bearbetningsläge istället för att förlita sig på autopilot.`,
+Ibland behövs bara några dagars ledighet. Det är ett spel. Det väntar på dig.`,
       },
       {
-        content: `Här är den ärliga sanningen om att bli bättre på ordspel. Du kan läsa all forskning, lära dig alla tekniker och förstå exakt hur din hjärna bearbetar språk. Inget av det spelar roll om du inte tränar medvetet och konsekvent.
+        content: `Du kan läsa all forskning och lära dig alla tekniker, men det hjälper inte mycket om du inte spelar med lite uppmärksamhet.
 
-De goda nyheterna? Medveten övning i ordspel är kul. Det är inte som att öva skalor på piano eller springa intervaller. Du spelar spel. Du spelar dem bara med intention istället för på autopilot.
+De goda nyheterna? Att öva på ordspel är kul. Det är inte som att öva skalor på piano eller springa intervaller. Du spelar ju, bara med lite mer avsikt än när det går på autopilot.
 
-Börja med de korta orden. Uppmärksamma bokstavskluster. Bryt din visuella fixering när du kör fast. Spela när du är skärpt. Och när du når en platå, gör det svårare istället för att ge upp.
+Så börja med de korta orden, lägg märke till bokstavsgrupper och blanda om bokstäverna när du kör fast. Spela när du är pigg, och ändra på något när poängen står still.
 
-Det är det. Det är servettversionen. Allt annat är detaljer.`,
+Det var allt. Det är servettversionen. Resten är detaljer.`,
+      },
+      {
+        content: `Källor:
+- [Nigel Richards vinner VM i spansk Scrabble: Euronews (2024)](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [fMRI-studie av 12 Scrabble-experter och 12 kontrollpersoner: Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Ordigenkänning hos tävlingsspelare i Scrabble: Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Cowan, om korttidsminnets kapacitet: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Ericsson, översikt om medveten övning: Academic Emergency Medicine (2008)](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [Novick och Sherman, om hur människor löser anagram (2003)](https://doi.org/10.1080/02724980244000288)
+- [Genomgång av 65 studier om tid på dygnet och prestation: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Analys av 70 artiklar om sömnbrist: Psychological Bulletin](https://doi.org/10.1037/a0018883)
+- [Bakgrundsljud och verbalt minne: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)`,
       },
     ],
     backToBlog: 'Tillbaka till Bloggen',
@@ -366,132 +412,150 @@ Det är det. Det är servettversionen. Allt annat är detaljer.`,
     tryDaily: 'Dagens Utmaning',
   },
   ja: {
-    title: '3年間ワードゲームの上達に費やした。試したことの大半は無駄だった。',
+    title: 'ワードゲームが上達する練習法：何を、どう練習するか',
     subtitle: '本当に役立つことはナプキン1枚に収まる。残りは自己満足とネット論争。',
     category: 'テクニック',
     readTime: '読了時間：9分',
     authorName: 'Ohad Fisher',
-    authorBio: 'ワードゲーム中毒者、素人脳科学愛好家、そしてゲームの夜を台無しにする「考えすぎて時間切れ」の人。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `告白がある。競技系ワードゲームプレイヤーが聞いたらうんざりするやつだ。「本格的に」プレイし始めた最初の1年、2文字の単語リストを全部暗記しようとした。全部。一つ残らず。
+        content: `ワードゲームを「本格的に」やろうと決めたとき、最初の一歩はわかりきっているように思える。リストの暗記だ。2文字の単語を全部調べて、金曜日にテストでもあるかのように詰め込む。
 
-結果どうなったか。特定のゲーム1つでわずかに上達して、他のワードゲームでは全く上達しなかった。アナグラム解答速度？変わらず。大量のデータを頭に詰め込んだだけで、本当に欲しかったスキル——混沌の中から言葉を見つける力——は一切向上しなかった。
+まったくの無駄ではない。スクラブルでは、短い単語が苦しいターンを救ってくれる。でも、役に立つのは2文字の単語が役立つ場面だけだ。文字盤の隅に隠れた6文字の単語は見せてくれない。多くの人が本当に欲しいのは、混沌の中から言葉を見つける力のほうだろう。
 
-そしてナイジェル・リチャーズについて読んで、ワードゲームについて知っていると思っていた全てが崩壊した。`,
+では、それをどう練習すればいいのか。手がかりとして、話せない言語で世界タイトルを取った人物の話から始めよう。`,
       },
       {
-        title: 'ワードゲームを破壊した男（理解せずに）',
-        content: `ナイジェル・リチャーズを知らない人は覚悟してほしい。ニュージーランド出身のこの男は、フランス語スクラブル世界選手権で優勝した。2回。フランス語を話さないのに。
+        title: '話せない言語で世界チャンピオンになった男',
+        content: `その人物の名前は、ナイジェル・リチャーズ。ニュージーランド出身で、[英語スクラブルの世界タイトルを5つ持っている](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)。
 
-じっくり考えてほしい。フランス語スクラブル辞書全体——約38万6千語——をその意味を一つも知らずに暗記した。スペイン語スクラブル選手権でも優勝している。スペイン語も話さない。通算の獲得賞金を考えると、史上最高のボードゲームプレイヤーと言える。
+2015年には、フランス語を話さないのにフランス語の世界チャンピオンになった。単語リストを9週間勉強したあとのことだ。2018年にも同じタイトルを取っている。2024年には、1年ほどの勉強を経て、スペイン語の世界タイトルも手にした。スペイン語も話さない。
 
-最初にこの話を聞いた時、暗記が答えだと証明していると思った。間違いだった。実際に証明しているのはもっと興味深いことだ。リチャーズは単に単語を暗記しているのではない——超人的なレベルで文字パターンを認識しているのだ。彼にインタビューしたフランス人スクラブルプレイヤーは、ネイティブスピーカーより速く7文字の有効なプレイを見つけると証言した。定義を思い出していたのではない。ほとんどの人には知覚できない、文字配列の構造的パターンを見ていたのだ。
+「やっぱり暗記がすべてだ」と思うかもしれない。たしかに、彼が膨大な数の単語を覚えたのは間違いない。しかし、単語の存在を知っているだけでは、仕事はまだ半分しか終わっていない。時計が進む中で、ばらばらの7文字からそれを見つけ出さなければならないのだ。
 
-この区別——パターン認識と単純な記憶の呼び出し——が、練習方法を完全に変えた。`,
+私たちのほとんどは、どの言語であれ、辞書を丸ごと覚えることはないだろう。でも、残りの半分、つまり「見つける」ほうなら上達できる。前のラウンドで見逃した単語を思い出してほしい。たぶん、知っている単語が多かったはずだ。見えていなかっただけなのだ。`,
       },
       {
-        title: '言葉を探す時、脳は実際に何をしているのか',
+        title: '言葉を探すことについて、研究が教えてくれること',
         content: `ここからオタクな話になる。ごめん。嘘、全然ごめんじゃない。
 
-fMRIを使って競技スクラブルプレイヤーを研究した科学者たちが、直感に反する発見をした。エキスパートプレイヤーはタイルを見る時、言語処理領域を主に活性化させていない。視覚処理領域を活性化させている。彼らの脳は文字配列を言語的問題というより空間パズルとして扱っているのだ。
+競技スクラブルプレイヤーをfMRIで調べた研究がある。[エキスパート12人とそれ以外の12人を比べたもの](https://doi.org/10.1016/j.cortex.2015.03.015)で、文字の並びが単語かどうかを判断してもらった。エキスパートが使っていたのは、作業記憶や視覚に関わる領域だった。ふつう単語の意味と結びつけられる領域ではない。
 
-考えてみてほしい。世界最高の言葉探しの達人は「言葉について考えて」いない——見ているのだ。あなたや私が群衆の中から顔を見つけるように、彼らは文字の山から隠れた言葉を見つける。
+[競技プレイヤーを調べた別の研究](https://doi.org/10.3758/s13421-011-0137-5)も、同じ方向を示している。エキスパートが単語を見分けるとき、意味の影響は小さかった。限界も見つかっている。ほかの人との違いは、アナグラムを解くといったスクラブル特有の技能だけだったのだ。
 
-カーネギーメロン大学はスクラブルを通じて認知科学を教えるコースを実際に作った。マイケル・ラムスカー教授はこのゲームを使って、人間のパターン認識がどう機能するか——そしてコンピュータの単語検索とどれほど根本的に異なるか——を実演している。コンピュータは全ての順列をチェックする。人間の脳は文字を馴染みのあるグループにまとめ、そのグループを既知のパターンと照合する。遥かに効率的だが、経験を通じてそのグループを構築した場合にのみ機能する。
+ここから実用的なことを2つ学べる。文字を「一緒に並びやすい形」として見ることに慣れる。そして、上達したいゲームそのものを練習する。
 
-だから単語リストの暗記は生産的に感じるが、大抵そうではない。データベースにエントリーを追加しているだけだ。本当に必要なのは、より良いパターンマッチングのファームウェアだ。`,
+ワーキングメモリの小ささも知っておきたい。[ネルソン・コーワンの有名な論文](https://doi.org/10.1017/S0140525X01003922)によると、一度に保てるのは平均しておよそ4チャンクだという。文字を1つずつ抱えていたら、すぐにいっぱいになる。「ました」をひとかたまりとして扱えれば、考える余裕が残る。
+
+だから、長い単語リストの暗記がいつも最初の一歩とは限らない。よく出る語尾や語頭を10個ほど選び、目に飛び込んでくるまで親しんでおくほうが役に立つこともある。`,
       },
       {
-        title: '意図的な練習：みんなが間違えている部分',
-        content: `「1万時間の法則」は聞いたことがあるだろう。マルコム・グラッドウェルが有名にして、K・アンダース・エリクソンが実際に研究し、インターネットが原型を留めないほど歪めた。
+        title: '意図的な練習：見落としやすい部分',
+        content: `「1万時間の法則」は聞いたことがあるだろう。数字よりも、そのもとになった考え方のほうが面白い。
 
-エリクソンが実際に発見したのは：時間の問題ではない。意図的な練習——即座のフィードバックを伴い、能力の限界で特定の弱点に取り組むこと——の問題だ。カジュアルなブリッツを1万時間プレイするチェスプレイヤーは、特定の局面の研究とミスの分析に2千時間費やす人より遥かに上達が遅い。
+[K・アンダース・エリクソンによる意図的な練習の概説](https://doi.org/10.1111/j.1553-2712.2008.00227.x)が描いているのは、特定の課題をうまくこなすための練習だ。すぐにフィードバックがあり、問題を解いて振り返る時間があり、同じことをもう一度やる機会がある。
 
-ワードゲームも同じだ。何年もカジュアルにプレイした。少し上達した。停滞した。イライラした。もっとプレイした。停滞したまま。
+ふつうにゲームを続けるだけでは、この条件は少ししか満たせない。ラウンドが終わり、スコアを見て、また「プレイ」を押す。何をなぜ見逃したのかは誰も教えてくれないし、同じ盤面にもう一度挑戦することもない。
 
-それからアプローチを変えた。ただゲームをプレイする代わりに、的を絞った練習を始めた。タイマー付きのアナグラム練習を毎日15分。答えを暗記するためではなく、文字の組み合わせをより速く処理するよう脳を強制するため。文字の組に詰まった時、なぜ詰まったのかを分析した。馴染みのない文字クラスター？見落としていた接頭辞？母音が多すぎてパニックになった？
+この説明にもっと近い練習がある。文字を7つ、適当に選ぶ。タイマーを2分にセットして、見つけた単語を全部書き出す。終わったら、辞書やアナグラムを解くツールで見逃した単語を調べる。覚えようとしなくていい。なぜ見えなかったのかを考える。見慣れない文字の並びだったのか。語頭を見落としていたのか。母音が多すぎて慌てたのか。
 
-改善は即座だった。劇的ではない——一晩でナイジェル・リチャーズにはならなかった——が、2週間以内に20-30%速く言葉を見つけるようになった。1ヶ月後には、何年も壁だったスコアを安定して超えていた。
+翌日、同じ7文字でもう一度やる。これが2回目の挑戦だ。つい飛ばしたくなるが、ここが大事なところだ。
 
-違いは多くの言葉を知っていることではない。より速く見えるようになったことだ。`,
+1回につき10分か15分で十分だ。自分が見逃しやすいものを短くメモしておこう。何度か続けると、同じものが繰り返し出てくることに気づくはずだ。そうなれば、次に何を練習すればいいかがわかる。`,
       },
       {
-        title: '視覚的チャンキング：本当のスキル',
-        content: `アナグラム解答を研究する研究者が2つの異なる戦略を特定した。逐次スキャンは文字の組み合わせを一度に一つずつチェックすること——AとB、次にAとC。遅い。疲れる。初心者がやること。
+        title: '視覚的チャンキング：文字ではなく、単語の部品を見る',
+        content: `[アナグラムの解き方を調べた研究者たち](https://doi.org/10.1080/02724980244000288)は、答えのたどり着き方を2つに分けている。1つは探索だ。組み合わせを1つ試し、だめなら次を試す。AとB、次にAとC。遅くて疲れる。もう1つは、単語が突然ぱっと浮かぶパターンだ。特に熟練した人の場合、多くの文字の関係を同時に処理した結果ではないか、と研究者たちは考えている。
 
-視覚的チャンキングは、脳が自動的に文字を認識されたクラスターにグループ化し、複数の組み合わせを同時にチェックすること。「です」は即座にユニットとして認識される。文字グループの末尾の「ない」が飛び出してくる。「で」と「す」がよく一緒に現れると意識的に考えているのではない——視覚システムが意識の前にやっている。
+「ぱっと浮かべよう」と決めて浮かぶものではない。でも、部品を見慣れたものにしておくことはできる。「ま」と「す」が見えたら、その前に来る動詞を探す。「な」と「い」があれば、否定の形を考えてみる。
 
-驚くべき部分：これはショートカットできない。チャンキングについて読んで突然できるようにはならない。X線で腫瘍を見つけることを学ぶ放射線科医のように、繰り返しの露出を通じて発達する知覚スキルだ。
+読んだだけでできるようにはならない。たくさんの文字を見て、見逃したものに目を向ける必要がある。
 
-ただし——これがエリクソンの研究からの鍵となる洞察——全ての観察が等しいわけではない。無意識の反復ではほとんど針は動かない。能動的に関与し、快適なパターンを越えて押し進め、見逃したものに注意を払う必要がある。`,
+だから、ゆっくり進めよう。1週間に2つか3つのパターンを選び、どの盤面でもまずそれを探す。次の週は別のものに替える。一晩で20個覚えようとしても、残るのは「長い夜だった」という記憶だけだ。`,
       },
       {
-        title: '短い言葉戦略（なぜ本当に効くのか）',
-        content: `全てのワードゲームガイドが「短い言葉を先に見つけろ」と言う。なぜ戦略的にだけでなく心理的に効くのかを説明しているものはほとんどない。
+        title: '短い言葉から始める理由と、そうしないほうがいいとき',
+        content: `どのワードゲームガイドにも「短い言葉を先に見つけろ」と書いてある。いいアドバイスだが、理由を知っておくともっと使いやすい。
 
-3文字の言葉を見つけると、脳は小さなドーパミンを得る。一つ見つけた。よし。この微小報酬が2つのことをする：文字の山を見つめる不安を軽減し、心理学者が「接近動機」と呼ぶ精神状態を活性化する。脳が「何も見つからない」から「見つけてる、もっと探そう」に切り替わる。
+1つ目の理由は、単純に気分がよくなることだ。文字だらけの盤面を見ると、途方に暮れることがある。でも1つ見つけると、なんとかなりそうに見えてくる。3文字の言葉は、手を動かし始めるきっかけとしてちょうどいい。
 
-これを執着的に自分で検証した。長い言葉を探す前に短い言葉を3つ見つけることを強制した日は、総スコアが一貫して15-20%高かった。短い言葉自体のスコアが高いからではなく、心理的勢いが持続したからだ。
+2つ目はもっと実用的だ。短い言葉は長い言葉の中に隠れている。「さくら」を見つけたら、近くに「んぼ」がないか見てみる。「やま」があれば「やまみち」があるかもしれない。短い言葉は、どれも次への出発点になる。
 
-実用的な角度もある。3文字の言葉は長い言葉と文字を共有していることが多い。「山」を見つけることで「山道」に気づくかもしれない。脳は見つけた言葉を足場として使い、より長い言葉を発見する。`,
+ただし、点数には気をつけたい。LexiClashの通常ラウンドでは、3文字の単語は10点、6文字の単語は100点だ。長い言葉がもう見えているなら、すぐに送信しよう。短い言葉は動き出すための手段で、点の多くは長い言葉のほうにある。
+
+こんなふうに試してみてほしい。まず短い言葉を3つ見つけて、準備運動にする。そのあとは、1つ見つけるたびに少し止まり、「これは伸ばせないか」と考える。`,
       },
       {
         title: '逆読みトリック（お気に入りの奇妙なテクニック）',
-        content: `これは馬鹿げて聞こえると思う。でも効く。そして本当の理由がある。
+        content: `馬鹿げて聞こえると思う。それでも、試してみる価値はある。
 
-文字の組を見つめると、脳は左から右（日本語なら上から下）に読むことにロックされる。心理学者が「機能的固着」と呼ぶもの——知覚が一つの組織的枠組みに固着する。
+文字の並びをじっと見ていると、1つの読み方に固まってしまいがちだ。数秒もすると、ほかの読み方が見えにくくなる。
 
-試してみてほしい：行き詰まりを感じたら、文字を逆から読む。頭の中で並べ替える。半分を手で隠して残りを見る。
+試してみてほしい。行き詰まったら、文字を逆から読む。頭の中で並べ替える。半分を手で隠して、残りだけを見る。
 
-やっていることは固着を破ること。視覚システムに同じ情報を新しい配置で再組織させることで、異なるチャンクが浮かび上がる。ある言葉が一つの順序で見えなくても、順序を変えれば突然——ほら。
+小さな例を出そう。「ら・く・さ」と並んでいると、何のことかわからない。逆から読めば「さくら」だ。3文字なら簡単でも、6文字や7文字になると急に難しくなる。だからこそ、文字を動かしてみる価値がある。
 
-常にこれを使っている。どんなワードゲームでも壁にぶつかったら、文字の見方を物理的に変える。目を細める。頭を傾ける。逆から読む。迷信に聞こえるが、実際にはしっかりした知覚心理学だ。`,
+見方を物理的に変えるのもいい。目を細める。頭を傾ける。スマホを少し遠ざける。電車の中では変な人に見えるかもしれないが、お金はかからないし、同じところを見つめ続けるよりはいい。ゲームにシャッフルボタンがあるなら、必要だと思うより少し早めに押してみよう。`,
       },
       {
         title: 'よくある文字の組み合わせ：パターンライブラリ',
-        content: `言葉を暗記するのではなく、文字クラスターを暗記しよう。これが視覚的チャンキングシステムに必要な構成要素だ。
+        content: `単語を丸ごと覚える代わりに、いろいろな単語に出てくる部品から始めよう。
 
-日本語では、強力な組み合わせは：語尾の「です」「ます」「ない」「れる」「られる」。接頭語の「お」「ご」「不」「未」。そして頻出する漢字の部首パターン。ひらがなのワードゲームなら、「しょう」「ちょう」「きょう」のような拗音の組み合わせが鍵になる。
+日本語なら、語尾の「です」「ます」「ない」「れる」「られる」。語頭の「お」「ご」「ふ」「み」。ひらがなのワードゲームなら、「しょう」「ちょう」「きょう」のような拗音の組み合わせが鍵になる。「う」や「ん」のそばには、漢語の読みが隠れていることが多い。
 
-実際の練習ルーティン：文字を子音と母音に精神的に分離する。子音の中から馴染みのあるペアを探す。そのペアを利用可能な母音でテストする。堅いプロセスではない——十分に練習すれば自動的になる。ただし最初は、意図的にやることで大きな違いが生まれた。
+新しい盤面を見たときの手順は、簡単なものでいい。まず語尾を探す。次に「しょ」「ちょ」「きょ」のようなかたまりを探す。最後に、見つけた言葉の前に何か付けられないかを確かめる。最初は遅くてぎこちなく感じる。何日か続けると習慣になる。
 
-研究がこれを支持している。エキスパートスクラブルプレイヤーの研究では、文字の組み合わせを並列処理している——複数の潜在的な単語が同時に評価される——のに対し、初心者は逐次処理していることが示されている。`,
+遊んでいるゲームで、どの形が認められるかも確認しておこう。活用した形が使えないゲームもある。残り5秒でそれを知るのは、なかなかつらい。
+
+画面がなくても練習はできる。駅の看板を見たら、そこに書かれた言葉のひらがなを使って、短い言葉を3つ作ってみる。電車を待つ時間が少し短く感じられる。`,
       },
       {
-        title: 'いつプレイするか（本当に重要）',
-        content: `6ヶ月間、ワードゲームのスコアをプレイした時間帯と一緒に記録した。結果は恥ずかしいほど明確だった。
+        title: 'いつプレイするか（答えは人による）',
+        content: `いちばんいい時間は、全員同じではない。
 
-朝のスコア（起床後2時間以内）：夜のスコアより一貫して15-25%高い。これは大半の人の認知パフォーマンスが午前中にピークに達するという時間生物学の研究と一致する。ワーキングメモリ、注意力、パターン認識——全て測定可能に鋭い。
+[時間帯に関する65件の研究をまとめたレビュー](https://doi.org/10.1080/07420528.2025.2490495)は、朝型の人は朝に、夜型の人は夜に成績が上がるのかを調べている。18歳から45歳の大人を対象にした64件の研究のうち、その効果が見つかったのは29件だった。つまり、当てはまる人や課題はある。でも「朝のほうがうまくいく」という決まりがあるわけではない。
 
-ただし注意：「大半の人」は「全員」ではない。夜型の人は逆のパターンを示す。鍵は朝そのものではなく、自分の認知ピークウィンドウにプレイすること。
+自分の頭がさえている時間を覚えておいて、大事なゲームはそのときに遊ぼう。夜型の人が申し訳なく思う必要はない。
 
-睡眠不足やストレスの日に最低スコアが相関していることも発見した。驚きではないが、その大きさに驚いた。悪い睡眠の翌日、スコアは30-40%低下した。パターン認識は疲労で最初に損なわれる認知能力の一つだ。
+睡眠については、もっとはっきりしている。[70本の論文を分析した研究](https://doi.org/10.1037/a0018883)によると、短期間の睡眠不足は頭を使う作業のほとんどに悪影響を与え、なかでも単純な注意力への影響がいちばん大きかった。目の前にあるものを見逃すのは、ワードゲームでいちばん避けたい失敗だ。
 
-実用的な結論：競技的なデイリーチャレンジをプレイするなら、フレッシュな時にプレイしよう。長い一日の後の深夜にやって、スコアがひどい理由を不思議がらないでほしい。`,
+もう1つ、静かな場所も助けになる。[背景音についての研究](https://doi.org/10.1038/s41598-025-85855-w)では、関係のない音、とくに人の話し声が、言葉や文字の並びを覚えるのを難しくすることが示されている。大事な盤面の前には、ポッドキャストを止めておこう。
+
+ランキングのあるデイリーチャレンジに挑むなら、元気なときにプレイしよう。長い一日の終わりの深夜に急いで片づけて、スコアがひどいと首をかしげないように。`,
       },
       {
-        title: 'プラトー問題（そしてついに突破した方法）',
-        content: `意図的練習実験の約8ヶ月目に壁にぶつかった。スコアの改善が止まった。全てを「正しく」やっていた——的を絞った練習、パターン演習、ピーク時にプレイ——でも何も動かなかった。
+        title: 'スコアが伸びなくなったら',
+        content: `いつか、スコアが伸びなくなる時期が来る。これまでと同じことをしているのに伸びないのだから、腹が立つ。
 
-本気でやめかけた。マジで。
+たいていは、練習の中身を変えるいい機会だ。いつも短い言葉から始めているなら、1週間だけ、いちばん長い言葉から探してみる。いつも時間に余裕を持たせているなら、タイマーを短くする。
 
-それからエリクソンがスキルプラトーについて書いたことを読んだ：限界に達した兆候ではない。現在の練習戦略が引き出せる全ての改善を引き出した兆候だ。チャレンジを変える必要がある。
+盤面を変えるのもいい。小さなグリッドから大きなグリッドに移ると、最初は圧倒される。文字が増え、道筋が増え、見忘れる角も増える。テストではなく、スキャンの練習だと思って遊ぼう。小さな盤面に戻ったとき、少し落ち着いて見えるかどうか確かめてほしい。
 
-そこで不快なことをした。いつもの4x4グリッドから5x5に切り替えた。大きなボードは最初は圧倒的だった。スコアは急落した。しかし3週間以内に何かが変わった。4x4に戻ると、ほぼ簡単に感じた。
+第二言語で遊ぶという手もある。英語の盤面では日本語の習慣が通用しないので、1文字ずつきちんと見ることになる。
 
-これが「オーバーラーニング」の原則——パフォーマンスで直面するより難しいレベルで訓練すること。アスリートがやる。ミュージシャンがやる。ワードゲームでも間違いなく効く。
-
-もう一つのプラトー突破法は第二言語でのプレイだった。英語でカジュアルなワードゲームを始めた。馴染みのない文字パターンとの格闘が、オートパイロットに頼る代わりに脳を能動的処理モードに強制した。`,
+それから、数日休むだけで十分なこともある。ゲームなのだから、待っていてくれる。`,
       },
       {
-        content: `ワードゲームの上達について、正直な真実を言おう。全ての研究を読み、全てのテクニックを学び、脳がどう言語を処理するか正確に理解できる。意図的かつ一貫した練習をしなければ、何も意味がない。
+        content: `研究を全部読み、テクニックを全部覚えても、少し注意を払いながら遊ばなければ、あまり役に立たない。
 
-良いニュース？ワードゲームの意図的練習は楽しい。ピアノのスケール練習やウィンドスプリントとは違う。ゲームをプレイしているのだ。ただオートパイロットではなく意図を持ってプレイしているだけ。
+いい知らせもある。ワードゲームの練習は楽しい。ピアノの音階練習や短距離ダッシュとは違う。遊んでいるのだから。ただ、なんとなく遊ぶのをやめて、少し意識して遊ぶだけだ。
 
-短い言葉から始めよう。文字クラスターに注意を払おう。行き詰まったら視覚的固着を破ろう。鋭い時にプレイしよう。そしてプラトーに達したら——諦める代わりに難しくしよう。
+短い言葉から始めて、文字のかたまりに注意を払い、行き詰まったら文字を並べ替える。頭がさえているときに遊び、スコアが伸びなくなったら何かを変えてみよう。
 
-以上。これがナプキンバージョン。残りは全て詳細だ。`,
+以上。これがナプキンに書けるバージョンだ。残りは全部、細かい話でしかない。`,
+      },
+      {
+        content: `参考資料：
+- [ナイジェル・リチャーズ、スペイン語の世界タイトルを獲得：Euronews（2024年）](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [エキスパート12人と対照群12人のfMRI研究：Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [競技スクラブルプレイヤーの単語認識：Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [コーワン、短期記憶の容量の限界：Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [エリクソン、意図的な練習の概説：Academic Emergency Medicine（2008年）](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [ノヴィックとシャーマン、アナグラムの解き方（2003年）](https://doi.org/10.1080/02724980244000288)
+- [時間帯と成績に関する65件の研究のレビュー：Chronobiology International（2025年）](https://doi.org/10.1080/07420528.2025.2490495)
+- [睡眠不足に関する70本の論文の分析：Psychological Bulletin](https://doi.org/10.1037/a0018883)
+- [背景音と言葉の記憶：Scientific Reports（2025年）](https://doi.org/10.1038/s41598-025-85855-w)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -499,130 +563,146 @@ fMRIを使って競技スクラブルプレイヤーを研究した科学者た�
     tryDaily: 'デイリーチャレンジ',
   },
   es: {
-    title: 'Pasé 3 años intentando mejorar en juegos de palabras. La mayoría de lo que probé fue inútil.',
+    title: 'Cómo mejorar en los juegos de palabras: práctica que tiene sentido',
     subtitle: 'Lo que realmente funciona cabe en una servilleta. El resto es ego y drama de Scrabble.',
     category: 'Técnicas',
     readTime: '9 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jugador obsesivo de juegos de palabras, lector amateur de neurociencia, y la persona que arruina la noche de juegos por tardar demasiado en su turno.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Tengo una confesión que hará que los jugadores competitivos de juegos de palabras se quejen. Durante mi primer año de juego "serio", intenté memorizar palabras de dos letras de una lista. Todas. Cada una de ellas.
+        content: `Cuando uno decide tomarse "en serio" los juegos de palabras, el primer paso parece evidente: una lista. Buscas todas las palabras de dos letras y te pones a memorizarlas como si hubiera examen el viernes.
 
-¿Saben qué pasó? Mejoré marginalmente en un juego específico, y absolutamente nada en ningún otro juego de palabras. Mi velocidad resolviendo anagramas no se movió. Había metido un montón de datos en mi cabeza sin mejorar la habilidad que realmente me importaba: ver palabras en el caos.
+No es un conocimiento inútil. En el Scrabble, una palabra corta te salva muchos turnos malos. Pero solo ayuda donde ayudan las palabras de dos letras. No te enseña la palabra de seis que está escondida en la esquina de una cuadrícula, y esa es la habilidad que casi todos queremos de verdad: ver palabras en el caos.
 
-Entonces descubrí a Nigel Richards, el neozelandés que ganó campeonatos mundiales de Scrabble en francés y español sin hablar ninguno de los dos, y todo se derrumbó.`,
+¿Cómo se practica eso? Un buen punto de partida es Nigel Richards, el neozelandés que ganó campeonatos mundiales de Scrabble en francés y en español sin hablar ninguno de los dos.`,
       },
       {
-        title: 'Reconocimiento de patrones, no memorización',
-        content: `Lo fascinante de Richards no es que memorizara 386.000 palabras en francés. Es que reconoce patrones de letras a un nivel sobrehumano. Jugadores franceses dijeron que detectaba jugadas de siete letras más rápido que hablantes nativos. No recordaba significados. Veía estructuras en arreglos de letras que la mayoría simplemente no perciben.
+        title: 'Lo que Nigel Richards nos enseña a los demás',
+        content: `Richards tiene [cinco títulos mundiales de Scrabble en inglés](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s). En 2015 ganó el mundial en francés después de estudiar la lista de palabras durante nueve semanas, y en 2018 lo volvió a ganar. En 2024 se llevó el título mundial en español tras un año de estudio.
 
-Esa distinción, reconocimiento de patrones versus recuperación bruta, cambió cómo practico. Completamente.`,
+Está claro que aprendió una cantidad enorme de palabras. Pero saber que una palabra existe es solo la mitad del trabajo. También hay que encontrarla entre siete letras revueltas y con el reloj en marcha. En esa mitad sí podemos mejorar los demás, sin estudiarnos un diccionario entero.`,
       },
       {
-        title: 'Qué hace realmente tu cerebro cuando buscas palabras',
-        content: `Aquí es donde se pone nerd. Lo siento. No, mentira, no lo siento.
+        title: 'Qué dice la investigación sobre buscar palabras',
+        content: `Aquí es donde me pongo friki. Lo siento. No, mentira, no lo siento.
 
-Investigadores que estudiaron jugadores competitivos de Scrabble con máquinas de fMRI encontraron algo contraintuitivo. Los jugadores expertos no activan principalmente regiones de procesamiento del lenguaje cuando escanean sus fichas. Activan áreas de procesamiento visual. Sus cerebros tratan los arreglos de letras más como rompecabezas espaciales que como problemas lingüísticos.
+Hay investigadores que han estudiado a jugadores competitivos de Scrabble con resonancia funcional. [El estudio comparó a 12 expertos con otras 12 personas](https://doi.org/10.1016/j.cortex.2015.03.015) mientras decidían si una serie de letras era una palabra. Los expertos usaban zonas ligadas a la memoria de trabajo y a la percepción visual, y no las que se suelen asociar con el significado.
 
-Piensen en eso. Los mejores encontradores de palabras del mundo no están "pensando en palabras", las están viendo. De la misma forma en que tú o yo podríamos detectar una cara en una multitud, ellos detectan SIRENA escondida dentro de INSERTAR.
+[Otro estudio con jugadores de competición](https://doi.org/10.3758/s13421-011-0137-5) apunta en la misma dirección: el significado pesaba menos cuando los expertos reconocían palabras. También encontró un límite. Solo se diferenciaban de los demás en habilidades propias del Scrabble, como resolver anagramas.
 
-La Universidad Carnegie Mellon creó un curso que enseña ciencia cognitiva a través del Scrabble. El profesor Michael Ramscar usa el juego para demostrar cómo funciona el reconocimiento de patrones humano, y lo fundamentalmente diferente que es de cómo las computadoras encuentran palabras. Una computadora verifica cada permutación. Un cerebro humano agrupa letras en conjuntos familiares y verifica esos conjuntos contra patrones conocidos. Es enormemente más eficiente, pero solo funciona si has construido esos conjuntos a través de la experiencia.
+De ahí saco dos ideas prácticas. Acostúmbrate a ver las letras como formas que van juntas, y practica justo el juego en el que quieres mejorar. Todas las letras de SIRENA, por ejemplo, están dentro de INSERTAR. Conoces las dos palabras. La cuestión es si ves una dentro de la otra.
 
-Por eso memorizar listas de palabras se siente productivo pero generalmente no lo es. Estás añadiendo entradas a una base de datos. Lo que realmente necesitas es mejor firmware de coincidencia de patrones.`,
+La memoria de trabajo, además, es pequeña. [Una revisión muy conocida de Nelson Cowan](https://doi.org/10.1017/S0140525X01003922) sitúa el límite en unas cuatro unidades de media. Si cada letra suelta ocupa un sitio, se llena enseguida. Si -CIÓN cuenta como una sola unidad, te queda espacio para pensar.
+
+Por eso aprender una lista larga no siempre es lo primero que conviene hacer. A veces rinde más conocer diez terminaciones y prefijos tan bien que te salten a la vista.`,
       },
       {
-        title: 'Práctica deliberada: La parte que todos entienden mal',
-        content: `Probablemente han oído sobre la regla de las "10.000 horas." Malcolm Gladwell la hizo famosa, K. Anders Ericsson la investigó de verdad, e internet la distorsionó más allá de todo reconocimiento.
+        title: 'Práctica deliberada: la parte que es fácil pasar por alto',
+        content: `Seguro que has oído hablar de la "regla de las 10.000 horas". La idea de la que salió es más interesante que el número.
 
-Esto es lo que Ericsson realmente encontró: no se trata de horas. Se trata de práctica deliberada: trabajar en debilidades específicas con retroalimentación inmediata, al borde de tu capacidad. Un ajedrecista que juega 10.000 horas de partidas casuales rápidas mejorará mucho menos que alguien que dedica 2.000 horas a estudiar posiciones específicas y analizar sus errores.
+[El resumen de K. Anders Ericsson sobre la práctica deliberada](https://doi.org/10.1111/j.1553-2712.2008.00227.x) describe un trabajo centrado en mejorar una tarea concreta, con respuesta inmediata, tiempo para resolver el problema y evaluarlo, y ocasiones para repetirlo.
 
-Lo mismo con los juegos de palabras. Jugué casualmente durante años. Mejoré un poco. Me estanqué. Me frustré. Jugué más. Seguí estancado.
+Jugar partida tras partida tiene algo de eso, pero poco. Termina la ronda, ves una puntuación y vuelves a darle a jugar. Nada te dice qué te perdiste ni por qué, y nunca tienes un segundo intento con el mismo tablero.
 
-Entonces cambié mi enfoque. En lugar de solo jugar partidas, empecé a hacer ejercicios dirigidos. Quince minutos al día de práctica de anagramas con cronómetro. No para memorizar respuestas, sino para forzar a mi cerebro a procesar combinaciones de letras más rápido. Cuando me atascaba con un conjunto de letras, estudiaba por qué me atasqué. ¿Un grupo de letras desconocido? ¿Un prefijo que seguía pasando por alto? ¿Demasiadas vocales que me causaban pánico?
+Este ejercicio se parece más a la descripción. Toma siete letras al azar y pon un cronómetro de dos minutos. Escribe todas las palabras que encuentres. Después busca las que te faltaron con un diccionario o un solucionador de anagramas. No intentes memorizarlas. Pregúntate por qué no las viste. ¿Un grupo de letras poco habitual? ¿Un prefijo que te saltaste? ¿Tantas vocales que te entró el pánico?
 
-La mejora fue inmediata. No dramática (no me convertí en un genio de la noche a la mañana), pero en dos semanas encontraba palabras 20-30% más rápido. Después de un mes, superaba constantemente puntuaciones en las que había estado estancado durante años.
+Al día siguiente, vuelve a las mismas siete letras. Ese es tu segundo intento, y es la parte que dan ganas de saltarse.
 
-La diferencia no era saber más palabras. Era verlas más rápido.`,
+Con diez o quince minutos por sesión basta. Apunta en pocas palabras lo que se te suele escapar. Después de unas cuantas veces, seguramente verás que se repite lo mismo, y entonces sabrás qué practicar. Quizá sean las palabras que empiezan por vocal, o los plurales, o todo lo que lleve una H.`,
       },
       {
-        title: 'Agrupamiento visual: La habilidad real',
-        content: `Investigadores que estudian la resolución de anagramas han identificado dos estrategias distintas. El escaneo secuencial significa verificar combinaciones de letras una a la vez: A con B, luego A con C. Lento. Agotador. Esto es lo que hacen los principiantes.
+        title: 'Agrupar letras: ver trozos de palabras',
+        content: `[Unos investigadores que estudiaron cómo se resuelven los anagramas](https://doi.org/10.1080/02724980244000288) describen dos maneras de llegar a la respuesta. Una es la búsqueda: pruebas una combinación, la descartas y pruebas la siguiente. A con B, luego A con C. Es lento y cansa. La otra es que la palabra aparezca de golpe. Los autores creen que eso, sobre todo en las personas más hábiles, puede venir de procesar muchas relaciones entre letras a la vez.
 
-El agrupamiento visual significa que tu cerebro automáticamente agrupa letras en conjuntos reconocidos y verifica múltiples combinaciones simultáneamente. TR se reconoce instantáneamente como una unidad. -CIÓN al final de un grupo de letras salta a la vista. No piensas conscientemente "T y R a menudo aparecen juntas", tu sistema visual lo hace antes de que seas consciente.
+No puedes decidir que una palabra aparezca de golpe. Sí puedes hacer que las piezas te resulten más familiares. Cuando veas una T y una R, prueba enseguida qué puede empezar por TR. Cuando veas una O y una N cerca de una I, busca un -CIÓN.
 
-Lo increíble es que esto no se puede atajar. No puedes leer sobre agrupamiento y de repente empezar a hacerlo. Es una habilidad perceptual que se desarrolla a través de la exposición repetida, como un radiólogo que aprende a detectar tumores en radiografías. El radiólogo no memoriza cómo se ve cada tumor. Desarrolla una sensibilidad a las anomalías a través de miles de horas de observación.
+No pasará por haberlo leído aquí. Hay que mirar muchas letras y fijarse en lo que se te escapó.
 
-Pero (y esta es la clave del trabajo de Ericsson) no toda observación es igual. La repetición mecánica apenas mueve la aguja. Necesitas estar activamente involucrado, empujando más allá de patrones cómodos, y prestando atención a lo que te pierdes.`,
+Así que ve con calma. Elige dos o tres patrones para una semana y búscalos primero en cada tablero. La semana siguiente, cámbialos. Quien intenta aprender veinte en una noche recuerda sobre todo que la noche fue larga.`,
       },
       {
-        title: 'La estrategia de palabras cortas (y por qué realmente funciona)',
-        content: `Cada guía de juegos de palabras dice "encuentra palabras cortas primero." La mayoría no explica por qué funciona psicológicamente, no solo estratégicamente.
+        title: 'Palabras cortas primero, y cuándo no',
+        content: `Todas las guías de juegos de palabras dicen "encuentra palabras cortas primero". Es un buen consejo, y se usa mejor si sabes por qué.
 
-Cuando detectas una palabra de tres letras, tu cerebro recibe un pequeño golpe de dopamina. Encontré una. Bien. Esa micro-recompensa hace dos cosas: reduce la ansiedad de mirar un revoltijo de letras, y activa un estado mental que los psicólogos llaman "motivación de aproximación." Tu cerebro cambia de "no encuentro nada" a "estoy encontrando cosas, encontremos más."
+La primera razón es que sienta bien. Un tablero lleno de letras puede bloquearte. En cuanto encuentras una palabra, ya no parece imposible. Una de tres letras es una manera fácil de ponerte en marcha.
 
-Probé esto en mí mismo obsesivamente. Los días que me obligué a encontrar tres palabras cortas antes de buscar largas, mis puntuaciones totales eran consistentemente 15-20% más altas. No porque las palabras cortas valieran más, sino porque el impulso psicológico continuaba.
+La segunda es práctica. Las palabras cortas se esconden dentro de las largas. Si encuentras SOL, mira si alrededor hay letras para SOLEDAD. Si encuentras MAR, quizá haya una MAREA o una MARAVILLA. Cada palabra corta es un punto de partida.
 
-También hay un ángulo práctico. Las palabras de tres letras frecuentemente comparten letras con palabras más largas. Encontrar SOL puede ayudarte a notar SOLEDAD. Encontrar MAR podría llevar a MARAVILLA. Tu cerebro usa las palabras encontradas como andamiaje para descubrir las más largas.
+Pero no pierdas de vista los puntos. En una ronda normal de LexiClash, una palabra de tres letras vale 10 puntos y una de seis vale 100. Si ya has visto una larga, envíala enseguida. Las cortas sirven para arrancar, y en las largas está la mayor parte de los puntos.
 
-Los jugadores competitivos con los que he hablado hacen esto intuitivamente. Ya ni piensan en ello. Pero cuando describen su proceso, siempre empieza con lo pequeño.`,
+Prueba así: tres palabras cortas para calentar y, a partir de ahí, cada vez que encuentres otra, párate un segundo y pregúntate si se puede alargar.`,
       },
       {
         title: 'El truco de lectura inversa (mi técnica rara favorita)',
-        content: `Vale, esta suena ridícula. Pero funciona, y hay una razón real.
+        content: `Vale, esta suena ridícula. Pruébala de todos modos.
 
-Cuando miras fijamente un conjunto de letras, tu cerebro se bloquea en leerlas de izquierda a derecha. Esto crea lo que los psicólogos llaman "fijación funcional": tu percepción se atasca en un marco organizativo.
+Cuando miras fijamente una fila de letras, es fácil quedarse atrapado en una sola lectura. A los pocos segundos cuesta ver otra cosa.
 
-Prueba esto: cuando te sientas atascado, lee las letras al revés. O reorganízalas en tu cabeza. O cubre la mitad con tu mano y mira las restantes.
+Prueba esto: cuando te atasques, lee las letras al revés. O cámbialas de orden en tu cabeza. O tapa la mitad con la mano y mira solo las que quedan.
 
-Lo que estás haciendo es romper la fijación. Estás forzando a tu sistema visual a reorganizar la misma información en una nueva configuración, lo que permite que emerjan diferentes agrupaciones. La palabra JARDIN podría ser invisible cuando miras N-I-D-R-A-J, pero lee esas letras al revés y... bueno.
+Toma las letras N-I-D-R-A-J. No parecen nada. Léelas desde el otro lado y aparece un JARDÍN.
 
-Uso esto constantemente. Cuando me topo con un muro en cualquier juego de palabras, cambio físicamente cómo miro las letras. Entrecierro los ojos. Inclino la cabeza. Leo al revés. Suena a superstición, pero en realidad es psicología perceptual sólida. Cambiar tu ángulo visual cambia qué patrones puede detectar tu cerebro.`,
+También puedes cambiar físicamente la manera de mirar el tablero. Entrecierra los ojos, inclina la cabeza o aleja un poco el teléfono. En el autobús quizá quede raro, pero no cuesta nada y es mejor que seguir mirando el mismo sitio. Si tu juego tiene un botón para mezclar las letras, púlsalo antes de lo que crees necesario.`,
       },
       {
-        title: 'Combinaciones comunes de letras: Tu biblioteca de patrones',
-        content: `En lugar de memorizar palabras, memoriza grupos de letras. Estos son los bloques de construcción que tu sistema de agrupamiento visual necesita.
+        title: 'Combinaciones comunes de letras: tu biblioteca de patrones',
+        content: `En lugar de memorizar palabras enteras, empieza por las piezas que se repiten en muchas de ellas.
 
-En español, los pesos pesados son: -CIÓN, -MENTE, -ANDO, -IENDO, -IDAD para sufijos. DES-, RE-, PRE-, IN-, CON- para prefijos. Y las combinaciones consonánticas: TR, PR, BL, GR, CR.
+En español, conviene empezar por estas. Terminaciones: -CIÓN, -MENTE, -ANDO, -IENDO, -IDAD. Prefijos: DES-, RE-, PRE-, IN-, CON-. Grupos de consonantes: TR, PR, BL, GR, CR.
 
-Mi rutina de práctica real: separo las letras en consonantes y vocales mentalmente. Luego busco pares familiares entre las consonantes. Después pruebo esos pares con las vocales disponibles. No es un proceso rígido; después de suficiente práctica se vuelve automático. Pero al principio, hacerlo deliberadamente marcó una diferencia enorme.
+Una rutina sencilla para un tablero nuevo: busca primero una terminación. Después busca dos consonantes que suelan ir juntas, como TR, PR o BL, y pruébalas con las vocales que tienen al lado. Por último, mira si se puede poner un RE- o un DES- delante. Al principio es lento y se siente artificial. A los pocos días se vuelve costumbre.
 
-La investigación respalda esto. Estudios sobre jugadores expertos de Scrabble muestran que procesan combinaciones de letras en paralelo, múltiples palabras potenciales siendo evaluadas simultáneamente, mientras que los novatos las procesan en serie. Construir una biblioteca robusta de grupos de letras es lo que permite ese procesamiento paralelo.`,
+El español tiene además un regalo: los verbos. Un solo verbo da muchas formas, así que cuando encuentres CANTA, mira si cerca hay una N, una S o un BA. Comprueba antes qué formas acepta tu juego, porque enterarse cuando quedan cinco segundos duele.
+
+También se puede practicar sin pantalla. Toma la palabra más larga de un cartel e intenta formar tres palabras cortas con sus letras. La cola del supermercado se hace más corta.`,
       },
       {
-        title: 'Cuándo jugar (sí, esto realmente importa)',
-        content: `Rastreé mis puntuaciones en juegos de palabras durante seis meses junto con la hora del día en que jugaba. Los resultados fueron vergonzosamente claros.
+        title: 'Cuándo jugar (depende de ti)',
+        content: `No todo el mundo tiene la misma hora buena.
 
-Puntuaciones matutinas (dentro de dos horas después de despertar): consistentemente 15-25% más altas que las puntuaciones nocturnas. Esto coincide con la investigación en cronobiología que muestra que el rendimiento cognitivo de la mayoría de las personas alcanza su pico en la media mañana. Memoria de trabajo, atención y reconocimiento de patrones, todo mediblemente más agudo.
+[Una revisión de 65 estudios sobre la hora del día](https://doi.org/10.1080/07420528.2025.2490495) analizó si rendimos mejor en las horas que van con nosotros: los madrugadores por la mañana y los nocturnos por la noche. En adultos de 18 a 45 años, el efecto apareció en 29 de 64 estudios. Existe, entonces, para algunas personas y algunas tareas. No hay una regla que diga que por la mañana se juega mejor.
 
-Pero aquí está la salvedad: "la mayoría de las personas" no es "todas las personas." Los noctámbulos muestran el patrón inverso. La clave no es la mañana específicamente, es jugar durante TU ventana cognitiva pico.
+Fíjate en qué momento te sientes más despierto y deja para entonces las partidas que te importan. Los noctámbulos no tienen que pedir perdón.
 
-También encontré que mis peores puntuaciones se correlacionaban con días que había dormido mal o estaba estresado. No exactamente sorprendente, pero la magnitud me sorprendió. Después de una mala noche de sueño, mis puntuaciones caían 30-40%. El reconocimiento de patrones es una de las primeras capacidades cognitivas en sufrir por la fatiga.
+Con el sueño la cosa está más clara. [Un análisis de 70 artículos](https://doi.org/10.1037/a0018883) encontró que la falta de sueño a corto plazo perjudica casi todos los tipos de rendimiento mental, y sobre todo la atención simple. No ver lo que tienes delante es justo el problema que no quieres tener en un juego de palabras.
 
-La conclusión práctica: si juegas un desafío diario competitivo, juégalo cuando estés fresco. No lo metas a medianoche después de un día largo y luego te preguntes por qué tus puntuaciones son terribles.`,
+Otra cosa pequeña: el silencio ayuda. [Los estudios sobre sonidos de fondo](https://doi.org/10.1038/s41598-025-85855-w) muestran que el ruido ajeno a la tarea, y en especial la voz, dificulta recordar una serie de palabras o letras. Antes de un tablero importante, pausa el pódcast.
+
+Si juegas un desafío diario competitivo, hazlo cuando estés fresco. No lo metas a medianoche después de un día largo para luego preguntarte por qué la puntuación es terrible.`,
       },
       {
-        title: 'El problema del estancamiento (y cómo finalmente lo superé)',
-        content: `Alrededor del mes ocho de mi experimento de práctica deliberada, me topé con un muro. Mis puntuaciones dejaron de mejorar. Estaba haciendo todo "bien" (práctica dirigida, ejercicios de patrones, jugando en horas pico) pero nada se movía.
+        title: 'Cuando la puntuación deja de subir',
+        content: `En algún momento tus puntuaciones se van a estancar. Da rabia, porque estás haciendo lo mismo que antes funcionaba.
 
-Casi lo dejo. En serio.
+Suele ser un buen momento para cambiar la práctica. Si siempre empiezas por las palabras cortas, dedica una semana a buscar primero la más larga. Si siempre juegas con tiempo de sobra, acorta el cronómetro.
 
-Entonces leí algo que escribió Ericsson sobre los estancamientos en habilidades: no son señales de haber alcanzado tu límite. Son señales de que tu estrategia de práctica actual ha extraído toda la mejora posible. Necesitas cambiar el desafío.
+También puedes cambiar de tablero. Pasar de una cuadrícula pequeña a una más grande abruma al principio. Hay más letras, más caminos y más esquinas que olvidar. Tómatelo como un ejercicio para la vista y no como un examen. Cuando vuelvas al tablero pequeño, mira si te parece más tranquilo.
 
-Así que hice algo incómodo. Cambié de mi cuadrícula habitual de 4x4 a 5x5. El tablero más grande fue abrumador al principio. Mis puntuaciones se desplomaron. Pero en tres semanas, algo cambió. Cuando volví a 4x4, se sentía casi fácil. Las letras no eran diferentes, pero mi capacidad para escanear campos visuales más grandes había mejorado.
+Otra idea es jugar en un segundo idioma. Un tablero en inglés te obliga a mirar de verdad cada letra, porque las costumbres del español allí no te sirven.
 
-Este es el principio detrás del "sobreaprendizaje": entrenar a un nivel más difícil del que enfrentarás en la competencia. Los atletas lo hacen. Los músicos lo hacen. Y absolutamente funciona para los juegos de palabras.
-
-Mi otro rompedor de estancamiento fue jugar en un segundo idioma. Empecé a jugar juegos de palabras casuales en inglés. La lucha con patrones de letras desconocidos forzó a mi cerebro al modo de procesamiento activo en lugar de depender del piloto automático.`,
+Y a veces solo hacen falta unos días de descanso. Es un juego. Te va a esperar.`,
       },
       {
-        content: `La verdad honesta sobre mejorar en los juegos de palabras. Puedes leer toda la investigación, aprender todas las técnicas y entender exactamente cómo tu cerebro procesa el lenguaje. Nada de eso importa si no practicas deliberada y consistentemente.
+        content: `Puedes leer todos los estudios y aprender todas las técnicas, y no servirá de mucho si no juegas con un poco de atención.
 
-¿Las buenas noticias? La práctica deliberada en juegos de palabras es divertida. No es como practicar escalas en el piano o correr sprints. Estás jugando juegos. Solo los estás jugando con intención en lugar de en piloto automático.
+¿La buena noticia? Practicar con juegos de palabras es divertido. No es como tocar escalas en el piano o correr sprints. Estás jugando, solo que con intención en lugar de en piloto automático.
 
-Empieza con las palabras cortas. Presta atención a los grupos de letras. Rompe tu fijación visual cuando estés atascado. Juega cuando estés alerta. Y cuando llegues a un estancamiento, haz las cosas más difíciles en lugar de rendirte.
+Así que empieza con las palabras cortas, fíjate en los grupos de letras y mézclalas cuando te atasques. Juega cuando estés despierto, y cambia algo cuando la puntuación deje de subir.
 
 Eso es todo. Esa es la versión de la servilleta. Todo lo demás son detalles.`,
+      },
+      {
+        content: `Fuentes:
+- [Nigel Richards gana el mundial de Scrabble en español: Euronews (2024)](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [Estudio de fMRI con 12 expertos en Scrabble y 12 personas de control: Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Reconocimiento de palabras en jugadores de Scrabble de competición: Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Cowan, sobre la capacidad de la memoria a corto plazo: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Ericsson, resumen sobre la práctica deliberada: Academic Emergency Medicine (2008)](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [Novick y Sherman, cómo se resuelven los anagramas (2003)](https://doi.org/10.1080/02724980244000288)
+- [Revisión de 65 estudios sobre la hora del día y el rendimiento: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Análisis de 70 artículos sobre la falta de sueño: Psychological Bulletin](https://doi.org/10.1037/a0018883)
+- [Sonidos de fondo y memoria verbal: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)`,
       },
     ],
     backToBlog: 'Volver al Blog',
@@ -630,132 +710,150 @@ Eso es todo. Esa es la versión de la servilleta. Todo lo demás son detalles.`,
     tryDaily: 'Desafío Diario',
   },
   ru: {
-    title: 'Я потратил 3 года на то, чтобы стать лучше в словесных играх. Большую часть попробованного я мог пропустить.',
+    title: 'Как лучше играть в словесные игры: практика, в которой есть смысл',
     subtitle: 'Всё то, что действительно работает, поместится на салфетке. Остальное — это эго и интернет-драма.',
     category: 'Техники',
     readTime: '9 мин чтения',
     authorName: 'Ohad Fisher',
-    authorBio: 'Помешанный на словесных играх игрок, любитель неврологии и тот человек, который портит вечер с друзьями, слишком долго думая над своим ходом.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `У меня есть признание, от которого опытные игроки в словесные игры вздохнут с недовольством. В первый год "серьёзной" игры я попытался выучить наизусть список двубуквенных слов. Все без исключения. Все.
+        content: `Когда решаешь играть в словесные игры «серьёзно», первый шаг кажется очевидным: список. Находишь все двухбуквенные слова и начинаешь зубрить, как будто в пятницу экзамен.
 
-Угадай, что случилось? Я немного улучшился в одной конкретной игре и совсем не улучшился ни в одной другой. Мой темп решения анаграмм не сдвинулся ни на шаг. Я напихал в голову кучу информации, не развив нужный мне навык: видеть слова в хаосе букв.
+Знание не бесполезное. В Скрэббле короткое слово часто спасает плохой ход. Но помогает оно только там, где нужны двухбуквенные слова. Оно не покажет слово из шести букв, спрятанное в углу сетки, а большинству из нас нужен именно этот навык: видеть слова в хаосе букв.
 
-Потом я прочитал про Найджела Ричардса, и всё, что я думал о словесных играх, рухнуло.`,
+Как его тренировать? Начать удобно с человека, который выигрывал мировые титулы на языках, на которых не говорит.`,
       },
       {
-        title: 'Признание шаблонов, а не заучивание',
-        content: `Найджел Ричардс победил в чемпионате мира по скраблу на французском. Дважды. При этом не говорит по-французски.
+        title: 'Чему нас может научить Найджел Ричардс',
+        content: `Найджел Ричардс из Новой Зеландии, и у него [пять мировых титулов по англоязычному Скрэбблу](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s).
 
-Вот это да. Он выучил около 386 000 французских слов как чистые буквенные комбинации, не зная, что они значат. Он также выиграл чемпионат по скраблу на испанском. Испанский тоже не говорит. Его выигрыши делают его одним из величайших игроков в настольные игры в истории.
+В 2015 году он стал чемпионом мира на французском, хотя по-французски не говорит. До этого он девять недель изучал список слов. В 2018 году он выиграл французский титул ещё раз. А в 2024-м, примерно после года подготовки, взял мировой титул на испанском. По-испански он тоже не говорит.
 
-Когда я впервые услышал эту историю, я подумал, что это доказывает, что заучивание — ответ. Я ошибался. На самом деле это доказывает что-то гораздо интереснее: Ричардс узнаёт буквенные комбинации на сверхчеловеческом уровне. Французские игроки в скрабл, которые его интервьюировали, сказали, что он находит семибуквенные комбинации быстрее, чем носители языка. Он не вспоминает определения. Он видит структурные закономерности в расположении букв, которые большинство людей просто не может воспринять.
+Легко решить, что всё дело в заучивании. Конечно, он выучил огромное количество слов. Но знать, что слово существует, — только половина дела. Его ещё нужно найти среди семи перемешанных букв, пока идут часы.
 
-Это различие — признание шаблонов против простого воспроизведения — полностью изменило то, как я тренируюсь.`,
+Большинство из нас никогда не выучит целый словарь ни на одном языке. Зато во второй половине мы можем прибавить. Вспомни слова, которые ты пропустил в последнем раунде. Многие из них ты наверняка знаешь. Ты их просто не увидел.`,
       },
       {
-        title: 'Что мозг на самом деле делает, когда ты ищешь слова',
-        content: `Вот тут становится нанотехнологично. Извини. Нет, не извини.
+        title: 'Что исследования говорят о поиске слов',
+        content: `Сейчас будет занудно. Извини. Хотя нет, не извиняюсь.
 
-Учёные, изучавшие опытных игроков в скрабл с помощью fMRI, обнаружили что-то противоинтуитивное. Опытные игроки активируют не столько языковые зоны мозга, когда смотрят на буквы, сколько визуальные. Их мозг воспринимает буквенные комбинации скорее как пространственные головоломки, а не лингвистические задачи.
+Учёные исследовали турнирных игроков в Скрэббл с помощью фМРТ. [В работе сравнили 12 экспертов и 12 других людей](https://doi.org/10.1016/j.cortex.2015.03.015), пока те решали, является ли набор букв словом. Эксперты использовали области, связанные с рабочей памятью и зрительным восприятием, а не те, которые обычно связывают со смыслом слов.
 
-Задумайся об этом. Лучшие в мире в поиске слов не "думают о словах" — они их видят. Как ты или я распознаём лицо в толпе, они видят спрятанные слова в куче букв.
+[Другое исследование турнирных игроков](https://doi.org/10.3758/s13421-011-0137-5) указывает в ту же сторону: когда эксперты узнавали слова, смысл играл меньшую роль. Но есть и предел: от других людей они отличались только навыками, нужными для Скрэббла, например решением анаграмм.
 
-Университет Карнеги-Меллон создал курс, который преподаёт когнитивную науку через скрабл. Профессор Майкл Рамскар использует игру, чтобы показать, как работает человеческое распознание шаблонов и чем оно принципиально отличается от того, как компьютеры находят слова. Компьютер проверяет каждую комбинацию. Человеческий мозг группирует буквы в знакомые наборы и проверяет эти наборы против известных шаблонов. Это намного эффективнее, но работает только если ты построил эти наборы через опыт.
+Я вынес отсюда две практические вещи. Полезно привыкать видеть буквы как формы, которые стоят вместе. И тренировать лучше именно ту игру, в которой хочешь прибавить.
 
-Поэтому заучивание списков слов кажется продуктивным, но обычно не является. Ты добавляешь записи в базу данных. Что тебе действительно нужно — это лучшее "программное обеспечение" для распознавания шаблонов.`,
+Рабочая память к тому же маленькая. [В известном обзоре Нельсона Коуэна](https://doi.org/10.1017/S0140525X01003922) её предел оценивается в среднем примерно в четыре единицы. Если каждая буква занимает отдельное место, свободных мест сразу не остаётся. Если -ОСТЬ считается за одну единицу, остаётся место, чтобы думать.
+
+Поэтому длинный список слов не всегда лучшее начало. Иногда полезнее взять десяток суффиксов и приставок и познакомиться с ними так близко, чтобы они сами бросались в глаза.`,
       },
       {
-        title: 'Целенаправленная практика: то, что все делают неправильно',
-        content: `Наверняка слышал про правило "10 000 часов". Малкольм Гладуэлл сделал его известным, К. Андерс Эрикссон на самом деле его исследовал, а интернет исказил его до неузнаваемости.
+        title: 'Целенаправленная практика: то, что легко упустить',
+        content: `Наверняка ты слышал про «правило 10 000 часов». Идея, из которой оно выросло, интереснее самой цифры.
 
-Вот что Эрикссон действительно обнаружил: дело не в часах. Дело в целенаправленной практике: работа над конкретными слабостями с немедленной обратной связью, на пределе твоих возможностей. Шахматист, играющий 10 000 часов в повседневный блиц, улучшится намного меньше, чем человек, потративший 2 000 часов на изучение конкретных позиций и анализ своих ошибок.
+[Обзор К. Андерса Эрикссона о целенаправленной практике](https://doi.org/10.1111/j.1553-2712.2008.00227.x) описывает работу над одной конкретной задачей: с немедленной обратной связью, временем на решение и его оценку и с возможностью повторить.
 
-То же самое со словесными играми. Я играл несерьёзно годами. Улучшился немного. Застрял на плато. Разочаровался. Играл больше. Остался на том же месте.
+В обычной игре этого немного. Раунд закончился, ты увидел счёт и снова нажал «играть». Никто не показывает, что ты пропустил и почему, и второй попытки на той же доске не бывает.
 
-Потом я полностью изменил подход. Вместо того чтобы просто играть, я начал делать целенаправленные упражнения. Пятнадцать минут в день тренировки анаграмм с таймером. Не для заучивания ответов, а чтобы заставить мозг обрабатывать буквенные комбинации быстрее. Когда я застревал на наборе букв, я анализировал, почему. Незнакомая комбинация букв? Приставка, которую я постоянно пропускаю? Слишком много гласных, вызывающих панику?
+Вот упражнение, которое больше похоже на это описание. Возьми семь случайных букв и поставь таймер на две минуты. Запиши все слова, которые найдёшь. Потом посмотри, что ты пропустил, с помощью словаря или программы для анаграмм. Не пытайся эти слова заучить. Спроси себя, почему ты их не заметил. Непривычное сочетание букв? Приставка, которую ты проскочил? Столько гласных, что началась паника?
 
-Улучшение было мгновенным. Не драматичным (я не стал гением за ночь), но через две недели я находил слова на 20-30% быстрее. Через месяц я стабильно преодолевал результаты, на которых был застрял годами.
+На следующий день вернись к тем же семи буквам. Это твоя вторая попытка, и именно её хочется пропустить.
 
-Разница была не в знании большего количества слов. Это было в том, чтобы видеть их быстрее.`,
+Десяти или пятнадцати минут за раз достаточно. Коротко записывай, что обычно упускаешь. Через несколько занятий ты, скорее всего, заметишь, что повторяется одно и то же, и тогда станет ясно, над чем работать. Может быть, это слова, которые начинаются с гласной, может быть, множественное число, а может быть, всё, где есть буква Ж.`,
       },
       {
-        title: 'Визуальное группирование: реальный навык',
-        content: `Учёные, изучающие решение анаграмм, выделили две разные стратегии. Последовательное сканирование означает проверку буквенных комбинаций по одной за раз: А с Б, потом А с В. Медленно. Утомительно. Это то, что делают новички.
+        title: 'Группировка: видеть части слов вместо букв',
+        content: `[Учёные, изучавшие решение анаграмм](https://doi.org/10.1080/02724980244000288), описывают два пути к ответу. Первый — поиск: пробуешь сочетание, отбрасываешь, пробуешь следующее. А с Б, потом А с В. Это медленно и утомительно. Второй путь выглядит так, будто слово просто возникло само. Авторы предполагают, что так бывает, особенно у самых умелых, когда много связей между буквами обрабатывается одновременно.
 
-Визуальное группирование означает, что твой мозг автоматически группирует буквы в узнаваемые кластеры и проверяет множество комбинаций одновременно. "СТ" мгновенно распознаётся как единица. "-ТИО" в конце группы букв выделяется. Ты не думаешь сознательно "С и Т часто появляются вместе" — твоя визуальная система делает это, прежде чем ты это осознаёшь.
+Нельзя решить, что слово сейчас возникнет. Можно сделать его части более знакомыми. Если рядом стоят С и Т, сразу проверь, что может начинаться на СТ. Если есть О, С, Т и Ь, ищи существительное на -ОСТЬ.
 
-Вот что дикого: ты не можешь это сократить. Ты не можешь прочитать про группирование и вдруг начать это делать. Это перцептивный навык, который развивается через повторное воздействие, как радиолог, учащийся выявлять опухоли на рентгеновских снимках. Радиолог не запоминает, как выглядит каждая опухоль. Он развивает чувствительность к аномалиям через тысячи часов наблюдения.
+От одного чтения это не придёт. Нужно смотреть на много букв и замечать то, что ты пропустил.
 
-Но (и это ключ из работ Эрикссона) не всё наблюдение равно. Бездумное повторение едва сдвигает стрелку. Тебе нужно быть активно вовлечённым, преодолевать комфортные паттерны и обращать внимание на то, что ты упускаешь.`,
+Поэтому не торопись. Выбери на неделю два-три сочетания и ищи их первыми на каждой доске. На следующей неделе возьми другие. Кто пытается выучить двадцать за вечер, запоминает в основном, что вечер был длинным.`,
       },
       {
-        title: 'Стратегия коротких слов (и почему она реально работает)',
-        content: `Каждый гайд словесных игр говорит "ищи короткие слова в первую очередь". Большинство не объясняют, почему это работает психологически, а не просто стратегически.
+        title: 'Короткие слова сначала, и когда так делать не стоит',
+        content: `В каждом гайде по словесным играм написано: «сначала ищи короткие слова». Совет хороший, но полезно понимать, почему.
 
-Когда ты находишь трёхбуквенное слово, твой мозг получает небольшой дофаминовый всплеск. Нашёл одно. Хорошо. Эта микро-награда делает два вещи: снижает тревогу от попытки разобраться в куче букв и активирует психологическое состояние, которое психологи называют "мотивация приближения". Твой мозг переключается с "я ничего не нахожу" на "я нахожу вещи, найду ещё".
+Первая причина простая: так приятнее. Доска, полная букв, может вогнать в ступор. Нашёл одно слово — и она уже не кажется невозможной. С трёхбуквенного слова легко начать.
 
-Я одержимо тестировал это на себе. В дни, когда я заставлял себя найти три коротких слова перед тем как искать длинные, мой общий результат был последовательно на 15-20% выше. Не потому что короткие слова дают больше очков, а потому что психологический импульс продолжал работать.
+Вторая причина практическая. Короткие слова прячутся внутри длинных. Нашёл КОТ? Посмотри, нет ли рядом букв на КОТЁЛ. Нашёл ЛЕС? Может быть, там есть и ЛЕСТНИЦА. Каждое короткое слово — это точка, от которой можно идти дальше.
 
-Есть и практический аспект. Трёхбуквенные слова часто делят буквы с более длинными. Найти "КОТ" может помочь заметить "КОТЁЛ". Найти "РОК" может привести к "РОСКОШЬ". Твой мозг использует найденные слова как леса для открытия более длинных.`,
+Но следи за очками. В обычном раунде LexiClash слово из трёх букв стоит 10 очков, а из шести — 100. Если длинное слово уже видно, отправляй его сразу. Короткие помогают разогнаться, а большая часть очков лежит в длинных.
+
+Попробуй так: три коротких слова для разминки, а потом каждый раз, когда находишь ещё одно, остановись на секунду и спроси, нельзя ли его продолжить.`,
       },
       {
         title: 'Трюк с обратным чтением (моя любимая странная техника)',
-        content: `Окей, это звучит смешно. Но это работает, и есть реальная причина.
+        content: `Да, это звучит смешно. Всё равно попробуй.
 
-Когда ты пристально смотришь на набор букв, твой мозг блокируется на чтение их слева направо. Это создаёт то, что психологи называют "функциональной фиксацией" — твоё восприятие застрягло в одной организационной структуре.
+Когда долго смотришь на ряд букв, легко застрять в одном прочтении. Через несколько секунд уже трудно увидеть что-то другое.
 
-Попробуй это: когда ты чувствуешь, что застрял, читай буквы в обратном порядке. Или переставь их в голове. Или закрой половину рукой и посмотри на оставшиеся.
+Попробуй вот что: если застрял, прочитай буквы в обратном порядке. Или переставь их в голове. Или закрой половину рукой и посмотри на оставшиеся.
 
-Что ты делаешь — это разбиваешь фиксацию. Ты заставляешь свою визуальную систему переорганизовать ту же информацию в новую конфигурацию, что позволяет появиться другим группировкам. Слово может быть невидимо когда ты пристально смотришь на буквы в одном порядке, но прочитай их наоборот и — вот оно!
+Вот буквы А-К-Ш-У-Р-Г. Ничего не напоминает. А теперь прочитай с другого конца: ГРУШКА.
 
-Я постоянно использую это. Когда я натыкаюсь на стену в любой словесной игре, я физически меняю способ, которым смотрю на буквы. Щурюсь. Наклоняю голову. Читаю наоборот. Звучит как суеверие, но это на самом деле солидная перцептивная психология. Изменение угла обзора меняет какие паттерны может распознать твой мозг.`,
+Можно и буквально изменить то, как ты смотришь на доску. Прищурься, наклони голову или отодвинь телефон подальше. В автобусе это, может быть, выглядит странно, зато ничего не стоит, и это лучше, чем дальше смотреть в одну точку. Если в игре есть кнопка перемешивания, нажимай её раньше, чем кажется нужным.`,
       },
       {
-        title: 'Распространённые буквенные комбинации: твоя библиотека шаблонов',
-        content: `Вместо того чтобы запоминать слова, запоминай буквенные кластеры. Это стройматериалы, которые твоей системе визуального группирования нужны.
+        title: 'Распространённые буквенные сочетания: твоя библиотека',
+        content: `Вместо того чтобы учить слова целиком, начни с частей, которые повторяются во многих словах.
 
-В русском языке тяжёлые суффиксы это: -ЕНИ, -НИЕ, -ОСТЬ, -СТВО, -АНИЕ. Приставки: ПО-, ПРЕ-, ПР-, БЕЗ-, ОТ-. И согласные комбинации: СТ, СК, СН, ТР, БР, ДР.
+В русском языке самые полезные суффиксы и окончания — это -НИЕ, -ОСТЬ, -СТВО, -НИК, -КА. Приставки: ПО-, ПРИ-, ПЕРЕ-, БЕЗ-, ОТ-. И сочетания согласных: СТ, СК, СН, ТР, БР, ДР.
 
-Моя реальная тренировочная рутина: я мысленно разделяю буквы на согласные и гласные. Потом я ищу знакомые пары среди согласных. Потом проверяю эти пары с доступными гласными. Это не жёсткий процесс — после достаточной практики это становится автоматическим. Но в начале целенаправленный подход сделал огромную разницу.
+Простой порядок для новой доски: сначала поищи суффикс. Потом найди две согласные, которые часто стоят рядом, и проверь их с соседними гласными. В конце посмотри, не встанет ли впереди ПО- или ПРИ-. Сначала это медленно и неестественно. Через несколько дней входит в привычку.
 
-Исследования это поддерживают. Исследования опытных игроков в скрабл показывают, что они обрабатывают буквенные комбинации параллельно — множество потенциальных слов оцениваются одновременно — в то время как новички обрабатывают их последовательно. Создание надёжной библиотеки буквенных кластеров — вот что позволяет параллельную обработку.`,
+Заранее проверь, какие формы слов принимает твоя игра. Где-то засчитывают только начальную форму, и узнавать об этом за пять секунд до конца обидно.
+
+Тренироваться можно и без экрана. Возьми самое длинное слово на вывеске и составь из его букв три коротких. Очередь пойдёт быстрее.`,
       },
       {
-        title: 'Когда играть (да, это реально важно)',
-        content: `Я отслеживал свои результаты в словесных играх в течение шести месяцев наряду с временем дня, когда я играл. Результаты были неловко ясны.
+        title: 'Когда играть (зависит от тебя)',
+        content: `Лучшее время у всех разное.
 
-Утренние результаты (в течение двух часов после пробуждения): последовательно на 15-25% выше, чем вечерние. Это совпадает с хронобиологическими исследованиями, показывающими что когнитивная производительность большинства людей достигает пика в середине утра. Рабочая память, внимание и распознавание шаблонов — всё значительно острее.
+[Обзор 65 исследований о времени суток](https://doi.org/10.1080/07420528.2025.2490495) проверял, справляются ли люди лучше в «свои» часы: жаворонки утром, совы вечером. У взрослых от 18 до 45 лет такой эффект нашли в 29 из 64 исследований. То есть у части людей и в части заданий он есть. Правила, что утром играется лучше, нет.
 
-Но вот оговорка: "большинство людей" не значит "все люди". Ночные совы показывают обратный паттерн. Ключ не в утре как таком, а в том чтобы играть в своё пиковое окно.
+Заметь, когда ты сам чувствуешь себя бодрым, и оставь важные партии на это время. Совам извиняться не за что.
 
-Я также обнаружил, что мои худшие результаты коррелировали с днями, когда я плохо спал или был в стрессе. Не особо удивительно, но величина меня поразила. После плохой ночи мои результаты падали на 30-40%. Распознавание шаблонов — одна из первых когнитивных способностей, страдающих от усталости.
+Со сном всё яснее. [Анализ 70 статей](https://doi.org/10.1037/a0018883) показал, что кратковременный недосып ухудшает большинство видов умственной работы, а сильнее всего простое внимание. Не замечать то, что лежит прямо перед глазами, — как раз та беда, которая в словесной игре совсем не нужна.
 
-Практический вывод: если ты играешь в конкурентный дневной челлендж, играй когда ты свежий. Не втискивай это в полночь после долгого дня и потом не удивляйся, почему результаты ужасны.`,
+И ещё мелочь: помогает тишина. [Исследования фонового шума](https://doi.org/10.1038/s41598-025-85855-w) показывают, что посторонние звуки, особенно речь, мешают запоминать последовательность слов или букв. Перед важной доской поставь подкаст на паузу.
+
+Если играешь в ежедневный челлендж на рейтинг, играй, когда ты свежий. Не втискивай его в полночь после долгого дня, чтобы потом удивляться ужасному результату.`,
       },
       {
-        title: 'Проблема плато (и как я наконец прорвался)',
-        content: `Примерно в восьмой месяц своего целенаправленного экспериментального обучения я наткнулся на стену. Мои результаты перестали улучшаться. Я делал всё "правильно" — целенаправленная тренировка, шаблонные упражнения, игра в пиковые часы — но ничего не двигалось.
+        title: 'Когда результат перестал расти',
+        content: `Рано или поздно результаты встанут. Это злит, ведь ты делаешь ровно то, что раньше работало.
 
-Я чуть было не бросил. Серьёзно.
+Обычно это хороший момент, чтобы изменить тренировку. Если ты всегда начинаешь с коротких слов, неделю ищи сначала самое длинное. Если всегда играешь с запасом времени, сократи таймер.
 
-Потом я прочитал, что Эрикссон писал о плато навыков: это не знаки того что ты достиг предела. Это знаки того что твоя текущая тренировочная стратегия выжала всё улучшение, которое может. Тебе нужно изменить сложность.
+Можно сменить и доску. После маленькой сетки большая сначала ошеломляет. Больше букв, больше путей, больше углов, про которые забываешь. Относись к этому как к тренировке глаз, а не как к экзамену. Когда вернёшься к маленькой доске, проверь, не стало ли на ней спокойнее.
 
-Так я сделал что-то неудобное. Я переключился со своей обычной сетки 4x4 на 5x5. Большая доска была сначала подавляющей. Мои результаты рухнули. Но через три недели что-то изменилось. Когда я вернулся к 4x4, это чувствовалось почти легко. Буквы не изменились, но моя способность сканировать большие визуальные поля улучшилась.
+Ещё одна идея — поиграть на втором языке. Английская доска заставляет по-настоящему смотреть на каждую букву, потому что русские привычки там не помогают.
 
-Это принцип за "переучиванием": тренировка на более сложном уровне, чем то что ты встретишь на соревнованиях. Атлеты это делают. Музыканты это делают. И это абсолютно работает для словесных игр.
-
-Мой другой разлом плато была игра на втором языке. Я начал играть в повседневные словесные игры на английском. Борьба с незнакомыми буквенными паттернами заставила мой мозг в режим активной обработки вместо того чтобы полагаться на автопилот.`,
+А иногда нужно просто несколько дней отдыха. Это игра. Она подождёт.`,
       },
       {
-        content: `Честная правда про улучшение в словесных играх: ты можешь прочитать всё исследование, выучить все техники и точно понять как твой мозг обрабатывает язык. Ничто из этого не имеет значения если ты не занимаешься целенаправленной и последовательной практикой.
+        content: `Можно прочитать все исследования и выучить все техники, но толку будет мало, если играть совсем без внимания.
 
-Хорошие новости? Целенаправленная практика словесных игр это весело. Это не как практика гамм на фортепиано или спринты. Ты играешь в игры. Просто играешь их с намерением вместо автопилота.
+Хорошая новость? Тренироваться в словесных играх весело. Это не гаммы на фортепиано и не спринты. Ты играешь, просто осознанно, а не на автопилоте.
 
-Начни с коротких слов. Обращай внимание на буквенные кластеры. Разбей свою визуальную фиксацию когда ты застрял. Играй когда ты в форме. И когда ты достигнешь плато — усложни вместо того чтобы сдаться.
+Так что начни с коротких слов, обращай внимание на сочетания букв и перемешивай их, когда застрял. Играй, когда ты бодрый, а если результат перестал расти, что-нибудь поменяй.
 
-Вот и всё. Это версия на салфетке. Всё остальное — детали.`,
+Вот и всё. Это версия на салфетке. Остальное — детали.`,
+      },
+      {
+        content: `Источники:
+- [Найджел Ричардс выигрывает мировой титул на испанском: Euronews (2024)](https://www.euronews.com/culture/2024/12/11/new-zealander-studies-for-a-year-to-win-spanish-world-scrabble-title-and-he-doesnt-speak-s)
+- [ФМРТ-исследование 12 экспертов по Скрэбблу и 12 человек из контрольной группы: Cortex](https://doi.org/10.1016/j.cortex.2015.03.015)
+- [Узнавание слов у турнирных игроков в Скрэббл: Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Коуэн, о пределе кратковременной памяти: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Эрикссон, обзор о целенаправленной практике: Academic Emergency Medicine (2008)](https://doi.org/10.1111/j.1553-2712.2008.00227.x)
+- [Новик и Шерман, как люди решают анаграммы (2003)](https://doi.org/10.1080/02724980244000288)
+- [Обзор 65 исследований о времени суток: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Анализ 70 статей о недосыпе: Psychological Bulletin](https://doi.org/10.1037/a0018883)
+- [Фоновый шум и память на слова: Scientific Reports (2025)](https://doi.org/10.1038/s41598-025-85855-w)`,
       },
     ],
     backToBlog: 'Вернуться на блог',

@@ -24,97 +24,102 @@ export const contentByLocale: Record<string, LocaleContent> = {
     category: 'Language',
     readTime: '7 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Multilingual word game obsessive who spent six months learning Hebrew roots just to be less terrible at Israeli Scrabble nights.',
+    authorBio: 'Makes LexiClash, plays it in more than one language, and still gets excited every time three random letters turn out to be a root.',
     sections: [
       {
-        content: `Hebrew word games are fundamentally different from English ones. Not harder, not easier. Different at the DNA level.
+        content: `Hebrew word games work differently from English ones. I wouldn't call them harder or easier. The language is built in another way, and you notice it as soon as you look at a grid.
 
-In English, you scan a grid left to right, searching for letter patterns your brain has memorized. C-A-T. T-H-E. Pattern recognition feels automatic.
+In English, you scan for letter patterns you already know. C-A-T. T-H-E. After enough rounds it feels automatic.
 
-In Hebrew, your brain does something much stranger. It reconstructs words from consonant skeletons, mentally inserts vowels that are not written on the page, navigates a right-to-left reading direction that flips your spatial processing entirely, and recognizes that three seemingly random letters might share a root connecting them to dozens of different words. The cognitive load is fundamentally higher.
+In Hebrew, you're doing a few other things at once. You read from right to left. Most of the vowels aren't written, so you supply them yourself. And three letters that look random may turn out to be a root, which connects them to a whole group of other words.
 
-I fell in love with Hebrew word games two years ago at a Scrabble night in Tel Aviv. I walked in knowing 200 Hebrew words and lost spectacularly. But I understood something no textbook had ever made clear: how the Hebrew language actually works at a structural level, how roots and templates interlock, how native speakers instantly activate entire word families from three consonants.
+That last part is what makes Hebrew so much fun to play. Once you know how roots and patterns fit together, finding one word gives you a hint about the next. A textbook can explain the idea in a page, but a letter grid makes you use it, over and over, with a clock running.
 
-This article is about that understanding. Whether you are a native speaker curious about your language, a learner trying to level up, or a designer wondering how to build RTL word games, you will find something here. I am writing from the perspective of an obsessed outsider who spent two years learning to think in Hebrew.`,
+This article is for three kinds of readers: native speakers who are curious about how their own language behaves in a game, learners who want to get better, and designers who wonder what it takes to build a word game that runs from right to left. I work on one of those games, so the design part comes from real bugs.`,
       },
       {
-        title: 'The shoresh system: three letters unlock everything',
-        content: `The core difference between Hebrew and English: the shoresh (שורש), the three-letter root that carries a word's meaning.
+        title: 'The shoresh system: three letters open a family of words',
+        content: `The first thing to know is the shoresh (שורש), the root. Most Hebrew roots have three consonants, and they carry a general meaning.
 
-In English, "cat" and "catalog" are unrelated. In Hebrew, nearly every word derives from a three-letter root. Insert that root into different templates (mishkalim), and you generate a family of related words.
+In English, "cat" and "catalog" have nothing to do with each other. In Hebrew, verbs and a great many nouns are made by putting a root into a pattern, called a mishkal for nouns. Change the pattern and you get a related word.
 
-Take כ-ת-ב (K-T-V), meaning "write":
+Take כ-ת-ב (K-T-V), which has to do with writing:
 - כָּתַב (katav): he wrote
-- כּוֹתֵב (kotev): writes or writer
+- כּוֹתֵב (kotev): writes, or is writing
 - כְּתִיבָה (ktiva): the act of writing
-- מִכְתָּב (mikhtav): letter (correspondence)
-- כַּתָּב (katav): reporter
-- כְּתוֹבֶת (ktovet): address
+- מִכְתָּב (mikhtav): a letter you send
+- כַּתָּב (katav): a reporter
+- כְּתוֹבֶת (ktovet): an address
 - הַכְתָּבָה (hakhtava): dictation
 
-Eight words from three letters. That is what makes Hebrew word games intellectually thrilling. Spotting כ, ת, and ב scattered across a grid does not just mean "three letters." Your brain lights up: those three letters form a root. You know immediately that a family of words is hiding there, waiting to be formed by combining with the right surrounding letters.
+Seven words from three letters. Without vowel marks, "he wrote" and "reporter" are spelled exactly the same, כתב, so on a letter grid those two count as one.
 
-I once found seven different words from a single three-letter root in one round. My Israeli friend nodded and said, "Now you're thinking in Hebrew." Best compliment I've received.
+There's good evidence that roots matter to Hebrew readers. In [a 1997 study](https://doi.org/10.1037/0278-7393.23.4.829), people who were shown a root just before a word recognized and read that word faster when it came from the same root.
 
-The research backs this. Shimron's work on Hebrew reading psychology (2006) shows native speakers automatically activate all morphologically related forms when they encounter a root — their brains don't just retrieve individual words, they activate whole families. Learning that system is why root-based study beats traditional vocabulary drilling for Hebrew learners.`,
+You can use this directly. When you spot כ, ת and ב near each other, don't stop at the first word. Look at the letters around them. Is there a מ you could start from? A ה at the end? A ו or a י that fits in the middle? Each of those may turn the same root into another word. Not every root fits every pattern, so you'll make some guesses that don't exist, and that's part of learning how the system works.`,
       },
       {
         title: 'No vowels written, but your brain supplies them',
-        content: `Written Hebrew omits vowels. Native speakers simply know them. It's like reading "Cn y rd ths?" — except Hebrew speakers do it effortlessly because the language was designed this way.
+        content: `Everyday Hebrew leaves out most vowels. It's a bit like reading "Cn y rd ths?" in English, except that Hebrew readers do it all day without thinking about it.
 
-In formal texts, tiny dots and dashes (nikkud) mark vowels. In everyday Hebrew — newspapers, text messages, word games — the nikkud is absent. You're reading consonant skeletons, and your brain fills in the vowels.
+Small dots and dashes called nikkud can mark the vowels. You'll see them in children's books, poetry and prayer books. In newspapers, text messages and word games they're usually missing. A few letters help out: ו often stands for an o or u sound, and י for an i sound.
 
-For word games, the same consonant sequence can represent multiple words depending on vowel patterns. ד-ב-ר could be davar (thing), diber (spoke), dever (plague), or dvar (word of). Context usually disambiguates, but in a word game grid, context does not exist. Players must know all possible readings.
+For word games, this means that one string of letters can be several words. ד-ב-ר can be davar (a thing), dever (plague), or dvar (the word of). In a sentence you'd know which one is meant. On a grid there's no sentence, and luckily you don't need one: if the letters spell any valid word, they count.
 
-The information density is higher. Each letter carries semantic weight both as consonant and as an implied vowel pattern. Hebrew Scrabble players describe this as "reading between the letters." You are not just seeing what is there; you are seeing what could be there based on valid vowel patterns.
+It also means that spelling matters. "He spoke," diber, comes from the same root, but without nikkud it's normally written with an extra letter: דיבר. If your grid has no י, look for davar and not for diber.
 
-When I first started playing, I was terrible at this. I would see three consonants and freeze. My Israeli friends would see the same three letters and instantly think of four different words. The gap between beginner and native speaker is enormous, and it comes entirely from vowel intuition: automatic knowledge of which vowel patterns are valid in Hebrew. Rivka Ravid's research on Hebrew morphological spelling (2012) confirms this. Readers who internalize vowel patterns perform exponentially better at word recognition speed, reading fluency, and game performance.`,
+Hebrew words tend to look short on the page, since many vowels never show up. So three- and four-letter words go a long way. When you see three consonants, try reading them with different vowels in your head, a-a, then e-e, then o-e, and see whether one of them sounds like a word you know.
+
+If you're a beginner, this will be slow at first. Native speakers have been filling in those vowels since second grade or so. Playing untimed, or with a dictionary open next to you, is a perfectly good way to start.`,
       },
       {
         title: 'RTL design and why everything flips',
-        content: `Hebrew reads right-to-left. This single fact creates design challenges that are genuinely fascinating.
+        content: `Hebrew is read from right to left, and for anyone designing a game that one fact touches almost everything.
 
-Research from the University of Haifa (2018) shows Hebrew speakers have rightward spatial attention bias. English speakers show leftward bias instead. Hebrew players literally scan grids from the right side first, finding different words in different order.
+It may even affect where players look first. [A 2019 study](https://doi.org/10.3758/s13423-019-01703-9) compared 24 left-to-right readers in Australia with 23 right-to-left readers in Israel. The first group paid extra attention to the left side of space, the second group to the right side. The authors also found that this bias changes easily, so don't treat it as destiny. If you play in both directions, try starting your search from the side you usually ignore.
 
-For game designers, everything requires mirroring: arrows flip, shadows cast in opposite directions (LexiClash flips shadows from 4px to -4px), progress bars fill backward, animations slide in from the right. Text input requires special care. New letters appear left of the growing word, pushing rightward.
+For the interface, a lot has to be mirrored. Arrows point the other way. Progress bars fill from the right. In LexiClash the hard shadows flip as well, from 4px to -4px. When a player builds a word, each new letter appears to the left of the last one.
 
-The hardest part is bidirectional text. Hebrew passages that include English words, numbers, or abbreviations switch direction mid-line. This is not just cosmetic. In a game UI with animations and custom layouts, BiDi text requires careful manual testing. I have seen games clearly tested only in English. The Hebrew feels like wearing a shirt inside out.
+The hardest part is text that runs in two directions. Put an English name, a number or a link inside a Hebrew sentence and the direction changes in the middle of the line. Browsers handle most of that, but a custom layout with animations still has to be checked by eye, on a real phone, in Hebrew. A score like "50 / 6" can quietly turn into "6 / 50."
 
-The best Hebrew word games do not just work in RTL. They think in RTL. The UI feels native from the first moment. That is the differentiator.`,
+You can usually tell when a game was only tested in English. The Hebrew works, but it feels like wearing a shirt inside out. A good Hebrew game is laid out from the right from the very first screen.`,
       },
       {
         title: 'Word game culture and modern Hebrew slang',
-        content: `Israel has a word game culture as rich as any country. Scrabble (שבץ נא, "Shvatz Na") has a dedicated following. Hebrew crosswords (tashbetzim) are a Friday ritual. Friday newspapers produce celebrities like crossword designer Dan Orion.
+        content: `Israel plays too. Hebrew has its own version of Scrabble, שבץ נא (Shabetz Na), and crosswords, tashbetzim, are a familiar weekend habit. People who want something nastier can try the logic crossword, tashbetz higayon, where each clue is a small riddle of its own.
 
-The root system makes wordplay inevitable. When words share consonant patterns, double meanings abound. Israeli humor relies heavily on this. You see it in shop names and street art throughout Tel Aviv.
+The root system makes wordplay almost unavoidable. When so many words share their consonants, double meanings are everywhere, and you'll see them in jokes, headlines and shop names.
 
-Modern Hebrew constantly generates new words through its root system. The revival and modernization of Hebrew in the late 19th/20th centuries (Ben-Yehuda, Academy of the Hebrew Language) established the principle: new concepts fit into ancient root patterns. "Computer" (מחשב, makhshev) comes from the root ח-ש-ב (to think/calculate). "Electricity" (חשמל, khashmal) was pulled from an obscure biblical word in Ezekiel referring to a mysterious gleaming substance.
+Hebrew also had to invent a lot of words quickly. It became an everyday spoken language again only from the late 19th century, a revival linked above all with Eliezer Ben-Yehuda, and today the Academy of the Hebrew Language still proposes new words. Many of them put an old root into a familiar pattern. "Computer," מחשב (makhshev), comes from ח-ש-ב, which has to do with thinking and calculating. "Electricity," חשמל (khashmal), is a rare word from the book of Ezekiel, where it describes something glowing in the prophet's vision. The poet Yehuda Leib Gordon gave it its modern meaning in the 19th century.
 
-This means Hebrew has layers. Ancient words coexist with modern coinages constructed by the same morphological rules. A single game might include a word from the Torah sitting next to a word coined in 2015 for a smartphone concept that did not exist before. Players are essentially playing with linguistic archaeology.
+So a single board can hold a word from the Bible next to one that only makes sense since smartphones.
 
-Modern Hebrew slang is its own fascination. Words borrowed from Arabic (יאללה, yalla; אחלה, akhla), English (קול, cool), Russian (especially from 1990s immigration), and homegrown creations that playfully twist the root system. "Fraier" (sucker, from Yiddish) is culturally loaded. "Don't be a fraier" is practically a national motto. Social media accelerated Hebrew word creation. Words like לייקק (laikek, "to like"), תיירג (tairag, "to tag"), and שיירר (shairar, "to share") follow proper Hebrew morphological rules, fitting English concepts into Hebrew grammar.
+Then there's slang. Yalla (יאללה), akhla (אחלה) and sababa (סבבה) came from Arabic. "Fraier" (פראייר), a sucker, is usually traced to Yiddish, and nobody in Israel wants to be one. Borrowed words can even get Hebrew grammar: from "telephone" came the verb לטלפן (letalfen), to phone, with four root letters instead of three.
 
-A competitive Israeli Scrabble player once told me: "In English, you memorize words. In Hebrew, you understand structures. Once you know the patterns, new words are not surprises. They are predictions." That insight captures something essential about the Hebrew word game experience that you simply cannot get from studying grammar books alone.`,
+Whether a game accepts slang depends on its dictionary. It's worth trying once, just to find out. If a word is rejected, that doesn't mean it isn't real Hebrew. It only means that this particular list doesn't have it.`,
       },
       {
         title: 'Why you should play Hebrew word games (even if you are terrible)',
-        content: `Hebrew word games are harder than English ones. The learning curve is steeper, the cognitive demands higher, and native speakers have an enormous advantage from reading vowel-less consonants since childhood.
+        content: `If you're learning Hebrew, the start is steep. You have a new alphabet, a new direction, and vowels that refuse to show themselves. Native speakers will beat you for quite a while.
 
-But they are richer. More layered. More rewarding when things click.
+Play anyway, and make it easier for yourself:
 
-Finding a word in Hebrew feels like excavating something. You are uncovering a root that might be thousands of years old, recognizing a morphological pattern, reconstructing a word that existed in some form in biblical times and still works today in modern Hebrew. That is genuinely different from finding WORD in a grid.
+Learn roots together with words. When you meet a new word, look up its root, then find two more words from the same root. I like to write the three next to each other, so the shared letters stand out.
 
-If you have never played word games in Hebrew, start. You will be terrible. Everyone is at first. But somewhere between your first three-letter word and your first root-based revelation, you will understand what I mean. Hebrew word games are not just games. They offer a different way of seeing language itself, one that connects you to speakers across three thousand years of linguistic tradition.
+Learn a few patterns. Many action nouns look like כתיבה (writing), שמירה (guarding) or סגירה (closing): the three root letters with a י before the last one and a ה at the end. Once you see that shape, you can try it with other roots.
 
-And if you are a native Hebrew speaker who has been nodding along this whole article thinking "yeah, obviously," thank you for your patience. Now teach me the root for "gratitude." I know it starts with ת, and I will probably never get it right.`,
+Keep a list of short words. אב, אם, יד, ים, גן, דג. They fill the gaps while you look for something longer.
+
+Start without a timer, and turn it on when reading the letters no longer takes effort.
+
+Finding a word in Hebrew has a special flavor. The root you've just spotted may be thousands of years old, and it still works in a text message. That's different from finding WORD in a grid.
+
+One last example, because it shows how the system can fool you. The Hebrew for "thanks" is תודה (toda). It starts with ת, so you'd expect ת to belong to the root. It doesn't. The ת is part of the pattern, and the root is י-ד-ה, the same one you find in להודות (lehodot), to thank. If you're a native speaker who has been nodding along, thank you for your patience. תודה.`,
       },
       {
         content: `Sources:
-- Shimron, J. (2006). "Reading Hebrew: The Language and the Psychology of Reading It." Lawrence Erlbaum Associates.
-- Ravid, D. (2012). "Spelling Morphology: The Psycholinguistics of Hebrew Spelling." Springer.
-- University of Haifa (2018). Spatial attention bias in right-to-left vs left-to-right readers. Cognitive Psychology Research Lab.
-- Ben-Yehuda Project: Comprehensive online Hebrew dictionary and historical corpus.
-- Academy of the Hebrew Language: Official Hebrew word adoption and standardization body.`,
+- [Frost, Forster & Deutsch: roots and word recognition in Hebrew, Journal of Experimental Psychology: Learning, Memory, and Cognition (1997)](https://doi.org/10.1037/0278-7393.23.4.829)
+- [Reading direction and spatial attention in left-to-right and right-to-left readers: Psychonomic Bulletin & Review (2019)](https://doi.org/10.3758/s13423-019-01703-9)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -127,96 +132,117 @@ And if you are a native Hebrew speaker who has been nodding along this whole art
     category: 'שפה',
     readTime: 'זמן קריאה: 8 דקות',
     authorName: 'אוהד פישר',
-    authorBio: 'אובססיבי רב-לשוני של משחקי מילים שבילה שישה חודשים בלימוד שורשים עבריים רק כדי להיות פחות גרוע בערבי סקרבל ישראליים.',
+    authorBio: 'בונה את לקסיקלאש, משחק בו ביותר משפה אחת, ועדיין מתרגש בכל פעם ששלוש אותיות אקראיות מתגלות כשורש.',
     sections: [
       {
-        content: `משחקי מילים בעברית שונים במהותם מאנגלית. לא קשים יותר, לא קלים יותר — שונים. שונים ברמת DNA.
+        content: `משחקי מילים בעברית עובדים אחרת ממשחקי מילים באנגלית. לא הייתי אומר שהם קשים יותר או קלים יותר. השפה פשוט בנויה אחרת, ורואים את זה ברגע שמסתכלים על הלוח.
 
-באנגלית, סורקים לוח של אותיות והמוח מחפש דפוסים מוכרים: C-A-T, T-H-E. זה דפוס שהמוח ראה מיליון פעמים. זה קטגוריה, סדר, משהו מוכר.
+באנגלית מחפשים צירופי אותיות מוכרים: C-A-T, T-H-E. אחרי מספיק סיבובים זה נעשה אוטומטי.
 
-בעברית, המוח צריך לעשות משהו הרבה יותר מתוחכם. הוא צריך לשחזר מילים משלדי עיצורים — רק העצם, לא הבשר. הוא צריך להכניס מנטלית תנועות שלא כתובות בעמוד. הוא צריך לנווט כיוון קריאה ימין-לשמאל שמהפך את העיבוד המרחבי שלך כליל. ובשלב זה הוא צריך להזהות ששלוש אותיות אקראיות יכולות לחלוק שורש שמחבר אותן לעשרות מילים שונות לחלוטין. העומס הקוגניטיבי בסדר גודל שונה — גבוה יותר, מורכב יותר, עמוק יותר.
+בעברית קורים כמה דברים בבת אחת. קוראים מימין לשמאל. רוב התנועות לא כתובות, ומשלימים אותן לבד. ושלוש אותיות שנראות אקראיות יכולות להתגלות כשורש, שמחבר אותן לקבוצה שלמה של מילים אחרות.
 
-התאהבתי במשחקי מילים בעברית לפני בערך שנתיים. ערב סקרבל בתל אביב, 200 מילים בעברית בכל הספר שלי, הפסדתי בדרך מרהיבה. ארבע שעות של ריסוק. אבל בדרך החוצה הבנתי משהו שאף ספר לימוד לא הצליח להעביר: איך מערכת השורשים בעברית עובדת ממש, איך שלוש אותיות יכולות להיות מפתח לעשרות מילים, איך שפה שתקיימת אלפיים שנה ממרקרו נתפסת עדיין בחלק העמוק של המוח של הנוער הישראלי.`,
+החלק האחרון הוא מה שעושה את המשחק בעברית לכיף כזה. מי שרואה איך שורשים ומשקלים משתלבים מקבל רמז מכל מילה שמצא: כנראה מסתתרת לידה עוד אחת. דוברי עברית עושים את זה בלי לשים לב. ספר לימוד יכול להסביר את הרעיון בעמוד אחד, אבל לוח אותיות מכריח להשתמש בו שוב ושוב, עם שעון שרץ ברקע.
+
+המאמר הזה מיועד לדוברי עברית שסקרנים לדעת איך השפה שלהם מתנהגת במשחק, למי שלומד עברית ורוצה להשתפר, ולמי שמעצב משחקים ותוהה מה צריך כדי שמשחק מילים יעבוד מימין לשמאל. אני עובד על משחק כזה, אז חלק העיצוב נשען על באגים אמיתיים.`,
       },
       {
-        title: 'שורשים: שלוש אותיות שפותחות דלתות רבות',
-        content: `ההבדל הגדול בין עברית לאנגלית: השורש.
+        title: 'שורשים: שלוש אותיות שפותחות משפחה של מילים',
+        content: `מתחילים בשורש. לרוב השורשים בעברית יש שלוש אותיות, והן נושאות משמעות כללית.
 
-באנגלית, CAT ו-CATALOG לא קשורות זו לזו אלא בהקרנה ובמקרה. בעברית, כל מילה כמעט בשפה מגיעה משורש תלת-אותי שנושא משמעות ליבה. אתה לא זוכר את המילה. אתה מבין את המערכת.
+באנגלית אין שום קשר בין CAT ל-CATALOG. בעברית, הפעלים והרבה מאוד משמות העצם נוצרים כשמכניסים שורש לתוך תבנית: בניין לפעלים, משקל לשמות. מחליפים תבנית, ומקבלים מילה קרובה.
 
-קחו כ-ת-ב, השורש של כתיבה: כָּתַב (הוא כתב), כּוֹתֵב (כותב), כְּתִיבָה (כתיבה, הפעולה), מִכְתָּב (מכתב, המשהו שנכתב), כַּתָּב (כתב, מישהו שכותב), כְּתוֹבֶת (כתובת), הַכְתָּבָה (הכתבה, שיעורים), תַּכְתִּיב (תיעוד). שמונה מילים שונות לחלוטין. שלוש אותיות בודדות.
+קחו למשל את כ-ת-ב, השורש של הכתיבה:
+- כָּתַב: מה שהוא עשה אתמול
+- כּוֹתֵב: מה שהוא עושה עכשיו
+- כְּתִיבָה: הפעולה עצמה
+- מִכְתָּב: מה ששולחים בדואר
+- כַּתָּב: מי שעובד בעיתון
+- כְּתוֹבֶת: לאן שולחים את המכתב
+- הַכְתָּבָה: מה שהמורה עושה ליד הלוח
+- תַּכְתִּיב: הוראה שכופים על מישהו מלמעלה
 
-Shimron (2006) מצא שדוברי עברית ילידים מפעילים באופן אוטומטי את כל הצורות המורפולוגיות הקשורות כשהם נתקלים בשורש. המוח לא מחפש מילה אחת — הוא מפעיל משפחה שלמה של צורות, הברות, קשרים. זה למה לימוד שורשים מכה ממש על חזרה מילה-מילה. אתה לא שוכר חמש מילים, אתה שולט בשיטה שיוצרת חמישים.
+שמונה מילים משלוש אותיות. בלי ניקוד, כָּתַב וכַּתָּב נכתבות בדיוק אותו דבר, ולכן על לוח אותיות הן נספרות כמילה אחת.
 
-כששחקנים רואים כ, ת, ב על לוח בסדר כלשהו, המוח דולק. זה שורש. יודעים מיד שיש משפחה של מילים מתחבאת בתוך הרשת. השאלה היא איזו מילה בדיוק אפשר ליצור עם שאר האותיות, איזה דפוס משקלים משתלב.
+יש ראיות לכך ששורשים חשובים לקוראי עברית. [במחקר מ-1997](https://doi.org/10.1037/0278-7393.23.4.829) הציגו לאנשים שורש רגע לפני מילה, והם זיהו וקראו את המילה מהר יותר כשהיא נגזרה מאותו שורש.
 
-פעם מצאתי שבע מילים שונות משורש אחד בסיבוב אחד. החברה הישראלית שלי הנהנה — לא בהנצחה, אלא בהכרה של משהו. אמרה: "עכשיו את חושבת בעברית." זו אחת המחמאות הכי טובות שקיבלתי.`,
+אפשר להשתמש בזה ישירות. ראיתם כ, ת ו-ב קרובות זו לזו? אל תעצרו במילה הראשונה. הסתכלו מסביב. יש מ שאפשר להתחיל ממנה? ה בסוף? ו או י שנכנסות באמצע? כל אחת מהן עשויה להפוך את אותו שורש למילה נוספת. לא כל שורש משתלב בכל תבנית, אז תנחשו לפעמים מילים שלא קיימות. זה חלק מהעניין.`,
       },
       {
-        title: 'ללא תנועות, ללא בעיה (יותר או פחות)',
-        content: `עברית כתובה בדרך כלל בלי תנועות. כשקוראים עיתון, הודעות ב-WhatsApp, או משחקי מילים — אין ניקוד. רק עיצורים קשים. דוברי עברית ילידים פשוט... יודעים את התנועות. הן בתוך הנוירונים שלהם.
+        title: 'בלי תנועות, בלי בעיה (פחות או יותר)',
+        content: `בעברית של יום-יום רוב התנועות לא כתובות. בעיתון, בהודעות וואטסאפ ובמשחקי מילים אין בדרך כלל ניקוד, ואנחנו משלימים אותו בלי לחשוב. אותיות כמו ו ו-י עוזרות: ו מסמנת הרבה פעמים תנועת o או u, ו-י מסמנת i.
 
-עבור שחקנים חדשים, זה מלחמה. אותו רצף עיצורים יכול להיות מילים שונות לחלוטין: ד-ב-ר יכול להיות דָּבָר (דבר, משהו), דִּבֵּר (דיבר, כמו הפועל), דֶּבֶר (דבר, כמו המגיפה), או דְּבַר (דבר, כמו נטיה או ניסוח). ללא קשר בלוח משחק. שחקנים צריכים להכיר את כל הקריאות האפשריות.
+במשחק מילים המשמעות היא שרצף אחד של אותיות יכול להיות כמה מילים. ד-ב-ר יכול להיות דָּבָר (משהו), דֶּבֶר (המגפה) או דְּבַר (כמו ב"דבר המערכת"). במשפט היה ברור למה הכוונה. על לוח אין משפט, ולמזלנו גם לא צריך: אם האותיות יוצרות מילה תקפה כלשהי, היא נספרת.
 
-צפיפות המידע גבוהה יותר. כל אות עברית נושאת משקל סמנטי גדול יותר מאחרונה באנגלית. היא עיצור, ובו-זמנית היא מרומזת של דפוס תנועות אפשרי — מוקד של אפשרויות.
+זה גם אומר שהכתיב חשוב. "הוא דיבר" בא מאותו שורש, אבל בכתיב מלא הוא נכתב עם י: דיבר. אין י בלוח? חפשו "דבר" ולא "דיבר".
 
-Ravid (2012) אישר בשנות התיעוד שלה על קריאה עברית: קוראים שאנטגרו תבניות תנועות מסודרות מבצעים טוב יותר בהכרת מילים, בקלילות קריאה, וביצוע משחקים. שחקני סקרבל עבריים מתארים את החוויה כ"קריאה בין האותיות." אתה לא רק רואה מה יש שם על העמוד — אתה רואה מה יכול להיות שם, אילו צורות אפשריות גלומות.`,
+מילים בעברית נוטות להיראות קצרות, כי הרבה תנועות פשוט לא מופיעות. לכן מילים בנות שלוש וארבע אותיות שוות כאן הרבה. ראיתם שלושה עיצורים? נסו לקרוא אותם בראש בתנועות שונות: פעם כמו "דָּבָר", פעם כמו "יֶלֶד", פעם כמו "בֹּקֶר". לפעמים אחת מהן נשמעת פתאום כמו מילה שאתם מכירים.
+
+מי שרק מתחיל ללמוד עברית ירגיש שזה איטי בהתחלה, וזה טבעי. דוברי עברית משלימים תנועות מאז בית הספר היסודי. לשחק בלי טיימר, או עם מילון פתוח ליד, זו דרך מצוינת להתחיל.`,
       },
       {
-        title: 'RTL: כשכל מה שידעתם על עיצוב התהפך',
-        content: `עברית קוראים ימין לשמאל. זה אני לא מומציא. מחקר אוניברסיטת חיפה (2018) מצא שדוברי עברית מציגים הטיית קשב מרחבית ימינה — תשומת לב ראשונה הולכת לצד הימני של העמוד. דוברי אנגלית מציגים הטיה שמאלה. כתוצאה, שחקנים עבריים סורקים לוחות אחרת מהתחלה. הם מתחילים מימין.
+        title: 'RTL: כשכל מה שידעתם על עיצוב מתהפך',
+        content: `עברית קוראים מימין לשמאל, ולמי שמעצב משחק העובדה הזו נוגעת כמעט בכל דבר.
 
-לעיצוב משחקים, זה משמעות: כל אלמנט צריך היפוך. חצים ניווט הולכים הפוך. סרגלי התקדמות מתמלאים מימין לשמאל. צללים (LexiClash משנה את העומק מ-4px → -4px). קלט מילים צריך טיפול מיוחד — כל אות חדשה מופיעה משמאל, דוחפת את המילה ימינה. אנימציות צריכות לכבד את הכיוון.
+ייתכן שהיא משפיעה גם על המקום שבו שחקנים מסתכלים קודם. [מחקר מ-2019](https://doi.org/10.3758/s13423-019-01703-9) השווה בין 24 אנשים באוסטרליה שקוראים משמאל לימין לבין 23 אנשים בישראל שקוראים מימין לשמאל. הקבוצה הראשונה נתנה תשומת לב עודפת לצד שמאל, והשנייה לצד ימין. החוקרים מצאו גם שההטיה הזו משתנה בקלות, אז אל תתייחסו אליה כגזירת גורל. אם אתם משחקים בשתי שפות, נסו להתחיל לחפש דווקא מהצד שאתם נוטים לפספס.
 
-החלק הקשה ביותר: טקסט דו-כיווני. כשעברית כוללת מילים אנגליות, מספרים, קיצורים, או URLs, כיוון המוטות משתנה באמצע השורה. זה לא קוסמטי. בUI מורכב עם אנימציות וטיפול מיקום עדין, זה דורש בדיקה ידנית בעקביות אמיתית על התקן.
+בממשק עצמו צריך להפוך הרבה דברים. חצים מצביעים לכיוון השני. סרגלי התקדמות מתמלאים מימין. בלקסיקלאש גם הצללים הקשיחים מתהפכים ונופלים לצד השני. וכשהשחקן בונה מילה, כל אות חדשה מופיעה משמאל לקודמת.
 
-ראיתי משחקים שברור הם נבדקו רק באנגלית. העברית מרגישה כמו לבוש חולצה הפוך — טכנית זה עובד, אבל השגיאה פשוטה לגמרי ברורה לכל דובר עברי.`,
+החלק הקשה ביותר הוא טקסט דו-כיווני. שימו שם באנגלית, מספר או קישור בתוך משפט בעברית, והכיוון מתחלף באמצע השורה. הדפדפן מטפל ברוב המקרים, אבל עיצוב מיוחד עם אנימציות צריך לבדוק בעיניים, בטלפון אמיתי ובעברית. תוצאה כמו "50 / 6" יכולה להפוך בשקט ל"6 / 50".
+
+קל לזהות משחק שנבדק רק באנגלית. העברית עובדת, אבל זה מרגיש כמו חולצה שלבשו הפוך. משחק טוב בעברית מסודר מימין כבר מהמסך הראשון.`,
       },
       {
         title: 'תרבות עברית וסלנג מודרני',
-        content: `לישראל יש תרבות משחקי מילים עשירה ועדינה בכל הדורות. את סקרבל מכירים בארץ בשם שבץ נא, ובגרסה העברית הוא משחק קופסה של ערבי שישי בהרבה בתים. תחרויות רשמיות דווקא נערכות באנגלית. התשבץ של סוף השבוע בעיתון הוא כמעט מסורת, ומי שאוהב אתגר קשה יותר עובר לתשבץ היגיון, שבו כל הגדרה היא חידה קטנה בפני עצמה.
+        content: `את סקרבל מכירים בארץ בשם שבץ נא, ובהרבה בתים יש קופסה כזו בארון. תשבץ של סוף השבוע הוא הרגל ותיק, ומי שאוהב אתגר קשה יותר עובר לתשבץ היגיון, שבו כל הגדרה היא חידה קטנה בפני עצמה.
 
-השורשים הופכים משחקי מילים בלתי נמנעים. מילים חולקות דפוסי עיצור בתדירות גבוהה. כפל משמעויות, משחקי שמות, מטפורות — בכל מקום. ההומור הישראלי תלוי בהרבה בזה. תראה את זה ברחובות, בשמות חנויות, בשמות סרטים, בדיונים בטוויטר בן-אדם לדקה.
+השורשים הופכים משחקי מילים לכמעט בלתי נמנעים. כשכל כך הרבה מילים חולקות את אותן אותיות, כפל משמעות מחכה בכל פינה. רואים את זה בבדיחות, בכותרות ובשמות של חנויות.
 
-עברית מודרנית יוצרת מילים בכוונה — לא בהשראה, אלא בתכנון. בן-יהודה וההאקדמיה ללשון העברית קבעו עיקרון בן מאה שנה: מושגים חדשים לא יוסרו מ-English. הם יתאימו לתוך דפוסי שורש קדומים. "מחשב" (makhshev) — ח-ש-ב שורש של לחשוב, לחשב. "חשמל" (khashmal) — נתון מעברית קדומה בספר יחזקאל, מקום אחד בלבד, תיאור חומר נוצץ בלי שימוש מודרני עד שהאקדמיה הציצה לשם.
+העברית גם הייתה צריכה להמציא הרבה מילים בזמן קצר. היא חזרה להיות שפת דיבור יומיומית רק מסוף המאה ה-19, תחייה שמזוהה בעיקר עם אליעזר בן-יהודה, והאקדמיה ללשון העברית ממשיכה להציע מילים גם היום. הרבה מהן לוקחות שורש ישן ומכניסות אותו לתבנית מוכרת. "מחשב" בא מהשורש ח-ש-ב, של לחשוב ולחשב. "חשמל" היא מילה נדירה מספר יחזקאל, שם היא מתארת משהו זוהר בחזון של הנביא. המשורר יהודה לייב גורדון נתן לה את המשמעות המודרנית במאה ה-19.
 
-שחקנים נתקלים בשכבות היסטוריות עמוקות. מילה מן התורה על אותו לוח משחק כמו מטבע מ-2015 עבור פיצ'ר בסמארטפון. צבא תורם מאוד לסלנג — מילים כמו "גרבי" (רע), "משופשף" (מנוסה, בזול), "סמנכ"ל" (סגן מנהל כללי) נולדו בתרבות צבאית תוך שלוש שנים והגרו לשימוש כללי.`,
+כך יכולה להופיע על לוח אחד מילה מהתנ"ך ליד מילה שלא היה לה שום מובן לפני הסמארטפון.
+
+ויש גם סלנג. "יאללה", "אחלה" ו"סבבה" הגיעו מערבית. "פראייר" מיוחסת בדרך כלל ליידיש, ואף אחד כאן לא רוצה להיות כזה. גם הצבא תרם את שלו, למשל "פז"ם", שהתחיל כראשי תיבות והפך למילה לכל ותק שהוא. ומילים זרות מקבלות דקדוק עברי: מ"טלפון" נולד הפועל "לטלפן", עם ארבע אותיות שורש במקום שלוש.
+
+אם משחק מקבל סלנג, זה תלוי במילון שלו. שווה לנסות פעם אחת. מילה שנדחתה היא עדיין עברית, היא פשוט לא ברשימה הזו.`,
       },
       {
         title: 'טיפים ללומדי עברית',
-        content: `אם לומדים עברית כשפה שנייה, משחקי מילים אינם קריאה שפירסום — הם כלי הכשרה עדין וממוקד. הנה מה שעובד בפועל:
+        content: `אם אתם לומדים עברית כשפה שנייה, משחק מילים יכול להיות תרגול נחמד ליד השיעורים, הקריאה והשיחות. כמה רעיונות:
 
-למדו שורשים קודם כל, לא מילים בודדות. זו ההחלטה הכי גדולה שאפשר לקבל. כשנתקלים במילה חדשה, עצרו. מצאו את השורש תלת-אותי שלה. אחר כך חפשו חמש מילים אחרות מאותו שורש. פתאום למדתם משפחה שלמה של קשרים, לא טאיל בודד על הצד.
+למדו שורשים יחד עם המילים. נתקלתם במילה חדשה? מצאו את השורש שלה, ואז חפשו עוד שתי מילים מאותו שורש. כתבו את שלושתן זו ליד זו, כדי שהאותיות המשותפות יבלטו.
 
-התחילו עם שורשים בתדירות גבוהה. בערך חמישה מאות שורשים מכסים את רוב עברית יומיומית — כ-ת-ב, ל-מ-ד, ד-ב-ר, ש-מ-ע, ר-א-ה. הם בכל מקום בכל משחק, בכל דיוג.
+התחילו בשורשים שפוגשים כל יום: כ-ת-ב, ל-מ-ד, ד-ב-ר, ש-מ-ע, ר-א-ה. תראו אותם בכותרות, בהודעות, וגם על הלוח.
 
-כשמשחק תומך בניקוד (תנועות מסומנות בדיוק), השתמשו בהם בהתחלה. זה מוריד עומס קוגניטיבי משמעותי. אתה יכול להתמקד בשורשים עצמם. כשמשתפרים, כבו את הניקוד. עצרו לקרוא רק עם עיצורים. זו הנקודה שבה זה הופך לקשה — וקשה הוא שבו זה מועיל.
+אם המשחק תומך בניקוד, הפעילו אותו בהתחלה. כשהקריאה נעשית קלה יותר, כבו אותו.
 
-שימו לב למשקלים (תבניות מורפולוגיות). ת___ה בהתחלה סיימה יוצרת שמות פעולה: תהליכה, תנועה, תרגילה. ה____ה יוצרת שמות סוגה: התנצלות, התקפה. דפוסים כאלה עוזרים לחזות מילים תקפות ללא זכרון טהור. זה כמו ללמוד תחביר נוסחה.
+שימו לב לתבניות. הרבה שמות פעולה נראים כמו כתיבה, שמירה וסגירה: שלוש אותיות השורש, י לפני האחרונה וה בסוף. תבנית אחרת נראית כמו הכתבה, הזמנה והפתעה, עם ה בהתחלה וה בסוף. וסיומת ־ות יוצרת הרבה מילים מופשטות, כמו ילדות וחברות. מי שמזהה תבנית יכול לנסות אותה עם שורשים נוספים.
 
-אל תפחדו מסלנג מודרני. "סבבה," "יאללה," "חפיף" — כולן מילים עבריות אמיתיות עם שורשים אמיתיים. צבא, טכנולוגיה, מדיה חברתית — הם יצרו שכבות שלמות של עברית חדשה שהשפה תלויה בה כעת.
+אספו מילים קצרות: אב, אם, יד, ים, גן, דג. הן ממלאות את החורים בזמן שמחפשים משהו ארוך יותר.
 
-משחקי מילים מכריחים קריאה מהירה בגלל הזמן המוגבל. אתה לא יכול להושקע שלושים שניות בכל מילה עם טיימר דוקק מעליך. הלחץ הזה הוא בסך הכל יתרון מובנה — הוא מאמן זיהוי אוטומטי. אתה חוזר שוב ושוב להתבוניים בדפוסים. הם נתפסים בהדרגה בתוך הנוירונים.
+שחקו בהתחלה בלי טיימר. הלחץ יכול להיות כיף, אבל רק אחרי שזיהוי האותיות כבר לא דורש מאמץ.
 
-בשלב כלשהו אתה תפסיד הרבה מאוד. חודשים, אולי. אם אתה לומד בצורה רצינית, תפסיד מול דוברים ילידים שחקו כל חייהם בלי לשפר. זה בסדר לחלוטין. זה צפוי. כל משחק מלמד משהו חדש. למידה מצטברת. היא איטית מטבעה. אבל היא עובדת.`,
+ואל תפחדו מסלנג. "סבבה" ו"יאללה" תשמעו ברחוב הרבה לפני שתפגשו אותן בספר לימוד.
+
+בהתחלה תפסידו הרבה, ולמי שמשחק מול אנשים שגדלו עם השפה זה צפוי. אחרי כל סיבוב בחרו מילה אחת שפספסתם ובדקו מה היא אומרת. מילה אחת מספיקה. אפשר גם לרשום אותה במחברת ולהשתמש בה באותו יום במשפט אמיתי, נגיד בהודעה לחבר.`,
       },
       {
-        title: 'למה אני חוזרת למשחקי מילים בעברית',
-        content: `למדתי עברית בהתחלה בגלל חברה. המשכתי בגלל משחקי מילים. שורשים שינו איך אני חושבת על שפות בכלל — איך הן בנויות, איך זיכרון עובד בתוך שפה. קריאה ללא ניקוד אימנה זיהוי דפוסים בקצב שלא הרגשתי קודם. RTL חשפה הטיות מרחביות שלא הכרתי שיש.
+        title: 'למה אני חוזר למשחקי מילים בעברית',
+        content: `כי שורשים משנים את הדרך שבה אני מסתכל על מילים. אחרי כמה סיבובים אני כבר לא רואה רק "מחברת" על השולחן. אני רואה את ח-ב-ר, ואיתו חבר, חיבור ותחבורה, ותוהה איך הגיעו כולם לאותה משפחה.
 
-משחקי מילים בעברית קשים ממש. עקומת לימוד תלולה. דרישות קוגניטיביות גבוהות. נטיב הדוברים הילידים גדול. אבל עשירים יותר בהרבה. למצוא מילה בעברית מרגיש כמו חפירה ארכיאולוגית — אתה לא פשוט מוצא טאיל מודרני, אתה מוצא שורש משלוש אלפים שנה שעדיין עובד, שעדיין משאיר משקל עמוק, שעדיין מכיל משהו.
+זה לא תמיד קל. לוח בעברית יכול להיראות ריק לגמרי דקה שלמה, ואז שלוש אותיות מתחברות ופתאום יש שם ארבע מילים. הרגע הזה שווה את הדקה.
 
-זה זה הדבר הכי טוב בעברית כשפת משחק. בכל סיבוב אתה משחק לא רק כדי לנצח אבל כדי להבין שכבה נוספת של שפה שהתחזקה כל כך במשך דורות רבים. כל מילה היא קשר קטן לדברים שדברים היהודיים אמרו בדרך החזרה למקום הרחוק של זכרון.
+ויש כאן משהו שלא מוצאים בכל שפה. השורש שזיהיתם עכשיו יכול להיות בן אלפי שנים, והוא עדיין עובד בהודעת וואטסאפ. למצוא מילה כזו מרגיש קצת כמו חפירה ארכאולוגית, רק בלי האבק.
 
-ואם דוברי עברית ילידים הנהנתם לאורך הטקסט הזה וחשבתם "כן, ברור, זה טרוויאלי" — תודה על ההסבלנות המדהימה שלכם. עכשיו בואו תלמדו אותי את השורש של "הכרת תודה." אני יודעת שהוא מתחיל בנו"ן, ייתכן שיש שם ו' או י' או אולי שם שניים מהם. "נ-ד-ה"? "ש-כ-ר"? אני לא בטוחה בכלל. עזרו לי.`,
+אם אתם דוברי עברית ורוצים לראות את השפה שלכם במבט טרי, נסו תרגיל קטן: שחקו סיבוב שבו אתם מחפשים רק מילים משורש אחד. אחר כך עברו לשורש אחר. זה קשה יותר ממה שזה נשמע, ומגלים בדרך מילים ששכחתם שאתם מכירים. אפשר גם לשחק את זה בזוג, כל אחד עם שורש משלו, ולראות מי מוצא משפחה גדולה יותר.
+
+ודוגמה אחרונה, כי היא מראה איך המערכת יכולה לבלבל. מה השורש של "תודה"? המילה מתחילה ב-ת, אז מתבקש לחשוב שה-ת שייכת לשורש. היא לא. ה-ת היא חלק מהתבנית, והשורש הוא י-ד-ה, אותו שורש של "להודות" ושל "הודיה".
+
+ואם הנהנתם לאורך כל הטקסט וחשבתם "כן, ברור", תודה על הסבלנות. עכשיו אתם גם יודעים מאיפה היא באה.`,
       },
       {
         content: `מקורות:
-- Shimron, J. (2006). "Reading Hebrew: The Language and the Psychology of Reading It." Lawrence Erlbaum Associates.
-- Ravid, D. (2012). "Spelling Morphology: The Psycholinguistics of Hebrew Spelling." Springer.
-- אוניברסיטת חיפה (2018). Spatial attention bias in right-to-left vs left-to-right readers. Cognitive Psychology Research Lab.
-- בן-יהודה, א. פרויקט בן-יהודה — מילון עברי מקוון מקיף וקורפוס היסטורי.
-- האקדמיה ללשון העברית — גוף אימוץ ותקנון מילים רשמי.`,
+- [פרוסט, פורסטר ודויטש: שורשים וזיהוי מילים בעברית, Journal of Experimental Psychology: Learning, Memory, and Cognition (1997)](https://doi.org/10.1037/0278-7393.23.4.829)
+- [כיוון הקריאה וקשב מרחבי אצל קוראים משמאל לימין ומימין לשמאל: Psychonomic Bulletin & Review (2019)](https://doi.org/10.3758/s13423-019-01703-9)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -229,94 +255,93 @@ Ravid (2012) אישר בשנות התיעוד שלה על קריאה עברית:
     category: 'Språk',
     readTime: '12 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Flerspråkig ordspelsentusiast som ägnade sex månader åt att lära sig hebreiska rötter bara för att vara mindre dålig på israeliska Scrabble-kvällar.',
+    authorBio: 'Bygger LexiClash, spelar det på mer än ett språk och blir fortfarande lycklig varje gång tre slumpmässiga bokstäver visar sig vara en rot.',
     sections: [
       {
-        content: `Jag ska avslöja en hemlighet som hebreiska ordspelsspelare redan känner till: att spela ordspel på hebreiska är en fundamentalt annorlunda upplevelse jämfört med att spela på engelska. Inte svårare, inte lättare — annorlunda. Strukturellt annorlunda på DNA-nivå.
+        content: `Att spela ordspel på hebreiska är en annan upplevelse än att spela på engelska eller svenska. Jag skulle inte kalla det svårare eller lättare. Språket är byggt på ett annat sätt, och det märks så fort du tittar på brädet.
 
-På engelska tittar du på ett bokstavsrutnät och din hjärna söker efter bekanta mönster. C-A-T, T-H-E. Du skannar vänster till höger, uppifrån och ner.
+På engelska letar du efter bokstavsmönster du redan känner till. C-A-T, T-H-E. Efter tillräckligt många rundor går det av sig självt.
 
-På hebreiska måste din hjärna göra något mycket mer intressant. Den måste rekonstruera ord från konsonantskelett, mentalt infoga vokaler som inte finns där, navigera en höger-till-vänster läsriktning, och — det här är den vilda delen — inse att tre till synes slumpmässiga bokstäver kan dela en rot som kopplar dem till dussintals olika ord.
+På hebreiska händer flera saker samtidigt. Du läser från höger till vänster. De flesta vokaler skrivs inte ut, så du får lägga till dem själv. Och tre bokstäver som ser slumpmässiga ut kan visa sig vara en rot, som binder ihop dem med en hel grupp andra ord.
 
-Jag blev kär i hebreiska ordspel för ungefär två år sedan, när en israelisk vän bjöd in mig till en Scrabble-kväll i Tel Aviv. Jag gick in med kanske 200 hebreiska ord. Jag gick ut fyra timmar senare efter att ha förlorat spektakulärt, men med en förståelse för hur det hebreiska språket fungerar som ingen lärobok hade gett mig.`,
+Det sista är det som gör hebreiska så roligt att spela. När du ser hur rötter och mönster passar ihop ger varje ord du hittar en ledtråd till nästa. Jag arbetar med ett ordspel som finns på hebreiska, så den här guiden handlar både om språket och om vad som händer när ett spel ska fungera från höger till vänster.`,
       },
       {
-        title: 'Varför Hebreiska Är Speciellt: Shoresh-systemet',
-        content: `Varje hebreisk ordspelsspelare behöver förstå ett koncept utan riktig motsvarighet på engelska: shoresh (שורש), eller rotsystemet.
+        title: 'Därför är hebreiska speciellt: shoresh-systemet',
+        content: `Det första du behöver känna till är shoresh (שורש), roten. De flesta hebreiska rötter har tre konsonanter som bär en allmän betydelse.
 
-På engelska är ord mestadels godtyckliga sekvenser. På hebreiska härstammar nästan varje ord från en trebokstavsrot som bär en kärnbetydelse. Genom att sätta in roten i olika mönster (mishkalim) genererar du en familj av relaterade ord.
+Verb och väldigt många substantiv bildas genom att roten sätts in i ett mönster. För substantiv kallas mönstret mishkal. Byter du mönster får du ett besläktat ord.
 
-Ta roten כ-ת-ב (K-T-V), relaterad till skrivande: katav (skrev), kotev (skriver), ktiva (skrivning), mikhtav (brev), katav (reporter), ktovet (adress). Åtta ord, alla från tre bokstäver.
+Ta roten כ-ת-ב (K-T-V), som har med skrivande att göra: katav (skrev), kotev (skriver), ktiva (skrivande), mikhtav (brev), katav (reporter), ktovet (adress). Sex ord från tre bokstäver. "Skrev" och "reporter" stavas likadant utan vokaltecken, כתב, så på ett bräde räknas de som ett och samma ord.
 
-Föreställ dig att du spelar och ser bokstäverna כ, ת och ב utspridda på brädet. Din hjärna tänds: de tre bokstäverna är en rot. Du vet omedelbart att det finns en ordfamilj gömd i den kombinationen.
+Det finns forskning som visar att rötter betyder något för hebreiska läsare. [I en studie från 1997](https://doi.org/10.1037/0278-7393.23.4.829) fick deltagarna se en rot precis före ett ord. De kände igen och läste ordet snabbare när det kom från samma rot.
 
-Det här är vad som gör hebreiska ordspel intellektuellt spännande. Varje rot du känner igen är en nyckel som öppnar flera dörrar.`,
+Det kan du ha nytta av. Ser du כ, ת och ב nära varandra, nöj dig inte med det första ordet. Titta på bokstäverna runt omkring. Finns det ett מ att börja med? Ett ה på slutet? Ett ו eller י som passar i mitten? Alla rötter passar inte i alla mönster, så en del gissningar blir fel.`,
       },
       {
-        title: 'Inga Vokaler, Inga Problem (Nåja, Vissa Problem)',
-        content: `Skriven hebreiska inkluderar mestadels inte vokaler. Bokstäverna du ser är konsonanter. Vokalerna är underförstådda. Det är som att läsa "Kn d läs dnn mnnng?" — fast hebreisktalande gör det utan ansträngning.
+        title: 'Inga vokaler, inga problem (nåja, några problem)',
+        content: `I vardaglig hebreiska skrivs de flesta vokaler inte ut. Det är lite som att läsa "Kn d ls dtt?" på svenska, fast hebreiska läsare gör det hela dagarna utan att tänka på det. Små prickar och streck som kallas nikkud kan visa vokalerna, till exempel i barnböcker och poesi, men i tidningar och ordspel saknas de oftast.
 
-För ordspel skapar detta en fascinerande dynamik. Samma konsonantsekvens kan representera olika ord beroende på vilka vokaler du sätter in. Bokstäverna ד-ב-ר kan vara davar (sak), diber (talade), dever (pest), eller dvar (ord av).
+För ordspel betyder det att samma bokstäver kan vara flera ord. ד-ב-ר kan vara davar (sak), dever (pest) eller dvar (ordet från). I en mening hade du vetat vilket som menas. På ett bräde behöver du inte veta det: bildar bokstäverna något giltigt ord så räknas det.
 
-Informationstätheten i hebreiska bokstäver är högre. Varje bokstav bär mer semantisk vikt. Det gör att hebreiska ordspel känns mer komprimerade, mer koncentrerade.
+Stavningen spelar roll också. "Han talade", diber, kommer från samma rot men skrivs utan vokaltecken normalt med en extra bokstav: דיבר. Saknas י på brädet är det davar du ska leta efter.
 
-Jag har hört hebreiska Scrabble-spelare beskriva det som "att läsa mellan bokstäverna." Du ser inte bara vad som finns där — du ser vad som kan finnas där.`,
+Många hebreiska ord ser korta ut på papper. Ser du tre konsonanter kan du därför pröva dem med olika vokaler i huvudet, a-a, sedan e-e, sedan o-e, och lyssna efter något du känner igen.`,
       },
       {
-        title: 'RTL: När Allt Du Vet Om Layout Är Fel',
-        content: `Hebreiska skrivs och läses höger till vänster. Det skapar en kaskad av designutmaningar.
+        title: 'RTL: när allt du vet om layout är fel',
+        content: `Hebreiska läses från höger till vänster, och för den som designar ett spel påverkar det nästan allt.
 
-Forskning från Haifas universitet (2018) fann att hebreisktalande visar en högerriktad uppmärksamhetsbias, medan engelsktalande visar vänsterbias. Hebreiska spelare tittar bokstavligen annorlunda på ett bokstavsrutnät.
+Det kan till och med påverka var spelaren tittar först. [En studie från 2019](https://doi.org/10.3758/s13423-019-01703-9) jämförde 24 personer i Australien som läser från vänster med 23 personer i Israel som läser från höger. Den första gruppen gav vänstra sidan extra uppmärksamhet, den andra gruppen den högra. Forskarna såg också att den här vanan lätt går att ändra. Spelar du på båda hållen kan du prova att börja leta från den sida du brukar missa.
 
-UI-element behöver spegelvändas. Navigationspilar, framstegsbalkar, skuggriktningar — allt som antyder riktning behöver speglas. Textinmatning och ordbildning behöver särskild hantering. Animationer behöver respektera riktning.
+I gränssnittet behöver mycket speglas. Navigationspilar, förloppsindikatorer, skuggor och animationer byter håll. När spelaren bygger ett ord hamnar varje ny bokstav till vänster om den förra.
 
-Den svåraste delen? Dubbelriktad text. Hebreisk text som innehåller engelska ord byter riktning mitt i raden.
+Den svåraste delen? Dubbelriktad text. En hebreisk mening med ett engelskt namn eller ett tal byter riktning mitt i raden, och då måste någon titta på resultatet på en riktig telefon.
 
-De bästa hebreiska ordspelen känns inhemska från första stund. UI:t fungerar inte bara i RTL — det tänker i RTL.`,
+Ett bra hebreiskt spel är upplagt från höger redan på första skärmen.`,
       },
       {
-        title: 'Hebreisk Ordspelskultur i Israel',
-        content: `Israel har en ordspelskultur som rivaliserar med alla länder jag besökt. Scrabble (שבץ נא) har en hängiven följarskara. Hebreiska korsord (tashbetzim) är en nationell institution. Fredagstidningens korsord är en helgritual.
+        title: 'Ordspelskultur i Israel',
+        content: `Hebreiskan har sin egen version av Scrabble, שבץ נא (Shabetz Na). Korsord, tashbetzim, är ett välbekant helgnöje, och den som vill ha något klurigare kan ge sig på logikkorsord, där varje ledtråd är en liten gåta.
 
-Hebreiskan älskar ordlekar. Rotsystemet gör ordlekar nästan oundvikliga. Israelisk humor bygger tungt på detta.
+Hebreiskan inbjuder till ordlekar. När så många ord delar konsonanter dyker dubbla betydelser upp överallt, i skämt, rubriker och butiksnamn.
 
-Modern hebreiska har en unik relation till ordsskapande. Nya ord konstrueras genom att passa moderna koncept i urgamla rotmönster. "Dator" (makhshev) kommer från roten ח-ש-ב (tänka/beräkna). "Elektricitet" (khashmal) hämtades från ett obskyrt bibliskt ord.
+Språket har också fått skapa många nya ord på kort tid, eftersom det blev ett vardagligt talspråk igen först från slutet av 1800-talet. Ofta sätts en gammal rot in i ett känt mönster. "Dator" (makhshev) kommer från roten ח-ש-ב, som har med att tänka och räkna att göra. "Elektricitet" (khashmal) är ett ovanligt ord ur Hesekiels bok, där det beskriver något som glöder i profetens syn. Poeten Yehuda Leib Gordon gav det sin moderna betydelse på 1800-talet.
 
-En israelisk tävlings-Scrabble-spelare sa: "På engelska memorerar man ord. På hebreiska förstår man strukturer. När du kan mönstren är nya ord inte överraskningar — de är förutsägelser."`,
+Ett och samma bräde kan alltså innehålla ett bibliskt ord bredvid ett som bara är begripligt sedan smarttelefonen kom.`,
       },
       {
-        title: 'Tips för Hebreiskstuderande',
-        content: `Lär dig rötter, inte ord. Det här är det viktigaste tipset. När du stöter på ett nytt hebreiskt ord, slå upp dess trebokstavsrot. Sedan slå upp andra ord från samma rot. Plötsligt har du lärt dig fem ord istället för ett.
+        title: 'Tips för dig som lär dig hebreiska',
+        content: `Lär dig rötter tillsammans med orden. När du stöter på ett nytt hebreiskt ord, slå upp roten och leta sedan upp två ord till från samma rot. Skriv dem bredvid varandra, så syns de gemensamma bokstäverna.
 
-Börja med högfrekventa rötter. Ungefär 500 rötter täcker majoriteten av vardagshebreiskan.
+Börja med rötter du möter varje dag, som כ-ת-ב (skriva), ל-מ-ד (lära) och ש-מ-ע (höra).
 
-Spela med vokaltecken (nikkud) påslagna om spelet stödjer det. Stäng av dem när du förbättras.
+Spela med vokaltecken (nikkud) påslagna om spelet stödjer det. Stäng av dem när läsningen känns lättare.
 
-Var inte rädd för slang. "Sababa," "yalla," "khafif" — alla är riktiga hebreiska ord med riktiga rötter.
+Lägg märke till mönster. Många ord för handlingar ser ut som ktiva (skrivande), shmira (vaktande) och sgira (stängning).
 
-Använd ordspel för att öva läshastighet. Tidspressen är en funktion, inte en bugg.
+Samla korta ord som yad (hand), yam (hav) och dag (fisk). De räddar många rundor.
 
-Acceptera att du kommer förlora. Mycket. Länge. Men varje spel lär dig något.`,
+Börja utan timer. Slå på den när du inte längre måste tänka på varje bokstav.
+
+Räkna med att förlora ofta i början. Välj ett ord du missade efter varje runda och ta reda på vad det betyder.`,
       },
       {
-        title: 'Hebreisk Slang i Ordspel',
-        content: `Hebreisk slang är en vacker blandning av influenser. Arabiska (yalla, akhla), engelska (kol — cool), ryska, och hemmagjorda skapelser.
+        title: 'Hebreisk slang i ordspel',
+        content: `Hebreisk slang är en blandning av många språk. Yalla, akhla och sababa kommer från arabiska. Från engelskan kommer bland annat kul, alltså "cool".
 
-Ordet "fraier" (lurad) kommer från tyska/jiddisch. "Khaval al hazman" betyder bokstavligen "synd om tiden" men idiomatiskt "fantastiskt."
+Ordet "fraier" (en som låter sig luras) brukar härledas till jiddisch, och i Israel vill ingen vara en. "Khaval al hazman" betyder ordagrant ungefär "synd på tiden", men används också om något som är fantastiskt bra.
 
-Sociala medier har accelererat hebreiskt ordsskapande. Ord som "laikek" (gilla), "taireg" (tagga), "shairer" (dela) följer hebreiska morfologiska regler.
+Lånade ord kan få hebreisk grammatik. Av "telefon" blev det verbet letalfen, att ringa, med fyra rotbokstäver i stället för tre.
 
-Militären bidrar tungt till slang. Ord som "garbi" (värdelös) och "meshupshaf" (erfaren) föddes i militärkulturen.
+Armén har också bidragit. Pazam började som en militär förkortning och används i dag om hur länge någon har varit med.
 
-Det ständigt utvecklande slanglandskapet håller ordspelen fräscha.`,
+Om ett spel godkänner slang beror på dess ordlista. Prova, det kostar bara några sekunder. Blir ordet underkänt är det fortfarande hebreiska, det finns bara inte på den listan.`,
       },
       {
         content: `Källor:
-- Shimron, J. (2006). "Reading Hebrew: The Language and the Psychology of Reading It."
-- Haifas universitet (2018). Rumslig uppmärksamhetsbias hos RTL vs LTR-läsare.
-- Ravid, D. (2012). "Spelling Morphology: The Psycholinguistics of Hebrew Spelling."
-- Even-Shoshan, A. "Den Nya Ordboken."
-- Ben-Yehuda-projektet — omfattande hebreisk ordbok online.`,
+- [Frost, Forster och Deutsch: rötter och ordigenkänning i hebreiska, Journal of Experimental Psychology: Learning, Memory, and Cognition (1997)](https://doi.org/10.1037/0278-7393.23.4.829)
+- [Läsriktning och rumslig uppmärksamhet: Psychonomic Bulletin & Review (2019)](https://doi.org/10.3758/s13423-019-01703-9)`,
       },
     ],
     backToBlog: 'Tillbaka till Bloggen',
@@ -325,97 +350,97 @@ Det ständigt utvecklande slanglandskapet håller ordspelen fräscha.`,
   },
   ja: {
     title: 'ヘブライ語でワードゲーム：右から左への美しいカオス',
-    subtitle: 'ルートシステム、消えた母音、そしてヘブライ語のワードゲームをデザインすることがパズルの中のパズルである理由。',
+    subtitle: '語根のしくみ、書かれない母音、そしてヘブライ語のワードゲーム作りが「パズルの中のパズル」である理由。',
     category: '言語',
     readTime: '12分で読めます',
     authorName: 'Ohad Fisher',
-    authorBio: 'イスラエルのスクラブルナイトでマシになるためだけに6ヶ月間ヘブライ語の語根を学んだ多言語ワードゲームマニア。',
+    authorBio: 'LexiClashを作り、複数の言語で遊んでいる人。ランダムに見えた3文字が語根だと気づくたびに、今でもうれしくなる。',
     sections: [
       {
-        content: `ヘブライ語のワードゲームプレイヤーがすでに知っている秘密をお教えします：ヘブライ語でワードゲームをプレイすることは、英語でプレイすることとは根本的に異なる体験です。より難しいわけでも、より簡単なわけでもない — 違うのです。DNA レベルで構造的に異なります。
+        content: `ヘブライ語のワードゲームは、英語のものとはかなり違う体験です。難しいとか簡単だとかいう話ではありません。言葉の組み立て方が違い、それはグリッドを見た瞬間にわかります。
 
-英語では、文字のグリッドを見て脳が馴染みのあるパターンを探します。C-A-T、T-H-E。左から右、上から下にスキャンします。
+英語では、見慣れた文字の並びを探します。C-A-T、T-H-E。何度も遊ぶうちに、自然と目に入るようになります。
 
-ヘブライ語では、脳はもっと興味深いことをしなければなりません。子音の骨格から単語を再構築し、存在しない母音を頭の中で挿入し、空間処理を反転させる右から左への読み方向をナビゲートし、そして — これが驚きの部分 — 一見ランダムな3つの文字が、数十の異なる単語につながるルートを共有しているかもしれないことを認識しなければなりません。
+ヘブライ語では、いくつものことが同時に起こります。右から左へ読みます。母音の多くは書かれないので、自分で補います。そして、ばらばらに見える3つの文字が実は「語根」で、ほかの単語のグループとつながっていることがあります。
 
-2年ほど前、イスラエル人の友人にテルアビブのスクラブルナイトに招待されて、ヘブライ語のワードゲームに恋に落ちました。ヘブライ語の単語を200語ほど知って入り、4時間後に見事に負けて出てきましたが、ヘブライ語がどう機能するかについて深い理解を得ました。`,
+ヘブライ語で遊ぶ楽しさは、この最後の点にあります。語根と型の組み合わせ方が見えてくると、一つの単語が次の単語のヒントになるのです。私はヘブライ語でも遊べるワードゲームを作っているので、このガイドでは言葉の話に加えて、右から左へ進むゲームを作るときの話もします。`,
       },
       {
-        title: 'なぜヘブライ語はワードゲームに特別か：ショレシュシステム',
-        content: `ヘブライ語のワードゲームプレイヤーは、英語には本当の同等物がない一つの概念を理解する必要があります：ショレシュ（שורש）、つまりルートシステムです。
+        title: 'ヘブライ語がワードゲームで面白い理由：ショレシュのしくみ',
+        content: `まず知っておきたいのが、ショレシュ（שורש）、つまり語根です。ヘブライ語の語根の多くは3つの子音からできていて、おおまかな意味を持っています。
 
-英語では単語はほとんど任意の文字列です。ヘブライ語では、ほぼすべての単語が核心的な意味を持つ3文字のルートから派生します。そのルートを異なるパターン（ミシュカリム）に挿入することで、関連する単語のファミリーを生成します。
+動詞と、とても多くの名詞は、この語根を決まった型に入れて作られます。名詞の型はミシュカルと呼ばれます。型を変えると、関連する別の単語になります。
 
-ルート כ-ת-ב（K-T-V、書くことに関連）を例に取ると：katav（書いた）、kotev（書く）、ktiva（書くこと）、mikhtav（手紙）、katav（記者）、ktovet（住所）。3文字から8つの単語。
+書くことに関わる語根 כ-ת-ב（K-T-V）を見てみましょう。katav（書いた）、kotev（書く）、ktiva（書くこと）、mikhtav（手紙）、katav（記者）、ktovet（住所）。3文字から6つの単語です。「書いた」と「記者」は、母音記号がなければ同じ כתב というつづりになるので、ボード上では1語として数えます。
 
-ゲーム中にכ、ת、בの文字がグリッドに散らばっているのを見ると、脳が点灯します：これら3文字はルートだ。その組み合わせに隠れた単語ファミリーがあることがすぐにわかります。
+語根がヘブライ語の読み手にとって意味を持つことは、研究でも示されています。[1997年の研究](https://doi.org/10.1037/0278-7393.23.4.829)では、単語の直前に語根を見せると、その語根からできた単語をより速く認識し、読み上げることができました。
 
-認識するすべてのルートが複数のドアを開く鍵です。これがヘブライ語のワードゲームを知的にスリリングにするものです。`,
+これはゲームでも使えます。כ、ת、ב が近くにあったら、最初の1語で満足せず、周りの文字を見てください。מ から始められないか。最後に ה をつけられないか。真ん中に ו や י が入らないか。すべての語根がすべての型に入るわけではないので、外れることもあります。それも覚えていく過程の一部です。`,
       },
       {
         title: '母音なし、問題なし（まあ、いくつかの問題はある）',
-        content: `英語話者を驚かせること：書かれたヘブライ語にはほとんど母音が含まれていません。ページ上の文字は子音です。母音は暗示されています。ネイティブスピーカーはただ...知っています。
+        content: `英語話者が驚く点があります。ふだんのヘブライ語では、母音の多くが書かれません。ニクードという小さな点や線で母音を示すことはできますが、使われるのは主に子供の本や詩などで、新聞やワードゲームではたいてい省かれます。
 
-ワードゲームにとって、これは魅力的なダイナミクスを生み出します。同じ子音列が、挿入する母音によって異なる単語を表すことがあります。ד-ב-ר は davar（もの）、diber（話した）、dever（疫病）、または dvar（〜の言葉）になり得ます。
+そのため、同じ文字の並びがいくつもの単語になり得ます。ד-ב-ר は davar（もの）、dever（疫病）、dvar（〜の言葉）と読めます。文の中なら、どれなのかは流れでわかります。ボードの上では、わからなくても大丈夫です。どれか一つでも有効な単語なら、得点になるからです。
 
-ヘブライ語の文字の情報密度は英語より高いです。各文字は子音の役割を果たしながら、可能な母音パターンも暗示するため、より多くの意味的重みを持ちます。
+つづりにも注意が必要です。「彼は話した」の diber は同じ語根の単語ですが、母音記号なしでは普通 י を加えて דיבר と書きます。ボードに י がなければ、探すのは davar のほうです。
 
-ヘブライ語のスクラブルプレイヤーがこれを「文字の間を読む」と表現するのを聞きました。そこにあるものだけでなく、そこにあり得るものを見ているのです。`,
+書かれない母音が多いぶん、ヘブライ語の単語は見た目が短くなりがちです。3つの子音を見つけたら、頭の中で a-a、e-e、o-e と母音を入れ替えて読んでみてください。知っている単語に聞こえることがあります。`,
       },
       {
         title: 'RTL：レイアウトの常識が覆されるとき',
-        content: `ヘブライ語は右から左に書かれ、読まれます。ゲームデザイナーにとって、この一つの事実がデザイン上の課題の連鎖を生み出します。
+        content: `ヘブライ語は右から左に読みます。ゲームを設計する人にとって、この一つの事実がほとんどすべてに関わってきます。
 
-ハイファ大学の研究（2018年）は、ヘブライ語話者が右向きの空間注意バイアスを示し、英語話者が左向きのバイアスを示すことを発見しました。ヘブライ語プレイヤーは文字通り文字グリッドを異なる方法で見ています。
+プレイヤーが最初に見る場所にも関係するかもしれません。[2019年の研究](https://doi.org/10.3758/s13423-019-01703-9)は、左から右に読むオーストラリアの24人と、右から左に読むイスラエルの23人を比べました。前者は左側に、後者は右側に注意が偏っていました。ただし、この偏りは変わりやすいこともわかっています。両方の言語で遊ぶなら、ふだん見落としがちな側から探し始めてみましょう。
 
-UI要素はミラーリングが必要です。ナビゲーション矢印、プログレスバー、影の方向 — 方向性を暗示するすべてのものを反転する必要があります。テキスト入力とワード形成には特別な処理が必要です。アニメーションは方向性を尊重する必要があります。
+画面では、多くのものを左右反転させます。ナビゲーションの矢印、進捗バー、影の向き、アニメーションなどです。単語を作るときは、新しい文字が前の文字の左側に現れます。
 
-最も難しい部分は双方向テキストです。英語の単語を含むヘブライ語テキストは行の途中で方向が切り替わります。
+いちばん難しいのは、双方向のテキストです。ヘブライ語の文に英語の名前や数字が入ると、行の途中で向きが変わります。最後は実際のスマホで、目で見て確かめるしかありません。
 
-最高のヘブライ語ワードゲームは最初の瞬間からネイティブに感じます。UIはRTLで動作するだけでなく、RTLで考えます。`,
+よくできたヘブライ語のゲームは、最初の画面から右を起点に組み立てられています。`,
       },
       {
         title: 'イスラエルのワードゲーム文化',
-        content: `イスラエルには、訪れたどの国にも匹敵するワードゲーム文化があり、独特のイスラエル風味があります。
+        content: `ヘブライ語には、シャベツ・ナ（שבץ נא）という独自のスクラブルがあります。クロスワード（タシュベツ）は週末のおなじみの楽しみで、もっと手ごわいものが好きな人には、ヒントの一つひとつが小さななぞなぞになっている「論理クロスワード」もあります。
 
-スクラブル（ヘブライ語ではשבץ נא）には熱心なファンがいます。ヘブライ語のクロスワードパズル（タシュベツィム）は国民的制度です。金曜日の新聞のクロスワードは多くのイスラエル人の週末の儀式です。
+語根のおかげで、言葉遊びも生まれやすくなります。多くの単語が同じ子音を共有しているので、冗談や見出しやお店の名前に二重の意味が隠れています。
 
-ルートシステムは言葉遊びをほぼ不可避にします。多くの単語が子音パターンを共有するため、二重の意味はどこにでもあります。
+ヘブライ語は19世紀の終わりごろから再び日常の話し言葉になったため、短い間にたくさんの新しい単語が必要でした。古い語根をおなじみの型に入れて作られたものも多くあります。「コンピュータ」（makhshev）は、考えることや計算することに関わる語根 ח-ש-ב から来ています。「電気」（khashmal）はエゼキエル書に出てくる珍しい単語で、預言者の幻の中で光り輝くものを表します。19世紀に詩人イェフダ・レイブ・ゴルドンが、この単語に今の意味を与えました。
 
-現代ヘブライ語には独自の造語の伝統があります。「コンピュータ」（makhshev）はルートח-ש-ב（考える/計算する）から。「電気」（khashmal）はエゼキエル書の不明瞭な聖書の言葉から引き出されました。
-
-イスラエルの競技スクラブルプレイヤーが言いました：「英語では単語を暗記する。ヘブライ語では構造を理解する。パターンを知れば、新しい単語は驚きではなく予測になる。」`,
+一つのボードに、聖書の単語とスマホ時代の単語が並ぶこともあるわけです。`,
       },
       {
         title: 'ヘブライ語学習者向けのヒント',
-        content: `単語ではなくルートを学びましょう。これが最も重要なヒントです。新しいヘブライ語の単語に出会ったら、3文字のルートを調べてください。1つの単語の代わりに5つ学べます。
+        content: `単語と一緒に語根を覚えましょう。新しい単語に出会ったら語根を調べ、同じ語根の単語をあと二つ探します。三つを並べて書くと、共通の文字がよく見えます。
 
-高頻度ルートから始めましょう。約500のルートが日常ヘブライ語の大部分をカバーします。
+毎日のように出会う語根から始めましょう。כ-ת-ב（書く）、ל-מ-ד（学ぶ）、ש-מ-ע（聞く）などです。
 
-ゲームが対応していれば、母音記号（ニクード）をオンにしてプレイしましょう。上達したらオフにしてください。
+ゲームが対応していれば、最初は母音記号（ニクード）をオンにします。読むのが楽になってきたらオフにしましょう。
 
-スラングを恐れないでください。「サバーバ」「ヤッラ」「ハフィフ」はすべて本物のヘブライ語です。
+型にも目を向けてください。ktiva（書くこと）、shmira（守ること）、sgira（閉めること）のように、動作を表す単語には同じ形のものがたくさんあります。
 
-ワードゲームを読む速度の練習に使いましょう。時間のプレッシャーは実はバグではなく機能です。
+yad（手）、yam（海）、dag（魚）のような短い単語を集めておくと、困ったときに役立ちます。
 
-負けることを受け入れましょう。たくさん。長い間。でもすべてのゲームが何かを教えてくれます。`,
+最初はタイマーなしで。文字を読むのに苦労しなくなったら、時間制限を試しましょう。
+
+初めのうちはよく負けます。ラウンドのあとに、見逃した単語を一つだけ選んで意味を調べてみてください。`,
       },
       {
         title: 'ヘブライ語スラングとワードゲーム',
-        content: `ヘブライ語スラングはアラビア語（ヤッラ、アフラ）、英語（コール=cool）、ロシア語、そして独自の創造物の美しいミックスです。
+        content: `ヘブライ語のスラングは、いろいろな言語が混ざってできています。ヤッラ、アフラ、サババはアラビア語から。クール（cool）は英語からです。
 
-「フライエル」（お人好し）はドイツ語/イディッシュ語から。「ハヴァル・アル・ハズマン」は文字通り「時間のもったいない」ですが、慣用的には「すごい」という意味。
+「フライエル」（お人好し、カモにされる人）は、イディッシュ語から来たと説明されることが多い言葉です。「ハヴァル・アル・ハズマン」は直訳すると「時間がもったいない」ですが、「最高」という意味でも使われます。
 
-ソーシャルメディアがヘブライ語の造語を加速させました。「ライケク」（いいねする）、「タイレグ」（タグ付けする）、「シャイレル」（シェアする）はすべてヘブライ語の形態論規則に従っています。
+借りてきた言葉がヘブライ語の文法に従うこともあります。「テレフォン」からは、電話をかけるという動詞レタルフェンが生まれました。語根は3文字ではなく4文字です。
 
-軍隊もスラングに大きく貢献しています。常に進化するスラングの景観がワードゲームを新鮮に保ちます。`,
+軍隊から広まった言葉もあります。「パザム」はもともと軍の略語で、今では経験の長さ全般に使われます。
+
+スラングが通るかどうかは、ゲームの辞書しだいです。一度試してみましょう。認められなくても、ヘブライ語でないという意味ではありません。そのリストに載っていないだけです。`,
       },
       {
         content: `出典：
-- Shimron, J. (2006). "Reading Hebrew: The Language and the Psychology of Reading It."
-- ハイファ大学 (2018). RTL vs LTR読者の空間注意バイアス。
-- Ravid, D. (2012). "Spelling Morphology: The Psycholinguistics of Hebrew Spelling."
-- ベン・イェフダ・プロジェクト — 包括的ヘブライ語オンライン辞書。`,
+- [Frost・Forster・Deutsch：ヘブライ語の語根と単語認識、Journal of Experimental Psychology: Learning, Memory, and Cognition（1997年）](https://doi.org/10.1037/0278-7393.23.4.829)
+- [読む方向と空間的注意：Psychonomic Bulletin & Review（2019年）](https://doi.org/10.3758/s13423-019-01703-9)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -428,87 +453,89 @@ UI要素はミラーリングが必要です。ナビゲーション矢印、プ
     category: 'Idioma',
     readTime: '12 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsesivo multilingüe de juegos de palabras que pasó seis meses aprendiendo raíces hebreas solo para ser menos terrible en las noches de Scrabble israelíes.',
+    authorBio: 'Hace LexiClash, lo juega en más de un idioma y todavía se emociona cada vez que tres letras al azar resultan ser una raíz.',
     sections: [
       {
-        content: `Voy a revelarles un secreto que los jugadores de juegos de palabras en hebreo ya conocen: jugar juegos de palabras en hebreo es una experiencia fundamentalmente diferente a jugar en inglés. No más difícil, no más fácil — diferente. Estructuralmente diferente a nivel de ADN.
+        content: `Jugar juegos de palabras en hebreo es una experiencia distinta a jugar en inglés o en español. Yo no diría que es más difícil ni más fácil. El idioma está construido de otra manera, y se nota en cuanto miras el tablero.
 
-En inglés, miras una cuadrícula de letras y tu cerebro busca patrones familiares. C-A-T, T-H-E. Escaneas de izquierda a derecha, de arriba a abajo.
+En inglés buscas combinaciones de letras que ya conoces. C-A-T, T-H-E. Después de suficientes rondas, sale solo.
 
-En hebreo, tu cerebro tiene que hacer algo mucho más interesante. Tiene que reconstruir palabras a partir de esqueletos de consonantes, insertar mentalmente vocales que no están allí, navegar una dirección de lectura de derecha a izquierda, y reconocer que tres letras aparentemente aleatorias podrían compartir una raíz que las conecta con docenas de palabras diferentes.
+En hebreo pasan varias cosas a la vez. Lees de derecha a izquierda. La mayoría de las vocales no se escriben, así que las pones tú. Y tres letras que parecen puestas al azar pueden ser una raíz, que las une a todo un grupo de palabras.
 
-Me enamoré de los juegos de palabras en hebreo hace unos dos años, cuando una amiga israelí me invitó a una noche de Scrabble en Tel Aviv. Entré conociendo unas 200 palabras en hebreo. Salí cuatro horas después habiendo perdido espectacularmente, pero comprendiendo algo profundo sobre cómo funciona el idioma hebreo.`,
+Eso último es lo que hace tan divertido jugar en hebreo. Cuando ves cómo encajan las raíces y los patrones, cada palabra que encuentras te da una pista para la siguiente. Trabajo en un juego de palabras que existe también en hebreo, así que esta guía habla del idioma y de lo que pasa cuando un juego tiene que funcionar de derecha a izquierda.`,
       },
       {
-        title: 'Por Qué el Hebreo Es Especial: El Sistema Shoresh',
-        content: `Cada jugador de juegos de palabras en hebreo necesita entender un concepto sin equivalente real en inglés: el shoresh (שורש), o sistema de raíces.
+        title: 'Por qué el hebreo es especial: el sistema shoresh',
+        content: `Lo primero es el shoresh (שורש), la raíz. La mayoría de las raíces hebreas tienen tres consonantes y llevan un significado general.
 
-En inglés, las palabras son secuencias mayormente arbitrarias. En hebreo, casi cada palabra deriva de una raíz de tres letras que lleva un significado central. Al insertar esa raíz en diferentes patrones (mishkalim), generas una familia de palabras relacionadas.
+Los verbos y muchísimos sustantivos se forman al meter una raíz en un patrón, que en los sustantivos se llama mishkal. Cambias el patrón y obtienes una palabra emparentada.
 
-Toma la raíz כ-ת-ב (K-T-V), relacionada con la escritura: katav (escribió), kotev (escribe), ktiva (escritura), mikhtav (carta), katav (reportero), ktovet (dirección). Ocho palabras, todas de tres letras.
+Toma la raíz כ-ת-ב (K-T-V), relacionada con la escritura: katav (escribió), kotev (escribe), ktiva (la acción de escribir), mikhtav (carta), katav (reportero), ktovet (dirección). Seis palabras a partir de tres letras. "Escribió" y "reportero" se escriben igual sin marcas vocálicas, כתב, así que en un tablero cuentan como una sola.
 
-Cuando ves las letras כ, ת y ב en el tablero, tu cerebro se ilumina: son una raíz. Sabes inmediatamente que hay una familia de palabras escondida. Cada raíz que reconoces es una llave que abre múltiples puertas.`,
+Hay investigación que muestra que las raíces importan a quienes leen hebreo. En [un estudio de 1997](https://doi.org/10.1037/0278-7393.23.4.829), ver una raíz justo antes de una palabra hacía que los participantes la reconocieran y la leyeran más rápido si venía de esa misma raíz.
+
+Puedes aprovecharlo. Si ves כ, ת y ב cerca, no te quedes con la primera palabra. Mira las letras de alrededor. ¿Hay una מ para empezar? ¿Una ה para el final? ¿Una ו o una י que quepa en medio? No todas las raíces entran en todos los patrones, así que algunas apuestas saldrán mal.`,
       },
       {
-        title: 'Sin Vocales, Sin Problema (Bueno, Algunos Problemas)',
-        content: `El hebreo escrito generalmente no incluye vocales. Las letras son consonantes. Las vocales están implícitas. Los hablantes nativos simplemente... las saben.
+        title: 'Sin vocales, sin problema (bueno, alguno que otro)',
+        content: `En el hebreo de todos los días, la mayoría de las vocales no se escriben. Existen unos puntos y rayitas llamados nikkud que las marcan, sobre todo en libros infantiles y poesía, pero en los periódicos y en los juegos de palabras no suelen aparecer.
 
-Para juegos de palabras, esto crea una dinámica fascinante. La misma secuencia de consonantes puede representar diferentes palabras. ד-ב-ר puede ser davar (cosa), diber (habló), dever (plaga), o dvar (palabra de).
+Por eso las mismas letras pueden ser varias palabras. ד-ב-ר puede ser davar (cosa), dever (peste) o dvar (la palabra de). En una frase sabrías cuál es. En un tablero no hace falta: si las letras forman alguna palabra válida, cuenta.
 
-La densidad de información de las letras hebreas es mayor. Cada letra carga más peso semántico porque hace el trabajo de consonante e implica patrones vocálicos posibles.
+La ortografía también importa. "Habló", diber, viene de la misma raíz, pero sin marcas vocálicas se escribe normalmente con una letra más: דיבר. Si en el tablero no hay י, busca davar.
 
-Los jugadores de Scrabble hebreo describen esto como "leer entre las letras." No solo ves lo que está allí — ves lo que podría estar allí.`,
+Muchas palabras hebreas se ven cortas en el papel. Cuando encuentres tres consonantes, prueba a leerlas en tu cabeza con distintas vocales, a-a, luego e-e, luego o-e, y fíjate si alguna te suena.`,
       },
       {
-        title: 'RTL: Cuando Todo Lo Que Sabes Sobre Diseño Está Mal',
-        content: `El hebreo se escribe de derecha a izquierda. Investigación de la Universidad de Haifa (2018) encontró que los hablantes de hebreo muestran un sesgo de atención espacial hacia la derecha. Los jugadores hebreos literalmente miran una cuadrícula de letras de forma diferente.
+        title: 'RTL: cuando todo lo que sabes sobre diseño está mal',
+        content: `El hebreo se lee de derecha a izquierda, y para quien diseña un juego eso afecta a casi todo.
 
-Los elementos de UI necesitan invertirse. Flechas de navegación, barras de progreso, direcciones de sombra — todo lo que implica dirección necesita reflejarse. La entrada de texto necesita manejo especial. Las animaciones deben respetar la direccionalidad.
+Puede que influya incluso en dónde miran primero los jugadores. [Un estudio de 2019](https://doi.org/10.3758/s13423-019-01703-9) comparó a 24 personas en Australia que leen de izquierda a derecha con 23 en Israel que leen de derecha a izquierda. Las primeras prestaban más atención al lado izquierdo; las segundas, al derecho. Los autores vieron también que esa tendencia cambia con facilidad. Si juegas en las dos direcciones, prueba a empezar por el lado que sueles pasar por alto.
 
-La parte más difícil es el texto bidireccional. El texto hebreo que incluye palabras en inglés cambia de dirección a mitad de línea.
+En la interfaz hay que reflejar muchas cosas: flechas de navegación, barras de progreso, sombras y animaciones. Cuando el jugador forma una palabra, cada letra nueva aparece a la izquierda de la anterior.
 
-Los mejores juegos de palabras en hebreo se sienten nativos desde el primer momento. La interfaz no solo funciona en RTL — piensa en RTL.`,
+Lo más difícil es el texto bidireccional. Si una frase en hebreo incluye un nombre en inglés o un número, la dirección cambia a mitad de línea, y alguien tiene que comprobarlo en un teléfono de verdad.
+
+Un buen juego en hebreo está organizado desde la derecha ya en la primera pantalla.`,
       },
       {
-        title: 'Cultura de Juegos de Palabras en Israel',
-        content: `Israel tiene una cultura de juegos de palabras que rivaliza con cualquier país. Scrabble (שבץ נא) tiene seguidores dedicados. Los crucigramas hebreos (tashbetzim) son una institución nacional.
+        title: 'La cultura de los juegos de palabras en Israel',
+        content: `El hebreo tiene su propia versión de Scrabble, שבץ נא (Shabetz Na). Los crucigramas, tashbetzim, son un pasatiempo habitual de fin de semana, y quien busca algo más retorcido tiene los crucigramas de lógica, donde cada pista es un pequeño acertijo.
 
-El sistema de raíces hace los juegos de palabras casi inevitables. El humor israelí depende mucho de esto.
+El sistema de raíces invita a jugar con las palabras. Como tantas comparten consonantes, los dobles sentidos aparecen en chistes, titulares y nombres de tiendas.
 
-El hebreo moderno tiene una relación única con la creación de palabras. "Computadora" (makhshev) viene de la raíz ח-ש-ב (pensar/calcular). "Electricidad" (khashmal) fue extraída de una oscura palabra bíblica.
-
-Una jugadora competitiva israelí dijo: "En inglés memorizas palabras. En hebreo entiendes estructuras. Una vez que conoces los patrones, las nuevas palabras no son sorpresas — son predicciones."`,
+El hebreo volvió a ser una lengua hablada a diario desde finales del siglo XIX, así que tuvo que crear muchas palabras en poco tiempo. A menudo se mete una raíz antigua en un patrón conocido. "Computadora" (makhshev) viene de la raíz ח-ש-ב, relacionada con pensar y calcular. "Electricidad" (khashmal) es una palabra poco común del libro de Ezequiel, donde describe algo que brilla en la visión del profeta. El poeta Yehuda Leib Gordon le dio su sentido moderno en el siglo XIX.`,
       },
       {
-        title: 'Consejos para Estudiantes de Hebreo',
-        content: `Aprende raíces, no palabras. Este es el consejo más importante. Cuando encuentres una nueva palabra, busca su raíz de tres letras. Luego busca otras palabras de la misma raíz. De repente, aprendiste cinco palabras en vez de una.
+        title: 'Consejos para estudiantes de hebreo',
+        content: `Aprende las raíces junto con las palabras. Cuando encuentres una palabra nueva, busca su raíz y luego otras dos palabras de la misma familia. Escríbelas una al lado de otra para que se vean las letras que comparten.
 
-Empieza con raíces de alta frecuencia. Unas 500 raíces cubren la mayoría del hebreo cotidiano.
+Empieza por raíces que verás todos los días, como כ-ת-ב (escribir), ל-מ-ד (aprender) y ש-מ-ע (oír).
 
-Juega con marcas vocálicas (nikkud) activadas si el juego lo permite. Desactívalas cuando mejores.
+Juega con las marcas vocálicas (nikkud) activadas si el juego lo permite. Desactívalas cuando leer te cueste menos.
 
-No tengas miedo del argot. "Sababa," "yalla," "khafif" son palabras hebreas reales.
+Fíjate en los patrones. Muchas palabras de acción se parecen a ktiva (escritura), shmira (vigilancia) y sgira (cierre).
 
-Usa juegos de palabras para practicar velocidad de lectura. La presión del tiempo es una característica, no un defecto.
+Junta palabras cortas como yad (mano), yam (mar) y dag (pez). Te salvarán más de una ronda.
 
-Acepta que perderás. Mucho. Por mucho tiempo. Pero cada juego te enseña algo.`,
+Empieza sin cronómetro. Actívalo cuando ya no tengas que pensar en cada letra.
+
+Cuenta con perder bastante al principio. Después de cada ronda, elige una palabra que se te escapó y averigua qué significa.`,
       },
       {
-        title: 'Argot Hebreo en Juegos de Palabras',
-        content: `El argot hebreo es una hermosa mezcla de influencias. Árabe (yalla, akhla), inglés (kol — cool), ruso, y creaciones propias.
+        title: 'Argot hebreo en los juegos de palabras',
+        content: `El argot hebreo mezcla muchas lenguas. Yalla, akhla y sababa vienen del árabe. Del inglés llegó, entre otras, kul, es decir, "cool".
 
-"Fraier" (tonto/ingenuo) viene del alemán/yiddish. "Khaval al hazman" significa literalmente "desperdicio de tiempo" pero idiomáticamente "increíble."
+"Fraier" (alguien que se deja engañar) suele atribuirse al yiddish, y en Israel nadie quiere serlo. "Khaval al hazman" significa literalmente algo como "lástima de tiempo", pero también se usa para decir que algo es buenísimo.
 
-Las redes sociales han acelerado la creación de palabras. "Laikek" (dar like), "taireg" (etiquetar), "shairer" (compartir) siguen reglas morfológicas hebreas.
+Las palabras prestadas pueden adoptar gramática hebrea. De "teléfono" salió el verbo letalfen, llamar por teléfono, con cuatro letras de raíz en lugar de tres.
 
-El ejército contribuye mucho al argot. El paisaje de argot en constante evolución mantiene los juegos frescos.`,
+Que un juego acepte argot depende de su diccionario. Pruébalo una vez. Si rechaza la palabra, sigue siendo hebreo; solo que no está en esa lista.`,
       },
       {
         content: `Fuentes:
-- Shimron, J. (2006). "Reading Hebrew: The Language and the Psychology of Reading It."
-- Universidad de Haifa (2018). Sesgo de atención espacial en lectores RTL vs LTR.
-- Ravid, D. (2012). "Spelling Morphology: The Psycholinguistics of Hebrew Spelling."
-- Proyecto Ben-Yehuda — diccionario hebreo completo en línea.`,
+- [Frost, Forster y Deutsch: raíces y reconocimiento de palabras en hebreo, Journal of Experimental Psychology: Learning, Memory, and Cognition (1997)](https://doi.org/10.1037/0278-7393.23.4.829)
+- [Dirección de lectura y atención espacial: Psychonomic Bulletin & Review (2019)](https://doi.org/10.3758/s13423-019-01703-9)`,
       },
     ],
     backToBlog: 'Volver al Blog',

@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 const bioByLocale: Record<string, string> = {
-  en: 'Founder and editor-in-chief of LexiClash. 8+ years designing word games and reading cognitive-science research. Every claim in my articles is sourced and fact-checked against peer-reviewed studies — see our editorial policy.',
-  he: 'מייסד ועורך ראשי של LexiClash. מעל 8 שנים של עיצוב משחקי מילים וקריאה של מחקר במדעי הקוגניציה. כל טענה במאמרים מתועדת ועוברת בדיקת עובדות מול מחקרים שנסקרו על ידי עמיתים — ראו את מדיניות העריכה.',
-  sv: 'Grundare och chefredaktör för LexiClash. 8+ års design av ordspel och läsning av kognitionsforskning. Varje påstående i mina artiklar är källbelagt och faktagranskat mot peer-reviewade studier — se vår redaktionella policy.',
-  ja: 'LexiClashの創設者兼編集長。ワードゲーム設計と認知科学の研究を8年以上続けている。記事のすべての主張は査読付き研究から出典が示され、事実確認されている — 編集方針を参照。',
-  es: 'Fundador y editor jefe de LexiClash. Más de 8 años diseñando juegos de palabras y leyendo investigación en ciencia cognitiva. Cada afirmación en mis artículos está documentada y verificada contra estudios revisados por pares — consulta nuestra política editorial.',
+  en: 'Founder and editor-in-chief of LexiClash. Writes about word games, vocabulary and language learning.',
+  he: 'מייסד ועורך ראשי של LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
+  sv: 'Grundare och chefredaktör för LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
+  ja: 'LexiClashの創設者兼編集長。ワードゲーム、語彙、言語学習について書いています。',
+  es: 'Fundador y editor jefe de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
+  ru: 'Основатель и главный редактор LexiClash. Пишет об играх в слова, словарном запасе и изучении языков.',
 };
 
 const titleByLocale: Record<string, string> = {
@@ -18,6 +19,7 @@ const titleByLocale: Record<string, string> = {
   sv: 'Grundare & Chefredaktör, LexiClash',
   ja: 'LexiClash 創設者兼編集長',
   es: 'Fundador y Editor Jefe, LexiClash',
+  ru: 'Основатель и главный редактор, LexiClash',
 };
 
 const editorialByLocale: Record<string, string> = {
@@ -26,6 +28,7 @@ const editorialByLocale: Record<string, string> = {
   sv: 'Redaktionell policy',
   ja: '編集方針',
   es: 'Política editorial',
+  ru: 'Редакционная политика',
 };
 
 export function AuthorBioCard() {
@@ -56,8 +59,8 @@ export function AuthorBioCard() {
           <Link href={`/${locale}/editorial-policy`} className="text-sm font-bold underline decoration-neo-pink decoration-2 underline-offset-2">
             {editorialLabel}
           </Link>
-          <a href="mailto:editor@lexiclash.live" className="text-sm font-bold underline decoration-neo-pink decoration-2 underline-offset-2">
-            editor@lexiclash.live
+          <a href="mailto:lexiclash.game@gmail.com" className="text-sm font-bold underline decoration-neo-pink decoration-2 underline-offset-2">
+            lexiclash.game@gmail.com
           </a>
         </div>
       </div>

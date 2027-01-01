@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { hasBodyInLocale } from '@/lib/seo/bodyLocales';
 import Link from 'next/link';
 import { CheckList, CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
@@ -15,7 +16,7 @@ const BASE_URL = 'https://www.lexiclash.live';
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const isTargetLocale = locale === 'es';
-  const pageUrl = `${BASE_URL}/${locale}/lexiclash-contra-wordle`;
+  const pageUrl = `${BASE_URL}/es/lexiclash-contra-wordle`;
 
   return {
     title: 'LexiClash vs Wordle — La Mejor Alternativa a Wordle en Español | LexiClash',
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         he: `${BASE_URL}/he/lexiclash-neged-wordle`,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: hasBodyInLocale('/lexiclash-contra-wordle', locale), follow: true },
   };
 }
 

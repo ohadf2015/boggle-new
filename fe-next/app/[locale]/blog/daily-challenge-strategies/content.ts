@@ -14,139 +14,153 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'Daily Challenge Strategies: What Actually Matters',
-    subtitle: 'Three months of obsessive score-tracking, competitive Scrabble tactics, and information theory. Distilled into something actually useful.',
+    subtitle: 'Competitive Scrabble tactics, a little psychology, and a math YouTuber\'s take on Wordle. Distilled into something you can use on today\'s puzzle.',
     category: 'Strategy',
     readTime: '12 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur neuroscience reader, and the person who ruins game night by taking too long on their turn.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `My 47-day streak almost ended because of a power outage. I was sitting in the dark, phone at 3%, frantically submitting three-letter words like my life depended on it. It didn't. But in that moment? It absolutely felt like it did.
+        content: `A daily challenge gives everyone the same puzzle and one day to solve it. That's most of the appeal. You can't pick an easier board, you can't blame the draw, and tomorrow this one is gone.
 
-That's the thing about daily challenges. They get under your skin. What starts as "oh, I'll just do one quick round" turns into a ritual, then an obsession, then a data collection project where you're tracking your scores in a spreadsheet at 6 AM because you want to know if your Tuesday performance is statistically different from your Thursday performance. (It is. Tuesdays are worse. I have no explanation for this.)
+It also gets under your skin. What starts as "oh, I'll just do one quick round" turns into a ritual, and sooner or later you're lying in bed wondering which word you missed. If you're going to think about it that much, you may as well get a little better at it.
 
-I've been playing daily word challenges for about three months now. Seriously playing, not just tapping around and hoping for the best. Along the way I've borrowed tactics from competitive Scrabble players, stolen a framework from a math YouTuber's approach to Wordle, and accidentally learned more about cognitive psychology than I ever expected to from a word game. So. What actually works.`,
+So this is a collection of things that help. Some are borrowed from competitive Scrabble, one comes from a math YouTuber's approach to Wordle, and a few have psychology research behind them. Where there is research, I link to it and say how far it goes, because a study about golf or chess is not a study about word games. The rest is plain advice you can test on your own board.`,
       },
       {
-        title: 'Timing is not a minor detail',
-        content: `When you play matters almost as much as how you play. Full stop.
+        title: 'When should you play?',
+        content: `When you play matters. But probably not in the way productivity blogs tell you.
 
-Cognitive research (actual published studies, not "productivity guru" blog posts) shows that most people hit peak mental performance roughly 2-4 hours after waking up. Your prefrontal cortex is firing on all cylinders during this window. After that, slow decline. Maybe a brief afternoon recovery. Then the long slide into evening mush-brain.
+There's no magic hour that works for everyone. [A 2025 review of 65 studies](https://doi.org/10.1080/07420528.2025.2490495) looked at whether people do better at the time of day that fits them, morning types in the morning and evening types in the evening. For adults between 18 and 45, 29 of 64 studies found that effect. So the best hour depends on who you are, and even then the evidence is mixed.
 
-I tested this on myself. For three weeks, I played the daily challenge at three different times: morning (within that 2-4 hour window), afternoon (around 3 PM), and evening (after 9 PM). The results were embarrassingly clear. My morning scores averaged 23% higher than my evening scores. Twenty-three percent. That's not a rounding error. That's the difference between a mediocre run and a genuinely good one.
+The useful question is a simple one: when do you feel awake? Play then. If you do the daily challenge half asleep in bed, or in the two minutes before a meeting, you can't blame the board for everything. Try moving it to a calmer moment for a week and see if it feels different. Pick the same moment every day and it's also easier to remember, which your streak will appreciate.
 
-I'm not saying you need to set an alarm to play a word game. That would be insane. I set an alarm to play a word game. But if your scores are inconsistent, check your timing before you blame the board.`,
+I'm not saying you need to set an alarm to play a word game. Put it next to something you already do, like the first coffee or the train home.`,
       },
       {
         title: 'The five-second scan, stolen from chess',
-        content: `I picked up this habit from reading about chess grandmasters. It genuinely changed how I approach every board.
+        content: `This habit is borrowed from chess, and it costs you almost nothing to try.
 
 When the grid appears, don't touch anything. Don't start tracing letters. Just look. Five seconds. Maybe ten. Let your eyes wander across the entire board without trying to form a specific word.
 
-What's happening during those seconds is fascinating. Your brain is doing what cognitive scientists call "preattentive processing." It catalogues letter frequencies, spatial relationships, and common letter clusters before your conscious mind has even started working. Chess grandmasters do this when they first see a position. They're not calculating moves yet. They're absorbing the shape of the game.
+The chess story goes back to [a 1973 study by Chase and Simon](https://doi.org/10.1016/0010-0285%2873%2990004-2). Three players, a master, a strong club player and a beginner, looked at a position for five seconds and then rebuilt it from memory. The master was far better with positions from real games. With pieces placed at random, the advantage disappeared. What the master had was familiarity: the eye goes to groups it already knows.
 
-I used to dive in immediately. Spot a word in the first two seconds, start building it. The problem? I'd anchor on that first word and miss the entire left side of the board. Now I force myself to scan first. Word count per game went up about 30%. The first word I submit comes five seconds later than it used to, but I find significantly more words overall.
+Nobody has shown that a five-second look makes you better at word grids. But it solves a real problem. If you dive in on the first word you see, it's easy to stay in that corner and never look at the left side of the board. A quick look around first gives you two or three places to go next.
 
-Five seconds of mental mapping saves thirty seconds of wandering the wrong corner.`,
+On a timed board, keep it short. On a puzzle without a clock, take as long as you like.`,
       },
       {
-        title: 'Short words first',
-        content: `Every instinct says go for the big words. Seven letters. Eight letters. The glory words. I get it. There's something deeply satisfying about finding QUIXOTIC on a 4x4 grid.
+        title: 'Short words first, with one exception',
+        content: `Every instinct says go for the big words. Seven letters. Eight letters. The glory words. I get it. There's something deeply satisfying about finding QUIXOTIC on a little grid.
 
-But my data tells a different story: starting with short words is almost always better, and it's not even close.
+Starting with short words is still a good habit. They're quick to find, they get you moving, and they often show you where the longer ones are. Find PLAY and you can check for PLAYER, PLAYED and REPLAY. Every short word is a question: can this grow?
 
-Three reasons. First, short words are faster to find and submit, so you're banking points while your brain's background processes work on the longer words. Second, each submitted word reduces your cognitive load. One fewer thing in working memory. That freed-up mental bandwidth matters more than you think. Third, in timed games, three 3-letter words almost always outscore one 7-letter word that took you 45 seconds to assemble.
+The exception is the long word you can already see. Look at the numbers. In a regular LexiClash round, a 3-letter word is worth 10 points, a 5-letter word 50, and a 7-letter word 200. Three 3-letter words get you 30. The daily Word Wheel has its own table, but the gap is just as clear: 12 points for three letters, 144 for seven. So if you've spotted seven letters, don't save them for later. Play them.
 
-Competitive Scrabble players know this. They don't spend three minutes hunting for BINGO (using all seven tiles). They play solid 4-5 letter words, maintain good "rack leave," and let the big plays come naturally.
+What you want to avoid is the middle case, where you stare at the grid for a long word that you only suspect is there. While you wait for it, you could be picking up the small ones, and they might lead you to it.
 
-Don't force long words. Let them emerge while you're efficiently harvesting the short ones.`,
+Scrabble players have a similar trade-off. A bingo, which uses all seven tiles, is a wonderful thing to play, but you can't sit and wait for one every turn. You play a solid word, keep good letters, and take the bingo when it comes.
+
+Don't force long words. Look for them on purpose, give them a little time, and go back to the short ones if nothing turns up.`,
       },
       {
         title: 'Chunking, or why some people seem psychic',
-        content: `There's a concept in cognitive psychology called "chunking." It completely explains why some players seem to find words at superhuman speed.
+        content: `There's a concept in cognitive psychology called "chunking." It's a good way to understand why some players seem to find words at superhuman speed.
 
-When a beginner looks at the letters T-I-O-N, they see four individual letters. When an expert looks at those same letters, they see one chunk: -TION. A suffix. A building block. Their brain doesn't process four things. It processes one thing, and that one thing immediately suggests dozens of words: action, motion, nation, station, portion.
+Look at the letters T-I-O-N. At first they're four separate letters. After a while you see one chunk: -TION. A suffix. A building block. It immediately suggests a list of words: action, motion, nation, station, portion.
 
-Expert word game players don't read boards letter by letter. They see clusters. -ING, -ED, -NESS, UN-, RE-, PRE-. They see common consonant pairs: TH, CH, SH, STR. They see vowel patterns: -ATE, -IZE, -OUS. Each of these chunks is a single unit in working memory, not three or four separate letters.
+This matters because working memory is small. [Nelson Cowan's review of the research](https://doi.org/10.1017/S0140525X01003922) puts the limit at about four chunks on average. Four loose letters fill it. Four familiar pieces give you a lot more to work with. So collect pieces: -ING, -ED, -NESS, UN-, RE-, PRE-. Common consonant pairs: TH, CH, SH, STR. Endings with a vowel: -ATE, -IZE, -OUS.
 
-This is trainable. Start paying attention to letter groups instead of individual letters. During your five-second pause, look for suffixes first. Then prefixes. Then common pairs. Over time this becomes automatic and your board-reading speed jumps.
+You can practice this. Start paying attention to letter groups instead of individual letters. During your five-second look, check for suffixes first. Then prefixes. Then common pairs. At first you'll have to remind yourself, and later you'll do it without thinking.
 
-I spent two weeks deliberately practicing chunk recognition. Just staring at random letter grids, trying to identify common groups as fast as possible. Felt pointless. Then my daily challenge scores jumped about 15% and never came back down.`,
+If you want a small exercise, take yesterday's board after you've finished it. Don't look for words at all. Only mark the groups you can see: an -ER here, an ST there. Then try to attach something to each one. It feels pointless for the first few minutes, and then you find a word you missed yesterday and get annoyed.`,
       },
       {
         title: 'The 15-second rule',
         content: `If you haven't found a word in 15 seconds, you are stuck. It doesn't feel like you're stuck. It feels like you're "almost there," like the word is right on the tip of your tongue, like if you just stare at those letters for three more seconds it'll click. It won't. Move on.
 
-Experienced Scrabble players call this "getting stuck in a shape." Your brain has convinced itself that a particular arrangement of letters must form a word, and it stops considering alternatives. It's a form of fixation bias, and the only cure is to physically shift your attention to a different part of the board.
+I think of this as getting stuck in a shape. You've convinced yourself that a particular arrangement of letters must form a word, and you stop considering anything else. The easiest way out is to move your attention to a different part of the board.
 
-I have a hard rule now: 15 seconds without a new word and I look at the opposite corner of the grid. Not the adjacent area. The opposite corner. Breaking the fixation completely is the point. Feels unnatural. Works anyway.
+So give yourself a rule: after 15 seconds without a new word, look at the opposite corner of the grid. Not the adjacent area. The opposite corner. The number isn't scientific. Use ten seconds or twenty if that suits you better. The point is to have a rule, so you don't have to decide while you're busy being stubborn.
 
-The word you're trying to find usually isn't even there. Your brain is pattern-matching against something that doesn't exist on this particular board. The sooner you accept that and move on, the sooner you'll find words that actually are there.`,
+The word you're trying to find often isn't even there. It's one letter short, or two of the letters don't touch. The sooner you accept that and move on, the sooner you'll find words that actually are there.`,
       },
       {
-        title: 'The incubation effect',
-        content: `This one sounds like pseudoscience, but it's one of the most well-documented phenomena in cognitive psychology.
+        title: 'Take a break and come back',
+        content: `This one sounds like pseudoscience, but there's real research on it.
 
-The incubation effect is simple: when you stop actively thinking about a problem, your brain continues working on it unconsciously. Then, when you return to the problem, solutions seem to "pop" into awareness. That classic "aha!" moment.
+Psychologists call it the incubation effect: you put a problem aside, do something else, and it goes better when you return. [A meta-analysis of incubation studies](https://doi.org/10.1037/a0014212) found a positive effect overall. It was larger for tasks where you come up with many ideas, and smaller for word and picture puzzles. So it's real, and it isn't magic.
 
-In a daily challenge, you can exploit this. If the game has any natural pause, a transition screen, a score tally, even the half-second while your last word validates, let your eyes go soft. Don't actively search. Just let the board exist in your peripheral vision. I know this sounds like meditation-bro advice. But Dijksterhuis and Nordgren's 2006 paper on unconscious thought theory showed that for complex problems with many variables, like finding words in a grid of letters, unconscious processing often outperforms deliberate analysis.
+Those studies were about breaks in which people really set the problem aside. They don't tell us that a two-second pause between words does anything. If you like taking a breath after each word, go ahead. It may at least stop you from tapping the same wrong path twice.
 
-My personal trick: after submitting a word, I take one breath before looking for the next one. One breath. Maybe two seconds. It's barely noticeable in terms of time cost, but it creates a micro-incubation period that frequently surfaces words I wouldn't have found through brute-force scanning.`,
+Where can you use a proper break? On a puzzle without a clock. If you're down to your last few guesses and nothing fits, put the phone down. Make coffee. Walk the dog. Then look at the letters again as if you'd never seen them. You'll often notice that you had decided something too early, like which letter comes first.
+
+On a timed board you can't do that, so use the next best thing and change where you're looking.`,
       },
       {
         title: 'Information theory and 3Blue1Brown',
-        content: `Grant Sanderson, the mathematician behind the YouTube channel 3Blue1Brown, made a brilliant video about optimal Wordle strategy using information theory. His core insight applies beautifully to daily word challenges, even though the games are structurally different.
+        content: `Grant Sanderson, the mathematician behind the YouTube channel 3Blue1Brown, made [a video about solving Wordle with information theory](https://www.youtube.com/watch?v=v68zYyaEmEA). It's about Wordle only. What follows is my own attempt to borrow the idea for letter grids.
 
-The key idea: every guess should maximize information gain. In Wordle, that means choosing words that eliminate the most possibilities. In a word grid challenge, the analog is this: your scan strategy should prioritize the areas of the board with the highest "information density."
+The key idea: a good guess is one that tells you a lot. In Wordle, that means choosing words that are likely to rule out many possibilities, whatever the answer turns out to be. If today's daily gives you feedback on your guesses, use it that way. Don't repeat letters you already know are wrong, and try to test new letters early.
 
-What does that mean practically? Look for unusual letters first. A Q, Z, X, or J on the board constrains your search space dramatically. Very few words contain Q, so when you see one, you can quickly check for QU combinations and either find QUIZ/QUEEN/QUITE or rule it out entirely. Efficient. Staring at a cluster of E-A-T-S, on the other hand? Enormous possibility space. Hundreds of potential words. Much harder to search efficiently.
+On a letter grid there are no guesses to narrow things down, but some letters narrow them down for you. A Q, Z, X, or J fits into few words. When you see a Q, check whether there's a U next to it. Then look for QUIZ, QUEEN and QUITE, or move on. Done in two seconds. A cluster of E-A-T-S, on the other hand, has a huge number of possible words in it, so it deserves more of your time.
 
-My adapted strategy: scan for rare letters first, check their neighborhoods, then move to common-letter regions. Your brain wants to start with the easy, familiar letters. But starting with constraints is almost always faster than starting with freedom.
+So a sensible order is: rare letters first, a quick check of their neighbors, then the common-letter regions where you'll spend most of the round. Your brain wants to start with the easy, familiar letters. Getting the rare ones out of the way first means you won't forget them.
 
-Tile tracking from competitive Scrabble reinforces this. Top players mentally track which high-value tiles have been played. They know when the Q is still out there, when the blanks are gone. In a grid challenge, you don't need to track across turns, but the principle is the same: rare letters are landmarks. Use them.`,
+In the word wheel, the center letter does the same job. Every word has to include it, so start there. Ask what usually stands before that letter and what usually follows it, and build outward. Longer words are worth more, so once you have a short one, try to stretch it.`,
       },
       {
-        title: 'Leave values (borrowed from Scrabble)',
-        content: `In competitive Scrabble, "leave value" is the quality of the letters remaining on your rack after you play a word. A good leave means you have balanced, flexible letters that can combine into many future words. A bad leave means you're stuck with Q-U-V-W and no vowels.
+        title: 'What\'s next to your last word?',
+        content: `In competitive Scrabble, "leave" means the letters that remain on your rack after you play a word. A good leave has balanced, flexible letters that can combine into many future words. A bad leave means you're stuck with Q-U-V-W and no vowels.
 
-How does this apply to a word grid? It's about path management.
+Does that apply to a word grid? Not directly. On an ordinary grid or wheel, nothing gets used up. The letters stay where they are, and you can use the same tile again in the next word.
 
-When you trace a word through the grid, you're not just finding that word. You're also choosing which letters remain available for your next path. Some paths through a word leave the board's remaining letters in a more "connected" state, where it's easier to find the next word. Other paths isolate pockets of letters, making them harder to reach.
+But there's a smaller idea in there that does carry over. When you finish a word, you're already looking at one part of the board, and you know those letters. Before you jump away, check what touches the word you just found. Is there an S at the end? An R or a D that turns it into another form? Can you swap the first letter? CAKE gives you LAKE, BAKE and CAKES if the letters are in the right places.
 
-I started paying attention to this about a month ago, and it was one of those "how did I never notice this before" moments. When I have two possible paths to the same word, I now choose the path that keeps the most future connections open. It's a small optimization, but in a timed challenge, those small optimizations compound.`,
+Some games do clear the letters you use. In LexiClash's Blast mode, the tiles of your word leave the board and the rest move. There, the Scrabble way of thinking fits much better: if two words are possible, think about what each one leaves behind.`,
       },
       {
         title: 'Streaks will ruin your life (affectionately)',
         content: `I have complicated feelings about streaks.
 
-My daily streak is the single most effective motivator I've ever encountered in a game. Got me playing every day. Made me care about improving. Turned a casual hobby into a skill I actively develop. But streaks also create a toxic relationship with the game if you're not careful.
+A daily streak is a very effective motivator. It gets you to open the puzzle on days when you would have forgotten. But a streak can also turn a nice habit into a chore if you're not careful.
 
-The problem is loss aversion. Losing something feels roughly twice as painful as gaining the equivalent thing feels good. Maintaining a 47-day streak doesn't feel 47 times good. It feels approximately neutral because the baseline has shifted. But losing that streak? Disproportionately terrible.
+Part of the reason is loss aversion: a loss feels bigger than a gain of the same size. [An analysis of 607 estimates from 150 articles](https://doi.org/10.31222/osf.io/hnefr) put the average at a little under two to one. Those studies are mostly about money, not about games, but anyone with a long streak will recognize the feeling. Day 47 feels like nothing special. Losing day 47 feels terrible.
 
-I've seen people (okay, I've been people) make genuinely irrational decisions to maintain a streak. Playing while sick. Playing at a wedding. Playing during the power outage I mentioned earlier. At that point, the streak isn't serving you. You're serving the streak.
+A long streak can push you into silly decisions. Picture someone playing with a fever, or under the table at a wedding, because the counter says so. By then you're working for the streak.
 
-My advice: enjoy the streak, but decide in advance what your "break conditions" are. Mine are simple: if I'm sick, if I'm at a meaningful life event, or if playing would require being rude to someone present. The streak can restart. Your relationships and health can't.
+My advice: enjoy the streak, but decide in advance what your "break conditions" are. They can be simple: you're sick, you're at an event that matters, or playing would mean being rude to the person next to you. The streak can restart. Your relationships and health can't.
 
 Also, some days you'll get a terrible board. Grid full of consonants. Layout where the best possible score is mediocre. That's not a strategy failure. The board doesn't owe you a good time. Accept the bad rounds, learn nothing from them because there's nothing to learn, and move on.`,
       },
       {
-        title: 'Why caring less might help you win more',
-        content: `Saved this for last because it's the most important thing I've learned.
+        title: 'Why it helps to care a little less',
+        content: `This one comes last because it's the easiest advice to forget.
 
-The stress of caring about your ranking actively makes you worse at the game. Not motivational poster wisdom. Neuroscience. When you're stressed about performance, your body activates the sympathetic nervous system, redirecting resources away from your prefrontal cortex toward more primitive brain regions. The exact part of your brain you need for pattern recognition and creative word-finding gets throttled.
+Caring too much about your ranking can make the game worse. You start checking the leaderboard instead of the board. You rush, you submit things you know aren't words, and you stop enjoying it.
 
-Beilock and Carr's 2001 research on "choking under pressure" in sports applies directly. Pressure causes skilled performers to revert to controlled, step-by-step processing instead of the fluid, automatic processing they've trained. In word game terms: instead of seeing chunks and patterns effortlessly, you start laboriously checking one letter at a time. Slower. Fewer words. More stress. Vicious cycle.
+There's a well-known study on pressure, [Beilock and Carr's work from 2001](https://doi.org/10.1037/0096-3445.130.4.701). They found that people choked under pressure in golf putting, and that paying close attention to a well-practiced movement hurt it. They didn't find the same choking in a mental arithmetic task with letters. So I can't tell you that pressure ruins word-finding in the same way. It's a good reminder that "try harder" isn't always the answer, and that's as far as I'd take it.
 
-The fix is annoyingly simple: focus on the process, not the outcome. Don't play to achieve a specific rank. Play to scan efficiently. To practice your chunk recognition. To maintain your five-second initial scan habit. Execute the strategy well and the results follow.
+What you can do is choose a goal that you control. You don't control your rank, because you don't control how well other people play today. You do control whether you look at the whole board before you start. You control whether you leave a corner after 15 seconds. Pick one of those for today's puzzle and judge yourself on that.
 
-And if the ranking system genuinely stresses you out? Play free practice mode. The daily challenge will still be there when you're ready, and you'll be a better player from the practice anyway.`,
+And if the ranking genuinely stresses you out? Play free practice mode. The daily challenge will be back tomorrow.`,
       },
       {
-        content: `Look. I started writing this thinking I'd share a few tips. Instead I wrote a small essay about cognitive psychology, information theory, and my unhealthy relationship with a streak counter. That probably tells you everything you need to know about the kind of person who writes strategy guides for daily word challenges.
+        content: `That's a lot of psychology for a puzzle that takes a few minutes. You don't need all of it. Pick one idea, try it for a few days, and keep it only if the game gets more fun.
 
-After three months of obsessive play, I genuinely believe these strategies work. Not because they're magic. Because they're grounded in how your brain actually processes information. Scan before you act. Start small. Don't fixate. Let your unconscious mind do its thing. And play when you're actually awake.
+If you only take a few things from this page, take these. Look before you act. Start small, and play the long word when you see it. Don't fight with a corner that has nothing in it. Take a real break when the puzzle lets you. And play when you're actually awake.
 
 Some days you'll crush it. Some days the board will crush you. Both are fine.`,
+      },
+      {
+        content: `Sources:
+- [3Blue1Brown: Solving Wordle using information theory (video)](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [Review of 65 studies on time of day and performance: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Chase and Simon: perception and memory in chess, Cognitive Psychology (1973)](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [Cowan: the capacity limit of short-term memory, Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Meta-analysis of the incubation effect: Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [Analysis of 607 loss-aversion estimates (preprint)](https://doi.org/10.31222/osf.io/hnefr)
+- [Beilock and Carr: choking under pressure, Journal of Experimental Psychology: General (2001)](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -155,137 +169,153 @@ Some days you'll crush it. Some days the board will crush you. Both are fine.`,
   },
   he: {
     title: 'אסטרטגיות לאתגר היומי: מה שבאמת חשוב',
-    subtitle: 'שלוש חודשים של מעקב בטירוף אחרי ניקוד, כללים ממומחי סקראבל, וקצת תורת האינפורמציה. מה שהפך למשהו שבאמת עובד.',
+    subtitle: 'טקטיקות מסקרבל תחרותי, קצת פסיכולוגיה ורעיון אחד מסרטון על וורדל. מה שאפשר להשתמש בו כבר באתגר של היום.',
     category: 'אסטרטגיה',
     readTime: 'זמן קריאה: 12 דקות',
     authorName: 'אוהד פישר',
-    authorBio: 'שחקן מילים כשרוני תפיסה, קורא חובבני של מדעי המוח, והטיפוס שמה רוח לערב משחקים כי הוא לוקח שעות בתורו.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `הרצף שלי של 47 ימים כמעט מת בהפסקת חשמל. ישבתי בחושך, הטלפון על 3%, משדר מילים משתיים עם פחד של מוות. ברור שזה לא משנה. אבל רגע? זה הרגיש כמו שזה משנה.
+        content: `באתגר יומי כולם מקבלים את אותה חידה, ויש יום אחד לפתור אותה. זה רוב הקסם. אי אפשר לבחור לוח קל יותר, אי אפשר להאשים את המזל, ומחר הלוח הזה כבר לא יהיה כאן.
 
-הנקודה עם אתגרים יומיים היא שהם נכנסים לך לתוך העור. מתחילים עם "סתם ארבע דקות" והופכים לריטואל, אחר כך להשכלה של מנוווה, ואחר כך לגיליון קלקולציה בשעה 6 בבוקר כדי לבדוק אם ביום שלישי אתה קצת פחות חרא מביום רביעי. (כן. ביום שלישי זה גרוע יותר. אין לי מושג למה.)
+זה גם ממכר קצת. מתחילים עם "רק סיבוב אחד קצר", זה הופך להרגל קבוע, ובסוף אתם שוכבים במיטה וחושבים איזו מילה פספסתם. ואם כבר חושבים על זה כל כך הרבה, אפשר גם להשתפר קצת.
 
-אני משחק אתגרי מילים יומיים כבר שלוש חודשים, משחק אמיתי, לא סתם מחטטנות. בדרך, גנבתי טקטיקה מסקראבל טורניר, הרעיון נוער מתמטיקאי ב-YouTube, וללא כל כוונה למדתי מדעי אדם יותר מאשר חשבתי שאשחק משחק מילים אי פעם. יחד כולנו? הנה מה שעובד.`,
+אז אספתי כאן דברים שעוזרים. חלק מהם לקוחים מסקרבל תחרותי, אחד מגיע מיוטיובר שמסביר מתמטיקה, ומאחורי כמה מהם יש מחקר בפסיכולוגיה. איפה שיש מחקר, שמתי קישור וכתבתי עד כמה אפשר להסתמך עליו, כי מחקר על גולף או על שחמט הוא לא מחקר על משחקי מילים. כל השאר הוא עצות פשוטות שאפשר לבדוק על הלוח שלכם.`,
       },
       {
-        title: 'ההלחנה משנה. ממש משנה.',
-        content: `מתי אתה משחק זה כמו חשוב כמו איך אתה משחק.
+        title: 'מתי לשחק',
+        content: `השעה שבה משחקים משנה, אבל כנראה לא בדרך שמספרים לכם בבלוגים על פרודוקטיביות.
 
-המוח שלך עובד הכי טוב בערך שעתיים עד ארבע שעות אחרי שאתה קם. אחרי זה? איטי. אחריה קצת פחות איטי בצהריים. אחר כך פשוט קורה.
+אין שעת קסם שמתאימה לכולם. [סקירה מ-2025 של 65 מחקרים](https://doi.org/10.1080/07420528.2025.2490495) בדקה אם אנשים מצליחים יותר בשעות שמתאימות להם: אנשי בוקר בבוקר, אנשי ערב בערב. אצל מבוגרים בני 18 עד 45, האפקט הזה נמצא ב-29 מתוך 64 מחקרים. כלומר, השעה הטובה תלויה בכם, וגם אז הראיות מעורבות.
 
-בדקתי את עצמי. שלוש שבועות, שלוש שעות ביום: בוקר (בטווח ה-2-4), אחה"צ (3 בערך), וערב (אחרי 9). הציונים בבוקר גבוהים ב-23% מהערב. עשרים ושלוש אחוז. זה לא עיגול. זה ההבדל בין "מה הזה עשה לי" לבין "בדיוק התבררתי שאני טוב בזה."
+השאלה השימושית פשוטה יותר: מתי אתם מרגישים ערניים? תשחקו אז. אם אתם פותרים את האתגר היומי חצי ישנים במיטה, או בשתי הדקות שלפני פגישה, אי אפשר להאשים את הלוח בהכול. נסו להעביר אותו לשבוע אחד לרגע רגוע יותר, ותראו אם זה מרגיש אחרת. ואם תבחרו אותו רגע בכל יום, יהיה גם קל יותר לזכור. הרצף שלכם יודה לכם.
 
-לא אני מאמר לך להתעורר בשביל משחק מילים. (אני עשיתי את זה. לא גבר.) אבל אם הציונים שלך יורדים או קופצים, בדוק קודם מתי אתה משחק. פחות משפט עם "אולי הלוח היה גרוע."`,
+לא צריך לכוון שעון מעורר בשביל משחק מילים. פשוט הצמידו אותו למשהו שאתם עושים ממילא, כמו הקפה הראשון או הנסיעה הביתה.`,
       },
       {
-        title: 'חמש שניות של חתך (מן השחמט)',
-        content: `קחתי את הרגל הזו מקריאה על גרנדמאסטרים בשחמט. זה באמת שינה הכל.
+        title: 'חמש שניות של הסתכלות (רעיון מהשחמט)',
+        content: `ההרגל הזה שאול מעולם השחמט, וכמעט לא עולה כלום לנסות אותו.
 
-כשהלוח קופץ למסך, אל תיגע. אל תתחיל לעקוב. פשוט הסתכל. חמש שניות. עשר בחיוב. דע שהעיניים שלך טורפות את כל הלוח ללא כמו רעיון מה אתה מחפש.
+כשהלוח מופיע, אל תיגעו בכלום. אל תתחילו לגרור. פשוט תסתכלו. חמש שניות, אולי עשר. תנו לעיניים לעבור על כל הלוח בלי לנסות להרכיב מילה מסוימת.
 
-מה שקורה בעת זו? המוח שלך סורק. מדעי אדם קוראים לזה "שחוק קודם חושך." אתה מכניס תדירות אותיות, איך הם מסודרים, אילו צמדים מופיעים תמיד. מומחה שחמט לא בעצם חושב על זעקות בשלב הזה. הוא סופג את הצורה.
+הסיפור מהשחמט מתחיל ב[מחקר של צ'ייס וסיימון מ-1973](https://doi.org/10.1016/0010-0285%2873%2990004-2). שלושה שחקנים, רב-אמן, שחקן חזק ומתחיל, הסתכלו על לוח במשך חמש שניות ואז שחזרו אותו מהזיכרון. בעמדות מתוך משחקים אמיתיים רב-האמן היה טוב בהרבה. כשהכלים פוזרו באקראי, היתרון נעלם. מה שעזר לו היה היכרות: העין הולכת לקבוצות שהיא כבר מכירה.
 
-אני נהייתי כזה שיוצא לפועל. מצא מילה שניות. פתח אותה. ובעיה: הם קבוע על המילה הזו והחמצתי את הצד השני של הכל. עכשיו אני מכריח עצמי לסרוק קודם. אני מוצא 30% יותר מילים בכל משחק. המילה הראשונה מגיעה איחור קטן. אבל אני מוצא הרבה יותר סוף לסוף.
+אף אחד לא הוכיח שחמש שניות של הסתכלות משפרות תוצאות בלוח אותיות. אבל הן פותרות בעיה אמיתית. אם קופצים מיד על המילה הראשונה, קל להישאר באותה פינה ולא להסתכל בכלל על הצד השני. מבט אחד מסביב נותן לכם עוד שניים-שלושה מקומות להמשיך אליהם.
 
-פשט: חמש שניות של מפה מנטלית חוסכות שלושים שניות של נסועה חוסר מוצא.`,
+בלוח עם שעון, עשו את זה קצר. בחידה בלי שעון, קחו כמה זמן שבא לכם.`,
       },
       {
-        title: 'מילים קטנות תמיד מנצחות',
-        content: `כל אינסטינקט אומר "קח את הגדול." שבע. שמונה. המילים הגדולות. אני מבין. יש משהו בטחוני בהשגת מילה ענקית בלוח קטן.
+        title: 'מילים קצרות קודם, עם יוצא מן הכלל אחד',
+        content: `כל אינסטינקט אומר ללכת על הגדולות. שבע אותיות. שמונה אותיות. אני מבין. יש משהו מספק מאוד במילה ענקית על לוח קטן.
 
-אבל הנתונים שלי אומרים משהו שונה: קטן ראשון זה כמעט תמיד טוב יותר, וזה לא אפילו קרוב.
+ועדיין, להתחיל ממילים קצרות זה הרגל טוב. מוצאים אותן מהר, הן מכניסות אתכם לקצב, והרבה פעמים הן מראות איפה מסתתרות הארוכות. מצאתם "ספר"? בדקו אם אפשר להגיע ל"ספרים" או ל"מספר". כל מילה קצרה היא שאלה: אפשר להאריך אותי?
 
-שלוש סיבות. אחת, קטן זה מהר. אתה מקבל נקודות בזמן שהמוח שלך עדיין עובד על הגדול. שתיים, כל מילה שאתה משדר מה זה מורידה את הנטל המנטלי. יותר מקום בזכרון העבודה. יותר מקום לחשוב בבירור. שלוש, בתחרות עם זמן, שלוש מילים קטנות תמיד מכניסות יותר נקודות מאשר מילה אחת ענקית שלקח 45 שניות.
+היוצא מן הכלל הוא מילה ארוכה שכבר ראיתם. תסתכלו על המספרים. בסיבוב רגיל ב-LexiClash, מילה בת שלוש אותיות שווה 10 נקודות, מילה בת חמש שווה 50, ומילה בת שבע שווה 200. שלוש מילים בנות שלוש אותיות נותנות לכם 30. לגלגל המילים היומי יש טבלה משלו, אבל הפער ברור באותה מידה: 12 נקודות על שלוש אותיות, 144 על שבע. אז אם ראיתם שבע אותיות, אל תשמרו אותן לאחר כך. שלחו.
 
-מומחי סקראבל יודעים את זה. הם לא משחקים "בינגו" במשך דקות. הם משחקים מילים של 4-5, שומרים על הרעיון של האותיות הנותרות טוב, ותנו לגדול להגיע בעצמו.
+ממה כן כדאי להימנע? ממצב הביניים, שבו בוהים בלוח ומחכים למילה ארוכה שרק נדמה לכם שהיא שם. בזמן הזה אפשר לאסוף את הקטנות, ואולי דווקא הן יובילו אתכם אליה.
 
-אל תכריחו. תנו להן לצוץ בזמן שאתם קוצרים את הקטנות.`,
+גם שחקני סקרבל מכירים את ההתלבטות הזו. "בינגו", מהלך שמשתמש בכל שבע האותיות, הוא דבר נפלא, אבל אי אפשר לחכות לו בכל תור. משחקים מילה סבירה, שומרים אותיות טובות, ולוקחים את הבינגו כשהוא מגיע.`,
       },
       {
-        title: 'צ׳אנקינג — למה מומחים כל כך מהיר',
-        content: `יש בפסיכולוגיה מושג שנקרא "צ'אנקינג." זה בדיוק מסביר למה חלק מהשחקנים נראים כמו הם אחרא יתר משפטים.
+        title: 'צ\'אנקינג: לראות חלקי מילים',
+        content: `יש בפסיכולוגיה מושג שנקרא "צ'אנקינג", קיבוץ של פריטים ליחידה אחת. הוא עוזר להבין למה יש שחקנים שנראה שהם מוצאים מילים במהירות לא אנושית.
 
-מתחיל רואה ת-י-ו-נ כארבע אותיות. מומחה רואה צ'אנק אחד: סיומת. יחידה אחת. המוח שלו לא עובד עם ארבע דברים. עובד עם אחד, וזה מיד מציע עשרות מילים.
+קחו את האותיות י-ם. בהתחלה אלה שתי אותיות. אחרי קצת תרגול זו יחידה אחת, סיומת של רבים, והיא מיד שולחת אתכם לחפש שם עצם לפניה. אותו דבר קורה עם "-ות", "-ית" ו"-ון", ועם התחיליות "מ-", "ת-" ו"ה-".
 
-שחקנים מומחים לא קוראים אות אות. הם רואים אשכולות. ת-ק, ש-מ, א-ו, ק-ש. הם רואים זוגות משותפים ודפוסי תנועות. כל אחד מהאשכולות האלה הוא יחידה אחת בזכרון עבודה. לא שלוש או ארבע אותיות.
+זה חשוב כי זיכרון העבודה קטן. לפי [סקירה של נלסון קוואן](https://doi.org/10.1017/S0140525X01003922), הוא מחזיק בממוצע בערך ארבע יחידות. ארבע אותיות בודדות ממלאות אותו. עם ארבעה חלקים מוכרים אפשר כבר לבנות משהו.
 
-אתה יכול ללמוד את זה. פשוט לשים לב לקבוצות במקום לאותות. כשאתה סורק (בתוך חמש השניות שלך, זוכר?), תחילה תחילית וסיומת. אחר כך תחפש זוגות. עם הזמן זה הופך אוטומטי. המהירות שלך תעלה בדרך.
+בעברית יש גם את השורש. אם זיהיתם שלושה עיצורים שהולכים יחד, כמו כ-ת-ב או ש-מ-ר, בדקו מיד מה יש סביבם. אולי יש מ' בהתחלה, ה' בסוף או י' באמצע.
 
-בדקתי את זה שבועיים של יישום. הרגשתי מטופשות. אחר כך הציונים קפצו 15% ולא ירדו.`,
+אפשר לתרגל את זה. בחמש השניות הראשונות חפשו קודם סיומות, אחר כך תחיליות, ואחר כך שורש. בהתחלה תצטרכו להזכיר לעצמכם. אחר כך זה יקרה לבד.
+
+ותרגיל קטן: חזרו ללוח של אתמול אחרי שסיימתם אותו. אל תחפשו מילים, רק סמנו לעצמכם קבוצות של אותיות. אחר כך נסו לחבר משהו לכל קבוצה. בדקות הראשונות זה מרגיש חסר טעם, ואז מוצאים מילה שפספסתם אתמול ומתעצבנים.`,
       },
       {
-        title: '15 שניות: כלל של "הפסק, זה לא קיים"',
-        content: `אם לא מצאתם מילה ב-15 שניות, אתם תקועים. לא מרגיש ככה. מרגיש כמו "כמעט שם," כמו זה על קצה הלשון, כמו שלוש שניות עוד זה יהיה לי.
+        title: 'כלל 15 השניות',
+        content: `אם לא מצאתם מילה כבר 15 שניות, אתם תקועים. זה לא מרגיש ככה. זה מרגיש כמו "כמעט", כאילו המילה על קצה הלשון, כאילו עוד שלוש שניות וזה ייפול לכם. זה לא ייפול. תמשיכו הלאה.
 
-זה לא יהיה לך.
+אני קורא לזה להיתקע על צורה. החלטתם שסידור מסוים של אותיות חייב להיות מילה, והפסקתם לבדוק אפשרויות אחרות. הדרך הקלה לצאת מזה היא להעביר את המבט לחלק אחר של הלוח.
 
-שחקני סקראבל קוראים לזה "קיבוע." המוח שלך שוכנע בדרך מסוימת של אותיות חייבת ליצור משהו, ואתה מפסיק לבחון חלופות. זו הטיה. התרופה: הזז את המבט לקצה אחר של הלוח. לא קרוב. רחוק. אתה צריך לשבור את הקיבוע לחלוטין.
+לכן כדאי לקבוע כלל: עברו 15 שניות בלי מילה חדשה? הסתכלו על הפינה הנגדית. לא על האזור הסמוך, על הפינה הנגדית. המספר לא מדעי. אם נוח לכם עם עשר שניות או עם עשרים, לכו על זה. העיקר שיהיה כלל, כדי שלא תצטרכו להחליט בדיוק כשאתם עסוקים בלהתעקש.
 
-יש לי כלל: 15 שניות בלי מילה, אני מסתכל בכוונה בפינה ההפוכה. נכון, זה מרגיש בחוץ. זה עובד.
-
-הסוד: המילה שאתה מחפש לא שם בכלל. המוח שלך מתאים דפוסים למשהו שלא קיים בלוח הזה. קבל את זה מוקדם יותר, ותמצא יותר מילים שבאמת קיימות.`,
+הרבה פעמים המילה שחיפשתם בכלל לא שם. חסרה אות אחת, או ששתי אותיות לא נוגעות זו בזו. ככל שתקבלו את זה מהר יותר, תגיעו מהר יותר למילים שכן נמצאות.`,
       },
       {
-        title: 'אפקט האינקובציה — הנשק הסודי של המוח',
-        content: `נשמע כמו דברי פעם? זו אחת התופעות המתועדות ביותר בפסיכולוגיה קוגניטיבית.
+        title: 'לעזוב ולחזור',
+        content: `זה נשמע כמו פסאודו-מדע, אבל יש על זה מחקר אמיתי.
 
-אינקובציה פשוט: כשאתה מפסיק לחשוב בכוונה על בעיה, המוח ממשיך עם זה באופן כבוי. אחר כך, כשאתה חוזר, הפתרונות פשוט קופצים. אותו רגע "אהה!"
+פסיכולוגים קוראים לזה "אפקט הדגירה": מניחים בצד בעיה, עושים משהו אחר, וכשחוזרים הולך טוב יותר. [מטא-אנליזה של מחקרים על דגירה](https://doi.org/10.1037/a0014212) מצאה אפקט חיובי באופן כללי. הוא היה גדול יותר במשימות שבהן צריך להעלות הרבה רעיונות, וקטן יותר בחידות של מילים ושל תמונות. אז זה קיים, וזה לא קסם.
 
-באתגר יומי, אתה יכול לנסל את זה. אם יש הפסקה טבעית (מסך ביניים, סיכום, אפילו החצי שנייה בזמן שהמילה מודקדקת), תן לעיניים להרגע. אל תחפש באופן פעיל. פשוט תן ללוח להיות בפינה של העין.
+המחקרים האלה עסקו בהפסקות שבהן באמת עוזבים את הבעיה. הם לא אומרים ששתי שניות בין מילה למילה עושות משהו. אם נעים לכם לקחת נשימה אחרי כל מילה, בבקשה. אולי זה לפחות ימנע מכם לגרור פעמיים את אותו מסלול שגוי.
 
-זה נשמע כמו טריק מדיטציה? הוא. אבל מחקר חזק מאחורי זה. כשאתה עוזב את הבעיה, החלקים הלא מודעים של המוח שלך ממשיכים לעבוד. לעתים קרובות הם טובים יותר מחיפוש בכוח.
+איפה אפשר לקחת הפסקה אמיתית? בחידה בלי שעון. אם נשארו לכם ניסיונות בודדים ושום דבר לא מתאים, הניחו את הטלפון. תכינו קפה. תוציאו את הכלב. אחר כך הסתכלו על האותיות כאילו לא ראיתם אותן אף פעם. לא פעם תגלו שהחלטתם משהו מוקדם מדי, למשל איזו אות באה ראשונה.
 
-הטריק שלי: אחרי שליחה, נשימה אחת. שתיים בחיוב. זה כמעט לא מורגש בזמן. אבל זה מעלה מילים שאני לא הייתי מוצא מחיפוש.`,
+בלוח עם שעון אין זמן לזה, אז עושים את הדבר הכי קרוב: מחליפים מקום.`,
       },
       {
-        title: 'תורת המידע — כל הזהירות לאותיות הנדירות',
-        content: `מתמטיקאי (3Blue1Brown) עשה סרטון בריא על וורדל עם תורת המידע. הרעיון שלו עובד בדיוק גם בלוח מילים.
+        title: 'תורת המידע והאותיות הנדירות',
+        content: `גרנט סנדרסון, המתמטיקאי שמאחורי ערוץ היוטיוב 3Blue1Brown, עשה [סרטון על פתרון וורדל בעזרת תורת המידע](https://www.youtube.com/watch?v=v68zYyaEmEA). הסרטון עוסק רק בוורדל. מה שכתוב כאן הוא ניסיון שלי לשאול ממנו את הרעיון בשביל לוח אותיות.
 
-הרעיון: כל צעד צריך לתת לך הכי הרבה מידע. בוורדל, זה מילה שמחסלת אפשרויות. בלוח מילים, זה אזור שאתה סורק קודם.
+הרעיון: ניחוש טוב הוא ניחוש שמלמד אתכם הרבה. בוורדל זה אומר לבחור מילים שיפסלו כנראה הרבה אפשרויות, לא משנה מה התשובה. אם האתגר של היום נותן לכם משוב על ניחושים, השתמשו בו ככה. אל תחזרו על אותיות שכבר נפסלו, ובדקו אותיות חדשות מוקדם.
 
-מה זה בפועל? חפש אותיות נדירות קודם. ק, ז, צ — זה מעבות מרחב החיפוש בדרך. מעט מאוד מילים עם ק. כשאתה רואה אחת, תוכל להבין מיד או לא. יעיל. אבל אשכול של ש-מ-ר-א? מאות אפשרויות. קשה לחפש.
+בלוח אותיות אין ניחושים שמצמצמים את האפשרויות, אבל יש אותיות שעושות את זה בשבילכם. אותיות כמו ז', ט' או צ' מופיעות בפחות מילים. כשאתם רואים אחת כזו, בדקו מהר את השכנות שלה. או שיש שם מילה, או שלא, וממשיכים. לעומת זאת, באזור עם ש', מ', ר' ו-ה' יש המון אפשרויות, ולכן מגיע לו יותר זמן.
 
-אז הנה: סרוק אותיות גלויות קודם. בדוק סביבם. אחר כך עבור לשאר.`,
+סדר הגיוני: קודם האותיות הנדירות והשכנות שלהן, ואז האזורים של האותיות הנפוצות, ששם מבלים את רוב הסיבוב. אם מתחילים מהנדירות, גם לא שוכחים אותן.
+
+בגלגל המילים האות המרכזית עושה את אותה עבודה. כל מילה חייבת לכלול אותה, אז תתחילו ממנה. מה בא בדרך כלל לפניה? מה בא אחריה? מילים ארוכות שוות יותר, אז אחרי שמצאתם קצרה, נסו להאריך אותה.`,
       },
       {
-        title: 'ערך שארית — מושג סקראבל שעובד פה גם',
-        content: `בסקראבל, "שארית" היא איכות של האותיות שנשארות. טוב שארית = אותיות גמישות לעתיד. גרוע שארית = אתה תקוע.
+        title: 'מה נמצא ליד המילה האחרונה?',
+        content: `בסקרבל תחרותי, "שארית" היא האותיות שנשארו לכם ביד אחרי המהלך. שארית טובה היא אותיות גמישות שישתלבו בהרבה מילים. שארית גרועה היא ארבע אותיות שלא מתחברות לכלום.
 
-בלוח? זה ניהול נתיבים.
+האם זה תקף גם ללוח אותיות? לא ישירות. בלוח רגיל או בגלגל שום דבר לא נגמר. האותיות נשארות במקום, ואפשר להשתמש באותה אות גם במילה הבאה.
 
-כשאתה עוקב מילה, אתה בוחר אילו אותיות נשארות לעתיד. נתיב אחד משאיר את הלוח מחובר. נתיב אחר משאיר אוטו בודדות.
+אבל יש פה רעיון קטן שכן עובר. כשסיימתם מילה, אתם כבר מסתכלים על אזור אחד בלוח ומכירים את האותיות שלו. לפני שאתם קופצים למקום אחר, בדקו מה נוגע במילה שמצאתם. יש י' ו-ם' לידה? יש ה' בסוף? אפשר להחליף את האות הראשונה? מ"כתב" אפשר להגיע ל"כתבה" או ל"מכתב", אם האותיות נמצאות במקום הנכון.
 
-התחלתי לשים לב לזה חודש אחרי, וזה רגע של "איך לא ראיתי את זה קודם." כשיש שני נתיבים לאותה מילה, אני בוחר את זה ששומר על יותר חיבורים. אופטימיזציה קטנה. אבל בזמן מגביל, זה מצטבר.`,
+יש משחקים שבהם האותיות כן נעלמות. במצב Blast של LexiClash, האותיות של המילה שלכם יורדות מהלוח והשאר זזות. שם החשיבה של סקרבל מתאימה הרבה יותר: אם יש לכם שתי מילים אפשריות, חשבו מה כל אחת מהן משאירה אחריה.`,
       },
       {
-        title: 'רצפים — הטובים והרעים',
-        content: `הרצף שלי הוא המוטיבטור הטוב ביותר שפגשתי במשחק. הוא עשה אותי משחק כל יום, לחשוב שאני יכול להשתפר. אבל רצפים עשויים להיות גם רעילים.
+        title: 'רצפים: הטוב והרע',
+        content: `יש לי רגשות מעורבים לגבי רצפים.
 
-הבעיה: אתה מפחד יותר להפסיד מאשר שמח להרוויח. יום 47 לא מרגיש "47 פעמים טוב." זה מרגיש נורמלי כי קו הבסיס שינה. אבל להפסיד את הרצף? זה כואב.
+רצף יומי הוא מוטיבציה מצוינת. בזכותו פותחים את האתגר גם בימים שבהם היינו שוכחים. אבל רצף יכול גם להפוך הרגל נחמד למטלה.
 
-ראיתי אנשים (הייתי אנשים) עשים דברים מטורפים לשמור רצף. משחק כשחולה. משחק בחתונה. בנקודה הזו, הרצף לא משרת אותך — אתה משרת את הרצף.
+חלק מההסבר הוא שנאת הפסד: הפסד מרגיש גדול יותר מרווח באותו גודל. [ניתוח של 607 אומדנים מ-150 מאמרים](https://doi.org/10.31222/osf.io/hnefr) מצא יחס ממוצע של קצת פחות משניים לאחד. המחקרים האלה עוסקים בעיקר בכסף ולא במשחקים, אבל מי שיש לו רצף ארוך יזהה את ההרגשה. היום ה-47 לא מרגיש מיוחד. לאבד אותו מרגיש נורא.
 
-העצה: תהנה מהרצף. אבל תחליט מראש מה תשבור אותו. שלי פשוט: חול, אירוע משמעותי בחיים, או משהו שחייב אותי להיות גס למישהו. הרצף יכול להתחיל מחדש. הבריאות שלך לא.
+רצף ארוך יכול לגרום לאנשים לעשות דברים לא הגיוניים. דמיינו מישהו שמשחק עם חום, או מתחת לשולחן באמצע חתונה, רק כי המונה דורש. בשלב הזה אתם כבר עובדים בשביל הרצף.
 
-וגם — כל יום תקבל לוח גרוע. עיצורים בלבד. ציון טוב אפילו זה גרוע. זה לא כישלון. זה פשוט לוח. קבל את הרע, אל תלמד מזה כלום, והמשך הלאה.`,
+העצה שלי: תיהנו מהרצף, אבל תחליטו מראש מתי מותר לו להישבר. זה יכול להיות פשוט: כשאתם חולים, כשיש אירוע חשוב, או כשכדי לשחק תצטרכו להיות לא מנומסים למי שיושב לידכם. רצף אפשר להתחיל מחדש.
+
+ועוד משהו: יהיו ימים עם לוח נוראי. אותיות שלא מתחברות, וגם התוצאה הכי טובה שם בינונית. זה לא כישלון שלכם. הלוח לא חייב לכם כלום. קבלו את הסיבוב הגרוע והמשיכו הלאה.`,
       },
       {
-        title: 'לחץ הופך אותך לגרוע יותר',
-        content: `שמרתי את זה לסוף כי זה החשוב ביותר.
+        title: 'למה כדאי להתרגש פחות מהדירוג',
+        content: `זה מגיע בסוף, כי זו העצה שהכי קל לשכוח.
 
-לחץ על ביצועים הופך אותך לגרוע יותר במשחק. לא פוסטר מוטיבציה. מדע המוח בפועל. כשאתה לחוץ, הגוף שלך מפעיל את "הילחם או ברח." משאבים עוזבים את המוח השכל שלך (שאתה צריך לעבודה) וזורמים למקומות פרימיטיביים יותר. עיבוד הופך לסדרתי. איטי יותר. מילים פחות.
+כשאכפת לכם יותר מדי מהדירוג, המשחק נהיה פחות טוב. אתם בודקים את הטבלה במקום את הלוח. אתם ממהרים, שולחים דברים שברור לכם שהם לא מילים, ומפסיקים ליהנות.
 
-אז הנה הפתרון המעצבן: התמקד בתהליך, לא בתוצאה. אל תשחק בשביל דירוג. שחק בשביל סריקה טובה. שחק בשביל התרגול.
+יש מחקר ידוע על לחץ, [העבודה של ביילוק וקאר מ-2001](https://doi.org/10.1037/0096-3445.130.4.701). הם מצאו שתחת לחץ אנשים מצליחים פחות במכות גולף קצרות, ושתשומת לב צמודה לתנועה מתורגלת היטב פוגעת בה. במשימת חשבון עם אותיות הם לא מצאו את אותו אפקט. אז אני לא יכול להגיד לכם שלחץ הורס גם חיפוש מילים באותה דרך. זו תזכורת טובה לכך ש"להתאמץ יותר" לא תמיד עוזר, ולא יותר מזה.
 
-ואם הדירוג באמת לוחץ עליך? בחר את מצב התרגול. הפטיש יהיה שם כשתהיה מוכן. ותהיה טוב יותר.`,
+מה כן אפשר לעשות? לבחור מטרה שבשליטתכם. הדירוג לא בשליטתכם, כי הוא תלוי גם במה שאחרים עושים היום. אבל אתם מחליטים אם להסתכל על כל הלוח לפני שמתחילים, ואם לעזוב פינה אחרי 15 שניות. בחרו אחד מאלה לאתגר של היום, ולפיו תשפטו את עצמכם.
+
+ואם הדירוג באמת מלחיץ אתכם? שחקו במצב תרגול. האתגר היומי יחזור מחר.`,
       },
       {
-        content: `התחלתי לכתוב את זה חושב שאשתף טיפים קטנים. במקום זה כתבתי מסה קטנה על פסיכולוגיה, תורת המידע, והיחסים הבעיתיים שלי עם מונה רצפים. זה בטח אומר לך הכל על סוג האדם שכותב מדריכים להם משחק מילים.
+        content: `זו הרבה פסיכולוגיה בשביל חידה של כמה דקות, ואתם לא צריכים את הכול. בחרו רעיון אחד, נסו אותו כמה ימים, והשאירו אותו רק אם המשחק נהיה כיף יותר.
 
-אחרי שלוש חודשים: הטקטיקות למעלה עובדות. לא כי הן קסם. כי הן מבוססות על איך המוח בפועל עובד. סרוק קודם. קטן קודם. אל תקבע. תן למוח כבוי לעשות שלו. ובשום פנים — שחק כשאתה ערך.
+אם אתם לוקחים מכאן רק כמה דברים, קחו את אלה. הסתכלו לפני שאתם פועלים. התחילו בקטן, ושלחו את המילה הארוכה כשאתם רואים אותה. אל תריבו עם פינה שאין בה כלום. קחו הפסקה אמיתית כשהחידה מאפשרת. ושחקו כשאתם באמת ערים.
 
-אתה תרסק כמה ימים. כמה ימים הלוח ירסק אותך. שניהם בסדר.`,
+יהיו ימים שתרסקו את הלוח. יהיו ימים שהלוח ירסק אתכם. שניהם בסדר.`,
+      },
+      {
+        content: `מקורות:
+- [3Blue1Brown, פתרון וורדל בעזרת תורת המידע (סרטון באנגלית)](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [סקירה של 65 מחקרים על שעות היום וביצועים: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [צ'ייס וסיימון, תפיסה וזיכרון בשחמט: Cognitive Psychology (1973)](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [קוואן, על מגבלת הקיבולת של הזיכרון לטווח קצר: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [מטא-אנליזה על אפקט הדגירה: Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [ניתוח של 607 אומדנים של שנאת הפסד (קדם-פרסום)](https://doi.org/10.31222/osf.io/hnefr)
+- [ביילוק וקאר, על ביצועים תחת לחץ: Journal of Experimental Psychology: General (2001)](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -294,137 +324,153 @@ Some days you'll crush it. Some days the board will crush you. Both are fine.`,
   },
   sv: {
     title: 'Strategier för dagliga utmaningen: Vad som faktiskt spelar roll',
-    subtitle: 'Tre månader av besatt poängspårning, taktik från tävlings-Scrabble och informationsteori. Destillerat till något faktiskt användbart.',
+    subtitle: 'Taktik från tävlings-Scrabble, lite psykologi och en matematik-youtubers syn på Wordle. Sådant du kan använda redan i dagens utmaning.',
     category: 'Strategi',
     readTime: '12 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Besatt ordspelsspelare, amatörneuroscience-läsare, och personen som förstör spelkvällen genom att ta för lång tid på sin tur.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Min 47-dagarssvit höll på att ta slut på grund av ett strömavbrott. Jag satt i mörkret, mobilen på 3%, och skickade in trebokstavsord i panik som om mitt liv hängde på det. Det gjorde det inte. Men just då? Det kändes absolut så.
+        content: `I en daglig utmaning får alla samma pussel och en dag på sig att lösa det. Det är en stor del av charmen. Du kan inte välja ett lättare bräde, du kan inte skylla på dragningen, och i morgon är det här brädet borta.
 
-Det är grejen med dagliga utmaningar. De kryper under huden på dig. Det som börjar som "jag kör bara en snabb runda" förvandlas till en ritual, sedan en besatthet, och sedan ett datainsamlingsprojekt där du sitter och spårar dina poäng i ett kalkylblad klockan sex på morgonen för att du vill veta om din prestation på tisdagar skiljer sig statistiskt från din prestation på torsdagar. (Det gör den. Tisdagar är sämre. Jag har ingen förklaring.)
+Det kryper också under huden på en. Det som börjar som "jag kör bara en snabb runda" blir en ritual, och till slut ligger du i sängen och undrar vilket ord du missade. Ska du ändå tänka så mycket på det kan du lika gärna bli lite bättre.
 
-Jag har spelat dagliga ordutmaningar i ungefär tre månader nu, spelat på allvar, inte bara tryckt runt och hoppats på det bästa. Under resans gång har jag lånat taktik från tävlings-Scrabble-spelare, stulit ett ramverk från en matematisk YouTubers approach till Wordle, och av misstag lärt mig mer om kognitiv psykologi än jag någonsin förväntat mig av ett ordspel. Här är vad jag kommit fram till.`,
+Här är därför en samling saker som hjälper. En del är lånat från tävlings-Scrabble, en del kommer från en matematik-youtubers sätt att se på Wordle, och bakom några av råden finns psykologisk forskning. Där det finns forskning länkar jag till den och skriver hur långt den räcker, för en studie om golf eller schack är ingen studie om ordspel. Resten är vanliga råd som du kan prova på ditt eget bräde.`,
       },
       {
-        title: 'Timing är inte en bisak',
-        content: `Låt mig vara rak: när du spelar spelar nästan lika stor roll som hur du spelar.
+        title: 'När ska du spela?',
+        content: `När du spelar har betydelse. Men kanske inte på det sätt som produktivitetsbloggar påstår.
 
-Kognitiv forskning (och jag menar faktiskt publicerade studier, inte "produktivitetsguru"-blogginlägg) visar att de flesta når sin mentala topprestanda ungefär 2-4 timmar efter uppvaknande. Din prefrontala cortex, den del av hjärnan som hanterar planering och mönsterigenkänning, går på alla cylindrar under det fönstret. Sedan är det en långsam nedgång avbruten av en kort återhämtning på eftermiddagen (om du har tur) och sedan den långa nedförsbacken mot kvälls-hjärndimma.
+Det finns ingen magisk timme som passar alla. [En genomgång från 2025 av 65 studier](https://doi.org/10.1080/07420528.2025.2490495) undersökte om människor presterar bättre vid de tider som passar dem: morgonmänniskor på morgonen och kvällsmänniskor på kvällen. Bland vuxna mellan 18 och 45 år syntes effekten i 29 av 64 studier. Den bästa tiden beror alltså på vem du är, och även då är resultaten blandade.
 
-Jag testade detta på mig själv. I tre veckor spelade jag den dagliga utmaningen vid tre olika tidpunkter: morgon (inom 2-4-timmarsfönstret), eftermiddag (runt klockan tre), och kväll (efter nio). Resultaten var generande tydliga. Mina morgonpoäng låg i genomsnitt 23% högre än mina kvällspoäng. Tjugotre procent. Det är inte ett avrundningsfel. Det är skillnaden mellan en medioker runda och en genuint bra.
+Den användbara frågan är enklare: när känner du dig vaken? Spela då. Om du gör den dagliga utmaningen halvsovande i sängen, eller under de två minuterna före ett möte, kan du inte skylla allt på brädet. Prova att flytta den till en lugnare stund i en vecka och se om det känns annorlunda. Väljer du samma stund varje dag blir det dessutom lättare att komma ihåg den. Det tackar sviten för.
 
-Jag säger inte att du behöver ställa ett alarm för att spela ett ordspel. Det vore galet. (Jag ställde ett alarm för att spela ett ordspel.) Men om du undrar varför dina poäng är inkonsekventa, kolla din timing innan du skyller på brädet.`,
+Du behöver inte ställa ett alarm för att spela ett ordspel. Koppla det hellre till något du redan gör, som morgonkaffet eller bussen hem.`,
       },
       {
-        title: 'Fem-sekunders-scanningen, stulen från schack',
-        content: `Här är en vana jag plockade upp genom att läsa om schackstormästare, och den har genuint förändrat hur jag angriper varje bräde.
+        title: 'Titta i fem sekunder först, en idé från schacket',
+        content: `Den här vanan är lånad från schacket, och den kostar nästan ingenting att prova.
 
-När rutnätet dyker upp, rör ingenting. Börja inte spåra bokstäver. Titta bara. Fem sekunder. Kanske tio. Låt dina ögon vandra över hela brädet utan att försöka bilda ett specifikt ord.
+När brädet dyker upp, rör ingenting. Börja inte svepa. Titta bara. Fem sekunder, kanske tio. Låt ögonen vandra över hela rutnätet utan att försöka bilda något bestämt ord.
 
-Vad som händer under de sekunderna är fascinerande. Din hjärna gör vad kognitionsforskare kallar "pre-attentive processing", den katalogiserar bokstavsfrekvenser, spatiala relationer och vanliga bokstavskombinationer innan ditt medvetna sinne ens börjat arbeta. Schackstormästare gör detta när de först ser en position. De beräknar inte drag ännu. De absorberar spelets form.
+Schackhistorien går tillbaka till [en studie av Chase och Simon från 1973](https://doi.org/10.1016/0010-0285%2873%2990004-2). Tre spelare, en mästare, en stark klubbspelare och en nybörjare, tittade på en ställning i fem sekunder och byggde sedan upp den ur minnet. Mästaren var mycket bättre när ställningarna kom från riktiga partier. När pjäserna stod slumpmässigt försvann försprånget. Det mästaren hade var vana: blicken går till grupper den redan känner igen.
 
-Jag brukade dyka rakt in. Jag såg ett ord under de två första sekunderna och började bygga det. Problemet? Jag förankrade mig i det första ordet och missade hela vänstra sidan av brädet. Nu tvingar jag mig själv att scanna först, och min ordräkning per spel har ökat med ungefär 30%. Det första ordet jag skickar in kanske kommer fem sekunder senare än det brukade, men jag hittar betydligt fler ord totalt.
+Ingen har visat att fem sekunders tittande gör dig bättre på bokstavsrutnät. Men det löser ett verkligt problem. Om du kastar dig över det första ordet du ser är det lätt att bli kvar i det hörnet och aldrig titta på vänster sida av brädet. En snabb överblick ger dig två eller tre ställen att gå till sedan.
 
-Tänk på det så här: att spendera fem sekunder på att bygga en mental karta sparar dig från att spendera trettio sekunder vilse i fel hörn av brädet.`,
+På ett bräde med klocka håller du det kort. I ett pussel utan klocka tar du den tid du vill.`,
       },
       {
-        title: 'Korta ord först: den kontraintuitiva sanningen',
-        content: `Varje instinkt i din kropp säger "gå på de stora orden." Sju bokstäver. Åtta bokstäver. Glansorden. Jag fattar. Verkligen. Det finns något djupt tillfredsställande med att hitta MJÖLKBILEN på ett 4x4-rutnät.
+        title: 'Korta ord först, med ett undantag',
+        content: `Instinkten säger åt dig att gå på de stora orden. Sju bokstäver. Åtta bokstäver. Jag fattar. Det finns något djupt tillfredsställande i att hitta ett jättelångt ord på ett litet rutnät.
 
-Men här är vad min data faktiskt visar: att börja med korta ord är nästan alltid den bättre strategin, och det är inte ens i närheten.
+Att börja med korta ord är ändå en bra vana. De går fort att hitta, de får igång dig, och de visar ofta var de långa finns. Hittar du SPEL kan du kolla efter SPELA och SPELARE. Varje kort ord är en fråga: går det att bygga ut?
 
-Tre anledningar. För det första är korta ord snabbare att hitta och skicka in, vilket innebär att du samlar poäng medan din hjärnas bakgrundsprocesser jobbar på de längre orden. För det andra, och det här är delen ingen pratar om, varje inskickat ord reducerar din kognitiva belastning. Det är en sak mindre som din hjärna försöker hålla i arbetsminnet. Den frigjorda mentala bandbredden spelar större roll än du tror. För det tredje, i tidsbegränsade spel överträffar tre trebokstavsord (9 bokstävers poäng) nästan alltid ett sjubokstavsord som tog 45 sekunder att pussla ihop.
+Undantaget är det långa ord du redan ser. Titta på siffrorna. I en vanlig runda i LexiClash ger ett ord på tre bokstäver 10 poäng, ett på fem bokstäver 50 och ett på sju bokstäver 200. Tre trebokstavsord ger dig 30. Det dagliga ordhjulet har en egen tabell, men skillnaden är lika tydlig: 12 poäng för tre bokstäver och 144 för sju. Så om du har fått syn på sju bokstäver, spara dem inte till senare. Spela dem.
 
-Tävlings-Scrabble-spelare förstår detta instinktivt. De spenderar inte tre minuter på att jaga bingo (termen för att använda alla sju brickor). De spelar solida fyra-fem-bokstavsord, behåller bra "rack leave" (bokstäverna kvar på ställningen efter varje tur) och låter de stora spelen komma naturligt.
+Det du vill undvika är mellanläget, när du stirrar på rutnätet efter ett långt ord som du bara misstänker finns där. Under tiden kunde du plocka de små, och de kanske leder dig dit.
 
-Parallellen är direkt: tvinga inte fram långa ord. Låt dem dyka upp medan du effektivt skördar de korta.`,
+Scrabble-spelare har en liknande avvägning. En bingo, där man använder alla sju brickorna, är underbar att lägga, men man kan inte sitta och vänta på en varje tur. Man spelar ett rejält ord, behåller bra bokstäver och tar bingon när den kommer.
+
+Leta alltså gärna efter långa ord, men ge det en begränsad tid. Dyker inget upp går du tillbaka till de korta.`,
       },
       {
-        title: 'Chunking: hur experter faktiskt ser brädet',
-        content: `Det finns ett koncept inom kognitiv psykologi som kallas "chunking," och det förklarar helt varför vissa spelare verkar hitta ord med övermänsklig hastighet.
+        title: 'Chunking: att se orddelar i stället för bokstäver',
+        content: `Det finns ett begrepp inom psykologin som heter chunking, att flera saker slås ihop till en enhet. Det hjälper till att förklara varför vissa spelare verkar hitta ord i övermänsklig fart.
 
-När en nybörjare tittar på bokstäverna N-I-N-G ser de fyra enskilda bokstäver. När en expert tittar på samma bokstäver ser de en chunk: -NING. Ett suffix. En byggsten. Deras hjärna processar inte fyra saker, den processar en sak, och den enda saken föreslår omedelbart dussintals ord: spring, ring, ting, sning, bräning.
+Titta på bokstäverna N-I-N-G. Först är det fyra separata bokstäver. Efter ett tag ser du en enda bit: -NING. En ändelse. Den föreslår genast en rad ord: TIDNING, RÄKNING, ÖVNING, SPÄNNING.
 
-Expert-ordspelsspelare läser inte bräden bokstav för bokstav. De ser kluster. -ING, -ANDE, -TION, O-, FÖR-, UT-. De ser vanliga konsonantpar: SK, ST, STR. De ser vokalmönster. Var och en av dessa chunks är en enda enhet i arbetsminnet, inte tre eller fyra separata bokstäver.
+Det har betydelse eftersom arbetsminnet är litet. [Nelson Cowans översikt av forskningen](https://doi.org/10.1017/S0140525X01003922) landar i ungefär fyra enheter i genomsnitt. Fyra lösa bokstäver fyller det. Med fyra bekanta bitar har du mycket mer att bygga med. Så samla på bitar: -HET, -LIG, -ARE, FÖR-, BE-, UT-. Vanliga konsonantpar: SK, ST, TR, BR.
 
-Detta är träningsbart. Seriöst. Du kan bli bättre på det. Börja uppmärksamma bokstavsgrupper istället för enskilda bokstäver. När du scannar brädet (under din fem-sekunders-paus, minns du?), leta efter suffix först. Sedan prefix. Sedan vanliga par. Med tiden blir detta automatiskt, och din brädläsningshastighet ökar dramatiskt.
+Det går att öva. Under dina fem sekunder letar du först efter ändelser, sedan efter förled och sist efter konsonantpar. I början får du påminna dig själv, senare gör du det utan att tänka.
 
-Jag spenderade två veckor med att medvetet träna chunk-igenkänning, bara stirra på slumpmässiga bokstavsrutnät och försöka identifiera vanliga grupper så fort som möjligt. Det kändes meningslöst. Sedan hoppade mina poäng i den dagliga utmaningen med ungefär 15% och kom aldrig tillbaka ner.`,
+Vill du ha en liten övning kan du ta fram gårdagens bräde när du är klar med det. Leta inte efter ord alls. Lägg bara märke till grupperna: ett -ER här, ett ST där. Försök sedan koppla något till var och en. De första minuterna känns det meningslöst. Sedan hittar du ett ord du missade i går och blir irriterad.`,
       },
       {
         title: 'Fastna inte: 15-sekundersregeln',
-        content: `Om du inte hittat ett ord på 15 sekunder är du fast. Det känns inte som att du är fast. Det känns som att du "nästan är där," som att ordet ligger på tungspetsen, som att om du bara stirrar på de bokstäverna tre sekunder till så klickar det. Det gör det inte. Gå vidare.
+        content: `Om du inte hittat ett ord på 15 sekunder är du fast. Det känns inte som att du är fast. Det känns som att du "nästan är där", som att du har ordet på tungan, som att det lossnar om du bara stirrar på bokstäverna tre sekunder till. Det gör det inte. Gå vidare.
 
-Erfarna Scrabble-spelare kallar det "att fastna i en form." Din hjärna har övertygat sig om att en viss bokstavskombination måste bilda ett ord, och den slutar överväga alternativ. Det är en form av fixeringsbias, och det enda botemedlet är att fysiskt flytta din uppmärksamhet till en annan del av brädet.
+Jag brukar tänka på det som att man fastnar i en form. Du har övertygat dig själv om att en viss bokstavskombination måste vara ett ord, och du slutar överväga något annat. Det enklaste sättet att ta sig ur det är att flytta blicken till en annan del av brädet.
 
-Jag har en hård regel nu: 15 sekunder utan ett nytt ord, och jag tittar medvetet på det motsatta hörnet av rutnätet. Inte det intilliggande området, det motsatta hörnet. Målet är att bryta fixeringen helt. Känns det onaturligt? Ja. Funkar det? Absolut ja.
+Ge dig själv en regel: efter 15 sekunder utan ett nytt ord tittar du på det motsatta hörnet av rutnätet. Inte på området intill, utan på det motsatta hörnet. Siffran är inte vetenskaplig. Ta tio sekunder eller tjugo om det passar dig bättre. Poängen är att ha en regel, så att du slipper fatta beslutet när du är upptagen med att vara envis.
 
-Här är den smutsiga hemligheten med att vara fast: ordet du försöker hitta finns vanligtvis inte ens där. Din hjärna mönstermatchar mot något som inte existerar på just det här brädet. Ju snabbare du accepterar det och går vidare, desto snabbare hittar du ord som faktiskt finns.`,
+Ordet du försöker hitta finns ofta inte ens där. Det saknas en bokstav, eller så ligger två av bokstäverna inte intill varandra. Ju snabbare du accepterar det och går vidare, desto snabbare hittar du ord som faktiskt finns.`,
       },
       {
-        title: 'Inkubationseffekten: hjärnans hemliga vapen',
-        content: `Det här låter som pseudovetenskap, men det är ett av de mest väldokumenterade fenomenen inom kognitiv psykologi.
+        title: 'Lägg det ifrån dig och kom tillbaka',
+        content: `Det här låter som pseudovetenskap, men det finns riktig forskning om det.
 
-Inkubationseffekten är enkel: när du slutar aktivt tänka på ett problem fortsätter din hjärna arbeta med det omedvetet. När du sedan återvänder till problemet verkar lösningar "poppa" upp i medvetandet, det klassiska "aha!"-ögonblicket.
+Psykologer kallar det inkubationseffekten: du lägger undan ett problem, gör något annat, och det går bättre när du kommer tillbaka. [En metaanalys av studier om inkubation](https://doi.org/10.1037/a0014212) fann en positiv effekt totalt sett. Den var större i uppgifter där man ska komma på många idéer och mindre i ord- och bildgåtor. Den finns alltså, men den är ingen magi.
 
-I en daglig utmaning kan du utnyttja detta. Om spelet har någon naturlig paus, en övergångsskärm, en poängsammanställning, till och med den halva sekunden medan ditt senaste ord valideras, låt blicken bli mjuk. Sök inte aktivt. Låt bara brädet existera i ditt perifera synfält. Jag vet att det här låter som meditationsgururåd, men forskningen bakom inkubationseffekten är genuint robust. Dijksterhuis och Nordgrens artikel från 2006 om unconscious thought theory visade att för komplexa problem med många variabler (som att hitta ord i ett rutnät av bokstäver) överträffar omedveten bearbetning ofta medveten analys.
+De studierna handlade om pauser där man verkligen lade problemet åt sidan. De säger inget om att två sekunder mellan två ord skulle hjälpa. Tycker du om att ta ett andetag efter varje ord, gör det. Det kan åtminstone hindra dig från att dra samma felaktiga väg två gånger.
 
-Mitt personliga trick: efter att ha skickat in ett ord tar jag ett andetag innan jag letar efter nästa. Ett andetag. Kanske två sekunder. Det märks knappt tidsmässigt, men det skapar en mikro-inkubationsperiod som ofta lyfter fram ord jag inte hade hittat genom ren kraft-scanning.`,
+Var kan du ta en riktig paus? I ett pussel utan klocka. Har du bara några gissningar kvar och inget passar, lägg ifrån dig mobilen. Koka kaffe. Gå ut med hunden. Titta sedan på bokstäverna som om du aldrig hade sett dem. Ofta märker du att du hade bestämt något för tidigt, till exempel vilken bokstav som kommer först.
+
+På ett bräde med klocka går det inte, så gör det näst bästa och byt ställe att titta på.`,
       },
       {
-        title: 'Informationsteori och insikten från 3Blue1Brown',
-        content: `Grant Sanderson, matematikern bakom YouTube-kanalen 3Blue1Brown, gjorde ett briljant videoklipp om optimal Wordle-strategi med informationsteori. Hans kärninsikt fungerar vackert för dagliga ordutmaningar, trots att spelen är strukturellt olika.
+        title: 'Informationsteori och de ovanliga bokstäverna',
+        content: `Grant Sanderson, matematikern bakom YouTube-kanalen 3Blue1Brown, har gjort [en video om att lösa Wordle med informationsteori](https://www.youtube.com/watch?v=v68zYyaEmEA). Den handlar bara om Wordle. Det som följer är mitt eget försök att låna idén till bokstavsrutnät.
 
-Nyckelidén: varje gissning bör maximera informationsvinsten. I Wordle innebär det att välja ord som eliminerar flest möjligheter. I en ordrutnätsutmaning är analogen denna: din scanningsstrategi bör prioritera de områden av brädet med högst "informationsdensitet."
+Grundtanken är att en bra gissning är en som lär dig mycket. I Wordle betyder det att välja ord som troligen utesluter många möjligheter, vilket svaret än är. Om dagens utmaning ger dig återkoppling på gissningar kan du använda den så. Upprepa inte bokstäver som du redan vet är fel, och testa nya bokstäver tidigt.
 
-Vad betyder det praktiskt? Leta efter ovanliga bokstäver först. Ett Q, Z, X eller J på brädet är otroligt informativt eftersom det drastiskt begränsar ditt sökutrymme. Det finns väldigt få ord som innehåller Q, så när du ser en kan du snabbt kolla QU-kombinationer och antingen hitta ord eller utesluta det helt. Det är effektivt. Att stirra på ett kluster av E-A-T-S, å andra sidan, har enormt möjlighetsrum. Det finns hundratals ord du kan bilda. Det är svårare att söka effektivt.
+På ett rutnät finns inga gissningar som snävar in läget, men vissa bokstäver gör det åt dig. Q, Z, X och W passar i få svenska ord. När du ser en sådan, titta snabbt på grannarna. Antingen finns det ett ord där eller så går du vidare. Ett område med E, A, R och S har däremot massor av möjliga ord och förtjänar mer av din tid.
 
-Så här är min anpassade strategi: scanna efter sällsynta bokstäver först, kolla deras grannskap efter giltiga ord, och flytta sedan till områdena med vanliga bokstäver. Det är kontraintuitivt (din hjärna vill börja med de lätta, vanliga bokstäverna) men att börja med begränsningar är nästan alltid snabbare än att börja med frihet.`,
+En rimlig ordning är därför: de ovanliga bokstäverna först, en snabb koll på grannarna, och sedan de vanliga områdena där du tillbringar det mesta av rundan. Börjar du med de ovanliga glömmer du inte bort dem.
+
+I ordhjulet gör bokstaven i mitten samma jobb. Varje ord måste innehålla den, så börja där. Vad brukar stå före den? Vad brukar komma efter? Längre ord är värda mer, så när du har ett kort kan du försöka bygga ut det.`,
       },
       {
-        title: 'Leave values: ett Scrabble-koncept som överförs perfekt',
-        content: `I tävlings-Scrabble är "leave value" kvaliteten på de bokstäver som finns kvar på din ställning efter att du spelat ett ord. En bra leave betyder att du har balanserade, flexibla bokstäver som kan kombineras till många framtida ord. En dålig leave betyder att du sitter med problembokstäver och inga vokaler.
+        title: 'Vad ligger bredvid ditt senaste ord?',
+        content: `I tävlings-Scrabble är "leave" de bokstäver som blir kvar på stället när du har lagt ett ord. En bra leave är flexibla bokstäver som passar i många framtida ord. En dålig är fyra konsonanter som inte vill ha med varandra att göra.
 
-Hur gäller detta ett ordrutnät? Det handlar om väghantering.
+Gäller det ett bokstavsrutnät? Inte direkt. På ett vanligt rutnät eller hjul tar ingenting slut. Bokstäverna ligger kvar, och du kan använda samma bricka igen i nästa ord.
 
-När du spårar ett ord genom rutnätet hittar du inte bara det ordet, du väljer också vilka bokstäver som förblir tillgängliga för din nästa väg. Vissa vägar genom ett ord lämnar brädets återstående bokstäver i ett mer "anslutet" tillstånd, där det är lättare att hitta nästa ord. Andra vägar isolerar fickor av bokstäver, vilket gör dem svårare att nå.
+Men det finns en mindre idé i det som går att ta med sig. När du är klar med ett ord tittar du redan på en del av brädet, och du känner de bokstäverna. Innan du hoppar därifrån, kolla vad som ligger intill ordet du nyss hittade. Finns det ett R eller ett N som ger en ny böjning? Går det att byta ut första bokstaven? BOK kan bli TOK, KOK och BOKEN om bokstäverna ligger rätt.
 
-Jag började uppmärksamma detta för ungefär en månad sedan, och det var ett av de där "hur har jag aldrig märkt detta förut"-ögonblicken. När jag har två möjliga vägar till samma ord väljer jag nu den väg som håller flest framtida anslutningar öppna. Det är en liten optimering, men i en tidsbegränsad utmaning ackumuleras de små optimeringarna.`,
+I en del spel försvinner bokstäverna du använder. I Blast-läget i LexiClash lämnar brickorna i ditt ord brädet och resten flyttar sig. Där passar Scrabble-tänket mycket bättre: har du två möjliga ord, fundera på vad vart och ett lämnar efter sig.`,
       },
       {
-        title: 'Psykologin bakom sviter: både motiverande och farligt',
-        content: `Låt oss prata om sviter (streaks) ärligt, för jag har komplicerade känslor kring dem.
+        title: 'Sviter på gott och ont',
+        content: `Jag har komplicerade känslor om sviter.
 
-Å ena sidan är min dagliga svit den enskilt mest effektiva motivatorn jag någonsin stött på i ett spel. Den fick mig att spela varje dag. Den fick mig att bry mig om att förbättras. Den förvandlade en vardagshobby till en färdighet jag aktivt utvecklar. Å andra sidan skapar sviter en toxisk relation med spelet om du inte är försiktig.
+En daglig svit är en mycket effektiv motivation. Tack vare den öppnar du utmaningen även de dagar då du annars hade glömt. Men en svit kan också göra en trevlig vana till en plikt, om man inte ser upp.
 
-Problemet är förlustaversion, en väldokumenterad psykologisk bias där att förlora något känns ungefär dubbelt så smärtsamt som att vinna motsvarande sak känns bra. Att upprätthålla en 47-dagarssvit känns inte 47 gånger bra. Det känns ungefär neutralt, för baslinjen har förskjutits. Men att förlora den sviten? Det känns hemskt. Oproportionerligt hemskt.
+En del av förklaringen är förlustaversion: en förlust känns större än en lika stor vinst. [En analys av 607 skattningar från 150 artiklar](https://doi.org/10.31222/osf.io/hnefr) hamnade på ett genomsnitt strax under två mot ett. Studierna handlar mest om pengar och inte om spel, men den som har en lång svit känner igen känslan. Dag 47 känns inte särskilt märkvärdig. Att förlora dag 47 känns fruktansvärt.
 
-Jag har sett folk (okej, jag har varit folk) fatta genuint irrationella beslut för att behålla en svit. Spela när man är sjuk. Spela på ett bröllop. Spela under strömavbrottet jag nämnde tidigare. I det läget tjänar sviten inte dig. Du tjänar sviten.
+En lång svit kan locka fram ganska dumma beslut. Tänk dig någon som spelar med feber, eller under bordet på ett bröllop, bara för att räknaren kräver det. Vid det laget är det du som arbetar för sviten.
 
-Mitt råd: njut av sviten, men bestäm i förväg vilka dina "brytvillkor" är. Mina är enkla: om jag är sjuk, om jag är på en viktig livshändelse, eller om spelandet skulle kräva att jag är oartig mot någon närvarande. Sviten kan starta om. Dina relationer och din hälsa kan inte.
+Mitt råd: njut av sviten, men bestäm i förväg när den får brytas. Det kan vara enkelt: du är sjuk, något viktigt händer eller du skulle behöva vara ohövlig mot någon bredvid dig för att hinna spela. En svit går att börja om.
 
-Och detta är viktigt: vissa dagar får du ett fruktansvärt bräde. Ett rutnät fullt av konsonanter. En layout där bästa möjliga poäng är medioker. Det är inte ett strategimisslyckande. Det är bara livet. Brädet är inte skyldigt dig en bra upplevelse. Acceptera de dåliga rundorna, lär dig ingenting av dem (för det finns inget att lära), och gå vidare.`,
+Och räkna med dåliga bräden. Vissa dagar vill bokstäverna inte samarbeta, och då är även ett bra resultat ganska lågt. Ta den rundan för vad den är och gå vidare.`,
       },
       {
-        title: 'Stress, ranking och varför att bry sig mindre kan hjälpa dig vinna mer',
-        content: `Jag sparade detta till sist för det är det viktigaste jag lärt mig, och det är frustrerande paradoxalt.
+        title: 'Varför det är bra att bry sig lite mindre om rankingen',
+        content: `Det här kommer sist, för det är det råd som är lättast att glömma.
 
-Stress — specifikt stressen av att bry sig om sin ranking — gör dig aktivt sämre på spelet. Det här är inte motivationsaffischvisdom. Det är neurovetenskap. När du stressar över prestation aktiverar din kropp det sympatiska nervsystemet ("kamp eller flykt"-responsen), som omdirigerar resurser bort från din prefrontala cortex mot mer primitiva hjärnregioner. Exakt den del av hjärnan du behöver för mönsterigenkänning och kreativt ordsökande stryps.
+Att bry sig för mycket om sin ranking kan göra spelet sämre. Du kollar topplistan i stället för brädet. Du stressar, skickar in saker som du vet inte är ord, och slutar ha roligt.
 
-Forskningen om "choking under pressure" inom sport är direkt tillämpbar här. Beilock och Carrs arbete från 2001 visade att press får skickliga utövare att återgå till mer kontrollerad, steg-för-steg-bearbetning istället för den flytande, automatiska bearbetningen de tränat. I ordspelstermer: istället för att se chunks och mönster utan ansträngning börjar du mödosamt kolla en bokstav i taget. Du blir långsammare. Du hittar färre ord. Du stressar mer. Det är en ond cirkel.
+Det finns en känd studie om press, [Beilock och Carrs arbete från 2001](https://doi.org/10.1037/0096-3445.130.4.701). De såg att människor presterade sämre under press när de puttade i golf, och att det störde en inövad rörelse att följa den noga steg för steg. I en huvudräkningsuppgift med bokstäver såg de inte samma sak. Jag kan därför inte påstå att press förstör ordletandet på samma sätt. Det är en bra påminnelse om att "försök hårdare" inte alltid är svaret, och längre än så drar jag det inte.
 
-Lösningen är irriterande enkel: fokusera på processen, inte resultatet. Spela inte för att uppnå en specifik ranking. Spela för att scanna effektivt. Spela för att träna din chunk-igenkänning. Spela för att upprätthålla din fem-sekunders-scanningsvana. Om du fokuserar på att utföra din strategi väl tar resultaten hand om sig själva.
+Det du kan göra är att välja ett mål som du själv styr över. Din ranking styr du inte över, eftersom den beror på hur andra spelar i dag. Men du bestämmer om du tittar på hela brädet innan du börjar, och om du lämnar ett hörn efter 15 sekunder. Välj en av de sakerna i dagens utmaning och bedöm dig själv efter den.
 
-Och om rankingsystemet genuint stressar dig? Spela fritt övningsläge. Seriöst. Den dagliga utmaningen finns kvar när du är redo, och du blir en bättre spelare av övningen i alla fall.`,
+Och om rankingen verkligen stressar dig? Spela fritt övningsläge. Den dagliga utmaningen är tillbaka i morgon.`,
       },
       {
-        content: `Hör här. Jag började skriva det här med tanken att dela några tips. Istället skrev jag en liten essä om kognitiv psykologi, informationsteori och mitt osunda förhållande till en ordspels-svit-räknare. Det säger förmodligen allt om vilken typ av person som skriver strategiguider för dagliga ordutmaningar.
+        content: `Det är mycket psykologi för ett pussel som tar några minuter. Du behöver inte allt. Välj en idé, prova den i några dagar och behåll den bara om spelet blir roligare.
 
-Men här är vad jag genuint tror efter tre månaders besatt spelande: strategierna ovan fungerar. Inte för att de är magi, utan för att de bygger på hur din hjärna faktiskt bearbetar information. Scanna innan du agerar. Börja smått. Fastna inte. Låt ditt omedvetna sinne göra sitt. Och för allt i världen, spela när du faktiskt är vaken.
+Om du bara tar med dig några saker, ta de här. Titta innan du agerar. Börja smått, och spela det långa ordet när du ser det. Bråka inte med ett hörn som är tomt. Ta en riktig paus när pusslet tillåter det. Och för allt i världen, spela när du faktiskt är vaken.
 
-Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det är ett spel. Ett riktigt, riktigt bra spel.`,
+Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det är ett spel.`,
+      },
+      {
+        content: `Källor:
+- [3Blue1Brown, om att lösa Wordle med informationsteori (video på engelska)](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [Genomgång av 65 studier om tid på dygnet och prestation: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Chase och Simon, om perception och minne i schack: Cognitive Psychology (1973)](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [Cowan, om korttidsminnets kapacitet: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Metaanalys av inkubationseffekten: Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [Analys av 607 skattningar av förlustaversion (preprint)](https://doi.org/10.31222/osf.io/hnefr)
+- [Beilock och Carr, om prestation under press: Journal of Experimental Psychology: General (2001)](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'Tillbaka till Bloggen',
@@ -433,139 +479,153 @@ Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det
   },
   ja: {
     title: 'デイリーチャレンジ戦略：本当に重要なこと',
-    subtitle: '3ヶ月の執着的なスコア追跡、競技スクラブルの戦術、情報理論を実際に使えるものに凝縮しました。',
+    subtitle: '競技スクラブルの戦術、少しの心理学、そして数学系YouTuberのWordleの考え方。今日のチャレンジですぐに使えるものを集めました。',
     category: '戦略',
     readTime: '読了時間：12分',
     authorName: 'ワードオタク',
-    authorBio: '強迫的なワードゲームプレイヤー、アマチュア神経科学読者、そしてゲームナイトを自分の番に時間をかけすぎて台無しにする人間。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `47日連続記録が停電のせいで途切れそうになった。暗闇の中、スマホのバッテリー残り3%で、命がかかっているかのように必死で3文字の単語を入力していた。命はかかっていない。でもあの瞬間は？ 完全にそう感じていた。
+        content: `デイリーチャレンジでは、全員が同じ問題に挑む。与えられる時間は1日だけだ。面白さの大半はそこにある。簡単な盤面を選ぶことも、引きの悪さのせいにすることもできない。そして明日になれば、この盤面はもうない。
 
-デイリーチャレンジとはそういうもの。気づいたら取り憑かれている。「ちょっと1ラウンドだけ」で始まったものが、いつの間にか儀式になり、強迫観念になり、朝6時にスプレッドシートでスコアを追跡するデータ収集プロジェクトになっている。火曜日のパフォーマンスが木曜日と統計的に異なるかどうか知りたくて。（異なる。火曜日の方が悪い。理由は不明。）
+しかも、くせになる。「ちょっと1ラウンドだけ」で始めたものがいつの間にか日課になり、気がつくと布団の中で、見逃した単語は何だったのかと考えている。どうせそこまで考えるなら、少しうまくなったほうが楽しい。
 
-デイリーワードチャレンジを約3ヶ月間プレイしてきた。真剣に。適当にタップして幸運を祈るのではなく。その過程で、競技スクラブルのプレイヤーから戦術を借り、数学系YouTuberのWordleへのアプローチからフレームワークを拝借し、ワードゲームから認知心理学について予想以上のことを学んでしまった。わかったことを共有する。`,
+そこで、役に立つことをここにまとめた。競技スクラブルから借りたもの、数学系YouTuberのWordleの考え方から借りたもの、心理学の研究が背景にあるものがある。研究があるところにはリンクを付けて、どこまで言えるのかも書いた。ゴルフやチェスの研究は、ワードゲームの研究ではないからだ。残りは、自分の盤面で試せるふつうのアドバイスだ。`,
       },
       {
-        title: 'タイミングは些細なことではない',
-        content: `率直に言おう。いつプレイするかは、どうプレイするかとほぼ同じくらい重要だ。
+        title: 'いつプレイするのがいいか',
+        content: `いつプレイするかには意味がある。ただし、生産性ブログに書いてあるような意味ではないかもしれない。
 
-認知科学の研究——「生産性グル」のブログ記事ではなく、実際に発表された研究——によると、ほとんどの人は起床後2〜4時間で精神的パフォーマンスのピークに達する。計画立案とパターン認識を担う前頭前皮質が最も活発に機能している時間帯だ。その後はゆっくり低下し、午後に短い回復があり（運があれば）、夕方にかけて長い坂を下っていく。
+誰にでも合う魔法の時間はない。[65件の研究をまとめた2025年のレビュー](https://doi.org/10.1080/07420528.2025.2490495)は、朝型の人は朝に、夜型の人は夜に成績が上がるのかを調べた。18歳から45歳の大人では、64件の研究のうち29件でその効果が見つかった。つまり、いい時間は人によって違うし、それでも結果はまちまちだということだ。
 
-これを自分で検証してみた。3週間にわたり、3つの異なる時間帯にデイリーチャレンジをプレイした。朝（2-4時間のウィンドウ内）、午後（3時頃）、夜（9時以降）。結果は恥ずかしいほど明確だった。朝のスコアは夜のスコアより平均23%高かった。23パーセント。四捨五入の誤差ではない。平凡なラウンドと本当に良いラウンドの差だ。
+役に立つ質問はもっと単純だ。自分の頭がさえているのはいつか。そのときにプレイしよう。ベッドで半分眠りながら、あるいは会議の2分前に挑んでいるなら、全部を盤面のせいにはできない。1週間だけ、もう少し落ち着いた時間に移して、感じ方が変わるか試してほしい。毎日同じタイミングに決めれば、忘れにくくもなる。連続記録にもやさしい。
 
-ワードゲームのためにアラームを設定しろとは言わない。それは狂気だ。（ワードゲームのためにアラームを設定した。）だがスコアが安定しないと思ったら、ボードのせいにする前にタイミングを確認してほしい。`,
+ワードゲームのためにアラームを設定する必要はない。朝のコーヒーや帰りの電車など、もともとある習慣にくっつけてしまえばいい。`,
       },
       {
-        title: '5秒スキャン——チェスから盗んだ技',
-        content: `チェスのグランドマスターについて読んで身につけた習慣がある。これは本当にボードへのアプローチを変えた。
+        title: '最初の5秒は見るだけ：チェスから借りたアイデア',
+        content: `これはチェスの世界から借りた習慣だ。試すのに手間はほとんどかからない。
 
-グリッドが表示されたら、何も触るな。文字をたどり始めるな。ただ見る。5秒。たぶん10秒。特定の単語を作ろうとせずに、ボード全体に視線を泳がせる。
+盤面が表示されたら、何も触らない。スワイプも始めない。ただ見る。5秒、長くて10秒。特定の単語を作ろうとせず、グリッド全体に目を動かす。
 
-この数秒間に起きていることは魅力的だ。脳が認知科学者の言う「前注意処理」を行っている——意識的な思考が始まる前に、文字の頻度、空間的関係、よくある文字の組み合わせをカタログ化している。チェスのグランドマスターは盤面を初めて見たときにこれをやる。まだ手を計算していない。ゲームの形を吸収しているのだ。
+チェスの話のもとは、[1973年のチェイスとサイモンの研究](https://doi.org/10.1016/0010-0285%2873%2990004-2)だ。名人、強いクラブプレイヤー、初心者の3人が局面を5秒間見て、記憶だけで並べ直した。実際の対局から取った局面では、名人がずっと上手だった。駒をでたらめに置くと、その差は消えた。名人が持っていたのは「見慣れている」という強みだった。目が、すでに知っているまとまりに向かうのだ。
 
-以前はすぐに飛び込んでいた。最初の2秒で単語を見つけて、それを作り始める。問題は？ 最初の単語に固定されて、ボードの左半分を丸ごと見落としていた。今は最初にスキャンすることを自分に強制していて、1ゲームあたりの単語数が約30%増えた。最初に送信する単語は以前より5秒遅くなったかもしれないが、全体として見つかる単語は大幅に増えた。
+5秒見れば文字グリッドがうまくなる、と証明した人はいない。でも、現実の問題を1つ解決してくれる。最初に見えた単語に飛びつくと、その角に居座ってしまい、盤面の左側を一度も見ないまま終わりがちだ。先にざっと見ておけば、次に行く場所が2つか3つ手に入る。
 
-こう考えてほしい：メンタルマップを作るのに5秒かけることで、ボードの間違った角で30秒迷うのを防げる。`,
+時間制限のある盤面では短めに。時計のないパズルなら、好きなだけ見ればいい。`,
       },
       {
-        title: '短い単語を先に——直感に反する真実',
-        content: `体のあらゆる本能が「大きな単語を狙え」と言っている。7文字。8文字。栄光の単語。わかる。本当にわかる。4×4のグリッドで長い単語を見つけたときの深い満足感は格別だ。
+        title: '短い単語を先に。ただし例外が1つ',
+        content: `本能は「大きな単語を狙え」と言ってくる。7文字。8文字。気持ちはわかる。小さなグリッドで長い単語を見つけたときの満足感は格別だ。
 
-しかし、実際のデータが示すのは：短い単語から始めることがほぼ常に良い戦略だということ。しかも僅差ではない。
+それでも、短い単語から始めるのはいい習慣だ。すぐ見つかるし、調子が出るし、長い単語のありかを教えてくれることも多い。「はな」が見つかったら、「はなび」や「はなみ」を探してみる。短い単語はどれも「これは伸ばせるか」という問いになる。
 
-理由は3つ。第一に、短い単語は見つけて送信するのが早く、脳のバックグラウンドプロセスが長い単語に取り組んでいる間にポイントを稼げる。第二に——これは誰も話さない部分——送信した単語1つごとに認知負荷が減る。ワーキングメモリが保持しようとしているものが1つ減る。解放された精神的帯域幅は思っている以上に重要だ。第三に、タイム制限のあるゲームでは、3文字の単語3つ（合計9文字分のポイント）は、組み立てるのに45秒かかった7文字の単語1つをほぼ確実に上回る。
+例外は、もう見えている長い単語だ。数字を見てほしい。LexiClashの通常ラウンドでは、3文字の単語が10点、5文字が50点、7文字が200点。3文字の単語を3つ見つけても30点だ。毎日のワードホイールには別の得点表があるが、差がはっきりしているのは同じだ。3文字で12点、7文字で144点になる。だから、7文字が見えたなら後回しにしない。すぐに出そう。
 
-競技スクラブルプレイヤーはこれを本能的に理解している。ビンゴ（7つのタイルを全て使うこと）を探すのに3分も費やさない。堅実な4-5文字の単語をプレイし、良い「ラックリーブ」——各ターン後にラックに残る文字——を維持し、大きなプレイは自然に来るのに任せる。
+避けたいのはその中間だ。「たぶんある」という程度の長い単語を探して、グリッドをにらみ続けること。その間に小さな単語を拾えるし、それが長い単語への道になるかもしれない。
 
-並行関係は直接的だ：長い単語を無理に探すな。短い単語を効率よく収穫しながら、長い単語は自然に浮かび上がるのを待て。`,
+スクラブルにも似た悩みがある。7枚のタイルを全部使う「ビンゴ」は最高の一手だが、毎ターンそれを待っているわけにはいかない。堅実な単語を出し、いい文字を残し、ビンゴが来たら逃さない。
+
+長い単語は意識して探していい。ただし時間を区切り、出てこなければ短い単語に戻ろう。`,
       },
       {
-        title: 'チャンキング——エキスパートが実際にボードを見る方法',
-        content: `認知心理学に「チャンキング」という概念がある。一部のプレイヤーが超人的な速度で単語を見つけられる理由を完全に説明するものだ。
+        title: 'チャンキング：文字ではなく、かたまりを見る',
+        content: `心理学に「チャンキング」という考え方がある。複数のものを1つのまとまりとして扱うことだ。一部のプレイヤーが人間離れした速さで単語を見つけるように見える理由を考えるうえで、いい手がかりになる。
 
-初心者が「し」「ょ」「う」「き」という文字を見ると、4つの個別の文字が見える。エキスパートが同じ文字を見ると、1つのチャンク「しょうき」が見える。脳は4つのものを処理しない——1つのものを処理し、その1つが即座に関連する単語を想起させる。
+「し・ょ・う」という並びを見てみよう。最初はばらばらの文字だ。慣れてくると「しょう」という1つのかたまりに見える。すると「しょうがつ」「しょうゆ」「しょうぶ」といった単語がすぐに浮かぶ。
 
-エキスパートのワードゲームプレイヤーは、ボードを1文字ずつ読まない。クラスターで見る。よくある接尾辞、接頭辞、文字の組み合わせ。それぞれのチャンクはワーキングメモリ内の1ユニットであり、3つや4つの別々の文字ではない。
+これが大事なのは、ワーキングメモリが小さいからだ。[ネルソン・コーワンのレビュー](https://doi.org/10.1017/S0140525X01003922)では、限界は平均しておよそ4チャンクとされている。ばらばらの文字が4つあれば、もういっぱいだ。見慣れたかたまりが4つなら、使える材料はずっと増える。だから、かたまりを集めよう。語尾の「ない」「ます」「れる」。語頭の「お」「ふ」「み」。そして「きょう」「ちょう」「じゅう」。
 
-これはトレーニング可能だ。本当に。上達できる。個々の文字ではなく文字グループに注意を向け始めてほしい。ボードをスキャンするとき（5秒の停止中に、覚えている？）、まず接尾辞を探す。次に接頭辞。それから一般的なペア。時間が経つとこれが自動化され、ボードの読み取り速度が劇的に向上する。
+これは練習できる。最初の5秒で、まず語尾、次に語頭、それから「しょう」のようなかたまりを探す。はじめは自分に言い聞かせる必要があるが、そのうち考えなくてもできるようになる。
 
-2週間、意図的にチャンク認識を練習した。ランダムな文字グリッドを見つめて、よくあるグループをできるだけ速く識別する練習。無意味に感じた。その後、デイリーチャレンジのスコアが約15%跳ね上がり、二度と下がらなかった。`,
+小さな練習をしたいなら、終わった昨日の盤面をもう一度見てほしい。単語は探さない。かたまりだけに目を留める。それから、1つずつ何かをつなげてみる。最初の数分は無意味に感じる。そのうち昨日見逃した単語が見つかって、悔しくなる。`,
       },
       {
-        title: '行き詰まるな——15秒ルール',
-        content: `15秒以内に単語が見つからなかったら、行き詰まっている。行き詰まっているとは感じない。「もう少し」な感じがする。単語が舌の先にある感じ。あと3秒だけこの文字を見つめれば閃く感じ。閃かない。先に進め。
+        title: '行き詰まったら動く：15秒ルール',
+        content: `15秒以内に単語が見つからなかったら、行き詰まっている。本人にはその自覚がない。「もう少しで出そう」な気がする。喉まで出かかっていて、あと3秒この文字を見つめればひらめきそうな気がする。でも、ひらめかない。先に進もう。
 
-経験豊富なスクラブルプレイヤーはこれを「形にハマる」と呼ぶ。脳が特定の文字配列から単語ができるはずだと確信し、代替案の検討をやめてしまう。固定バイアスの一種であり、唯一の治療法はボードの別の部分に物理的に注意を移すことだ。
+私はこれを「形にハマる」と呼んでいる。この並びは単語になるはずだと思い込み、ほかの可能性を考えなくなってしまう状態だ。抜け出すいちばん簡単な方法は、盤面の別の場所に目を移すことだ。
 
-今は厳格なルールがある：新しい単語なしで15秒経ったら、意図的にグリッドの反対側の角を見る。隣接するエリアではない——反対側の角。目標は固定を完全に打ち破ること。不自然に感じるか？ はい。効果はあるか？ 絶対にある。
+そこで、ルールを決めておこう。新しい単語が出ないまま15秒経ったら、グリッドの反対側の角を見る。隣ではなく、反対側の角だ。15という数字に科学的な根拠はない。10秒でも20秒でも、自分に合うものでいい。大事なのはルールを決めておくことだ。意地になっている最中に判断しなくて済む。
 
-行き詰まることの汚い秘密：見つけようとしている単語は、たいていそこに存在しない。脳はこの特定のボードに存在しないものに対してパターンマッチングをしている。それを早く受け入れて先に進むほど、実際にそこにある単語を早く見つけられる。`,
+探している単語は、そもそもそこにないことも多い。1文字足りなかったり、2つの文字が隣り合っていなかったりする。それを早く受け入れて先に進めば、実際にある単語を早く見つけられる。`,
       },
       {
-        title: 'インキュベーション効果——脳の秘密兵器',
-        content: `これは擬似科学に聞こえるが、認知心理学で最もよく文書化された現象の1つだ。
+        title: 'いったん離れて、戻ってくる',
+        content: `疑似科学のように聞こえるが、ちゃんとした研究がある。
 
-インキュベーション効果は単純：問題について能動的に考えるのをやめると、脳が無意識にそれに取り組み続ける。問題に戻ったとき、解決策が意識に「ポップアップ」するように見える——あの古典的な「ユリーカ！」の瞬間。
+心理学では「インキュベーション効果」と呼ばれている。問題をいったん脇に置き、別のことをしてから戻ると、うまくいきやすくなるというものだ。[この効果の研究をまとめたメタ分析](https://doi.org/10.1037/a0014212)では、全体としてプラスの効果が見つかった。アイデアをたくさん出す課題では大きく、言葉や図のパズルでは小さかった。実在する効果だが、魔法ではない。
 
-デイリーチャレンジでこれを利用できる。ゲームに自然な間がある場合——トランジション画面、スコアの集計、最後の単語が検証される間の0.5秒でさえ——視線をソフトにする。能動的に探さない。ただボードを周辺視野に存在させる。これは瞑想グルのアドバイスのように聞こえるかもしれないが、インキュベーション効果を裏付ける研究は本当にロバストだ。DijksterhuisとNordgrenの2006年の無意識思考理論に関する論文は、多くの変数を持つ複雑な問題（文字のグリッドから単語を見つけるなど）では、無意識の処理が意図的な分析をしばしば上回ることを示した。
+これらの研究が扱ったのは、問題から本当に離れる休憩だ。単語と単語の間に2秒置けば効く、とは言っていない。単語を1つ送信するたびに一呼吸置くのが好きなら、もちろんそうしていい。少なくとも、同じ間違った道を2回なぞるのは防げるかもしれない。
 
-個人的なコツ：単語を送信した後、次を探す前に一呼吸置く。一呼吸。たぶん2秒。時間コストとしてはほとんど気にならないが、力任せのスキャンでは見つからなかった単語を浮かび上がらせるマイクロインキュベーション期間を作り出す。`,
+本物の休憩を取れるのは、時計のないパズルだ。残りの回数が少なく、何も当てはまらないなら、スマホを置こう。コーヒーをいれる。犬の散歩に行く。それから、初めて見るつもりで文字を眺める。最初の文字はこれだ、などと早く決めすぎていたことに気づくことがよくある。
+
+時間制限のある盤面ではそれができない。だから次善の策として、見る場所を変えよう。`,
       },
       {
-        title: '情報理論と3Blue1Brownの洞察',
-        content: `Grant Sanderson——YouTubeチャンネル3Blue1Brownの数学者——が情報理論を使った最適なWordle戦略について素晴らしい動画を作った。彼の核心的な洞察は、ゲームの構造は異なるにもかかわらず、デイリーワードチャレンジにも美しく当てはまる。
+        title: '情報理論と珍しい文字',
+        content: `YouTubeチャンネル3Blue1Brownを運営する数学者グラント・サンダーソンは、[情報理論でWordleを解く動画](https://www.youtube.com/watch?v=v68zYyaEmEA)を公開している。扱っているのはWordleだけだ。ここから先は、その考え方を文字グリッドに借りてみた私なりの試みだ。
 
-キーアイデア：すべての推測は情報利得を最大化すべきだ。Wordleでは、最も多くの可能性を排除する単語を選ぶことを意味する。ワードグリッドチャレンジでのアナロジーはこうだ：スキャン戦略は「情報密度」が最も高いボードのエリアを優先すべき。
+要点は、いい推測とは多くのことを教えてくれる推測だ、ということ。Wordleなら、答えが何であっても多くの候補を消せそうな単語を選ぶ。今日のチャレンジが推測にヒントを返してくれるタイプなら、同じように使おう。違うとわかっている文字は繰り返さず、新しい文字を早めに試す。
 
-実際にはどういう意味か？ まず珍しい文字を探す。ボード上のQ、Z、X、Jは信じられないほど有益な情報だ。なぜなら検索空間を劇的に絞るから。Qを含む単語はごくわずか——だから見つけたら、QUの組み合わせをすぐに確認して、単語を見つけるか完全に除外できる。それは効率的だ。一方でE-A-T-Sのクラスターを見つめるのは、可能性の空間が膨大。何百もの単語が形成できる。効率的に探すのが難しい。
+文字グリッドには候補を絞る推測がない。でも、文字そのものが絞ってくれることがある。「ぬ」「へ」「ぺ」「ぢ」のような文字は、使われる単語が比較的少ない。見つけたら、隣の文字をさっと確認する。単語があれば出し、なければ次へ行く。反対に「い」「う」「ん」「し」が集まっている場所には可能性がたくさんあるので、もっと時間をかける価値がある。
 
-だから私の適応戦略はこうだ：まず珍しい文字をスキャンし、その周辺で有効な単語を確認し、それから一般的な文字のエリアに移動する。直感に反する——脳は簡単な一般的な文字から始めたがる——が、制約から始める方が自由から始めるよりほぼ常に速い。
+だから、順番はこう考えるといい。まず珍しい文字、次にその隣、それからよく使う文字が集まった場所。ラウンドの大半は最後の場所で過ごす。珍しい文字を先に片づけておけば、忘れることもない。
 
-競技スクラブルのタイルトラッキングもこれを裏付ける。トッププレイヤーはどの高得点タイルがプレイされたかをメンタルに追跡する。Qがまだ出ていないこと、ブランクがなくなったことを知っている。グリッドチャレンジではターンをまたいで追跡する必要はないが、原則は同じだ：珍しい文字はランドマークだ。活用しよう。`,
+ワードホイールでは、中央の文字が同じ役割をする。どの単語にも必ず入れなければならないので、そこから始めよう。その文字の前には何が来やすいか。後ろには何が来やすいか。長い単語ほど点が高いので、短いものが見つかったら伸ばせないか試してみる。`,
       },
       {
-        title: 'リーブバリュー——完璧に転用できるスクラブルの概念',
-        content: `競技スクラブルにおける「リーブバリュー」とは、単語をプレイした後にラックに残る文字の質のことだ。良いリーブとは、バランスが取れて柔軟な文字が残っていて、多くの将来の単語に組み合わせられる状態。悪いリーブとは、問題のある文字ばかりで母音がない状態。
+        title: 'さっきの単語の隣に何があるか',
+        content: `競技スクラブルで「リーブ」とは、単語を出したあとラックに残る文字のことだ。いいリーブは、いろいろな単語に使える柔軟な文字。悪いリーブは、どうやってもつながらない子音4つだ。
 
-これがワードグリッドにどう当てはまるか？ パス管理の問題だ。
+これは文字グリッドにも当てはまるだろうか。そのままでは当てはまらない。ふつうのグリッドやホイールでは、何も減らない。文字はその場に残り、次の単語で同じタイルをまた使える。
 
-グリッドを通して単語をたどるとき、その単語を見つけているだけではない——次のパスで利用可能な文字も選択している。ある単語を通るパスによっては、ボードの残りの文字がより「接続された」状態に保たれ、次の単語が見つけやすくなる。別のパスは文字のポケットを孤立させ、到達しにくくする。
+ただ、もう少し小さなアイデアなら持ち込める。単語を1つ見つけ終えたとき、目はすでに盤面のある場所を見ていて、そこの文字もわかっている。別の場所へ飛ぶ前に、今の単語に何が触れているかを確かめよう。後ろに1文字足せないか。最初の文字を入れ替えられないか。「かき」なら、文字の位置しだいで「かきね」「さき」「あき」になる。
 
-約1ヶ月前にこれに注意を払い始めた。「なぜ今まで気づかなかったのか」という瞬間だった。同じ単語への2つの可能なパスがある場合、今は最も多くの将来の接続をオープンに保つパスを選ぶ。小さな最適化だが、タイム制限のあるチャレンジでは、小さな最適化が複利のように積み重なる。`,
+使った文字が消えるゲームもある。LexiClashのBlastモードでは、単語に使ったタイルが盤面からなくなり、残りが動く。そこではスクラブル式の考え方がずっとよく合う。2つの単語で迷ったら、それぞれが何を残すかを考えよう。`,
       },
       {
-        title: '連続記録の心理学——モチベーションにも危険にもなる',
-        content: `ストリーク（連続記録）について正直に話そう。複雑な気持ちがある。
+        title: '連続記録のいいところと困ったところ',
+        content: `連続記録については、複雑な気持ちがある。
 
-一方では、デイリーストリークはゲームで出会った中で最も効果的なモチベーターだ。毎日プレイさせてくれた。上達を気にさせてくれた。カジュアルな趣味を、積極的に伸ばすスキルに変えてくれた。他方、ストリークは油断すると、ゲームとの有害な関係を作り出す。
+毎日の連続記録は、とてもよく効くモチベーションだ。おかげで、忘れていたはずの日にもチャレンジを開くことになる。でも気をつけないと、楽しい習慣が義務に変わってしまう。
 
-問題は損失回避——何かを失うことが、同等のものを得ることの約2倍辛く感じるという、よく文書化された心理学的バイアス。47日のストリークを維持しても47倍良い気分にはならない。ほぼニュートラルに感じる。ベースラインがシフトしたから。でもそのストリークを失う？ ひどい気分になる。不釣り合いにひどい。
+理由の1つは「損失回避」だ。同じ大きさなら、得るよりも失うほうが強く感じられる。[150本の論文から607の推定値を集めた分析](https://doi.org/10.31222/osf.io/hnefr)では、平均は2対1を少し下回るくらいだった。研究の多くはお金の話で、ゲームの話ではない。それでも、長い連続記録を持つ人なら覚えがあるはずだ。47日目は特別に感じない。47日目を失うのは最悪に感じる。
 
-人々が（正直に言うと、自分が）ストリークを維持するために本当に非合理的な決定をするのを見てきた。病気の時にプレイする。結婚式でプレイする。先に述べた停電中にプレイする。その時点で、ストリークがあなたに仕えているのではない——あなたがストリークに仕えている。
+長い記録は、人に理屈に合わないことをさせる。熱があるのにプレイする人や、結婚式の最中にテーブルの下でプレイする人を想像してほしい。カウンターを途切れさせないためだけにだ。そこまで来ると、もう記録のために働いているようなものだ。
 
-アドバイス：ストリークを楽しみつつ、「中断条件」を事前に決めておく。私のはシンプル：病気の時、人生の重要なイベントの時、プレイするには目の前の誰かに失礼になる時。ストリークは再開できる。人間関係と健康はできない。
+私のアドバイスはこうだ。記録を楽しみつつ、途切れていい場合を先に決めておく。たとえば、体調が悪いとき、大事な予定があるとき、隣にいる人に失礼をしないとプレイできないとき。記録はまた始められる。
 
-そして——これは重要——ある日はひどいボードが来る。子音だらけのグリッド。最高可能スコアが平凡なレイアウト。それは戦略の失敗ではない。ただの人生だ。ボードは良い体験をあなたに借りていない。悪いラウンドを受け入れ、そこから何も学ばず（学ぶことがないから）、先に進もう。`,
+それから、ひどい盤面の日もある。文字がまったく協力してくれず、うまくやっても低い点で終わる。そういうラウンドだったと受け止めて、次に進もう。`,
       },
       {
-        title: 'ストレス、ランキング、そして気にしない方が勝てるかもしれない理由',
-        content: `これを最後に取っておいた。学んだことの中で最も重要で、苛立つほどパラドキシカルだからだ。
+        title: 'ランキングを気にしすぎないほうがいい理由',
+        content: `これを最後に置いたのは、いちばん忘れやすいアドバイスだからだ。
 
-ストレス——具体的には、ランキングを気にするストレス——は、ゲームのパフォーマンスを積極的に低下させる。モチベーションポスターの知恵ではない。神経科学だ。パフォーマンスにストレスを感じると、体は交感神経系（「闘争か逃走」反応）を活性化し、前頭前皮質からより原始的な脳領域へリソースをリダイレクトする。パターン認識と創造的な単語探しに必要な脳の部分が、まさにスロットルされる。
+順位を気にしすぎると、ゲームがつまらなくなることがある。盤面ではなくランキング表を見てしまう。焦って、単語ではないとわかっているものまで送信する。楽しくなくなる。
 
-スポーツにおける「プレッシャー下でのチョーキング」の研究は、ここに直接適用できる。BeilockとCarrの2001年の研究は、プレッシャーが熟練したパフォーマーを、訓練した流暢で自動的な処理ではなく、より制御された段階的な処理に逆戻りさせることを示した。ワードゲームの用語で言えば：チャンクとパターンを楽に見る代わりに、一文字ずつ苦労して確認し始める。遅くなる。見つかる単語が減る。ストレスが増える。悪循環だ。
+プレッシャーについては、[2001年のベイロックとカーの研究](https://doi.org/10.1037/0096-3445.130.4.701)がよく知られている。ゴルフのパットではプレッシャーで成績が落ち、よく練習した動作に細かく注意を向けるとかえって乱れることがわかった。一方、文字を使った暗算の課題では同じことは見られなかった。だから、プレッシャーが単語探しも同じように壊すとは言えない。「もっと頑張れ」がいつも答えとは限らない、と思い出させてくれる話ではある。言えるのはそこまでだ。
 
-修正方法は苛立つほどシンプル：結果ではなくプロセスに集中する。特定のランクを達成するためにプレイしない。効率的にスキャンするためにプレイする。チャンク認識を練習するためにプレイする。5秒の初期スキャン習慣を維持するためにプレイする。戦略をうまく実行することに集中すれば、結果は自ずとついてくる。
+できるのは、自分で決められる目標を選ぶことだ。順位は、今日ほかの人がどうプレイするかにも左右される。でも、始める前に盤面全体を見るかどうか、15秒で角を離れるかどうかは自分で決められる。今日のチャレンジではどちらか1つを選び、それで自分を採点しよう。
 
-そしてランキングシステムが本当にストレスなら？ フリー練習モードでプレイしよう。本当に。デイリーチャレンジは準備ができたらまたそこにある。練習でどのみちより良いプレイヤーになれる。`,
+ランキングが本当にストレスなら、フリー練習モードで遊べばいい。デイリーチャレンジは明日また来る。`,
       },
       {
-        content: `いくつかのヒントを共有しようと思って書き始めた。代わりに認知心理学、情報理論、そしてワードゲームのストリークカウンターとの不健康な関係についての小論文を書いてしまった。デイリーワードチャレンジの戦略ガイドを書くような人間がどういう種類の人間か、これでだいたいわかるだろう。
+        content: `数分で終わるパズルにしては、心理学の話が多くなった。全部を覚える必要はない。アイデアを1つ選んで何日か試し、ゲームが前より楽しくなったときだけ続ければいい。
 
-だが3ヶ月の執着的なプレイの後に心から信じていることがある：上記の戦略は機能する。魔法だからではなく、脳が実際に情報を処理する方法に基づいているからだ。行動する前にスキャンする。小さく始める。固執しない。無意識の心に仕事をさせる。そして頼むから、実際に起きている時にプレイしてくれ。
+いくつかだけ持ち帰るなら、これにしてほしい。動く前に見る。小さく始めて、長い単語が見えたらすぐ出す。何もない角とけんかしない。パズルが許すときは、ちゃんと休憩する。そして、頭がさえているときにプレイする。
 
-ある日は圧勝する。ある日はボードに圧倒される。どちらでもいい。ゲームだから。本当に、本当に良いゲーム。`,
+圧勝する日もある。盤面に圧倒される日もある。どちらでもいい。ゲームなのだから。`,
+      },
+      {
+        content: `参考資料：
+- [3Blue1Brown、情報理論でWordleを解く（英語の動画）](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [時間帯と成績に関する65件の研究のレビュー：Chronobiology International（2025年）](https://doi.org/10.1080/07420528.2025.2490495)
+- [チェイスとサイモン、チェスにおける知覚と記憶：Cognitive Psychology（1973年）](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [コーワン、短期記憶の容量の限界：Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [インキュベーション効果のメタ分析：Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [損失回避に関する607の推定値の分析（プレプリント）](https://doi.org/10.31222/osf.io/hnefr)
+- [ベイロックとカー、プレッシャー下での成績：Journal of Experimental Psychology: General（2001年）](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -574,137 +634,153 @@ Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det
   },
   ru: {
     title: 'Стратегии ежедневного челленджа: что на самом деле помогает',
-    subtitle: 'Три месяца обсессивного отслеживания очков, тактика из турнирного Скраббла и теория информации. Всё это я уложил в то, что действительно работает.',
+    subtitle: 'Тактика из турнирного Скрэббла, немного психологии и взгляд ютубера-математика на Wordle. То, что можно применить уже в сегодняшнем челлендже.',
     category: 'Стратегия',
     readTime: 'Читать 12 минут',
     authorName: 'Ohad Fisher',
-    authorBio: 'Зависимый игрок в словесные игры, любитель нейронауки и тот парень, который портит вечер с друзьями своим бесконечным ходом.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Моя 47-дневная серия едва не оборвалась из-за отключения электричества. Сидел я в темноте, телефон на 3%, отчаянно отправляю трёхбуквенные слова, как будто от этого зависит моя жизнь. Конечно, не зависит. Но в тот момент? Ощущалось именно так.
+        content: `В ежедневном челлендже все получают одну и ту же задачу и один день на её решение. В этом и есть главная прелесть. Нельзя выбрать доску полегче, нельзя свалить всё на невезение, а завтра этой доски уже не будет.
 
-Вот в чём суть ежедневных челленджей. Они вонзаются тебе в сердце. Начинается с «ладно, разочку быстро поиграю» и превращается в ритуал, потом в навязчивую идею, а потом уже сидишь в 6 утра с электронной таблицей, отслеживая очки, потому что хочешь понять, отличаются ли твои вторники от четвергов статистически значимо. (Отличаются. Вторники хуже. Не знаю, почему.)
+А ещё это затягивает. Начинается с «ладно, разочек быстро сыграю», превращается в ритуал, и вот ты уже лежишь в кровати и гадаешь, какое слово пропустил. Раз уж всё равно столько об этом думаешь, можно заодно научиться играть чуть лучше.
 
-Я играю в ежедневные словесные челленджи вот уже три месяца. Серьёзно играю, не просто так тыкаю в экран. За это время я скрутил тактику у профессиональных игроков в Скраббл, позаимствовал теорию у ютубера-математика и случайно узнал про когнитивную психологию больше, чем когда-либо ожидал от словесной игры. Вот что я понял.`,
+Здесь собрано то, что помогает. Что-то взято из турнирного Скрэббла, что-то из подхода ютубера-математика к Wordle, а за некоторыми советами стоят исследования по психологии. Там, где исследование есть, я даю ссылку и пишу, что из него следует, а что нет, потому что работа про гольф или шахматы ничего не доказывает про словесные игры. Остальное — простые советы, которые можно проверить на своей доске.`,
       },
       {
-        title: 'Время — это не мелочь',
-        content: `Скажу прямо: когда ты играешь, это почти так же важно, как то, как ты играешь.
+        title: 'Когда лучше играть',
+        content: `Время игры имеет значение. Но, скорее всего, не так, как пишут в блогах о продуктивности.
 
-Когнитивная наука (я говорю о реальных опубликованных исследованиях, а не о постах «гуру продуктивности») показывает, что большинство людей достигают пика умственной производительности примерно через 2-4 часа после пробуждения. В этот промежуток твоя префронтальная кора работает на полную. После этого — медленное снижение, может быть, небольшой подъём днём и потом долгое скатывание в «кашу» вечерних мозгов.
+Волшебного часа, который подходит всем, нет. [Обзор 65 исследований, вышедший в 2025 году](https://doi.org/10.1080/07420528.2025.2490495), проверял, справляются ли люди лучше в «свои» часы: жаворонки утром, совы вечером. У взрослых от 18 до 45 лет такой эффект нашли в 29 из 64 исследований. Значит, лучшее время зависит от тебя, и даже тогда результаты неоднозначны.
 
-Я проверил это на себе. Три недели играл в ежедневный челлендж в три разных момента: утром (в окне 2-4 часов), днём (около 3 часов) и вечером (после 9). Результаты были стыдно очевидны. Мои утренние очки в среднем на 23% выше, чем вечерние. На 23%. Это не ошибка округления — это разница между посредственным раундом и действительно хорошим.
+Полезный вопрос проще: когда ты чувствуешь себя бодрым? Тогда и играй. Если ты проходишь ежедневный челлендж в полусне в кровати или за две минуты до встречи, нельзя валить всё на доску. Попробуй на неделю перенести его на более спокойное время и посмотри, изменится ли ощущение. Если играть каждый день в один и тот же момент, его ещё и легче не забыть. Серия скажет спасибо.
 
-Я не говорю, что надо ставить будильник для словесной игры. Это было бы безумием. (Я поставил будильник для словесной игры.) Но если твои очки прыгают туда-сюда, сначала проверь время, а не обвиняй доску.`,
+Ставить будильник ради словесной игры не нужно. Просто привяжи её к тому, что и так делаешь каждый день: к утреннему кофе или дороге домой.`,
       },
       {
-        title: 'Пятисекундное сканирование (позаимствовал у шахматистов)',
-        content: `Эту привычку я подхватил, читая про гроссмейстеров по шахматам. Она действительно изменила мой подход к каждой доске.
+        title: 'Сначала пять секунд смотри: идея из шахмат',
+        content: `Эта привычка позаимствована из шахмат, и попробовать её почти ничего не стоит.
 
-Когда появляется сетка, не трогай ничего. Не начинай обводить буквы. Просто смотри. Пять секунд. Может быть, десять. Просто дай глазам блуждать по всей доске, не пытаясь составить конкретное слово.
+Когда появляется доска, ничего не трогай. Не веди пальцем. Просто смотри. Пять секунд, может быть, десять. Пусть глаза пройдут по всей сетке, не пытаясь собрать какое-то конкретное слово.
 
-Что происходит в эти секунды — это завораживает. Твой мозг делает то, что когнитивные учёные называют «досознательной обработкой». Он каталогизирует частотность букв, их пространственное расположение, распространённые сочетания — всё это ещё до того, как твоё сознание начинает работать. Гроссмейстеры делают то же самое, когда впервые видят позицию. Они не вычисляют ходы. Они впитывают форму игры.
+Шахматная история идёт от [исследования Чейза и Саймона 1973 года](https://doi.org/10.1016/0010-0285%2873%2990004-2). Три игрока, мастер, сильный клубный шахматист и новичок, пять секунд смотрели на позицию, а потом восстанавливали её по памяти. На позициях из настоящих партий мастер был намного лучше. Когда фигуры расставляли случайно, преимущество исчезало. У мастера был опыт: взгляд сам идёт к знакомым группам.
 
-Раньше я сразу прыгал в бой. Увидел слово в первые две секунды, начал его составлять. Проблема? Я зацикливался на этом слове и пропускал половину доски. Теперь я заставляю себя сначала просканировать. Количество слов за игру выросло примерно на 30%. Первое слово я отправляю на пять секунд позже, но в целом нахожу намного больше слов.
+Никто не доказал, что пять секунд разглядывания улучшают игру на сетке с буквами. Но одну реальную проблему они решают. Если броситься на первое попавшееся слово, легко остаться в этом углу и ни разу не посмотреть на левую половину доски. Быстрый обзор даёт два-три места, куда идти дальше.
 
-Вкратце: пять секунд на ментальную карту экономят тридцать секунд блуждания по неправильным углам.`,
+На доске с таймером делай это коротко. В головоломке без таймера смотри сколько хочешь.`,
       },
       {
-        title: 'Короткие слова сначала',
-        content: `Каждый инстинкт кричит: «Давай большие слова». Семь букв. Восемь букв. Слова славы. Я понимаю. Есть что-то глубоко удовлетворяющее в том, чтобы найти огромное слово на маленькой сетке.
+        title: 'Короткие слова сначала, с одним исключением',
+        content: `Инстинкт подсказывает: «Бери большие слова». Семь букв. Восемь букв. Я понимаю. Есть что-то глубоко приятное в том, чтобы найти огромное слово на маленькой сетке.
 
-Но мои данные говорят совсем другое: начинать с коротких слов — почти всегда лучше, и даже не близко.
+И всё же начинать с коротких слов полезно. Они быстро находятся, помогают разогнаться и часто показывают, где лежат длинные. Нашёл ДОМ? Проверь, нет ли рядом букв на ДОМИК или ДОМЕН. Каждый раз спрашивай себя: а можно его продолжить?
 
-Три причины. Первая: короткие слова найти и отправить быстрее, так что ты набираешь очки, пока фоновые процессы мозга работают над длинными. Вторая — и это то, о чём никто не говорит — каждое отправленное слово снижает когнитивную нагрузку. Одной вещью меньше в оперативной памяти. Это освобождённое внимание важнее, чем ты думаешь. Третья: в играх с ограничением по времени три трёхбуквенных слова (9 очков) почти всегда бьют одно семибуквенное слово, которое собирал 45 секунд.
+Есть исключение: длинное слово, которое ты уже видишь. Посмотри на цифры. В обычном раунде LexiClash слово из трёх букв стоит 10 очков, из пяти 50, а из семи целых 200. Три трёхбуквенных слова дадут тебе 30. У ежедневного колеса слов своя таблица, но разница такая же заметная: 12 очков за три буквы и 144 за семь. Так что если заметил семь букв, не откладывай. Отправляй.
 
-Профессиональные игроки в Скраббл это понимают. Они не тратят три минуты на охоту за бинго (использование всех семи плиток). Они играют солидные слова из 4-5 букв, следят за тем, какие буквы остаются, и позволяют большим раскладам приходить естественным путём.
+Избегать стоит промежуточного варианта, когда смотришь на сетку в поисках длинного слова, которое там только предполагаешь. За это время можно собрать мелкие, и они, возможно, сами приведут к большому.
 
-Суть простая: не силь длинные слова. Дай им появиться, пока ты эффективно собираешь короткие.`,
+В Скрэббле похожий выбор. Бинго, когда уходят все семь фишек, — прекрасный ход, но ждать его каждый раз нельзя. Играешь нормальное слово, оставляешь хорошие буквы и берёшь бинго, когда оно приходит.
+
+Длинные слова можно искать специально. Просто дай себе на это немного времени, а если ничего не нашлось, возвращайся к коротким.`,
       },
       {
-        title: 'Чанкинг — как эксперты на самом деле видят доску',
-        content: `В когнитивной психологии есть концепция под названием «чанкинг». Она полностью объясняет, почему некоторые игроки находят слова со сверхчеловеческой скоростью.
+        title: 'Чанкинг: видеть части слов, а не буквы',
+        content: `В психологии есть понятие «чанкинг», когда несколько элементов объединяются в одну единицу. Оно помогает понять, почему некоторые игроки находят слова будто бы со сверхчеловеческой скоростью.
 
-Когда новичок видит буквы П-Е-Р-Е, он видит четыре отдельные буквы. Когда эксперт видит те же буквы, он видит один чанк: ПЕРЕ-. Приставка. Строительный блок. Его мозг обрабатывает не четыре вещи — одну вещь, которая тут же предлагает десятки слов: переход, перевод, передача, персонаж.
+Возьми буквы О-С-Т-Ь. Сначала это четыре отдельные буквы. Через какое-то время видишь один кусок: -ОСТЬ. Это суффикс, который сразу подсказывает слова: НОВОСТЬ, РАДОСТЬ, СКОРОСТЬ, ГОРДОСТЬ.
 
-Эксперты в словесных играх не читают доску букву за буквой. Они видят кластеры. -НИЕ, -ОСТЬ, -НИЕ, ПРЕ-, РЕ-, НЕ-. Видят частые пары согласных: СТ, СК, СН. Видят паттерны гласных. Каждый из этих чанков — одна единица в оперативной памяти, не три или четыре отдельные буквы.
+Это важно, потому что рабочая память маленькая. [В обзоре Нельсона Коуэна](https://doi.org/10.1017/S0140525X01003922) её предел оценивается в среднем примерно в четыре единицы. Четыре отдельные буквы её заполняют. С четырьмя знакомыми кусками можно построить гораздо больше. Поэтому собирай куски: -НИЕ, -СТВО, -НИК, -КА. Приставки ПЕРЕ-, ПРИ-, ПОД-, как в словах ПЕРЕДАЧА, ПРИХОД, ПОДЪЕЗД. Частые пары согласных: СТ, СК, ТР, ПР.
 
-Это можно натренировать. Серьёзно. Начни обращать внимание на группы букв вместо отдельных букв. Когда сканируешь доску (во время своей пятисекундной паузы, помнишь?), сначала ищи окончания. Потом приставки. Потом частые пары. Со временем это становится автоматическим, и твоя скорость чтения доски резко возрастает.
+Это можно тренировать. За свои пять секунд сначала ищи концы слов, потом начала, потом пары согласных. Поначалу придётся себе напоминать, а позже будет получаться само.
 
-Я две недели специально тренировался в распознавании чанков. Просто смотрел на случайные сетки букв и пытался найти частые группы как можно быстрее. Казалось совершенно бесполезным. А потом мои очки в ежедневном челлендже прыгнули на 15% и никогда не падали.`,
+Если хочешь маленькое упражнение, открой вчерашнюю доску, когда уже закончил с ней. Слова не ищи вообще. Просто отмечай группы: тут -ИК, там СТ. Потом попробуй к каждой что-нибудь пристроить. Первые минуты это кажется бессмысленным. А потом находишь слово, которое вчера пропустил, и злишься.`,
       },
       {
-        title: 'Не застревай — правило 15 секунд',
-        content: `Если за 15 секунд слово не нашёл — ты застрял. Не похоже на то, что ты застрял. Ощущается как «вот-вот найду», как слово вертится на кончике языка, как если ещё три секунды посмотреть на эти буквы, то щёлк — вспомню. Не вспомнишь. Переходи дальше.
+        title: 'Не застревай: правило 15 секунд',
+        content: `Если за 15 секунд ты не нашёл слово, ты застрял. Ощущается это иначе. Кажется, что ты «вот-вот найдёшь», что слово вертится на языке, что надо посмотреть на эти буквы ещё три секунды, и оно вспомнится. Не вспомнится. Иди дальше.
 
-Опытные игроки в Скраббл называют это «застрять в форме». Твой мозг убедил себя, что эта конкретная расстановка букв должна образовать слово, и перестаёт рассматривать альтернативы. Это когнитивное искажение, и единственное лекарство — физически переместить внимание на другую часть доски.
+Я называю это «застрять в форме». Ты убедил себя, что вот эти буквы обязаны сложиться в слово, и больше ничего не рассматриваешь. Проще всего выбраться так: перевести взгляд на другую часть доски.
 
-У меня теперь жёсткое правило: 15 секунд без нового слова, и я намеренно смотрю в противоположный угол сетки. Не в соседнюю область. В противоположный угол. Цель — полностью разрушить это застревание.
+Поэтому заведи правило: прошло 15 секунд без нового слова — смотри в противоположный угол сетки. Не на соседние клетки, а именно в противоположный угол. Число не научное. Возьми десять секунд или двадцать, если тебе так удобнее. Главное, чтобы правило было, и тогда не придётся ничего решать, пока ты занят тем, что упрямишься.
 
-Вот грязная правда о застревании: слова, которое ты ищешь, часто там вообще нет. Твой мозг ищет паттерн, которого не существует на этой конкретной доске. Чем раньше ты это примешь и переместишься дальше, тем раньше найдёшь слова, которые действительно там есть.`,
+Слова, которое ты ищешь, часто там вообще нет. Не хватает одной буквы, или две буквы не соседние. Чем раньше ты это примешь и пойдёшь дальше, тем раньше найдёшь слова, которые там действительно есть.`,
       },
       {
-        title: 'Эффект инкубации — секретное оружие мозга',
-        content: `Звучит как псевдонаука, но это один из самых задокументированных феноменов когнитивной психологии.
+        title: 'Отложи и вернись',
+        content: `Звучит как псевдонаука, но настоящие исследования об этом есть.
 
-Эффект инкубации простой: когда ты перестаёшь активно думать о проблеме, твой мозг продолжает работать над ней бессознательно. Потом, когда ты к ней вернёшься, решение как будто «всплывает» в сознание. Тот классический момент озарения.
+Психологи называют это эффектом инкубации: откладываешь задачу, занимаешься чем-то другим, а когда возвращаешься, дело идёт лучше. [Метаанализ таких исследований](https://doi.org/10.1037/a0014212) нашёл в целом положительный эффект. Он был больше в заданиях, где нужно придумать много идей, и меньше в словесных и зрительных головоломках. То есть эффект есть, но чудес не бывает.
 
-В ежедневном челлендже ты можешь это использовать. Если в игре есть естественная пауза — экран переходов, подсчёт очков, даже пол-секунды пока проверяется твоё последнее слово — расслабь глаза. Не ищи активно. Просто дай доске существовать в периферийном зрении. Я знаю, звучит как совет гуру медитации. Но исследования эффекта инкубации действительно мощные. Статья Dijksterhuis и Nordgren 2006 года про теорию бессознательного мышления показала, что для сложных проблем с множеством переменных (как поиск слов в сетке букв) бессознательная обработка часто превосходит сознательный анализ.
+В этих работах речь шла о перерывах, когда люди по-настоящему откладывали задачу. О том, что помогают две секунды между словами, там ничего нет. Если тебе нравится делать вдох после каждого слова, делай. Возможно, это хотя бы не даст дважды провести по одному и тому же неверному пути.
 
-Мой личный трюк: после отправки слова беру одно дыхание перед поиском следующего. Одно дыхание. Может быть, две секунды. Практически не заметно по времени, но это создаёт микро-инкубацию, которая часто выплывает слова, которые я не нашёл бы грубой силой.`,
+Где можно сделать настоящий перерыв? В головоломке без таймера. Если попыток осталось мало и ничего не подходит, отложи телефон. Свари кофе. Выгуляй собаку. Потом посмотри на буквы так, будто видишь их впервые. Часто замечаешь, что слишком рано что-то решил, например какая буква стоит первой.
+
+На доске с таймером так не получится, поэтому сделай то, что ближе всего: смени место, куда смотришь.`,
       },
       {
-        title: 'Теория информации и озарения 3Blue1Brown',
-        content: `Grant Sanderson — математик канала 3Blue1Brown на YouTube — сделал блестящее видео об оптимальной стратегии Wordle, используя теорию информации. Его ключевая идея прекрасно применяется к ежедневным словесным челленджам, несмотря на структурные различия игр.
+        title: 'Теория информации и редкие буквы',
+        content: `Грант Сандерсон, математик и автор YouTube-канала 3Blue1Brown, сделал [видео о том, как решать Wordle с помощью теории информации](https://www.youtube.com/watch?v=v68zYyaEmEA). Оно только про Wordle. Дальше идёт моя собственная попытка перенести идею на сетку с буквами.
 
-Главная идея: каждый ход должен максимизировать информационный выигрыш. В Wordle это означает выбор слов, которые исключают наибольшее количество возможностей. В челлендже со словесной сеткой аналогия такая: твоя стратегия сканирования должна приоритизировать области доски с наивысшей «информационной плотностью».
+Главная мысль: хорошая попытка — та, которая много тебе сообщает. В Wordle это значит выбирать слова, которые, скорее всего, отсекут много вариантов, каким бы ни был ответ. Если сегодняшний челлендж показывает подсказки после попыток, используй их так же. Не повторяй буквы, которые уже точно не подходят, и пораньше проверяй новые.
 
-Что это значит в практике? Ищи необычные буквы первыми. Q, Z, X или J на доске — это невероятно информативно, потому что резко сужают пространство поиска. Слов с Q немного, так что когда видишь Q, ты можешь быстро проверить сочетания с У и либо найти слово, либо исключить полностью. Это эффективно. А глазеть на кучу А-О-Е-И? Огромное пространство возможностей. Сотни слов можешь составить. Искать неэффективно.
+На сетке нет попыток, которые сужают выбор, зато некоторые буквы делают это за тебя. Щ, Ъ, Э и Ф встречаются в сравнительно небольшом числе слов. Увидел такую букву — быстро посмотри на соседей. Либо слово есть, либо идёшь дальше. А вот участок с буквами О, А, Т и Р даёт массу вариантов и заслуживает больше времени.
 
-Моя адаптированная стратегия такая: сначала скан редких букв, проверяй соседства на предмет слов, потом переходи к зонам частых букв. Это против интуиции — мозг хочет начать с лёгких частых букв — но начать с ограничений почти всегда быстрее, чем начать со свободы.`,
+Поэтому разумный порядок такой: сначала редкие буквы, быстрый взгляд на их соседей, потом участки с частыми буквами, где и проходит большая часть раунда. Если начать с редких, про них не забудешь.
+
+В колесе слов ту же работу делает буква в центре. Она обязана быть в каждом слове, так что начинай с неё. Что обычно стоит перед ней? Что обычно идёт после? Длинные слова стоят больше, поэтому, найдя короткое, попробуй его продолжить.`,
       },
       {
-        title: 'Остаток букв — концепция Скраббла, которая идеально переносится',
-        content: `В профессиональном Скраббле «остаток букв» — это качество букв, оставшихся у тебя после хода. Хороший остаток означает гибкие буквы, которые комбинируются в много будущих слов. Плохой остаток — застрял с проблемными буквами и без гласных.
+        title: 'Что лежит рядом с последним словом?',
+        content: `В турнирном Скрэббле «остатком» называют буквы, которые остались у тебя на подставке после хода. Хороший остаток состоит из гибких букв, которые войдут во многие будущие слова. Плохой состоит из четырёх согласных, которые не дружат между собой.
 
-Как это применяется к словесной сетке? Это управление путями.
+Работает ли это на сетке с буквами? Напрямую нет. На обычной сетке или в колесе ничего не расходуется. Буквы остаются на месте, и ту же клетку можно использовать в следующем слове.
 
-Когда ты трассируешь слово по сетке, ты не просто находишь это слово. Ты также выбираешь, какие буквы остаются доступны для следующего пути. Одни пути через слово оставляют оставшиеся буквы доски в более «связанном» состоянии, где следующее слово найти проще. Другие пути изолируют карманы букв, делая их недостижимыми.
+Но одну идею поменьше перенести можно. Когда ты закончил слово, ты уже смотришь на какой-то участок и знаешь его буквы. Прежде чем прыгать в другое место, проверь, что соприкасается с найденным словом. Нельзя ли добавить букву в конец? Нельзя ли заменить первую? Из слова КОТ получаются РОТ, КОД и КОТИК, если буквы стоят где надо.
 
-Я начал обращать на это внимание месяца полтора назад, и это был один из тех моментов «как я это раньше не замечал?» Когда есть два возможных пути к одному слову, я теперь выбираю путь, который держит максимально открытыми будущие соединения. Это мелкая оптимизация, но в челлендже с ограничением по времени мелочи складываются.`,
+Бывают игры, где использованные буквы исчезают. В режиме Blast в LexiClash плитки твоего слова уходят с доски, а остальные сдвигаются. Там логика Скрэббла подходит гораздо лучше: если есть два варианта, подумай, что останется после каждого.`,
       },
       {
-        title: 'Серии побед — мотивирующее и опасное',
-        content: `Давай честно про серии. У меня смешанные чувства.
+        title: 'Серии: хорошее и плохое',
+        content: `К сериям у меня сложные чувства.
 
-С одной стороны, моя ежедневная серия — самый эффективный мотиватор, что я встречал в игре. Она заставила меня играть каждый день. Заставила заботиться об улучшениях. Превратила хобби в навык, который я активно развиваю. С другой стороны, серии создают токсичные отношения с игрой, если не будешь осторожен.
+Ежедневная серия отлично мотивирует. Благодаря ей открываешь челлендж даже в те дни, когда забыл бы про него. Но если не следить, серия превращает приятную привычку в обязанность.
 
-Проблема в отвращении к потерям — хорошо задокументированное психологическое искажение, где потеря чего-то ощущается примерно вдвое болезненнее, чем выигрыш такого же значения приносит удовольствия. 47-дневная серия не ощущается в 47 раз хорошо. Ощущается примерно нейтрально, потому что базовая линия сместилась. Но потерять эту серию? Адский боль. Несоразмерно адская.
+Отчасти дело в неприятии потерь: потеря ощущается сильнее, чем такой же по размеру выигрыш. [Анализ 607 оценок из 150 статей](https://doi.org/10.31222/osf.io/hnefr) дал в среднем чуть меньше, чем два к одному. Эти исследования в основном о деньгах, а не об играх, но любой, у кого есть длинная серия, узнает это чувство. 47-й день не кажется особенным. Потерять 47-й день ужасно.
 
-Я видел, как люди (ладно, я был те люди) принимали откровенно нерациональные решения для сохранения серии. Играть, когда болеешь. Играть на свадьбе. Играть во время того отключения электричества, про которое я упомянул. В этот момент серия не служит тебе — ты служишь серии.
+Длинная серия может толкать на странные поступки. Представь человека, который играет с температурой или под столом на чужой свадьбе, потому что так требует счётчик. В этот момент ты уже работаешь на серию.
 
-Мой совет: наслаждайся серией, но определи заранее свои «условия разрыва». Мои простые: если болею, если на серьёзное жизненное событие, или если игра потребует быть грубым к кому-то рядом. Серия может начаться заново. Твоё здоровье и отношения — нет.
+Мой совет: радуйся серии, но заранее реши, когда её можно прервать. Условия могут быть простыми: ты болеешь, в этот день важное событие или ради игры пришлось бы нагрубить человеку рядом. Серию всегда можно начать заново.
 
-И ещё — некоторые дни выпадет ужасная доска. Сплошь согласные. Расстановка, где максимум посредственный результат. Это не стратегический провал. Это просто жизнь. Доска тебе ничего не должна. Прими плохие раунды, не учись из них ничему (нечему учиться), и двигайся дальше.`,
+И будь готов к плохим доскам. Бывают дни, когда буквы не хотят складываться, и даже хороший результат выходит скромным. Прими этот раунд как есть и иди дальше.`,
       },
       {
-        title: 'Стресс, рейтинг и почему меньше заботиться может помочь больше выигрывать',
-        content: `Сохранил это напоследок, потому что это самое важное, что я узнал, и это раздражающе парадоксально.
+        title: 'Почему о рейтинге лучше думать поменьше',
+        content: `Этот совет стоит последним, потому что его легче всего забыть.
 
-Стресс — конкретно стресс из-за рейтинга — активно ухудшает твою игру. Это не мотивационный плакат. Это нейронаука. Когда стрессуешь из-за производительности, тело активирует симпатическую нервную систему (реакцию «драка или бегство»), перенаправляя ресурсы с префронтальной коры в более примитивные области мозга. Ровно та часть, которая нужна для распознавания паттернов и творческого поиска слов, получает по рукам.
+Если слишком переживать из-за рейтинга, играть становится хуже. Смотришь в таблицу, а не на доску. Торопишься, отправляешь то, что точно не слово, и перестаёшь получать удовольствие.
 
-Исследование про «крах под давлением» в спорте прямо применяется. Статья Beilock и Carr 2001 года показала, что давление заставляет мастеров переходить к более контролируемой пошаговой обработке вместо гладкой автоматической обработки, которую они тренировали. В терминах словесных игр: вместо того чтобы легко видеть чанки и паттерны, начинаешь мучительно проверять букву за буквой. Медленнее. Меньше слов. Больше стресса. Порочный круг.
+Есть известная работа о том, как на людей действует психологическое давление, [исследование Бейлок и Карра 2001 года](https://doi.org/10.1037/0096-3445.130.4.701). Они увидели, что под давлением люди хуже выполняют короткие удары в гольфе и что пристальный контроль за хорошо отработанным движением ему мешает. В задании на устный счёт с буквами такого срыва не было. Поэтому я не могу сказать, что давление так же портит поиск слов. Это хорошее напоминание, что «старайся сильнее» не всегда помогает, и не больше того.
 
-Решение раздражающе простое: сосредоточься на процессе, не на результате. Не играй ради определённого рейтинга. Играй ради эффективного сканирования. Играй ради тренировки распознавания чанков. Играй ради поддержания своей привычки пятисекундного начального сканирования. Если сфокусишься на хорошем выполнении своей стратегии, результаты сами о себе позаботятся.
+Зато можно выбрать цель, которая зависит от тебя. Место в рейтинге зависит и от того, как сегодня сыграют другие. Но только ты решаешь, посмотреть ли на всю доску перед началом и уйти ли из угла через 15 секунд. Выбери что-то одно для сегодняшнего челленджа и оценивай себя по этому.
 
-А если рейтинг-система правда стрессит? Играй в режиме свободной практики. Серьёзно. Ежедневный челлендж будет там, когда будешь готов, и ты станешь лучшим игроком от практики в любом случае.`,
+А если рейтинг правда портит настроение? Играй в режиме свободной практики. Ежедневный челлендж вернётся завтра.`,
       },
       {
-        content: `Слушай. Я начал писать это, думая, что поделюсь несколькими советами. Вместо этого напечатал маленький очерк про когнитивную психологию, теорию информации и свои нездоровые отношения со счётчиком серии в словесной игре. Это, наверно, всё рассказывает про тип человека, пишущего гайды по стратегии ежедневных словесных челленджей.
+        content: `Для задачки на несколько минут психологии получилось многовато. Всё сразу и не нужно. Выбери одну идею, попробуй её несколько дней и оставь, только если играть стало веселее.
 
-Но вот что я искренне верю после трёх месяцев обсессивной игры: стратегии выше работают. Не потому что магия. Потому что они основаны на том, как твой мозг реально обрабатывает информацию. Сканируй перед действием. Начинай с малого. Не зацикливайся. Дай подсознанию работать. И ради всего святого, играй, когда ты действительно проснулся.
+Если запомнить только несколько вещей, пусть это будут такие. Смотри, прежде чем действовать. Начинай с малого, а длинное слово отправляй сразу, как увидел. Не воюй с углом, в котором ничего нет. Делай настоящий перерыв, когда головоломка это позволяет. И ради всего святого, играй, когда ты действительно проснулся.
 
-Иногда ты её раздолбишь. Иногда доска раздолбит тебя. Оба варианта в порядке. Это игра. По-настоящему офигенная игра.`,
+Иногда ты разнесёшь доску. Иногда доска разнесёт тебя. И то и другое нормально. Это игра.`,
+      },
+      {
+        content: `Источники:
+- [3Blue1Brown, как решать Wordle с помощью теории информации (видео на английском)](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [Обзор 65 исследований о времени суток: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Чейз и Саймон, восприятие и память в шахматах: Cognitive Psychology (1973)](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [Коуэн, о пределе кратковременной памяти: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Метаанализ эффекта инкубации: Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [Анализ 607 оценок неприятия потерь (препринт)](https://doi.org/10.31222/osf.io/hnefr)
+- [Бейлок и Карр, о работе под давлением: Journal of Experimental Psychology: General (2001)](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'Вернуться в блог',
@@ -713,139 +789,153 @@ Vissa dagar krossar du det. Vissa dagar krossar brädet dig. Båda är okej. Det
   },
   es: {
     title: 'Estrategias para el desafío diario: Lo que realmente importa',
-    subtitle: 'Tres meses de seguimiento obsesivo de puntuaciones, tácticas de Scrabble competitivo y teoría de la información, destilado en algo realmente útil.',
+    subtitle: 'Tácticas de Scrabble competitivo, un poco de psicología y la mirada de un youtuber de matemáticas sobre Wordle. Cosas que puedes usar en el desafío de hoy.',
     category: 'Estrategia',
     readTime: '12 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Jugador obsesivo de juegos de palabras, lector amateur de neurociencia, y la persona que arruina la noche de juegos por tardarse demasiado en su turno.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Mi racha de 47 días casi terminó por un apagón. Estaba sentado en la oscuridad, el celular al 3%, enviando frenéticamente palabras de tres letras como si mi vida dependiera de ello. No dependía. Pero en ese momento, absolutamente se sentía así.
+        content: `En un desafío diario todos reciben el mismo tablero y tienen un solo día para resolverlo. Ahí está buena parte de la gracia. No puedes elegir uno más fácil, no puedes echarle la culpa al sorteo, y mañana ese tablero ya no estará.
 
-Eso es lo que pasa con los desafíos diarios. Se te meten bajo la piel. Lo que empieza como "ah, solo haré una rondita rápida" se convierte en un ritual, luego en una obsesión, y después en un proyecto de recolección de datos donde estás rastreando tus puntuaciones en una hoja de cálculo a las 6 de la mañana porque quieres saber si tu rendimiento del martes es estadísticamente diferente al del jueves. (Lo es. Los martes son peores. No tengo explicación para esto.)
+Además, engancha. Lo que empieza como "ah, solo haré una rondita rápida" se convierte en un ritual, y acabas en la cama preguntándote qué palabra se te escapó. Ya que vas a pensar tanto en ello, no está de más aprender a jugarlo un poco mejor.
 
-Llevo unos tres meses jugando desafíos diarios de palabras, jugando en serio, no solo tocando la pantalla y esperando lo mejor. En el camino, tomé prestadas tácticas de jugadores de Scrabble competitivo, robé un marco de referencia del enfoque de un YouTuber matemático para Wordle, y accidentalmente aprendí más sobre psicología cognitiva de lo que jamás esperé aprender de un juego de palabras. Esto es lo que descubrí.`,
+Así que aquí hay una colección de cosas que ayudan. Algunas vienen del Scrabble competitivo, otra de la manera en que un youtuber de matemáticas mira Wordle, y detrás de unas cuantas hay investigación en psicología. Donde hay investigación, pongo el enlace y digo hasta dónde llega, porque un estudio sobre golf o sobre ajedrez no es un estudio sobre juegos de palabras. El resto son consejos sencillos que puedes probar en tu propio tablero.`,
       },
       {
-        title: 'El momento importa, y mucho',
-        content: `Seré directo: cuándo juegas importa casi tanto como cómo juegas.
+        title: '¿Cuándo conviene jugar?',
+        content: `El momento en que juegas importa. Pero quizá no como te lo cuentan los blogs de productividad.
 
-La investigación cognitiva (y me refiero a estudios publicados de verdad, no publicaciones de blog de "gurús de productividad") muestra que la mayoría de las personas alcanzan su máximo rendimiento mental aproximadamente 2-4 horas después de despertar. Tu corteza prefrontal, la parte del cerebro que maneja la planificación y el reconocimiento de patrones, está funcionando a toda máquina durante esa ventana. Después de eso, es un declive lento interrumpido por una breve recuperación por la tarde (si tienes suerte) y luego la larga caída hacia el cerebro-papilla de la noche.
+No hay una hora mágica que sirva para todos. [Una revisión de 2025 con 65 estudios](https://doi.org/10.1080/07420528.2025.2490495) analizó si rendimos mejor en las horas que van con nosotros: los madrugadores por la mañana y los nocturnos por la noche. En adultos de 18 a 45 años, el efecto apareció en 29 de 64 estudios. Así que la mejor hora depende de quién eres, y aun así los resultados son variados.
 
-Lo probé conmigo mismo. Durante tres semanas, jugué el desafío diario a tres horas diferentes: mañana (dentro de la ventana de 2-4 horas), tarde (alrededor de las 3) y noche (después de las 9). Los resultados fueron vergonzosamente claros. Mis puntuaciones matutinas promediaron un 23% más que las nocturnas. Veintitrés por ciento. Eso no es un error de redondeo, es la diferencia entre una ronda mediocre y una genuinamente buena.
+La pregunta útil es más simple: ¿cuándo te sientes despierto? Juega entonces. Si haces el desafío diario medio dormido en la cama, o en los dos minutos antes de una reunión, no puedes echarle toda la culpa al tablero. Prueba a moverlo a un momento más tranquilo durante una semana y mira si se siente distinto. Si eliges el mismo momento cada día, además es más fácil acordarse. Tu racha lo agradecerá.
 
-No estoy diciendo que necesites poner una alarma para jugar un juego de palabras. Eso sería una locura. (Puse una alarma para jugar un juego de palabras.) Pero si te preguntas por qué tus puntuaciones son inconsistentes, revisa tu horario antes de culpar al tablero.`,
+No hace falta poner una alarma para jugar a un juego de palabras. Basta con unirlo a algo que ya haces todos los días, como el primer café o el viaje de vuelta a casa.`,
       },
       {
-        title: 'El escaneo de cinco segundos (robado del ajedrez)',
-        content: `Este es un hábito que adquirí leyendo sobre grandes maestros del ajedrez, y genuinamente cambió cómo abordo cada tablero.
+        title: 'Cinco segundos para mirar, una idea del ajedrez',
+        content: `Este hábito viene del ajedrez, y probarlo no cuesta casi nada.
 
-Cuando aparece la cuadrícula, no toques nada. No empieces a trazar letras. Solo mira. Cinco segundos. Quizás diez. Deja que tus ojos vaguen por todo el tablero sin intentar formar una palabra específica.
+Cuando aparezca el tablero, no toques nada. No empieces a deslizar el dedo. Solo mira. Cinco segundos, quizá diez. Deja que los ojos recorran toda la cuadrícula sin intentar formar ninguna palabra en particular.
 
-Lo que sucede durante esos segundos es fascinante. Tu cerebro está haciendo lo que los científicos cognitivos llaman "procesamiento pre-atentivo", está catalogando frecuencias de letras, relaciones espaciales y combinaciones comunes de letras antes de que tu mente consciente haya empezado a trabajar. Los grandes maestros de ajedrez hacen esto cuando ven una posición por primera vez. No están calculando jugadas todavía. Están absorbiendo la forma del juego.
+La historia del ajedrez viene de [un estudio de Chase y Simon de 1973](https://doi.org/10.1016/0010-0285%2873%2990004-2). Tres jugadores, un maestro, un buen jugador de club y un principiante, miraban una posición durante cinco segundos y luego la reconstruían de memoria. El maestro era mucho mejor con posiciones de partidas reales. Con las piezas colocadas al azar, la ventaja desaparecía. Lo que tenía el maestro era familiaridad: la vista se va a los grupos que ya conoce.
 
-Yo solía lanzarme de inmediato. Veía una palabra en los primeros dos segundos y empezaba a construirla. ¿El problema? Me anclaba en esa primera palabra y me perdía todo el lado izquierdo del tablero. Ahora me obligo a escanear primero, y mi conteo de palabras por juego ha subido aproximadamente un 30%. La primera palabra que envío quizás llega cinco segundos más tarde que antes, pero encuentro significativamente más palabras en total.
+Nadie ha demostrado que mirar cinco segundos te haga mejor en una cuadrícula de letras. Pero resuelve un problema real. Si te lanzas a la primera palabra que ves, es fácil quedarse en esa esquina y no mirar nunca el lado izquierdo del tablero. Un vistazo rápido te da dos o tres sitios a los que ir después.
 
-Piénsalo así: gastar cinco segundos construyendo un mapa mental te ahorra treinta segundos perdido en la esquina equivocada del tablero.`,
+En un tablero con reloj, que sea breve. En uno sin reloj, tómate el tiempo que quieras.`,
       },
       {
-        title: 'Palabras cortas primero: la verdad contraintuitiva',
-        content: `Cada instinto en tu cuerpo dice "ve por las palabras grandes." Siete letras. Ocho letras. Las palabras de gloria. Lo entiendo. De verdad. Hay algo profundamente satisfactorio en encontrar MURCIÉLAGO en una cuadrícula 4x4.
+        title: 'Palabras cortas primero, con una excepción',
+        content: `El instinto te pide ir por las palabras grandes. Siete letras. Ocho letras. Lo entiendo. Hay algo profundamente satisfactorio en encontrar MURCIÉLAGO en una cuadrícula pequeña.
 
-Pero esto es lo que mis datos realmente muestran: empezar con palabras cortas es casi siempre la mejor estrategia, y ni siquiera es reñido.
+Aun así, empezar con palabras cortas es un buen hábito. Se encuentran rápido, te ponen en marcha y muchas veces te enseñan dónde están las largas. Si encuentras CASA, puedes buscar CASAS, CASADO o ESCASA. Cada palabra corta es una pregunta: ¿puede crecer?
 
-Tres razones. Primero, las palabras cortas son más rápidas de encontrar y enviar, lo que significa que estás acumulando puntos mientras los procesos de fondo de tu cerebro trabajan en las palabras largas. Segundo — y esta es la parte de la que nadie habla — cada palabra enviada reduce tu carga cognitiva. Es una cosa menos que tu cerebro intenta mantener en la memoria de trabajo. Ese ancho de banda mental liberado importa más de lo que piensas. Tercero, en juegos con tiempo, tres palabras de 3 letras (9 letras de puntos) casi siempre superan a una palabra de 7 letras que te tomó 45 segundos armar.
+La excepción es la palabra larga que ya has visto. Mira los números. En una ronda normal de LexiClash, una palabra de tres letras vale 10 puntos, una de cinco vale 50 y una de siete vale 200. Tres palabras de tres letras te dan 30. La rueda de palabras diaria tiene su propia tabla, pero la diferencia es igual de clara: 12 puntos por tres letras y 144 por siete. Así que si has visto siete letras, no las guardes para luego. Juégalas.
 
-Los jugadores de Scrabble competitivo entienden esto instintivamente. No pasan tres minutos cazando un bingo (el término para usar las siete fichas). Juegan palabras sólidas de 4-5 letras, mantienen un buen "leave" — las letras que quedan en su atril después de cada turno — y dejan que las jugadas grandes lleguen naturalmente.
+Lo que conviene evitar es el caso intermedio: quedarte mirando la cuadrícula en busca de una palabra larga que solo sospechas que está ahí. Mientras esperas podrías ir recogiendo las pequeñas, y quizá ellas te lleven a la grande.
 
-El paralelo es directo: no fuerces palabras largas. Déjalas emerger mientras cosechas eficientemente las cortas.`,
+En el Scrabble hay un dilema parecido. Un bingo, que usa las siete fichas, es una maravilla, pero no puedes sentarte a esperarlo en cada turno. Juegas una palabra sólida, conservas buenas letras y aprovechas el bingo cuando llega.
+
+Busca palabras largas a propósito, dales un rato y vuelve a las cortas si no aparece nada.`,
       },
       {
-        title: 'Chunking — cómo los expertos realmente ven el tablero',
-        content: `Hay un concepto en psicología cognitiva llamado "chunking" (agrupamiento), y explica completamente por qué algunos jugadores parecen encontrar palabras a velocidad sobrehumana.
+        title: 'Agrupar letras: ver trozos de palabras',
+        content: `En psicología existe un concepto llamado "chunking": juntar varias cosas en una sola unidad. Ayuda a entender por qué algunos jugadores parecen encontrar palabras a una velocidad sobrehumana.
 
-Cuando un principiante mira las letras C-I-Ó-N, ve cuatro letras individuales. Cuando un experto mira esas mismas letras, ve un chunk: -CIÓN. Un sufijo. Un bloque de construcción. Su cerebro no procesa cuatro cosas — procesa una cosa, y esa cosa inmediatamente sugiere docenas de palabras: acción, nación, estación, porción, canción.
+Mira las letras C-I-Ó-N. Al principio son cuatro letras sueltas. Al cabo de un tiempo ves una sola pieza: -CIÓN. Una terminación. Enseguida sugiere una lista de palabras: CANCIÓN, NACIÓN, ACCIÓN, ESTACIÓN.
 
-Los jugadores expertos de juegos de palabras no leen tableros letra por letra. Ven clusters. -CIÓN, -MENTE, -ANDO, DES-, PRE-, RE-. Ven pares consonánticos comunes: TR, PR, BL. Ven patrones vocálicos: -ATE, -OSO, -ERA. Cada uno de estos chunks es una sola unidad en la memoria de trabajo, no tres o cuatro letras separadas.
+Esto importa porque la memoria de trabajo es pequeña. [La revisión de Nelson Cowan](https://doi.org/10.1017/S0140525X01003922) sitúa el límite en unas cuatro unidades de media. Cuatro letras sueltas la llenan. Con cuatro piezas conocidas tienes mucho más con lo que construir. Así que colecciona piezas: -ADO, -ERO, -MENTE, DES-, RE-, IN-. Grupos frecuentes de consonantes: TR, PR, BL, CH.
 
-Esto es entrenable. En serio. Puedes mejorar en ello. Empieza a prestar atención a grupos de letras en lugar de letras individuales. Cuando escaneas el tablero (durante tu pausa de cinco segundos, ¿recuerdas?), busca sufijos primero. Luego busca prefijos. Luego busca pares comunes. Con el tiempo, esto se vuelve automático, y tu velocidad de lectura del tablero aumentará dramáticamente.
+Se puede practicar. Durante tus cinco segundos, busca primero terminaciones, después prefijos y después grupos de consonantes. Al principio tendrás que recordártelo. Luego lo harás sin pensar.
 
-Pasé dos semanas practicando deliberadamente el reconocimiento de chunks — simplemente mirando cuadrículas de letras aleatorias e intentando identificar grupos comunes lo más rápido posible. Se sentía inútil. Luego mis puntuaciones del desafío diario subieron un 15% y nunca volvieron a bajar.`,
+Si quieres un ejercicio pequeño, vuelve al tablero de ayer cuando ya lo hayas terminado. No busques palabras. Solo fíjate en los grupos: un -ER aquí, un TR allá. Después intenta unirle algo a cada uno. Los primeros minutos parece inútil. Luego encuentras una palabra que ayer no viste y te enfadas.`,
       },
       {
-        title: 'No te atasques — la regla de los 15 segundos',
-        content: `Si no has encontrado una palabra en 15 segundos, estás atascado. No se siente como estar atascado. Se siente como que "ya casi llegas," como que la palabra está en la punta de la lengua, como que si solo miras esas letras tres segundos más va a hacer clic. No va a hacer clic. Sigue adelante.
+        title: 'No te atasques: la regla de los 15 segundos',
+        content: `Si no has encontrado una palabra en 15 segundos, estás atascado. Pero no lo parece. Parece que "ya casi", que tienes la palabra en la punta de la lengua y que va a salir si miras esas letras tres segundos más. No va a salir. Sigue adelante.
 
-Los jugadores experimentados de Scrabble llaman a esto "quedarse atascado en una forma." Tu cerebro se ha convencido de que cierta disposición de letras debe formar una palabra, y deja de considerar alternativas. Es una forma de sesgo de fijación, y la única cura es mover físicamente tu atención a una parte diferente del tablero.
+Yo lo llamo quedarse atascado en una forma. Te has convencido de que cierta disposición de letras tiene que ser una palabra, y dejas de considerar cualquier otra cosa. La manera más fácil de salir es llevar la mirada a otra parte del tablero.
 
-Tengo una regla estricta ahora: 15 segundos sin una palabra nueva, y deliberadamente miro a la esquina opuesta de la cuadrícula. No el área adyacente — la esquina opuesta. El objetivo es romper la fijación completamente. ¿Se siente antinatural? Sí. ¿Funciona? Absolutamente sí.
+Por eso conviene ponerse una regla: si pasan 15 segundos sin una palabra nueva, mira la esquina opuesta de la cuadrícula. No la zona de al lado, la esquina opuesta. El número no es científico. Usa diez segundos o veinte si te va mejor. Lo importante es tener una regla, para no tener que decidirlo justo cuando estás ocupado siendo terco.
 
-Aquí está el secreto sucio de estar atascado: la palabra que intentas encontrar usualmente ni siquiera está ahí. Tu cerebro está haciendo coincidencia de patrones contra algo que no existe en este tablero particular. Cuanto antes aceptes eso y sigas adelante, antes encontrarás palabras que realmente están ahí.`,
+Muchas veces la palabra que intentas encontrar ni siquiera está ahí. Falta una letra, o hay dos que no se tocan. Cuanto antes lo aceptes y sigas adelante, antes encontrarás las que sí están.`,
       },
       {
-        title: 'El efecto de incubación — el arma secreta de tu cerebro',
-        content: `Esto suena a pseudociencia, pero es uno de los fenómenos más documentados en psicología cognitiva.
+        title: 'Déjalo un rato y vuelve',
+        content: `Esto suena a pseudociencia, pero hay investigación de verdad sobre el tema.
 
-El efecto de incubación es simple: cuando dejas de pensar activamente sobre un problema, tu cerebro continúa trabajando en él inconscientemente. Luego, cuando regresas al problema, las soluciones parecen "saltar" a la consciencia — ese clásico momento "¡eureka!".
+Los psicólogos lo llaman efecto de incubación: dejas un problema a un lado, haces otra cosa y al volver te sale mejor. [Un metaanálisis de estudios sobre la incubación](https://doi.org/10.1037/a0014212) encontró un efecto positivo en conjunto. Fue mayor en tareas donde hay que dar muchas ideas y menor en acertijos de palabras y de imágenes. Existe, entonces, pero no hace magia.
 
-En un desafío diario, puedes explotar esto. Si el juego tiene alguna pausa natural — una pantalla de transición, un conteo de puntuación, incluso el medio segundo mientras tu última palabra está siendo validada — deja que tu mirada se suavice. No busques activamente. Solo deja que el tablero exista en tu visión periférica. Sé que esto suena como consejo de gurú de meditación, pero la investigación que respalda el efecto de incubación es genuinamente robusta. El paper de Dijksterhuis y Nordgren de 2006 sobre la teoría del pensamiento inconsciente mostró que para problemas complejos con muchas variables (como encontrar palabras en una cuadrícula de letras), el procesamiento inconsciente frecuentemente supera al análisis deliberado.
+Esos estudios trataban de pausas en las que la gente dejaba de verdad el problema. No dicen que dos segundos entre una palabra y otra sirvan de algo. Si te gusta respirar hondo después de cada palabra, hazlo. Al menos puede evitar que traces dos veces el mismo camino equivocado.
 
-Mi truco personal: después de enviar una palabra, tomo una respiración antes de buscar la siguiente. Una respiración. Quizás dos segundos. Apenas se nota en términos de costo de tiempo, pero crea un período de micro-incubación que frecuentemente saca a la superficie palabras que no habría encontrado mediante escaneo de fuerza bruta.`,
+¿Dónde puedes hacer una pausa de verdad? En un puzle sin reloj. Si te quedan pocos intentos y nada encaja, deja el teléfono. Prepara café. Saca al perro. Después mira las letras como si no las hubieras visto nunca. A menudo notarás que habías decidido algo demasiado pronto, por ejemplo qué letra va primero.
+
+En un tablero con reloj no se puede, así que haz lo más parecido: cambia de sitio la mirada.`,
       },
       {
-        title: 'Teoría de la información y la perspectiva de 3Blue1Brown',
-        content: `Grant Sanderson — el matemático detrás del canal de YouTube 3Blue1Brown — hizo un video brillante sobre la estrategia óptima de Wordle usando teoría de la información. Su perspectiva central aplica hermosamente a los desafíos diarios de palabras, aunque los juegos son estructuralmente diferentes.
+        title: 'Teoría de la información y las letras raras',
+        content: `Grant Sanderson, el matemático detrás del canal de YouTube 3Blue1Brown, hizo [un video sobre cómo resolver Wordle con teoría de la información](https://www.youtube.com/watch?v=v68zYyaEmEA). Trata solo de Wordle. Lo que sigue es mi propio intento de llevar la idea a las cuadrículas de letras.
 
-La idea clave: cada intento debe maximizar la ganancia de información. En Wordle, eso significa elegir palabras que eliminen la mayor cantidad de posibilidades. En un desafío de cuadrícula de palabras, el análogo es: tu estrategia de escaneo debe priorizar las áreas del tablero con la mayor "densidad de información."
+La idea clave es que un buen intento es el que te enseña mucho. En Wordle eso significa elegir palabras que probablemente descarten muchas posibilidades, sea cual sea la respuesta. Si el desafío de hoy te da pistas sobre tus intentos, úsalas así. No repitas letras que ya sabes que están mal, y prueba pronto letras nuevas.
 
-¿Qué significa eso en la práctica? Busca las letras inusuales primero. Una Q, Z, X o J en el tablero es increíblemente informativa porque reduce dramáticamente tu espacio de búsqueda. Hay muy pocas palabras que contengan Q — así que cuando ves una, puedes rápidamente verificar combinaciones con QU y encontrar una palabra o descartarla completamente. Eso es eficiente. Mirar fijamente un grupo de E-A-S-T, por otro lado, tiene un espacio de posibilidades enorme. Hay cientos de palabras que podrías formar. Es más difícil buscar eficientemente.
+En una cuadrícula no hay intentos que reduzcan las opciones, pero algunas letras las reducen por ti. La Ñ, la X, la Z, la K y la W aparecen en menos palabras. La Q casi siempre va seguida de UE o UI, así que se comprueba en dos segundos. Cuando veas una de estas, mira a sus vecinas. O hay una palabra, o sigues. Una zona con E, A, R y S, en cambio, tiene muchísimas palabras posibles y merece más tiempo.
 
-Así que esta es mi estrategia adaptada: escanea letras raras primero, verifica sus vecindarios para palabras válidas, y luego muévete a las regiones de letras comunes. Es contraintuitivo — tu cerebro quiere empezar con las letras fáciles y comunes — pero empezar con restricciones es casi siempre más rápido que empezar con libertad.
+Un orden razonable es este: primero las letras raras, un vistazo a sus vecinas, y después las zonas de letras comunes, donde pasarás la mayor parte de la ronda. Si empiezas por las raras, no se te olvidan.
 
-El rastreo de fichas del Scrabble competitivo refuerza esto. Los mejores jugadores rastrean mentalmente qué fichas de alto valor se han jugado. Saben cuándo la Q todavía está afuera, cuándo los comodines se acabaron. En un desafío de cuadrícula no necesitas rastrear entre turnos, pero el principio es el mismo: las letras raras son puntos de referencia. Úsalas.`,
+En la rueda de palabras, la letra del centro hace el mismo trabajo. Todas las palabras tienen que incluirla, así que empieza ahí. ¿Qué suele ir antes de esa letra? ¿Qué suele ir después? Las palabras largas valen más, así que cuando tengas una corta intenta estirarla.`,
       },
       {
-        title: 'Leave values — un concepto de Scrabble que se transfiere perfectamente',
-        content: `En Scrabble competitivo, el "leave value" (valor de descarte) es la calidad de las letras que quedan en tu atril después de jugar una palabra. Un buen leave significa que tienes letras equilibradas y flexibles que pueden combinarse en muchas palabras futuras. Un mal leave significa que estás atascado con letras problemáticas y sin vocales.
+        title: '¿Qué hay junto a tu última palabra?',
+        content: `En el Scrabble competitivo, el "leave" son las letras que quedan en tu atril después de jugar una palabra. Uno bueno tiene letras flexibles que caben en muchas palabras futuras. Uno malo son cuatro consonantes que no se llevan bien entre ellas.
 
-¿Cómo aplica esto a una cuadrícula de palabras? Es sobre gestión de caminos.
+¿Sirve eso en una cuadrícula? No directamente. En una cuadrícula normal o en una rueda no se gasta nada. Las letras siguen en su sitio, y puedes volver a usar la misma casilla en la palabra siguiente.
 
-Cuando trazas una palabra a través de la cuadrícula, no solo estás encontrando esa palabra — también estás eligiendo qué letras permanecen disponibles para tu siguiente camino. Algunos caminos a través de una palabra dejan las letras restantes del tablero en un estado más "conectado," donde es más fácil encontrar la siguiente palabra. Otros caminos aíslan bolsillos de letras, haciéndolas más difíciles de alcanzar.
+Pero hay una idea más pequeña que sí se puede aprovechar. Cuando terminas una palabra, ya estás mirando una parte del tablero y conoces esas letras. Antes de saltar a otro lado, mira qué toca la palabra que acabas de encontrar. ¿Hay una S al final? ¿Una R que dé otra forma? ¿Se puede cambiar la primera letra? De GATO puedes llegar a PATO, RATO y GATOS, si las letras están donde hace falta.
 
-Empecé a prestar atención a esto hace aproximadamente un mes, y fue uno de esos momentos de "¿cómo nunca noté esto antes?" Cuando tengo dos caminos posibles hacia la misma palabra, ahora elijo el camino que mantiene la mayor cantidad de conexiones futuras abiertas. Es una optimización pequeña, pero en un desafío con tiempo, las optimizaciones pequeñas se acumulan.`,
+En algunos juegos las letras sí desaparecen. En el modo Blast de LexiClash, las fichas de tu palabra salen del tablero y las demás se mueven. Ahí la forma de pensar del Scrabble encaja mucho mejor: si tienes dos palabras posibles, piensa en lo que deja cada una.`,
       },
       {
-        title: 'La psicología de las rachas — motivante y peligrosa a la vez',
-        content: `Hablemos de las rachas honestamente, porque tengo sentimientos complicados al respecto.
+        title: 'Las rachas: lo bueno y lo malo',
+        content: `Tengo sentimientos complicados sobre las rachas.
 
-Por un lado, mi racha diaria es el motivador más efectivo que he encontrado en un juego. Me hizo jugar todos los días. Me hizo importarme mejorar. Convirtió un pasatiempo casual en una habilidad que desarrollo activamente. Por otro lado, las rachas crean una relación tóxica con el juego si no tienes cuidado.
+Una racha diaria es una motivación muy eficaz. Gracias a ella abres el desafío incluso los días en que se te habría olvidado. Pero una racha también puede convertir un hábito agradable en una obligación, si te descuidas.
 
-El problema es la aversión a la pérdida — un sesgo psicológico bien documentado donde perder algo se siente aproximadamente el doble de doloroso que ganar lo equivalente se siente bien. Mantener una racha de 47 días no se siente 47 veces bien. Se siente aproximadamente neutral, porque la línea base se ha movido. Pero ¿perder esa racha? Eso se siente terrible. Desproporcionadamente terrible.
+Parte de la explicación es la aversión a la pérdida: perder algo se siente más fuerte que ganar lo mismo. [Un análisis de 607 estimaciones de 150 artículos](https://doi.org/10.31222/osf.io/hnefr) dio una media de algo menos de dos a uno. Esos estudios hablan sobre todo de dinero, no de juegos, pero quien tenga una racha larga reconocerá la sensación. El día 47 no se siente especial. Perder el día 47 se siente fatal.
 
-He visto personas (bueno, he sido personas) tomar decisiones genuinamente irracionales para mantener una racha. Jugar estando enfermo. Jugar en una boda. Jugar durante el apagón que mencioné antes. En ese punto, la racha no te sirve a ti — tú le sirves a la racha.
+Una racha larga puede empujarte a hacer tonterías. Imagina a alguien jugando con fiebre, o debajo de la mesa en plena boda, solo porque lo exige el contador. A esas alturas ya estás trabajando para la racha.
 
-Mi consejo: disfruta la racha, pero decide de antemano cuáles son tus "condiciones de ruptura." Las mías son simples: si estoy enfermo, si estoy en un evento significativo de la vida, o si jugar requeriría ser grosero con alguien presente. La racha puede reiniciarse. Tus relaciones y salud no.
+Mi consejo: disfruta de la racha, pero decide de antemano cuándo se puede romper. Puede ser algo sencillo: que estés enfermo, que tengas algo importante ese día o que para jugar tengas que ser maleducado con quien está a tu lado. Una racha se puede volver a empezar.
 
-Y también — esto es importante — algunos días te tocará un tablero terrible. Una cuadrícula llena de consonantes. Un diseño donde la mejor puntuación posible es mediocre. Eso no es un fallo estratégico. Eso es simplemente la vida. El tablero no te debe una buena experiencia. Acepta las rondas malas, no aprendas nada de ellas (porque no hay nada que aprender), y sigue adelante.`,
+Y cuenta con que habrá tableros malos. Hay días en que las letras no quieren colaborar, y entonces hasta un buen resultado queda bajo. Toma esa ronda como es y sigue.`,
       },
       {
-        title: 'Estrés, ranking, y por qué importarte menos podría ayudarte a ganar más',
-        content: `Guardé esto para el final porque es lo más importante que he aprendido, y es frustrantemente paradójico.
+        title: 'Por qué conviene preocuparse menos por el ranking',
+        content: `Esto va al final porque es el consejo más fácil de olvidar.
 
-El estrés — específicamente, el estrés de importarte el ranking — te hace activamente peor en el juego. Esto no es sabiduría de póster motivacional. Es neurociencia. Cuando estás estresado por el rendimiento, tu cuerpo activa el sistema nervioso simpático (la respuesta de "lucha o huida"), que redirige recursos lejos de tu corteza prefrontal hacia regiones cerebrales más primitivas. Exactamente la parte del cerebro que necesitas para el reconocimiento de patrones y la búsqueda creativa de palabras se ve limitada.
+Darle demasiada importancia al ranking puede empeorar el juego. Miras la clasificación en lugar del tablero. Te apuras, envías cosas que sabes que no son palabras y dejas de pasarlo bien.
 
-La investigación sobre "atragantarse bajo presión" en deportes es directamente aplicable aquí. El trabajo de Beilock y Carr de 2001 mostró que la presión hace que los ejecutantes habilidosos reviertan a un procesamiento más controlado, paso a paso, en lugar del procesamiento fluido y automático que han entrenado. En términos de juegos de palabras: en lugar de ver chunks y patrones sin esfuerzo, empiezas a verificar laboriosamente una letra a la vez. Te vuelves más lento. Encuentras menos palabras. Te estresas más. Es un círculo vicioso.
+Hay un estudio conocido sobre la presión, [el trabajo de Beilock y Carr de 2001](https://doi.org/10.1037/0096-3445.130.4.701). Vieron que la gente fallaba más bajo presión al hacer putts de golf, y que vigilar paso a paso un movimiento muy practicado lo estropeaba. En una tarea de cálculo mental con letras no encontraron lo mismo. Por eso no puedo decirte que la presión arruine la búsqueda de palabras de la misma manera. Sirve para recordar que "esfuérzate más" no siempre es la respuesta, y hasta ahí llega.
 
-La solución es irritantemente simple: enfócate en el proceso, no en el resultado. No juegues para lograr un ranking específico. Juega para escanear eficientemente. Juega para practicar tu reconocimiento de chunks. Juega para mantener tu hábito de escaneo inicial de cinco segundos. Si te enfocas en ejecutar bien tu estrategia, los resultados se cuidan solos.
+Lo que sí puedes hacer es elegir una meta que dependa de ti. Tu puesto no depende solo de ti, porque cuenta lo que hagan los demás hoy. Pero tú decides si miras todo el tablero antes de empezar y si dejas una esquina después de 15 segundos. Elige una de esas cosas para el desafío de hoy y júzgate por ella.
 
-Y si el sistema de ranking genuinamente te estresa, juega el modo de práctica libre. En serio. El desafío diario seguirá ahí cuando estés listo, y serás mejor jugador gracias a la práctica de todos modos.`,
+¿Y si el ranking de verdad te estresa? Juega en el modo de práctica libre. El desafío diario vuelve mañana.`,
       },
       {
-        content: `Mira. Empecé a escribir esto pensando que compartiría unos cuantos consejos. En lugar de eso escribí un pequeño ensayo sobre psicología cognitiva, teoría de la información, y mi relación insalubre con un contador de rachas de un juego de palabras. Eso probablemente te dice todo lo que necesitas saber sobre el tipo de persona que escribe guías de estrategia para desafíos diarios de palabras.
+        content: `Es mucha psicología para un juego de unos minutos, y no necesitas toda. Elige una idea, pruébala unos días y quédate con ella solo si el juego se vuelve más divertido.
 
-Pero esto es lo que genuinamente creo después de tres meses de juego obsesivo: las estrategias de arriba funcionan. No porque sean magia, sino porque están fundamentadas en cómo tu cerebro realmente procesa la información. Escanea antes de actuar. Empieza pequeño. No te fijes. Deja que tu mente inconsciente haga su trabajo. Y por el amor de todo lo sagrado, juega cuando realmente estés despierto.
+Si solo te llevas unas pocas cosas, que sean estas. Mira antes de actuar. Empieza por lo pequeño, y juega la palabra larga cuando la veas. No te pelees con una esquina que está vacía. Haz una pausa de verdad cuando el puzle te lo permita. Y por lo que más quieras, juega cuando estés despierto.
 
-Algunos días la vas a romper. Algunos días el tablero te va a romper a ti. Ambos están bien. Es un juego. Un juego realmente, realmente bueno.`,
+Algunos días vas a arrasar. Otros, el tablero te va a arrasar a ti. Las dos cosas están bien. Es un juego.`,
+      },
+      {
+        content: `Fuentes:
+- [3Blue1Brown, cómo resolver Wordle con teoría de la información (video en inglés)](https://www.youtube.com/watch?v=v68zYyaEmEA)
+- [Revisión de 65 estudios sobre la hora del día y el rendimiento: Chronobiology International (2025)](https://doi.org/10.1080/07420528.2025.2490495)
+- [Chase y Simon, sobre percepción y memoria en el ajedrez: Cognitive Psychology (1973)](https://doi.org/10.1016/0010-0285%2873%2990004-2)
+- [Cowan, sobre la capacidad de la memoria a corto plazo: Behavioral and Brain Sciences](https://doi.org/10.1017/S0140525X01003922)
+- [Metaanálisis del efecto de incubación: Psychological Bulletin](https://doi.org/10.1037/a0014212)
+- [Análisis de 607 estimaciones de la aversión a la pérdida (prepublicación)](https://doi.org/10.31222/osf.io/hnefr)
+- [Beilock y Carr, sobre el rendimiento bajo presión: Journal of Experimental Psychology: General (2001)](https://doi.org/10.1037/0096-3445.130.4.701)`,
       },
     ],
     backToBlog: 'Volver al Blog',

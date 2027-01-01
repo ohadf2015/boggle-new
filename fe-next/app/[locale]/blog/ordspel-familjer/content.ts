@@ -4,6 +4,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -21,100 +22,115 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   sv: {
     title: 'Ordspel för Familjer: Hur Vi Hittade Något Att Göra Tillsammans Som Faktiskt Funkar',
-    subtitle: 'Inte ännu en app som stjäl skärmtid. En enkel form av spel som passar svenska familjer, från fyraåringar till mormor.',
+    heading: 'Ordspel för familjen: så spelar ni tillsammans i alla åldrar',
+    subtitle: 'En enkel sorts spel som kan samla hela familjen, från sexåringen till mormor, och hur ni provar det en vanlig söndag.',
     category: 'Familj',
     readTime: '9 minuters läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Spelar ord med sina barn varje söndag morgon. Påstår inte att det är livsförändrande. Bara att det är trevligt, och det räcker.',
+    authorBio: 'Jag bygger LexiClash, ett ordspel som också finns på svenska, och skriver här om ord och spel.',
     sections: [
       {
-        content: `Det började med kaffet på söndag morgon. Min äldste, då nio år, satt vid bordet och tittade tomt på sin telefon. Min yngsta, sex år, försökte få min uppmärksamhet medan jag läste DN. Min fru sade vad alla svenska föräldrar säger förr eller senare: "Vi måste hitta något att göra tillsammans som inte är en skärm."
+        content: `Föreställ dig en söndagsmorgon. Kaffet är klart. Nioåringen sitter vid bordet med en telefon, sexåringen vill ha uppmärksamhet, och någon säger det som nästan alla föräldrar säger förr eller senare: "Vi borde hitta på något tillsammans."
 
-Vi provade brädspel. För komplicerade för sexåringen. Vi provade promenader. Mina barn är inte naturkär. Vi provade matlagning tillsammans. Det slutade i bråk om vem som skulle få vispa.
+Det är lättare sagt än gjort. Många brädspel är för svåra för den yngsta eller tar för lång tid. En promenad kräver att alla vill gå ut samtidigt. Att laga mat ihop är trevligt tills två personer vill hålla i samma visp.
 
-Sedan provade vi ordspel. En liten daglig pussel. Tio minuter över frukosten. Inga regler om vinst eller förlust, bara att vi alla letade efter samma ord vid samma bord. Och något oväntat hände — det blev tradition.
+Ett dagligt ordpussel är ett ganska anspråkslöst alternativ. Det tar några minuter, det går att göra vid frukosten, och alla kan leta efter ord på samma bräde oavsett ålder.
 
-Den här artikeln är inte ett försäljningsförsök. Den är en ärlig redogörelse av varför just ordspel — av alla saker — verkar fungera som familjeaktivitet på ett sätt som de flesta andra inte gör.`,
+Den här artikeln går igenom varför formen passar familjer, hur man anpassar den till olika åldrar, vad man bör se upp med och hur ni kan prova. Familjen i exemplen är påhittad, men situationerna känner du säkert igen. Och för tydlighetens skull: jag bygger själv ett ordspel, så läs med det i bakhuvudet.`,
       },
       {
-        title: 'Varför ordspel passar svenska familjer',
-        content: `Det finns en kulturell aspekt här som är värd att nämna. Svenska familjer värdesätter saker som inte alltid uppskattas i amerikansk speldesign: stillhet, jämlikhet, och att alla får komma till sin rätt.
+        title: 'Samarbete eller tävling?',
+        content: `De klassiska ordspelen, som Scrabble och Boggle, är tävlingar. Någon vinner och någon förlorar. Det är roligt när spelarna är ungefär jämnbra, men svårare en lördagskväll då farmor är 78 och kusinen är fem.
 
-Amerikanska ordspel — Scrabble, Boggle — är ofta tävlingsinriktade. Någon vinner, någon förlorar, och poängen är att slå någon. Det är inte fel, men det passar inte alltid en lördagskväll där farmor är 78 och kusinen är 5. Tävlingsspel skapar en hierarki, och i en flergeneration familj är hierarkin redan komplicerad nog.
+Då fungerar det ofta bättre att samarbeta, eller att spela bredvid varandra. Alla letar på samma bräde och ropar ut det de hittar. Ingen behöver räkna poäng. Det påminner mer om att lägga pussel än om att spela match.
 
-Det som fungerar bättre är samarbete eller parallellt spelande. Alla letar efter samma ord. Alla ser sina egna fynd. Ingen jämför öppet vem som hittade mest, åtminstone inte i den första minuten. Det finns ingen "förlorare." Det är mer som att alla läser samma bok samtidigt och pekar på olika favoritrader.
+Det dagliga pusslet passar bra för det här. Alla får samma uppgift, den tar slut, och man kan jämföra efteråt utan att någon har slagit någon annan. Den som ändå vill tävla kan göra det mot gårdagen.
 
-Den dagliga ordpusslet — där hela familjen gör samma pussel och delar resultat senare — är en perfekt svensk form. Det är inte tävlingsinriktat på ytan, men det finns ändå glädje i att göra det bra. Det är "lagom" som speldesign.`,
+Man kan kalla det lagom. Det är en liten stund som inte kräver planering, inte har några regler att bråka om och inte tar hela kvällen.
+
+Det betyder inte att tävling är fel. Vissa familjer älskar det. Men om spelkvällarna brukar sluta med sura miner är det värt att prova ett spel där ni sitter på samma sida.`,
       },
       {
-        title: 'Vad jag lärde mig om olika åldrar',
-        content: `Jag var orolig att samma spel inte skulle fungera för alla åldrar i familjen. Det visade sig att jag hade fel.
+        title: 'Så anpassar ni pusslet till olika åldrar',
+        content: `Samma pussel kan fungera för flera åldrar, om alla inte förväntas göra samma sak.
 
-Sexåringen kunde inte läsa stora ord men kunde hitta korta ord — "JA," "NEJ," "OST" — och blev oerhört stolt över varje fynd. Det blev en form av läsövning som inte kändes som läxa. Hon lärde sig bokstäver utan att märka det.
+En sexåring som precis börjat läsa kan leta efter korta ord: JA, NEJ, OST, SOL. Låt barnet peka och säga bokstäverna högt. Om det är för svårt räcker det att hitta "sin" bokstav på brädet.
 
-Niåringen tyckte om utmaningen att hitta längre ord än sin yngre syster, men inte på ett aggressivt sätt. Det var mer som en personlig utmaning. Han började faktiskt slå upp ord när han var osäker om de var riktiga, vilket är något jag aldrig hade lyckats få honom att göra med läxor.
+En nioåring kan få leta efter längre ord, eller efter ord inom ett tema, till exempel djur eller mat. Är ni osäkra på om ett ord finns kan barnet få uppdraget att slå upp det. Att vara den som avgör är ofta roligare än att få svaret.
 
-Min fru, som är språklärare, tyckte att den intressanta delen var att se hur våra barn närmade sig ord. Vilken strategi använde de? Letade de efter mönster eller bara hoppade omkring? Hon kunde se deras tankesätt på ett sätt som vanlig undervisning inte avslöjar.
+En tonåring kan vara svårare att locka. Prova att be om hjälp med det längsta ordet i stället för att bjuda in till "familjemys".
 
-Och jag? Jag insåg att jag inte har spelat ordspel sedan jag var tio år. Det visade sig att jag är ganska bra på det, vilket var en överraskning. Roligare än kaffet att läsa DN för mig själv, åtminstone den dagen.`,
+Vuxna har den svåraste uppgiften: att vänta. Ser du ett ord på åtta bokstäver direkt, håll tyst en stund. Ge en ledtråd i stället, som "det finns något långt som börjar på S".
+
+Det här är inget läsprogram och behöver inte vara det. Men barnet får titta på bokstäver, säga ord högt och fråga vad de betyder, och det händer utan att någon har sagt ordet läxa.`,
       },
       {
-        title: 'Mormor på FaceTime',
-        content: `Det här var det oväntade. När min mor — barnens mormor — fick veta vad vi gjorde, ville hon vara med. Hon bor 400 kilometer bort. Vi öppnade FaceTime och hon spelade samma pussel som vi från sitt köksbord i Göteborg.
+        title: 'Spela med mormor på distans',
+        content: `Ett dagligt ordpussel har en egenskap som brädspel saknar: det är likadant för alla, var de än befinner sig.
 
-Detta är något ordspel gör som andra aktiviteter inte gör så lätt. Du kan inte spela brädspel över FaceTime. Du kan inte laga mat tillsammans över FaceTime, åtminstone inte meningsfullt. Men du kan alla göra samma ordpussel och jämföra svar. Det blir en samvaro över avstånd.
+Säg att mormor bor i Göteborg och ni i Umeå. Ni öppnar samma pussel, ringer upp på video och letar tillsammans. Hon sitter vid sitt köksbord och ni vid ert. Ingen behöver flytta pjäser åt den andra eller hålla upp kort framför kameran.
 
-Min mor är 71. Hon hittar fortfarande långa ord som ingen annan i familjen ser. Hon är inte tröttare än oss på det här — om något, är hon mer engagerad. Pensionerade lärare har en oerhört stor ordskatt och hon visar det varje söndag.
+Det går också utan att ringa samtidigt. Mormor löser pusslet på morgonen och skickar sitt längsta ord i familjechatten. Barnen försöker slå det efter skolan. Om ni skickar orden får den som inte har spelat än vänta med att läsa, så kom överens om en tid.
 
-Det här är en av de saker som plötsligt gör ordspel mer värdefulla än de verkar på pappret. Det är inte bara underhållning. Det är ett verktyg för att hålla generationer i kontakt på ett sätt som känns naturligt, inte påtvingat. Att ringa morfar för att "prata" är en pliktlik handling. Att ringa för att jämföra ords-fynd är en aktivitet.`,
+Äldre har ofta ett stort ordförråd, och i ett ordspel får de användning för det. Barnen får höra ord som inte används så ofta längre, och någon får anledning att berätta vad de betyder. Själva pusslet är en ganska liten del. Det ger mest ett skäl att höras av, och något att prata om när man gör det.
+
+Om videosamtal krånglar går det lika bra med en vanlig telefon på högtalare.`,
       },
       {
         title: 'Vad du bör undvika',
-        content: `Inte alla ordspels-appar är familjevänliga, även om de marknadsför sig så. Här är några saker jag lärde mig att undvika.
+        content: `Alla ordspel passar inte för familjen, även om de ser snälla ut. Här är några saker att titta efter.
 
-Spel med energi-system. Appar som säger "Vänta 4 timmar för att spela igen" är inte familjevänliga. De är casino-mekanik förklädd till spel. Om mina barn kan spela tre rundor och sedan måste vänta, kommer jag spendera nästa fyra timmar med att försvara mig från att de tigger om att jag ska betala för "energi."
+Energisystem. En del appar låter dig spela några rundor och ber dig sedan vänta eller betala för att fortsätta. Med barn vid bordet blir det snabbt en diskussion om pengar. Välj något annat.
 
-Spel med push-notifikationer. "Maja vann en runda! Är du redo att svara?" Inte i mitt hem. Notifikationer är designade för engagemang, inte för dig. Ett bra familjespel bjuder in dig att spela när du själv väljer, inte när algoritmen bestämmer.
+Notiser. "Maja vann en runda! Är du redo att svara?" Det är gjort för att locka dig tillbaka. Stäng av notiserna direkt, så spelar ni när ni själva vill.
 
-Spel som spelas på var sin enhet samtidigt. Detta missar hela poängen med familjespel. Om alla sitter med var sin telefon, även om de "spelar tillsammans," är det fortfarande skärmtid där alla är isolerade. Ett bra familjespel är ett som man kan göra med en enhet och flera ögon, eller alla samtidigt på samma pussel.
+Varsin skärm. Sitter alla med varsin telefon blir det lätt tyst runt bordet, även om ni spelar samma spel. Vill ni prata med varandra är en gemensam skärm bättre: en surfplatta i mitten eller spelet på teven.
 
-Den enklaste tumregeln: föreställ dig att din 75-åriga mor ska kunna delta. Om appen kräver konto, kompliceradare än ett kontonamn, eller har "premium-funktioner" som blockerar henne, är det inte ett familjespel.`,
+Annonser och köp. Kolla vad som visas mellan rundorna och om det går att köpa saker med ett tryck. Sätt lösenord på köp i telefonen innan barnen får låna den.
+
+En enkel tumregel: tänk dig att den minst teknikvana i familjen ska vara med. Om det krävs konto, lösenord och fem rutor att klicka bort innan man får börja är det fel spel för just det här.`,
       },
       {
-        title: 'Det dagliga pusslet som passar svensk vardag',
-        content: `Det format som har funkat bäst för oss är "dagens ord" eller dagligt pussel. Ett pussel per dag. Samma för alla. Klart på fem till tio minuter.
+        title: 'Ett dagligt pussel i vardagen',
+        content: `Det dagliga pusslet är tidsbegränsat av sig självt. Ett pussel, samma för alla, klart på några minuter. När det är löst är det slut för dagen.
 
-Varför fungerar detta så bra för familjer? Eftersom det är tidsbegränsat per definition. Du kan inte spela för länge ens om du vill. När pusslet är löst, är det löst. Det finns inget mer den dagen. Detta är motsatsen till hur de flesta appar är designade — de vill att du ska stanna kvar.
+Det är praktiskt med barn, för slutet är redan bestämt. Ingen förälder behöver säga "bara en runda till" och sedan ta tillbaka det.
 
-För svensk vardag är detta nästan perfekt. Morgon: spela över frukost, tio minuter, alla deltar i sin egen takt. Helger: vänta tills mormor är på FaceTime och spela alla tillsammans. Trötta kvällar: hoppa över utan skuld, det kommer en ny imorgon.
+Här är några sätt att få in det i veckan:
 
-Det finns en lugn struktur här som passar svensk inställning till tid och teknologi. Vi gillar saker som är förutsägbara, hanterbara, och som inte stjäl mer än vad de erbjuder. Ett dagligt ordpussel är en sådan sak. Det erbjuder fem till tio minuter av samvaro och förlorar sedan all kraft tills imorgon. Det är respektfullt mot din tid.`,
+På vardagar kan pusslet ligga framme vid frukosten. Den som är klar med gröten letar ord, och den som inte hinner hoppar över.
+På helgen kan ni göra det ordentligt, tillsammans, med kaffe och kanske med mormor i telefonen.
+På trötta kvällar låter ni bli. Det kommer ett nytt i morgon.
+
+Det är det sista som gör att vanan håller. Om ett missat pussel känns som ett misslyckande blir det snart en plikt till, och sådana har familjer redan gott om. Visar spelet hur många dagar i rad ni har spelat kan ni se det som en rolig siffra och inget mer.`,
       },
       {
-        title: 'Om svenska och vad apparna ofta missar',
-        content: `En sista praktisk anmärkning. Svenska har bokstäver som många apputvecklare glömmer: å, ä, ö. Om en ordspels-app behandlar "kran" och "krån" som samma ord, eller om Ö inte finns som en valbar bokstav, är det en app som inte tänkte på svenska.
+        title: 'Klarar spelet svenska?',
+        content: `Ett ordspel på svenska ska klara svenska. Det första att titta på är å, ä och ö. De är egna bokstäver i alfabetet, och "har", "hår" och "här" är tre olika ord. Ett spel som gör om å till a är gjort för ett annat språk.
 
-Detta låter petigt men det är viktigt. Svenska barn lär sig sina bokstäver av allt de möter. En app som ignorerar Å, Ä, Ö lär dem implicit att dessa bokstäver är mindre viktiga. Det är fel. Och det är en signal om att utvecklarna inte har lagt tid på att förstå språket — vilket brukar betyda att de inte har lagt tid på mycket annat heller.
+För barn som lär sig alfabetet spelar det extra stor roll. De har precis fått veta att det finns 29 bokstäver, och då bör spelet hålla med.
 
-Andra signaler om kvalitet i en svensk app: är ord från Svenska Akademiens ordlista (SAOL) accepterade? Eller använder appen sin egen ordlista som ofta är ofullständig eller fel? En seriös app refererar till SAOL. En slarvig app använder vad som råkar finnas på internet.
+Titta också på ordlistan. Svenska Akademiens ordlista, SAOL, är den som många svenskar vänder sig till när de är oense om ett ord. Ett spel behöver inte följa den exakt, men vanliga ord ska fungera. Svenskan bygger dessutom nya ord genom att sätta ihop gamla, och ingen lista får med alla sammansättningar. Räkna med att något rimligt ord nekas ibland.
 
-Min rekommendation: testa appen med fem svåra ord. "Lättja." "Vänskap." "Knöl." "Lögn." "Lägenhet." Om alla dessa fungerar, är ordlistan rimlig. Om någon av dem avvisas, sätt appen åt sidan.`,
+Vill du göra ett snabbt test, prova några helt vanliga ord med prickar och ringar: lättja, vänskap, knöl, båt, trädgård. Kolla sedan några böjningar, som "hästarna" eller "sprungit". Nekas flera av dem är ordlistan för tunn.
+
+Och när ni är oense om ett ord: låt någon slå upp det. Det är halva nöjet.`,
       },
       {
         title: 'Att börja, helt enkelt',
-        content: `Det finns ingen särskild magi här. Min familj började för att vi var trötta på att alla satt med var sin skärm. Vi provade en daglig ordpussel. Det fastnade.
+        content: `Börja en söndagsmorgon. Det behöver inte vara krångligare än så.
 
-Om du vill prova själv: börja med en söndag morgon. Inte mer komplicerat än så. Ladda upp en app eller en webbsida som har ett dagligt ordpussel på svenska. Sitt vid samma bord. Låt alla titta på samma skärm eller dela skärm via en surfplatta i mitten. Sätt en kanna kaffe.
+Öppna en app eller en webbsida med ett dagligt ordpussel på svenska. Sätt er vid samma bord och lägg en surfplatta i mitten, eller skriv av bokstäverna på ett papper. Låt den yngsta börja. Sluta när pusslet är löst, eller när någon har tröttnat.
 
-Om någon i familjen tycker det är tråkigt efter en söndag, fortsätt utan dem. Tvinga inte. Det här är inte ett projekt med mål. Det är en liten vana som ska få utvecklas naturligt.
+Om någon tycker att det är tråkigt är det helt i sin ordning. Tvinga ingen. Den som sitter bredvid och äter smörgås ropar ofta ut ett ord ändå.
 
-Efter en månad kommer du veta om det är något som funkar för din familj. För oss är det så grundläggande nu att vi knappt tänker på det. Söndag morgon = ordpussel. Det är så självklart som kaffet.
+Prova tre eller fyra söndagar innan ni bestämmer er. Första gången går mest åt till att förstå hur det fungerar. Därefter märker ni om någon frågar efter det. Det är den bästa signalen ni kan få.
 
-Det är ingen revolution. Det löser inte alla föräldraproblem. Men i en värld där allt verkar designat att splittra familjer i var sin skärm, är en aktivitet som naturligt drar oss till samma bord under tio minuter — det är värt något. Mer än man tror.`,
+Fungerar det inte har ni förlorat några minuter, och då kan ni prova något annat. Fungerar det har ni en liten stund i veckan då alla tittar åt samma håll. Det löser inte särskilt många problem, men det är en trevlig start på en söndag.`,
       },
     ],
-    backToBlog: 'Tillbaka till Bloggen',
-    playDaily: 'Prova Dagens Ord',
-    startPracticing: 'Spela Tillsammans',
+    backToBlog: 'Tillbaka till bloggen',
+    playDaily: 'Prova dagens ord',
+    startPracticing: 'Spela tillsammans',
   },
 };

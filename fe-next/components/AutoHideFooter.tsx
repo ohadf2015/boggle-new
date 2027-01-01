@@ -8,59 +8,11 @@ import { useTvFullscreenListener } from '@/hooks/useTvFullscreenListener';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsDesktop } from '@/hooks/useDesktopLayout';
+import { GAME_ROUTES, NO_FOOTER_ROUTES } from '@/lib/navigation/footerRoutes';
 
 interface AutoHideFooterProps {
   className?: string;
 }
-
-// First-path-segment classification (exact match — see `segment` below).
-// GAME_ROUTES: interactive gameplay screens. Hide the full footer; desktop
-// lobbies fall back to a compact legal strip. Their SEO marketing landing pages
-// (e.g. word-craft-game, word-craft-landing, anagram) are deliberately
-// NOT listed — those keep the full footer for internal-link SEO.
-const GAME_ROUTES = new Set([
-  'quick-play',
-  'singleplayer',
-  'multiplayer',
-  'daily',
-  'practice',
-  'adventure',
-  'education',
-  'student',
-  'teacher',
-  // Public Teacher Pro checkout URL shares EducationShell (h-dvh + body
-  // edu-shell-locked) with /teacher/upgrade. Without this entry the full
-  // marketing footer stays shrink-0 beside the shell; on desktop that footer
-  // is taller than the locked viewport, main flex-1 min-h-0 collapses to 0,
-  // and only the footer is visible (exploratory QA 2026-09-22 /en/pricing).
-  'pricing',
-  'blast',
-  'word-of-the-day',
-  'challenge',
-  'brain',
-  'join',
-  'create',
-  'custom',
-  'quests',
-  'connections',
-  'crossword',
-  'word-tower',
-  'word-craft',
-  // Private parent report: a parent reading (or printing) a child's progress gets no marketing footer.
-  'report',
-]);
-
-// NO_FOOTER_ROUTES: admin panels + internal dev/test screens. No footer at all,
-// not even the compact legal strip.
-const NO_FOOTER_ROUTES = new Set([
-  'admin',
-  'curator',
-  'ai-fanfare-demo',
-  'avatar-test',
-  'comeback-test',
-  'dev',
-  'holiday-arcade',
-]);
 
 /**
  * AutoHideFooter - Footer wrapper component

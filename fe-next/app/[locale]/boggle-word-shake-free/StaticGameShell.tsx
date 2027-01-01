@@ -7,7 +7,7 @@ import { EXAMPLE_BOARD, pointsForLength } from './exampleBoard';
  * SinglePlayerView is loaded client-side (it depends on useSearchParams,
  * localStorage, etc.), but this shell renders the actual game chrome — header,
  * score/timer badges, word-forming area, and a static 5x5 letter grid — in the
- * initial HTML. Crawlers and no-JS visitors see a real Boggle board instead of a
+ * initial HTML. Crawlers and no-JS visitors see a real letter board instead of a
  * spinner, and the interactive game hydrates on top without a jarring swap.
  */
 
@@ -177,7 +177,7 @@ export default function StaticGameShell(): React.JSX.Element {
         <div
           className="grid aspect-square w-full max-w-[360px] grid-cols-5 gap-2 rounded-xl border-4 border-neo-black bg-neo-navy-elevated/50 p-3 shadow-hard"
           role="grid"
-          aria-label="Boggle letter grid"
+          aria-label="Letter grid"
         >
           {EXAMPLE_BOARD.flatMap((row, rowIndex) =>
             row.map((letter, colIndex) => (

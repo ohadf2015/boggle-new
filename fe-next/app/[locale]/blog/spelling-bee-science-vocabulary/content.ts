@@ -18,56 +18,56 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'Why Spelling Bees Work: The Memory Science Behind Elite Vocabulary',
-    subtitle: 'A 14-year-old just won $50,000 by memorizing words most adults can\'t even define. Here\'s what their training reveals about how memory actually works — and how you can use it.',
+    subtitle: 'A 12-year-old won $50,000 in 2024 by spelling words most adults never use. Here is what memory research says about learning words that well, and how you can borrow it.',
     category: 'Education',
     readTime: '7 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Software engineer, word game obsessive, and someone who would have spelled "chrysanthemum" wrong on national television. Still would.',
+    authorBio: 'Founder of LexiClash. Writes about word games and vocabulary, and would probably misspell "chrysanthemum" on national television.',
     sections: [
       {
-        content: `Bruhat Soma was 14 years old when he won the 2024 Scripps National Spelling Bee, correctly spelling "absorptivity," "wunderkind," and a string of other words that most adults have never encountered outside a crossword puzzle. He\'d been preparing for years — a methodical, research-backed training regimen that looked nothing like the rote memorization most people imagine.
+        content: `Bruhat Soma was 12 when he [won the 2024 Scripps National Spelling Bee](https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner). It came down to a spell-off, where he got 29 of 30 words right in 90 seconds, and his winning word was "abseil." The prize was $50,000. It was his third year at the national bee.
 
-The interesting part isn\'t the trophy. It\'s that the methods elite spellers use to lock words into memory are the same methods cognitive scientists have been publishing papers about for decades. The science has just been slow to reach actual classrooms. So let\'s fix that.`,
+The stage is the part everyone sees. The work behind it looks much less exciting: [a study of National Spelling Bee competitors](https://doi.org/10.1177/1948550610385872) found that studying and memorizing words alone predicted results better than being quizzed by other people or reading for pleasure. So what makes that solitary work stick, and which parts of it are worth borrowing if you just want a bigger vocabulary?`,
       },
       {
-        title: 'Orthographic mapping: why some words never forget',
-        content: `Dr. Linnea Ehri, a cognitive psychologist who spent forty years studying reading acquisition, identified a process she called "orthographic mapping" — the mechanism by which a word gets permanently fused into long-term memory.
+        title: 'Orthographic mapping: how words stick',
+        content: `Reading researcher Linnea Ehri uses the term [orthographic mapping](https://doi.org/10.1080/10888438.2013.819356) for the connections between letters and sounds that bond a word's spelling, pronunciation and meaning together in memory. Her work describes how children learn to read and spell, but the idea will make sense to anyone who has wrestled with a hard word.
 
-In practice, it works like this: when you encounter a new word, your brain maps its sounds (phonemes) onto its spelling (graphemes). The richer that mapping — the more connections between sound, letter pattern, and meaning — the faster the word becomes automatic. Fluent readers don\'t decode words. They recognize them instantly, the way you recognize a face. The spelling is fused to the sound to the meaning in one compact memory unit.
+Take "chrysanthemum." As a string of thirteen letters it is miserable. Split it into sounds and it gets easier. Add that it comes from the Greek words for "gold" and "flower," and the odd spelling stops looking random. You now have several ways back to the same word.
 
-Elite spellers are elite orthographic mappers. When a spelling bee contestant encounters "sertraline" for the first time, they\'re not memorizing a random string of characters. They\'re connecting the Latin root "serta" (chain), the suffix "-ine" (indicating a compound), the sound pattern, and the original language of entry. The word becomes a multi-layered memory structure, not a flat list of letters to recite in order.
+Serious spellers care about word origins for this reason, since the origin tells you which letters to expect. A word from Greek is likely to spell its F sound "ph," and one from French may end in letters nobody says. Word parts help ordinary pupils too: [a review of 22 studies](https://doi.org/10.3102/0034654309359353), from preschool to grade 8, found that teaching prefixes, suffixes and roots helps literacy, more so when it is combined with other reading instruction.
 
-This is also why rote flashcard drilling fails for long-term vocabulary. It creates one shallow connection — letter sequence to sound — with nothing else anchoring it. One week later, the word is gone.`,
+Flashcards are fine, as long as they carry more than a bare string of letters. Put the origin, the meaning and a sentence on the card, and you have more to hold on to.`,
       },
       {
-        title: 'Testing yourself beats studying. Every time.',
-        content: `The most counterintuitive finding in educational psychology: being tested on information improves retention more than re-studying the same information. This is the "testing effect" or "retrieval practice effect," and it\'s one of the most replicated findings in all of cognitive science.
+        title: 'Why testing yourself helps',
+        content: `Being tested on something can help you remember it better than studying it again. Psychologists call this the testing effect, or retrieval practice.
 
-Roediger and Karpicke (2006) ran a clean experiment: one group studied a text four times. Another group studied once and was tested three times. One week later, the tested group retained 50 percent more. Not marginally more. Fifty percent.
+[Roediger and Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) had students either reread a text or take memory tests on it. A week later, the students who had been tested remembered much more. It depends on timing, though: when the final test came after five minutes, rereading was ahead. Testing pays off when you want to remember something for longer. [A later study with foreign vocabulary](https://doi.org/10.1126/science.1152408) found the same pattern: repeated testing greatly improved later recall, while going on studying a word after it was learned did not.
 
-Spelling bees are, at their core, a retrieval practice engine. You don\'t study "chrysanthemum" and then study it again. You get asked for it. You either produce it or you don\'t. That act of attempted retrieval — whether you succeed or fail — does more for long-term retention than another hour of passive review. The bee forces active recall, which is exactly what the brain needs to consolidate memory.
+A spelling bee is built on that act of remembering. Nobody shows you "chrysanthemum" and asks you to look at it again. You hear the word and have to produce it.
 
-This is also why word games work better than vocabulary lists for language acquisition. When you\'re racing to find words on a grid under time pressure, you\'re running retrieval practice continuously — you\'re just too engaged to notice you\'re studying.`,
+Word games ask for something similar. On a letter grid you pull words out of your own memory instead of reading them off a list. These studies didn't test word games, so take the comparison as a good reason to try one, and don't treat it as proof.`,
       },
       {
         title: 'The pressure paradox',
         content: `Competitive spelling seems almost deliberately cruel. You stand at a microphone in front of hundreds of strangers and have to spell "Ursprache" correctly, or sit down in public. The stakes feel absurd for a word game.
 
-But the stress is actually part of what makes it work. The Yerkes-Dodson law — now over a century old and still holding up — shows that moderate arousal improves both performance and memory formation. A small amount of performance anxiety primes the brain to pay close attention. It signals: this matters, encode this.
+Pressure affects people differently. One child enjoys the stage and studies harder because of it. Another dreads the whole week. That is a good argument for keeping classroom versions small and friendly.
 
-The students who benefit most from spelling bees aren\'t necessarily the ones who win. They\'re the ones who felt genuine uncertainty before answering — that electric pause before committing to a spelling — and either succeeded or failed in front of their peers. The emotional charge makes the memory stickier. Research on emotional arousal and memory consolidation confirms what teachers have observed for years: students remember the week of the spelling bee better than almost any other week of the school year.
+The part worth keeping is the moment when you commit to a spelling without being sure. [Kornell, Hays and Bjork (2009)](https://doi.org/10.1037/a0015729) found that trying to answer, getting it wrong and then seeing the correct answer helped learning more than reading the question and the answer together. A miss is worth something, as long as the right spelling follows.
 
-Not because the teacher covered more material. Because the emotional context made everything more memorable.`,
+You don't need an audience for that. Cover the word, write it down, then check.`,
       },
       {
         title: 'What this means if you\'ll never be on a stage',
-        content: `Most people reading this are not preparing for a national spelling competition. That\'s fine. The principles transfer completely.
+        content: `Most people reading this are not preparing for a national spelling competition. The same habits work at a kitchen table.
 
-If you want to build vocabulary that actually sticks — not words you\'ve "seen before" but words you genuinely own and use — you need three things that spelling bees happen to provide: multi-layered encoding (connect sound, spelling, and meaning at the same time), retrieval practice (get tested, don\'t just review), and enough emotional engagement to tell your brain this is worth keeping.
+If you want words you can actually use, and not only words you've "seen before," learn the sound, the spelling and the meaning together. Test yourself instead of only rereading. And check the answer right away, so a wrong guess gets corrected.
 
-Word games accomplish all three. When you\'re hunting for an eight-letter word under time pressure, you\'re not passively reading a definition. You\'re retrieving, under mild stress, from a multi-sensory context that makes the memory durable.
+Word games cover the testing part well, and they tell you at once whether a word counts. What they usually leave out is the meaning. When you find a word by luck, look it up and say it in a sentence.
 
-A practical suggestion for teachers: try a timed word game with students instead of a Friday vocabulary quiz. It creates the same conditions — retrieval under mild pressure, immediate feedback, words in context — with a fraction of the anxiety. The evidence says that combination works better than flashcards. The students probably already know this. They just don\'t know the research backs them up.`,
+A suggestion for teachers: try a short timed word game before the Friday vocabulary quiz, and ask each student to define two of the words they found. If it doesn't suit your class, it has cost you five minutes.`,
       },
     ],
     backToBlog: '← Back to Blog',
@@ -76,66 +76,78 @@ A practical suggestion for teachers: try a timed word game with students instead
   },
   he: {
     title: 'למה חידוני איות עובדים: מדע הזיכרון מאחורי אוצר מילים ברמה עילית',
-    subtitle: 'ילד בן 14 זכה ב-50,000 דולר על ידי שינון מילים שרוב המבוגרים לא מכירים. מה זה מלמד אותנו על אופן פעולת הזיכרון?',
+    subtitle: 'ילד בן 12 זכה ב-2024 ב-50,000 דולר על איות מילים שרוב המבוגרים לא משתמשים בהן. מה מחקרי הזיכרון אומרים על למידה כזאת, ומה אפשר לאמץ ממנה?',
     category: 'חינוך',
     readTime: '7 דקות קריאה',
     authorName: 'אוהד פישר',
-    authorBio: 'מפתח תוכנה, משוגע למשחקי מילים, ומי שהיה מאיית "כריזנתמום" לא נכון בטלוויזיה הלאומית.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים ועל אוצר מילים, וכנראה היה טועה באיות של "כריזנטמה" בשידור חי.',
     sections: [
       {
-        content: `ברוהאת סומה היה בן 14 כשניצח בתחרות Scripps National Spelling Bee 2024 — אחת מתחרויות האיות היוקרתיות בעולם. ההכנות שלו לא כללו שינון מכני. הן כללו את אותן שיטות שמדעני הקוגניציה ממליצים עליהן כבר עשורים.`,
+        content: `ברוהאט סומה היה בן 12 כש[זכה בתחרות האיות הארצית Scripps לשנת 2024](https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner) בארצות הברית. ההכרעה נפלה בסיבוב מהיר שבו איית נכון 29 מתוך 30 מילים ב-90 שניות, והפרס היה 50,000 דולר.
+
+העבודה שמאחורי הבמה מרגשת הרבה פחות. [מחקר על משתתפי התחרות](https://doi.org/10.1177/1948550610385872) מצא שלימוד ושינון מילים לבד ניבאו הצלחה טוב יותר מאשר להיבחן על ידי אחרים או לקרוא להנאה.`,
       },
       {
-        title: 'מיפוי אורתוגרפי: איך מילים נשמרות לתמיד',
-        content: `ד"ר לינאה אהרי זיהתה תהליך שנקרא "מיפוי אורתוגרפי" — המנגנון שבו מילה נשרשת בזיכרון לטווח ארוך. כשפוגשים מילה חדשה, המוח מקשר את הצלילים שלה לאותיות ולמשמעות בבת אחת. ככל שהקשר עמוק יותר — עם שורות, סיומות, שפת המקור — כך המילה נשמרת טוב יותר.
+        title: 'מיפוי אורתוגרפי: איך מילים נשמרות בזיכרון',
+        content: `חוקרת הקריאה לינאה אהרי משתמשת במונח [מיפוי אורתוגרפי](https://doi.org/10.1080/10888438.2013.819356) כדי לתאר את הקשרים בין אותיות לצלילים, שמחברים בזיכרון את האיות, ההגייה והמשמעות של מילה. המחקר שלה עוסק בילדים שלומדים לקרוא ולאיית, אבל הרעיון מוכר לכל מי שנאבק פעם במילה קשה.
 
-זו הסיבה שכרטיסי פלאש לא עובדים לאורך זמן: הם יוצרים קשר שטחי אחד בלבד בין איות לצליל, ללא עומק.`,
+גם חלקי המילה עוזרים. [סקירה של 22 מחקרים](https://doi.org/10.3102/0034654309359353), מגן הילדים ועד כיתה ח', מצאה שהוראת תחיליות, סיומות ושורשים תורמת לקריאה ולכתיבה, ובמיוחד כשהיא משולבת בהוראת קריאה אחרת.
+
+כרטיסיות הן כלי טוב, כל עוד יש בהן יותר מרצף אותיות. הוסיפו את המקור, את המשמעות ומשפט לדוגמה, ויהיה לכם במה להיאחז.`,
       },
       {
-        title: 'בחינה עדיפה על לימוד — תמיד',
-        content: `מחקר קלאסי של Roediger & Karpicke (2006) הראה: קבוצה שלמדה חומר פעם אחת ונבחנה שלוש פעמים, שמרה 50% יותר מידע לאחר שבוע מאשר קבוצה שלמדה ארבע פעמים ולא נבחנה. חידון האיות הוא מנוע של "תרגול אחזור" — כשנדרשים להפיק מילה מתוך הזיכרון, המוח מחזק את השמירה.
+        title: 'למה כדאי לבחון את עצמכם',
+        content: `ב[מחקר של רודיגר וקרפיקה (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) סטודנטים קראו טקסט שוב או נבחנו עליו. כעבור שבוע, מי שנבחנו זכרו הרבה יותר. התזמון חשוב: כשהמבחן הסופי נערך אחרי חמש דקות, דווקא הקריאה החוזרת הובילה. גם [במחקר על מילים בשפה זרה](https://doi.org/10.1126/science.1152408) מבחנים חוזרים שיפרו מאוד את הזכירה, והמשך לימוד של מילה שכבר נלמדה לא שיפר אותה.
 
-משחקי מילים עושים בדיוק את אותו הדבר — רק שהמשתתפים עסוקים מכדי להבחין שהם לומדים.`,
+טעות מועילה גם היא. [קורנל, הייס וביורק (2009)](https://doi.org/10.1037/a0015729) מצאו שניסיון לענות, טעות ואז חשיפה לתשובה הנכונה עזרו ללמידה יותר מקריאה של השאלה והתשובה יחד.
+
+משחקי מילים מבקשים משהו דומה: לשלוף מילים מהזיכרון במקום לקרוא אותן מרשימה. המחקרים האלה לא בדקו משחקי מילים, ולכן זו סיבה טובה לנסות ולא הוכחה.`,
       },
       {
         title: 'מה זה אומר לכולנו',
-        content: `לא חייבים לעמוד על במה כדי ליהנות מהיתרונות. משחקי מילים בלחץ זמן מספקים: קידוד רב-שכבתי, תרגול אחזור, ומעורבות רגשית — שלוש המרכיבים שהופכים מילים לזיכרון קבוע.
+        content: `לא חייבים לעמוד על במה. למדו את הצליל, האיות והמשמעות יחד, בחנו את עצמכם במקום רק לקרוא שוב, ובדקו את התשובה מיד. משחקי מילים מכסים היטב את חלק השליפה, אבל בדרך כלל משאירים בחוץ את המשמעות. מצאתם מילה במקרה? חפשו אותה במילון ואמרו אותה במשפט.
 
-המלצה מעשית למורים: נסו משחק מילים תחת לחץ זמן במקום חידון אוצר מילים ביום שישי. המחקר אומר שזה עובד טוב יותר. התלמידים כבר יודעים זאת — הם רק לא יודעים שהמדע מגבה אותם.`,
+הצעה למורים: נסו משחק מילים קצר על זמן לפני בוחן אוצר המילים של יום שישי, ובקשו מכל תלמיד להגדיר שתי מילים שמצא. אם זה לא מתאים לכיתה, הפסדתם חמש דקות.`,
       },
     ],
     backToBlog: '← חזרה לבלוג',
-    tryDaily: 'נסה את האתגר היומי',
+    tryDaily: 'נסו את האתגר היומי',
     practice: 'תרגול איות לתלמידים',
   },
   sv: {
     title: 'Varför stavningstävlingar fungerar: Minnesforskning om ordförråd på elitnivå',
-    subtitle: 'En 14-åring vann nyligen 50 000 dollar på att stava ord som de flesta vuxna aldrig hört. Vad avslöjar det om hur minnet faktiskt fungerar?',
+    subtitle: 'En 12-åring vann 50 000 dollar 2024 på att stava ord som de flesta vuxna aldrig använder. Vad säger minnesforskningen om att lära sig ord så väl, och vad kan vi andra låna?',
     category: 'Utbildning',
     readTime: '7 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Mjukvaruingenjör, ordspelsnörd och någon som med säkerhet hade stavat "krysantemum" fel på nationell television.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel och ordförråd och skulle förmodligen stava fel på "krysantemum" i direktsänd tv.',
     sections: [
       {
-        content: `Bruhat Soma var 14 år gammal när han vann Scripps National Spelling Bee 2024 — en av världens mest prestigefyllda stavningstävlingar. Hans träningsmetod liknade inte alls den utantillärning folk föreställer sig. Den byggde på samma principer som kognitionsforskare rekommenderat i decennier.`,
+        content: `Bruhat Soma var 12 år när han [vann Scripps National Spelling Bee 2024](https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner) i USA. Det avgjordes i en snabbrunda där han stavade 29 av 30 ord rätt på 90 sekunder, och priset var 50 000 dollar.
+
+Arbetet bakom scenen är betydligt mindre spännande. [En studie av deltagare i tävlingen](https://doi.org/10.1177/1948550610385872) visade att det var ensamt pluggande och memorerande av ord som bäst förutsade resultatet, bättre än att bli förhörd av andra eller att läsa för nöjes skull.`,
       },
       {
         title: 'Ortografisk kartläggning: varför ord sitter kvar',
-        content: `Dr. Linnea Ehri identifierade processen "ortografisk kartläggning" — hur ett ord permanent lagras i långtidsminnet. När du möter ett nytt ord kartlägger hjärnan dess ljud mot bokstäverna och betydelsen samtidigt. Ju fler kopplingar — till ordets ursprungsspråk, prefix, suffix — desto mer hållbart minnet.
+        content: `Läsforskaren Linnea Ehri använder begreppet [ortografisk kartläggning](https://doi.org/10.1080/10888438.2013.819356) för kopplingarna mellan bokstäver och ljud som binder ihop ett ords stavning, uttal och betydelse i minnet. Hennes forskning handlar om hur barn lär sig läsa och stava, men tanken känns igen av alla som har brottats med ett svårt ord.
 
-Det förklarar varför flashcards inte fungerar långsiktigt: de skapar bara en ytlig länk, utan djup.`,
+Orddelar hjälper också. [En genomgång av 22 studier](https://doi.org/10.3102/0034654309359353), från förskolan till årskurs 8, fann att undervisning om prefix, suffix och rötter stärker läs- och skrivförmågan, särskilt ihop med annan läsundervisning.
+
+Flashcards fungerar utmärkt så länge de innehåller mer än en rad bokstäver. Skriv till ursprung, betydelse och en exempelmening, så har du mer att hålla fast vid.`,
       },
       {
-        title: 'Testning slår pluggning — varje gång',
-        content: `Roediger och Karpicke (2006) visade att en grupp som pluggade en gång och testades tre gånger kom ihåg 50 % mer efter en vecka än en grupp som pluggade fyra gånger utan test. Stavningstävlingar är "återhämtningsträning" i maskerad form.
+        title: 'Därför hjälper det att testa sig själv',
+        content: `[Roediger och Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) lät studenter antingen läsa om en text eller testas på den. En vecka senare mindes de som hade testats mycket mer. Tidpunkten spelar ändå roll: när sluttestet kom efter fem minuter låg omläsningen före. [En studie med ord på ett främmande språk](https://doi.org/10.1126/science.1152408) visade samma sak på sikt: upprepade test förbättrade minnet kraftigt, medan fortsatt pluggande av ord man redan kunde inte gjorde det.
 
-Ordspel fungerar på samma sätt. När du söker ett åttabokstavsord under tidspress tränar du aktivt återhämtning — du är bara för engagerad för att märka det.`,
+Även fel svar kan vara till nytta. [Kornell, Hays och Bjork (2009)](https://doi.org/10.1037/a0015729) fann att den som försökte svara, hade fel och sedan fick se rätt svar lärde sig mer än den som bara läste fråga och svar tillsammans.
+
+Ordspel bygger på något liknande: du hämtar ord ur minnet i stället för att läsa dem från en lista. Studierna undersökte inte ordspel, så se det som ett gott skäl att prova och inte som ett bevis.`,
       },
       {
         title: 'Vad det innebär för alla andra',
-        content: `Tre faktorer gör ord minnesvärda: flerskiktad kodning (ljud + stavning + betydelse), återhämtningsträning (testa dig själv, inte bara läsa), och känslomässigt engagemang. Ordspel under tidspress ger alla tre.
+        content: `Du behöver ingen scen. Lär dig ljud, stavning och betydelse tillsammans, testa dig själv i stället för att bara läsa om, och kontrollera svaret direkt. Ordspel tränar framplockandet bra men hoppar oftast över betydelsen. Hittade du ett ord av en slump? Slå upp det och använd det i en mening.
 
-Tips till lärare: prova ett ordspel istället för fredagsglosan. Forskningen säger att det fungerar bättre. Eleverna vet nog redan om det — de vet bara inte att vetenskapen håller med.`,
+Tips till lärare: prova ett kort ordspel på tid före fredagens glosförhör och be varje elev förklara två av orden de hittade. Passar det inte klassen har det kostat fem minuter.`,
       },
     ],
     backToBlog: '← Tillbaka till bloggen',
@@ -144,32 +156,38 @@ Tips till lärare: prova ett ordspel istället för fredagsglosan. Forskningen s
   },
   ja: {
     title: 'スペリングビーはなぜ効果的か：エリート語彙力の背後にある記憶科学',
-    subtitle: '14歳の少年が、ほとんどの大人が知らない単語を暗記して5万ドルを獲得しました。彼のトレーニングから、記憶の仕組みについて何が分かるでしょうか？',
+    subtitle: '2024年、12歳の少年が、大人でもまず使わない単語を綴って5万ドルを獲得しました。ここまで単語を身につける方法について、記憶の研究は何を教えてくれるのでしょうか。',
     category: '教育',
     readTime: '7分で読める',
     authorName: 'Ohad Fisher',
-    authorBio: 'ソフトウェアエンジニア、ワードゲームマニア、そして「chrysanthemum（キク）」を国民的テレビで間違いなくスペルミスしていたであろう人物。',
+    authorBio: 'LexiClashの創設者。ワードゲームと語彙について執筆。全国放送で「chrysanthemum（キク）」を綴れと言われたら、たぶん間違えます。',
     sections: [
       {
-        content: `ブルハット・ソマは14歳のとき、2024年スクリップス全国スペリングビーで優勝しました。彼の準備方法は機械的な暗記とは程遠く、認知科学者が何十年も推奨してきた手法に基づいていました。`,
+        content: `ブルハット・ソマさんは12歳のとき、[2024年のスクリップス全米スペリング大会で優勝しました](https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner)。決着は早綴り対決で、90秒間に30語中29語を正しく綴り、賞金5万ドルを手にしています。
+
+舞台裏の練習はもっと地味です。[大会出場者を対象にした研究](https://doi.org/10.1177/1948550610385872)では、一人で単語を勉強して覚えることのほうが、人に出題してもらうことや楽しみのための読書よりも、大会での好成績と強く結びついていました。`,
       },
       {
         title: '正書法マッピング：単語が記憶に定着する仕組み',
-        content: `認知心理学者リネア・エーリ博士は「正書法マッピング」というプロセスを特定しました。これは単語が長期記憶に永久に保存される仕組みです。新しい単語に出会うと、脳はその音と文字パターン、意味を同時に結びつけます。語源、接頭辞、接尾辞との繋がりが多いほど、記憶は強固になります。
+        content: `読みの研究者リネア・エーリは、文字と音のつながりによって単語の綴り・発音・意味が記憶の中で結びつくことを[「正書法マッピング」](https://doi.org/10.1080/10888438.2013.819356)と呼んでいます。子どもが読み書きを覚える過程についての研究ですが、難しい単語に苦戦したことのある人なら納得できる考え方でしょう。
 
-フラッシュカードが長期的に機能しない理由がここにあります：表面的な一つの繋がりしか作らないからです。`,
+単語の部品を知ることも役立ちます。就学前から8年生（日本の中学2年生）までを対象にした[22件の研究のレビュー](https://doi.org/10.3102/0034654309359353)では、接頭辞・接尾辞・語根を教えると読み書きの力が伸び、ほかの読みの指導と組み合わせるとさらに効果がありました。
+
+フラッシュカードも、文字の並びだけで終わらせなければ十分使えます。語源、意味、例文を書き足すと、思い出す手がかりが増えます。`,
       },
       {
-        title: 'テストは勉強より効果的——常に',
-        content: `Roediger と Karpicke（2006年）の研究：一度勉強して三回テストされたグループは、四回勉強してテストなしのグループより一週間後に50%多く覚えていました。スペリングビーは「検索練習エンジン」です。単語を記憶から引き出す行為そのものが、記憶を強化します。
+        title: '自分をテストすると役に立つ理由',
+        content: `[RoedigerとKarpicke（2006年）](https://doi.org/10.1111/j.1467-9280.2006.01693.x)の実験では、学生が文章を読み返すか、その内容についてテストを受けるかに分かれました。1週間後、テストを受けた学生のほうがずっと多く覚えていました。ただし時期によって違いがあります。5分後のテストでは、読み返した学生のほうが上でした。[外国語の単語を使った研究](https://doi.org/10.1126/science.1152408)でも、繰り返しテストすると後の記憶が大きく伸び、覚えた後に勉強し続けても伸びませんでした。
 
-ワードゲームも同じ原理で機能します。時間制限の下で単語を探す行為は、気づかないうちに継続的な検索練習になっています。`,
+間違えることにも意味があります。[Kornell、Hays、Bjork（2009年）](https://doi.org/10.1037/a0015729)によると、答えようとして間違え、そのあと正解を見るほうが、問題と答えを一緒に読むだけより学習に役立ちました。
+
+ワードゲームでも、リストを読む代わりに自分の記憶から単語を引き出します。これらの研究はワードゲームを調べたものではないので、証明ではなく、試してみる理由と考えてください。`,
       },
       {
         title: '私たちへの応用',
-        content: `語彙を持続的に記憶するには三つの要素が必要です：多層的なコーディング（音と綴りと意味を同時に）、検索練習（テストすること）、そして適度な感情的関与。時間制限のあるワードゲームはその三つ全てを提供します。
+        content: `舞台に立つ必要はありません。音と綴りと意味をまとめて覚える。読み返すだけでなく自分をテストする。答えはすぐに確認する。ワードゲームは「思い出す」練習には向いていますが、意味までは教えてくれないことが多いものです。偶然見つけた単語は、辞書で調べて文の中で使ってみましょう。
 
-教育者へのヒント：金曜日の単語テストの代わりに、時間制限付きのワードゲームを試してみてください。研究はそれがより効果的だと示しています。`,
+先生方への提案です。金曜日の単語テストの前に、短い時間制限つきのワードゲームを入れ、見つけた単語のうち2つを説明してもらってはどうでしょう。クラスに合わなければ、失うのは5分だけです。`,
       },
     ],
     backToBlog: '← ブログに戻る',
@@ -178,36 +196,42 @@ Tips till lärare: prova ett ordspel istället för fredagsglosan. Forskningen s
   },
   es: {
     title: 'Por Qué Funcionan los Concursos de Ortografía: La Ciencia del Vocabulario de Élite',
-    subtitle: 'Un joven de 14 años ganó 50.000 dólares memorizando palabras que la mayoría de adultos no conocen. ¿Qué revela su entrenamiento sobre cómo funciona realmente la memoria?',
+    subtitle: 'En 2024, un niño de 12 años ganó 50.000 dólares deletreando palabras que la mayoría de los adultos nunca usa. ¿Qué dice la investigación sobre cómo se memorizan palabras así, y qué podemos copiar?',
     category: 'Educación',
     readTime: '7 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Ingeniero de software, fanático de los juegos de palabras, y alguien que sin duda habría deletreado "crisantemo" mal en la televisión nacional.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras y vocabulario, y seguramente se equivocaría al deletrear "crisantemo" en la televisión nacional.',
     sections: [
       {
-        content: `Bruhat Soma tenía 14 años cuando ganó el Scripps National Spelling Bee 2024, deletreando correctamente palabras que la mayoría de adultos nunca ha encontrado fuera de un crucigrama. Su método de preparación no era la memorización mecánica que la gente imagina — se basaba en los mismos principios que los científicos cognitivos han recomendado durante décadas.`,
+        content: `Bruhat Soma tenía 12 años cuando [ganó el Scripps National Spelling Bee de 2024](https://www.npr.org/2024/05/31/g-s1-2050/scripps-national-spelling-bee-winner), el concurso nacional de ortografía de Estados Unidos. Se decidió en un desempate rápido en el que deletreó bien 29 de 30 palabras en 90 segundos, y el premio fue de 50.000 dólares.
+
+El trabajo que hay detrás es mucho menos vistoso. [Un estudio con participantes del concurso](https://doi.org/10.1177/1948550610385872) encontró que estudiar y memorizar palabras a solas predecía mejor los resultados que practicar con alguien que te pregunta o leer por placer.`,
       },
       {
-        title: 'Mapeo ortográfico: por qué algunas palabras nunca se olvidan',
-        content: `La Dra. Linnea Ehri identificó un proceso llamado "mapeo ortográfico": el mecanismo por el que una palabra queda permanentemente almacenada en la memoria a largo plazo. Cuando encuentras una palabra nueva, tu cerebro conecta sus sonidos con las letras y el significado simultáneamente. Cuanto más rica sea esa conexión —con la etimología, prefijos, sufijos, idioma de origen— más duradera será la memoria.
+        title: 'Mapeo ortográfico: cómo se fijan las palabras',
+        content: `La investigadora de la lectura Linnea Ehri llama [mapeo ortográfico](https://doi.org/10.1080/10888438.2013.819356) a las conexiones entre letras y sonidos que unen en la memoria la escritura, la pronunciación y el significado de una palabra. Su trabajo describe cómo aprenden los niños a leer y escribir, pero la idea le sonará a cualquiera que se haya peleado con una palabra difícil.
 
-Por eso las tarjetas de vocabulario no funcionan a largo plazo: crean una conexión superficial sin profundidad.`,
+Las partes de la palabra también ayudan. [Una revisión de 22 estudios](https://doi.org/10.3102/0034654309359353), desde preescolar hasta octavo grado, encontró que enseñar prefijos, sufijos y raíces favorece la lectura y la escritura, sobre todo cuando se combina con otra enseñanza de lectura.
+
+Las tarjetas de vocabulario sirven, siempre que lleven algo más que una fila de letras. Añade el origen, el significado y una frase, y tendrás más de donde agarrarte.`,
       },
       {
-        title: 'Examinarse supera al estudio — siempre',
-        content: `Roediger y Karpicke (2006) demostraron que un grupo que estudió una vez y se examinó tres veces recordaba un 50% más después de una semana que uno que estudió cuatro veces sin examen. Los concursos de ortografía son un motor de "práctica de recuperación": el acto de intentar recuperar una palabra de la memoria consolida ese recuerdo.
+        title: 'Por qué ayuda ponerse a prueba',
+        content: `[Roediger y Karpicke (2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x) pidieron a unos estudiantes que releyeran un texto y a otros que hicieran pruebas de memoria sobre él. Una semana después, los que se habían examinado recordaban mucho más. Pero depende del momento: cuando la prueba final llegaba a los cinco minutos, releer iba por delante. [Un estudio con vocabulario extranjero](https://doi.org/10.1126/science.1152408) apuntó en la misma dirección: examinarse varias veces mejoró mucho el recuerdo posterior, y seguir estudiando una palabra ya aprendida no.
 
-Los juegos de palabras funcionan exactamente igual. Cuando buscas una palabra de ocho letras contra el reloj, estás haciendo práctica de recuperación continua — solo que estás demasiado enganchado para notarlo.`,
+Equivocarse también sirve. [Kornell, Hays y Bjork (2009)](https://doi.org/10.1037/a0015729) encontraron que intentar responder, fallar y ver después la respuesta correcta ayudaba más que leer juntas la pregunta y la respuesta.
+
+Los juegos de palabras piden algo parecido: sacar palabras de la memoria en lugar de leerlas en una lista. Estos estudios no analizaron juegos de palabras, así que tómalo como una buena razón para intentarlo, no como una demostración.`,
       },
       {
         title: 'Qué significa para el resto de nosotros',
-        content: `Para que el vocabulario se quede, necesitas tres cosas: codificación múltiple (conectar sonido, grafía y significado a la vez), práctica de recuperación (examinarse, no solo repasar), y suficiente implicación emocional para que el cerebro lo considere valioso.
+        content: `No hace falta un escenario. Aprende a la vez el sonido, la escritura y el significado, ponte a prueba en lugar de solo releer y comprueba la respuesta enseguida. Los juegos de palabras trabajan bien la parte de recordar, pero suelen dejar fuera el significado. ¿Encontraste una palabra de casualidad? Búscala en el diccionario y úsala en una frase.
 
-Los juegos de palabras bajo presión de tiempo proporcionan las tres. Sugerencia para docentes: prueba un juego de palabras cronometrado en lugar del clásico examen de vocabulario del viernes. La evidencia dice que funciona mejor. Los alumnos probablemente ya lo saben — solo que no saben que la ciencia les da la razón.`,
+Sugerencia para docentes: prueba un juego de palabras corto y cronometrado antes del examen de vocabulario del viernes, y pide a cada alumno que defina dos de las palabras que encontró. Si no encaja con tu clase, habrás perdido cinco minutos.`,
       },
     ],
-    backToBlog: '← Volver al Blog',
-    tryDaily: 'Prueba el Desafío Diario',
-    practice: 'Práctica de Ortografía para Estudiantes',
+    backToBlog: '← Volver al blog',
+    tryDaily: 'Prueba el desafío diario',
+    practice: 'Práctica de ortografía para estudiantes',
   },
 };

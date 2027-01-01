@@ -5,6 +5,7 @@ import { EDUCATION_PAGES } from '@/lib/seo/educationPageLinks';
 import { WORD_LISTS_GENERATED_AT } from '@/lib/seo/wordLists/catalog';
 import { wordListSitemapRoutes } from '@/lib/seo/wordLists/sitemapRoutes';
 import { isAppScreenUrl } from '@/lib/seo/appScreens';
+import { isNearDuplicateUrl } from '@/lib/seo/nearDuplicatePages';
 import { blogPostLocales, getAllBlogEntries } from '@/lib/blog/posts';
 import buildInfo from '@/lib/seo/buildInfo.generated.json';
 import { HOLIDAY_LANDINGS, landingAlternates, landingUrl } from '@/lib/holidays/landing';
@@ -24,8 +25,8 @@ const LAST_DEPLOYED =
   (buildInfo as { builtAt?: string }).builtAt ||
   process.env.NEXT_PUBLIC_BUILD_TIME ||
   '2026-03-26T00:00:00.000Z';
-const LEGAL_UPDATED = '2026-02-01T00:00:00.000Z';
-const GUIDES_UPDATED = '2026-03-01T00:00:00.000Z';
+const LEGAL_UPDATED = '2026-12-25T00:00:00.000Z';
+const GUIDES_UPDATED = '2027-01-01T00:00:00.000Z';
 
 type SitemapOpts = {
   lastModified: string;
@@ -674,5 +675,5 @@ function keepPagesWithBody(routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap
 // /sitemap/[id].xml but does NOT auto-create an index at /sitemap.xml,
 // which then collides with the [locale] catch-all and serves HTML.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pruneUnconfirmedAlternates(keepPagesWithBody(getAllRoutes()).filter((r) => !isAppScreenUrl(r.url)));
+  return pruneUnconfirmedAlternates(keepPagesWithBody(getAllRoutes()).filter((r) => !isAppScreenUrl(r.url) && !isNearDuplicateUrl(r.url)));
 }

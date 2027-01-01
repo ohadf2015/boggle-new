@@ -82,7 +82,7 @@ export default async function MostPopularWordGamesPage({ params }: PageProps) {
         articleSection="Trends"
         citations={[
           {
-            title: 'How Wordle creator Josh Wardle built and sold the viral game',
+            title: 'A conversation with Josh Wardle, creator of viral hit Wordle',
             url: 'https://techcrunch.com/2022/01/12/josh-wardle-interview-wordle/',
             publisher: 'TechCrunch',
             datePublished: '2022-01-12',

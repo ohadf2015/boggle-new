@@ -42,16 +42,16 @@ export type AboutContent = {
 export const contentByLocale: Record<string, AboutContent> = {
   en: {
     title: 'About LexiClash',
-    lastUpdated: 'December 2026',
+    lastUpdated: 'January 2027',
     whoWeAre: {
       title: 'Who We Are',
       content: 'LexiClash is a real-time multiplayer word strategy game made and operated by Ohad Fisher, an individual sole proprietor based in Israel. You can play it in six languages (English, Hebrew, Swedish, Japanese, Spanish and Russian) with friends, against a bot, or as a whole class with a teacher running the game.',
-      content2: 'What started as a small passion project has grown into a platform that serves thousands of players worldwide. Our team combines deep expertise in game design, education technology, and multilingual software development to deliver a word gaming experience unlike any other. We are committed to making every game session fun, fair, and enriching.',
+      content2: 'It started as a small personal project and is still independently run. Players have joined from more than 30 countries, and teachers use it for live vocabulary games in class.',
     },
     story: {
       title: 'Our Story',
       content: 'LexiClash was born in 2024 in Israel from a simple but powerful idea: what if word games could be as thrilling and competitive as esports, while also helping people learn new languages? Our founder, Ohad Fisher, grew up playing word games with family and friends in multiple languages. He noticed that while there were many word games available, none truly combined real-time competitive gameplay with meaningful language learning across different scripts and writing directions.',
-      content2: 'Starting from a small prototype, the team built LexiClash from the ground up with multilingual support at its core — including full right-to-left (RTL) support for Hebrew. Within the first year, LexiClash grew to support six languages (Hebrew, English, Swedish, Japanese, Spanish, and Russian), introduced multiple original game modes, and built a growing community of players from over 30 countries who compete daily in word battles.',
+      content2: 'Starting from a small prototype, Ohad built LexiClash from the ground up with multilingual support at its core — including full right-to-left (RTL) support for Hebrew. Within the first year, LexiClash grew to support six languages (Hebrew, English, Swedish, Japanese, Spanish, and Russian), introduced multiple original game modes, and reached players in over 30 countries.',
     },
     mission: {
       title: 'Our Mission',
@@ -71,7 +71,7 @@ export const contentByLocale: Record<string, AboutContent> = {
       },
       education: {
         title: 'Education Integration',
-        content: 'Our Education Mode lets teachers create custom word lessons, assign challenges to students, and track progress over time. Classrooms around the world use LexiClash as a supplementary learning tool that students actually enjoy using.',
+        content: 'Our Education Mode lets teachers create custom word lessons, assign challenges to students, and track progress over time. Teachers use it alongside their regular lessons.',
       },
       design: {
         title: 'Bold Neo-Brutalist Design',
@@ -86,18 +86,18 @@ export const contentByLocale: Record<string, AboutContent> = {
     technology: {
       title: 'Built for Speed',
       content: 'LexiClash is built with cutting-edge web technology including Next.js and real-time WebSocket connections. Our engine delivers sub-100ms response times for seamless multiplayer gameplay — when you submit a word, you see your score instantly. The game runs entirely in the browser with no app downloads needed, making it accessible on any device with an internet connection.',
-      content2: 'We use server-side rendering for fast initial page loads, real-time data synchronization for live multiplayer matches, and intelligent caching to ensure smooth gameplay even on slower connections. Our infrastructure automatically scales to handle thousands of concurrent players, and we continuously monitor performance to maintain the responsive experience our players expect.',
+      content2: 'We use server-side rendering for fast initial page loads, real-time data synchronization for live multiplayer matches, and intelligent caching to ensure smooth gameplay even on slower connections. We watch performance on real devices and fix what feels slow.',
     },
     forEducators: {
       title: 'For Educators',
       content: 'LexiClash was designed with education in mind from day one. Our Education Mode provides teachers with a powerful set of tools to integrate word games into their curriculum. Teachers can create custom word lists aligned with their lesson plans, assign timed challenges to individual students or entire classes, and monitor progress through detailed analytics dashboards.',
-      content2: 'Research consistently shows that competitive word games improve vocabulary retention significantly compared to traditional study methods. By turning vocabulary practice into a game, students stay engaged longer and retain more. LexiClash is used in language arts classes, ESL programs, and foreign language courses around the world. Our multilingual support makes it especially valuable for bilingual education and language immersion programs.',
+      content2: 'Turning vocabulary practice into a game gives students a reason to repeat words they would skip on a worksheet. Teachers use LexiClash in language arts, ESL and foreign language lessons. Our multilingual support makes it especially valuable for bilingual education and language immersion programs.',
       ctaLabel: 'Explore programs for schools',
     },
     community: {
       title: 'Our Community',
       content: 'The LexiClash community is diverse, welcoming, and growing every day. From casual family game nights to intense competitive tournaments, our players span all ages, skill levels, and backgrounds. We host daily challenges where everyone plays the same puzzle, weekly leaderboard resets that keep competition fresh, and special themed events during holidays and cultural celebrations.',
-      content2: 'We believe that the best games are shaped by their players. That is why we actively listen to community feedback through our social media channels and in-game feedback tools. Many of our most popular features — including Blast Mode and the streak system — were inspired by player suggestions. Join thousands of word game enthusiasts from over 30 countries who have made LexiClash their go-to word game.',
+      content2: 'We believe that the best games are shaped by their players. That is why we actively listen to community feedback through our social media channels and in-game feedback tools. Many of our most popular features — including Blast Mode and the streak system — were inspired by player suggestions. Players have joined from over 30 countries.',
     },
     values: {
       title: 'What We Stand For',
@@ -116,8 +116,8 @@ export const contentByLocale: Record<string, AboutContent> = {
       },
     },
     team: {
-      title: 'Our Team',
-      content: 'LexiClash was founded by Ohad Fisher and a team of passionate word game enthusiasts, software engineers, and education specialists based in Israel. We are a small but dedicated team that cares deeply about creating the best multiplayer word gaming experience possible. Every team member brings a love of language, a passion for technology, and a commitment to making games that are fun, fair, and accessible to everyone.',
+      title: 'Who Runs It',
+      content: 'LexiClash is made and run by Ohad Fisher, a sole proprietor based in Israel. Feedback, bug reports and questions from players and teachers are welcome through the contact page.',
     },
     contact: {
       title: 'Contact Us',

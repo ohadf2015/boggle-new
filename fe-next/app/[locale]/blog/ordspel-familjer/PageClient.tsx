@@ -26,9 +26,9 @@ export default function OrdspelFamiljerPageClient(): React.ReactElement {
     { slug: 'boggle-vs-scrabble', title: 'Boggle vs Scrabble: The Honest Showdown', excerpt: '', readTime: '12 min read', category: 'Versus', image: '' },
     { slug: 'word-games-for-kids-education', title: 'Word Games for Kids and Education', excerpt: '', readTime: '7 min read', category: 'Education', image: '' },
     { slug: 'multiplayer-word-games-social', title: 'Multiplayer Word Games and Social Play', excerpt: '', readTime: '8 min read', category: 'Social', image: '' },
-    { slug: 'daily-challenge-strategies', title: '7 Proven Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
+    { slug: 'daily-challenge-strategies', title: 'Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
     { slug: 'free-word-games-online', title: 'Free Word Games Online: The Honest Guide', excerpt: '', readTime: '11 min read', category: 'Guide', image: '' },
-    { slug: '10-surprising-benefits-word-games', title: '10 Surprising Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
+    { slug: '10-surprising-benefits-word-games', title: 'Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
     { slug: 'word-games-for-brain-training', title: 'Word Games for Brain Training: The Research', excerpt: '', readTime: '12 min read', category: 'Brain Health', image: '' },
     { slug: 'why-word-games-are-addictive', title: 'Why You Can\'t Stop Playing Word Games', excerpt: '', readTime: '11 min read', category: 'Psychology', image: '' },
   ];
@@ -39,7 +39,7 @@ export default function OrdspelFamiljerPageClient(): React.ReactElement {
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="cyan"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2026-05-11"
       readTime={content.readTime}

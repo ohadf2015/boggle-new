@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation';
+import { APP_SCREEN_ROBOTS } from '@/lib/seo/appScreens';
 import { isAdminSession } from '@/lib/auth/isAdminSession';
 import QuestPreviewClient from './PreviewClient';
+
+// A loading boundary above this page answers 200 before the redirect or 404 runs.
+export const metadata = { robots: APP_SCREEN_ROBOTS };
 
 export const dynamic = 'force-dynamic';
 

@@ -4613,7 +4613,7 @@ const es = {
       "ogDescription": "¿Quién manda ahora? Los mejores de la temporada y de todos los tiempos. Retos diarios y duelos de palabras en vivo, gratis."
     },
     "profile": {
-      "title": "Tu Perfil de Jugador, Estadisticas & Logros del Juego",
+      "title": "Tu Perfil de Jugador, Estadísticas & Logros del Juego",
       "description": "Ve tu perfil de LexiClash, estadísticas de juego, logros y progreso.",
       "ogTitle": "Perfil del Jugador y Estadísticas - LexiClash",
       "ogDescription": "Mira tus logros y estadísticas de juegos de palabras."
@@ -4625,19 +4625,19 @@ const es = {
       "ogDescription": "Rastrea tu progreso de aprendizaje, logros y dominio del vocabulario en LexiClash Educación."
     },
     "terms": {
-      "title": "Terminos de Servicio - Acuerdo de Usuario & Politicas",
+      "title": "Términos de Servicio - Acuerdo de Usuario & Políticas",
       "description": "Lee los Términos de Servicio de LexiClash.",
       "ogTitle": "Términos de Servicio - LexiClash",
       "ogDescription": "Términos de Servicio de LexiClash."
     },
     "privacy": {
-      "title": "Politica de Privacidad - Como Protegemos Tus Datos",
+      "title": "Política de Privacidad - Cómo Protegemos Tus Datos",
       "description": "Política de Privacidad de LexiClash - Aprende cómo protegemos tus datos.",
       "ogTitle": "Política de Privacidad - LexiClash",
       "ogDescription": "Aprende cómo LexiClash protege tu privacidad."
     },
     "legal": {
-      "title": "Informacion Legal - Terminos, Privacidad & Politicas",
+      "title": "Información Legal - Términos, Privacidad & Políticas",
       "description": "Información legal de LexiClash - Términos de Servicio y Política de Privacidad.",
       "ogTitle": "Información Legal - LexiClash",
       "ogDescription": "Accede a los Términos de Servicio y Política de Privacidad de LexiClash."
@@ -4662,7 +4662,7 @@ const es = {
       "ogDescription": "Alternativa al estilo Scrabble en tiempo real ⚡ 2-50 jugadores, 8 modos. Sin turnos, sin descarga. ¡Crea sala y juega gratis!"
     },
     "about": {
-      "title": "Sobre LexiClash - Nuestra Historia, Mision y Equipo",
+      "title": "Sobre LexiClash - Nuestra Historia, Misión y Equipo",
       "description": "Conoce LexiClash, el juego de palabras multijugador en tiempo real. Descubre nuestra misión de hacer el aprendizaje de idiomas divertido y competitivo, nuestra tecnología, herramientas educativas y comunidad en 6 idiomas.",
       "ogTitle": "Sobre LexiClash - Innovación en Juegos de Palabras",
       "ogDescription": "La historia detrás de LexiClash: hacer el aprendizaje de idiomas divertido y competitivo a través de batallas de palabras en tiempo real."
@@ -4701,51 +4701,51 @@ const es = {
     },
     "blast": {
       "title": "Modo Blast - Encadena Palabras en Combos Explosivos | LexiClash",
-      "description": "Juega Modo Blast en LexiClash! Encadena palabras para combos explosivos, elimina fichas y persigue puntuaciones altas. Juego de palabras rapido — gratis, sin descarga.",
+      "description": "¡Juega Modo Blast en LexiClash! Encadena palabras para combos explosivos, elimina fichas y persigue puntuaciones altas. Juego de palabras rápido — gratis, sin descarga.",
       "ogTitle": "Modo Blast - Encadena Palabras en Combos",
-      "ogDescription": "Encadena palabras en combos explosivos! Elimina fichas y persigue puntuaciones altas."
+      "ogDescription": "¡Encadena palabras en combos explosivos! Elimina fichas y persigue puntuaciones altas."
     },
     "brain": {
       "title": "Gimnasio Mental - Entrenamiento Cerebral con Juegos de Palabras",
-      "description": "Entrena tu cerebro con ejercicios de palabras en LexiClash! Rondas relampago, caza de memoria, cambio de patrones y gemas raras. Sigue tu Puntuacion Cerebral.",
+      "description": "¡Entrena tu cerebro con ejercicios de palabras en LexiClash! Rondas relámpago, caza de memoria, cambio de patrones y gemas raras. Sigue tu Puntuación Cerebral.",
       "ogTitle": "Gimnasio Mental - Entrenamiento con Palabras",
-      "ogDescription": "Agudiza tu mente con ejercicios cognitivos de palabras. Sigue tu progreso!"
+      "ogDescription": "Agudiza tu mente con ejercicios cognitivos de palabras. ¡Sigue tu progreso!"
     },
     "brainComboMaster": {
       "title": "Maestro de Combos - Mantén Rachas de Palabras | Gimnasio Mental",
-      "description": "Pon a prueba tus habilidades de combo! Mantén rachas de palabras sin interrupciones en este ejercicio cerebral rapido.",
+      "description": "¡Pon a prueba tus habilidades de combo! Mantén rachas de palabras sin interrupciones en este ejercicio cerebral rápido.",
       "ogTitle": "Maestro de Combos - Gimnasio Mental",
-      "ogDescription": "Mantén rachas de palabras sin interrupciones. Construye combos y entrena velocidad!"
+      "ogDescription": "Mantén rachas de palabras sin interrupciones. ¡Construye combos y entrena velocidad!"
     },
     "brainLightningRound": {
-      "title": "Ronda Relampago - Busqueda Rapida de Palabras | Gimnasio Mental",
-      "description": "Encuentra palabras lo mas rapido posible! Compite contra el reloj y agudiza tus reflejos.",
-      "ogTitle": "Ronda Relampago - Ejercicio de Velocidad",
-      "ogDescription": "Compite contra el reloj y encuentra palabras a la velocidad del rayo!"
+      "title": "Ronda Relámpago - Búsqueda Rápida de Palabras | Gimnasio Mental",
+      "description": "¡Encuentra palabras lo más rápido posible! Compite contra el reloj y agudiza tus reflejos.",
+      "ogTitle": "Ronda Relámpago - Ejercicio de Velocidad",
+      "ogDescription": "¡Compite contra el reloj y encuentra palabras a la velocidad del rayo!"
     },
     "brainMemoryHunt": {
       "title": "Caza de Memoria - Recuerda y Encuentra Palabras | Gimnasio Mental",
-      "description": "Memoriza palabras y encuentralas en el tablero desde la memoria! Entrena memoria visual y recuerdo de palabras.",
+      "description": "¡Memoriza palabras y encuéntralas en el tablero desde la memoria! Entrena memoria visual y recuerdo de palabras.",
       "ogTitle": "Caza de Memoria - Ejercicio de Memoria",
-      "ogDescription": "Memoriza palabras y encuentralas de memoria. Entrena tu recuerdo visual!"
+      "ogDescription": "Memoriza palabras y encuéntralas de memoria. ¡Entrena tu recuerdo visual!"
     },
     "brainPatternSwitcher": {
       "title": "Cambio de Patrones - Longitudes de Palabras Variables | Gimnasio Mental",
-      "description": "Alterna entre patrones de longitud requeridos! Encuentra palabras que coincidan con la secuencia objetivo.",
+      "description": "¡Alterna entre patrones de longitud requeridos! Encuentra palabras que coincidan con la secuencia objetivo.",
       "ogTitle": "Cambio de Patrones - Ejercicio de Longitudes",
-      "ogDescription": "Alterna entre patrones de longitud y entrena flexibilidad mental!"
+      "ogDescription": "¡Alterna entre patrones de longitud y entrena flexibilidad mental!"
     },
     "brainRareGems": {
       "title": "Gemas Raras - Descubre Palabras Inusuales | Gimnasio Mental",
-      "description": "Busca palabras raras e inusuales que otros pasan por alto! Amplia tu vocabulario y gana puntos bonus.",
+      "description": "¡Busca palabras raras e inusuales que otros pasan por alto! Amplía tu vocabulario y gana puntos bonus.",
       "ogTitle": "Gemas Raras - Descubrimiento de Palabras",
-      "ogDescription": "Descubre palabras raras que otros pasan por alto. Amplia tu vocabulario!"
+      "ogDescription": "Descubre palabras raras que otros pasan por alto. ¡Amplía tu vocabulario!"
     },
     "practice": {
       "title": "Modo Práctica de Juegos de Palabras - Tutorial | LexiClash",
       "description": "¡Practica juegos de palabras a tu propio ritmo! Sin temporizador, sin presión — aprende boggle, word hunt y la rueda de palabras con consejos de coaching integrados. Tutorial gratis para principiantes.",
       "ogTitle": "Modo Práctica - Aprende Juegos de Palabras Sin Estrés",
-      "ogDescription": "¡Domina 3 modos con nuestro tutorial de coaching. Sin temporizador, a tu propio ritmo!"
+      "ogDescription": "Domina 3 modos con nuestro tutorial de coaching. ¡Sin temporizador, a tu propio ritmo!"
     },
     "practiceClassic": {
       "title": "Práctica Boggle - Aprende Búsqueda Clásica | LexiClash",
@@ -4767,15 +4767,15 @@ const es = {
     },
     "community": {
       "title": "Puzzles de Palabras Comunitarios - Tableros Creados por Jugadores | LexiClash",
-      "description": "Explora y juega puzzles de palabras creados por la comunidad! Crea tableros personalizados y comparte con amigos.",
+      "description": "¡Explora y juega puzzles de palabras creados por la comunidad! Crea tableros personalizados y comparte con amigos.",
       "ogTitle": "Tableros Comunitarios - Puzzles de Jugadores",
-      "ogDescription": "Juega y crea puzzles de palabras comunitarios. Comparte tableros y compite!"
+      "ogDescription": "Juega y crea puzzles de palabras comunitarios. ¡Comparte tableros y compite!"
     },
     "communityCreate": {
       "title": "Crea un Puzzle de Palabras - Constructor de Tableros | LexiClash",
-      "description": "Construye tu propio tablero de puzzle de palabras y compartelo con amigos. Disena cuadriculas de letras personalizadas, elige un tema y publica en la comunidad LexiClash.",
+      "description": "Construye tu propio tablero de puzzle de palabras y compártelo con amigos. Diseña cuadrículas de letras personalizadas, elige un tema y publica en la comunidad LexiClash.",
       "ogTitle": "Crea un Puzzle de Palabras Personalizado - LexiClash",
-      "ogDescription": "Disena un puzzle de palabras, comparte con amigos y publica en la comunidad LexiClash."
+      "ogDescription": "Diseña un puzzle de palabras, comparte con amigos y publica en la comunidad LexiClash."
     },
     "education": {
       "title": "LexiClash Education — Juegos de Palabras para Aulas y Docentes",
@@ -4796,10 +4796,10 @@ const es = {
       "ogDescription": "Crear y gestionar lecciones de vocabulario para tus aulas con LexiClash."
     },
     "dailyArchive": {
-      "title": "Archivo del Desafio Diario - Puzzles Pasados y Clasificaciones | LexiClash",
-      "description": "Explora todos los desafios diarios de LexiClash. Revive tableros antiguos, compara tus puntajes y consulta las clasificaciones de cada puzzle publicado.",
-      "ogTitle": "Archivo del Desafio Diario - Todos los Puzzles | LexiClash",
-      "ogDescription": "Explora puzzles diarios pasados con estadisticas y clasificaciones — revisita cualquier desafio."
+      "title": "Archivo del Desafío Diario - Puzzles Pasados y Clasificaciones | LexiClash",
+      "description": "Explora todos los desafíos diarios de LexiClash. Revive tableros antiguos, compara tus puntajes y consulta las clasificaciones de cada puzzle publicado.",
+      "ogTitle": "Archivo del Desafío Diario - Todos los Puzzles | LexiClash",
+      "ogDescription": "Explora puzzles diarios pasados con estadísticas y clasificaciones — revisita cualquier desafío."
     },
     "report": {
       "title": "Reportar",
@@ -4817,27 +4817,27 @@ const es = {
     },
     "friends": {
       "title": "Amigos y Social - Juega con Amigos | LexiClash",
-      "description": "Conecta con amigos en LexiClash! Envia desafios, sigue la actividad de amigos y compite cara a cara.",
+      "description": "¡Conecta con amigos en LexiClash! Envía desafíos, sigue la actividad de amigos y compite cara a cara.",
       "ogTitle": "Amigos - Juega Juegos de Palabras Juntos",
-      "ogDescription": "Conecta con amigos, envia desafios y compite cara a cara en batallas de palabras!"
+      "ogDescription": "¡Conecta con amigos, envía desafíos y compite cara a cara en batallas de palabras!"
     },
     "settings": {
-      "title": "Configuracion del Juego y Preferencias | LexiClash",
-      "description": "Personaliza tu experiencia LexiClash. Ajusta accesibilidad, movimiento, sonido y opciones de visualizacion.",
-      "ogTitle": "Configuracion - LexiClash",
-      "ogDescription": "Personaliza tu experiencia con opciones de accesibilidad y visualizacion."
+      "title": "Configuración del Juego y Preferencias | LexiClash",
+      "description": "Personaliza tu experiencia LexiClash. Ajusta accesibilidad, movimiento, sonido y opciones de visualización.",
+      "ogTitle": "Configuración - LexiClash",
+      "ogDescription": "Personaliza tu experiencia con opciones de accesibilidad y visualización."
     },
     "referrals": {
       "title": "Invita Amigos y Gana Recompensas | LexiClash",
-      "description": "Invita amigos a LexiClash y gana recompensas de XP! Comparte tu enlace y desbloquea bonos exclusivos.",
+      "description": "¡Invita amigos a LexiClash y gana recompensas de XP! Comparte tu enlace y desbloquea bonos exclusivos.",
       "ogTitle": "Referencias - Invita Amigos, Gana Recompensas",
-      "ogDescription": "Invita amigos y gana XP. Comparte tu enlace y desbloquea bonos exclusivos!"
+      "ogDescription": "Invita amigos y gana XP. ¡Comparte tu enlace y desbloquea bonos exclusivos!"
     },
     "quests": {
-      "title": "Misiones Diarias y Desafios Semanales | LexiClash",
-      "description": "Completa misiones diarias y desafios semanales para ganar monedas, XP y recompensas exclusivas. Nuevas misiones cada dia!",
-      "ogTitle": "Misiones y Desafios - LexiClash",
-      "ogDescription": "Completa misiones diarias y desafios semanales por monedas, XP y recompensas!"
+      "title": "Misiones Diarias y Desafíos Semanales | LexiClash",
+      "description": "Completa misiones diarias y desafíos semanales para ganar monedas, XP y recompensas exclusivas. ¡Nuevas misiones cada día!",
+      "ogTitle": "Misiones y Desafíos - LexiClash",
+      "ogDescription": "¡Completa misiones diarias y desafíos semanales por monedas, XP y recompensas!"
     },
     "accessibility": {
       "title": "Declaracion de Accesibilidad | LexiClash",
@@ -4846,76 +4846,76 @@ const es = {
       "ogDescription": "Nuestro compromiso de hacer LexiClash accesible para todos."
     },
     "rules": {
-      "title": "Como Jugar LexiClash - Reglas del Juego y Guia de Estrategia",
-      "description": "Aprende a jugar LexiClash, el juego de palabras multijugador en tiempo real. Guia completa con reglas y estrategias.",
-      "ogTitle": "Reglas y Guia de Estrategia - LexiClash",
-      "ogDescription": "Aprende a jugar LexiClash con nuestra guia completa de reglas y estrategias."
+      "title": "Cómo Jugar LexiClash - Reglas del Juego y Guía de Estrategia",
+      "description": "Aprende a jugar LexiClash, el juego de palabras multijugador en tiempo real. Guía completa con reglas y estrategias.",
+      "ogTitle": "Reglas y Guía de Estrategia - LexiClash",
+      "ogDescription": "Aprende a jugar LexiClash con nuestra guía completa de reglas y estrategias."
     },
     "howToPlay": {
-      "title": "Como Jugar LexiClash - Guia para Principiantes",
-      "description": "Nuevo en LexiClash? Aprende lo basico de busqueda de palabras, puntuacion, combos y multijugador. Guia paso a paso.",
-      "ogTitle": "Como Jugar - Guia para Principiantes",
-      "ogDescription": "Nuevo en LexiClash? Aprende lo basico con nuestra guia paso a paso."
+      "title": "Cómo Jugar LexiClash - Guía para Principiantes",
+      "description": "¿Nuevo en LexiClash? Aprende lo básico de búsqueda de palabras, puntuación, combos y multijugador. Guía paso a paso.",
+      "ogTitle": "Cómo Jugar - Guía para Principiantes",
+      "ogDescription": "¿Nuevo en LexiClash? Aprende lo básico con nuestra guía paso a paso."
     },
     "custom": {
       "title": "Puzzles de Palabras Personalizados - Crea y Comparte | LexiClash",
-      "description": "Crea puzzles personalizados con tu propia disposicion de letras! Comparte codigos con amigos y desafialos.",
+      "description": "¡Crea puzzles personalizados con tu propia disposición de letras! Comparte códigos con amigos y desafíalos.",
       "ogTitle": "Puzzles Personalizados - Crea y Comparte",
-      "ogDescription": "Crea puzzles de palabras personalizados y desafia a tus amigos!"
+      "ogDescription": "¡Crea puzzles de palabras personalizados y desafía a tus amigos!"
     },
     "wordOfTheDay": {
-      "title": "Palabra del Dia - Constructor de Vocabulario Diario | LexiClash",
-      "description": "Descubre una nueva palabra cada dia! Aprende definiciones, etimologia y ejemplos de uso.",
-      "ogTitle": "Palabra del Dia - Vocabulario Diario",
-      "ogDescription": "Aprende una nueva palabra cada dia. Amplia tu vocabulario!"
+      "title": "Palabra del Día - Constructor de Vocabulario Diario | LexiClash",
+      "description": "¡Descubre una nueva palabra cada día! Aprende definiciones, etimología y ejemplos de uso.",
+      "ogTitle": "Palabra del Día - Vocabulario Diario",
+      "ogDescription": "Aprende una nueva palabra cada día. ¡Amplía tu vocabulario!"
     },
     "glossary": {
-      "title": "Glosario de Juegos de Palabras - Terminos y Definiciones | LexiClash",
-      "description": "Glosario completo de terminos de juegos de palabras en LexiClash. Combos, rachas, power-ups y mecanicas.",
+      "title": "Glosario de Juegos de Palabras - Términos y Definiciones | LexiClash",
+      "description": "Glosario completo de términos de juegos de palabras en LexiClash. Combos, rachas, power-ups y mecánicas.",
       "ogTitle": "Glosario de Juegos de Palabras - LexiClash",
-      "ogDescription": "Glosario completo de terminos, mecanicas y reglas de puntuacion."
+      "ogDescription": "Glosario completo de términos, mecánicas y reglas de puntuación."
     },
     "guides": {
-      "title": "Guias de Estrategia y Consejos - Domina Todos los Modos | LexiClash",
-      "description": "Guias de estrategia experta para todos los modos de LexiClash. Domina clasico, Word Hunt, Blast y mas.",
-      "ogTitle": "Guias de Estrategia - Domina LexiClash",
-      "ogDescription": "Guias expertas y consejos profesionales para cada modo de LexiClash."
+      "title": "Guías de Estrategia y Consejos - Domina Todos los Modos | LexiClash",
+      "description": "Guías de estrategia experta para todos los modos de LexiClash. Domina clásico, Word Hunt, Blast y más.",
+      "ogTitle": "Guías de Estrategia - Domina LexiClash",
+      "ogDescription": "Guías expertas y consejos profesionales para cada modo de LexiClash."
     },
     "words": {
       "title": "Explorador de Palabras - Navega y Descubre | LexiClash",
-      "description": "Explora palabras por longitud, letra inicial y mas. Descubre vocabulario nuevo y patrones de palabras.",
+      "description": "Explora palabras por longitud, letra inicial y más. Descubre vocabulario nuevo y patrones de palabras.",
       "ogTitle": "Explorador de Palabras - LexiClash",
-      "ogDescription": "Navega por palabras segun longitud y letra inicial."
+      "ogDescription": "Navega por palabras según longitud y letra inicial."
     },
     "party": {
-      "title": "Juegos de Fiesta - Diversion Multijugador en Pantalla Grande | LexiClash",
-      "description": "Pon LexiClash en la pantalla grande para batallas de palabras estilo fiesta! Caption Clash, Pixel Clash y Shadow Clash.",
+      "title": "Juegos de Fiesta - Diversión Multijugador en Pantalla Grande | LexiClash",
+      "description": "¡Pon LexiClash en la pantalla grande para batallas de palabras estilo fiesta! Caption Clash, Pixel Clash y Shadow Clash.",
       "ogTitle": "Juegos de Fiesta - Batallas en Pantalla Grande",
-      "ogDescription": "Juegos de palabras estilo fiesta en pantalla grande! Perfecto para noches de juegos."
+      "ogDescription": "¡Juegos de palabras estilo fiesta en pantalla grande! Perfecto para noches de juegos."
     },
     "wordForge": {
       "title": "Forja de Palabras - Forja Palabras y Construye Poder | LexiClash",
-      "description": "Forja palabras poderosas en este modo estrategico! Mejora habilidades y domina la construccion de palabras.",
-      "ogTitle": "Forja de Palabras - Construccion Estrategica",
-      "ogDescription": "Forja palabras, mejora habilidades y domina la construccion estrategica!"
+      "description": "¡Forja palabras poderosas en este modo estratégico! Mejora habilidades y domina la construcción de palabras.",
+      "ogTitle": "Forja de Palabras - Construcción Estratégica",
+      "ogDescription": "¡Forja palabras, mejora habilidades y domina la construcción estratégica!"
     },
     "disclaimer": {
       "title": "Descargo de Responsabilidad - Aviso Legal Importante | LexiClash",
-      "description": "Lea el descargo de responsabilidad de LexiClash. Informacion importante sobre el uso de nuestra plataforma.",
+      "description": "Lea el descargo de responsabilidad de LexiClash. Información importante sobre el uso de nuestra plataforma.",
       "ogTitle": "Descargo de Responsabilidad - LexiClash",
       "ogDescription": "Descargo de responsabilidad legal importante sobre la plataforma LexiClash."
     },
     "cookies": {
-      "title": "Politica de Cookies - Como Usamos las Cookies | LexiClash",
-      "description": "Conozca como LexiClash usa cookies para analitica, publicidad y funcionalidad. Gestione sus preferencias.",
-      "ogTitle": "Politica de Cookies - LexiClash",
-      "ogDescription": "Conozca como LexiClash usa cookies y gestione sus preferencias."
+      "title": "Política de Cookies - Cómo Usamos las Cookies | LexiClash",
+      "description": "Conozca cómo LexiClash usa cookies para analítica, publicidad y funcionalidad. Gestione sus preferencias.",
+      "ogTitle": "Política de Cookies - LexiClash",
+      "ogDescription": "Conozca cómo LexiClash usa cookies y gestione sus preferencias."
     },
     "sitemap": {
-      "title": "Mapa del Sitio - Todas las Paginas y Contenido | LexiClash",
-      "description": "Explore todas las paginas de LexiClash, modos de juego, guias, blog y recursos.",
+      "title": "Mapa del Sitio - Todas las Páginas y Contenido | LexiClash",
+      "description": "Explore todas las páginas de LexiClash, modos de juego, guías, blog y recursos.",
       "ogTitle": "Mapa del Sitio - LexiClash",
-      "ogDescription": "Explore todas las paginas y contenido en LexiClash."
+      "ogDescription": "Explore todas las páginas y contenido en LexiClash."
     },
     "tools": {
       "title": "Herramientas de Juegos de Palabras - Solucionador y Ayudas | LexiClash",
@@ -4930,10 +4930,10 @@ const es = {
       "ogDescription": "Gira la rueda diaria, corre contra el reloj, comparte tu racha. Puzzle gratis, nuevo cada día."
     },
     "playerProfile": {
-      "title": "Perfil de Jugador y Estadisticas | LexiClash",
-      "description": "Ver perfiles de jugadores, estadisticas, logros e historial de partidas en LexiClash.",
+      "title": "Perfil de Jugador y Estadísticas | LexiClash",
+      "description": "Ver perfiles de jugadores, estadísticas, logros e historial de partidas en LexiClash.",
       "ogTitle": "Perfil de Jugador - LexiClash",
-      "ogDescription": "Ver estadisticas, logros e historial de partidas."
+      "ogDescription": "Ver estadísticas, logros e historial de partidas."
     },
     "partyJoin": {
       "title": "Únete a un juego de fiesta — Ingresa el código y juega al instante",
@@ -4961,7 +4961,7 @@ const es = {
     },
     "educationDuels": {
       "title": "Duelos de Vocabulario — Estudiante vs Estudiante",
-      "description": "Desafía a compañeros en batallas de palabras 1 contra 1, síncronas o asincronos. Entrena vocabulario, ortografía, y velocidad mental contra oponentes reales.",
+      "description": "Desafía a compañeros en batallas de palabras 1 contra 1, síncronas o asíncronas. Entrena vocabulario, ortografía, y velocidad mental contra oponentes reales.",
       "ogTitle": "Duelos de Vocabulario — LexiClash Education",
       "ogDescription": "Duelos 1v1 de palabras para estudiantes. Prueba vocabulario, ortografía, y reacción."
     },
@@ -8352,7 +8352,7 @@ const es = {
       },
       "intellectualProperty": {
         "title": "6. Propiedad Intelectual",
-        "content": "LexiClash y su contenido original, características y funcionalidad son propiedad de LexiClash Ltd y están protegidos por leyes internacionales de derechos de autor, marcas registradas y otras leyes de propiedad intelectual. Nuestras marcas registradas e imagen comercial no pueden ser usadas en conexión con ningún producto o servicio sin nuestro consentimiento previo por escrito."
+        "content": "LexiClash y su contenido original, características y funcionalidad son propiedad de Ohad Fisher (empresario individual, Israel) y están protegidos por leyes internacionales de derechos de autor, marcas registradas y otras leyes de propiedad intelectual. Nuestras marcas registradas e imagen comercial no pueden ser usadas en conexión con ningún producto o servicio sin nuestro consentimiento previo por escrito."
       },
       "disclaimers": {
         "title": "7. Descargos de Responsabilidad",
@@ -8360,11 +8360,11 @@ const es = {
       },
       "liability": {
         "title": "8. Limitación de Responsabilidad",
-        "content": "En la máxima medida permitida por la ley, LexiClash Ltd no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, incluyendo pero no limitado a pérdida de ganancias, datos o buena voluntad, que surjan de tu uso o incapacidad de usar el servicio. Nuestra responsabilidad total no excederá el monto que nos hayas pagado en los últimos doce meses."
+        "content": "En la máxima medida permitida por la ley, Ohad Fisher (empresario individual, Israel) no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, incluyendo pero no limitado a pérdida de ganancias, datos o buena voluntad, que surjan de tu uso o incapacidad de usar el servicio. Nuestra responsabilidad total no excederá el monto que nos hayas pagado en los últimos doce meses."
       },
       "indemnification": {
         "title": "9. Indemnización",
-        "content": "Aceptas defender, indemnizar y mantener indemne a LexiClash Ltd y a sus directivos, directores, empleados y agentes de cualquier reclamo, daño, pérdida o gasto (incluyendo honorarios razonables de abogados) que surjan de tu uso del servicio, tu violación de estos términos o tu violación de cualquier derecho de otro."
+        "content": "Aceptas defender, indemnizar y mantener indemne a Ohad Fisher (empresario individual, Israel) y a sus directivos, directores, empleados y agentes de cualquier reclamo, daño, pérdida o gasto (incluyendo honorarios razonables de abogados) que surjan de tu uso del servicio, tu violación de estos términos o tu violación de cualquier derecho de otro."
       },
       "termination": {
         "title": "10. Terminación",
@@ -18465,7 +18465,7 @@ const es = {
         },
         "q6": {
           "q": "¿En qué se diferencia de Kahoot o Quizlet?",
-          "a": "6 modos de juego (no solo quizzes). Multijugador en vivo + asincronos. Nativo multiidioma. Cero anuncios."
+          "a": "6 modos de juego (no solo quizzes). Multijugador en vivo + asíncronos. Nativo multiidioma. Cero anuncios."
         },
         "q7": {
           "q": "¿Puedo ver el progreso individual de cada alumno?",

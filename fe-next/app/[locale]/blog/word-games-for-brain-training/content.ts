@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,118 +21,108 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: "My Dad's Neurologist Told Him to Play Word Games. So I Did the Research.",
-    subtitle: "What 19,000-person studies actually say about word games and brain health. Spoiler: it's more nuanced than the clickbait claims.",
+    heading: 'Are Word Games Good Brain Training? What the Studies Found',
+    subtitle: 'What the big studies on brain training and word puzzles found, and where they stop. Spoiler: it\'s more nuanced than the clickbait claims.',
     category: 'Brain Health',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur neuroscience reader, and the person who fact-checks every "brain training" claim before sharing it.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `My dad came home from a neurology appointment with a prescription I didn't expect. Not medication. Not a scan. His neurologist told him to play word games.
+        content: `"Do a crossword, it's good for your brain." Most of us have heard some version of that from a relative, a magazine or a waiting-room poster. It sounds right, it's pleasant advice, and it almost never comes with a source.
 
-"It's good for your brain," the doctor said. "Do crosswords, play Scrabble, anything with words."
+I love word games, so I'd be happy for it to be true. That's exactly why I don't trust myself on the subject. I wanted to see what the peer-reviewed research says, without the marketing copy and the breathless headlines.
 
-My dad—a retired engineer who considers "fun" reorganizing his toolshed—looked at me like I'd been vindicated after years of defending my word game habit. "See?" he said. "It's medical advice now."
-
-I'm not the type to take feel-good recommendations at face value. If a doctor tells my dad to play word games, I want to know what the evidence actually says. Not marketing copy. Not breathless headlines. The peer-reviewed research.
-
-What I found is more honest than either the hype or the skepticism.`,
+The short version: some kinds of mental training do have lasting effects, those effects are narrow, and nobody has shown that a word game protects you from dementia. The long version is more interesting, and it's below. One thing first, though. If you or someone in your family is worried about memory, go to a doctor. An article can't examine anybody.`,
       },
       {
         title: 'What the research actually shows',
-        content: `The biggest study is often the most misrepresented. The ACTIVE trial—Advanced Cognitive Training for Independent and Vital Elderly—followed 19,078 participants over 10 years in the Journal of the American Geriatrics Society.
+        content: `The study that gets quoted most is ACTIVE, short for Advanced Cognitive Training for Independent and Vital Elderly. It was [a randomized trial with 2,832 volunteers](https://doi.org/10.1111/jgs.12607), about 74 years old on average when it began, and its ten-year results appeared in the Journal of the American Geriatrics Society.
 
-Participants got 10 sessions of cognitive training in memory, reasoning, or processing speed. Here's what actually happened: each type of training improved performance in its specific domain. Reasoning training made people better at reasoning. Speed training made people faster.
+People were given ten training sessions in one of three things: memory, reasoning, or speed of processing. Ten years later, the reasoning and speed groups were still better at the skill they had trained. The memory group was not. People in the trained groups also reported less decline in handling everyday tasks.
 
-The benefits lasted. At 10-year follow-up, gains persisted.
+Two details tend to disappear when this gets retold. First, the gains were specific. Practicing reasoning helped with reasoning. Second, there were no word games in the trial at all. The participants did structured training designed by researchers, so ACTIVE can't be used as proof that Boggle or Scrabble does anything.
 
-But—critical caveat—improvements were domain-specific. Getting better at reasoning puzzles didn't automatically make you better at remembering where you left your keys.
-
-Both sides of the debate ignore this. Brain training companies want you to believe it makes you smarter at everything. Skeptics want you to believe it does nothing. The real story: cognitive training works, specifically.`,
+It still tells us something worth knowing: older adults can learn a mental skill and keep it for a long time.`,
       },
       {
         title: 'Cognitive reserve: why your brain wants a challenge',
-        content: `If word games don't make you universally smarter, why do neurologists recommend them?
+        content: `Why do puzzles keep coming up whenever people talk about aging well? Usually because of an idea called cognitive reserve.
 
-Cognitive reserve is the answer. Think of it as your brain's savings account. The theory, developed by researchers like Yaakov Stern at Columbia University, proposes that mentally stimulating activities throughout life build a buffer against cognitive decline.
+Yaakov Stern of Columbia University is one of the researchers most associated with it. Two people can have similar changes in the brain, and one of them copes much better in daily life. In [a 2012 review](https://doi.org/10.1016/S1474-4422%2812%2970191-6), Stern describes population studies suggesting that education, work, and leisure activities in later life can add to this reserve.
 
-Here's the key: they don't prevent brain aging. They give your brain alternative pathways to work with when primary ones deteriorate.
+There are numbers too. [An analysis of 22 studies with more than 29,000 people](https://doi.org/10.1017/S0033291705006264), published in 2006, found that people with higher reserve had 46% lower odds of developing dementia. That's a big difference, so look at what went into it: education, occupation, IQ and mental activities, all together. It's also an association. People with long educations and interesting jobs differ from others in many ways, and puzzles are a very small part of the picture.
 
-A meta-analysis in Psychological Medicine (2012) reviewed 29,000 individuals and found that higher cognitive reserve correlated with a 46% lower risk of dementia. Forty-six percent—no rounding error.
-
-Word games, crosswords, and language puzzles consistently appear in the "leisure activities" category that builds cognitive reserve. Not because they're magical. Because they're genuinely mentally demanding in ways that scrolling isn't.`,
+So a word game can reasonably count as one mentally active hobby among many. How much it adds by itself, nobody knows.`,
       },
       {
-        title: "What word games actually train",
-        content: `When you play Boggle or Scrabble, you engage:
+        title: 'What you practice when you play',
+        content: `"Brain training" is a vague term, so here's what a round of Boggle or Scrabble asks of you, described from the player's chair:
 
-Lexical retrieval—pulling words from your mental dictionary at speed. This is one of the first cognitive functions that slows with age.
+Pulling up words quickly. You know thousands of words, and the game is about getting to them before the timer does.
 
-Working memory—holding multiple letter combinations in mind while evaluating them. Your phonological loop (the part that "sounds out" words internally) runs at full capacity.
+Keeping several options in mind. You hold on to one possible word while you check whether the next letter gives you a longer one.
 
-Executive function—deciding where to focus attention, when to abandon a path, managing time. This is the control system that keeps everything coordinated.
+Choosing where to look. You decide when a corner is empty and it's time to move on.
 
-Pattern recognition—spotting frequent letter combinations (TH, ING, TION) and using them to guide your search.
+Spotting patterns. TH, ING and TION start to stand out, and they point you toward longer words.
 
-What word games don't train: spatial navigation, math, social cognition, or motor skills.
+With practice you get better at these things inside the game. Do they carry over to the rest of life? The best hint comes from experts. [A study of competitive Scrabble players](https://doi.org/10.3758/s13421-011-0137-5) found that they differed from other people in Scrabble-specific skills, such as solving anagrams. [A later study](https://doi.org/10.3389/fnhum.2016.00564) gave experts a task with symbols in place of words, and they were no faster and no more accurate than anyone else, despite years of practice.
 
-But the things they do train are exactly the cognitive functions that matter most for daily independence as we age. Finding the right word. Holding a thought long enough to act on it. Making decisions under time pressure.`,
+That's how practice usually looks. You get good at what you do.`,
       },
       {
         title: 'The Lumosity settlement: the FTC warning',
-        content: `I have to mention Lumosity, because it defines the credibility crisis in brain training.
+        content: `I have to mention Lumosity, because it's the reason so many people roll their eyes at brain training.
 
-In 2016, Lumosity's parent company Lumos Labs settled FTC charges for $2 million. The charge: they claimed their games could improve work performance, prevent cognitive decline, and protect against Alzheimer's. Without evidence.
+In January 2016, its maker Lumos Labs agreed to pay $2 million to settle [charges from the US Federal Trade Commission](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program). The ads had suggested that the games could help people do better at work and school and hold off memory loss and dementia. According to the FTC, the company "preyed on consumers' fears about age-related cognitive decline" and didn't have the science to back up its ads.
 
-The FTC was blunt: Lumos Labs "preyed on consumers' fears about age-related cognitive decline."
+The lesson is useful for every game with a brain on its icon. When someone promises that an app will protect your memory, ask which study tested that app, who took part, and what was measured. If the answer is a stock photo of a glowing head, close the tab.
 
-This matters because it makes people skeptical of all cognitive training claims. But the problem wasn't that brain training is useless. The problem was that one company made grandiose claims it couldn't support.
-
-"Our app prevents Alzheimer's" is very different from "challenging your brain with complex language tasks contributes to cognitive reserve." The first is snake oil. The second is supported by evidence.
-
-If you read anything about word games and brain health, this warning is non-negotiable: don't believe anyone claiming it's a cure. The real science is more modest.`,
+That applies to word game sites too. LexiClash is a game. We don't claim it does anything for your health.`,
       },
       {
-        title: 'What meta-analyses actually conclude',
-        content: `Large-scale evidence reviews say this consistently:
+        title: 'What the reviews conclude',
+        content: `Single studies can mislead, so reviewers gather many of them and look at the whole pile.
 
-A 2019 review in Neuropsychology Review examined 52 studies on cognitive training in healthy older adults. Training produced reliable improvements in practiced tasks, with moderate effect sizes. Transfer to unpracticed tasks was smaller but still significant.
+[A 2014 review of 52 trials](https://doi.org/10.1371/journal.pmed.1001756) in PLoS Medicine looked at computerized training in healthy older adults, 4,885 people in total. The overall benefit was real but small. There was no significant effect on attention or executive functions, which cover planning and self-control. Two findings are awkward for app makers: training alone at home didn't work, and neither did training more than three times a week.
 
-The Cochrane Review (2020), the gold standard for medical evidence, found that cognitive training "probably improves" overall cognition and "may improve" verbal memory. But it noted evidence quality was moderate.
+[A 2020 Cochrane review](https://doi.org/10.1002/14651858.CD012277.pub3) was more cautious still. It found low-quality evidence for small benefits right after the training, said it was uncertain whether they matter in practice, and found no evidence that they were still there a year later.
 
-Notice the language. "Probably." "May." This is careful science. There's a real, measurable signal in the data—just not the miracle marketers promised.`,
+Both reviews are about computer training programs. Word games weren't the subject, so they neither prove nor rule out anything about your crossword. But they're a good reason to keep expectations low.`,
       },
       {
-        title: 'What you should actually do',
-        content: `Based on the evidence:
+        title: 'What I\'d do with all this',
+        content: `Play because you like it. With evidence this modest, enjoyment is the part you can count on.
 
-Play word games, but don't only play word games. Cognitive reserve benefits from variety. Add language learning, music, math puzzles, strategy games.
+Keep it a bit difficult. Not for your neurons, just because easy rounds get dull. Try a shorter timer, a minimum word length of five letters, or an opponent who usually beats you.
 
-Challenge yourself. Benefits come from effortful processing. If you're crushing every puzzle on autopilot, the cognitive benefit drops. Increase difficulty, set time limits, play better opponents.
+Play with people when you can. A weekly game with a friend or a parent is a good excuse to talk, and it's more fun than a solo streak.
 
-Frequency matters more than duration. 15–20 minutes daily beats marathon sessions once a week.
+Mix your hobbies. If you only do word puzzles, you get better at word puzzles. Learn some chords, try a language, pick up a strategy game.
 
-Social play adds a bonus. Playing with other people combines linguistic challenge with social cognition.
+Don't let it crowd out the basics. Sleep, movement and seeing people matter to how you feel every day, and no puzzle replaces them.
 
-Don't skip the basics. No amount of word games compensates for sleep deprivation, a sedentary lifestyle, poor nutrition, or isolation. The best evidence for protecting brain health involves exercise, good sleep, social connection, and mental stimulation.
-
-Start now, regardless of age. Building cognitive reserve in midlife still shows protective effects decades later.`,
+Don't worry about a minimum dose. I found no study that gives a number of minutes for word games, so ten today and none tomorrow is fine.`,
       },
       {
         title: 'The honest conclusion',
-        content: `Was my dad's neurologist right?
+        content: `So is "do a crossword, it's good for your brain" good advice?
 
-Yes—with caveats.
+As friendly advice, sure. It's cheap, it's pleasant and it has no side effects beyond arguing about whether QAT is a real word. (It is.) As a medical claim, it goes further than the evidence. Training a specific skill can last for years, as ACTIVE showed. People with mentally active lives tend to do better on average, for many possible reasons. And no study I know of shows that playing word games prevents Alzheimer's or any other dementia.
 
-Word games aren't a magic shield against cognitive decline. They won't prevent Alzheimer's. They won't make you a genius. Anyone selling you those claims is selling snake oil.
-
-But regularly challenging your brain with complex language tasks—especially combined with exercise, social connection, and other mental stimulation—is one of the best evidence-backed things you can do for long-term cognitive health. The effect sizes are moderate, not miraculous. The protection is probabilistic, not absolute. But it's real.
-
-My dad now plays word games 20 minutes every morning. He's terrible at them. He once spent four minutes deciding if "QAT" was a real word. It is.
-
-But he's doing something genuinely good for his brain. And unlike most health advice, this one actually feels like fun.
-
-Play your word games. Challenge yourself. Just don't believe anyone who tells you it's a miracle. The science is more modest than the hype—and ultimately more trustworthy.`,
+Play your word games. Challenge yourself. Just don't believe anyone who sells them as a treatment. The science is more modest than the hype, and I trust it more because of that.`,
+      },
+      {
+        content: `Sources:
+- [ACTIVE trial: ten-year results, Journal of the American Geriatrics Society (2014)](https://doi.org/10.1111/jgs.12607)
+- [Stern: cognitive reserve, Lancet Neurology (2012)](https://doi.org/10.1016/S1474-4422%2812%2970191-6)
+- [Brain reserve and dementia: analysis of 22 studies, Psychological Medicine (2006)](https://doi.org/10.1017/S0033291705006264)
+- [Word recognition in competitive Scrabble players, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Scrabble experts and a symbol task, Frontiers in Human Neuroscience (2016)](https://doi.org/10.3389/fnhum.2016.00564)
+- [Computerized training in healthy older adults: review of 52 trials, PLoS Medicine (2014)](https://doi.org/10.1371/journal.pmed.1001756)
+- [Cochrane review of computerized cognitive training (2020)](https://doi.org/10.1002/14651858.CD012277.pub3)
+- [US Federal Trade Commission: the Lumosity settlement (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -140,126 +131,120 @@ Play your word games. Challenge yourself. Just don't believe anyone who tells yo
   },
   he: {
     title: 'הנוירולוג של אבא שלי אמר לו לשחק משחקי מילים. אז עשיתי מחקר.',
-    subtitle: 'מה מחקרים על 19,000 משתתפים באמת אומרים על משחקי מילים ובריאות המוח. ספוילר: זה יותר מורכב ממה שהכותרות מבטיחות.',
+    heading: 'האם משחקי מילים הם אימון טוב למוח? מה המחקרים מצאו',
+    subtitle: 'מה המחקרים הגדולים על אימון מוחי וחידות מילים מצאו, ואיפה הם נעצרים. ספוילר: זה יותר מורכב ממה שהכותרות מבטיחות.',
     category: 'בריאות המוח',
     readTime: '12 דק׳ קריאה',
     authorName: 'חנון המילים',
-    authorBio: 'שחקן משחקי מילים אובססיבי, קורא חובבני של מדעי המוח, ובן אדם שבודק כל טענה על "אימון מוחי" לפני שהוא משתף אותה.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `באוקטובר האחרון, אבא שלי חזר מתור לנוירולוג עם מרשם שלא ציפיתי לו. לא תרופה חדשה. לא סריקה. הנוירולוג אמר לו לשחק משחקי מילים.
+        content: `"תפתור תשבץ, זה טוב למוח." את המשפט הזה כמעט כולנו שמענו מקרוב משפחה, ממגזין או מפוסטר בחדר המתנה. הוא נשמע הגיוני, העצה נעימה, וכמעט אף פעם לא מצורף אליו מקור.
 
-"זה טוב למוח," הרופא אמר כנראה. "תעשה תשבצים, תשחק סקרבל, כל דבר עם מילים."
+אני אוהב משחקי מילים, אז הייתי שמח שזה יהיה נכון. וזו בדיוק הסיבה שאני לא סומך על עצמי בנושא הזה. רציתי לדעת מה אומרים המחקרים שעברו ביקורת עמיתים, בלי הטקסט השיווקי של אפליקציות אימון המוח ובלי הכותרות הנלהבות.
 
-אבא שלי — מהנדס בפנסיה שמחשיב "כיף" כסידור מחדש של מחסן הכלים שלו — הסתכל עלי כאילו סוף סוף קיבלתי הצדקה אחרי שנים של הגנה על ההרגל שלי עם משחקי מילים. "רואה?" הוא אמר. "עכשיו זה עצה רפואית."
+הגרסה הקצרה: יש סוגים של אימון מנטלי שההשפעה שלהם נשמרת לאורך זמן, ההשפעה הזאת צרה, ואף אחד לא הראה שמשחק מילים מגן מפני דמנציה. הגרסה הארוכה מעניינת יותר, והיא בהמשך.
 
-אבל אני לא מהסוג שלוקח המלצה נעימה בערך הנקוב. אם רופא אומר לאבא שלי לשחק משחקי מילים, אני רוצה לדעת: מה העדויות באמת אומרות? לא הטקסט השיווקי באפליקציות אימון מוחי. לא הכותרות הנלהבות. המחקרים המדעיים בפועל.
-
-אז השקעתי חודשיים בקריאת מחקרים. ומה שמצאתי מעניין יותר — וכנה יותר — ממה שגם ההייפ וגם הספקנות מציעים.`,
+ועוד דבר לפני שמתחילים: אם הזיכרון שלכם או של מישהו במשפחה מדאיג אתכם, לכו לרופא. כתבה לא יכולה לבדוק אף אחד.`,
       },
       {
-        title: 'מחקר ACTIVE: 19,078 משתתפים, 10 שנים של נתונים',
-        content: `נתחיל עם המחקר הגדול ביותר, כי הוא זה שמצוטט (ומוצג בצורה מעוותת) הכי הרבה.
+        title: 'מחקר ACTIVE: 2,832 משתתפים, מעקב של 10 שנים',
+        content: `נתחיל עם המחקר שמצוטט הכי הרבה, וגם מסולף הכי הרבה.
 
-מחקר ACTIVE (אימון קוגניטיבי מתקדם לקשישים עצמאיים ופעילים), שפורסם ב-Journal of the American Geriatrics Society, עקב אחרי 19,078 משתתפים במשך 10 שנים. זה אחד מהניסויים הקליניים הגדולים ביותר שנערכו אי פעם על אימון קוגניטיבי.
+ACTIVE הוא [ניסוי אקראי עם 2,832 מתנדבים](https://doi.org/10.1111/jgs.12607), שהיו בני 74 בערך בממוצע כשהתחיל. התוצאות אחרי עשר שנים התפרסמו ב-Journal of the American Geriatrics Society.
 
-המשתתפים חולקו לקבוצות שקיבלו אימון בזיכרון, חשיבה לוגית או מהירות עיבוד. כל קבוצה קיבלה 10 מפגשים של 60-75 דקות.
+המשתתפים קיבלו עשרה מפגשי אימון באחד משלושה תחומים: זיכרון, חשיבה לוגית או מהירות עיבוד.
 
-מה שבאמת מצאו:
+מה מצאו אחרי עשר שנים?
 
-כל סוג אימון שיפר ביצועים בתחום הספציפי שלו. אימון חשיבה לוגית שיפר חשיבה לוגית. אימון מהירות שיפר מהירות. אימון זיכרון שיפר זיכרון.
+קבוצת החשיבה הלוגית וקבוצת המהירות עדיין היו טובות יותר ביכולת שהתאמנו עליה. בקבוצת הזיכרון היתרון לא נשמר. המשתתפים שהתאמנו גם דיווחו על ירידה קטנה יותר ביכולת להסתדר עם מטלות היומיום.
 
-ההשפעות נמשכו. במעקב של 10 שנים, אנשים בקבוצות החשיבה והמהירות עדיין הראו שיפור.
+שני פרטים נעלמים בדרך כלל כשמספרים על המחקר הזה. הראשון: השיפור היה ספציפי. מי שהתאמן על חשיבה לוגית השתפר בחשיבה לוגית. השני: לא היו בניסוי משחקי מילים בכלל. המשתתפים עשו אימון מובנה שחוקרים תכננו, ולכן אי אפשר להביא את ACTIVE כהוכחה שבוגל או סקרבל עושים משהו.
 
-אבל — וזה ה"אבל" המכריע — השיפורים היו בעיקר ספציפיים לתחום. להיות טוב יותר בחידות חשיבה לא הפך אותך אוטומטית לטוב יותר בלזכור איפה שמת את המפתחות.
-
-זו הממצא ששני הצדדים של הוויכוח נוטים להתעלם ממנו. חברות אימון המוח רוצות לספר לך שזה הופך אותך לחכם יותר בהכול. הספקנים רוצים לספר לך שזה לא עושה כלום. האמת באמצע: אימון קוגניטיבי עובד, אבל עובד ספציפית, לא קסום.`,
+ובכל זאת אפשר ללמוד ממנו דבר יפה: אנשים מבוגרים יכולים לרכוש מיומנות מחשבתית ולשמור עליה הרבה זמן.`,
       },
       {
-        title: 'רזרבה קוגניטיבית: הסיבה האמיתית שהמוח שלך רוצה אתגר',
-        content: `אז אם משחקי מילים לא הופכים אותך לחכם יותר באופן אוניברסלי, למה נוירולוגים ממליצים עליהם?
+        title: 'רזרבה קוגניטיבית: למה חידות תמיד עולות בשיחה הזאת',
+        content: `למה חידות צצות בכל פעם שמדברים על הזדקנות טובה? בדרך כלל בגלל מושג שנקרא רזרבה קוגניטיבית.
 
-התשובה נמצאת במושג שנקרא רזרבה קוגניטיבית. חשבו על זה כחשבון חיסכון של המוח.
+יעקב שטרן מאוניברסיטת קולומביה הוא אחד החוקרים המזוהים ביותר עם הרעיון. אצל שני אנשים יכולים להיות שינויים דומים במוח, ובכל זאת אחד מהם מסתדר הרבה יותר טוב ביומיום. [בסקירה מ-2012](https://doi.org/10.1016/S1474-4422%2812%2970191-6) שטרן מתאר מחקרי אוכלוסייה שלפיהם השכלה, עבודה ופעילויות פנאי בגיל מבוגר יכולות להוסיף לרזרבה הזאת.
 
-תיאוריית הרזרבה הקוגניטיבית, שפותחה על ידי חוקרים כמו יעקב שטרן מאוניברסיטת קולומביה, מציעה שפעילויות מעוררות מחשבה לאורך החיים בונות חיץ מפני דעיכה קוגניטיבית. זה לא שהפעילויות מונעות הזדקנות מוחית — הן לא. זה שהן נותנות למוח יותר מסלולים חלופיים לעבוד איתם כשהמסלולים הראשיים מתחילים להתדרדר.
+יש גם מספרים. [ניתוח של 22 מחקרים עם יותר מ-29,000 אנשים](https://doi.org/10.1017/S0033291705006264), שהתפרסם ב-2006, מצא שלאנשים עם רזרבה גבוהה היו סיכויים נמוכים ב-46% לפתח דמנציה.
 
-דמיינו שני אנשים עם אותו כמות של שינויים מוחיים בגיל מבוגר ב-MRI. אחד ביליה עשרות שנים בעבודה מעוררת מחשבה — קריאה, פתרון חידות, לימוד שפות. השני לא. האדם הראשון עשוי לא להראות תסמינים של דעיכה קוגניטיבית בעוד השני כבר מתקשה. אותו נזק מוחי, תוצאות שונות.
+זה הבדל גדול, אז כדאי לבדוק מה נכנס אליו: השכלה, עיסוק, IQ ופעילות מנטלית, הכול ביחד. וגם כאן מדובר בקשר בלבד. אנשים עם הרבה שנות לימוד ועבודה מעניינת שונים מאחרים בהמון דברים, וחידות הן חלק קטן מאוד מהתמונה.
 
-מטא-אנליזה ב-Psychological Medicine (2012) סקרה 29,000 אנשים במחקרים מרובים ומצאה שרזרבה קוגניטיבית גבוהה יותר היתה קשורה לסיכון נמוך ב-46% לפתח דמנציה.
-
-ארבעים ושישה אחוז. רגע, מה? זו השפעה מגנה משמעותית.
-
-ווהפרט המפתח: משחקי מילים, תשבצים וחידות מבוססות שפה מופיעים באופן עקבי בקטגוריית "פעילויות פנאי" שתורמות לרזרבה קוגניטיבית. לא בגלל שהם קסם, אלא בגלל שהם באמת דורשים מאמץ מנטלי באופן שצפייה בטלוויזיה לא.`,
+אז סביר לראות במשחק מילים תחביב אחד מתוך הרבה תחביבים שמעסיקים את הראש. כמה הוא תורם לבדו? את זה אף אחד לא יודע.`,
       },
       {
-        title: 'מה משחקי מילים באמת מאמנים (ומה לא)',
-        content: `בואו נהיה ספציפיים. "אימון מוחי" זה מונח כל כך מעורפל שהוא כמעט חסר משמעות.
+        title: 'מה מתרגלים כשמשחקים (ומה לא)',
+        content: `"אימון מוחי" זה מונח מעורפל, אז הנה מה שסיבוב של בוגל או סקרבל דורש מכם, מנקודת המבט של השחקן:
 
-כשאתם משחקים משחק מילים כמו בוגל או סקרבל, אתם מפעילים בו-זמנית:
+לשלוף מילים מהר. אתם מכירים אלפי מילים, והמשחק הוא להגיע אליהן לפני שהטיימר נגמר.
 
-שליפה לקסיקלית, כלומר שליפת מילים מהמילון המנטלי שלכם במהירות. זו אותה מערכת שאתם משתמשים בה כשאתם מנסים למצוא את המילה הנכונה בשיחה, וזה אחד הדברים הראשונים שמאטים עם הגיל.
+להחזיק כמה אפשרויות בראש. אתם זוכרים מילה אחת אפשרית ובינתיים בודקים אם האות הבאה נותנת מילה ארוכה יותר.
 
-זיכרון עבודה. אתם מחזיקים מספר צירופי אותיות בראש בזמן שאתם מעריכים אותם. הלולאה הפונולוגית שלכם (החלק במוח ש"משמיע" מילים פנימית) עובד במלוא הקיבולת.
+לבחור איפה לחפש. מתי הפינה הזאת ריקה והגיע הזמן לעבור הלאה.
 
-תפקוד ניהולי: להחליט איפה למקד תשומת לב, מתי לנטוש נתיב חיפוש אחד ולנסות אחר, ניהול זמן. זו מערכת הבקרה הקוגניטיבית שמתאמת הכל.
+לזהות דפוסים. סיומות כמו "ים" ו"ות" מתחילות לבלוט, והן מובילות למילים ארוכות יותר.
 
-וזיהוי דפוסים: לאתר צירופי אותיות שמופיעים לעתים קרובות במילים ושימוש בדפוסים האלה להנחיית החיפוש.
+עם תרגול משתפרים בכל אלה בתוך המשחק. והאם זה עובר לשאר החיים? הרמז הטוב ביותר מגיע ממומחים. [מחקר על שחקני סקרבל תחרותיים](https://doi.org/10.3758/s13421-011-0137-5) מצא שהם נבדלו מאנשים אחרים במיומנויות של המשחק עצמו, למשל בפתרון אנגרמות. [במחקר מאוחר יותר](https://doi.org/10.3389/fnhum.2016.00564) נתנו למומחים מטלה עם סמלים במקום מילים. למרות שנים של אימון, הם לא היו מהירים יותר או מדויקים יותר מכל השאר.
 
-מה משחקי מילים לא מאמנים: ניווט מרחבי, חשיבה מתמטית, קוגניציה חברתית או מיומנויות מוטוריות. הם לא אימון קוגניטיבי שלם, כמו שכפיפות מרפקים זה לא אימון גופני שלם (מה לעשות).
-
-אבל הדברים שהם כן מאמנים? אלה בדיוק התפקודים הקוגניטיביים שחשובים ביותר לעצמאות יומיומית עם הגיל. למצוא את המילה הנכונה. להחזיק מחשבה בראש מספיק זמן כדי לפעול לפיה. לקבל החלטות תחת לחץ זמן.`,
+ככה נראה תרגול בדרך כלל. משתפרים במה שעושים. כפיפות מרפקים לא ישפרו לכם את הריצה, ומשחק מילים כנראה לא יזכיר לכם איפה המפתחות.`,
       },
       {
         title: 'פרשת Lumosity: כשה"אימון המוחי" הפריז',
-        content: `אני חייב לדבר על Lumosity, כי זה הפיל בכל שיחה על אימון מוחי.
+        content: `אני חייב לדבר על Lumosity, כי זו הסיבה שהרבה אנשים מגלגלים עיניים כשהם שומעים "אימון מוחי".
 
-ב-2016, חברת האם של Lumosity, Lumos Labs, הסכימה לשלם 2 מיליון דולר כדי ליישב טענות של ה-FTC (הוועדה הפדרלית למסחר) שהטעו צרכנים עם טענות חסרות בסיס. ספציפית, הם טענו שהמשחקים שלהם יכולים לעזור למשתמשים לתפקד טוב יותר בעבודה ובלימודים, להפחית או לעכב ליקוי קוגניטיבי, ולהגן מפני אלצהיימר ודמנציה.
+בינואר 2016 החברה שמאחוריה, Lumos Labs, הסכימה לשלם 2 מיליון דולר כדי ליישב [תביעה של ה-FTC, ועדת הסחר הפדרלית בארה"ב](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program). הפרסומות רמזו שהמשחקים יעזרו לאנשים להצליח יותר בעבודה ובלימודים וידחו אובדן זיכרון ודמנציה. לפי ה-FTC, החברה ניצלה את הפחד של צרכנים מירידה קוגניטיבית בגיל מבוגר, ולא היה לה מדע שיתמוך בפרסומות.
 
-אבל מה שלדעתי הולך לאיבוד בתגובת הנגד ל-Lumosity: הבעיה לא היתה שאימון מוחי חסר תועלת. הבעיה היתה שחברה אחת העלתה טענות ספציפיות ומנופחות שלא יכלה לתמוך בהן. "האפליקציה שלנו מונעת אלצהיימר" זה מאוד שונה מ"אתגור מנטלי קבוע של המוח עם משימות שפה מורכבות תורם לרזרבה קוגניטיבית."
+הלקח טוב לכל משחק שיש לו ציור של מוח באייקון. מישהו מבטיח שאפליקציה תשמור לכם על הזיכרון? תשאלו איזה מחקר בדק את האפליקציה הזאת, מי השתתף בו ומה נמדד. אם התשובה היא תמונה של ראש זוהר, סגרו את הלשונית.
 
-הטענה הראשונה היא שטויות שיווקיות. השנייה נתמכת בעדויות.
-
-זה כמו ההבדל בין חברת תוספים שטוענת שהכדורים שלהם מרפאים סרטן לבין רופא שממליץ לאכול ירקות. השרלטן לא מבטל את העצה האמיתית.`,
+זה נכון גם לאתרים של משחקי מילים. LexiClash הוא משחק. אנחנו לא טוענים שהוא עושה משהו לבריאות שלכם.`,
       },
       {
-        title: 'מה המטא-אנליזות באמת מסכמות',
-        content: `כי אני יודע ש"קראתי כמה מחקרים" לא משכנע, מה שהסקירות הגדולות של העדויות אומרות באופן עקבי:
+        title: 'מה הסקירות הגדולות מסכמות',
+        content: `מחקר בודד יכול להטעות, ולכן יש חוקרים שאוספים הרבה מחקרים ובוחנים את כולם יחד.
 
-מטא-אנליזה מ-2019 ב-Neuropsychology Review בחנה 52 מחקרים על אימון קוגניטיבי במבוגרים בריאים. הממצא שלהם: אימון הניב שיפורים אמינים במשימות שתורגלו, עם גודלי אפקט בינוניים. ההעברה למשימות שלא תורגלו היתה קטנה יותר אך עדיין מובהקת סטטיסטית.
+[סקירה מ-2014 של 52 ניסויים](https://doi.org/10.1371/journal.pmed.1001756) בכתב העת PLoS Medicine בדקה אימון ממוחשב אצל מבוגרים בריאים, 4,885 איש בסך הכול. התועלת הכללית הייתה אמיתית אבל קטנה. לא נמצאה השפעה מובהקת על קשב ועל תפקודים ניהוליים, כמו תכנון ושליטה עצמית. ושני ממצאים לא נוחים במיוחד ליצרני האפליקציות: אימון לבד בבית לא עבד, וגם אימון יותר משלוש פעמים בשבוע לא.
 
-סקירת Cochrane (2020) — בעצם תקן הזהב של סקירות עדויות רפואיות — בחנה אימון קוגניטיבי ממוחשב למשך 12 שבועות ומעלה. הם מצאו שזה כנראה משפר קוגניציה כללית ועשוי לשפר זיכרון מילולי ותפקוד פסיכו-סוציאלי, אך ציינו שאיכות העדויות היתה בינונית.
+[סקירת Cochrane מ-2020](https://doi.org/10.1002/14651858.CD012277.pub3) הייתה זהירה עוד יותר. היא מצאה ראיות באיכות נמוכה לתועלת קטנה מיד אחרי האימון, כתבה שלא ברור אם יש לה משמעות בחיים עצמם, ולא מצאה ראיות לכך שהיא נשמרת כעבור שנה.
 
-שימו לב לשפה: "כנראה משפר," "עשוי לשפר," "קשור לסיכון מופחת." זו מדע זהיר מדבר. הם לא אומרים שמשחקי מילים הם תרופה לשום דבר. הם אומרים שיש אות אמיתי ומדיד בנתונים — רק לא הנס שהמשווקים הבטיחו.`,
+שתי הסקירות עוסקות בתוכנות אימון במחשב. משחקי מילים לא היו הנושא, אז הן לא מוכיחות ולא שוללות שום דבר לגבי התשבץ שלכם. אבל הן סיבה טובה לשמור על ציפיות צנועות.`,
       },
       {
-        title: 'המלצות מעשיות: מה באמת כדאי לעשות?',
-        content: `על בסיס כל מה שקראתי, מה שהייתי אומר לאבא שלי, ולכם:
+        title: 'המלצות מעשיות: מה הייתי עושה עם כל זה?',
+        content: `שחקו כי אתם נהנים. כשהראיות צנועות כל כך, ההנאה היא החלק שאפשר לסמוך עליו.
 
-שחקו משחקי מילים, אבל אל תשחקו רק משחקי מילים. רזרבה קוגניטיבית מרוויחה ממגוון. שלבו משחקי מילים עם פעילויות מעוררות מחשבה אחרות: למדו שפה, נגנו על כלי נגינה, פתרו חידות מתמטיות, שחקו משחקי אסטרטגיה.
+שמרו על קצת קושי. סיבובים קלים פשוט נמאסים. נסו טיימר קצר יותר, רק מילים של חמש אותיות ומעלה, או יריב שבדרך כלל מנצח אתכם.
 
-אתגרו את עצמכם. המחקרים מראים באופן עקבי ששיפורים באים מעיבוד מאומץ, לא מחזרה קלה. אם אתם מוחצים כל חידה באוטומט, התועלת הקוגניטיבית יורדת. העלו את הקושי. הגדירו מגבלות זמן. שחקו נגד יריבים טובים יותר.
+שחקו עם אנשים כשאפשר. משחק קבוע פעם בשבוע עם חבר או עם הורה הוא תירוץ טוב לדבר, והוא כיפי יותר מרצף ימים לבד.
 
-תדירות חשובה יותר ממשך. 15-20 דקות יומיות נראות מועילות יותר ממרתונים פעם בשבוע. המוח מגיב לאתגר קבוע, לא לעוצמה מזדמנת.
+גוונו בתחביבים. מי שפותר רק חידות מילים משתפר בחידות מילים. אפשר ללמוד כמה אקורדים, לנסות שפה חדשה או להתחיל משחק אסטרטגיה.
 
-משחק חברתי מוסיף בונוס. המחקר על רזרבה קוגניטיבית מראה שמעורבות חברתית מגבירה את היתרונות של פעילות מנטלית. לשחק משחקי מילים עם אנשים אחרים משלב אתגר לשוני עם קוגניציה חברתית.
+אל תוותרו על הבסיס. שינה, תנועה ומפגש עם אנשים משפיעים על ההרגשה שלכם כל יום, ושום חידה לא מחליפה אותם.
 
-אל תזניחו את הבסיס. שום כמות של משחקי מילים לא מפצה על חוסר שינה, אורח חיים יושבני, תזונה לקויה או בידוד חברתי. העדויות הטובות ביותר להגנה על בריאות המוח כוללות פעילות גופנית, שינה טובה, קשר חברתי וגירוי מנטלי. משחקי מילים הם חלק אחד מפאזל גדול יותר.`,
+ואל תחפשו מינון. לא מצאתי אף מחקר שקובע כמה דקות של משחקי מילים צריך ביום, אז עשר דקות היום וכלום מחר זה בסדר גמור.`,
       },
       {
         title: 'המסקנה הכנה',
-        content: `אז האם הנוירולוג של אבא שלי צדק?
+        content: `אז "תפתור תשבץ, זה טוב למוח" היא עצה טובה?
 
-כן — עם הסתייגויות.
+כעצה של חבר, בטח. זה זול, זה נעים, ותופעת הלוואי היחידה היא ויכוחים על השאלה אם "קט" זו מילה. (כן, כמו ב"ילד קט".)
 
-משחקי מילים הם לא מגן קסם נגד דעיכה קוגניטיבית. הם לא ימנעו אלצהיימר. הם לא יהפכו אתכם לגאונים. כל מי שמוכר לכם את הטענות האלה מוכר שמן נחש.
+כטענה רפואית, היא הולכת רחוק יותר מהראיות. אימון של מיומנות מסוימת יכול להחזיק שנים, כמו שהראה ACTIVE. אנשים שחיים חיים פעילים מבחינה מחשבתית נמצאים בממוצע במצב טוב יותר, ויכולות להיות לכך הרבה סיבות. ואני לא מכיר מחקר שמראה שמשחקי מילים מונעים אלצהיימר או סוג אחר של דמנציה.
 
-אבל אתגור קבוע של המוח עם משימות שפה מורכבות — במיוחד בשילוב עם פעילות גופנית, קשר חברתי וצורות אחרות של גירוי מנטלי — הוא אחד הדברים הטובים ביותר המגובים בעדויות שאפשר לעשות לבריאות קוגניטיבית ארוכת טווח. גודלי האפקט בינוניים, לא מופלאים. ההגנה סבירותית, לא מובטחת. אבל היא אמיתית.
-
-אבא שלי עכשיו משחק משחקי מילים 20 דקות כל בוקר. הוא נורא בהם, בכנות. פעם הוא בילה ארבע דקות בניסיון להחליט אם "קט" זו מילה אמיתית.
-
-אבל הוא עושה משהו טוב למוח שלו. ובניגוד להרבה עצות בריאות, זו אחת שבאמת מרגישה כמו כיף — אפילו לגבר שהבידור הקודם שלו היה סידור מדף התבלינים לפי סדר א"ב.
-
-שחקו את משחקי המילים שלכם. אתגרו את עצמכם. רק אל תאמינו למי שאומר לכם שזה נס. המדע האמיתי צנוע יותר, מורכב יותר, ובסופו של דבר אמין יותר מההייפ.`,
+שחקו את משחקי המילים שלכם. אתגרו את עצמכם. רק אל תאמינו למי שמוכר אותם בתור טיפול. המדע צנוע יותר מההייפ, ובגלל זה אני סומך עליו יותר.`,
+      },
+      {
+        content: `מקורות:
+- [תוצאות ניסוי ACTIVE אחרי עשר שנים, Journal of the American Geriatrics Society (2014)](https://doi.org/10.1111/jgs.12607)
+- [Stern: רזרבה קוגניטיבית, Lancet Neurology (2012)](https://doi.org/10.1016/S1474-4422%2812%2970191-6)
+- [רזרבה ודמנציה: ניתוח של 22 מחקרים, Psychological Medicine (2006)](https://doi.org/10.1017/S0033291705006264)
+- [זיהוי מילים אצל שחקני סקרבל תחרותיים, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [מומחי סקרבל ומטלת סמלים, Frontiers in Human Neuroscience (2016)](https://doi.org/10.3389/fnhum.2016.00564)
+- [אימון ממוחשב אצל מבוגרים בריאים: סקירה של 52 ניסויים, PLoS Medicine (2014)](https://doi.org/10.1371/journal.pmed.1001756)
+- [סקירת Cochrane על אימון קוגניטיבי ממוחשב (2020)](https://doi.org/10.1002/14651858.CD012277.pub3)
+- [ועדת הסחר הפדרלית בארה"ב: הסדר Lumosity (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -269,130 +254,124 @@ Play your word games. Challenge yourself. Just don't believe anyone who tells yo
 
   sv: {
     title: 'Min pappas neurolog sa åt honom att spela ordspel. Så jag grävde i forskningen.',
-    subtitle: 'Vad studier med 19 000 deltagare faktiskt säger om ordspel och hjärnhälsa. Spoiler: det är mer nyanserat än klickbetesrubrikerna.',
+    heading: 'Är ordspel bra hjärnträning? Det här fann studierna',
+    subtitle: 'Vad de stora studierna om hjärnträning och ordpussel fann, och var de tar slut. Spoiler: det är mer nyanserat än klickbetesrubrikerna.',
     category: 'Hjärnhälsa',
     readTime: '12 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Besatt ordspelsspelare, amatörneurovetenskap-läsare, och personen som faktagranskar varje påstående om "hjärnträning" innan hen delar det.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `I oktober förra året kom min pappa hem från ett neurologbesök med ett recept jag inte hade väntat mig. Ingen ny medicin. Ingen skanning. Hans neurolog sa åt honom att spela ordspel.
+        content: `"Lös ett korsord, det är bra för hjärnan." De flesta av oss har hört någon variant av det från en släkting, en tidning eller en affisch i ett väntrum. Det låter rimligt, det är ett trevligt råd, och det kommer nästan aldrig med en källa.
 
-"Det är bra för hjärnan," sa doktorn tydligen. "Gör korsord, spela Scrabble, vad som helst med ord."
+Jag älskar ordspel, så jag skulle gärna vilja att det var sant. Just därför litar jag inte riktigt på mig själv i frågan. Jag ville se vad den granskade forskningen säger, utan hjärnträningsapparnas reklamtext och utan andlösa rubriker.
 
-Min pappa (en pensionerad ingenjör som anser att "nöje" är att organisera om sitt verktygsskjul) tittade på mig som om jag äntligen fått rätt efter år av att försvara min ordspelsvana. "Ser du?" sa han. "Det är medicinsk rådgivning nu."
+Den korta versionen: vissa typer av mental träning har effekter som håller i sig, effekterna är smala, och ingen har visat att ett ordspel skyddar mot demens. Den långa versionen är intressantare och kommer här nedanför.
 
-Jag är inte typen som tar en trevlig rekommendation för given. Om en läkare säger åt min pappa att spela ordspel vill jag veta: vad säger bevisen faktiskt? Inte marknadsföringstexten på hjärnträningsappar. Inte de andlösa rubrikerna. Den faktiska peer-reviewed forskningen.
-
-Så jag ägnade två månader åt att läsa studier. Och det jag hittade är mer intressant, och mer ärligt, än vad varken hypen eller skepticismen antyder.`,
+En sak först. Om du är orolig för ditt eget minne eller för någon i familjen, gå till en läkare. En artikel kan inte undersöka någon.`,
       },
       {
-        title: 'ACTIVE-studien: 19 078 personer, 10 års data',
-        content: `Låt oss börja med den största studien, för det är den som citeras (och feltolkas) oftast.
+        title: 'ACTIVE-studien: 2 832 personer, 10 års uppföljning',
+        content: `Vi börjar med studien som citeras oftast, och som också förvrängs oftast.
 
-ACTIVE-studien (Advanced Cognitive Training for Independent and Vital Elderly), publicerad i Journal of the American Geriatrics Society, följde 19 078 deltagare under 10 år. Det är en av de största randomiserade kontrollerade studierna som någonsin genomförts om kognitiv träning.
+ACTIVE (Advanced Cognitive Training for Independent and Vital Elderly) var [ett randomiserat försök med 2 832 frivilliga](https://doi.org/10.1111/jgs.12607), i snitt ungefär 74 år gamla när det började. Resultaten efter tio år publicerades i Journal of the American Geriatrics Society.
 
-Deltagarna delades in i grupper som fick träning i minne, logiskt tänkande eller bearbetningshastighet. Varje grupp fick 10 sessioner på 60-75 minuter.
+Deltagarna fick tio träningspass i en av tre saker: minne, logiskt tänkande eller bearbetningshastighet.
 
-Här är vad de faktiskt hittade:
+Vad såg man efter tio år?
 
-Varje typ av träning förbättrade prestationen inom sitt specifika område. Logikträning gjorde folk bättre på logikuppgifter. Hastighetsträning gjorde folk snabbare.
+Grupperna som hade tränat logik och hastighet var fortfarande bättre på just det de hade övat. I minnesgruppen höll förbättringen inte i sig. De som hade tränat uppgav också att de klarade vardagens sysslor med mindre försämring än de andra.
 
-Effekterna höll i sig. Vid 10-årsuppföljningen visade personerna i logik- och hastighetsgrupperna fortfarande förbättringar.
+Två detaljer brukar försvinna när studien återberättas. Den första är att förbättringen var specifik. Den som övade logik blev bättre på logik. Den andra är att det inte fanns några ordspel i försöket. Deltagarna gjorde strukturerad träning som forskare hade tagit fram, så ACTIVE kan inte användas som bevis för att Boggle eller Scrabble gör någon nytta.
 
-Men förbättringarna var till stor del domänspecifika. Att bli bättre på logikpussel gjorde dig inte automatiskt bättre på att komma ihåg var du lade nycklarna.
-
-Det här är resultatet som båda sidor i debatten tenderar att ignorera. Hjärnträningsföretagen vill berätta att det gör dig smartare på allt. Skeptikerna vill berätta att det inte gör någonting. Sanningen ligger mitt emellan: kognitiv träning fungerar, men den fungerar specifikt, inte magiskt.`,
+Studien säger ändå något fint: äldre personer kan lära sig en mental färdighet och behålla den länge.`,
       },
       {
-        title: 'Kognitiv reserv: Den verkliga anledningen till att din hjärna vill ha utmaningar',
-        content: `Så om ordspel inte gör dig universellt smartare, varför rekommenderar neurologer dem?
+        title: 'Kognitiv reserv: därför dyker pussel alltid upp i samtalet',
+        content: `Varför kommer pussel på tal varje gång någon pratar om att åldras väl? Oftast på grund av en idé som kallas kognitiv reserv.
 
-Svaret ligger i ett koncept som kallas kognitiv reserv. Tänk på det som din hjärnas sparkonto.
+Yaakov Stern vid Columbia University är en av de forskare som förknippas mest med den. Två personer kan ha liknande förändringar i hjärnan, och ändå klarar den ena vardagen mycket bättre. I [en översikt från 2012](https://doi.org/10.1016/S1474-4422%2812%2970191-6) beskriver Stern befolkningsstudier som tyder på att utbildning, arbete och fritidsaktiviteter senare i livet kan bygga på den reserven.
 
-Teorin om kognitiv reserv, utvecklad av forskare som Yaakov Stern vid Columbia University, föreslår att mentalt stimulerande aktiviteter genom livet bygger upp en buffert mot kognitiv nedgång. Det är inte att aktiviteterna förhindrar hjärnans åldrande (det gör de inte). Det är att de ger din hjärna fler alternativa vägar att arbeta med när de primära börjar försämras.
+Det finns siffror också. [En analys av 22 studier med fler än 29 000 personer](https://doi.org/10.1017/S0033291705006264), publicerad 2006, fann att personer med högre reserv hade 46 procent lägre odds att utveckla demens.
 
-Föreställ dig två personer med samma mängd åldersrelaterade hjärnförändringar på MRI. En har ägnat årtionden åt mentalt stimulerande arbete: läsning, pussel, språkinlärning. Den andra har inte det. Den första personen kanske inte visar några symptom på kognitiv nedgång medan den andra redan kämpar. Samma hjärnskador, olika utfall.
+Det är en stor skillnad, så det är värt att titta på vad som ingår: utbildning, yrke, IQ och mentala aktiviteter, allt tillsammans. Det är dessutom ett samband. Människor med lång utbildning och intressanta jobb skiljer sig från andra på många sätt, och pussel är en mycket liten del av bilden.
 
-En meta-analys i Psychological Medicine (2012) granskade 29 000 individer och fann att högre kognitiv reserv var förknippad med 46% lägre risk att utveckla demens.
-
-Fyrtiosex procent. Det är ingen avrundningsfel. Det är en meningsfull skyddande effekt.
-
-Och här är nyckeldetaljen: ordspel, korsord och språkbaserade pussel dyker konsekvent upp i kategorin "fritidsaktiviteter" som bidrar till kognitiv reserv. Inte för att de är magiska, utan för att de faktiskt är mentalt krävande på ett sätt som att titta på TV inte är.`,
+Det är alltså rimligt att se ordspel som en av många hobbyer som håller huvudet igång. Hur mycket spelet bidrar med på egen hand vet ingen.`,
       },
       {
-        title: 'Vad ordspel faktiskt tränar (och vad de inte gör)',
-        content: `Låt oss vara specifika om vad som händer i din hjärna under ett ordspel, för "hjärnträning" är så vagt att det nästan är meningslöst.
+        title: 'Vad du övar på när du spelar (och vad du inte övar på)',
+        content: `"Hjärnträning" är så vagt att det nästan saknar betydelse. Så här är vad en omgång Boggle eller Scrabble kräver av dig, sett från spelarens stol:
 
-När du spelar ett ordspel som Boggle eller Scrabble engagerar du samtidigt:
+Att plocka fram ord snabbt. Du kan tusentals ord, och spelet går ut på att hitta dem innan tiden tar slut.
 
-Lexikal hämtning, alltsa att dra upp ord ur ditt mentala lexikon i hög hastighet. Det är samma system du använder när du försöker hitta rätt ord i ett samtal, och det är en av de första sakerna som saktar ner med åldern.
+Att hålla flera möjligheter i huvudet. Du minns ett tänkbart ord medan du kollar om nästa bokstav ger ett längre.
 
-Arbetsminne: att hålla flera bokstavskombinationer i huvudet medan du utvärderar dem. Din fonologiska loop (den del av hjärnan som "ljudar ut" ord internt) kör på full kapacitet.
+Att välja var du ska leta. När är hörnet tomt, och när är det dags att gå vidare?
 
-Exekutiv funktion: att bestämma var du ska fokusera uppmärksamheten, när du ska överge en sökväg och prova en annan, hantera din tid.
+Att se mönster. Ändelser som "NING" och "HET" börjar sticka ut, och de leder dig till längre ord.
 
-Mönsterigenkänning: att upptäcka bokstavskombinationer som ofta förekommer i ord och använda dessa mönster för att styra din sökning.
+Med övning blir du bättre på allt detta i spelet. Smittar det av sig på resten av livet? Den bästa ledtråden kommer från experter. [En studie av tävlingsspelare i Scrabble](https://doi.org/10.3758/s13421-011-0137-5) fann att de skilde sig från andra i färdigheter som hör till spelet, till exempel att lösa anagram. I [en senare studie](https://doi.org/10.3389/fnhum.2016.00564) fick experter en uppgift med symboler i stället för ord. Trots åratal av träning var de varken snabbare eller säkrare än alla andra.
 
-Vad ordspel INTE tränar: spatial navigation, matematiskt resonemang, social kognition eller motoriska färdigheter. De är inte ett komplett kognitivt träningsprogram.
-
-Men de saker de faktiskt tränar? Det är precis de kognitiva funktionerna som spelar störst roll för daglig självständighet när vi åldras. Att hitta rätt ord. Att hålla en tanke i huvudet tillräckligt länge för att agera på den. Att fatta beslut under tidspress.`,
+Så brukar övning fungera. Man blir bra på det man gör. Bicepscurls gör dig inte till en bättre löpare, och ett ordspel lär knappast påminna dig om var nycklarna ligger.`,
       },
       {
         title: 'Lumosity-uppgörelsen: När "hjärnträning" gick för långt',
-        content: `Jag måste prata om Lumosity, för det är elefanten i varje hjärnträningskonversation.
+        content: `Jag måste nämna Lumosity, för det är en stor anledning till att folk himlar med ögonen åt hjärnträning.
 
-2016 gick Lumositys moderbolag Lumos Labs med på att betala 2 miljoner dollar för att lösa anklagelser från Federal Trade Commission om att de hade vilselett konsumenter med ogrundade påståenden. Specifikt hävdade de att deras spel kunde hjälpa användare att prestera bättre på jobbet och i skolan, minska eller fördröja kognitiv försämring, och skydda mot Alzheimers.
+I januari 2016 gick företaget bakom, Lumos Labs, med på att betala 2 miljoner dollar för att göra upp om [anklagelser från USA:s konsumentmyndighet FTC](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program). Reklamen hade antytt att spelen kunde hjälpa folk att prestera bättre på jobbet och i skolan och hålla minnesförlust och demens borta. Enligt FTC utnyttjade företaget konsumenternas rädsla för åldersrelaterad kognitiv nedgång, och det saknade forskning som stödde reklamen.
 
-FTC:s klagomål var rakt på sak: Lumos Labs "utnyttjade konsumenternas rädsla för åldersrelaterad kognitiv nedgång." Och de hade inte bevisen att backa upp det.
+Lärdomen är användbar för varje spel som har en hjärna på ikonen. Lovar någon att en app skyddar ditt minne? Fråga vilken studie som testade just den appen, vilka som deltog och vad man mätte. Om svaret är en bild på ett lysande huvud kan du stänga fliken.
 
-Men här är vad jag tror går förlorat i Lumosity-bakslaget: problemet var inte att hjärnträning är värdelöst. Problemet var att ett företag gjorde specifika, storslagna påståenden de inte kunde stödja. "Vår app förhindrar Alzheimers" är väldigt annorlunda från "regelbunden mental utmaning med komplexa språkuppgifter bidrar till kognitiv reserv."
-
-Det första påståendet är marknadsföringsnonsens. Det andra stöds faktiskt av bevis.
-
-Det är som skillnaden mellan ett kosttillskottsföretag som hävdar att deras piller botar cancer kontra en läkare som rekommenderar att du äter grönsaker. Kvacksalvaren ogiltigförklarar inte det riktiga rådet.`,
+Det gäller även webbplatser med ordspel. LexiClash är ett spel. Vi påstår inte att det gör något för din hälsa.`,
       },
       {
-        title: 'Vad meta-analyserna faktiskt drar för slutsatser',
-        content: `Eftersom jag vet att "jag läste några studier" inte är övertygande, här är vad de storskaliga genomgångarna av bevisen konsekvent säger:
+        title: 'Vad de stora översikterna kommer fram till',
+        content: `Enstaka studier kan leda fel. Därför finns det forskare som samlar många studier och tittar på hela högen.
 
-En meta-analys från 2019 i Neuropsychology Review undersökte 52 studier om kognitiv träning hos friska äldre vuxna. Deras resultat: träning producerade pålitliga förbättringar i de övade uppgifterna, med måttliga effektstorlekar. Överföring till oövade uppgifter var mindre men fortfarande statistiskt signifikant.
+[En översikt från 2014 av 52 försök](https://doi.org/10.1371/journal.pmed.1001756) i PLoS Medicine granskade datoriserad träning hos friska äldre, sammanlagt 4 885 personer. Den samlade nyttan var verklig men liten. Man såg ingen signifikant effekt på uppmärksamhet eller exekutiva funktioner, alltså sådant som planering och självkontroll. Två resultat är besvärliga för apptillverkarna: att träna på egen hand hemma fungerade inte, och det gjorde inte heller träning mer än tre gånger i veckan.
 
-Cochrane-granskningen (2020), i princip guldstandarden för medicinska evidensgenomgångar, tittade på datoriserad kognitiv träning under 12 eller fler veckor. De fann att det förmodligen förbättrar övergripande kognition och kan förbättra verbalt minne, men noterade att evidenskvaliteten var måttlig.
+[En Cochrane-översikt från 2020](https://doi.org/10.1002/14651858.CD012277.pub3) var ännu försiktigare. Den fann belägg av låg kvalitet för små förbättringar direkt efter träningen, skrev att det är osäkert om de har någon praktisk betydelse och hittade inga belägg för att de fanns kvar ett år senare.
 
-Lägg märke till språket: "förmodligen förbättrar," "kan förbättra," "förknippad med minskad risk." Det här är försiktig vetenskap som talar. De säger inte att ordspel är ett botemedel. De säger att det finns en verklig, mätbar signal i datan. Bara inte miraklet som marknadsförarna lovade.`,
+Båda översikterna handlar om träningsprogram på dator. Ordspel var inte ämnet, så de varken bevisar eller utesluter något om ditt korsord. Men de är ett gott skäl att ha blygsamma förväntningar.`,
       },
       {
-        title: 'Praktiska rekommendationer: Vad bör du faktiskt göra?',
-        content: `Baserat på allt jag har läst, här är vad jag skulle säga till min pappa, och vad jag skulle säga till dig:
+        title: 'Praktiska råd: vad jag skulle göra med allt det här',
+        content: `Spela för att du tycker om det. När beläggen är så här försiktiga är det nöjet du kan räkna med.
 
-Spela ordspel, men spela inte BARA ordspel. Kognitiv reserv gynnas av variation. Blanda ordspel med andra mentalt stimulerande aktiviteter: lär dig ett språk, spela ett musikinstrument, gör mattepussel, ta upp ett strategispel.
+Behåll lite motstånd. Lätta omgångar blir helt enkelt tråkiga. Prova en kortare timer, bara ord på minst fem bokstäver, eller en motståndare som brukar vinna över dig.
 
-Utmana dig själv. Studierna visar konsekvent att fördelarna kommer från ansträngande bearbetning, inte lätt upprepning. Om du krossar varje pussel på autopilot minskar den kognitiva nyttan. Öka svårighetsgraden. Sätt tidsgränser. Spela mot bättre motståndare.
+Spela med andra när det går. En match i veckan med en vän eller en förälder är en bra ursäkt för att prata, och det är roligare än en lång svit på egen hand.
 
-Frekvens är viktigare än längd. Att spela 15-20 minuter dagligen verkar vara mer fördelaktigt än maratonsessioner en gång i veckan. Din hjärna svarar på regelbunden utmaning, inte tillfällig intensitet.
+Blanda dina hobbyer. Den som bara löser ordpussel blir bra på ordpussel. Lär dig några ackord, prova ett språk eller ta upp ett strategispel.
 
-Socialt spelande ger en bonus. Forskningen visar konsekvent att social interaktion förstärker fördelarna med mental aktivitet. Att spela ordspel med andra människor kombinerar språklig utmaning med social kognition.
+Låt det inte tränga undan grunderna. Sömn, rörelse och att träffa folk påverkar hur du mår varje dag, och inget pussel ersätter det.
 
-Försumma inte grunderna. Ingen mängd ordspel kompenserar för sömnbrist, stillasittande, dålig kost eller social isolering. De bästa bevisen för att skydda hjärnhälsan involverar fysisk träning, god sömn, sociala kontakter OCH mental stimulans.
+Leta inte efter en dos. Jag har inte hittat någon studie som anger ett antal minuter ordspel om dagen, så tio minuter i dag och inga i morgon går utmärkt.
 
-Börja nu, oavsett ålder. Forskningen om kognitiv reserv antyder att det aldrig är för tidigt eller för sent att börja bygga din buffert.`,
+Ta en paus när det slutar vara kul. Ordspelet finns kvar nästa vecka.
+
+Och läs studierna du hör talas om, eller åtminstone sammanfattningen. Fråga vilka som deltog, hur länge det pågick och vad man jämförde med. Det tar fem minuter och avslöjar de flesta överdrifter.`,
       },
       {
         title: 'Den ärliga slutsatsen',
-        content: `Så hade min pappas neurolog rätt?
+        content: `Så är "lös ett korsord, det är bra för hjärnan" ett bra råd?
 
-Ja — med förbehåll.
+Som vänligt råd, absolut. Det är billigt, det är trevligt, och den enda biverkningen är diskussioner om huruvida QI är ett riktigt ord. (I engelsk Scrabble är det godkänt.)
 
-Ordspel är inget magiskt skydd mot kognitiv nedgång. De kommer inte att förhindra Alzheimers. De kommer inte att göra dig till ett geni. Alla som säljer dig de påståendena säljer ormolja.
+Som medicinskt påstående går det längre än beläggen räcker. Träning av en viss färdighet kan hålla i sig i åratal, det visade ACTIVE. Människor som lever ett mentalt aktivt liv klarar sig i genomsnitt bättre, och det kan ha många orsaker. Och jag känner inte till någon studie som visar att ordspel förebygger Alzheimers sjukdom eller någon annan demens.
 
-Men att regelbundet utmana din hjärna med komplexa språkuppgifter, särskilt i kombination med fysisk träning, sociala kontakter och andra former av mental stimulans, är en av de bästa evidensbaserade sakerna du kan göra för långsiktig kognitiv hälsa. Effektstorlekarna är måttliga, inte mirakulösa. Skyddet är probabilistiskt, inte garanterat. Men det är verkligt.
-
-Min pappa spelar nu ordspel 20 minuter varje morgon. Han är ärligt talat hemsk på dem. Han spenderade en gång fyra minuter på att försöka avgöra om "QI" var ett riktigt ord. (Det är det. Det är en term från kinesisk filosofi. I Sverige skulle vi säga "ki".)
-
-Men han gör något bra för sin hjärna. Och till skillnad från mycket hälsorådgivning är det här ett råd som faktiskt känns roligt — även för en man vars tidigare underhållning var att sortera kryddor i alfabetisk ordning.
-
-Spela dina ordspel. Utmana dig själv. Lita bara inte på den som säger att det är ett mirakel. Den riktiga vetenskapen är mer blygsam, mer nyanserad och i slutändan mer pålitlig än hypen.`,
+Spela dina ordspel. Utmana dig själv. Lita bara inte på den som säljer dem som en behandling. Forskningen är blygsammare än hypen, och just därför litar jag mer på den.`,
+      },
+      {
+        content: `Källor:
+- [ACTIVE-studiens resultat efter tio år, Journal of the American Geriatrics Society (2014)](https://doi.org/10.1111/jgs.12607)
+- [Stern: kognitiv reserv, Lancet Neurology (2012)](https://doi.org/10.1016/S1474-4422%2812%2970191-6)
+- [Reserv och demens: analys av 22 studier, Psychological Medicine (2006)](https://doi.org/10.1017/S0033291705006264)
+- [Ordigenkänning hos tävlingsspelare i Scrabble, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Scrabble-experter och en symboluppgift, Frontiers in Human Neuroscience (2016)](https://doi.org/10.3389/fnhum.2016.00564)
+- [Datoriserad träning hos friska äldre: översikt av 52 försök, PLoS Medicine (2014)](https://doi.org/10.1371/journal.pmed.1001756)
+- [Cochrane-översikt om datoriserad kognitiv träning (2020)](https://doi.org/10.1002/14651858.CD012277.pub3)
+- [USA:s konsumentmyndighet FTC: uppgörelsen med Lumosity (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -402,130 +381,124 @@ Spela dina ordspel. Utmana dig själv. Lita bara inte på den som säger att det
 
   ja: {
     title: '父の神経内科医が「言葉のゲームをしなさい」と言った。だから調べてみた。',
-    subtitle: '19,000人規模の研究が言葉のゲームと脳の健康について本当に言っていること。ネタバレ：クリックベイトの見出しほど単純ではない。',
+    heading: 'ワードゲームは脳トレになる？研究でわかったこと',
+    subtitle: '脳トレとワードパズルの大規模研究で何がわかり、どこまでしかわかっていないのか。ネタバレ：見出しほど単純ではない。',
     category: '脳の健康',
     readTime: '12分で読める',
     authorName: 'Ohad Fisher',
-    authorBio: 'ワードゲーム中毒者、アマチュア脳科学読者、そして「脳トレ」の主張を共有する前に必ずファクトチェックする人間。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `去年の10月、父が神経内科の診察から帰ってきた。予想もしていなかった処方箋を持って。新しい薬ではない。検査でもない。神経内科医は、言葉のゲームをしなさいと言ったのだ。
+        content: `「クロスワードをやるといいよ、脳にいいから」。親戚や雑誌、待合室のポスターから、似たような言葉を聞いたことがある人は多いと思う。もっともらしいし、感じのいいアドバイスだ。ただ、出典がついていることはほとんどない。
 
-「脳にいいんだよ」と医者は言ったらしい。「クロスワードでも、しりとりでも、言葉を使うものなら何でも。」
+私はワードゲームが大好きなので、本当ならうれしい。だからこそ、この話題では自分の判断をあまり信用していない。脳トレアプリの宣伝文や派手な見出しを離れて、査読を受けた研究に何が書かれているのかを確かめたかった。
 
-父は——定年退職した元エンジニアで、「楽しみ」と言えば工具棚の整理整頓だと思っているような人だ——私を見て、長年のワードゲーム趣味がようやく正当化されたかのような顔をした。「ほら」と彼は言った。「今や医療アドバイスだ。」
+短くまとめるとこうなる。頭のトレーニングの中には、効果が長く残るものもある。その効果の範囲は狭い。そして、ワードゲームが認知症を防ぐと示した人はまだいない。長い説明のほうが面白いので、これから順に書いていく。
 
-でも、ここが問題だ。私は気持ちのいい推薦をそのまま鵜呑みにするタイプではない。医者が父に言葉のゲームを勧めたなら、私は知りたい：エビデンスは本当に何を言っているのか？脳トレアプリのマーケティングコピーではなく。息を飲むような見出しではなく。実際の査読済み研究を。
-
-だから2ヶ月かけて論文を読んだ。そして見つけたことは、誇大広告にも懐疑論にも描かれているものより、はるかに興味深く、はるかに正直なものだった。`,
+その前に一つだけ。自分や家族の記憶力が心配なら、医師に相談してほしい。記事に診察はできない。`,
       },
       {
-        title: 'ACTIVE研究：19,078人、10年間のデータ',
-        content: `最も大きな研究から始めよう。最もよく引用され（そして最もよく誤解される）研究だからだ。
+        title: 'ACTIVE研究：2,832人、10年間の追跡',
+        content: `最もよく引用され、最もよく誤解される研究から始めよう。
 
-ACTIVE研究（Advanced Cognitive Training for Independent and Vital Elderly）は、Journal of the American Geriatrics Societyに掲載され、19,078人の参加者を10年間追跡した。認知トレーニングに関して行われた最大規模のランダム化比較試験の一つだ。
+ACTIVE研究（Advanced Cognitive Training for Independent and Vital Elderly）は、[2,832人のボランティアが参加したランダム化比較試験](https://doi.org/10.1111/jgs.12607)だ。開始時の平均年齢は約74歳。10年後の結果がJournal of the American Geriatrics Societyに掲載された。
 
-参加者は記憶、推論、処理速度のトレーニングを受けるグループに分けられた。各グループは60〜75分のセッションを10回受けた。
+参加者は、記憶、推論、処理速度のうちどれか一つについて、10回のトレーニングを受けた。
 
-実際に何が見つかったか：
+10年後はどうなっていたか。
 
-各タイプのトレーニングは、その特定の領域でのパフォーマンスを向上させた。推論トレーニングは推論タスクを向上させた。速度トレーニングは速度タスクを向上させた。
+推論のグループと処理速度のグループは、練習した能力がまだ高いままだった。記憶のグループでは、効果は残っていなかった。また、トレーニングを受けた人たちは、日常の用事をこなす力の低下が少なかったと答えている。
 
-効果は持続した。10年後のフォローアップでも、推論グループと速度グループの人々はまだ改善を示していた。
+この研究が紹介されるとき、たいてい2つの点が抜け落ちる。1つ目は、効果が限定的だったこと。推論を練習した人は、推論が上達した。2つ目は、この試験にワードゲームは一つも含まれていなかったこと。参加者が受けたのは、研究者が設計した体系的なトレーニングだ。だから、ボグルやスクラブルに効果がある証拠としてACTIVEを持ち出すことはできない。
 
-しかし——これが決定的な「しかし」だ——改善は主に領域特異的だった。推論パズルが上手くなっても、鍵をどこに置いたか覚えるのが自動的に上手くなるわけではなかった。
-
-これは議論の両サイドが無視しがちな発見だ。脳トレ企業はすべてにおいて賢くなると言いたい。懐疑論者は何の効果もないと言いたい。真実はその中間にある：認知トレーニングは効果がある。ただし、魔法ではなく、特定の領域において。`,
+それでも、心強い結果ではある。年齢を重ねてからでも頭の技能を身につけ、長く保つことはできるのだ。`,
       },
       {
-        title: '認知予備能：脳がチャレンジを求める本当の理由',
-        content: `では、ワードゲームが万能に頭を良くしないなら、なぜ神経内科医は推奨するのか？
+        title: '認知予備能：パズルの話が必ず出てくる理由',
+        content: `健やかに年を取る話になると、なぜいつもパズルが登場するのか。たいていは「認知予備能」という考え方のためだ。
 
-答えは「認知予備能（Cognitive Reserve）」という概念にある。脳の貯金口座のようなものだと考えてほしい。
+この考え方で特に知られる研究者の一人が、コロンビア大学のヤーコフ・スターンだ。脳に同じような変化があっても、日常生活をずっとうまくこなせる人がいる。スターンは[2012年の総説](https://doi.org/10.1016/S1474-4422%2812%2970191-6)で、教育や仕事、高齢になってからの余暇活動がこの「予備」を増やす可能性を示す、集団を対象にした研究を紹介している。
 
-コロンビア大学のヤーコフ・スターンらが発展させた認知予備能理論は、生涯を通じた知的刺激活動が認知機能低下に対するバッファーを構築すると提唱している。活動が脳の老化を防ぐわけではない——防げない。しかし、主要な経路が衰え始めたときに使える代替経路を、より多く脳に与えるのだ。
+数字もある。2006年に発表された[22件の研究、29,000人以上を対象にした分析](https://doi.org/10.1017/S0033291705006264)では、予備能の高い人は認知症になるオッズが46%低かった。
 
-MRIで同じ程度の加齢性脳変化がある2人を想像してほしい。一人は数十年にわたり知的刺激のある活動——読書、パズル、語学学習——をしてきた。もう一人はしていない。最初の人は認知機能低下の症状を示さないかもしれないが、2人目はすでに困難を抱えている。同じ脳の変化、異なる結果。
+大きな差だ。だから、その中身を見ておきたい。ここでいう予備能には、教育、職業、IQ、知的な活動がまとめて含まれている。しかも、示されたのは関連だけだ。長く教育を受け、面白い仕事をしている人は、ほかにもいろいろな点で違っている。パズルは全体のごく小さな一部にすぎない。
 
-Psychological Medicine（2012年）のメタアナリシスは29,000人をレビューし、高い認知予備能は認知症発症リスクの46%低下と関連していることを発見した。
-
-46パーセント。これは丸め誤差ではない。意味のある防御効果だ。
-
-そして重要な詳細：ワードゲーム、クロスワード、言語ベースのパズルは、認知予備能に寄与する「余暇活動」カテゴリに一貫して登場する。魔法だからではなく、テレビを見ることとは違い、本当に精神的な努力を要するからだ。`,
+ワードゲームを、頭を使うたくさんの趣味の一つと考えるのは自然だと思う。それだけでどのくらい役に立つのかは、誰にもわかっていない。`,
       },
       {
-        title: 'ワードゲームが実際にトレーニングするもの（しないもの）',
-        content: `ワードゲーム中に脳で何が起きているか、具体的に見てみよう。「脳トレ」はあまりにも漠然としていて、ほぼ意味がないからだ。
+        title: '遊んでいるときに練習していること（していないこと）',
+        content: `「脳トレ」という言葉はあまりに漠然としている。そこで、ボグルやスクラブルの1ラウンドで何をしているのかを、プレイヤーの目線で書いてみる。
 
-ボグルやスクラブルのようなワードゲームをプレイするとき、同時に働いているのは：
+言葉をすばやく引き出す。知っている単語は何千もある。時間切れになる前にそこへたどり着くのがこのゲームだ。
 
-語彙検索——メンタル辞書から素早く単語を引き出す。会話中に適切な言葉を探すときと同じシステムで、年齢とともに最初に遅くなるものの一つだ。
+いくつかの候補を頭に置いておく。一つの単語を覚えたまま、次の文字でもっと長くなるかどうかを確かめる。
 
-ワーキングメモリ——複数の文字の組み合わせを頭の中に保持しながら評価する。音韻ループ（脳の中で言葉を「音にする」部分）がフル稼働している。
+どこを探すか決める。この隅にはもう何もない、と見切りをつけて次へ移る。
 
-実行機能——注意をどこに集中させるか、いつ一つの探索パスを諦めて別のものを試すか、時間をどう管理するかを決定する。
+パターンに気づく。英語ならTHやING、日本語なら「しい」や「ます」。よく出る並びが目に入るようになり、長い単語への手がかりになる。
 
-パターン認識——単語に頻繁に現れる文字の組み合わせを見つけ、そのパターンを使って探索を導く。
+練習すれば、ゲームの中でこれらは上達する。では、生活のほかの場面にも広がるのだろうか。一番の手がかりは上級者の研究だ。[競技スクラブルの選手を調べた研究](https://doi.org/10.3758/s13421-011-0137-5)では、ほかの人との違いは、アナグラムを解くといったスクラブル特有の技能にあった。[その後の研究](https://doi.org/10.3389/fnhum.2016.00564)では、単語の代わりに記号を使った課題を上級者に出した。何年も集中的に練習してきたのに、速さも正確さもほかの人と変わらなかった。
 
-ワードゲームがトレーニングしないもの：空間ナビゲーション、数学的推論、社会的認知、運動スキル。上腕二頭筋のカールが完全な身体トレーニングでないように、完全な認知トレーニングではない。
-
-しかし、トレーニングするものは？それはまさに、年齢を重ねても日常の自立に最も重要な認知機能だ。適切な言葉を見つけること。考えを行動に移せるだけ長く頭に保持すること。時間的プレッシャーの中で決断すること。`,
+練習とは、たいていそういうものだ。やったことが上手になる。腕の筋トレをしても走るのは速くならないし、ワードゲームをしても鍵の置き場所はおそらく思い出せない。`,
       },
       {
         title: 'Lumosity事件：「脳トレ」が行き過ぎたとき',
-        content: `Lumosityについて話さなければならない。脳トレの話題における「部屋の中の象」だからだ。
+        content: `Lumosityの話は避けて通れない。「脳トレ」と聞いて眉をひそめる人が多い、大きな理由の一つだからだ。
 
-2016年、Lumosityの親会社Lumos Labsは、根拠のない主張で消費者を欺いたとする連邦取引委員会（FTC）の告発を解決するため、200万ドルの支払いに合意した。具体的には、自社のゲームが仕事や学校でのパフォーマンス向上、加齢に伴う認知機能低下の軽減や遅延、アルツハイマー病や認知症からの防御に役立つと主張していた。
+2016年1月、運営会社のLumos Labsは、[米連邦取引委員会（FTC）の訴え](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)を解決するため、200万ドルの支払いに合意した。広告は、ゲームをすれば仕事や勉強の成績が上がり、記憶力の低下や認知症を遠ざけられるかのように伝えていた。FTCによると、同社は加齢による認知機能の低下を恐れる消費者の気持ちにつけ込み、広告を裏付ける科学的根拠を持っていなかった。
 
-FTCの訴状は率直だった：Lumos Labsは「加齢に伴う認知機能低下への消費者の恐怖につけ込んだ。」そして、それを裏付けるエビデンスを持っていなかった。
+この教訓は、アイコンに脳が描かれたすべてのゲームに使える。アプリが記憶力を守ると言われたら、こう聞いてみよう。そのアプリ自体を調べた研究はあるのか。誰が参加したのか。何を測ったのか。返ってきたのが光る頭のイラストだけなら、タブを閉じていい。
 
-しかし、Lumosity批判の中で失われていると思うことがある：問題は脳トレが無駄だということではなかった。問題は、一つの企業が裏付けられない具体的で大げさな主張をしたことだった。「私たちのアプリはアルツハイマーを予防する」は、「複雑な言語タスクで定期的に脳にチャレンジすることは認知予備能に寄与する」とは全く異なる。
-
-前者はマーケティングのナンセンスだ。後者はエビデンスに裏付けられている。
-
-サプリメント企業が自社の錠剤が癌を治すと主張するのと、医者が野菜を食べることを勧めるのとの違いのようなものだ。詐欺師の存在が、本物のアドバイスを無効にするわけではない。`,
+ワードゲームのサイトも例外ではない。LexiClashはゲームだ。健康に効果があるとは言わない。`,
       },
       {
-        title: 'メタアナリシスが実際に結論づけていること',
-        content: `「いくつかの研究を読んだ」では説得力がないのは分かっているので、大規模なエビデンスレビューが一貫して述べていることを紹介する：
+        title: '大規模なレビューの結論',
+        content: `一つの研究だけでは、たまたまの結果に引っぱられることがある。そこで、たくさんの研究を集めて全体を見るのがレビューだ。
 
-2019年のNeuropsychology Reviewのメタアナリシスは、健康な高齢者の認知トレーニングに関する52の研究を調査した。結果：トレーニングは練習したタスクにおいて信頼性のある改善を生み出し、効果量は中程度だった。練習していないタスクへの転移は小さかったが、統計的に有意ではあった。
+PLoS Medicineに載った[52件の試験をまとめた2014年のレビュー](https://doi.org/10.1371/journal.pmed.1001756)は、健康な高齢者4,885人のコンピューターを使ったトレーニングを調べた。全体としての効果は本物だったが、小さかった。注意力や、計画や自制にかかわる実行機能には、有意な効果が見られなかった。アプリを作る側に都合の悪い結果も2つある。自宅で一人で行うトレーニングには効果がなく、週に3回を超えるトレーニングにも効果がなかった。
 
-コクランレビュー（2020年）——基本的に医学的エビデンスレビューのゴールドスタンダード——は、12週間以上のコンピュータ化された認知トレーニングを調査した。全体的な認知をおそらく改善し、言語記憶と心理社会的機能を改善する可能性があると発見したが、エビデンスの質は中程度であると指摘した。
+[2020年のコクランレビュー](https://doi.org/10.1002/14651858.CD012277.pub3)は、さらに慎重だ。トレーニング直後に小さな効果があるかもしれないが、その根拠の質は低い。実際の生活で意味があるかどうかは不確かで、1年後まで続くという証拠は見つからなかった。
 
-言葉遣いに注目してほしい：「おそらく改善する」「改善する可能性がある」「リスク低下と関連している」。これは慎重な科学が語っている。ワードゲームが何かの治療法だとは言っていない。データに本物の、測定可能なシグナルがあると言っている——ただし、マーケターが約束した奇跡ではない。`,
+どちらも、コンピューターの訓練プログラムについてのレビューだ。ワードゲームは対象ではないので、クロスワードの効果を証明も否定もしていない。とはいえ、期待を控えめにしておく理由としては十分だ。`,
       },
       {
-        title: '実践的な推奨：実際に何をすべきか？',
-        content: `読んだすべてに基づいて、父に——そしてあなたに——伝えたいことはこれだ：
+        title: '実践編：これを踏まえてどう遊ぶか',
+        content: `好きだから遊ぶ。根拠がこれだけ控えめなら、確実に手に入るのは楽しさだ。
 
-ワードゲームをしよう。ただし、ワードゲームだけはやめよう。認知予備能は多様性から恩恵を受ける。言語学習、楽器演奏、数学パズル、戦略ゲームなど、他の知的刺激活動と組み合わせよう。
+少し難しくしておく。簡単なラウンドばかりだと、単純に飽きる。制限時間を短くする、5文字以上の単語だけを狙う、いつも負ける相手に挑む。工夫の仕方はいろいろある。
 
-自分にチャレンジしよう。研究は一貫して、効果は努力を要する処理から生まれ、簡単な繰り返しからは生まれないことを示している。すべてのパズルを自動操縦でクリアしているなら、認知的な効果は下がる。難易度を上げよう。制限時間を設けよう。より強い相手と対戦しよう。
+できるときは誰かと遊ぶ。友達や親と週に一度対戦すれば、話すきっかけになる。一人で連続記録を伸ばすより楽しい。
 
-頻度は時間の長さより重要。毎日15〜20分プレイする方が、週に一度のマラソンセッションより有益なようだ。脳は定期的なチャレンジに反応する。
+趣味を混ぜる。ワードパズルだけをしていれば、ワードパズルがうまくなる。楽器のコードをいくつか覚える、新しい言語に触れる、戦略ゲームを始める。違うことをすれば、違うことが上手になる。
 
-ソーシャルプレイはボーナスになる。認知予備能の研究は一貫して、社会的関与が精神活動の利点を増幅させることを示している。他の人とワードゲームをプレイすることは、言語的チャレンジと社会的認知を組み合わせる。
+基本を削らない。睡眠、体を動かすこと、人と会うこと。毎日の調子を左右するのはこちらで、パズルはその代わりにならない。
 
-基本を怠らないこと。どれだけワードゲームをしても、睡眠不足、座りっぱなしの生活、栄養不良、社会的孤立を補うことはできない。脳の健康を守るための最良のエビデンスは、運動、良い睡眠、社会的つながり、そして知的刺激を含む。ワードゲームは大きなパズルの一片だ。
+「1日何分」を探さない。ワードゲームに必要な時間を示した研究は、私が探したかぎり見つからなかった。今日10分、明日はゼロでもかまわない。
 
-年齢に関係なく、今すぐ始めよう。認知予備能の研究は、バッファーの構築を始めるのに早すぎることも遅すぎることもないことを示唆している。`,
+楽しくなくなったら休む。ゲームは来週もそこにある。
+
+そして、話題の研究を見かけたら、せめて要約を読んでみる。誰が参加したのか、どのくらいの期間か、何と比べたのか。5分もあれば、大げさな話の多くは見抜ける。`,
       },
       {
         title: '正直な結論',
-        content: `では、父の神経内科医は正しかったのか？
+        content: `では、「クロスワードをやるといいよ、脳にいいから」は良いアドバイスなのか。
 
-はい——ただし、条件付きで。
+友人としての一言なら、もちろんいいと思う。お金はかからないし、楽しい。副作用といえば、「ぬ」だけで単語と認めるかどうかで言い争いになるくらいだ。（認めない。）
 
-ワードゲームは認知機能低下に対する魔法の盾ではない。アルツハイマーを予防しない。天才にもしない。そのような主張を売りつける人は、インチキを売っている。
+医学的な主張としては、根拠より先に進みすぎている。特定の技能のトレーニングが何年も残ることは、ACTIVEが示した。頭をよく使う生活をしている人は、平均すると良い状態にあることが多い。その理由はいくつも考えられる。そして、ワードゲームがアルツハイマー病やほかの認知症を防ぐと示した研究を、私は知らない。
 
-しかし、複雑な言語タスクで定期的に脳にチャレンジすること——特に運動、社会的つながり、その他の知的刺激と組み合わせて——は、長期的な認知的健康のためにできる、エビデンスに基づいた最良のことの一つだ。効果量は中程度であり、奇跡的ではない。防御は確率的であり、保証されてはいない。しかし、本物だ。
-
-父は今、毎朝20分間ワードゲームをしている。正直言って、ひどい腕前だ。「ヌ」が本当の言葉かどうか4分間悩んでいたことがある。
-
-でも、脳に良いことをしている。そして多くの健康アドバイスとは違い、これは実際に楽しいと感じられるものだ——以前の娯楽がスパイスラックをあいうえお順に並べることだった男性にとっても。
-
-ワードゲームをしよう。自分にチャレンジしよう。ただし、奇跡だと言う人は信じないでほしい。本物の科学は、より控えめで、よりニュアンスがあり、最終的にはハイプよりも信頼できる。`,
+ワードゲームを楽しもう。自分に合った難しさで挑戦しよう。ただし、治療法として売る人は信じないでほしい。科学の言うことは宣伝より控えめだ。だからこそ、私はそちらを信頼している。`,
+      },
+      {
+        content: `出典：
+- [ACTIVE研究の10年後の結果、Journal of the American Geriatrics Society（2014年）](https://doi.org/10.1111/jgs.12607)
+- [Stern：認知予備能、Lancet Neurology（2012年）](https://doi.org/10.1016/S1474-4422%2812%2970191-6)
+- [予備能と認知症：22件の研究の分析、Psychological Medicine（2006年）](https://doi.org/10.1017/S0033291705006264)
+- [競技スクラブル選手の単語認識、Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [スクラブル上級者と記号課題、Frontiers in Human Neuroscience（2016年）](https://doi.org/10.3389/fnhum.2016.00564)
+- [健康な高齢者のコンピューター訓練：52件の試験のレビュー、PLoS Medicine（2014年）](https://doi.org/10.1371/journal.pmed.1001756)
+- [コンピューターを使った認知トレーニングのコクランレビュー（2020年）](https://doi.org/10.1002/14651858.CD012277.pub3)
+- [米連邦取引委員会：Lumosityの和解（2016年）](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -535,126 +508,122 @@ FTCの訴状は率直だった：Lumos Labsは「加齢に伴う認知機能低�
 
   ru: {
     title: 'Невролог моего отца сказал ему играть в словесные игры. Поэтому я провел исследование.',
-    subtitle: 'Что на самом деле говорят исследования с участием 19 000 человек о словесных играх и здоровье мозга. Спойлер: это сложнее, чем обещают сенсационные заголовки.',
+    heading: 'Тренируют ли словесные игры мозг? Что нашли исследования',
+    subtitle: 'Что нашли крупные исследования о тренировке мозга и словесных головоломках и где они останавливаются. Спойлер: всё сложнее, чем обещают сенсационные заголовки.',
     category: 'Здоровье мозга',
     readTime: '10 мин чтения',
     authorName: 'Ohad Fisher',
-    authorBio: 'Одержимый игрок в словесные игры, любитель нейронауки и человек, который проверяет каждое утверждение о «тренировке мозга» перед тем, как его рассказать.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `В прошлом октябре мой отец вернулся из кабинета невролога с рецептом, который я не ожидал. Не новое лекарство. Не сканирование мозга. Невролог сказал ему играть в словесные игры.
+        content: `«Разгадывай кроссворды, это полезно для мозга». Почти каждый слышал что-то подобное от родственника, из журнала или с плаката в очереди к врачу. Звучит разумно, совет приятный, и почти никогда к нему не прилагается источник.
 
-«Это полезно для мозга, — сказал врач. — Разгадывай кроссворды, играй в Эрудит, что угодно со словами».
+Я люблю словесные игры, поэтому был бы рад, окажись это правдой. Именно поэтому в этой теме я себе не очень доверяю. Мне хотелось посмотреть, что говорят рецензируемые исследования, без рекламных текстов приложений для мозга и без захватывающих заголовков.
 
-Мой отец — пенсионер-инженер, для которого «развлечение» — это переорганизовать свой набор инструментов — посмотрел на меня так, как будто я наконец был оправдан после лет защиты своей привычки к словесным играм. «Видишь?» — сказал он. «Теперь это медицинский совет».
+Короткая версия такая. Некоторые виды умственной тренировки дают эффект, который держится долго. Эффект этот узкий. И никто пока не показал, что игра в слова защищает от деменции. Длинная версия интереснее, она ниже.
 
-Но я не из тех, кто принимает хорошие рекомендации на веру. Если врач говорит моему отцу играть в словесные игры, я хочу знать: что на самом деле говорят доказательства? Не маркетинговый текст из приложений для тренировки мозга. Не захватывающие заголовки. Реальные рецензируемые исследования.
-
-Я потратил два месяца на чтение статей. И то, что я обнаружил, намного интереснее и честнее, чем говорят либо сторонники, либо скептики.`,
+Но сначала одно важное замечание. Если тебя беспокоит память, своя или кого-то из близких, иди к врачу. Статья никого осмотреть не может.`,
       },
       {
-        title: 'Исследование ACTIVE: 19 078 участников, 10 лет данных',
-        content: `Давай начнем с самого крупного исследования, потому что оно цитируется (и неправильно интерпретируется) чаще всего.
+        title: 'Исследование ACTIVE: 2832 участника, 10 лет наблюдения',
+        content: `Давай начнём с работы, которую цитируют чаще всего и чаще всего искажают.
 
-Исследование ACTIVE (Advanced Cognitive Training for Independent and Vital Elderly) было опубликовано в Journal of the American Geriatrics Society и отслеживало 19 078 участников в течение 10 лет. Это одно из крупнейших рандомизированных контролируемых исследований когнитивного тренинга из когда-либо проведённых.
+ACTIVE (Advanced Cognitive Training for Independent and Vital Elderly) — это [рандомизированное исследование с 2832 добровольцами](https://doi.org/10.1111/jgs.12607). В начале им было в среднем около 74 лет. Результаты через десять лет вышли в Journal of the American Geriatrics Society.
 
-Участники были разделены на группы, которые получали тренинг памяти, логического мышления или скорости обработки. Каждая группа получила 10 сеансов по 60–75 минут.
+Участники прошли десять занятий по одному из трёх направлений: память, логическое мышление или скорость обработки информации.
 
-Вот что они действительно обнаружили:
+Что увидели через десять лет?
 
-Каждый тип тренинга улучшил производительность в своей специфической области. Тренинг логики делал людей лучше в логических задачах. Тренинг скорости делал их быстрее.
+Группы логики и скорости по-прежнему лучше справлялись с тем, что тренировали. В группе памяти эффект не сохранился. Кроме того, те, кто прошёл тренировку, сообщали о меньшем ухудшении в повседневных делах.
 
-Эффекты сохранялись. При 10-летнем наблюдении люди в группах логики и скорости всё ещё показывали улучшения.
+При пересказе обычно теряются две детали. Первая: улучшения были узкими. Кто тренировал логику, стал лучше решать логические задачи. Вторая: словесных игр в исследовании не было вообще. Участники занимались по программе, которую составили учёные, поэтому ACTIVE нельзя приводить как доказательство пользы Boggle или «Эрудита».
 
-Но — и это решающее «но» — улучшения были в основном специфичны для области. Лучше решать логические головоломки не означает автоматически лучше помнить, где ты оставил ключи.
-
-Это вывод, который обе стороны дебатов обычно игнорируют. Компании по тренировке мозга хотят сказать, что это делает тебя умнее во всём. Скептики хотят сказать, что это ничего не делает. Истина посередине: когнитивный тренинг работает, но работает специфично, а не волшебно.`,
+И всё же вывод из него хороший: в пожилом возрасте можно освоить умственный навык и надолго его сохранить.`,
       },
       {
-        title: 'Когнитивный резерв: почему твой мозг хочет вызова',
-        content: `Итак, если словесные игры не делают тебя универсально умнее, почему неврологи их рекомендуют?
+        title: 'Когнитивный резерв: почему в этом разговоре всегда всплывают головоломки',
+        content: `Почему о головоломках вспоминают каждый раз, когда речь идёт о здоровой старости? Обычно из-за идеи, которая называется когнитивным резервом.
 
-Ответ в концепции, называемой когнитивным резервом. Думай об этом как о сберегательном счёте для твоего мозга.
+Один из учёных, с которыми её связывают чаще всего, — Яаков Стерн из Колумбийского университета. У двух людей могут быть похожие изменения в мозге, но один справляется с повседневной жизнью гораздо лучше другого. В [обзоре 2012 года](https://doi.org/10.1016/S1474-4422%2812%2970191-6) Стерн описывает популяционные исследования, по которым образование, работа и досуг в пожилом возрасте могут увеличивать этот резерв.
 
-Теория когнитивного резерва, разработанная исследователями вроде Яакова Штерна из Колумбийского университета, предполагает, что интеллектуально стимулирующая деятельность на протяжении жизни создает буфер против когнитивного спада. Это не означает, что деятельность предотвращает старение мозга — она не предотвращает. Но она даёт твоему мозгу альтернативные пути для работы, когда первичные пути начинают деградировать.
+Есть и цифры. [Анализ 22 исследований, в которых участвовало более 29 000 человек](https://doi.org/10.1017/S0033291705006264), вышел в 2006 году. У людей с более высоким резервом шансы на развитие деменции были на 46% ниже.
 
-Представь двух людей с одинаковым объёмом возрастных изменений мозга на МРТ. Один провёл десятилетия в интеллектуально стимулирующих занятиях — чтение, головоломки, изучение языков. Другой — нет. Первый человек может не показывать никаких признаков когнитивного спада, в то время как второй уже испытывает трудности. Один и тот же мозговой ущерб, разные результаты.
+Разница большая, поэтому стоит посмотреть, что в неё вошло: образование, профессия, IQ и умственные занятия, всё вместе. И это только связь. Люди с долгой учёбой и интересной работой отличаются от остальных очень многим, а головоломки занимают в этой картине совсем маленькое место.
 
-Метаанализ в Psychological Medicine (2012) рассмотрел 29 000 человек и обнаружил, что более высокий когнитивный резерв был связан с 46% снижением риска развития деменции.
-
-46 процентов. Это не ошибка округления. Это значительный защитный эффект.
-
-И вот ключный момент: словесные игры, кроссворды и языковые головоломки постоянно появляются в категории «досуговой деятельности», которая способствует когнитивному резерву. Не потому, что они волшебные, а потому, что они действительно требуют умственных усилий, в отличие от просмотра телевизора.`,
+Так что словесную игру разумно считать одним из многих хобби, которые занимают голову. Сколько она даёт сама по себе, не знает никто.`,
       },
       {
-        title: 'Что словесные игры действительно тренируют (и что нет)',
-        content: `Давай будем конкретны. Когда ты играешь в словесную игру вроде Boggle или Эрудита, ты одновременно задействуешь:
+        title: 'Что ты тренируешь, когда играешь (и что нет)',
+        content: `«Тренировка мозга» — понятие расплывчатое, поэтому вот чего требует раунд Boggle или «Эрудита», если смотреть глазами игрока:
 
-Лексическую выборку — быстрое извлечение слов из своего словарного запаса. Это та же система, которую ты используешь, пытаясь подобрать нужное слово в разговоре, и это одна из первых функций, которая замедляется с возрастом.
+Быстро доставать слова. Ты знаешь тысячи слов, и вся игра в том, чтобы добраться до них раньше таймера.
 
-Оперативную память — удержание нескольких комбинаций букв в голове, пока ты их оцениваешь. Твой фонологический цикл (часть мозга, которая «озвучивает» слова внутренне) работает на полной мощности.
+Держать в голове несколько вариантов. Помнишь одно возможное слово и проверяешь, не даст ли следующая буква слово подлиннее.
 
-Исполнительные функции — решение о том, куда сосредоточить внимание, когда отказаться от одного пути и попробовать другой, управление временем.
+Выбирать, где искать. Когда угол уже пуст и пора двигаться дальше?
 
-Распознавание паттернов — выявление частых комбинаций букв и использование этих паттернов для направления поиска.
+Замечать закономерности. Окончания вроде «ОСТЬ» и «ЕНИЕ» начинают бросаться в глаза и подсказывают длинные слова.
 
-Что словесные игры не тренируют: пространственную навигацию, математику, социальное познание или моторные навыки. Как сгибание бицепса — это не полная физическая тренировка.
+С практикой всё это в игре получается лучше. А переходит ли навык в остальную жизнь? Лучшую подсказку дают эксперты. [Исследование турнирных игроков в Scrabble](https://doi.org/10.3758/s13421-011-0137-5) показало, что от других людей они отличаются навыками самой игры, например умением решать анаграммы. В [более поздней работе](https://doi.org/10.3389/fnhum.2016.00564) экспертам дали задание с символами вместо слов. Несмотря на годы упорной практики, они оказались не быстрее и не точнее остальных.
 
-Но то, что они тренируют? Это именно те когнитивные функции, которые больше всего важны для ежедневной независимости с возрастом. Найти правильное слово. Удержать мысль в голове достаточно долго, чтобы на ней действовать. Принимать решения под временным давлением.`,
+Обычно практика так и работает. Ты становишься лучше в том, что делаешь. Сгибания на бицепс не научат быстро бегать, а игра в слова вряд ли подскажет, где лежат ключи.`,
       },
       {
         title: 'Скандал Lumosity: когда «тренировка мозга» зашла слишком далеко',
-        content: `Я должен поговорить о Lumosity, потому что это слон в комнате в любом разговоре о тренировке мозга.
+        content: `Я должен сказать о Lumosity, потому что во многом из-за неё люди закатывают глаза при словах «тренировка мозга».
 
-В 2016 году материнская компания Lumosity, Lumos Labs, согласилась выплатить 2 миллиона долларов, чтобы урегулировать обвинения Федеральной торговой комиссии (FTC) в том, что они вводили в заблуждение потребителей необоснованными утверждениями. В частности, они утверждали, что их игры помогают пользователям лучше работать на работе и в школе, снижают или замедляют возрастное когнитивное снижение и защищают от болезни Альцгеймера.
+В январе 2016 года компания Lumos Labs, которая делает Lumosity, согласилась выплатить 2 миллиона долларов, чтобы урегулировать [обвинения Федеральной торговой комиссии США (FTC)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program). Реклама намекала, что игры помогут лучше справляться на работе и в учёбе и отодвинут потерю памяти и деменцию. По словам FTC, компания наживалась на страхе людей перед возрастным снижением когнитивных функций, а научных данных в поддержку рекламы у неё не было.
 
-FTC была откровенна: Lumos Labs «наживались на страхе потребителей перед возрастным снижением когнитивных функций» и не имели доказательств для подтверждения своих утверждений.
+Этот урок пригодится с любой игрой, у которой на иконке нарисован мозг. Если кто-то обещает, что приложение сохранит тебе память, спроси, какое исследование проверяло именно это приложение, кто в нём участвовал и что измеряли. Если в ответ показывают картинку со светящейся головой, закрывай вкладку.
 
-Но вот что, по моему мнению, теряется в отталкивании Lumosity: проблема была не в том, что тренировка мозга бесполезна. Проблема была в том, что одна компания делала конкретные, раздутые заявления, которые не могла подтвердить. «Наше приложение предотвращает Альцгеймер» очень отличается от «регулярный умственный вызов сложными языковыми задачами способствует когнитивному резерву».
-
-Первое — маркетинговая ерунда. Второе подтверждается доказательствами.
-
-Это как разница между компанией, продающей добавки и утверждающей, что их таблетки лечат рак, и врачом, рекомендующим есть овощи. Мошенник не делает честный совет неправильным.`,
+Сайтов со словесными играми это тоже касается. LexiClash — это игра. Мы не утверждаем, что она как-то влияет на здоровье.`,
       },
       {
-        title: 'Что метаанализы действительно заключают',
-        content: `Потому что я знаю, что «я прочитал несколько статей» не убедительно, вот что крупные обзоры доказательств постоянно говорят:
+        title: 'К чему приходят крупные обзоры',
+        content: `Одно исследование может ввести в заблуждение, поэтому учёные собирают много работ и смотрят на них вместе.
 
-Метаанализ 2019 года в Neuropsychology Review изучил 52 исследования когнитивного тренинга у здоровых пожилых людей. Вывод: тренинг дал надёжные улучшения в тренировавшихся задачах с умеренным размером эффекта. Перенос на нетренировавшиеся задачи был меньше, но статистически значим.
+[Обзор 52 испытаний 2014 года](https://doi.org/10.1371/journal.pmed.1001756) в PLoS Medicine изучал компьютерные тренировки у здоровых пожилых людей, всего 4885 человек. Общая польза оказалась настоящей, но маленькой. На внимание и исполнительные функции, то есть планирование и самоконтроль, значимого влияния не нашли. Два вывода особенно неудобны для создателей приложений: самостоятельные занятия дома не работали, и занятия чаще трёх раз в неделю тоже.
 
-Кокрейновский обзор (2020) — по сути, золотой стандарт в обзорах медицинских доказательств — изучил компьютеризованный когнитивный тренинг продолжительностью 12 недель и более. Они обнаружили, что он «вероятно улучшает» общее познание и «может улучшить» вербальную память и психосоциальное функционирование, но отметили, что качество доказательств было умеренным.
+[Кокрейновский обзор 2020 года](https://doi.org/10.1002/14651858.CD012277.pub3) ещё осторожнее. Он нашёл доказательства низкого качества в пользу небольшого эффекта сразу после тренировок, отметил, что его практическое значение неясно, и не нашёл доказательств, что через год от него что-то остаётся.
 
-Обратите внимание на язык: «вероятно улучшает», «может улучшить», «связано со сниженным риском». Это осторожная наука. Они не говорят, что словесные игры — это лекарство. Они говорят, что в данных есть реальный, измеримый сигнал — просто не чудо, которое обещали маркетологи.`,
+Оба обзора посвящены компьютерным программам тренировок. Словесные игры там не изучали, поэтому о твоём кроссворде они ничего не доказывают и не опровергают. Но это хороший повод не ждать слишком многого.`,
       },
       {
-        title: 'Практические рекомендации: что ты действительно должен делать?',
-        content: `На основе всего, что я прочитал, вот что я бы сказал своему отцу и что я бы сказал тебе:
+        title: 'Практические советы: что бы я со всем этим делал',
+        content: `Играй, потому что нравится. Когда доказательства такие скромные, рассчитывать можно прежде всего на удовольствие.
 
-Играй в словесные игры, но не только в них. Когнитивный резерв выигрывает от разнообразия. Комбинируй словесные игры с другой интеллектуально стимулирующей деятельностью: изучай языки, играй на музыкальном инструменте, решай математические головоломки, занимайся стратегическими играми.
+Оставляй немного сложности. Лёгкие раунды просто надоедают. Попробуй таймер покороче, только слова от пяти букв или соперника, который обычно выигрывает.
 
-Бросай себе вызов. Исследования постоянно показывают, что преимущества идут от трудоёмкой обработки, а не от лёгкого повторения. Если ты расправляешься с каждой головоломкой на автопилоте, когнитивное преимущество падает. Увеличь сложность. Установи временные ограничения. Играй против лучших противников.
+Играй с людьми, когда есть возможность. Партия раз в неделю с другом или с кем-то из родителей — хороший повод поговорить, и это веселее, чем серия дней в одиночку.
 
-Частота важнее длительности. 15–20 минут в день, похоже, полезнее, чем марафонные сеансы раз в неделю. Твой мозг реагирует на регулярный вызов, а не на случайную интенсивность.
+Чередуй хобби. Кто решает только словесные головоломки, становится лучше в словесных головоломках. Разучи пару аккордов, попробуй новый язык, начни играть в какую-нибудь стратегию.
 
-Социальная игра даёт бонус. Исследования когнитивного резерва постоянно показывают, что социальное взаимодействие усиливает преимущества умственной деятельности. Игра в словесные игры с другими людьми сочетает языковой вызов с социальным познанием.
+Не жертвуй основами. Сон, движение и встречи с людьми каждый день влияют на самочувствие, и никакая головоломка их не заменит.
 
-Не пренебрегай основами. Никакое количество словесных игр не компенсирует недостаток сна, сидячий образ жизни, плохое питание или социальную изоляцию. Лучшие доказательства защиты здоровья мозга включают упражнения, хороший сон, социальные связи и умственную стимуляцию. Словесные игры — только часть большей картины.
+Не ищи дозу. Я не нашёл исследования, которое называло бы нужное число минут словесных игр, так что десять минут сегодня и ни одной завтра вполне нормально.
 
-Начни сейчас, независимо от возраста. Исследования когнитивного резерва предполагают, что никогда не бывает ни слишком рано, ни слишком поздно для начала.`,
+А когда услышишь про очередное громкое исследование, загляни хотя бы в краткое содержание. Кто участвовал, сколько это длилось, с чем сравнивали? За пять минут можно распознать большинство преувеличений.`,
       },
       {
         title: 'Честный вывод',
-        content: `Значит, был ли прав невролог моего отца?
+        content: `Так хороший ли это совет, «разгадывай кроссворды, это полезно для мозга»?
 
-Да — с оговорками.
+Как дружеский совет, конечно. Это дёшево, приятно, а из побочных эффектов только споры о том, есть ли такое слово «юз». (Есть, это скольжение колёс при торможении.)
 
-Словесные игры — это не магический щит от когнитивного снижения. Они не предотвратят Альцгеймер. Они не сделают тебя гением. Каждый, кто продаёт тебе эти утверждения, продаёт чудо-зелье.
+Как медицинское утверждение он заходит дальше, чем позволяют данные. Тренировка отдельного навыка может держаться годами, это показал ACTIVE. Люди, которые живут умственно активной жизнью, в среднем показывают лучшие результаты, и причин тому может быть много. А исследования, которое показало бы, что словесные игры предотвращают болезнь Альцгеймера или другую деменцию, я не знаю.
 
-Но регулярное умственное стимулирование с использованием сложных языковых задач — особенно в сочетании с физическими упражнениями, социальными связями и другой умственной стимуляцией — является одним из лучших подтверждённых доказательствами вещей, которые ты можешь сделать для долгосрочного здоровья мозга. Размеры эффекта умеренные, не чудесные. Защита вероятностна, не гарантирована. Но она реальна.
-
-Мой отец теперь играет в словесные игры 20 минут каждое утро. Честно говоря, он в них плох. Когда-то он потратил четыре минуты на размышления о том, является ли слово настоящим. Но это делает что-то хорошее для своего мозга. И в отличие от большинства советов по здоровью, это совет, который на самом деле кажется весёлым — даже для мужчины, чьё предыдущее развлечение было организацией специй в алфавитном порядке.
-
-Играй в свои словесные игры. Бросай себе вызов. Просто не верь тому, кто говорит, что это чудо. Настоящая наука скромнее, нюансированнее и в конечном итоге более надёжна, чем ажиотаж.`,
+Играй в свои словесные игры. Бросай себе вызов. Просто не верь тем, кто продаёт их как лечение. Наука скромнее рекламы, и поэтому я доверяю ей больше.`,
+      },
+      {
+        content: `Источники:
+- [ACTIVE: результаты через десять лет, Journal of the American Geriatrics Society (2014)](https://doi.org/10.1111/jgs.12607)
+- [Stern: когнитивный резерв, Lancet Neurology (2012)](https://doi.org/10.1016/S1474-4422%2812%2970191-6)
+- [Резерв и деменция: анализ 22 исследований, Psychological Medicine (2006)](https://doi.org/10.1017/S0033291705006264)
+- [Узнавание слов у турнирных игроков в Scrabble, Memory & Cognition](https://doi.org/10.3758/s13421-011-0137-5)
+- [Эксперты по Scrabble и задание с символами, Frontiers in Human Neuroscience (2016)](https://doi.org/10.3389/fnhum.2016.00564)
+- [Компьютерные тренировки у здоровых пожилых людей: обзор 52 испытаний, PLoS Medicine (2014)](https://doi.org/10.1371/journal.pmed.1001756)
+- [Кокрейновский обзор компьютерных когнитивных тренировок (2020)](https://doi.org/10.1002/14651858.CD012277.pub3)
+- [Федеральная торговая комиссия США: соглашение с Lumosity (2016)](https://www.ftc.gov/news-events/news/press-releases/2016/01/lumosity-pay-2-million-settle-ftc-deceptive-advertising-charges-its-brain-training-program)`,
       },
     ],
     backToBlog: 'Вернуться к блогу',

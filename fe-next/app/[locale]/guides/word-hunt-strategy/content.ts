@@ -20,7 +20,7 @@ export const contentByLocale: Record<string, GuideContent> = {
     category: 'Strategy',
     readTime: '7 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'I build LexiClash and play its grid modes every day.',
+    authorBio: 'I build LexiClash and play its grid modes.',
     quickTips: [
       'Hunt endings first. -ING, -ED, -ER, -EST and a final S turn one word into three.',
       'Every tile touches up to 8 neighbors, diagonals included. Read the grid in all directions, not just left to right.',
@@ -69,7 +69,7 @@ In a timed round, one find can turn into four or five words this way, and you al
 
 Short words (three and four letters) are quick. They keep you moving and stop you freezing at the start of a round. Long words take longer to spot but score far more, so a single six- or seven-letter word can beat a handful of short ones.
 
-A rhythm that works for a lot of players: clear the obvious short words in the first part of the round to get going, then spend the rest looking for long words built on the endings and families you have already spotted. If you notice yourself hunting for long words with nothing to show for it, drop back to short ones for a few seconds to reset.
+A rhythm worth trying: clear the obvious short words in the first part of the round to get going, then spend the rest looking for long words built on the endings and families you have already spotted. If you notice yourself hunting for long words with nothing to show for it, drop back to short ones for a few seconds to reset.
 
 Trace accurately. A rejected swipe costs you the time it took, plus the time to find your place again. If you are not sure the letters touch, look for one second before you drag.`,
       },
@@ -122,7 +122,7 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
     category: 'אסטרטגיה',
     readTime: '7 דקות קריאה',
     authorName: 'Ohad Fisher',
-    authorBio: 'אני בונה את LexiClash ומשחק במצבי הלוח שלו כל יום.',
+    authorBio: 'אני בונה את LexiClash ומשחק במצבי הלוח שלו.',
     quickTips: [
       'חפשו סיומות קודם. ים, ות, ה ו-ת בסוף מילה הופכות מילה אחת לכמה: ספר וספרים, תלמיד ותלמידה.',
       'כל אות נוגעת בעד 8 שכנות, כולל באלכסון. קראו את הלוח לכל הכיוונים, לא רק מימין לשמאל.',
@@ -135,7 +135,7 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
     sections: [
       {
         title: 'שני משחקים שנקראים Word Hunt',
-        content: `רוב מי שמחפש טיפים ל-Word Hunt מתכוון למשחק לוח האותיות עם השעון מחבילת GamePigeon ב-iMessage. גם בארץ קוראים לו פשוט Word Hunt: לוח קטן של אותיות, מעט זמן, ומחליקים על אותיות סמוכות כדי ליצור כמה שיותר מילים. מילה ארוכה יותר שווה יותר נקודות.
+        content: `רוב מי שמחפש טיפים ל-Word Hunt מתכוון למשחק לוח האותיות עם השעון מחבילת GamePigeon ב-iMessage. לוח קטן של אותיות, מעט זמן, ומחליקים על אותיות סמוכות כדי ליצור כמה שיותר מילים. מילה ארוכה יותר שווה יותר נקודות.
 
 ב-LexiClash יש מצב משלו בשם ציד מילים, על אותו סוג של לוח, עם טוויסט. על הלוח מסתתרת מילת מטרה סודית. פס החיים שלכם יורד כל שנייה, וכל מילה שאתם מוצאים על הלוח מרפאת אתכם ומדליקה רמזים על מילת המטרה. סמנו את המטרה על הלוח לפני שהחיים נגמרים, והסיבוב שלכם.
 
@@ -155,7 +155,7 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
         title: 'להפוך מילה אחת למשפחה',
         content: `זה ההרגל שמוסיף הכי הרבה מילים לסיבוב. מצאתם מילה? אל תמשיכו עדיין. בדקו:
 
-רבים ורבות. אם ים או ות נוגעות בסוף המילה, כנראה יש לכם עוד מילה: ספר וספרים, דלת ודלתות. שימו לב שלפעמים אות נופלת בדרך, כמו מילה שהופכת למילים.
+יחיד ורבים. אם ים או ות נוגעות בסוף המילה, כנראה יש לכם עוד מילה: ספר וספרים, דלת ודלתות. שימו לב שלפעמים אות נופלת בדרך, כמו מילה שהופכת למילים.
 
 זכר ונקבה. תלמיד ותלמידה, גנן וגננת. ה או ת שנוגעות בסוף המילה פותחות עוד מילה.
 
@@ -171,9 +171,9 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
         title: 'מילים קצרות, מילים ארוכות והשעון',
         content: `במשחק לוח עם שעון אתם מאזנים בין שני דברים: כמה מילים מצאתם וכמה הן ארוכות.
 
-מילים קצרות, של שלוש וארבע אותיות, נמצאות מהר. הן שומרות אתכם בתנועה ולא נותנות לכם לקפוא בתחילת הסיבוב. מילים ארוכות לוקח יותר זמן לראות, אבל הן שוות הרבה יותר, כך שמילה אחת של שש או שבע אותיות יכולה לנצח חופן של קצרות.
+מילים קצרות, של שלוש וארבע אותיות, נמצאות מהר. הן שומרות אתכם בתנועה ולא נותנות לכם לקפוא בתחילת הסיבוב. את המילים הארוכות לוקח יותר זמן לראות, אבל הן שוות הרבה יותר, כך שמילה אחת של שש או שבע אותיות יכולה לנצח חופן של קצרות.
 
-קצב שעובד להרבה שחקנים: קודם לנקות את המילים הקצרות הברורות כדי להתחמם, ואז להקדיש את שאר הזמן למילים ארוכות שנבנות על הסיומות והמשפחות שכבר זיהיתם. אם אתם מרגישים שאתם מחפשים מילים ארוכות ולא מוצאים כלום, חזרו לכמה שניות למילים קצרות כדי לאפס את הראש.
+קצב ששווה לנסות: קודם לנקות את המילים הקצרות הברורות כדי להתחמם, ואז להקדיש את שאר הזמן למילים ארוכות שנבנות על הסיומות והמשפחות שכבר זיהיתם. אם אתם מרגישים שאתם מחפשים מילים ארוכות ולא מוצאים כלום, חזרו לכמה שניות למילים קצרות כדי לאפס את הראש.
 
 סמנו בדיוק. החלקה שנדחתה עולה לכם את הזמן שלקחה, ועוד את הזמן שלוקח למצוא שוב את המקום. אם אתם לא בטוחים שהאותיות נוגעות, הסתכלו שנייה לפני שגוררים.`,
       },
@@ -213,7 +213,7 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
       },
       {
         question: 'מה שונה בציד המילים של LexiClash?',
-        answer: 'יש בו מילת מטרה נסתרת על הלוח. החיים שלכם יורדים עם הזמן, מילים מהלוח מרפאות אתכם וחושפות רמזים בירוק, בצהוב ובאפור על המטרה, ומנצחים כשמסמנים את המטרה לפני שהחיים נגמרים. אפשר לשחק בחינם בדפדפן, לבד כפאזל יומי או בלייב מול שחקנים אחרים.',
+        answer: 'יש בו מילת מטרה נסתרת על הלוח. החיים שלכם יורדים עם הזמן, מילים מהלוח מרפאות אתכם וחושפות רמזים בירוק, בצהוב ובאפור על המטרה, ומנצחים כשמסמנים את המטרה לפני שהחיים נגמרים. אפשר לשחק בחינם בדפדפן, לבד כחידה יומית או בלייב מול שחקנים אחרים.',
       },
     ],
     ctaText: 'לשחק ציד מילים',
@@ -226,7 +226,7 @@ There is a daily Word Hunt with the same board for everyone, so you can compare 
     category: 'Strategi',
     readTime: '7 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jag bygger LexiClash och spelar rutnätslägena i spelet varje dag.',
+    authorBio: 'Jag bygger LexiClash och spelar rutnätslägena i spelet.',
     quickTips: [
       'Leta efter ändelser först. -en, -et, -na, -ar, -or och -er gör ett ord till flera: bil, bilen, bilar, bilarna.',
       'Varje bricka har upp till 8 grannar, diagonalerna inräknade. Läs rutnätet åt alla håll, inte bara från vänster till höger.',
@@ -249,7 +249,7 @@ Tipsen om rutnätet nedan fungerar i båda spelen. De två sista avsnitten handl
         title: 'Läs av rutnätet med en metod',
         content: `Det vanligaste misstaget är att stirra på ett hörn. Blicken fastnar på ett ord du nästan ser, klockan tickar och resten av rutnätet blir aldrig läst.
 
-Ge dig själv en rutt. Börja i en hörnbricka och se vad den hänger ihop med: uppåt, nedåt, åt sidorna och de fyra diagonalerna. Gå sedan vidare till nästa bricka. Du hinner inte kolla varje bricka varje runda, men med en rutt slipper du läsa samma hörna om och om igen.
+Ge dig själv en rutt. Börja i en hörnbricka och se vad den hänger ihop med: uppåt, nedåt, åt sidorna och de fyra diagonalerna. Gå sedan vidare till nästa bricka. Du hinner inte kolla varje bricka varje runda, men med en rutt slipper du läsa samma hörn om och om igen.
 
 Leta efter vanliga bokstavspar och bokstavsgrupper innan du letar efter hela ord. ST, SK, SP, TR, ER, EN, AR och OR finns överallt i svenskan. När du ser en av dem, försök bygga ut den åt båda hållen: ST kan bli STOR, STEN, BÄST eller REST, beroende på vad som ligger runt omkring.
 
@@ -277,7 +277,7 @@ I en runda med klocka kan ett fynd bli fyra eller fem ord på det här sättet, 
 
 Korta ord, med tre eller fyra bokstäver, går snabbt. De håller dig igång och gör att du inte låser dig i början av rundan. Långa ord tar längre tid att se men ger betydligt mer, så ett enda ord på sex eller sju bokstäver kan slå en handfull korta.
 
-En rytm som funkar för många: ta de uppenbara korta orden först för att komma igång, och lägg sedan resten av tiden på långa ord som bygger på ändelserna och familjerna du redan har sett. Märker du att du jagar långa ord utan att något händer, gå tillbaka till korta ord i några sekunder för att komma ur det.
+En rytm som är värd att prova: ta de uppenbara korta orden först för att komma igång, och lägg sedan resten av tiden på långa ord som bygger på ändelserna och familjerna du redan har sett. Märker du att du jagar långa ord utan att något händer, gå tillbaka till korta ord i några sekunder för att komma ur det.
 
 Svep exakt. Ett nekat svep kostar tiden det tog plus tiden det tar att hitta tillbaka. Är du osäker på om bokstäverna ligger intill varandra, titta en sekund innan du drar.`,
       },
@@ -330,7 +330,7 @@ Det finns en daglig Ordjakt med samma bräde för alla, så att du kan jämföra
     category: '攻略',
     readTime: '7分で読めます',
     authorName: 'Ohad Fisher',
-    authorBio: 'LexiClashを開発していて、文字盤のモードを毎日プレイしています。',
+    authorBio: 'LexiClashを開発していて、文字盤のモードもプレイしています。',
     quickTips: [
       '語尾から探しましょう。「い」で終わる形容詞や「る」で終わる動詞は、ひとつ見つかると仲間が続きます。',
       'どのマスも周りの最大8マスとつながっています。斜めも含めて、左から右だけでなく全方向に読みましょう。',
@@ -379,7 +379,7 @@ LexiClashにも同じような文字盤を使った独自の「ワードハン�
 
 短い単語はすぐに見つかります。手が止まらず、ラウンドの出だしで固まるのを防いでくれます。長い単語は見つけるのに時間がかかりますが、得点はずっと高いので、長い単語1つが短い単語いくつ分にもなることがあります。
 
-多くのプレイヤーに合うのはこんなリズムです。最初は目につく短い単語を片づけて調子を上げ、残りの時間は、すでに見つけた語尾や仲間をもとに長い単語を探します。長い単語を探しているのに何も見つからないと感じたら、数秒だけ短い単語に戻って仕切り直しましょう。
+試してみてほしいリズムがあります。最初は目につく短い単語を片づけて調子を上げ、残りの時間は、すでに見つけた語尾や仲間をもとに長い単語を探します。長い単語を探しているのに何も見つからないと感じたら、数秒だけ短い単語に戻って仕切り直しましょう。
 
 正確になぞりましょう。認められなかったなぞりは、それにかかった時間に加えて、元の場所を探し直す時間も失います。文字がつながっているか自信がないときは、なぞる前に1秒だけ確認しましょう。`,
       },
@@ -432,7 +432,7 @@ LexiClashにも同じような文字盤を使った独自の「ワードハン�
     category: 'Estrategia',
     readTime: '7 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Desarrollo LexiClash y juego a sus modos de cuadrícula todos los días.',
+    authorBio: 'Desarrollo LexiClash y juego a sus modos de cuadrícula.',
     quickTips: [
       'Busca primero las terminaciones. -S, -ES, -AR, -ER, -IR y -ANDO convierten una palabra en varias: CANTA, CANTAR, CANTANDO.',
       'Cada casilla toca hasta 8 vecinas, incluidas las diagonales. Lee la cuadrícula en todas las direcciones, no solo de izquierda a derecha.',
@@ -481,9 +481,9 @@ En una ronda con reloj, un hallazgo puede convertirse así en cuatro o cinco pal
         title: 'Palabras cortas, palabras largas y el reloj',
         content: `En un juego de cuadrícula con tiempo estás equilibrando dos cosas: cuántas palabras encuentras y cuánto miden.
 
-Las cortas, de tres y cuatro letras, salen rápido. Te mantienen en movimiento y evitan que te bloquees al empezar la ronda. Las largas cuesta más verlas, pero valen mucho más, así que una sola de seis o siete letras puede superar a un puñado de cortas.
+Las cortas, de tres y cuatro letras, salen rápido. Te mantienen en movimiento y evitan que te bloquees al empezar la ronda. Las largas cuestan más de ver, pero valen mucho más, así que una sola de seis o siete letras puede superar a un puñado de cortas.
 
-Un ritmo que funciona a muchos jugadores: saca primero las palabras cortas evidentes para arrancar y dedica el resto del tiempo a buscar palabras largas a partir de las terminaciones y familias que ya has visto. Si notas que llevas un rato buscando largas sin sacar nada, vuelve a las cortas unos segundos para despejarte.
+Un ritmo que vale la pena probar: saca primero las palabras cortas evidentes para arrancar y dedica el resto del tiempo a buscar palabras largas a partir de las terminaciones y familias que ya has visto. Si notas que llevas un rato buscando largas sin sacar nada, vuelve a las cortas unos segundos para despejarte.
 
 Traza con cuidado. Un trazo rechazado te cuesta el tiempo que tardaste, más el que tardas en volver a ubicarte. Si no estás seguro de que las letras se tocan, mira un segundo antes de arrastrar.`,
       },

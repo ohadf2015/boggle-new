@@ -1,3 +1,5 @@
+import { existsSync } from 'fs';
+import { join } from 'path';
 import { describe, it, expect } from 'vitest';
 import {
   buildTeacherProProductJsonLd,
@@ -11,6 +13,14 @@ const INPUT = {
 
 describe('teacherUpgradeJsonLd', () => {
   describe('buildTeacherProProductJsonLd', () => {
+  it('carries the image Google requires before it accepts a priced product', () => {
+    for (const locale of ['en', 'ru', 'he']) {
+      const { image } = buildTeacherProProductJsonLd(locale, { name: 'Teacher Pro', description: 'd' });
+      expect(image).toMatch(/^https:\/\/www\.lexiclash\.live\/og-image-/);
+      expect(existsSync(join(process.cwd(), 'public', new URL(image).pathname))).toBe(true);
+    }
+  });
+
     it('returns a Product schema with an Offer carrying the $9/month price', () => {
       const schema = buildTeacherProProductJsonLd('en', INPUT);
       expect(schema['@context']).toBe('https://schema.org');

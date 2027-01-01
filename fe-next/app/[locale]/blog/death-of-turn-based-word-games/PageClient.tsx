@@ -39,7 +39,7 @@ export default function DeathOfTurnBasedWordGamesPageClient(): React.ReactElemen
       backLabel={content.backToBlog}
       category={content.category}
       categoryTone="orange"
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       date="2026-09-12"
       readTime={content.readTime}

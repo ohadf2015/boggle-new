@@ -1,12 +1,13 @@
 export type GuideContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
   authorName: string;
   authorBio: string;
   quickTips: string[];
-  comboTable: { level: number; multiplier: string; window: string }[];
+  comboTable: { level: number; bonus: string; window: string }[];
   sections: Array<{ title?: string; content: string }>;
   faq: Array<{ question: string; answer: string }>;
   ctaText: string;
@@ -15,140 +16,135 @@ export type GuideContent = {
 };
 
 const comboTable = [
-  { level: 1, multiplier: '1x', window: 'Base' },
-  { level: 2, multiplier: '1.5x', window: '3s' },
-  { level: 3, multiplier: '2x', window: '2.5s' },
-  { level: 4, multiplier: '2.5x', window: '2s' },
-  { level: 5, multiplier: '3x', window: '1.5s' },
-  { level: 6, multiplier: '3.5x', window: '1.5s' },
-  { level: 7, multiplier: '4x', window: '1s' },
-  { level: 8, multiplier: '5x', window: '1s' },
+  { level: 1, bonus: '+1 / +2', window: '7s' },
+  { level: 2, bonus: '+2 / +4', window: '8s' },
+  { level: 3, bonus: '+3 / +6', window: '9s' },
+  { level: 4, bonus: '+4 / +8', window: '10s' },
+  { level: 5, bonus: '+5 / +10', window: '11s' },
+  { level: 6, bonus: '+6 / +12', window: '12s' },
+  { level: 7, bonus: '+7 / +14', window: '12s' },
+  { level: 8, bonus: '+8 / +16', window: '12s' },
 ];
 
 export const contentByLocale: Record<string, GuideContent> = {
   en: {
     title: 'Blast Mode Mastery: Combos, Chains & High Scores',
-    subtitle: 'Everything I\'ve learned about combos, tile effects, and not choking at level 7 after 1,000+ boards.',
+    heading: 'Blast Mode Strategy: Combos, Chains and High Scores',
+    subtitle: 'How combos, coins, gems and bombs work, and how to get more out of every move.',
     category: 'Strategy',
     readTime: '9 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Blast mode enthusiast who has cleared over 1,000 boards and reached combo level 15+.',
+    authorBio: 'I build LexiClash, Blast mode included.',
     quickTips: [
-      'Speed over everything. Your next word matters more than your best word.',
-      'Already be tracing your next word while the current one validates. This one habit changed my scores completely.',
-      'Short words (3-4 letters) are combo glue. I used to ignore them. Huge mistake.',
-      'Fire tiles clear rows, ice freezes neighbors, bombs explode 3x3 areas. Learn what each glow color means.',
-      'The combo window shrinks to 1 second at high levels. If you don\'t have a backup word ready, you\'re toast.',
-      'Before submitting anything, spot 3-4 easy words first. That runway saves you.',
-      'Longer words buy you a bigger combo timer reset. Great for catching your breath mid-chain.',
+      'Look before you swipe. In a wave your moves are limited, so each word should earn its place.',
+      'Have the next word in mind before you submit this one. It keeps the combo going.',
+      'Short words (3-4 letters) keep a combo alive, but long words score far more.',
+      'Coins triple a word and give a move back. Gems multiply it by 2 to 4. Bombs clear a 3x3 area.',
+      'Words of 6 letters and up give you extra moves, and 7 or more also clear a row.',
+      'Spot 3-4 easy words before you start. That gives you a runway.',
+      'Cleared tiles leave gaps and the letters above fall down. Picture the board after the drop.',
     ],
     comboTable,
     sections: [
       {
-        title: 'Why Blast Mode Broke My Brain (In a Good Way)',
-        content: `I played Classic mode for months before I tried Blast. Thought I was pretty good at word games. Then I played my first Blast round and scored like 200 points. Humbling doesn't begin to cover it.
+        title: 'What Makes Blast Different from Classic',
+        content: `If you come to Blast from Classic mode, the first round can be confusing. The board doesn't stay put. Every word you play removes its tiles, the letters above drop into the gaps, and the board you were reading a second ago is gone.
 
-What makes Blast completely different: there's a combo system running under everything. You submit a word, a timer starts ticking. Get another word in before it expires and your multiplier goes up. Miss the window and you're back to 1x. Simple concept. Incredibly hard to execute well.
+That changes what a good word is. In Classic you can take a word, and the same tiles are still there for the next one. In Blast each tile is spent once. A wave also gives you a limited number of moves, so a wasted word costs you something.
 
-This flips word game strategy on its head. In Classic, I'd happily spend 15 seconds hunting a gorgeous 7-letter word. In Blast, those 15 seconds of silence would murder a combo chain worth way more points. It's not about finding the best word anymore. It's about never stopping.
+There is a combo running underneath as well. Submit a word, then another before the timer runs out, and your combo level goes up. Each level adds a bonus to the words that follow.
 
-Oh, and there are special tile effects too. Fire, ice, bombs, lightning. They blow up sections of the board and rain fresh letters down. The first time I accidentally triggered a bomb tile during a combo streak, I think I actually yelled out loud. We'll get into those.`,
+Then there are the special tiles: coins, gems and bombs. They multiply a word or blow up part of the board, and most of the big scores in Blast come from using them on purpose. We'll take these one at a time.`,
       },
       {
         title: 'How the Combo System Actually Works',
-        content: `OK let me break down the combo math, because once I actually understood the numbers, my whole approach changed.
+        content: `The base score of a word depends on its length, the same as in Classic mode: 10 points for 3 letters, 20 for 4, 50 for 5, 100 for 6, 200 for 7, and 500 from 8 letters up.
 
-You submit a word, you're at combo level 1. That's just 1x, nothing special. Get another word in within 3 seconds and you jump to level 2 (1.5x). Keep going: level 3 is 2x, level 4 is 2.5x, level 5 is 3x. It keeps climbing from there.
+The combo sits on top of that. Your first word puts you at level 1. Find another one in time and you move to level 2, then 3, and so on. The time you get is 6 seconds plus one more for each level, up to 12. So the window gets longer as you climb, which gives you room to look for something better than the nearest 3-letter word.
 
-But the nasty part: the combo window shrinks as you climb. At level 2 you get a comfortable 3 seconds. By level 5 it's down to 1.5 seconds. Level 7 and above? One. Single. Second. Your fingers better know what they're doing, because your brain won't have time to deliberate.
+The bonus is a flat number of points that grows with your level and with the length of the word. At combo level 5, a 5-letter word gets 5 extra points and a 7-letter word gets 10. A 3-letter word gets 1.
 
-Now the thing that blew my mind when I finally did the math. Say you spot a nice 5-letter word worth 4 base points. At combo level 5 with the 3x multiplier, that's 12 points. Solid, right? But what if instead you'd fired off four quick 3-letter words (2 base points each) at levels 2 through 5? That's 2 + 3 + 4 + 5 = 14 points. AND you still have your combo alive for whatever comes next.
-
-I'll be honest, this was counterintuitive to me for a long time. My word-game brain kept screaming "find the big word!" But the math doesn't lie. Keeping chains alive with small words between big finds beats hunting for one perfect word almost every time.`,
+Look at what that means. At level 5, a 3-letter word is worth 11 points and a 6-letter word is worth 107. The combo is a reward for keeping a rhythm, and it is no replacement for length. Use short words to hold the chain while you look for a long one, and take the long one when you see it.`,
       },
       {
-        title: 'Tile Effects (aka Why I Just Screamed at My Phone)',
-        content: `Special tiles show up on the board with little visual tells. Learning to spot them fast and use them on purpose (not by accident like I did for my first 200 games) is a game changer.
+        title: 'Coins, Gems and Bombs',
+        content: `Special tiles look different from the rest of the board. Learn to spot them quickly and to build words around them.
 
-Fire Tiles have a red glow. Use one in a word and it nukes the entire row. All those letters vanish, new ones drop in from above. I love triggering these when the board feels stale and I'm running low on obvious words. Instant refresh.
+Coins triple the score of the word they are in, hand back one move and add coins to your total. A coin in a long word is one of the best plays in the mode, so hold off on wasting it in a 3-letter word if you can see something bigger.
 
-Ice Tiles shimmer blue. When you trigger one, it freezes the tiles next to it in place. They won't move when other tiles get cleared. Sounds boring compared to explosions, right? Wrong. Freezing a killer letter combo in place so you can use it on your next word is ridiculously powerful once you start doing it on purpose.
+Gems come from good words. Find a rarer word and a gem can land on the board. Played in a later word, it multiplies the score by 2 to 4 depending on its colour. The bigger gems also clear tiles in a plus shape around them, and a ruby takes out its whole row and column.
 
-Bomb Tiles pulse, and they're my favorite. They blow up everything in a 3x3 area around them. Nine tiles gone, nine fresh tiles dropping in. When the board is a mess of Q's and X's with no vowels in sight, a bomb tile is your best friend.
+Bombs clear a 3x3 area and can set off one more bomb. They are useful when part of the board is a clump of consonants that no word is going to use.
 
-Lightning Tiles spark yellow and clear an entire column. Pair one with a fire tile in the same word and you just cleared a full row AND a full column in one move. The cascade that follows is beautiful chaos.
-
-The real pro move: build words that contain multiple effect tiles. Both effects trigger. I once hit a word with fire + bomb and it basically replaced half the board. My combo was at level 6 and the fresh tiles gave me three easy words in a row. That's the dream.`,
+The strongest plays put two specials in one word. Both effects count. Two coins in the same word, for example, multiply it by nine, and a bomb next to a coin clears space while the word pays out. If two specials sit near each other, it is worth a few seconds to look for a word that runs through both.`,
       },
       {
-        title: 'Getting Into the Zone (Chain Strategy)',
-        content: `There's this state you get into after a few hundred Blast games where words just... appear. Your fingers start moving before your conscious brain even registers what you're spelling. The first time it happened to me I hit combo level 8 and my hands were literally shaking.
+        title: 'Keeping a Chain Going',
+        content: `Good chains come from looking ahead. While the current word is being checked and the tiles are falling, your eyes should already be on the next one.
 
-Pre-loading is the skill. While your current word is doing its little validation animation, your eyes should already be locked on your next word. You trace it the instant the board lets you. Eyes one word ahead of your fingers, always. I can't overstate how much this matters. It's THE Blast mode skill.
+A simple way to practise this is a three-word buffer. Before you submit anything, find three words you could play. Submit the first. Check that the second survived the drop. By the time the board settles, you are choosing between words instead of searching for one.
 
-I use what I call the 3-Word Buffer. Before I submit anything, I spot at least three easy words on the board. I fire off the first, and while it validates, I'm confirming the second in my head. By the time the first clears and new tiles drop, word three is ready to go. That buffer gives me breathing room to find word four while my hands are on autopilot.
+Rhythm helps too. Play a quick short word to hold the combo, then a longer one for the points, then another short one while you look around. Short, long, short, long.
 
-Rhythm matters too. I alternate short and long words. Quick 3-letter word to keep the combo alive, then a meaty 5-6 letter word for big points with the multiplier, then immediately back to a short word while I scan for the next big one. Short-long-short-long. It's almost musical once you get it going.
+Keep an emergency word in reserve: one easy word somewhere at the edge of the board, away from the tiles you are using now. If you go blank, that word buys you another combo window.
 
-Keep an emergency word in your back pocket. Seriously. I always know where at least one easy 3-letter word is on the board. If I'm blanking, I submit that word to buy myself another combo window. Has saved my chain more times than I can count.
-
-And when your combo breaks (it will, I still drop combos constantly), don't panic. Take a breath, spend 2-3 seconds scanning, find your next three starter words, and go again. A clean new chain always beats desperately submitting random garbage to try to save a dying one.`,
+Combos break, and that is fine. The bonus you lose is small next to what one good long word brings in. Stop for a moment, find three new starters and go again. Throwing in a poor word just to save a chain also costs you a move and some useful letters.`,
       },
       {
         title: 'Reading a Board That Won\'t Stop Moving',
-        content: `This tripped me up for a long time. In Classic mode the board just sits there politely. In Blast mode it's alive. Tiles are clearing, falling, appearing. You have to read a board that's constantly shifting under you.
+        content: `In Classic mode the board waits for you. In Blast it shifts after each word, and you have to read it again.
 
-Biggest tip: focus on the bottom third. Gravity pulls new tiles down, so the bottom of the board is the most stable real estate. Your anchor words should live down there. The top is chaos, constantly getting refreshed with new drops.
+The basic rule is gravity. When tiles clear, everything above them falls. Nothing new drops in from the top, so the board gets emptier as the wave goes on.
 
-Start watching the cascades. When tiles clear, everything above them falls, and fresh letters appear at the top. Good players react to what the board looks like after the dust settles. Great players predict it. If you know a fire tile is about to clear a row, you can already be planning what words might form when new tiles fill that gap. I'm not great at this yet, honestly. But the times I've pulled it off felt incredible.
+That gives you a way to plan. A word played near the top of the board moves very little, so the words you had spotted further down stay where they were. A word played near the bottom shifts every column above it. If you have a word ready lower down, play the upper one first. If nothing connects any more, clear something low and see what falls together.
 
-Look for areas where consonants and vowels are nicely mixed together. That's where the words are. If you see a corner with four consonants jammed together, don't waste time staring at it.
+Try to picture the board after the drop. Two letters with a gap of one row between them become neighbours when the tile in between goes. With some practice you can set up a word that isn't there yet.
 
-One last thing: new tiles get a brief highlight when they enter the board. Train your eyes to snap to that highlight immediately. Fresh tiles create combinations that weren't there a second ago, and often they're the easiest words on the board because nobody (including you) has already scanned past them.`,
+Watch the leftovers as well. Vowels are what most words run on, and a wave gets hard to finish when only consonants remain. If you can use a stubborn letter now, in a word you would have played anyway, do it while it still has neighbours.`,
       },
       {
         title: 'Blast Moves: Stop Wasting Them',
-        content: `I used to burn through my Shuffle and Hint powers in the first 30 seconds of every game. Terrible strategy. Let me save you from my mistakes.
+        content: `Moves are the budget of a wave. A word costs one move, whether it has three letters or eight, and that is the best argument for playing longer words.
 
-Shuffle rearranges the whole board. Only use it when the board is genuinely dead. Like, you've scanned every corner and there's nothing. And critically, only shuffle when your combo is already at zero. Shuffling mid-combo kills your chain, and that's just throwing away points.
+Long words also pay moves back: one extra for 6 letters, two for 7, three for 8 or 9, and four from 10 up. A coin in the word gives you another one. Moves you have left when the board is cleared turn into bonus points.
 
-Hint highlights a word you can submit. The thing most people get wrong: using a Hint at combo level 1 is basically worthless. Save it for when you're at a high combo level and feel it slipping away. A Hint at level 6 or 7 doesn't just give you a word, it preserves your massive multiplier. That's where the real value is.
+A hint is available from wave 6 when you play solo. It highlights a word for a few seconds and takes 25 points off your score. The first one in a run is free of ads and later ones may ask you to watch one. Save it for a board you have properly searched. A glance at the other side of the board is often enough.
 
-Time Freeze pauses the game clock for a bit. I use this when I've got a good combo cooking and I need a second to find my next word. Fair warning though: the combo timer still runs during a freeze. So you can't just sit there. You need to find and submit a word before the freeze ends.
+Shuffle appears when no words are left. It rearranges what remains so that you can go on. You can't use it to improve a board that is merely awkward, so don't count on it while planning.
 
-My general rule: treat Blast moves like they appreciate in value over time. A Hint at combo level 7 (4x multiplier) is literally worth four times what it's worth at level 1. Hoard your moves. Be stingy. The payoff for patience is enormous.`,
+A useful habit is to ask before each word whether the same tiles could make something longer. Often one extra letter is right there.`,
       },
       {
-        title: 'Scoring Tricks I Wish I\'d Known Earlier',
-        content: `After about 500 games, I started noticing patterns that actually moved the needle on my scores.
+        title: 'Getting More Points from Each Move',
+        content: `A few habits do more for your score than speed.
 
-At combo level 7 and above, your only job is keeping the chain alive. Submit anything valid. I don't care if it's "the." A 3-letter word at 5x multiplier is 10 points. A 6-letter word with no combo is 5 points. The multiplier makes even tiny words valuable. I call this combo surfing and it's where the really big scores come from.
+Put multipliers into long words. A 6-letter word is worth 100 points, and with a coin in it 300. The same coin in a 3-letter word makes 30. If a coin or a gem is on the board, look for the longest word that can reach it.
 
-Effect chaining is the next level. Sometimes a bomb tile cascade drops a fire tile into the perfect spot. If you can spot that possibility before it happens and plan a word that hits the fire tile on your next move, you're basically playing 4D chess. I pull this off maybe once every ten games. It's incredibly satisfying.
+Chain the effects. A bomb can clear the tiles between two specials, and the drop may bring them together. You can't always see that coming, but checking where the specials will land takes a second and sometimes sets up the next word.
 
-Sometimes the right play is submitting a word for board position, not points. Clearing tiles in a strategic spot can open up a whole new section of the board. I think of it like chess, sacrificing a low-value move to set up something bigger.
+Play for position when there is nothing big to take. A short word that removes a bad cluster, or brings a vowel down to where the consonants are, may be the best move on the board even though it scores little.
 
-Know the score thresholds for achievements and rewards. When you're at 980 points, that's not the time to relax. Push hard for 1,000 because the reward difference matters.
+Look for rarer words. They are how you earn gems, and a gem you earn now multiplies a word later.
 
-My most important piece of advice: consistency crushes peaks. A player who holds combo level 4-5 for the entire game will outscore someone who hits level 8 once and plays the rest at 1-2. I track my average combo level now, not my peak. That mindset shift pushed my scores up more than any single technique.`,
+And be steady. A run of decent 5- and 6-letter words will usually beat one spectacular play surrounded by 3-letter ones. If you want one thing to keep an eye on, make it your average word length.`,
       },
     ],
     faq: [
       {
         question: 'How does the combo system work in LexiClash Blast mode?',
-        answer: 'You submit words back to back within a shrinking time window. Each consecutive word bumps your combo level, which increases your score multiplier from 1x all the way up to 5x+ at level 8. The window starts at a comfortable 3 seconds but shrinks to just 1 second at the highest levels. It gets intense.',
+        answer: 'Submit words one after another and your combo level rises. The window to find the next word is 6 seconds plus one for each level, up to 12. Each level adds bonus points, and longer words get a bigger bonus. At level 5, a 5-letter word gets 5 extra points and a 7-letter word gets 10.',
       },
       {
         question: 'What are tile effects in Blast mode?',
-        answer: 'They\'re special tiles that do something dramatic when you use them in a word. Fire tiles wipe out a whole row, ice tiles freeze neighboring tiles in place, bomb tiles explode a 3x3 area, and lightning tiles clear a full column. If you manage to hit two effect tiles in one word, both trigger. Absolute chaos in the best way.',
+        answer: 'They are special tiles that change what a word does. Coins triple the score and give a move back. Gems multiply the word by 2 to 4, and the bigger ones clear tiles in a plus shape. Bombs clear a 3x3 area. Two specials in one word both count.',
       },
       {
         question: 'Is it better to find long words or keep combos going?',
-        answer: 'Keep combos going, almost always. The math is clear on this one: a tiny 3-letter word at combo level 5 (3x = 6 points) beats a fancy 6-letter word at level 1 (5 points). Use short words as combo glue while you scan for longer ones. The multiplier is everything.',
+        answer: 'Long words, when you can find them. A 6-letter word is worth 100 points and a 3-letter word 10, while the combo bonus adds only a few points. Use short words to hold the combo while you look for the next long one.',
       },
       {
         question: 'When should I use Blast moves like Shuffle and Hint?',
-        answer: 'Late and sparingly. A Hint at combo level 7 is worth four times more than at level 1 because it preserves your multiplier. Only Shuffle when the board is truly dead and your combo is already gone. Think of your Blast moves as investments that gain value the longer you wait.',
+        answer: 'Save the hint for a board you have already searched, because each one takes 25 points off your score. Shuffle only appears when there are no words left, so there is no timing to get right.',
       },
     ],
     ctaText: 'Try Blast Mode',
@@ -157,113 +153,110 @@ My most important piece of advice: consistency crushes peaks. A player who holds
   },
   he: {
     title: 'מצב בלאסט: איך הפסקתי לפחד מהקומבו והתחלתי לאהוב את הכאוס',
-    subtitle: 'כל מה שלמדתי על קומבו, אפקטי אריחים, ואיך לא להיחנק ברמה 7 אחרי 1,000+ לוחות.',
+    heading: 'אסטרטגיה למצב בלאסט: קומבו, שרשראות וניקוד גבוה',
+    subtitle: 'איך עובדים הקומבו, המטבעות, אבני החן והפצצות, ואיך להוציא יותר מכל מהלך.',
     category: 'אסטרטגיה',
     readTime: '9 דקות קריאה',
     authorName: 'חנון המילים',
-    authorBio: 'אני מכור לבלאסט. ניקיתי מעל 1,000 לוחות והגעתי לקומבו 15+. הידיים שלי עדיין רועדות אחרי משחק טוב.',
+    authorBio: 'אני בונה את LexiClash, כולל מצב בלאסט.',
     quickTips: [
-      'מהירות מעל הכל. המילה הבאה שלכם חשובה יותר מהמילה הכי טובה שלכם.',
-      'כבר תעקבו אחרי המילה הבאה בזמן שהנוכחית מאומתת. ההרגל הזה לבד שינה לי את הניקוד.',
-      'מילים קצרות (3-4 אותיות) הן הדבק של הקומבו. פעם התעלמתי מהן. טעות ענקית.',
-      'אריחי אש מנקים שורות, קרח מקפיא שכנים, פצצות מפוצצות 3x3. תלמדו מה כל זוהר אומר.',
-      'חלון הקומבו מתכווץ לשנייה אחת ברמות גבוהות. אם אין לכם מילת גיבוי מוכנה, נגמרתם.',
-      'לפני שמגישים משהו, תזהו 3-4 מילים קלות. המסלול הזה מציל אתכם.',
-      'מילים ארוכות קונות לכם יותר זמן באיפוס טיימר הקומבו. מעולה כשצריכים לנשום.',
+      'הסתכלו לפני שמחליקים. בכל גל יש מספר מוגבל של מהלכים, וכדאי שכל מילה תצדיק את עצמה.',
+      'חשבו על המילה הבאה לפני שמגישים את הנוכחית. ככה הקומבו נמשך.',
+      'מילים קצרות (3-4 אותיות) שומרות על הקומבו, אבל מילים ארוכות שוות הרבה יותר.',
+      'מטבע מכפיל את המילה פי 3 ומחזיר מהלך. אבן חן מכפילה פי 2 עד 4. פצצה מנקה אזור 3x3.',
+      'מילים בנות 6 אותיות ומעלה נותנות מהלכים נוספים, ומ-7 אותיות גם מנקות שורה.',
+      'אתרו 3-4 מילים קלות לפני שמתחילים. זה נותן לכם מסלול המראה.',
+      'אריחים שנוקו משאירים חור, והאותיות שמעליהם נופלות. דמיינו את הלוח אחרי הנפילה.',
     ],
     comboTable,
     sections: [
       {
-        title: 'למה בלאסט שבר לי את המוח (בצורה טובה)',
-        content: `שיחקתי קלאסי חודשים לפני שניסיתי בלאסט. חשבתי שאני די טוב במשחקי מילים. אז שיחקתי את הסיבוב הראשון שלי בבלאסט וקיבלתי בערך 200 נקודות. מה לעשות, צנועים אנחנו לא.
+        title: 'במה בלאסט שונה מהמצב הקלאסי',
+        content: `מי שמגיע לבלאסט מהמצב הקלאסי עלול להתבלבל בסיבוב הראשון. הלוח לא נשאר במקום. כל מילה מסירה את האריחים שלה, האותיות שמעל נופלות לחורים, והלוח שקראתם לפני שנייה כבר לא קיים.
 
-מה שהופך את בלאסט לשונה לחלוטין: יש מערכת קומבו שרצה מתחת לכל דבר. מגישים מילה, טיימר מתחיל לתקתק. מכניסים עוד מילה לפני שהוא נגמר והמכפיל עולה. מפספסים את החלון וחוזרים ל-1x. קונספט פשוט. קשה בטירוף לביצוע.
+זה משנה את השאלה מהי מילה טובה. בקלאסי לוקחים מילה והאריחים נשארים למילה הבאה. בבלאסט כל אריח נוצל פעם אחת וזהו. בכל גל יש גם מספר מוגבל של מהלכים, כך שמילה מבוזבזת עולה לכם.
 
-זה הופך את כל האסטרטגיה של משחקי מילים על הראש. בקלאסי, הייתי בשמחה מבלה 15 שניות בציד מילה מפוארת בת 7 אותיות. בבלאסט, 15 השניות האלה של שקט היו רוצחות שרשרת קומבו ששווה הרבה יותר נקודות. זה כבר לא עניין של למצוא את המילה הכי טובה. זה עניין של לעולם לא לעצור.
+מתחת לכל זה רץ קומבו. מגישים מילה, ואחריה עוד אחת לפני שהטיימר נגמר, ורמת הקומבו עולה. כל רמה מוסיפה בונוס למילים הבאות.
 
-אה, ויש גם אפקטי אריחים מיוחדים. אש, קרח, פצצות, ברקים. הם מפוצצים חלקים מהלוח ומגשימים אותיות חדשות. הפעם הראשונה שבטעות הפעלתי אריח פצצה באמצע רצף קומבו, אני חושב שממש צעקתי. נגיע לזה.`,
+ויש אריחים מיוחדים: מטבעות, אבני חן ופצצות. הם מכפילים מילה או מפוצצים חלק מהלוח, ורוב הניקוד הגבוה בבלאסט מגיע משימוש מכוון בהם. נעבור עליהם אחד אחד.`,
       },
       {
         title: 'איך מערכת הקומבו באמת עובדת',
-        content: `אוקיי בואו נפרק את המתמטיקה של הקומבו, כי ברגע שהבנתי את המספרים, כל הגישה שלי השתנתה.
+        content: `ניקוד הבסיס של מילה תלוי באורך שלה, כמו במצב הקלאסי: 10 נקודות ל-3 אותיות, 20 ל-4, 50 ל-5, 100 ל-6, 200 ל-7, ו-500 מ-8 אותיות ומעלה.
 
-מגישים מילה, אתם ברמת קומבו 1. זה סתם 1x, כלום מיוחד. מכניסים עוד מילה תוך 3 שניות וקופצים לרמה 2 (1.5x). ממשיכים: רמה 3 זה 2x, רמה 4 זה 2.5x, רמה 5 זה 3x. וזה ממשיך לטפס.
+הקומבו מתווסף לזה. המילה הראשונה שמה אתכם ברמה 1. עוד מילה בזמן ואתם ברמה 2, אחר כך 3, וכן הלאה. הזמן שיש לכם הוא 6 שניות ועוד שנייה לכל רמה, עד 12. כלומר החלון מתארך ככל שמטפסים, ויש זמן לחפש משהו טוב יותר מהמילה הקרובה בת 3 האותיות.
 
-אבל החלק המגעיל: חלון הקומבו מתכווץ ככל שמטפסים. ברמה 2 יש 3 שניות נוחות. ברמה 5 זה יורד ל-1.5 שניות. רמה 7 ומעלה? שנייה. אחת. בודדת. האצבעות שלכם חייבות לדעת מה הן עושות, כי למוח לא יהיה זמן להתלבט.
+הבונוס הוא תוספת קבועה של נקודות, שגדלה עם הרמה ועם אורך המילה. ברמת קומבו 5, מילה בת 5 אותיות מקבלת עוד 5 נקודות ומילה בת 7 מקבלת 10. מילה בת 3 מקבלת נקודה אחת.
 
-ועכשיו הדבר שפוצץ לי את הראש כשסוף סוף עשיתי את החשבון. נגיד שזיהיתם מילה נחמדה בת 5 אותיות ששווה 4 נקודות בסיס. ברמת קומבו 5 עם מכפיל 3x, זה 12 נקודות. לא רע, נכון? אבל מה אם במקום הייתם יורים ארבע מילים מהירות בנות 3 אותיות (2 נקודות בסיס כל אחת) ברמות 2 עד 5? זה 2 + 3 + 4 + 5 = 14 נקודות. וגם הקומבו שלכם עדיין חי למה שבא אחרי.
-
-בכנות, זה היה נגד האינטואיציה שלי הרבה זמן. המוח של משחקי מילים שלי צרח "תמצא את המילה הגדולה!" אבל המתמטיקה לא משקרת. לשמור על שרשראות עם מילים קצרות בין ממצאים גדולים מנצח כמעט תמיד.`,
+עכשיו החשבון פשוט. ברמה 5, מילה בת 3 אותיות שווה 11 נקודות ומילה בת 6 שווה 107. הקומבו הוא פרס על קצב, והוא לא מחליף אורך. השתמשו במילים קצרות כדי להחזיק את השרשרת בזמן שאתם מחפשים ארוכה, וכשרואים ארוכה, לוקחים אותה.`,
       },
       {
-        title: 'אפקטי אריחים (הסיבה שצעקתי על הטלפון)',
-        content: `אריחים מיוחדים מופיעים על הלוח עם סימנים ויזואליים. ללמוד לזהות אותם מהר ולהשתמש בהם בכוונה (ולא בטעות כמו שעשיתי ב-200 המשחקים הראשונים) זה גיים צ'יינג'ר.
+        title: 'מטבעות, אבני חן ופצצות',
+        content: `האריחים המיוחדים נראים שונה משאר הלוח. כדאי ללמוד לזהות אותם מהר ולבנות מילים סביבם.
 
-אריחי אש עם זוהר אדום. משתמשים באחד במילה והוא מוחק את כל השורה. כל האותיות נעלמות, חדשות נופלות מלמעלה. אני אוהב להפעיל את אלה כשהלוח מרגיש עייף ונגמרו לי המילים הברורות. רענון מיידי.
+מטבע מכפיל פי 3 את המילה שהוא נמצא בה, מחזיר מהלך אחד ומוסיף לכם מטבעות. מטבע בתוך מילה ארוכה הוא מהמהלכים הטובים במצב הזה, אז אל תבזבזו אותו על מילה בת 3 אותיות אם רואים משהו גדול יותר.
 
-אריחי קרח מנצנצים בכחול. כשמפעילים אחד, הוא מקפיא את האריחים שלידו במקום. הם לא זזים כשאריחים אחרים מתנקים. נשמע משעמם לעומת פיצוצים, נכון? טעות. להקפיא שילוב אותיות מעולה במקום כדי שתוכלו להשתמש בו במילה הבאה זה חזק ברמות מטורפות ברגע שמתחילים לעשות את זה בכוונה.
+אבני חן מגיעות ממילים טובות. מצאתם מילה נדירה יותר, ואבן חן יכולה להופיע על הלוח. כשמשתמשים בה במילה מאוחרת יותר היא מכפילה את הניקוד פי 2 עד 4, לפי הצבע. הגדולות גם מנקות אריחים בצורת צלב, ורובין מנקה שורה ועמודה שלמות.
 
-אריחי פצצה פועמים, והם האהובים עליי. הם מפוצצים הכל באזור 3x3 סביבם. תשעה אריחים הלכו, תשעה חדשים נופלים. כשהלוח מלא ק-ים וצ-ים בלי תנועה באופק, אריח פצצה הוא החבר הכי טוב שלכם.
+פצצות מנקות אזור של 3x3 ויכולות להפעיל עוד פצצה אחת. הן שימושיות כשחלק מהלוח הוא גוש של עיצורים ששום מילה לא תשתמש בהם.
 
-אריחי ברק ניצוצות צהובים ומנקים עמודה שלמה. תשלבו אחד עם אריח אש באותה מילה ופשוט ניקיתם שורה שלמה ועמודה שלמה במכה אחת. המפל שבא אחרי זה כאוס יפהפה.
-
-המהלך של מקצוענים אמיתיים: לבנות מילים שמכילות מספר אריחי אפקט. שני האפקטים מופעלים. פעם פגעתי במילה עם אש + פצצה וזה בעצם החליף חצי לוח. הקומבו שלי היה ברמה 6 והאריחים החדשים נתנו לי שלוש מילים קלות ברצף. זה החלום.`,
+המהלכים החזקים ביותר שמים שני אריחים מיוחדים במילה אחת, ושני האפקטים נספרים. שני מטבעות באותה מילה, למשל, מכפילים אותה פי תשעה. אם שני אריחים כאלה קרובים זה לזה, שווה להקדיש כמה שניות לחיפוש מילה שעוברת בשניהם.`,
       },
       {
-        title: 'להיכנס לאזור (אסטרטגיית שרשור)',
-        content: `יש מצב שנכנסים אליו אחרי כמה מאות משחקי בלאסט שבו מילים פשוט... מופיעות. האצבעות מתחילות לזוז לפני שהמוח המודע בכלל קולט מה אתם מאייתים. הפעם הראשונה שזה קרה לי הגעתי לרמת קומבו 8 והידיים שלי ממש רעדו.
+        title: 'איך לשמור על שרשרת',
+        content: `שרשראות טובות מתחילות במבט קדימה. בזמן שהמילה הנוכחית נבדקת והאריחים נופלים, העיניים כבר צריכות להיות על הבאה.
 
-טעינה מוקדמת זה הכישרון. בזמן שהמילה הנוכחית עושה את האנימציה הקטנה של אימות, העיניים שלכם כבר צריכות להיות נעולות על המילה הבאה. עוקבים אחריה הרגע שהלוח מאפשר. עיניים מילה אחת לפני האצבעות, תמיד. אני לא יכול להגזים כמה זה חשוב. זה הכישרון של בלאסט.
+דרך פשוטה להתאמן היא חיץ של שלוש מילים. לפני שמגישים משהו, מוצאים שלוש מילים אפשריות. מגישים את הראשונה ובודקים שהשנייה שרדה את הנפילה. עד שהלוח נרגע אתם כבר בוחרים בין מילים במקום לחפש אחת.
 
-אני משתמש במה שאני קורא חיץ 3 מילים. לפני שאני מגיש משהו, אני מזהה לפחות שלוש מילים קלות על הלוח. יורה את הראשונה, ובזמן שהיא מאומתת, מאשר את השנייה בראש. עד שהראשונה מתנקה ואריחים חדשים נופלים, מילה שלוש מוכנה לצאת. החיץ הזה נותן לי מרווח נשימה למצוא מילה רביעית בזמן שהידיים על טייס אוטומטי.
+גם קצב עוזר. מילה קצרה כדי להחזיק את הקומבו, אחריה ארוכה בשביל הנקודות, ושוב קצרה בזמן שמסתכלים מסביב.
 
-קצב גם חשוב. אני מחליף בין מילים קצרות וארוכות. מילה מהירה בת 3 אותיות לשמור על הקומבו, אז מילה שמנה בת 5-6 אותיות לנקודות גדולות עם המכפיל, ואז מיד חזרה למילה קצרה בזמן שאני סורק את הבאה. קצר-ארוך-קצר-ארוך. זה כמעט מוזיקלי ברגע שזה מתחיל לזרום.
+שמרו מילת חירום: מילה קלה אחת בקצה הלוח, רחוק מהאריחים שאתם משתמשים בהם עכשיו. אם נתקעתם, היא קונה לכם עוד חלון קומבו.
 
-תשמרו מילת חירום בכיס. ברצינות. אני תמיד יודע איפה לפחות מילה קלה אחת בת 3 אותיות על הלוח. אם אני מתרוקן, אני מגיש אותה כדי לקנות עוד חלון קומבו. הציל לי את השרשרת יותר פעמים ממה שאני יכול לספור.
-
-וכשהקומבו נשבר (זה יקרה, אני עדיין מאבד קומבו כל הזמן), אל תיבהלו. קחו נשימה, השקיעו 2-3 שניות בסריקה, מצאו את שלוש מילות ההתחלה הבאות, ויאללה מחדש. שרשרת נקייה חדשה תמיד מנצחת הגשה נואשת של שטויות כדי להציל שרשרת גוססת.`,
+קומבו נשבר, וזה בסדר. הבונוס שהלך קטן לעומת מה שמביאה מילה ארוכה אחת. עצרו רגע, מצאו שלוש מילות פתיחה חדשות והמשיכו. מילה גרועה שנזרקה רק כדי להציל שרשרת עולה לכם גם מהלך וגם אותיות טובות.`,
       },
       {
         title: 'מהלכי בלאסט: תפסיקו לבזבז אותם',
-        content: `פעם הייתי שורף את כל כוחות הערבוב והרמז שלי ב-30 השניות הראשונות של כל משחק. אסטרטגיה נוראית. תנו לי להציל אתכם מהטעויות שלי.
+        content: `מהלכים הם התקציב של הגל. מילה עולה מהלך אחד, בין שיש בה שלוש אותיות ובין שיש בה שמונה, וזאת הסיבה הטובה ביותר לשחק מילים ארוכות.
 
-ערבוב מסדר מחדש את כל הלוח. תשתמשו רק כשהלוח באמת מת. כזה שסרקתם כל פינה ואין כלום. ובאופן קריטי, רק כשהקומבו כבר באפס. ערבוב באמצע קומבו הורג את השרשרת, וזה פשוט לזרוק נקודות לפח.
+מילים ארוכות גם מחזירות מהלכים: אחד נוסף על 6 אותיות, שניים על 7, שלושה על 8 או 9, וארבעה מ-10 ומעלה. מטבע במילה נותן עוד אחד. מהלכים שנשארו כשהלוח מתנקה הופכים לנקודות בונוס.
 
-רמז מדגיש מילה שאפשר להגיש. מה שרוב האנשים עושים לא נכון: להשתמש ברמז ברמת קומבו 1 זה בעצם חסר ערך. תשמרו את זה לכשאתם ברמת קומבו גבוהה ומרגישים שזה מתחמק. רמז ברמה 6 או 7 לא סתם נותן לכם מילה, הוא שומר על המכפיל המסיבי שלכם. שם הערך האמיתי.
+במשחק יחיד יש רמז החל מגל 6. הוא מדגיש מילה לכמה שניות ומוריד 25 נקודות מהניקוד. הראשון בכל ריצה ניתן בלי פרסומת, ולפני הבאים אולי תתבקשו לצפות באחת. שמרו אותו ללוח שכבר חיפשתם בו ברצינות.
 
-הקפאת זמן עוצרת את שעון המשחק לרגע. אני משתמש בזה כשיש קומבו טוב בבישול ואני צריך שנייה למצוא את המילה הבאה. אזהרה: טיימר הקומבו עדיין רץ במהלך הקפאה. אז אי אפשר סתם לשבת שם. צריכים למצוא ולהגיש מילה לפני שההקפאה נגמרת.
+ערבוב מופיע כשלא נשארו מילים. הוא מסדר מחדש את מה שיש כדי שאפשר יהיה להמשיך. אי אפשר להשתמש בו כדי לשפר לוח שסתם לא נוח, אז אל תבנו עליו בתכנון.
 
-הכלל הכללי שלי: תתייחסו למהלכי בלאסט כאילו הם עולים בערך לאורך זמן. רמז ברמת קומבו 7 (מכפיל 4x) שווה פשוטו כמשמעו פי ארבע ממה שהוא שווה ברמה 1. תאגרו. תהיו קמצנים. התגמול על סבלנות הוא עצום.`,
+הרגל טוב הוא לשאול לפני כל מילה אם אפשר להוציא מאותם אריחים משהו ארוך יותר. לעתים קרובות האות הנוספת נמצאת ממש שם.`,
       },
       {
-        title: 'טריקים של ניקוד שהלוואי שידעתי קודם',
-        content: `אחרי בערך 500 משחקים, התחלתי לשים לב לדפוסים שבאמת הזיזו את המחוג בניקוד שלי.
+        title: 'איך להוציא יותר נקודות מכל מהלך',
+        content: `כמה הרגלים תורמים לניקוד יותר ממהירות.
 
-ברמת קומבו 7 ומעלה, התפקיד היחיד שלכם הוא לשמור על השרשרת חיה. תגישו כל דבר חוקי. לא אכפת לי אם זה "גם." מילה בת 3 אותיות במכפיל 5x זה 10 נקודות. מילה בת 6 אותיות בלי קומבו זה 5 נקודות. המכפיל הופך אפילו מילים זעירות ליקרות. אני קורא לזה גלישת קומבו וזה מאיפה באים הניקודים הגדולים באמת.
+שימו מכפילים במילים ארוכות. מילה בת 6 אותיות שווה 100 נקודות, ועם מטבע 300. אותו מטבע במילה בת 3 אותיות נותן 30. אם יש על הלוח מטבע או אבן חן, חפשו את המילה הארוכה ביותר שמגיעה אליהם.
 
-שרשור אפקטים זה הרמה הבאה. לפעמים מפל מאריח פצצה מוריד אריח אש למיקום מושלם. אם מצליחים לזהות את האפשרות הזאת לפני שהיא קורית ולתכנן מילה שפוגעת באריח האש במהלך הבא, אתם בעצם משחקים שחמט 4D. אני מצליח בזה אולי פעם כל עשרה משחקים. זה מספק ברמות מטורפות.
+שרשרו אפקטים. פצצה יכולה לנקות את האריחים שבין שני מיוחדים, והנפילה אולי תקרב ביניהם. לא תמיד רואים את זה מראש, אבל בדיקה של מקום הנחיתה לוקחת שנייה ולפעמים מכינה את המילה הבאה.
 
-לפעמים המהלך הנכון הוא להגיש מילה בשביל מיקום על הלוח, לא נקודות. לנקות אריחים במקום אסטרטגי יכול לפתוח חלק שלם חדש של הלוח. אני חושב על זה כמו שחמט, להקריב מהלך בעל ערך נמוך כדי להכין משהו גדול יותר.
+כשאין משהו גדול, שחקו על מיקום. מילה קצרה שמסירה גוש גרוע, או מורידה תנועה למקום שבו נמצאים העיצורים, יכולה להיות המהלך הטוב ביותר גם אם היא שווה מעט.
 
-העצה הכי חשובה שלי: עקביות מוחצת שיאים. שחקן ששומר על קומבו רמה 4-5 לאורך כל המשחק ינקד יותר ממישהו שמגיע לרמה 8 פעם אחת ומשחק את השאר ברמות 1-2. אני עוקב אחרי רמת הקומבו הממוצעת שלי עכשיו, לא השיא. שינוי הגישה הזה דחף את הניקוד שלי יותר מכל טכניקה בודדת.`,
+חפשו מילים נדירות יותר. מהן מגיעות אבני החן, ואבן שהרווחתם עכשיו מכפילה מילה בהמשך.
+
+ותהיו עקביים. רצף של מילים סבירות בנות 5 ו-6 אותיות ינצח בדרך כלל מהלך אחד מרהיב שמוקף במילים בנות 3. אם רוצים לעקוב אחרי דבר אחד, שיהיה זה אורך המילה הממוצע.`,
       },
     ],
     faq: [
       {
         question: 'איך עובדת מערכת הקומבו במצב בלאסט של לקסיקלאש?',
-        answer: 'מגישים מילים ברצף בתוך חלון זמן שמתכווץ. כל מילה רצופה מעלה את רמת הקומבו, שמגדילה את מכפיל הניקוד מ-1x עד 5x+ ברמה 8. החלון מתחיל ב-3 שניות נוחות אבל מתכווץ לשנייה אחת ברמות הגבוהות. זה נהיה אינטנסיבי.',
+        answer: 'מגישים מילים בזו אחר זו ורמת הקומבו עולה. יש לכם 6 שניות למצוא את המילה הבאה, ועוד שנייה לכל רמה, עד 12. כל רמה מוסיפה נקודות בונוס, ומילים ארוכות מקבלות בונוס גדול יותר. ברמה 5, מילה בת 5 אותיות מקבלת עוד 5 נקודות ומילה בת 7 מקבלת 10.',
       },
       {
-        question: 'מה הם אפקטי אריחים במצב בלאסט?',
-        answer: 'אריחים מיוחדים שעושים משהו דרמטי כשמשתמשים בהם במילה. אריחי אש מוחקים שורה שלמה, קרח מקפיא שכנים במקום, פצצה מפוצצת אזור 3x3, וברק מנקה עמודה שלמה. אם מצליחים לפגוע בשני אריחי אפקט במילה אחת, שניהם מופעלים. כאוס מוחלט בצורה הכי טובה.',
+        question: 'מהם אפקטי האריחים במצב בלאסט?',
+        answer: 'אלה אריחים מיוחדים שמשנים את מה שמילה עושה. מטבע מכפיל את הניקוד פי 3 ומחזיר מהלך. אבן חן מכפילה פי 2 עד 4, והגדולות מנקות אריחים בצורת צלב. פצצה מנקה אזור 3x3. שני אריחים מיוחדים במילה אחת נספרים שניהם.',
       },
       {
         question: 'עדיף למצוא מילים ארוכות או לשמור על קומבו?',
-        answer: 'לשמור על קומבו, כמעט תמיד. המתמטיקה ברורה בזה: מילה זעירה בת 3 אותיות ברמת קומבו 5 (3x = 6 נקודות) מנצחת מילה מפוארת בת 6 אותיות ברמה 1 (5 נקודות). תשתמשו במילים קצרות כדבק קומבו בזמן שסורקים ארוכות יותר. המכפיל הוא הכל.',
+        answer: 'מילים ארוכות, כשמוצאים אותן. מילה בת 6 אותיות שווה 100 נקודות ומילה בת 3 שווה 10, ובונוס הקומבו מוסיף רק כמה נקודות. השתמשו במילים קצרות כדי להחזיק את הקומבו בזמן שמחפשים את הארוכה הבאה.',
       },
       {
         question: 'מתי כדאי להשתמש במהלכי בלאסט כמו ערבוב ורמז?',
-        answer: 'מאוחר ובצמצום. רמז ברמת קומבו 7 שווה פי ארבע ממה שהוא שווה ברמה 1 כי הוא שומר על המכפיל. ערבוב רק כשהלוח באמת מת והקומבו כבר באפס. תחשבו על מהלכי בלאסט כהשקעות שעולות בערך ככל שמחכים.',
+        answer: 'את הרמז שמרו ללוח שכבר חיפשתם בו, כי כל רמז מוריד 25 נקודות. ערבוב מופיע רק כשלא נשארו מילים, כך שאין מה לתזמן.',
       },
     ],
     ctaText: 'יאללה לנסות בלאסט',
@@ -272,113 +265,110 @@ My most important piece of advice: consistency crushes peaks. A player who holds
   },
   sv: {
     title: 'Blast-läge: Kombos, Kedjor och Hur Jag Slutade Choka på Nivå 7',
-    subtitle: 'Allt jag lärt mig om kombos, platteffekter och att inte gå i stå efter 1 000+ bräden.',
+    heading: 'Strategi för Blast-läget: kombon, kedjor och höga poäng',
+    subtitle: 'Så fungerar kombon, mynten, ädelstenarna och bomberna, och så får du ut mer av varje drag.',
     category: 'Strategi',
     readTime: '9 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Har rensat över 1 000 Blast-bräden och nått kombinivå 15+. Handerna skakade de första gångerna.',
+    authorBio: 'Jag bygger LexiClash, Blast-läget inräknat.',
     quickTips: [
-      'Hastighet över allt. Ditt nästa ord är viktigare än ditt bästa ord.',
-      'Spara redan nästa ord medan det nuvarande valideras. Den här vanan ändrade mina poäng totalt.',
-      'Korta ord (3-4 bokstäver) är kombolim. Jag brukade ignorera dem. Enormt misstag.',
-      'Eldplattor rensar rader, is fryser grannar, bomber spränger 3x3. Lär dig vad varje färg betyder.',
-      'Kombofönstret krymper till 1 sekund på höga nivåer. Har du inte ett reservord redo är du körd.',
-      'Innan du skickar något, hitta 3-4 lätta ord först. Den landningsbanan räddar dig.',
-      'Längre ord ger större kombotimer-återställning. Bra för att hämta andan mitt i en kedja.',
+      'Titta innan du sveper. Varje våg har ett begränsat antal drag, så varje ord ska göra nytta.',
+      'Ha nästa ord klart i huvudet innan du skickar det här. Det håller kombon i gång.',
+      'Korta ord (3-4 bokstäver) håller kombon vid liv, men långa ord ger mycket mer poäng.',
+      'Mynt tredubblar ett ord och ger ett drag tillbaka. Ädelstenar ger 2 till 4 gånger poängen. Bomber rensar 3x3.',
+      'Ord på 6 bokstäver eller mer ger extra drag, och från 7 rensas också en rad.',
+      'Hitta 3-4 lätta ord innan du börjar. Då har du en startsträcka.',
+      'Rensade brickor lämnar hål och bokstäverna ovanför faller ner. Föreställ dig brädet efter fallet.',
     ],
     comboTable,
     sections: [
       {
-        title: 'Varför Blast-läge Körde Sönder Min Hjärna (På Ett Bra Sätt)',
-        content: `Jag spelade Klassiskt läge i månader innan jag provade Blast. Trodde jag var ganska bra på ordspel. Sen spelade jag min första Blast-runda och fick typ 200 poäng. Ödmjukande är för milt uttryckt.
+        title: 'Så skiljer sig Blast från Klassiskt läge',
+        content: `Den som kommer till Blast från Klassiskt läge kan bli förvirrad i första rundan. Brädet ligger inte still. Varje ord du spelar tar bort sina brickor, bokstäverna ovanför faller ner i hålen, och brädet du läste för en sekund sedan finns inte längre.
 
-Det som gör Blast helt annorlunda: det finns ett kombosystem som kör under allt. Du skickar ett ord, en timer börjar ticka. Få in ett till ord innan den går ut så går din multiplikator upp. Missa fönstret och du är tillbaka på 1x. Enkelt koncept. Otroligt svårt att göra bra.
+Det ändrar vad som är ett bra ord. I Klassiskt läge tar du ett ord och brickorna ligger kvar till nästa. I Blast används varje bricka en enda gång. En våg har dessutom ett begränsat antal drag, så ett slösat ord kostar något.
 
-Det här vänder upp ordspelsstrategi totalt. I Klassiskt läge kunde jag gladligen lägga 15 sekunder på att jaga ett underbart 7-bokstavsord. I Blast hade de 15 sekundernas tystnad mordat en kombokedja värd mycket mer poäng. Det handlar inte om att hitta det bästa ordet längre. Det handlar om att aldrig sluta.
+Under allt detta löper en kombo. Skicka ett ord och sedan ett till innan timern går ut, så stiger kombonivån. Varje nivå ger en bonus på orden som följer.
 
-Oja, och så finns det speciella platteffekter. Eld, is, bomber, blixt. De spränger delar av brädet och regnar ner färska bokstäver. Första gången jag av misstag utlöste en bombplatta mitt i en kombokedja tror jag att jag faktiskt skrek högt. Vi kommer till dem.`,
+Och så finns specialbrickorna: mynt, ädelstenar och bomber. De multiplicerar ett ord eller spränger en del av brädet, och de flesta höga poäng i Blast kommer av att man använder dem med flit. Vi tar dem en i taget.`,
       },
       {
-        title: 'Hur Kombosystemet Faktiskt Fungerar',
-        content: `OK låt mig bryta ner kombomatten, för när jag väl fattade siffrorna andrades hela min approach.
+        title: 'Hur kombosystemet faktiskt fungerar',
+        content: `Grundpoängen beror på ordets längd, precis som i Klassiskt läge: 10 poäng för 3 bokstäver, 20 för 4, 50 för 5, 100 för 6, 200 för 7 och 500 från 8 bokstäver.
 
-Du skickar ett ord, du är på kombinivå 1. Det är bara 1x, inget speciellt. Få in ett till ord inom 3 sekunder och du hoppar till nivå 2 (1.5x). Fortsatt: nivå 3 är 2x, nivå 4 är 2.5x, nivå 5 är 3x. Det fortsatter uppåt därifrån.
+Kombon läggs ovanpå. Första ordet ger nivå 1. Hittar du ett till i tid är du på nivå 2, sedan 3 och så vidare. Du har 6 sekunder plus en till för varje nivå, upp till 12. Fönstret blir alltså längre när du klättrar, och du hinner leta efter något bättre än närmaste trebokstavsord.
 
-Men den otäcka delen: kombofönstret krymper när du klattrar. På nivå 2 får du bekväma 3 sekunder. Vid nivå 5 är det nere på 1.5 sekunder. Nivå 7 och uppåt? En. Enda. Sekund. Dina fingrar måste veta vad de gör, för hjärnan hinner inte diskutera.
+Bonusen är ett fast antal poäng som växer med nivån och med ordets längd. På kombonivå 5 får ett ord på 5 bokstäver 5 extra poäng och ett på 7 får 10. Ett ord på 3 bokstäver får 1.
 
-Nu grejen som sprangde mitt sinne när jag väl räknade. Sag att du hittar ett fint 5-bokstavsord värt 4 baspoäng. På kombinivå 5 med 3x multiplikator är det 12 poäng. Solitt, eller hur? Men tänk om du istället hade avfyrat fyra snabba 3-bokstavsord (2 baspoäng var) på nivåer 2 till 5? Det är 2 + 3 + 4 + 5 = 14 poäng. OCH din kombo lever fortfarande för vad som än kommer härnäst.
-
-Jag ska våra ärlig, det här var kontraintuitivt för mig länge. Min ordspelshjärna skrek "hitta det stora ordet!" Men matten ljuger inte. Att halla kedjor vid liv med korta ord mellan stora fynd slår att jaga ett perfekt ord nästan varje gång.`,
+Räkna på det. På nivå 5 är ett ord på 3 bokstäver värt 11 poäng och ett på 6 bokstäver värt 107. Kombon belönar att du håller rytmen, men den ersätter inte längd. Använd korta ord för att hålla kedjan medan du letar efter ett långt, och ta det långa när du ser det.`,
       },
       {
-        title: 'Platteffekter (Därför Skrek Jag Precis Aat Min Telefon)',
-        content: `Specialplattor dyker upp på brädet med små visuella ledtrådar. Att lära sig känna igen dem snabbt och använda dem medvetet (inte av misstag som jag gjorde mina första 200 matcher) är en game changer.
+        title: 'Mynt, ädelstenar och bomber',
+        content: `Specialbrickorna ser annorlunda ut än resten av brädet. Lär dig att känna igen dem snabbt och att bygga ord runt dem.
 
-Eldplattor här en röd glöd. Använd en i ett ord och den utplanar hela raden. Alla bokstäver försvinner, nya faller ner ovanifrån. Jag älskar att trigga dem när brädet känns uttorkat och jag här ont om uppenbara ord. Omedelbar uppfräschning.
+Mynt tredubblar poängen för ordet de ligger i, ger tillbaka ett drag och lägger mynt till din samling. Ett mynt i ett långt ord är ett av de bästa dragen i läget, så slösa inte bort det på ett trebokstavsord om du ser något större.
 
-Isplattor skimrar blått. När du triggar en fryser den plattorna intill på plats. De rör sig inte när andra plattor rensas. Later trakigt jämfört med explosioner, eller hur? Fel. Att frysa en killer-bokstavskombination på plats så du kan använda den i nästa ord är löjligt kraftfullt när du väl börjar gora det med flit.
+Ädelstenar får du av bra ord. Hittar du ett ovanligare ord kan en ädelsten landa på brädet. I ett senare ord multiplicerar den poängen med 2 till 4 beroende på färg. De större rensar också brickor i ett kors, och en rubin tar hela sin rad och kolumn.
 
-Bombplattor pulserar, och de är mina favoriter. De spränger allt i ett 3x3-område runt dem. Nio plattor borta, nio färska plattor faller ner. När brädet är en röra av Q:n och X utan vokaler i sikte är en bombplatta din bästa vän.
+Bomber rensar ett område på 3x3 och kan utlösa en bomb till. De är användbara när en del av brädet är en klump konsonanter som inget ord kommer att använda.
 
-Blixtplattor gnistar gult och rensar en hel kolumn. Kombinera en med en eldplatta i samma ord och du rensade precis en hel rad OCH en hel kolumn i ett drag. Kaskaden som följer är vackert kaos.
-
-Det riktiga profsdraget: bygg ord som innehåller flera effektplattor. Båda effekterna triggas. Jag traffade en gång ett ord med eld + bomb och det ersatte i princip halva brädet. Min kombo var på nivå 6 och de färska plattorna gav mig tre lätta ord i rad. Det är drommen.`,
+De starkaste dragen har två specialbrickor i samma ord, och båda effekterna räknas. Två mynt i ett ord ger till exempel nio gånger poängen. Ligger två specialbrickor nära varandra är det värt några sekunder att leta efter ett ord som går genom båda.`,
       },
       {
-        title: 'Att Komma In I Zonen (Kedjestrategi)',
-        content: `Det finns ett tillstånd du hamnar i efter några hundra Blast-matcher där ord bara... dyker upp. Fingrarna börjar röra sig innan det medvetna tänkandet ens registrerar vad du stavar. Första gången det hande mig nådde jag kombinivå 8 och handerna skakade bokstavligt talat.
+        title: 'Håll i gång kedjan',
+        content: `Bra kedjor börjar med att titta framåt. Medan ordet kontrolleras och brickorna faller ska ögonen redan vara på nästa.
 
-Forladda är färdigheten. Medan ditt nuvarande ord gör sin lilla valideringsanimation borde dina ögon redan våra låsta på nästa ord. Du sparar det i samma sekund brädet låter dig. Ögon ett ord fore fingrarna, alltid. Jag kan inte överdriva hur mycket det här spelar roll. Det ÄR Blast-läge-färdigheten.
+Ett enkelt sätt att öva är en buffert på tre ord. Innan du skickar något letar du upp tre ord du skulle kunna spela. Skicka det första. Kolla att det andra överlevde fallet. När brädet har lugnat sig väljer du mellan ord i stället för att leta efter ett.
 
-Jag använder vad jag kallar 3-Ords Bufferten. Innan jag skickar något hittar jag minst tre lätta ord på brädet. Jag avfyrar det första, och medan det valideras bekraftar jag det andra i huvudet. När det första rensar och nya plattor faller är ord tre redo att kora. Den bufferten ger mig andrum att hitta ord fyra medan handerna är på autopilot.
+Rytm hjälper också. Spela ett snabbt kort ord för att hålla kombon, sedan ett längre för poängen och sedan ett kort igen medan du ser dig om. Kort, långt, kort, långt.
 
-Rytm spelar roll också. Jag växlar korta och långa ord. Snabbt 3-bokstavsord för att halla komboen vid liv, sen ett bastant 5-6 bokstavsord för stora poäng med multiplikatorn, sen direkt tillbaka till ett kort ord medan jag skannar efter nästa stora. Kort-långt-kort-långt. Det är nästan musikaliskt när det flyter.
+Ha ett nödord i reserv: ett lätt ord i kanten av brädet, långt från brickorna du använder just nu. Står det still i huvudet köper det dig ett nytt kombofönster.
 
-Håll ett nödord i bakfickan. På riktigt. Jag vet alltid var minst ett lätt 3-bokstavsord finns på brädet. Om jag blankar skickar jag det ordet för att köpa ett nytt kombofönster. Här räddat min kedja fler gånger än jag kan räkna.
-
-Och när din kombo går sönder (det kommer handa, jag tappar fortfarande kombos konstant), få inte panik. Andas. Lägg 2-3 sekunder på att skanna. Hitta dina nästa tre startord. Kör igen. En ren ny kedja slår alltid att desperat skicka skrap för att försöka rädda en döende.`,
+Kombos går sönder, och det gör inget. Bonusen du förlorar är liten jämfört med vad ett bra långt ord ger. Stanna upp, hitta tre nya startord och kör igen. Ett dåligt ord som bara ska rädda kedjan kostar dig ett drag och några användbara bokstäver.`,
       },
       {
-        title: 'Blast-drag: Sluta Slösa Dem',
-        content: `Jag brukade elda igenom mina Blanda- och Ledtrad-krafter under de första 30 sekunderna varje match. Usel strategi. Låt mig rädda dig från mina misstag.
+        title: 'Blast-drag: sluta slösa bort dem',
+        content: `Dragen är vågens budget. Ett ord kostar ett drag, vare sig det har tre bokstäver eller åtta, och det är det bästa argumentet för att spela längre ord.
 
-Blanda omarrangerar hela brädet. Använd bara när brädet är genuint dott. Typ, du här skannat varje hörn och det finns ingenting. Och kritiskt, blanda bara när din kombo redan är noll. Att blanda mitt i en kombo dödar din kedja, och det är att kasta bort poäng.
+Långa ord ger också drag tillbaka: ett extra för 6 bokstäver, två för 7, tre för 8 eller 9 och fyra från 10. Ett mynt i ordet ger ett till. Drag som är kvar när brädet är rensat blir bonuspoäng.
 
-Ledtråd markerar ett ord du kan skicka. Det de flesta gör fel: att använda en Ledtråd på kombinivå 1 är i princip värdelöst. Spara den till när du är på hog kombinivå och känner att den glider ivag. En Ledtråd på nivå 6 eller 7 ger dig inte bara ett ord, den bevarar din massiva multiplikator. Där ligger det riktiga värdet.
+När du spelar ensam finns en ledtråd från våg 6. Den markerar ett ord i några sekunder och drar 25 poäng. Den första i en omgång är reklamfri, och för de följande kan du behöva titta på en annons. Spara den till ett bräde som du verkligen har letat igenom.
 
-Tidsfrys pausar spelklockan ett tag. Jag använder den när jag här en bra kombo på gång och behöver en sekund att hitta nästa ord. Varning dock: kombotimern kör fortfarande under en frys. Så du kan inte bara sitta där. Du måste hitta och skicka ett ord innan frysen tar slut.
+Blanda dyker upp när det inte finns några ord kvar. Då ordnas resten om så att du kan fortsätta. Du kan inte använda det för att förbättra ett bräde som bara är besvärligt, så räkna inte med det när du planerar.
 
-Min generella regel: behandla Blast-drag som att de ökar i värde över tid. En Ledtråd på kombinivå 7 (4x multiplikator) är bokstavligen vard fyra gånger mer än på nivå 1. Hamstra dina drag. Var snål. Utdelningen för tålamod är enorm.`,
+En bra vana är att före varje ord fråga sig om samma brickor räcker till något längre. Ofta ligger den extra bokstaven precis intill.`,
       },
       {
-        title: 'Poängtrick Jag Önskade Att Jag Visste Tidigare',
-        content: `Efter ungefär 500 matcher började jag märka mönster som faktiskt flyttade nålen på mina poäng.
+        title: 'Få ut mer poäng av varje drag',
+        content: `Några vanor gör mer för poängen än snabbhet.
 
-På kombinivå 7 och uppåt är ditt enda jobb att halla kedjan vid liv. Skicka vad som helst giltigt. Jag bryr mig inte om det är "den." Ett 3-bokstavsord med 5x multiplikator är 10 poäng. Ett 6-bokstavsord utan kombo är 5 poäng. Multiplikatorn gör även små ord värdefulla. Jag kallar det kombosurfning och det är där de riktigt stora poängen kommer från.
+Lägg multiplikatorerna i långa ord. Ett ord på 6 bokstäver är värt 100 poäng, och med ett mynt 300. Samma mynt i ett trebokstavsord ger 30. Finns det ett mynt eller en ädelsten på brädet letar du efter det längsta ordet som når dit.
 
-Effektkedjning är nästa nivå. Ibland droppar en bomb-kaskad en eldplatta på precis rätt ställe. Om du kan se den möjligheten innan den händer och planera ett ord som träffar eldplattan på nästa drag spelar du i princip 4D-schack. Jag lyckas med det kanske en gång per tio matcher. Det är otroligt tillfredsställande.
+Kedja effekterna. En bomb kan rensa brickorna mellan två specialbrickor, och fallet kan föra ihop dem. Det går inte alltid att förutse, men det tar en sekund att kolla var de landar, och ibland har du nästa ord klart.
 
-Ibland är det ratta draget att skicka ett ord för bradposition, inte poäng. Att rensa plattor på en strategisk punkt kan öppna en helt ny del av brädet. Jag tänker på det som schack, offra ett lågvärdes-drag för att stå upp något större.
+Spela för läget när det inte finns något stort att ta. Ett kort ord som tar bort en dålig klump, eller för ner en vokal till konsonanterna, kan vara det bästa draget på brädet trots att det ger få poäng.
 
-Mitt viktigaste rad: konsekvens krossar toppar. En spelare som håller kombinivå 4-5 genom hela matchen kommer överpoänga någon som när nivå 8 en gång och spelar resten på 1-2. Jag följer mitt genomsnittliga kombinivå nu, inte mitt toppvarde. Den mentalitetsändringen pushade mina poäng mer än någon enskild teknik.`,
+Leta efter ovanligare ord. Det är så du får ädelstenar, och en ädelsten du får nu multiplicerar ett ord senare.
+
+Och var jämn. En rad hyggliga ord på 5 och 6 bokstäver slår oftast ett enda spektakulärt drag omgivet av trebokstavsord. Vill du hålla koll på en enda sak, välj den genomsnittliga ordlängden.`,
       },
     ],
     faq: [
       {
-        question: 'Hur fungerar kombosystemet i LexiClash Blast-läge?',
-        answer: 'Du skickar ord i följd inom ett krympande tidsfönster. Varje nytt ord bumpar din kombinivå, som ökar din poängmultiplikator från 1x hela vägen upp till 5x+ på nivå 8. Fonstret börjar på bekväma 3 sekunder men krymper till bara 1 sekund på de högsta nivåerna. Det blir intensivt.',
+        question: 'Hur fungerar kombosystemet i Blast-läget i LexiClash?',
+        answer: 'Skicka ord efter varandra så stiger kombonivån. Du har 6 sekunder på dig att hitta nästa ord, plus en för varje nivå, upp till 12. Varje nivå ger bonuspoäng, och längre ord får större bonus. På nivå 5 får ett ord på 5 bokstäver 5 extra poäng och ett på 7 får 10.',
       },
       {
-        question: 'Vad är platteffekter i Blast-läge?',
-        answer: 'Specialplattor som gör något dramatiskt när du använder dem i ett ord. Eldplattor utplanar en hel rad, isplattor fryser grannar på plats, bombplattor spränger ett 3x3-område, och blixtplattor rensar en hel kolumn. Lyckas du traffa två effektplattor i ett ord triggas bada. Totalt kaos på bästa sätt.',
+        question: 'Vad är specialbrickor i Blast-läget?',
+        answer: 'Det är brickor som ändrar vad ett ord gör. Mynt tredubblar poängen och ger ett drag tillbaka. Ädelstenar multiplicerar ordet med 2 till 4, och de större rensar brickor i ett kors. Bomber rensar 3x3. Två specialbrickor i samma ord räknas båda.',
       },
       {
-        question: 'Är det bättre att hitta långa ord eller halla kombos igång?',
-        answer: 'Håll kombos igång, nästan alltid. Matten är tydlig: ett litet 3-bokstavsord på kombinivå 5 (3x = 6 poäng) slår ett fint 6-bokstavsord på nivå 1 (5 poäng). Använd korta ord som kombolim medan du skannar efter längre. Multiplikatorn är allt.',
+        question: 'Är det bättre att hitta långa ord eller hålla kombon i gång?',
+        answer: 'Långa ord, när du hittar dem. Ett ord på 6 bokstäver är värt 100 poäng och ett på 3 är värt 10, medan kombobonusen bara ger några få poäng. Använd korta ord för att hålla kombon medan du letar efter nästa långa.',
       },
       {
-        question: 'När ska jag använda Blast-drag som Blanda och Ledtrad?',
-        answer: 'Sent och sparsamt. En Ledtråd på kombinivå 7 är vard fyra gånger mer än på nivå 1 för att den bevarar din multiplikator. Blanda bara när brädet är genuint dott och din kombo redan är borta. Tänk på dina Blast-drag som investeringar som ökar i värde ju längre du vantar.',
+        question: 'När ska jag använda Blast-drag som Blanda och Ledtråd?',
+        answer: 'Spara ledtråden till ett bräde du redan har letat igenom, för varje ledtråd drar 25 poäng. Blanda dyker bara upp när det inte finns några ord kvar, så där finns ingen tajming att tänka på.',
       },
     ],
     ctaText: 'Testa Blast-läge',
@@ -387,115 +377,110 @@ Mitt viktigaste rad: konsekvens krossar toppar. En spelare som håller kombiniv�
   },
   ja: {
     title: 'ブラストモード攻略：コンボと爆発とハイスコアの話',
-    subtitle: 'コンボの仕組み、タイルエフェクトの使い方、レベル7で詰まない方法。1,000ボード以上やって学んだことを全部書きます。',
+    heading: 'ブラストモード攻略：コンボ、連鎖、ハイスコア',
+    subtitle: 'コンボ、コイン、宝石、ボムの仕組みと、1手を無駄にしない進め方をまとめました。',
     category: '攻略',
     readTime: '9分で読める',
     authorName: 'ワードオタク',
-    authorBio: 'ブラストモードで1,000ボード以上クリアしてコンボレベル15+に到達した人。手が震えた回数は数え切れません。',
+    authorBio: 'LexiClashを作っています。ブラストモードもその一部です。',
     quickTips: [
-      'スピードが全て。次の単語は今の単語より大事。',
-      '今の単語が検証されてる間にもう次をたどってる。この習慣だけでスコアが激変しました。',
-      '短い単語（3-4文字）はコンボの接着剤。昔はバカにしてた。大間違いだった。',
-      'ファイアタイルは行クリア、アイスは隣を凍結、ボムは3x3爆発。光り方を覚えよう。',
-      'コンボウィンドウは高レベルで1秒まで縮む。次の単語の準備がなかったら終わり。',
-      '何も送信する前に、簡単な単語を3-4個見つけておく。この助走が命を救います。',
-      '長い単語はコンボタイマーを多めにリセットしてくれる。息継ぎに最適。',
+      'なぞる前に見渡しましょう。ウェーブごとに手数が限られているので、1語ずつ大事に使います。',
+      '今の単語を送信する前に、次の単語を決めておきましょう。コンボが続きやすくなります。',
+      '短い単語（3-4文字）はコンボをつなぎますが、得点は長い単語のほうがずっと高いです。',
+      'コインは得点3倍で手数+1。宝石は2〜4倍。ボムは3x3エリアをクリアします。',
+      '6文字以上の単語で手数が増え、7文字以上なら1行もクリアします。',
+      '始める前に簡単な単語を3-4個見つけておきましょう。助走になります。',
+      '消えたタイルの上にある文字は下に落ちます。落ちた後のボードを思い浮かべましょう。',
     ],
     comboTable,
     sections: [
       {
-        title: 'ブラストモードに脳を壊された話（いい意味で）',
-        content: `クラシックモードを何ヶ月もやってからブラストに手を出しました。自分はワードゲームけっこうイケてると思ってたんですよ。初めてのブラストラウンドのスコア、200点くらい。謙虚になりました。
+        title: 'ブラストモードとクラシックモードの違い',
+        content: `クラシックモードからブラストに来ると、最初のラウンドは戸惑うかもしれません。ボードがじっとしていないからです。単語を作るたびに使ったタイルが消え、上の文字が隙間に落ちてきて、さっきまで読んでいたボードはもうありません。
 
-ブラストが全然違う理由：裏でコンボシステムが動いてます。単語を送信するとタイマーが始まって、切れる前にもう1つ送信すると倍率が上がる。切れたら1xに逆戻り。コンセプトはシンプル。でも実際にうまくやるのは死ぬほど難しい。
+すると、良い単語の基準も変わります。クラシックでは、単語を取っても同じタイルを次の単語に使えます。ブラストでは、タイルは一度使えば終わりです。しかもウェーブごとに手数が限られているので、無駄な単語はそのまま損になります。
 
-これでワードゲームの戦略が完全にひっくり返ります。クラシックだったら15秒かけてキレイな7文字の単語を探しても全然OK。ブラストでその15秒沈黙したら、はるかに価値の高いコンボチェーンが死にます。もう「一番いい単語を探す」ゲームじゃない。「絶対に止まらない」ゲームなんです。
+その裏でコンボも動いています。単語を送信し、時間が切れる前に次を送信すると、コンボレベルが上がります。レベルが上がるほど、続く単語にボーナスが付きます。
 
-あと、特殊タイルエフェクトもあります。ファイア、アイス、ボム、ライトニング。ボードの一部を吹き飛ばして新しい文字が降ってくる。初めてコンボ中にうっかりボムタイルを発動した時、たぶん声出ました。その話は後で。`,
+そして特殊タイル。コイン、宝石、ボムの3種類です。単語の得点を何倍にもしたり、ボードの一部を吹き飛ばしたりします。ブラストの高得点の多くは、これを狙って使うことから生まれます。順番に見ていきましょう。`,
       },
       {
-        title: 'コンボシステムの仕組みを本気で解説',
-        content: `コンボの計算を実際に理解してから、僕のアプローチは完全に変わりました。ちゃんと説明させてください。
+        title: 'コンボシステムの仕組み',
+        content: `単語の基本点は、クラシックモードと同じく文字数で決まります。3文字は10点、4文字は20点、5文字は50点、6文字は100点、7文字は200点、8文字以上は500点です。
 
-単語を送信するとコンボレベル1。1x倍率で、特に何もない。3秒以内にもう1つ送信するとレベル2（1.5x）。続けて：レベル3は2x、レベル4は2.5x、レベル5は3x。どんどん上がります。
+コンボはその上に加わります。最初の単語でレベル1。時間内に次を見つけるとレベル2、さらに3と上がっていきます。持ち時間は6秒に、1レベルごとに1秒を足した長さで、最大12秒。つまり上がるほど余裕ができるので、手近な3文字より良い単語を探す時間があります。
 
-でもエグいのはここから：コンボウィンドウがレベルと共に縮む。レベル2は余裕の3秒。レベル5で1.5秒。レベル7以上？たった1秒。指が何をすべきか分かってないとダメです。脳が考える時間なんてありません。
+ボーナスは固定の点数で、レベルと文字数に応じて増えます。コンボレベル5なら、5文字の単語に5点、7文字の単語に10点。3文字の単語には1点です。
 
-計算してみて衝撃を受けたのがこれ。5文字の単語、ベース4ポイント。コンボレベル5の3x倍率で12ポイント。悪くないですよね？でもその代わりに3文字の短い単語を4連発（ベース2ポイント）でレベル2〜5を駆け上がると？2+3+4+5=14ポイント。しかもコンボはまだ生きてて次に続く。
-
-正直、これは長い間ピンと来なかった。ワードゲーム脳が「大きい単語を探せ！」って叫び続けるんです。でも数字は嘘をつかない。短い単語でチェーンをつなぎながら大物を探す方が、1つの完璧な単語を狩るよりほぼ常に強いです。`,
+計算してみましょう。レベル5のとき、3文字の単語は11点、6文字の単語は107点です。コンボはリズムを保ったごほうびで、文字数の代わりにはなりません。長い単語を探す間は短い単語でつなぎ、見つけたら長いほうを取りましょう。`,
       },
       {
-        title: 'タイルエフェクト（スマホに叫んだ理由）',
-        content: `特殊タイルはボード上で視覚的にちょっと違って見えます。これを素早く見分けて、意図的に使えるようになることが大事です。最初の200ゲームくらいは偶然発動してただけでしたけど。
+        title: 'コイン、宝石、ボムの使い方',
+        content: `特殊タイルは、ほかのタイルと見た目が違います。すぐに見分けて、それを通る単語を組み立てられるようになりましょう。
 
-ファイアタイル：赤く光ってます。単語に使うと行丸ごと消滅。全部消えて上から新しい文字が落ちてくる。ボードがマンネリ化して単語が見つからない時に発動すると最高。一瞬でリフレッシュ。
+コイン：入っている単語の得点が3倍になり、手数が1つ戻り、コインも手に入ります。長い単語にコインを入れるのは、このモードで最も強い手の一つです。もっと大きな単語が見えているなら、3文字の単語で使ってしまうのはもったいないです。
 
-アイスタイル：青くキラキラしてます。発動すると隣のタイルが凍って動かなくなる。爆発と比べると地味に聞こえる？でも違います。次の単語で使いたい文字の組み合わせをその場に固定できるの、意図的にやり始めるとヤバいくらい強い。
+宝石：良い単語を作ると出てきます。珍しめの単語を見つけると、ボードに宝石が現れることがあります。あとの単語で使うと、色に応じて得点が2〜4倍。大きい宝石はまわりを十字にクリアし、ルビーは縦横の列を丸ごと消します。
 
-ボムタイル：脈動してて、僕の一番のお気に入り。3x3エリアを吹っ飛ばす。9タイル消えて、9つの新しいタイルが降ってくる。QとXだらけで母音がどこにもないボード？ボムタイルが親友です。
+ボム：3x3エリアをクリアし、もう1つのボムを誘爆させることもあります。どの単語にも使えそうにない子音のかたまりがあるときに便利です。
 
-ライトニングタイル：黄色い火花。列丸ごとクリア。ファイアタイルと同じ単語で使うと行と列を同時にクリアできます。その後のカスケードは美しいカオス。
-
-真のプロ技：複数のエフェクトタイルを1つの単語に入れる。両方発動します。一度ファイア+ボムの単語を打った時、ボードの半分が入れ替わりました。コンボレベル6の状態で、新しいタイルから3つの簡単な単語が連続で見つかった。これが夢です。`,
+いちばん強いのは、1つの単語に特殊タイルを2つ入れる手です。効果は両方とも有効。たとえばコイン2枚なら得点は9倍になります。特殊タイルが近くに2つあったら、数秒かけてでも両方を通る単語を探してみましょう。`,
       },
       {
-        title: 'ゾーンに入る方法（チェーン戦略）',
-        content: `数百ゲームやってると、単語が勝手に見える状態に入る瞬間があります。意識する前に指が動いてる。初めてこれが起きた時、コンボレベル8に到達して、手がガチで震えました。
+        title: 'チェーンを続けるコツ',
+        content: `良いチェーンは、先を見ることから始まります。今の単語が判定され、タイルが落ちている間に、目はもう次の単語に向けておきましょう。
 
-プリローディング。これがスキルの核心。今の単語が検証アニメーション中に、目はもう次の単語をロックオンしてるべき。ボードが操作可能になった瞬間にたどり始める。目は常に指より1単語先。これがどれだけ大事か、いくら強調しても足りない。ブラストモードの「ザ・スキル」です。
+練習しやすいのが「3単語バッファ」です。送信する前に、使えそうな単語を3つ見つけておきます。1つ目を送信し、2つ目が落下の後も残っているかを確認。ボードが落ち着くころには、単語を探すのではなく選ぶ状態になっています。
 
-僕は「3単語バッファ」を使ってます。何も送信する前に、簡単な単語を最低3つ見つける。1つ目を送信して、検証中に2つ目を頭の中で確認。1つ目がクリアされて新しいタイルが落ちてくる頃には、3つ目の準備ができてる。このバッファがある間に4つ目を探す余裕が生まれます。
+リズムも役に立ちます。短い単語でコンボをつなぎ、長い単語で点を取り、また短い単語をはさみながら次を探す。短、長、短、長です。
 
-リズムも大事。短い単語と長い単語を交互にする。短い3文字でコンボをつないで、次に5-6文字の大物で倍率を活かす。そしてすぐ短い単語に戻って次の大物を探す。短-長-短-長。リズムに乗ると、ほぼ音楽みたいになります。
+非常用の単語も1つ取っておきましょう。今使っているタイルから離れた、端のほうの簡単な単語がおすすめです。頭が真っ白になっても、それでコンボの時間を稼げます。
 
-あと、緊急用の単語を常にポケットに入れておく。マジで。ボード上の簡単な3文字の単語の場所を常に把握してます。頭が真っ白になったらそれを送信してコンボウィンドウを稼ぐ。これでチェーンが何回救われたか数え切れません。
-
-コンボが切れた時（切れます。僕もまだしょっちゅう落とす）、パニックしない。一呼吸置いて、2-3秒スキャンして、次のスターター3単語を見つけて、再スタート。新しいクリーンなチェーンは、死にかけのチェーンをデタラメな単語で無理やり延命するより常にマシです。`,
+コンボは切れます。切れてもかまいません。失うボーナスは、良い長い単語1つの得点に比べれば小さいものです。ひと息ついて、新しい単語を3つ見つけて再開しましょう。チェーンを守るためだけに弱い単語を使うと、手数も使える文字も減ってしまいます。`,
       },
       {
-        title: 'ブラストムーブの無駄遣いをやめよう',
-        content: `昔の僕はシャッフルとヒントを毎ゲーム開始30秒で使い切ってました。最悪の戦略です。僕の失敗から学んでください。
+        title: '手数の無駄遣いをやめよう',
+        content: `手数はウェーブの予算です。3文字でも8文字でも、使う手数は1つ。長い単語を狙う一番の理由がこれです。
 
-シャッフル：ボード全体を並べ替えます。ボードが本当にもう何もない時だけ使う。角の隅々までスキャンして、それでもダメな時。そして重要：コンボがゼロの時だけシャッフルする。コンボ中のシャッフルはチェーンを殺します。ポイントを捨ててるのと同じ。
+長い単語は手数も返してくれます。6文字で1つ、7文字で2つ、8〜9文字で3つ、10文字以上で4つ。コインが入っていればさらに1つ増えます。ボードをクリアしたときに残った手数は、ボーナス点になります。
 
-ヒント：送信できる単語をハイライトしてくれます。でもほとんどの人が間違えるポイント：コンボレベル1でヒントを使ってもほぼ無意味。コンボが高くて、落ちそうな時のために取っておく。レベル6か7でヒントを使うと、単語をくれるだけじゃなくて、超高い倍率を守ってくれる。そこに本当の価値がある。
+ヒントは、1人プレイのウェーブ6から使えます。単語を数秒間光らせてくれる代わりに、スコアから25点引かれます。1回目は広告なしで使え、2回目以降は広告の視聴が必要になることがあります。しっかり探したあとのボードまで取っておきましょう。
 
-タイムフリーズ：ゲームの時計を一時停止。良いコンボが走ってて、次の単語を見つける時間がもうちょっと欲しい時に使います。ただし注意：フリーズ中もコンボタイマーは動いてます。のんびり座ってられない。フリーズが終わる前に単語を見つけて送信する必要がある。
+シャッフルは、作れる単語がなくなったときに出てきます。残ったタイルを並べ替えて、続けられるようにする機能です。やりにくいだけのボードを良くするためには使えないので、当てにせずに計画しましょう。
 
-僕の基本ルール：ブラストムーブは時間と共に価値が上がるもの。コンボレベル7（4x倍率）でのヒントは、文字通りレベル1の4倍の価値があります。溜め込んで。ケチになって。我慢した分のリターンは巨大です。`,
+単語を送信する前に、「同じタイルでもっと長くできないか」と考える習慣をつけるのがおすすめです。あと1文字がすぐ隣にあることはよくあります。`,
       },
       {
-        title: 'もっと早く知りたかったスコアのコツ',
-        content: `500ゲームくらいやった後、スコアに本当に効くパターンが見えてきました。
+        title: '1手ごとの得点を増やすコツ',
+        content: `スコアに効くのは、速さよりもいくつかの習慣です。
 
-コンボレベル7以上では、唯一の仕事はチェーンを生かし続けること。何でもいいから有効な単語を送信する。「the」でも構わない。5x倍率の3文字の単語は10ポイント。コンボなしの6文字の単語は5ポイント。倍率のおかげで短い単語でも価値が出る。これを「コンボサーフィン」と呼んでて、本当に大きいスコアはここから生まれます。
+倍率は長い単語に使うこと。6文字の単語は100点、コインが入れば300点。同じコインを3文字の単語に使うと30点です。コインや宝石があったら、そこに届くいちばん長い単語を探しましょう。
 
-エフェクトチェーンは次のレベル。ボムタイルのカスケードでファイアタイルがちょうどいい場所に落ちることがある。それが起こる前に気づいて、次の手でファイアタイルを使う単語を計画できたら、もう4次元チェスです。10ゲームに1回くらい成功します。最高に気持ちいい。
+効果をつなげること。ボムで2つの特殊タイルの間が消え、落下で隣同士になることがあります。いつも読めるわけではありませんが、どこに落ちるかを確かめるのは1秒ですみ、次の単語の準備になることもあります。
 
-ポイントのためじゃなくて「ボードの配置」のために単語を送信することもある。戦略的な場所のタイルをクリアすると、ボードの新しいセクションが開く。チェスの犠牲みたいなもの。低価値の手を打って、もっと大きい何かをセットアップする。
+大きな単語がないときは、配置のために打つこと。じゃまなかたまりを消す単語や、母音を子音のそばまで落とす短い単語は、点は低くてもその場で最善の一手になりえます。
 
-実績や報酬のスコア閾値を把握しておく。980ポイントの時にリラックスしてる場合じゃない。1,000まで頑張れ。報酬の差があるから。
+珍しめの単語を探すこと。宝石はそこから手に入り、今もらった宝石が後の単語を何倍にもしてくれます。
 
-一番大事なアドバイス：安定感はピークに勝つ。ゲーム全体でコンボレベル4-5をキープするプレイヤーは、一度レベル8に到達しても残りをレベル1-2でプレイする人を常に上回ります。僕は今、ピークじゃなくて平均コンボレベルを追ってます。この考え方の転換が、どの個別テクニックよりもスコアを伸ばしました。`,
+そして安定させること。5〜6文字の単語を着実に続けるほうが、派手な一手のまわりを3文字で埋めるより、たいてい上に行きます。1つだけ気にするなら、単語の平均の長さを見ましょう。`,
       },
     ],
     faq: [
       {
         question: 'LexiClashブラストモードのコンボシステムってどういう仕組み？',
-        answer: '縮んでいく時間ウィンドウの中で単語を連続送信して、コンボレベルを上げていきます。レベルが上がるとスコア倍率も上がって、1xからレベル8の5x+まで。ウィンドウは最初3秒だけど、高レベルだとたった1秒。なかなかエグいです。',
+        answer: '単語を続けて送信するとコンボレベルが上がります。次の単語までの持ち時間は6秒に1レベルごとに1秒を足した長さで、最大12秒です。レベルごとにボーナス点が付き、長い単語ほど大きくなります。レベル5なら5文字の単語に5点、7文字の単語に10点です。',
       },
       {
         question: 'ブラストモードのタイルエフェクトって何？',
-        answer: '単語に使うとド派手なことが起きる特殊タイルです。ファイアは行丸ごと消す、アイスは隣のタイルを凍結、ボムは3x3エリアを爆破、ライトニングは列丸ごとクリア。1つの単語で2つのエフェクトタイルを使うと両方発動します。最高のカオス。',
+        answer: '単語の効果を変える特殊タイルです。コインは得点を3倍にして手数を1つ戻します。宝石は得点を2〜4倍にし、大きいものは十字にタイルを消します。ボムは3x3エリアをクリアします。1つの単語に2つ入れると両方とも有効です。',
       },
       {
         question: '長い単語を探すのとコンボを維持するの、どっちが大事？',
-        answer: 'コンボ維持、ほぼ常に。計算がハッキリしてます：コンボレベル5の3文字の単語（3x = 6ポイント）はレベル1の6文字の単語（5ポイント）に勝つ。短い単語をコンボの接着剤にしながら長い単語を探す。倍率がすべてです。',
+        answer: '見つかるなら長い単語です。6文字は100点、3文字は10点で、コンボのボーナスは数点しか増えません。短い単語でコンボをつなぎながら、次の長い単語を探しましょう。',
       },
       {
         question: 'シャッフルやヒントはいつ使うべき？',
-        answer: 'ケチになってください。ヒントはコンボが高い時に使う。レベル7の4x倍率でのヒントはレベル1の4倍の価値。シャッフルはボードが完全に死んでて、かつコンボがゼロの時だけ。我慢した分のリターンがデカいです。',
+        answer: 'ヒントは1回につき25点引かれるので、しっかり探したあとに使いましょう。シャッフルは作れる単語がなくなったときだけ出てくるので、タイミングを考える必要はありません。',
       },
     ],
     ctaText: 'ブラストモードやってみよう',
@@ -503,132 +488,127 @@ Mitt viktigaste rad: konsekvens krossar toppar. En spelare som håller kombiniv�
     backToGuides: 'ガイドに戻る',
   },
   es: {
-    title: 'Modo Blast: Combos, cadenas y como deje de ser malisimo',
-    subtitle: 'Todo lo que he aprendido sobre combos, efectos de fichas y no arruinarlo todo en nivel 7 despues de 1.000+ tableros.',
+    title: 'Modo Blast: Combos, cadenas y cómo dejé de ser malísimo',
+    heading: 'Estrategia para el modo Blast: combos, cadenas y puntuaciones altas',
+    subtitle: 'Cómo funcionan el combo, las monedas, las gemas y las bombas, y cómo sacar más de cada movimiento.',
     category: 'Estrategia',
     readTime: '9 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Fanatico del modo Blast. He limpiado mas de 1.000 tableros y llegue a combo nivel 15+. Mi presion arterial no lo agradece.',
+    authorBio: 'Desarrollo LexiClash, modo Blast incluido.',
     quickTips: [
-      'Velocidad sobre todo. Tu siguiente palabra importa mas que tu mejor palabra.',
-      'Ya deberias estar trazando la siguiente mientras la actual se valida. Este solo habito me cambio los puntajes por completo.',
-      'Palabras cortas (3-4 letras) son el pegamento del combo. Yo las ignoraba. Error garrafal.',
-      'Las fichas de fuego limpian filas, hielo congela vecinos, bomba explota areas 3x3. Aprende que significa cada brillo.',
-      'La ventana de combo baja a 1 segundo en niveles altos. Si no tienes una palabra de respaldo lista, ya fuiste.',
-      'Antes de mandar nada, localiza 3-4 palabras faciles. Esa pista de despegue te salva.',
-      'Palabras largas te dan un reinicio mas generoso del timer de combo. Genial para tomar aire a media cadena.',
+      'Mira antes de deslizar. En cada oleada los movimientos son limitados, así que cada palabra cuenta.',
+      'Ten pensada la siguiente palabra antes de mandar esta. Así el combo sigue.',
+      'Las palabras cortas (3-4 letras) mantienen el combo, pero las largas puntúan mucho más.',
+      'Las monedas triplican una palabra y devuelven un movimiento. Las gemas la multiplican de 2 a 4. Las bombas limpian 3x3.',
+      'Las palabras de 6 letras o más dan movimientos extra, y desde 7 también limpian una fila.',
+      'Localiza 3-4 palabras fáciles antes de empezar. Te sirven de pista de despegue.',
+      'Las fichas limpiadas dejan huecos y las letras de arriba caen. Imagina el tablero después de la caída.',
     ],
     comboTable,
     sections: [
       {
-        title: 'Por que el modo Blast me frío el cerebro (en el buen sentido)',
-        content: `Jugue modo Clasico durante meses antes de probar Blast. Pensaba que era bastante bueno en juegos de palabras. Entonces jugue mi primera ronda de Blast y saque como 200 puntos. Humillante se queda corto.
+        title: 'En qué se diferencia Blast del modo Clásico',
+        content: `Si llegas a Blast desde el modo Clásico, la primera ronda puede desconcertar. El tablero no se queda quieto. Cada palabra que juegas quita sus fichas, las letras de arriba caen en los huecos, y el tablero que leías hace un segundo ya no existe.
 
-Lo que hace a Blast completamente diferente: hay un sistema de combos corriendo debajo de todo. Mandas una palabra, un temporizador empieza a correr. Metes otra palabra antes de que expire y tu multiplicador sube. Se te pasa la ventana y vuelves a 1x. Concepto simple. Increiblemente dificil de ejecutar bien.
+Eso cambia qué es una buena palabra. En Clásico tomas una palabra y las fichas siguen ahí para la próxima. En Blast cada ficha se gasta una sola vez. Además, cada oleada tiene un número limitado de movimientos, así que una palabra desperdiciada sale cara.
 
-Esto voltea la estrategia de juegos de palabras de cabeza. En modo Clasico, yo felizmente pasaba 15 segundos cazando una hermosa palabra de 7 letras. En Blast, esos 15 segundos de silencio asesinarían una cadena de combo que valia mucho mas puntos. Ya no se trata de encontrar la mejor palabra. Se trata de nunca parar.
+Por debajo corre un combo. Manda una palabra y luego otra antes de que se acabe el tiempo, y tu nivel de combo sube. Cada nivel suma un bono a las palabras que siguen.
 
-Ah, y tambien hay efectos de fichas especiales. Fuego, hielo, bombas, rayos. Explotan secciones del tablero y llueven letras nuevas. La primera vez que accidentalmente active una ficha bomba durante una racha de combo, creo que grite en voz alta. Ya llegaremos a eso.`,
+Y están las fichas especiales: monedas, gemas y bombas. Multiplican una palabra o revientan parte del tablero, y la mayoría de los puntajes altos en Blast viene de usarlas a propósito. Vamos una por una.`,
       },
       {
-        title: 'Como funciona realmente el sistema de combos',
-        content: `OK dejame desglosar las matematicas del combo, porque una vez que realmente entendi los numeros, todo mi enfoque cambio.
+        title: 'Cómo funciona realmente el sistema de combos',
+        content: `El puntaje base depende de la longitud de la palabra, igual que en el modo Clásico: 10 puntos por 3 letras, 20 por 4, 50 por 5, 100 por 6, 200 por 7 y 500 a partir de 8.
 
-Mandas una palabra, estas en combo nivel 1. Eso es solo 1x, nada especial. Metes otra dentro de 3 segundos y saltas a nivel 2 (1.5x). Sigue: nivel 3 es 2x, nivel 4 es 2.5x, nivel 5 es 3x. Y sigue subiendo.
+El combo se suma a eso. La primera palabra te pone en nivel 1. Si encuentras otra a tiempo pasas al 2, luego al 3, y así. Tienes 6 segundos más uno por cada nivel, hasta 12. Es decir, la ventana se alarga a medida que subes, y te da margen para buscar algo mejor que la primera palabra de 3 letras.
 
-Pero la parte cruel: la ventana de combo se achica conforme subes. En nivel 2 tienes unos comodos 3 segundos. Para nivel 5 baja a 1.5 segundos. Nivel 7 en adelante? Un. Solo. Segundo. Tus dedos mas vale que sepan lo que hacen, porque tu cerebro no va a tener tiempo de deliberar.
+El bono es una cantidad fija de puntos que crece con el nivel y con la longitud. En combo nivel 5, una palabra de 5 letras recibe 5 puntos extra y una de 7 recibe 10. Una de 3 letras recibe 1.
 
-Ahora lo que me volo la cabeza cuando finalmente hice las cuentas. Digamos que ves una bonita palabra de 5 letras que vale 4 puntos base. En combo nivel 5 con multiplicador 3x, son 12 puntos. Nada mal, no? Pero que tal si en vez de eso hubieras disparado cuatro palabras rapidas de 3 letras (2 puntos base cada una) en niveles 2 al 5? Eso es 2 + 3 + 4 + 5 = 14 puntos. Y TODAVIA tienes tu combo vivo para lo que venga despues.
-
-Voy a ser honesto, esto fue contraintuitivo para mi durante mucho tiempo. Mi cerebro de jugador de palabras seguia gritando "encuentra la palabra grande!" Pero las matematicas no mienten. Mantener cadenas vivas con palabras cortas entre hallazgos grandes le gana a cazar una palabra perfecta casi siempre.`,
+Haz la cuenta. En nivel 5, una palabra de 3 letras vale 11 puntos y una de 6 vale 107. El combo premia que mantengas el ritmo, pero no sustituye a la longitud. Usa palabras cortas para sostener la cadena mientras buscas una larga, y toma la larga en cuanto la veas.`,
       },
       {
-        title: 'Efectos de fichas (o por que acabo de gritarle a mi telefono)',
-        content: `Las fichas especiales aparecen en el tablero con senales visuales. Aprender a detectarlas rapido y usarlas a proposito (no por accidente como yo hice mis primeras 200 partidas) lo cambia todo.
+        title: 'Monedas, gemas y bombas',
+        content: `Las fichas especiales se distinguen del resto del tablero. Aprende a reconocerlas rápido y a construir palabras alrededor de ellas.
 
-Fichas de Fuego tienen un brillo rojo. Usa una en una palabra y arrasa toda la fila. Todas esas letras desaparecen, letras nuevas caen desde arriba. Me encanta activar estas cuando el tablero se siente estancado y me estoy quedando sin palabras obvias. Refresco instantaneo.
+Las monedas triplican el puntaje de la palabra en la que están, devuelven un movimiento y suman monedas a tu total. Una moneda en una palabra larga es una de las mejores jugadas del modo, así que no la gastes en una de 3 letras si ves algo más grande.
 
-Fichas de Hielo brillan azul. Cuando las activas, congela las fichas de al lado en su lugar. No se mueven cuando otras fichas se limpian. Suena aburrido comparado con explosiones, no? Pues no. Congelar una combinacion de letras genial en su sitio para usarla en tu siguiente palabra es ridiculamente poderoso una vez que empiezas a hacerlo a proposito.
+Las gemas se ganan con buenas palabras. Si encuentras una menos común, puede caer una gema en el tablero. Cuando la usas en una palabra posterior, multiplica el puntaje de 2 a 4 según el color. Las más grandes también limpian fichas en forma de cruz, y un rubí se lleva su fila y su columna enteras.
 
-Fichas de Bomba pulsan, y son mis favoritas. Explotan todo en un area 3x3 alrededor. Nueve fichas fuera, nueve fichas frescas cayendo. Cuando el tablero es un desastre de Q y X sin vocales a la vista, una ficha bomba es tu mejor amiga.
+Las bombas limpian un área de 3x3 y pueden activar una más. Vienen bien cuando una parte del tablero es un montón de consonantes que ninguna palabra va a usar.
 
-Fichas de Rayo brillan amarillo y limpian una columna entera. Combina una con una ficha de fuego en la misma palabra y acabas de limpiar una fila Y una columna de un solo golpe. La cascada que sigue es un hermoso caos.
-
-La jugada pro de verdad: arma palabras que contengan multiples fichas de efecto. Ambos efectos se activan. Una vez le di a una palabra con fuego + bomba y basicamente reemplazo medio tablero. Mi combo estaba en nivel 6 y las fichas nuevas me dieron tres palabras faciles seguidas. Ese es el sueno.`,
+Las jugadas más fuertes meten dos especiales en una palabra, y los dos efectos cuentan. Dos monedas en la misma palabra, por ejemplo, la multiplican por nueve. Si hay dos especiales cerca, vale la pena dedicar unos segundos a buscar una palabra que pase por ambas.`,
       },
       {
-        title: 'Entrar en la zona (estrategia de cadena)',
-        content: `Hay un estado al que llegas despues de unos cientos de partidas de Blast donde las palabras simplemente... aparecen. Tus dedos empiezan a moverse antes de que tu cerebro consciente registre lo que estas deletreando. La primera vez que me paso llegue a combo nivel 8 y mis manos estaban literalmente temblando.
+        title: 'Cómo mantener una cadena',
+        content: `Las buenas cadenas nacen de mirar hacia adelante. Mientras la palabra actual se comprueba y las fichas caen, tus ojos ya deberían estar en la siguiente.
 
-La pre-carga es la habilidad. Mientras tu palabra actual hace su animacion de validacion, tus ojos ya deberian estar pegados a tu siguiente palabra. La trazas en el instante en que el tablero te deja. Ojos una palabra adelante de tus dedos, siempre. No puedo exagerar cuanto importa esto. ES la habilidad del modo Blast.
+Una forma sencilla de practicarlo es la reserva de tres palabras. Antes de mandar nada, encuentra tres que podrías jugar. Manda la primera. Comprueba que la segunda sobrevivió a la caída. Cuando el tablero se calma, estás eligiendo entre palabras en vez de buscar una.
 
-Yo uso lo que llamo el Buffer de 3 Palabras. Antes de mandar nada, localizo al menos tres palabras faciles en el tablero. Disparo la primera, y mientras se valida, estoy confirmando la segunda en mi cabeza. Para cuando la primera se limpia y caen fichas nuevas, la palabra tres esta lista para ir. Ese buffer me da espacio para encontrar la cuatro mientras mis manos van en automatico.
+El ritmo también ayuda. Una corta para sostener el combo, una larga para los puntos y otra corta mientras miras alrededor. Corta, larga, corta, larga.
 
-El ritmo tambien importa. Alterno entre cortas y largas. Palabra rapida de 3 letras para mantener el combo vivo, luego una jugosa de 5-6 letras para puntos grandes con el multiplicador, luego inmediatamente de vuelta a una corta mientras busco la siguiente grande. Corta-larga-corta-larga. Es casi musical cuando lo agarras.
+Ten también una palabra de emergencia: una fácil en el borde del tablero, lejos de las fichas que estás usando. Si te quedas en blanco, te da otra ventana de combo.
 
-Ten siempre una palabra de emergencia en el bolsillo. En serio. Yo siempre se donde esta al menos una palabra facil de 3 letras en el tablero. Si me quedo en blanco, mando esa palabra para comprarme otra ventana de combo. Me ha salvado la cadena mas veces de las que puedo contar.
-
-Y cuando tu combo se rompe (va a pasar, yo todavia pierdo combos constantemente), no entres en panico. Respira, pasa 2-3 segundos escaneando, encuentra tus siguientes tres palabras iniciadoras, y arranca de nuevo. Una cadena nueva limpia siempre le gana a mandar basura desesperadamente tratando de salvar una que se muere.`,
+Los combos se rompen y no pasa nada. El bono que pierdes es pequeño al lado de lo que da una buena palabra larga. Para un momento, encuentra tres palabras nuevas y vuelve a empezar. Mandar una mala solo para salvar la cadena también te cuesta un movimiento y unas cuantas letras útiles.`,
       },
       {
-        title: 'Leyendo un tablero que no para de moverse',
-        content: `Esto me complico durante mucho tiempo. En modo Clasico el tablero simplemente se queda ahi educadamente. En modo Blast esta vivo. Fichas se limpian, caen, aparecen. Tienes que leer un tablero que esta cambiando constantemente debajo de ti.
+        title: 'Leer un tablero que no para de moverse',
+        content: `En modo Clásico el tablero te espera. En Blast se mueve después de cada palabra y hay que volver a leerlo.
 
-Consejo principal: concentrate en el tercio inferior. La gravedad jala las fichas nuevas hacia abajo, asi que la parte baja del tablero es la zona mas estable. Tus palabras ancla deberian vivir ahi abajo. La parte de arriba es caos, constantemente refrescandose con fichas nuevas.
+La regla básica es la gravedad. Cuando se limpian fichas, cae todo lo que tenían encima. Desde arriba no entra nada nuevo, así que el tablero se va vaciando a lo largo de la oleada.
 
-Empieza a observar las cascadas. Cuando las fichas se limpian, todo lo de arriba cae, y letras frescas aparecen en la cima. Los buenos jugadores reaccionan a como se ve el tablero despues de que se asienta el polvo. Los grandes jugadores lo predicen. Si sabes que una ficha de fuego esta por limpiar una fila, ya puedes estar planeando que palabras podrian formarse cuando fichas nuevas llenen ese hueco. La verdad no soy genial en esto todavia. Pero las veces que lo he logrado se sintio increible.
+Eso te permite planear. Una palabra jugada cerca de la parte superior mueve muy poco, y las que habías visto más abajo siguen en su sitio. Una jugada cerca del fondo desplaza todas las columnas que tiene encima. Si tienes una palabra lista abajo, juega antes la de arriba. Si ya nada conecta, limpia algo del fondo y mira qué letras se juntan.
 
-Busca areas donde consonantes y vocales estan bien mezcladas. Ahi es donde estan las palabras. Si ves una esquina con cuatro consonantes apretadas, no pierdas tiempo mirandola.
+Intenta imaginar el tablero después de la caída. Dos letras separadas por una fila quedan vecinas cuando desaparece la ficha de en medio. Con algo de práctica puedes preparar una palabra que todavía no está.
 
-Una ultima cosa: las fichas nuevas tienen un breve destello cuando entran al tablero. Entrena tus ojos para saltar a ese destello inmediatamente. Fichas frescas crean combinaciones que no existian hace un segundo, y frecuentemente son las palabras mas faciles del tablero porque nadie (incluyendote) ya paso la vista por encima de ellas.`,
+Vigila también lo que va quedando. Casi todas las palabras necesitan vocales, y una oleada es difícil de terminar cuando solo quedan consonantes. Si puedes usar ahora una letra rebelde en una palabra que ibas a jugar de todos modos, hazlo mientras aún tiene vecinas.`,
       },
       {
         title: 'Movimientos Blast: deja de desperdiciarlos',
-        content: `Yo gastaba mis poderes de Mezclar y Pista en los primeros 30 segundos de cada partida. Pesima estrategia. Dejame ahorrarte mis errores.
+        content: `Los movimientos son el presupuesto de la oleada. Una palabra cuesta un movimiento, tenga tres letras u ocho, y ese es el mejor argumento para jugar palabras largas.
 
-Mezclar reorganiza todo el tablero. Solo usalo cuando el tablero esta genuinamente muerto. O sea, escaneaste cada esquina y no hay nada. Y lo critico: solo mezcla cuando tu combo ya esta en cero. Mezclar a mitad de combo mata tu cadena, y eso es tirar puntos a la basura.
+Las largas además devuelven movimientos: uno extra por 6 letras, dos por 7, tres por 8 o 9 y cuatro desde 10. Una moneda en la palabra te da otro. Los movimientos que te sobran al limpiar el tablero se convierten en puntos de bono.
 
-Pista resalta una palabra que puedes mandar. Lo que la mayoria no entiende: usar una Pista en combo nivel 1 es basicamente inutil. Guardala para cuando estes en un combo alto y sientas que se te escapa. Una Pista en nivel 6 o 7 no solo te da una palabra, preserva tu multiplicador masivo. Ahi es donde esta el valor real.
+Cuando juegas en solitario, hay una pista disponible desde la oleada 6. Resalta una palabra durante unos segundos y te quita 25 puntos. La primera de cada partida no lleva anuncio, y para las siguientes puede que tengas que ver uno. Guárdala para un tablero que ya hayas revisado a fondo.
 
-Congelacion de Tiempo pausa el reloj del juego un momento. Yo la uso cuando tengo un buen combo cocinandose y necesito un segundo para encontrar mi siguiente palabra. Pero ojo: el temporizador de combo SIGUE corriendo durante la congelacion. Asi que no puedes quedarte ahi sentado. Necesitas encontrar y mandar una palabra antes de que termine.
+Mezclar aparece cuando no quedan palabras. Reordena lo que hay para que puedas continuar. No sirve para mejorar un tablero que solo es incómodo, así que no cuentes con ello al planear.
 
-Mi regla general: trata los movimientos Blast como si se apreciaran con el tiempo. Una Pista en combo nivel 7 (multiplicador 4x) literalmente vale cuatro veces lo que vale en nivel 1. Acumula tus movimientos. Se tacano. La recompensa por la paciencia es enorme.`,
+Un buen hábito es preguntarte antes de cada palabra si con las mismas fichas sale algo más largo. Muchas veces la letra que falta está justo al lado.`,
       },
       {
-        title: 'Trucos de puntaje que ojala hubiera sabido antes',
-        content: `Despues de como 500 partidas, empece a notar patrones que realmente movieron la aguja en mis puntajes.
+        title: 'Cómo sacar más puntos de cada movimiento',
+        content: `Unos cuantos hábitos hacen más por tu puntaje que la velocidad.
 
-En combo nivel 7 y arriba, tu unico trabajo es mantener la cadena viva. Manda lo que sea valido. No me importa si es "sol." Una palabra de 3 letras con multiplicador 5x son 10 puntos. Una de 6 letras sin combo son 5 puntos. El multiplicador hace que hasta las palabras diminutas valgan. Yo llamo a esto surfear el combo y es de donde vienen los puntajes realmente grandes.
+Pon los multiplicadores en palabras largas. Una de 6 letras vale 100 puntos, y con una moneda, 300. La misma moneda en una de 3 letras da 30. Si hay una moneda o una gema en el tablero, busca la palabra más larga que llegue hasta ella.
 
-Encadenar efectos es el siguiente nivel. A veces una cascada de ficha bomba deja caer una ficha de fuego en el lugar perfecto. Si puedes ver esa posibilidad antes de que pase y planear una palabra que le pegue a la ficha de fuego en tu siguiente turno, basicamente estas jugando ajedrez 4D. Me sale como una de cada diez partidas. Es increiblemente satisfactorio.
+Encadena los efectos. Una bomba puede limpiar las fichas que separan dos especiales, y la caída puede juntarlas. No siempre se ve venir, pero comprobar dónde van a caer lleva un segundo y a veces te deja lista la siguiente palabra.
 
-A veces la jugada correcta es mandar una palabra por posicion en el tablero, no por puntos. Limpiar fichas en un punto estrategico puede abrir una seccion nueva completa del tablero. Lo pienso como ajedrez: sacrificar una jugada de poco valor para armar algo mas grande.
+Juega por posición cuando no haya nada grande que tomar. Una palabra corta que quita un grupo malo, o que baja una vocal hasta donde están las consonantes, puede ser la mejor jugada aunque puntúe poco.
 
-Conoce los umbrales de puntaje para logros y recompensas. Cuando estas en 980 puntos, no es momento de relajarse. Empuja duro para 1.000 porque la diferencia de recompensa importa.
+Busca palabras menos comunes. Con ellas se ganan las gemas, y una gema que ganas ahora multiplica una palabra más adelante.
 
-Mi consejo mas importante: la consistencia le gana a los picos. Un jugador que mantiene combo nivel 4-5 durante toda la partida va a superar a alguien que llega al nivel 8 una vez y juega el resto en 1-2. Yo ahora monitoreo mi nivel de combo promedio, no mi pico. Ese cambio de mentalidad subio mis puntajes mas que cualquier tecnica individual.`,
+Y sé constante. Una serie de palabras decentes de 5 y 6 letras suele ganarle a una jugada espectacular rodeada de palabras de 3. Si quieres vigilar una sola cosa, que sea la longitud media de tus palabras.`,
       },
     ],
     faq: [
       {
-        question: 'Como funciona el sistema de combos en el modo Blast de LexiClash?',
-        answer: 'Mandas palabras una tras otra dentro de una ventana de tiempo que se va achicando. Cada palabra consecutiva sube tu nivel de combo, que aumenta tu multiplicador de 1x hasta 5x+ en nivel 8. La ventana empieza en unos comodos 3 segundos pero baja a solo 1 segundo en los niveles mas altos. Se pone intenso.',
+        question: '¿Cómo funciona el sistema de combos en el modo Blast de LexiClash?',
+        answer: 'Manda palabras una tras otra y tu nivel de combo sube. Tienes 6 segundos para encontrar la siguiente, más uno por cada nivel, hasta 12. Cada nivel suma puntos de bono, y las palabras largas reciben un bono mayor. En nivel 5, una de 5 letras recibe 5 puntos extra y una de 7 recibe 10.',
       },
       {
-        question: 'Que son los efectos de fichas en modo Blast?',
-        answer: 'Son fichas especiales que hacen algo dramatico cuando las usas en una palabra. Las de fuego arrasan una fila entera, las de hielo congelan fichas vecinas en su lugar, las de bomba explotan un area 3x3, y las de rayo limpian una columna completa. Si logras meter dos fichas de efecto en una palabra, ambas se activan. Caos absoluto de la mejor manera.',
+        question: '¿Qué son los efectos de fichas en modo Blast?',
+        answer: 'Son fichas especiales que cambian lo que hace una palabra. Las monedas triplican el puntaje y devuelven un movimiento. Las gemas multiplican la palabra de 2 a 4, y las más grandes limpian fichas en forma de cruz. Las bombas limpian un área de 3x3. Si metes dos especiales en una palabra, cuentan las dos.',
       },
       {
-        question: 'Es mejor encontrar palabras largas o mantener combos?',
-        answer: 'Mantener combos, casi siempre. Las matematicas son claras: una palabrita de 3 letras en combo nivel 5 (3x = 6 puntos) le gana a una palabra elegante de 6 letras en nivel 1 (5 puntos). Usa palabras cortas como pegamento de combo mientras buscas las largas. El multiplicador lo es todo.',
+        question: '¿Es mejor encontrar palabras largas o mantener combos?',
+        answer: 'Palabras largas, cuando las encuentres. Una de 6 letras vale 100 puntos y una de 3 vale 10, mientras que el bono de combo solo suma unos pocos puntos. Usa las cortas para sostener el combo mientras buscas la próxima larga.',
       },
       {
-        question: 'Cuando debo usar movimientos Blast como Mezclar y Pista?',
-        answer: 'Tarde y con mesura. Una Pista en combo nivel 7 vale cuatro veces mas que en nivel 1 porque preserva tu multiplicador. Solo Mezcla cuando el tablero esta verdaderamente muerto y tu combo ya se fue. Piensa en tus movimientos Blast como inversiones que ganan valor mientras mas esperes.',
+        question: '¿Cuándo debo usar movimientos Blast como Mezclar y Pista?',
+        answer: 'Guarda la pista para un tablero que ya hayas revisado, porque cada una te quita 25 puntos. Mezclar solo aparece cuando no quedan palabras, así que no hay que pensar en el momento.',
       },
     ],
-    ctaText: 'Prueba el Modo Blast',
+    ctaText: 'Prueba el modo Blast',
     ctaLink: '/quick-play',
-    backToGuides: 'Volver a guias',
+    backToGuides: 'Volver a guías',
   },
 };

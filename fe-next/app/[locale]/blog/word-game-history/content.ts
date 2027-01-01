@@ -20,93 +20,86 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'From Ancient Tiles to Digital Grids: The Wild History of Word Games',
-    subtitle: 'Stolen ideas, crossword mania, a stay-at-home dad\'s invention, and one five-letter word that broke the internet.',
+    subtitle: 'Old riddles, crossword mania, a tray of lettered dice, and one five-letter word a day.',
     category: 'History',
     readTime: '6 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, amateur historian of useless knowledge, and the person who owns three different editions of Scrabble.',
+    authorBio: 'I build LexiClash, a multiplayer word game, and I like knowing where games like it came from.',
     sections: [
       {
-        content: `I own a replica of a Roman wax tablet. It sits on my desk next to my monitor, right below the sticky note that says "REMEMBER TO EAT LUNCH." I bought it because Roman schoolchildren practiced word games on these things almost two thousand years ago, and that felt like the coolest thing I'd ever heard.
+        content: `Word games are older than printing and older than paper. They also have a habit of turning into crazes. A puzzle that fills a corner of a Sunday paper becomes the thing everyone buys a book of. A game made for two people ends up on millions of phones.
 
-My partner thinks I need an intervention. She's probably right.
+This is a short tour of how that happened, from Sumerian riddles and a Latin word square to an unemployed architect in New York, a tray of dice and a Welsh software engineer.
 
-But here's the thing: the history of word games is genuinely one of the wildest stories in human culture. Ancient Egyptian riddles. Medieval monks with too much free time. A bitter IP dispute that tore apart friendships. A newspaper craze that got people fired. A Welsh software engineer who accidentally created a global phenomenon during lockdown.
-
-Word games have been making us slightly unhinged for four thousand years.`,
+A few famous versions of these stories are legends, so the sources are linked along the way and listed at the end.`,
       },
       {
-        title: 'Ancient origins: when words were magic',
-        content: `The oldest known word games date back roughly four thousand years, and they weren't played for fun. They were genuinely believed to have magical power.
+        title: 'Ancient origins: riddles and word squares',
+        content: `Riddles are the oldest wordplay we have on record. [The earliest known ones come from Sumer](https://en.wikipedia.org/wiki/Riddle), and the oldest tablet is said to date from around 2000 BCE. In Babylon they were copied into schoolbooks, which makes them homework as much as entertainment.
 
-The ancient Egyptians were obsessed with wordplay. The Leiden Papyrus, dating to around 1200 BCE, contains riddles and word puzzles that scribes used to test each other. In Egyptian culture, knowing the "true name" of something gave you power over it. Word mastery was literally a form of magic.
+The Greeks gave us the word acrostic, for verse in which the first letters of the lines spell out something of their own. The Romans had word squares, grids that read the same across and down. The most famous one reads SATOR AREPO TENET OPERA ROTAS. [The oldest known copies were found at Pompeii](https://en.wikipedia.org/wiki/Sator_Square), and another was scratched into a plaster wall at Cirencester in England.
 
-The Greeks invented the acrostic, poems where the first letters of each line spell out a word or message. The Romans were particularly fond of word squares, grids where the same words read both horizontally and vertically. The most famous is the SATOR Square, found scratched into walls across the Roman Empire from Pompeii to Manchester. It reads SATOR AREPO TENET OPERA ROTAS, and scholars have been arguing about what it means for centuries. Some think it's a Christian prayer encoded to avoid persecution. Others think it's just an ancient Roman doodling in the margins during a boring meeting.
+Nobody has settled what it means. Some scholars saw a hidden Christian prayer in it, others a Roman word puzzle that Christians adopted later. In the Middle Ages it was used as a charm, so for a while these words really were treated as magic.
 
-I like to think about those Roman soldiers scratching word puzzles into stone walls while waiting for something to happen. People have always needed something to do with their brains during downtime. We're not so different.`,
+Riddles kept going as well. The [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), an English manuscript from the late tenth century, holds almost a hundred of them in verse.`,
       },
       {
-        title: 'The Scrabble story: genius, theft, or both?',
-        content: `Alfred Mosher Butts spent months analyzing the front pages of The New York Times, counting letter frequencies by hand. It was 1933. The Great Depression had gutted the construction industry, and Butts, an unemployed architect, needed something to do.
+        title: 'The Scrabble story: a slow start, then a craze',
+        content: `In the early 1930s Alfred Mosher Butts was an architect without work in New York, and he decided to design a board game. He wanted something between luck and skill, with the letter play of anagrams and the crossing words of a crossword. To decide how many tiles each letter should get, [he counted letters on the front page of The New York Times](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts).
 
-He created "Lexiko," then refined it into "Criss-Crosswords" — essentially Scrabble. Same letter tiles, same board, same scoring system. Nobody wanted it. Parker Brothers rejected it. Milton Bradley rejected it. Every major game company said no.
+He called it Lexiko, and later Criss-Crosswords. The game companies he approached turned it down.
 
-Then James Brunot came along. In 1948, he bought the rights, simplified the rules, changed the name to "Scrabble," and started manufacturing sets in his living room. For the first few years it barely sold. But then, in 1952, the president of Macy's played Scrabble on vacation and loved it. He ordered sets for all Macy's stores. Sales exploded. Within two years, Scrabble was selling millions of copies.
+In 1948 James Brunot, who owned one of the original sets, [bought the right to manufacture it](https://en.wikipedia.org/wiki/Scrabble) and agreed to pay Butts a royalty on every copy. He moved some of the premium squares, simplified the rules and renamed it Scrabble. His family put sets together in a converted schoolhouse in Connecticut.
 
-Butts, the inventor, received royalties. Brunot became wealthy. It's a pattern we'll see again: the creators rarely capture the value they create.`,
+Demand eventually outgrew the schoolhouse, and in 1952 Brunot licensed the game to Selchow and Righter, one of the companies that had rejected it earlier. In 1954 nearly four million sets were sold.
+
+So there was no theft in it. Butts had the idea, Brunot got it made, and the two of them had a contract.`,
       },
       {
         title: 'The crossword craze (1920s viral)',
-        content: `The first crossword puzzle appeared on December 21, 1913, in the New York World newspaper. It was created by Arthur Wynne, a journalist from Liverpool, and it was diamond-shaped. Wynne called it a "Word-Cross."
+        content: `On December 21, 1913, the New York World printed a diamond-shaped puzzle by Arthur Wynne, a journalist born in Liverpool. He called it a "Word-Cross". The name was soon flipped around, and [it is often cited as the first crossword](https://en.wikipedia.org/wiki/Crossword).
 
-For about ten years, crosswords were a minor newspaper feature. Then, in 1924, two young publishers named Richard Simon and M. Lincoln Schuster had an idea. Simon's aunt was a crossword fan and couldn't find a book of them. So Simon and Schuster published one. Their very first book as a brand-new publishing company.
+For ten years crosswords were a Sunday newspaper feature. Then, in 1924, Richard Simon's aunt asked whether there was a book of them. There wasn't, so Simon and his partner Max Schuster published one, with a pencil attached. It was the start of their publishing house.
 
-What happened next was one of the first viral phenomena in American media history. The book sold over 350,000 copies in its first year. Crossword puzzle books became the hottest gift in America. Newspapers that didn't run crosswords started losing subscribers. The New York Times, which would eventually become synonymous with crosswords, initially refused to run them, calling them "a primitive form of mental exercise" in a snooty 1924 editorial.
+[The book set off a craze](https://www.americanheritage.com/1924-seventy-five-years-ago-0). According to American Heritage, almost half a million puzzle books were sold within a year. The Pennsylvania Railroad printed puzzles on the back of its menus and kept a dictionary and a thesaurus for passengers who got stuck. Librarians and professors were pestered for the names of Roman emperors and Albanian rivers.
 
-Employers complained that workers were doing crosswords instead of working. The Baltimore and Ohio Railroad put dictionaries on all its trains because passengers kept arguing about spellings. A Chicago woman sued her husband for divorce because he was "a crossword puzzle addict" who wouldn't talk to her.
+Not everyone was charmed. A New York Times editorial in 1924 called the hobby "a primitive form of mental exercise". The same paper started its own Sunday crossword in 1942.
 
-Libraries reported that dictionaries were being stolen. Not borrowed. Stolen. People were cutting pages out of reference books to settle crossword disputes.
-
-This is what word games do to people. The 1920s crossword craze looked remarkably like the 2022 Wordle phenomenon: global obsession, workplace distraction, shared experience.`,
+If you remember the winter of Wordle, the pattern is familiar: one small puzzle, and suddenly everybody is comparing notes.`,
       },
       {
         title: 'Boggle and the speed revolution',
-        content: `In 1972, toy inventor Allan Turoff created something that fundamentally changed how word games work. His insight was brilliantly simple: what if, instead of taking turns, everyone played at the same time? What if the challenge wasn't just vocabulary, but speed?
+        content: `Allan Turoff was an industrial designer who had moved into toys. In 1969 he built a prototype of a letter-grid game that he called Find-A-Word. Parker Brothers turned it down, came back to it in 1972, and [released it as Boggle for the 1973 holiday season](https://en.wikipedia.org/wiki/Boggle).
 
-He designed a 4x4 grid of letter dice in a covered tray. Shake it, flip it over, start a three-minute timer, and everyone simultaneously hunts for words. When the timer buzzes, you compare lists. Any word that more than one person found gets crossed out. Only your unique finds count.
+The setup is simple. Sixteen lettered dice sit in a covered 4x4 tray. Someone shakes it, the dice settle, a three-minute sand timer starts, and everybody writes down words at the same time. When the sand runs out, you read your lists aloud. A word that more than one player found is crossed off, so only your own finds score.
 
-This was revolutionary. Scrabble and crosswords were cerebral and patient. Boggle was frantic, competitive, visceral. It turned word games from a solitary intellectual exercise into a social experience with genuine tension. Parker Brothers picked it up and it became a massive hit. By the 1980s, it was one of the best-selling word games in the world.
+That changed the rhythm. In Scrabble you wait for your turn and plan the next one. In Boggle nobody waits, and the pressure comes from the clock and from the sound of other people writing.
 
-What I love about Boggle is that it democratized word games. In Scrabble, experienced players have a massive advantage. In Boggle, a twelve-year-old with a good eye for patterns can beat a literature professor. Speed and pattern recognition matter as much as vocabulary size.
+It also rewards a slightly different skill. A big vocabulary helps, but so does a quick eye for letter patterns, and a twelve-year-old who spots words fast can give a well-read adult a hard time.
 
 This is the DNA that LexiClash inherits: everyone plays simultaneously on the same grid, racing against the clock.`,
       },
       {
-        title: 'Wordle: lightning in a bottle',
-        content: `In October 2021, a Welsh software engineer named Josh Wardle released a little web game he'd made for his partner during lockdown. She liked word games, and he wanted to give her something to play.
+        title: 'Wordle: from 90 players to millions',
+        content: `Josh Wardle, a Welsh software engineer, made an early version of a five-letter guessing game in 2013 and put it aside. During the pandemic he and his partner got into the New York Times word puzzles, and he went back to it. His partner had already sorted the word list and kept the words people would recognize.
 
-He called it Wordle. One puzzle per day. Six guesses to find a five-letter word. No app, no account, no ads, no monetization whatsoever. Just a clean grid on a website.
+The game went public in October 2021 as Wordle. One puzzle a day, six guesses, no account and no ads. [On November 1 it had 90 players, and on January 2 more than 300,000](https://en.wikipedia.org/wiki/Wordle). A week after that it was over two million. At the end of January 2022 The New York Times bought it for a price "in the low-seven figures".
 
-By January 2022, Wordle had 300,000 daily players. By February, it had millions. The New York Times bought it for a reported seven figures.
+Guess-the-word games had existed for decades, so the mechanics don't explain it. The design around them does. Everyone got the same word on the same day, which gave people something to talk about. The colored squares let you show how it went without giving the answer away. And after one puzzle you were finished until tomorrow.
 
-What made Wordle special wasn't the gameplay. Guess-the-word games had existed for decades. It was the combination of design choices. One puzzle per day meant everyone was solving the same puzzle. Shared experience. You could discuss it without spoiling it. Those colored squares people shared on social media were genius.
-
-No endless play meant it respected your time. No dopamine trap, no "one more round" manipulation.
-
-No monetization meant it felt genuine. In a world of predatory free-to-play games, Wordle felt like a gift.
-
-Josh Wardle, like Alfred Butts before him, created something that brought joy to millions. Unlike Butts, he at least got a good payout. But the pattern held: the game transcended its creator almost immediately.
-
-What interests me most about Wordle: it proved that word games don't need complex mechanics to captivate people. The appeal is in the language itself. The satisfaction of narrowing down possibilities. The "aha" moment when the letters click. Same dopamine hit people have been chasing since Egyptian scribes tested each other with riddles four thousand years ago.`,
+Butts waited years for somebody to manufacture his game. Wardle went from 90 players to a sale in three months. The appeal is similar, though: a handful of letters, a few rules, and the small click when a word falls into place. The people who copied riddles onto clay would probably recognize it.`,
       },
       {
         content: `Sources:
-- The Leiden Papyrus: Ancient Egyptian word puzzles and scribal education (c. 1200 BCE)
-- Wynne, Arthur — First crossword puzzle, New York World, December 21, 1913
-- Simon & Schuster — First crossword puzzle book (1924), company founding story
-- Butts, Alfred Mosher — Letter frequency analysis and the invention of Scrabble (1933-1948)
-- Turoff, Allan — Boggle invention and Parker Brothers deal (1972)
-- Wardle, Josh — Wordle creation story, New York Times acquisition (2022)`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -115,98 +108,86 @@ What interests me most about Wordle: it proved that word games don't need comple
   },
   he: {
     title: 'מהאריחים העתיקים ועד רשתות דיגיטליות: ההיסטוריה האמיתית של משחקי מילים',
-    subtitle: 'רעיונות גנובים, טירוף תשבצים, אבא בבית שהמציא כל הכל, ומילה אחת בת חמש אותיות ששברה את האינטרנט.',
+    subtitle: 'חידות על לוחות חימר, טירוף תשבצים, מגש של קוביות אותיות, ומילה אחת בת חמש אותיות ביום.',
     category: 'היסטוריה',
     readTime: 'זמן קריאה: 7 דקות',
     authorName: 'אוהד פישר',
-    authorBio: 'שחקן משחקי מילים אובססיבי, היסטוריון חובב של טריוויה חסרת ערך, והאדם שיש לו שלוש מהדורות שונות של סקרבל.',
+    authorBio: 'אני בונה את LexiClash, משחק מילים מרובה משתתפים, ואוהב לדעת מאיפה הגיעו משחקים כאלה.',
     sections: [
       {
-        content: `יש לי עותק של לוח שעווה רומאי על השולחן שלי. הוא יושב ממש לצד המסך, מתחת לפתק שכתוב עליו "תזכור לאכול צהריים". קניתי אותו כשגיליתי שילדי בית ספר רומאים התרגלו משחקי מילים על הדברים האלה לפני כמעט אלפיים שנה. חשבתי שזה הדבר הכי מגניב ששמעתי אי פעם.
+        content: `משחקי מילים עתיקים יותר מהדפוס ואפילו מהנייר, ויש להם נטייה להפוך לשיגעון. חידה שממלאת פינה בעיתון של יום ראשון הופכת לספר שכולם קונים, ומשחק שנבנה בשביל שני אנשים מגיע למיליוני טלפונים.
 
-בת הזוג שלי חושבת שאני צריך קצת עזרה. היא כנראה צודקת.
+זה סיור קצר בדרך לשם: מחידות שומריות ומריבוע מילים בלטינית, דרך אדריכל מובטל בניו יורק ומגש של קוביות, ועד מהנדס תוכנה ולשי.
 
-אבל הנה העניין: ההיסטוריה של משחקי מילים היא באמת אחד הסיפורים הכי פרועים בתרבות האנושית. חידות מצריות, נזירי ימי הביניים שלא הספיקו לנמאס להם, סכסוך קניין רוחני שקרע חברויות, טירוף עיתונאי שהחזיק מעמד דור שלם, ומהנדס תוכנה ולשי שבמקרה יצר תופעה עולמית בזמן הסגר.
-
-משחקי מילים לא חדלו למטרוד בנו במשך ארבעת אלפים שנה.`,
+חלק מהגרסאות המפורסמות של הסיפורים האלה הן אגדות, ולכן המקורות מקושרים לאורך הדרך ומרוכזים בסוף.`,
       },
       {
-        title: 'מקורות עתיקים: כשמילים היו כוח אמיתי',
-        content: `משחקי המילים העתיקים ביותר שנמצאו מתוארכים לפני כארבעת אלפים שנה. והם לא שוחקו לשם בדיחה.
+        title: 'מקורות עתיקים: חידות וריבועי מילים',
+        content: `החידות הן משחקי המילים העתיקים ביותר שתועדו. [המוקדמות שבהן מגיעות משומר](https://en.wikipedia.org/wiki/Riddle), והלוח העתיק ביותר מתוארך לסביבות שנת 2000 לפני הספירה. בבבל העתיקו אותן לספרי לימוד, כך שהן היו שיעורי בית לא פחות מבידור.
 
-המצרים הקדמונים היו אובססיביים לגבי משחקי מילים. הפפירוס של ליידן, משנת 1200 לפני הספירה בערך, הוא מלא בחידות ופאזלים שסופרים השתמשו כדי לבחון זה את זה. בתרבות המצרית, לדעת את "השם האמיתי" של משהו זה ממש הייתה עוצמה. לשלוט במילים היה קסם.
+מהיוונים קיבלנו את האקרוסטיכון, שיר שהאותיות הראשונות של שורותיו יוצרות מילה או מסר. לרומאים היו ריבועי מילים, שנקראים אותו דבר לרוחב ולאורך. המפורסם שבהם הוא SATOR AREPO TENET OPERA ROTAS. [העותקים העתיקים ביותר שלו נמצאו בפומפיי](https://en.wikipedia.org/wiki/Sator_Square), ועותק אחר נחרט על קיר מטויח בסיירנססטר שבאנגליה.
 
-היוונים המציאו את האקרוסטיכון — שירים שבהם האות הראשונה של כל שורה מאייתת משהו. הרומאים היו מטורפים אחרי ריבועי מילים, רשתות שנקראו באותו אופן בשתי כיווניים. המפורסם ביותר הוא SATOR, שנחרט על כל הקירות ברחבי האימפריה — מפומפיי עד מנצ'סטר. עד היום אף אחד לא יודע בדיוק מה המשמעות שלו.`,
+עד היום אין הסכמה על המשמעות. יש חוקרים שראו בו תפילה נוצרית מוסתרת, ואחרים סבורים שזו חידת מילים רומית שהנוצרים אימצו מאוחר יותר. בימי הביניים השתמשו בו כקמע, כך שלמילים האלה באמת ייחסו כוח.`,
       },
       {
-        title: 'נזירים ותשבצים שלא עזבו',
-        content: `אחרי שרומא נפלה, משחקי המילים לא נעלמו. הם עברו למנזרים.
+        title: 'חידות בימי הביניים',
+        content: `גם אחרי נפילת רומא המשיכו לשחק במילים, והרבה ממה שנשאר לנו מהתקופה נשמר בכתבי יד של כנסיות ומנזרים.
 
-נזירים מימי הביניים היו בעלי שילוב מושלם: אוריינות, שעמום אדיר, וגישה בלתי מוגבלת לנייר. הם המציאו אנגרמות, פלינדרומים, וחידות בערימות. ספר אקסטר, כתב יד מהמאה העשירית, מלא בחידות שהן בעצם משחקי מילים בתחפושת שירה.
+הדוגמה היפה ביותר היא [ספר אקסטר](https://en.wikipedia.org/wiki/Exeter_Book), כתב יד באנגלית עתיקה מסוף המאה העשירית. יש בו כמעט מאה חידות, וכולן כתובות כשירה: חפץ או תופעת טבע מתארים את עצמם, והקורא צריך לנחש במי מדובר.
 
-לפי שהזמן התקדם, התשבץ הפך למקום בעולם. בתחילת המאה העשרים, התשבץ היה אפילו טריק עתיק במדי ובמעברון של עיתונים בריטים. אבל ההיסטוריה ממשיכה.`,
+עד לתשבץ המודרני עברו עוד יותר מתשע מאות שנה.`,
       },
       {
-        title: 'סקרבל: המצאה שסתם קרתה להצליח',
-        content: `אלפרד מושר באטס היה אדריכל מובטל בניו יורק. שנת 1933, השפל הגדול הרגע ניסה לחנוק את ענף הבנייה. באטס בילה חודשים בניתוח שערי הניו יורק טיימס, סופר תדירויות אותיות ביד, לא בגלל שהוא משוגע (אוקיי, אולי קצת) אלא כי היה צריך לדעת כמה אריחים מכל אות צריך המשחק.
+        title: 'סקרבל: התחלה איטית ואז שיגעון',
+        content: `בתחילת שנות השלושים אלפרד מושר באטס היה אדריכל מובטל בניו יורק, והחליט להמציא משחק לוח. הוא חיפש שילוב של מזל ומיומנות, עם האותיות של משחקי אנגרמות והמילים המצטלבות של תשבץ. כדי להחליט כמה אריחים תקבל כל אות, [הוא ספר אותיות בעמוד הראשון של הניו יורק טיימס](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts).
 
-הוא יצר "לקסיקו", ואז שיכלל אותו ל"קריס-קרוסוורדס". זה היה, בעצם, סקרבל. אותם אריחים, אותו לוח, אותה שיטת ניקוד. ואף אחד לא רצה את זה. באטס פנה להם כולם. פארקר ברדרס — לא. מילטון ברדלי — לא.
+הוא קרא למשחק Lexiko, ואחר כך Criss-Crosswords. חברות המשחקים שפנה אליהן דחו אותו.
 
-ואז בא ג'יימס ברונוט, שקנה את הזכויות ב-1948 והתחיל לייצר סקרבל בסלון שלו. ב-1952 שיחק נשיא מייסיס בחופשה, נדלק, והזמין לכל החנויות שלו. המכירות התפוצצו.
+ב-1948 ג'יימס ברונוט, שהיה לו אחד העותקים המקוריים, [קנה את זכויות הייצור](https://en.wikipedia.org/wiki/Scrabble) והתחייב לשלם לבאטס תמלוגים על כל עותק. הוא הזיז כמה ממשבצות הבונוס, פישט את הכללים ונתן למשחק את השם Scrabble. המשפחה שלו הרכיבה ערכות בבית ספר ישן בקונטיקט.
 
-באטס קיבל תמלוגים. ברונוט נעשה עשיר. זה הדפוס שנראה שוב ושוב: ממציא = תמלוגים, בן זוג = עושק.`,
+הביקוש גדל, וב-1952 ברונוט העניק רישיון לחברת Selchow and Righter, אחת מאלה שדחו את המשחק קודם. ב-1954 נמכרו כמעט ארבעה מיליון ערכות.`,
       },
       {
-        title: 'התשבץ ויראלי: שנות ה-20 קודם שנות ה-20',
-        content: `סתם דקה. התשבץ קדם לסקרבל.
+        title: 'שיגעון התשבצים של שנות ה-20',
+        content: `התשבץ נולד לפני הסקרבל. ב-21 בדצמבר 1913 פרסם העיתון ניו יורק וורלד חידה בצורת מעוין של ארתור וין, עיתונאי יליד ליברפול. הוא קרא לה Word-Cross. השם התהפך במהרה, ו[נהוג לראות בה את התשבץ הראשון](https://en.wikipedia.org/wiki/Crossword).
 
-התשבץ הראשון הופיע ב-21 בדצמבר 1913 בניו יורק וורלד. ארתור וין, עיתונאי מליברפול, צייר אותו בצורת יהלום. קרא לו "Word-Cross". (סדרן הדפוס טעה וכתב "Cross-Word" — השם של עַל.)
+במשך עשור התשבצים היו מדור בעיתון של יום ראשון. ב-1924 שאלה הדודה של ריצ'רד סיימון אם יש ספר תשבצים. לא היה, אז סיימון ושותפו מקס שוסטר הוציאו אחד לאור, עם עיפרון מצורף. כך התחילה הוצאת הספרים שלהם.
 
-לפני 1924, תשבצים היו פיצ'ר בעיתון כמו כל דבר אחר. ואז ריצ'רד סיימון ומ. לינקולן שוסטר, שני מו"לים צעירים, פרסמו את ספר התשבצים הראשון. את ספרם הראשון.
+[הספר הצית שיגעון](https://www.americanheritage.com/1924-seventy-five-years-ago-0). לפי American Heritage נמכרו כמעט חצי מיליון ספרי תשבצים בתוך שנה. חברת הרכבות של פנסילבניה הדפיסה תשבצים על גב התפריטים והחזיקה מילון ומילון מילים נרדפות לנוסעים שנתקעו. ספרנים ופרופסורים הוצפו בשאלות על קיסרים רומיים ונהרות באלבניה.
 
-מה שקרה היה אחד הדברים הראשונים שהיו "ויראליים" בהיסטוריה של אמריקה. מעל 350,000 עותקים בשנה הראשונה. מעסיקים הציעו כללים: אין תשבצים בעבודה. רכבת בולטימור ואוהיו שמה מילונים בכל הרכבות (כי נוסעים התווכחו על איות כל הזמן). אישה בשיקגו תבעה את בעלה לגירושין כי הוא היה "מכור לתשבצים" ולא דיבר איתה.
-
-ספריות דיווחו שמילונים נגנבים. לא מושאלים. נגנבים. אנשים פשוט חתכו דפים.
-
-זה מה משחקי מילים עושים לאנשים.`,
+לא כולם התלהבו. מאמר בניו יורק טיימס מ-1924 כינה את התחביב "צורה פרימיטיבית של תרגול מחשבתי". ב-1942 התחיל אותו עיתון לפרסם תשבץ משלו ביום ראשון.`,
       },
       {
         title: 'בוגל: המהפכה של המהירות',
-        content: `ב-1972, אלן טורוף (ממציא צעצועים) עשה משהו ששינה לתמיד את משחקי המילים.
+        content: `אלן טורוף היה מעצב תעשייתי שעבר לעולם הצעצועים. ב-1969 הוא בנה אב טיפוס של משחק לוח אותיות בשם Find-A-Word. פארקר ברדרס דחתה אותו, חזרה אליו ב-1972, ו[הוציאה אותו בשם Boggle לקראת עונת החגים של 1973](https://en.wikipedia.org/wiki/Boggle).
 
-התובנה שלו הייתה פשוטה: מה אם במקום לשחק בתורות, כולם משחקים בו-זמנית? מה אם זה לא רק על אוצר מילים, אלא על מהירות?
+הכללים פשוטים. שש עשרה קוביות אותיות במגש מכוסה של 4x4. מנערים, הקוביות נוחתות, הופכים שעון חול של שלוש דקות, וכולם רושמים מילים באותו זמן. בסוף מקריאים את הרשימות. מילה שיותר משחקן אחד מצא נמחקת, ורק מה שמצאת לבד שווה נקודות.
 
-4x4 רשת של קוביות אותיות. מנערים, הופכים, טיימר של שלוש דקות, וכולם חוצים המרחב בחיפוש אחר מילים. כל מילה שיותר מאדם אחד מצא? ברחוק. רק המילים שלך בלבד נספרות.
+בסקרבל מחכים לתור ומתכננים את המהלך הבא. בבוגל אף אחד לא מחכה, והלחץ מגיע מהשעון ומקול העטים של האחרים. אוצר מילים גדול עוזר, אבל גם עין מהירה לצירופי אותיות.
 
-סקרבל היה סבלני ואינטלקטואלי. בוגל היה קדחתני ותחרותי. זה הפך משחקי מילים לחוויה חברתית עם מתח אמיתי.
-
-פארקר ברדרס (אתה מרגיש כאן סירנה?) לקחה את בוגל והוא הפך להיט ענק. זה כן בדיוק היא ה-DNA שלקסיקלאש יורש: כולם משחקים בו-זמנית, אותה רשת, מרוץ נגד השעון.`,
+זה ה-DNA ש-LexiClash יורש: כולם משחקים בו-זמנית, על אותו לוח, במרוץ נגד השעון.`,
       },
       {
-        title: 'וורדל: מהנדס לבודד שעשה משהו קטן שדרך את העולם',
-        content: `אוקטובר 2021. מהנדס תוכנה ולשי בשם ג'וש וורדל יצר משחק קטן לבת הזוג שלו בזמן הסגר. היא אהבה משחקי מילים. הוא רצה לתת לה משהו לעשות.
+        title: 'וורדל: מ-90 שחקנים למיליונים',
+        content: `ג'וש וורדל, מהנדס תוכנה ולשי, בנה ב-2013 גרסה ראשונה של משחק לניחוש מילה בת חמש אותיות והניח אותה בצד. בתקופת הקורונה הוא ובת הזוג שלו נשאבו לחידות המילים של הניו יורק טיימס, והוא חזר לפרויקט. בת הזוג כבר הספיקה לסנן את רשימת המילים ולהשאיר רק מילים מוכרות.
 
-קרא לו Wordle. פאזל אחד ביום. שישה ניחושים בשביל מילה בת חמש אותיות. בלא אפליקציה, בלא חשבון, בלא פרסומות. רק רשת על אתר.
+המשחק נפתח לציבור באוקטובר 2021 בשם Wordle. חידה אחת ביום, שישה ניחושים, בלי הרשמה ובלי פרסומות. [ב-1 בנובמבר היו לו 90 שחקנים, וב-2 בינואר יותר מ-300,000](https://en.wikipedia.org/wiki/Wordle). שבוע אחר כך המספר עבר את שני המיליון. בסוף ינואר 2022 קנה אותו הניו יורק טיימס בסכום "נמוך בן שבע ספרות".
 
-בינואר 2022 — 300,000 שחקנים יומיים. בפברואר — מיליונים. הניו יורק טיימס קנתה אותו בסכום של שבע ספרות.
+משחקי ניחוש מילים היו קיימים עשרות שנים, אז ההסבר הוא לא בכללים. הוא בעיצוב שסביבם. כולם קיבלו את אותה מילה באותו יום, והיה על מה לדבר. הריבועים הצבעוניים סיפרו איך הלך בלי לגלות את התשובה. ואחרי חידה אחת סיימת עד מחר.
 
-מה עשה את וורדל לכזה רעיון שלא היה ניתן להגן עליו? לא הייתה זו המכניקה. "תאר לי מילה" היה קיים כבר עשרות שנים. זה היה צירוף של בחירות עיצוב קטנות. פאזל אחד ביום = כולם פותרים את אותו דבר = ניתן לדבר עליו ללא ספוילר. הריבועים הצבעוניים שחברים שלחו בציוצים? גאוני ממש. אין אפליקציה אומרת: אני מכבדת את הזמן שלך. אין לולאה בדופמין. אין "עוד סיבוב אחד". אין מונטיזציה אומרת: אני הולך להיות כנה.
-
-בעולם של משחקים שלוחים אדם רעל דופמין, וורדל הרגיש כמו מתנה.
-
-גם וורדל וגם באטס יצרו משהו שהביא שמחה למיליונים. בניגוד לבאטס, וורדל לפחות קיבל משכורת טובה. אבל הדפוס הזה קרה שוב: המשחק עלה מעל למי שיצרו אותו.
-
-מה שמעניין אותי הכי הרבה: וורדל הוכיח שמשחקי מילים לא צריכים מכניקה מסובכת כדי להקסים. הקסם הוא בשפה עצמה. הסיפוק של ניקוד אפשרויות. הרגע של "יורקה" כשהאותיות נופלות למקום. אותו קורוקמה שאנשים מרדפים מאז סופרים מצריים בדקו זה בזה עם חידות לפני ארבעת אלפים שנה.`,
+באטס חיכה שנים עד שמישהו ייצר את המשחק שלו. אצל וורדל עברו שלושה חודשים מ-90 שחקנים ועד המכירה. הקסם די דומה: כמה אותיות, מעט כללים, והרגע הקטן שבו מילה נופלת למקום.`,
       },
       {
         content: `מקורות:
-- פפירוס ליידן: פאזלי מילים מצריים עתיקים ותרבות סופרים (c. 1200 לפנה"ס)
-- ספר אקסטר: גאות אנגלו-סכסית, המאה ה-10
-- וין, ארתור — התשבץ הראשון, ניו יורק וורלד, 21 בדצמבר 1913
-- סיימון ושוסטר — ספר התשבציס הראשון (1924)
-- באטס, אלפרד מושר — ניתוח תדירויות אותיות והמצאת סקרבל (1933–1948)
-- טורוף, אלן — המצאת בוגל (1972)
-- וורדל, ג'וש — סיפור יצירת וורדל, רכישת הניו יורק טיימס (2022)`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -215,88 +196,89 @@ What interests me most about Wordle: it proved that word games don't need comple
   },
   sv: {
     title: 'Från Antika Brickor till Digitala Rutnät: Ordspelens Vilda Historia',
-    subtitle: 'Stulna idéer, korsordsvansinne, en hemmapappas uppfinning och ett ord med fem bokstäver som krossade internet.',
+    subtitle: 'Gåtor på lertavlor, korsordsfeber, en låda med bokstavstärningar och ett ord med fem bokstäver om dagen.',
     category: 'Historia',
     readTime: '11 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Besatt ordspelare, amatörhistoriker av onödig kunskap, och personen som äger tre olika utgåvor av Scrabble.',
+    authorBio: 'Jag bygger LexiClash, ett ordspel för flera spelare, och tycker om att veta var sådana spel kommer ifrån.',
     sections: [
       {
-        content: `Jag har en bekännelse. Jag äger en kopia av en romersk vaxtavla. Den sitter på mitt skrivbord bredvid min skärm, precis under lappen som säger "KOM IHÅG ATT ÄTA LUNCH." Jag köpte den för att jag fick reda på att romerska skolbarn brukade öva ordspel på sådana här saker för nästan tvåtusen år sedan, och jag tyckte det var det coolaste jag någonsin hört.
+        content: `Ordspel är äldre än tryckkonsten och äldre än papperet. De har också en tendens att bli till feber. Ett pussel som fyller ett hörn i söndagstidningen blir boken som alla köper, och ett spel som gjordes för två personer hamnar i miljontals telefoner.
 
-Min partner tycker jag behöver en intervention. Hon har förmodligen rätt.
+Det här är en kort rundtur i hur det gick till, från sumeriska gåtor och en latinsk ordkvadrat till en arbetslös arkitekt i New York, en låda med tärningar och en walesisk mjukvaruingenjör.
 
-Men grejen är: ordspelens historia är genuint en av de vildaste, mest oväntade berättelserna i hela mänsklig kultur. Den involverar forntida egyptiska gåtor, medeltida munkar med för mycket fritid, en bitter immaterialrättstvist som slet isär vänskaper, en tidningsgalning som fick folk sparkade från sina jobb, och en walesisk mjukvaruingenjör som av misstag skapade ett globalt fenomen under lockdown.`,
+Några av de mest kända versionerna av historierna är skrönor. Därför är källorna länkade i texten och samlade i slutet.`,
       },
       {
-        title: 'Antika Ursprung: När Ord Var Magi',
-        content: `De äldsta kända ordspelen dateras tillbaka ungefär fyratusen år, och de spelades inte för nöjes skull. Man trodde genuint att de hade magisk kraft.
+        title: 'Antikt ursprung: gåtor och ordkvadrater',
+        content: `Gåtor är den äldsta ordleken vi har dokumenterad. [De tidigaste kända kommer från Sumer](https://en.wikipedia.org/wiki/Riddle), och den äldsta lertavlan sägs vara från omkring 2000 f.Kr. I Babylon skrevs de av i skolböcker, så de var läxor lika mycket som underhållning.
 
-De gamla egyptierna var besatta av ordlekar. Leidenpapyrusen, daterad till cirka 1200 f.Kr., innehåller en samling gåtor och ordpussel som skrivare använde för att testa varandra. Men det var inga partytricks — i egyptisk kultur gav det dig makt över något att känna till dess "sanna namn". Ordmästerskap var bokstavligen en form av magi.
+Grekerna gav oss ordet akrostikon, för vers där radernas första bokstäver bildar ett eget ord eller budskap. Romarna hade ordkvadrater som läses likadant vågrätt och lodrätt. Den mest kända lyder SATOR AREPO TENET OPERA ROTAS. [De äldsta kända exemplaren hittades i Pompeji](https://en.wikipedia.org/wiki/Sator_Square), och ett annat är inristat i en putsad vägg i Cirencester i England.
 
-Grekerna tog det vidare med akrostikonpoesi. Romarna älskade ordrutor — rutnät där samma ord läses både horisontellt och vertikalt. Den mest kända är SATOR-rutan, som hittats inristad på väggar över hela Romarriket från Pompeji till Manchester.`,
+Ingen har slagit fast vad den betyder. En del forskare har sett en dold kristen bön, andra en romersk ordgåta som de kristna tog över senare. Under medeltiden användes den som amulett, så de här orden sågs faktiskt som magi ett tag.`,
       },
       {
-        title: 'Medeltida Munkar och Renässansens Gåtor',
-        content: `Efter Roms fall försvann inte ordspelen. De flyttade in i klostren.
+        title: 'Medeltidens gåtor',
+        content: `Även efter Romarrikets fall lekte folk med ord, och mycket av det som finns kvar har bevarats i handskrifter från kyrkor och kloster.
 
-Medeltida munkar, med sin kombination av läskunnighet, tristess och tillgång till skrivmaterial, blev entusiastiska ordspelsuppfinnare. De skapade anagrampussel, palindromer och detaljerade gåtsamlingar. Exeterboken, ett anglosaxiskt manuskript från 900-talet, innehåller nästan hundra gåtor som i grunden är ordspel i poetisk form.
+Det finaste exemplet är [Exeterboken](https://en.wikipedia.org/wiki/Exeter_Book), en handskrift på fornengelska från slutet av 900-talet. Den innehåller nästan hundra gåtor, alla skrivna på vers. Ett föremål eller ett naturfenomen beskriver sig självt och läsaren ska gissa vad det är.
 
-Renässansen förde med sig ett mer systematiskt tillvägagångssätt. Italienska forskare utvecklade "rebusen" — pussel där bilder och bokstäver kombineras till ord eller fraser. Dessa spreds som en löpeld över Europa. Henrik VIII:s hov underhöll sig med ordspel och anagrampussel.`,
+Under medeltiden och renässansen var också rebusen omtyckt. I heraldiken kunde en bild stå för ett efternamn: tre laxar för någon som hette Salmon, till exempel.`,
       },
       {
-        title: 'Scrabbleberättelsen: Genialitet, Stöld, eller Båda?',
-        content: `Låt mig berätta om Alfred Mosher Butts, för hans historia är både inspirerande och frustrerande.
+        title: 'Scrabble: en trög start och sedan en fluga',
+        content: `I början av 1930-talet var Alfred Mosher Butts en arbetslös arkitekt i New York, och han bestämde sig för att göra ett brädspel. Han ville blanda tur och skicklighet, med anagrammens bokstäver och korsordets korsande ord. För att avgöra hur många brickor varje bokstav skulle få [räknade han bokstäver på New York Times förstasida](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts).
 
-1933 var Butts en arbetslös arkitekt i New York — den stora depressionen hade ödelagt byggbranschen. Med inget annat än tid skapade han ett brädspel. Han tillbringade månader med att analysera förstasidorna i New York Times, räknade bokstavsfrekvenser för hand.
+Han kallade spelet Lexiko och senare Criss-Crosswords. Spelföretagen han kontaktade tackade nej.
 
-Han skapade "Lexiko", förfinade det till "Criss-Crosswords" — i princip Scrabble. Och ingen ville ha det. Varje spelföretag sa nej.
+1948 [köpte James Brunot tillverkningsrätten](https://en.wikipedia.org/wiki/Scrabble). Han ägde själv ett av originalspelen och lovade Butts royalty på varje sålt exemplar. Brunot flyttade några av bonusrutorna, förenklade reglerna och döpte om spelet till Scrabble. Familjen satte ihop spelen i ett gammalt skolhus i Connecticut.
 
-Sedan kom James Brunot in i bilden. 1948 köpte han rättigheterna, ändrade namnet till "Scrabble" och började tillverka set i sitt vardagsrum. 1952 spelade chefen för Macy's Scrabble på semestern och blev förälskad. Försäljningen exploderade.
+När efterfrågan växte honom över huvudet 1952 gav Brunot licensen till Selchow and Righter, ett av företagen som tidigare hade sagt nej. 1954 såldes nästan fyra miljoner spel.
 
-Butts, uppfinnaren, fick royalties — men blev aldrig rik. Brunot blev förmögen. Det är ett mönster vi ser om och om igen med ordspel: skaparna fångar sällan det värde de skapar.`,
+Någon stöld var det alltså inte. Butts hade idén, Brunot fick den tillverkad och de två hade ett avtal.`,
       },
       {
-        title: 'Korsordsgalenskapen: När Ordspel Blev Virala (1920-talsversionen)',
-        content: `Det första korsordet publicerades den 21 december 1913 i tidningen New York World, skapat av Arthur Wynne från Liverpool.
+        title: 'Korsordsfebern: när ordspel blev virala på 1920-talet',
+        content: `Den 21 december 1913 tryckte New York World ett rombformat pussel av Arthur Wynne, en journalist född i Liverpool. Han kallade det "Word-Cross". Namnet vändes snart om, och [det brukar räknas som det första korsordet](https://en.wikipedia.org/wiki/Crossword).
 
-1924 publicerade Richard Simon och M. Lincoln Schuster den första korsordsoken — deras allra första bok som ett splitternytt förlag. Boken sålde över 350 000 exemplar det första året. Korsordspusselböcker blev den hetaste presenten i Amerika.
+I tio år var korsordet en söndagssida i tidningen. 1924 frågade Richard Simons moster om det fanns någon korsordsbok. Det gjorde det inte, så Simon och hans kompanjon Max Schuster gav ut en, med en penna på köpet. Det blev starten för deras förlag.
 
-Arbetsgivare klagade på att arbetare löste korsord istället för att jobba. Baltimore and Ohio Railroad lade ordböcker på alla sina tåg eftersom passagerare ständigt bråkade om stavningar. En kvinna i Chicago stämde sin man för skilsmässa för att han var "korsordsknarkare" som inte pratade med henne.
+[Boken satte i gång en feber](https://www.americanheritage.com/1924-seventy-five-years-ago-0). Enligt American Heritage såldes nästan en halv miljon korsordsböcker inom ett år. Järnvägsbolaget Pennsylvania Railroad tryckte korsord på menyernas baksida och hade en ordbok och en synonymordbok till passagerare som körde fast.
 
-Bibliotek rapporterade att ordböcker blev stulna. Inte lånade — stulna. Folk klippte ut sidor ur referensböcker.`,
+Alla var inte förtjusta. En ledare i New York Times 1924 kallade nöjet "en primitiv form av mental motion". 1942 började samma tidning med ett eget söndagskorsord.`,
       },
       {
-        title: 'Boggle: Hemmapappan Som Förändrade Allt',
-        content: `1972 skapade leksaksuppfinnaren Allan Turoff något som fundamentalt förändrade hur ordspel fungerar.
+        title: 'Boggle: när ordspelen fick en klocka',
+        content: `Allan Turoff var industridesigner och hade gått över till leksaker. 1969 byggde han en prototyp till ett spel med ett bokstavsrutnät som han kallade Find-A-Word. Parker Brothers tackade nej, tog upp det igen 1972 och [släppte det som Boggle till julhandeln 1973](https://en.wikipedia.org/wiki/Boggle).
 
-Turoffs insikt var briljant enkel: tänk om alla spelade samtidigt istället för att turas om? Tänk om utmaningen inte bara var ordförråd utan snabbhet?
+Sexton bokstavstärningar ligger i en täckt låda med 4x4 fack. Någon skakar, tärningarna faller på plats, ett timglas på tre minuter vänds och alla skriver ner ord samtidigt. Ett ord som flera har hittat stryks, så bara dina egna fynd ger poäng.
 
-Han designade ett 4x4-rutnät av bokstavstärningar i ett täckt fack. Skaka, vänd, starta en treminterstimer, och alla jagar ord samtidigt. Det var revolutionerande. Scrabble var sekventiellt och tålmodigt. Boggle var hektiskt, tävlingsinriktat och visceralt.
+I Scrabble väntar du på din tur och planerar nästa drag. I Boggle väntar ingen, och pressen kommer från klockan och från ljudet av andras pennor.
 
-Det här är arvet som LexiClash för vidare — alla spelar samtidigt på samma rutnät, i ett race mot klockan.`,
+Det här är arvet som LexiClash för vidare: alla spelar samtidigt på samma rutnät, i kapp med klockan.`,
       },
       {
-        title: 'Den Digitala Revolutionen: Från Words With Friends till Wordle',
-        content: `2009 skapade Paul och David Bettner Words With Friends. Låt oss vara ärliga: det var Scrabble. Hasbro stämde. De förlikades. Men vid det laget var anden ur flaskan.
+        title: 'Den digitala revolutionen: från Words With Friends till Wordle',
+        content: `2009 släppte [bröderna Paul och David Bettner och deras kusin Michael Chow](https://en.wikipedia.org/wiki/Newtoy) Words With Friends, ett mobilspel som liknar Scrabble men inte hör till det varumärket. Man lade ett ord när man hade tid och väntade sedan på svar, så ett parti kunde pågå i dagar.
 
-Words With Friends hade över 20 miljoner dagliga användare vid sin topp. Det var förmodligen den största inkörsporten till ordspel i historien.
+Josh Wardle, en walesisk mjukvaruingenjör, gjorde 2013 en första version av ett gissningsspel med fem bokstäver och lade det åt sidan. Under pandemin fastnade han och hans partner för New York Times ordpussel, och han tog fram det igen.
 
-Sedan, i oktober 2021, släppte en walesisk mjukvaruingenjör vid namn Josh Wardle ett litet webbspel han gjort åt sin partner. Han kallade det Wordle. Ett pussel om dagen. Sex gissningar för att hitta ett ord med fem bokstäver. Ingen app, inget konto, inga annonser.
+Spelet öppnades för alla i oktober 2021 under namnet Wordle. Ett pussel om dagen, sex gissningar, inget konto och inga annonser. [Den 1 november hade det 90 spelare och den 2 januari över 300 000](https://en.wikipedia.org/wiki/Wordle). En vecka senare var de mer än två miljoner. I slutet av januari 2022 köpte New York Times spelet för en "låg sjusiffrig" summa.
 
-I januari 2022 hade Wordle 300 000 dagliga spelare. I februari — miljoner. New York Times köpte det för en rapporterad sjusiffrig summa.
-
-Det som gör mig mest entusiastisk är att ordspel blir sociala igen. Från romerska soldater som ristade SATOR-rutor i väggar, via tjugotalets sällskapsmänniskor som bråkade om korsord på tåg, till moderna spelare som tävlar på digitala rutnät — tråden är densamma. Människor älskar ord. Alltid har. Alltid kommer.`,
+Gissa ordet-spel hade funnits i årtionden. Det nya var att alla fick samma ord samma dag och kunde visa hur det gått med färgade rutor, utan att avslöja svaret. En handfull bokstäver, några regler och något att prata om räckte långt den här gången också.`,
       },
       {
         content: `Källor:
-- Leidenpapyrusen: Forntida egyptiska ordpussel (ca 1200 f.Kr.)
-- Exeterbokens gåtor: Anglosaxisk litteratur, 900-talet
-- Wynne, Arthur — Första korsordet, New York World, 21 december 1913
-- Simon & Schuster — Första korsordsoken (1924)
-- Butts, Alfred Mosher — Scrabbles uppfinning (1933-1948)
-- Turoff, Allan — Boggles uppfinning (1972)
-- Wardle, Josh — Wordles skapelseberättelse, New York Times-förvärvet (2022)`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Zynga with Friends](https://en.wikipedia.org/wiki/Newtoy), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -305,88 +287,89 @@ Det som gör mig mest entusiastisk är att ordspel blir sociala igen. Från rome
   },
   ja: {
     title: '古代のタイルからデジタルグリッドへ：ワードゲームの驚くべき歴史',
-    subtitle: '盗まれたアイデア、クロスワードパニック、あるお父さんの発明、そしてインターネットを壊した5文字の単語。',
+    subtitle: '粘土板のなぞなぞ、クロスワードの大流行、文字ダイスのトレイ、そして1日1つの5文字の単語。',
     category: '歴史',
     readTime: '読了時間：11分',
     authorName: 'Ohad Fisher',
-    authorBio: 'ワードゲームに取り憑かれたプレイヤー、無駄な知識のアマチュア歴史家、スクラブルを3つの異なるエディションで持っている人間。',
+    authorBio: 'マルチプレイのワードゲーム「LexiClash」を作っています。こうしたゲームがどこから来たのかを知るのが好きです。',
     sections: [
       {
-        content: `告白があります。私はローマ時代の蝋板のレプリカを持っています。モニターの横の机に置いてあります。「昼食を食べるのを忘れるな」と書いたメモのすぐ下です。約2000年前にローマの学校の子供たちがこれでワードゲームの練習をしていたと知って、これまで聞いた中で一番クールなことだと思って買いました。
+        content: `ワードゲームは印刷よりも、紙よりも古くからあります。そして、ときどき大流行を起こします。日曜版の片隅にあったパズルが、みんなが買う本になる。2人のために作られたゲームが、何百万台ものスマホに届く。
 
-パートナーは介入が必要だと思っています。たぶん正しいでしょう。
+この記事では、その道のりを短くたどります。シュメールのなぞなぞとラテン語の単語の正方形から、ニューヨークの失業中の建築家、ダイスのトレイ、そしてウェールズ出身のソフトウェアエンジニアまで。
 
-でもね、ワードゲームの歴史は、人類文化の中で最もワイルドで予想外の物語の一つなんです。古代エジプトの謎々、暇を持て余した中世の修道士、友情を引き裂いた知的財産権の争い、人々を解雇させた新聞の熱狂、そしてロックダウン中に偶然世界的な現象を生み出したウェールズのソフトウェアエンジニアが登場します。`,
+有名な逸話の中には、裏づけのない伝説もあります。そこで、出典を本文中にリンクし、最後にもまとめました。`,
       },
       {
-        title: '古代の起源：言葉が魔法だった時代',
-        content: `最も古い既知のワードゲームは約4000年前に遡りますが、娯楽のためにプレイされたのではありませんでした。本当に魔力があると信じられていたのです。
+        title: '古代の起源：なぞなぞと言葉の方陣',
+        content: `記録に残る最古の言葉遊びは、なぞなぞです。[知られている中で最も古いものはシュメールのもの](https://en.wikipedia.org/wiki/Riddle)で、いちばん古い粘土板は紀元前2000年ごろとされています。バビロンでは学校の教材に書き写されていたので、娯楽であると同時に宿題でもあったわけです。
 
-古代エジプト人は言葉遊びに夢中でした。紀元前1200年頃のライデンパピルスには、書記官が互いの腕前を試すために使った謎々やワードパズルのコレクションが含まれています。エジプト文化では、何かの「真の名前」を知ることはそれに対する力を与えました。言葉の達人であることは、文字通り魔法の一形態でした。
+各行の最初の文字をつなぐと言葉になる詩「アクロスティック」の名は、ギリシャ語から来ています。ローマには、縦に読んでも横に読んでも同じになる単語の正方形がありました。最も有名なのが SATOR AREPO TENET OPERA ROTAS です。[最古の例はポンペイで見つかり](https://en.wikipedia.org/wiki/Sator_Square)、イングランドのサイレンセスターでも、漆喰の壁に刻まれたものが見つかっています。
 
-ギリシャ人はアクロスティック（各行の最初の文字が単語やメッセージを綴る詩）を発明しました。ローマ人は特にワードスクエア（同じ単語が水平方向と垂直方向の両方で読めるグリッド）を好みました。最も有名なのはSATORスクエアで、ポンペイからマンチェスターまでローマ帝国中の壁に刻まれています。`,
+意味については今も決着がついていません。キリスト教の祈りが隠されていると考えた研究者もいれば、もとはローマの言葉のパズルで、のちにキリスト教徒が取り入れたと考える研究者もいます。中世にはお守りとして使われたので、この言葉は実際に魔法のように扱われていた時期があります。`,
       },
       {
-        title: '中世の修道士とルネサンスの謎々',
-        content: `ローマ滅亡後、ワードゲームは消えませんでした。修道院に移りました。
+        title: '中世のなぞなぞ',
+        content: `ローマ帝国が衰えたあとも、人々は言葉で遊び続けました。当時のものの多くは、教会や修道院に伝わった写本の中に残っています。
 
-中世の修道士たちは、識字能力、退屈、そして筆記用具へのアクセスという組み合わせにより、熱心なワードゲーム発明家になりました。彼らはアナグラムパズル、回文、精巧な謎々コレクションを作りました。10世紀のアングロサクソン写本であるエクセター・ブックには、本質的に詩の形をしたワードゲームであるほぼ100の謎々が含まれています。
+いちばん美しい例が、10世紀後半に古英語で書かれた[エクセター・ブック](https://en.wikipedia.org/wiki/Exeter_Book)です。100近いなぞなぞが、どれも詩の形で収められています。物や自然現象が自分のことを語り、それが何かを読み手が当てるという仕掛けです。
 
-ルネサンスはより体系的なアプローチをもたらしました。イタリアの学者たちは「判じ絵」を開発しました。これらはヨーロッパ中に野火のように広がりました。`,
+絵で言葉を表す判じ絵も、昔からある言葉遊びです。たとえば鮭の絵で「サーモン」という名字を表す、といった具合です。`,
       },
       {
-        title: 'スクラブル物語：天才か、盗作か、その両方か？',
-        content: `アルフレッド・モッシャー・バッツについてお話しさせてください。彼の物語はインスピレーションを与えると同時に腹立たしいものです。
+        title: 'スクラブル物語：静かな始まりから大流行へ',
+        content: `1930年代の初め、アルフレッド・モシャー・バッツはニューヨークの失業中の建築家で、ボードゲームを作ろうと決めました。目指したのは運と実力の両方が要るゲームで、アナグラムの文字遊びと、クロスワードの交差する単語を組み合わせています。文字ごとのタイルの枚数を決めるために、[ニューヨーク・タイムズの一面で文字の数を数えました](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts)。
 
-1933年、バッツはニューヨークの失業中の建築家でした。大恐慌が建設業界を壊滅させたのです。時間だけはあった彼は、ボードゲームを発明することにしました。彼はニューヨーク・タイムズの一面を何ヶ月も分析し、手作業で文字の頻度を数えました。
+ゲームの名前は「レキシコ」、のちに「クリスクロスワーズ」になりました。持ち込んだゲーム会社には断られています。
 
-彼は「レキシコ」を作り、「クリスクロスワーズ」に改良しました。本質的にスクラブルでした。そして誰も欲しがりませんでした。
+1948年、初期のセットを持っていたジェームズ・ブルノーが[製造の権利を買い取り](https://en.wikipedia.org/wiki/Scrabble)、1セット売れるごとにバッツへロイヤルティを払う約束をしました。ボーナスマスの配置を少し変え、ルールを簡単にし、「スクラブル」と名づけます。一家はコネチカット州の古い校舎でセットを作りました。
 
-1948年、ジェームズ・ブルーノが権利を購入し、名前を「スクラブル」に変え、リビングルームでセットの製造を始めました。1952年、メイシーズの社長が休暇中にスクラブルをプレイして気に入りました。売上が爆発しました。
+1952年には需要に追いつかなくなり、かつてこのゲームを断った会社の一つ、セルチョウ・アンド・ライターに製造を任せます。1954年には400万セット近くが売れました。
 
-バッツは発明者としてロイヤルティを受け取りましたが、裕福にはなりませんでした。ワードゲームの世界では繰り返されるパターンです。`,
+つまり、盗作ではありません。バッツが考え、ブルノーが形にし、2人の間には契約がありました。`,
       },
       {
-        title: 'クロスワードの熱狂：1920年代のバイラル現象',
-        content: `最初のクロスワードパズルは1913年12月21日にニューヨーク・ワールド紙に掲載されました。リバプール出身のジャーナリスト、アーサー・ウィンが作成しました。
+        title: 'クロスワードの熱狂：1920年代の大流行',
+        content: `1913年12月21日、ニューヨーク・ワールド紙にひし形のパズルが載りました。作者はリバプール生まれのジャーナリスト、アーサー・ウィン。「ワードクロス」という名前でしたが、まもなく前後が入れ替わります。[これが最初のクロスワードとされることが多い作品です](https://en.wikipedia.org/wiki/Crossword)。
 
-1924年、リチャード・サイモンとM・リンカーン・シュスターが最初のクロスワードパズル本を出版しました。初年度で35万部以上を売り上げました。
+それから10年ほど、クロスワードは日曜版の読み物でした。1924年、リチャード・サイモンのおばが、クロスワードの本はないのかと尋ねます。なかったので、サイモンとマックス・シュスターは鉛筆つきの本を出しました。これが2人の出版社の始まりです。
 
-雇用主は従業員が仕事の代わりにクロスワードを解いていると苦情を言いました。ボルチモア・アンド・オハイオ鉄道は、乗客がスペルについて口論し続けるため、全列車に辞書を置きました。シカゴのある女性は、夫が「クロスワードパズル中毒者」で話しかけてこないとして離婚を訴えました。
+[この本が大流行に火をつけました](https://www.americanheritage.com/1924-seventy-five-years-ago-0)。アメリカン・ヘリテージ誌によると、1年以内に50万部近くのパズル本が売れています。ペンシルベニア鉄道はメニューの裏にパズルを印刷し、行き詰まった乗客のために辞書と類語辞典を用意しました。
 
-図書館は辞書が盗まれていると報告しました。借りられたのではなく、盗まれたのです。`,
+歓迎した人ばかりではありません。1924年のニューヨーク・タイムズの社説は「原始的な頭の体操」と評しました。同じ新聞が日曜版にクロスワードを載せ始めたのは1942年です。`,
       },
       {
-        title: 'ボグル：すべてを変えたお父さん',
-        content: `1972年、おもちゃ発明家のアラン・ターロフが、ワードゲームの仕組みを根本的に変えるものを作りました。
+        title: 'ボグル：時間制限が生んだ新しい遊び',
+        content: `アラン・トゥロフは、工業デザインからおもちゃの世界に移った人です。1969年、文字のグリッドを使うゲームの試作品を作り、「ファインド・ア・ワード」と呼びました。パーカー・ブラザーズは一度断りましたが、1972年に見直し、[1973年のホリデーシーズンに「ボグル」として発売しました](https://en.wikipedia.org/wiki/Boggle)。
 
-ターロフの洞察は見事にシンプルでした：順番にプレイする代わりに、全員が同時にプレイしたらどうだろう？語彙だけでなく、スピードが挑戦になったら？
+ふたのついた4x4のトレイに、文字のダイスが16個。振って落ち着いたら3分の砂時計を返し、全員が同時に単語を書き出します。2人以上が見つけた単語は消されるので、得点になるのは自分だけが見つけた単語です。
 
-4x4の文字サイコロのグリッドを覆い付きのトレイにデザインしました。振って、ひっくり返して、3分タイマーを開始し、全員が同時に単語を探します。革命的でした。
+スクラブルでは順番を待ち、次の一手を考えます。ボグルでは誰も待ちません。急かしてくるのは砂時計と、まわりの鉛筆の音です。
 
-これがレキシクラッシュが受け継ぐDNAです。同じグリッドで全員が同時にプレイし、時計との競争。`,
+LexiClashが受け継いでいるのも、この仕組みです。全員が同じグリッドで同時にプレイし、時計と競います。`,
       },
       {
         title: 'デジタル革命：Words With FriendsからWordleまで',
-        content: `2009年、ポールとデイビッド・ベットナーがWords With Friendsを作りました。正直に言いましょう：それはスクラブルでした。ハズブロが訴えました。和解に至りました。
+        content: `2009年、[ポールとデイビッドのベットナー兄弟と、いとこのマイケル・チョウ](https://en.wikipedia.org/wiki/Newtoy)が Words With Friends を出しました。スクラブルによく似たスマホゲームですが、スクラブルのブランドとは関係ありません。時間のあるときに単語を置き、相手の返事を待つので、1試合が何日も続くことがあります。
 
-ピーク時にWords With Friendsは2000万人以上のデイリーアクティブユーザーがいました。
+ウェールズ出身のソフトウェアエンジニア、ジョシュ・ワードルは、5文字の単語を当てるゲームの原型を2013年に作り、そのままにしていました。パンデミック中にパートナーとニューヨーク・タイムズの言葉のパズルにはまり、もう一度取り組みます。
 
-そして2021年10月、ウェールズのソフトウェアエンジニア、ジョシュ・ウォードルがパートナーのために作った小さなウェブゲームをリリースしました。Wordleと名付けました。1日1パズル。5文字の単語を当てるのに6回の推測。アプリなし、アカウントなし、広告なし。
+2021年10月、Wordle として公開されました。1日1問、予想は6回まで。アカウントも広告もありません。[11月1日に90人だったプレイヤーは、1月2日には30万人を超えました](https://en.wikipedia.org/wiki/Wordle)。その1週間後には200万人以上です。2022年1月末、ニューヨーク・タイムズが「7桁ドル台の前半」（数百万ドル）で買い取りました。
 
-2022年1月までにWordleは30万人のデイリープレイヤーがいました。2月までに数百万人。ニューヨーク・タイムズが7桁の金額で買収しました。
-
-最もワクワクするのは、ワードゲームが再び社会的になっていることです。壁にSATORスクエアを刻んだローマ兵から、列車でクロスワードについて口論した1920年代の社交界の人々、デジタルグリッドで競い合う現代のプレイヤーまで、糸は同じです。人間は言葉を愛しています。いつもそうでした。いつもそうでしょう。`,
+単語当てゲーム自体は何十年も前からありました。新しかったのは、全員が同じ日に同じ単語を解き、答えを明かさずに色つきのマスで結果を見せ合えたことです。文字がいくつかと、少しのルールと、誰かに話したくなる結果。クロスワードの時代から、そこはあまり変わっていません。`,
       },
       {
         content: `出典：
-- ライデンパピルス：古代エジプトのワードパズル（紀元前1200年頃）
-- エクセター・ブックの謎々：アングロサクソン文学、10世紀
-- ウィン、アーサー — 最初のクロスワード、ニューヨーク・ワールド、1913年12月21日
-- サイモン＆シュスター — 最初のクロスワードパズル本（1924年）
-- バッツ、アルフレッド・モッシャー — スクラブルの発明（1933-1948年）
-- ターロフ、アラン — ボグルの発明（1972年）
-- ウォードル、ジョシュ — Wordle誕生物語、ニューヨーク・タイムズ買収（2022年）`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Zynga with Friends](https://en.wikipedia.org/wiki/Newtoy), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -395,93 +378,86 @@ Det som gör mig mest entusiastisk är att ordspel blir sociala igen. Från rome
   },
   es: {
     title: 'De Azulejos Antiguos a Cuadrículas Digitales: La Alocada Historia de los Juegos de Palabras',
-    subtitle: 'Ideas robadas, manía de crucigramas, la invención de un padre en casa, y una palabra de cinco letras que rompió internet.',
+    subtitle: 'Acertijos en tablillas de arcilla, fiebre de crucigramas, una bandeja de dados con letras y una palabra de cinco letras al día.',
     category: 'Historia',
     readTime: '6 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Jugador obsesivo de juegos de palabras, historiador aficionado de conocimiento inútil, y la persona que tiene tres ediciones diferentes de Scrabble.',
+    authorBio: 'Desarrollo LexiClash, un juego de palabras multijugador, y me gusta saber de dónde vienen los juegos como este.',
     sections: [
       {
-        content: `Tengo una réplica de una tablilla de cera romana en mi escritorio. Está junto al monitor, bajo la nota que dice "ACUÉRDATE DE COMER". La compré porque descubrí que los niños romanos practicaban juegos de palabras en estas cosas hace casi dos mil años.
+        content: `Los juegos de palabras son más antiguos que la imprenta y más antiguos que el papel. También tienen tendencia a convertirse en fiebre. Un pasatiempo que ocupa una esquina del periódico del domingo acaba siendo el libro que todos compran, y un juego hecho para dos personas termina en millones de teléfonos.
 
-Mi pareja piensa que necesito ayuda. Probablemente tenga razón.
+Este es un recorrido breve por esa historia: acertijos sumerios, un cuadrado de palabras en latín, un arquitecto sin trabajo en Nueva York, una bandeja de dados y un ingeniero de software galés.
 
-Pero acá viene lo bueno: la historia de los juegos de palabras es genuinamente una de las historias más salvajes que ha producido la humanidad. Acertijos egipcios, monjes medievales con demasiado tiempo libre, una disputa de patentes que destrozó amistades, histeria periodística que costó empleos, e ingeniero de software galés que sin quererlo creó un fenómeno mundial en el confinamiento.
-
-Los juegos de palabras llevan cuatro mil años desquiciando a la gente.`,
+Algunas versiones famosas de estas historias son leyenda, así que las fuentes están enlazadas en el texto y reunidas al final.`,
       },
       {
-        title: 'Orígenes antiguos: cuando las palabras eran magia',
-        content: `Los juegos de palabras más antiguos datan de hace cuatro mil años, y no se jugaban por diversión. Se creía que tenían poder mágico.
+        title: 'Orígenes antiguos: acertijos y cuadrados de palabras',
+        content: `Los acertijos son el juego de palabras más antiguo del que hay registro. [Los primeros que se conocen vienen de Sumeria](https://en.wikipedia.org/wiki/Riddle), y la tablilla más antigua se sitúa hacia el 2000 a. C. En Babilonia se copiaban en los libros escolares, así que eran deberes tanto como entretenimiento.
 
-Los antiguos egipcios estaban obsesionados. El Papiro de Leiden, datado alrededor de 1200 a.C., contiene acertijos y rompecabezas que los escribas usaban para competir. En la cultura egipcia, conocer el "nombre verdadero" de algo te daba poder sobre ello. Dominar las palabras era literalmente magia.
+De los griegos nos llega la palabra acróstico, el poema en el que las primeras letras de los versos forman otra palabra. Los romanos tenían cuadrados que se leen igual en horizontal y en vertical. El más famoso dice SATOR AREPO TENET OPERA ROTAS. [Las copias más antiguas aparecieron en Pompeya](https://en.wikipedia.org/wiki/Sator_Square), y otra está grabada en una pared enlucida de Cirencester, en Inglaterra.
 
-Los griegos inventaron el acróstico — poemas donde la primera letra de cada línea forma una palabra. Los romanos amaban los cuadrados de palabras, cuadrículas donde las mismas palabras se leen horizontal y verticalmente. El más famoso es el Cuadrado SATOR, grabado en muros desde Pompeya hasta Manchester. Llevaba siglos siendo estudiado y debatido.
+Nadie ha cerrado el debate sobre su significado. Hubo quien vio una oración cristiana oculta y quien lo considera un pasatiempo romano que los cristianos adoptaron después. En la Edad Media se usó como amuleto, así que durante un tiempo estas palabras sí se trataron como magia.
 
-Me gusta imaginar a esos soldados romanos raspando palabras en piedra mientras esperaban algo. La gente siempre necesitó entretenerse mentalmente.`,
+Los acertijos tampoco desaparecieron. El [Libro de Exeter](https://en.wikipedia.org/wiki/Exeter_Book), un manuscrito inglés de finales del siglo X, reúne casi cien en verso.`,
       },
       {
-        title: 'El Scrabble y el robo de ideas',
-        content: `Alfred Mosher Butts pasaba meses analizando las portadas del New York Times, contando frecuencias de letras a mano. Corría el 1933. La Gran Depresión había destrozado la construcción, y Butts, arquitecto desempleado, necesitaba algo en qué pensar.
+        title: 'Scrabble: un comienzo lento y luego la fiebre',
+        content: `A principios de los años treinta, Alfred Mosher Butts era un arquitecto sin trabajo en Nueva York y decidió crear un juego de mesa. Quería mezclar suerte y habilidad, con las letras de los anagramas y las palabras cruzadas de un crucigrama. Para decidir cuántas fichas tendría cada letra, [contó las letras de la portada del New York Times](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts).
 
-Creó "Lexiko", luego "Criss-Crosswords" — esencialmente, Scrabble. Las mismas fichas, el mismo tablero. Nadie lo quería. Parker Brothers dijo que no. Milton Bradley dijo que no. Todos dijeron que no.
+Lo llamó Lexiko y más tarde Criss-Crosswords. Las empresas de juegos a las que acudió lo rechazaron.
 
-Entonces llegó James Brunot. En 1948 compró los derechos, simplificó las reglas, cambió el nombre a "Scrabble" y comenzó a fabricar sets en su sala de estar. Los primeros años no vendía. Pero en 1952 el presidente de Macy's jugó Scrabble en vacaciones y quedó enganchado. Pidió para todas las tiendas Macy's. Las ventas explotaron. Dos años después, millones de copias.
+En 1948, James Brunot, que tenía uno de los juegos originales, [compró los derechos de fabricación](https://en.wikipedia.org/wiki/Scrabble) a cambio de pagarle a Butts una regalía por cada unidad vendida. Cambió de sitio algunas casillas de premio, simplificó las reglas y lo rebautizó como Scrabble. Su familia montaba los juegos en una antigua escuela de Connecticut.
 
-Butts, el inventor, recibió regalías. Brunot se hizo rico. Es un patrón que veremos una y otra vez: los creadores rara vez capturan el valor que generan.`,
+En 1952 ya no daba abasto y cedió la licencia a Selchow and Righter, una de las empresas que lo habían rechazado. En 1954 se vendieron casi cuatro millones de juegos.
+
+Robo, por tanto, no hubo. Butts tuvo la idea, Brunot consiguió fabricarla y entre los dos había un contrato.`,
       },
       {
-        title: 'El craze de los crucigramas (viral de los años 20)',
-        content: `El primer crucigrama apareció el 21 de diciembre de 1913 en el New York World. Lo creó Arthur Wynne, periodista de Liverpool, en forma de diamante. Wynne lo llamó "Word-Cross".
+        title: 'La fiebre de los crucigramas en los años 20',
+        content: `El 21 de diciembre de 1913, el New York World publicó un pasatiempo en forma de rombo de Arthur Wynne, periodista nacido en Liverpool. Lo llamó "Word-Cross". El nombre se invirtió poco después, y [suele citarse como el primer crucigrama](https://en.wikipedia.org/wiki/Crossword).
 
-Durante diez años, los crucigramas fueron una sección menor. Luego, en 1924, Richard Simon y M. Lincoln Schuster tuvieron una idea. La tía de Simon coleccionaba crucigramas y no encontraba un libro. Así que publicaron uno. Su primer libro como editorial nueva.
+Durante diez años los crucigramas fueron una sección del domingo. En 1924, la tía de Richard Simon preguntó si existía algún libro de crucigramas. No lo había, así que Simon y su socio Max Schuster publicaron uno, con un lápiz incluido. Así empezó su editorial.
 
-Lo que sucedió fue uno de los primeros fenómenos virales de la historia mediática americana. Más de 350.000 copias el primer año. Los periódicos que no publicaban crucigramas perdían suscriptores. El New York Times, que después sería sinónimo de crucigramas, inicialmente se negó, llamándolos "una forma primitiva de ejercicio mental" en un editorial de 1924.
+[El libro desató una fiebre](https://www.americanheritage.com/1924-seventy-five-years-ago-0). Según American Heritage, en un año se vendieron casi medio millón de libros de crucigramas. El ferrocarril de Pensilvania los imprimía en el reverso de los menús y tenía un diccionario normal y otro de sinónimos para los pasajeros atascados. A bibliotecarios y profesores les llovían preguntas sobre emperadores romanos y ríos de Albania.
 
-Los empleadores se quejaban de que los trabajadores resolvían en lugar de trabajar. El ferrocarril Baltimore and Ohio ponía diccionarios en todos sus trenes — los pasajeros no dejaban de discutir sobre ortografía. Una mujer de Chicago demandó a su marido por divorcio: era un "adicto a los crucigramas" que no le hablaba.
+No todos estaban encantados. Un editorial del New York Times de 1924 llamó a la afición "una forma primitiva de ejercicio mental". El mismo periódico empezó a publicar su crucigrama dominical en 1942.
 
-Las bibliotecas reportaron diccionarios robados. No prestados — robados. Gente arrancaba páginas de libros de referencia para resolver disputas sobre palabras.
-
-Esto es lo que hacen los juegos de palabras. El craze de crucigramas de 1920 fue idéntico al fenómeno Wordle de 2022: obsesión global, distracción en el trabajo, experiencia compartida.`,
+Quien recuerde el invierno de Wordle reconocerá el patrón: un pasatiempo pequeño y, de pronto, todo el mundo comparando resultados.`,
       },
       {
         title: 'Boggle y la revolución de la velocidad',
-        content: `En 1972, Allan Turoff, inventor de juguetes, creó algo que cambió fundamentalmente cómo funcionan los juegos de palabras. Su idea era brillantemente simple: ¿y si en lugar de tomar turnos, todos jugaran al mismo tiempo? ¿Y si el desafío no fuera solo vocabulario, sino velocidad?
+        content: `Allan Turoff era un diseñador industrial que se había pasado a los juguetes. En 1969 construyó un prototipo con una cuadrícula de letras y lo llamó Find-A-Word. Parker Brothers lo rechazó, volvió a él en 1972 y [lo lanzó como Boggle para la Navidad de 1973](https://en.wikipedia.org/wiki/Boggle).
 
-Diseñó una cuadrícula de 4x4 de dados de letras en una bandeja cubierta. Agitas, volteas, inicia un temporizador de tres minutos, y todos buscan palabras simultáneamente. Cuando suena el timbre, comparan listas. Cualquier palabra que encontró más de uno se tilda. Solo tus hallazgos únicos cuentan.
+El montaje es sencillo. Dieciséis dados con letras en una bandeja cubierta de 4x4. Alguien la agita, los dados se asientan, se da la vuelta a un reloj de arena de tres minutos y todos apuntan palabras a la vez. Al final se leen las listas. La palabra que ha encontrado más de una persona se tacha, y solo puntúa lo que nadie más ha visto.
 
-Fue revolucionario. Scrabble era cerebral y paciente. Boggle era frenético, competitivo, visceral. Transformó los juegos de palabras de un ejercicio intelectual solitario a experiencia social con tensión real. Parker Brothers lo comercializó y se volvió un éxito masivo. Para los años 80, era uno de los juegos de palabras más vendidos del mundo.
+Eso cambió el ritmo. En Scrabble esperas tu turno y planeas el siguiente. En Boggle nadie espera, y la presión viene del reloj y del ruido de los bolígrafos ajenos.
 
-Lo que amo de Boggle: democratizó los juegos de palabras. En Scrabble, los jugadores experimentados tienen ventaja enorme. En Boggle, un chico de doce años con buen ojo para patrones puede ganarle a un profesor de Literatura. La velocidad importa tanto como el vocabulario.
+También premia una habilidad algo distinta. Un vocabulario amplio ayuda, pero cuenta mucho tener buen ojo para los patrones, y un niño de doce años que ve palabras deprisa puede poner en apuros a un adulto muy leído.
 
-Este es el ADN que LexiClash hereda: todos juegan simultáneamente en la misma cuadrícula, carrera contra el reloj.`,
+Este es el ADN que LexiClash hereda: todos juegan al mismo tiempo en la misma cuadrícula, a contrarreloj.`,
       },
       {
         title: 'El fenómeno Wordle',
-        content: `En octubre de 2021, Josh Wardle, ingeniero de software galés, lanzó un pequeño juego web que había hecho para su pareja durante el confinamiento. Le gustaban los juegos de palabras, y él quería darle algo para jugar.
+        content: `Josh Wardle, ingeniero de software galés, hizo en 2013 una primera versión de un juego para adivinar palabras de cinco letras y la dejó aparcada. Durante la pandemia, él y su pareja se engancharon a los pasatiempos de palabras del New York Times, y retomó la idea. Su pareja ya había revisado la lista para dejar solo palabras reconocibles.
 
-Lo llamó Wordle. Un puzzle por día. Seis intentos para encontrar una palabra de cinco letras. Sin app, sin cuenta, sin publicidades. Solo una cuadrícula limpia en un sitio web.
+El juego se abrió al público en octubre de 2021 con el nombre de Wordle. Un reto al día, seis intentos, sin cuenta y sin anuncios. [El 1 de noviembre tenía 90 jugadores y el 2 de enero, más de 300.000](https://en.wikipedia.org/wiki/Wordle). Una semana después pasaba de los dos millones. A finales de enero de 2022 lo compró The New York Times por una cifra "baja de siete dígitos".
 
-Para enero de 2022, Wordle tenía 300.000 jugadores diarios. Para febrero, millones. El New York Times lo compró por una cifra reportada de siete dígitos.
+Los juegos de adivinar palabras existían desde hacía décadas, así que la mecánica no lo explica. Lo explica el diseño que la rodea. Todos recibían la misma palabra el mismo día, y eso daba tema de conversación. Los cuadraditos de colores contaban cómo te había ido sin revelar la respuesta. Y después de un reto habías terminado hasta mañana.
 
-Lo que hizo a Wordle especial no fue la mecánica. Juegos de "adivina la palabra" existían desde hace décadas. Fue la combinación de decisiones de diseño. Un puzzle por día significaba que todos resolvían el mismo. Experiencia compartida. Podías discutirlo sin spoilear. Esos cuadraditos de color que compartían en redes fueron geniales.
-
-Sin juego infinito, respetaba tu tiempo. Sin trampa de dopamina, sin "una ronda más" manipulatoria.
-
-Sin monetización, se sentía genuino. En un mundo de juegos predatorios, Wordle era un regalo.
-
-Josh Wardle, como Alfred Butts antes, creó algo que trajo alegría a millones. A diferencia de Butts, al menos recibió un buen pago. Pero el patrón se mantuvo: el juego transcendió a su creador casi instantáneamente.
-
-Lo que más me fascina: Wordle probó que los juegos de palabras no necesitan mecánica compleja para cautivar. El atractivo está en el lenguaje mismo. La satisfacción de descartar posibilidades. El "eureka" cuando las letras encajan. Mismo dopamina que la gente persigue desde que escribas egipcios se retaban mutuamente con acertijos hace cuatro mil años.`,
+Butts esperó años a que alguien fabricara su juego. Wardle pasó de 90 jugadores a la venta en tres meses. El atractivo se parece bastante: unas pocas letras, unas pocas reglas y el pequeño clic cuando la palabra encaja.`,
       },
       {
         content: `Fuentes:
-- El Papiro de Leiden: Acertijos del antiguo Egipto y educación de escribas (c. 1200 a.C.)
-- Wynne, Arthur — Primer crucigrama, New York World, 21 de diciembre de 1913
-- Simon & Schuster — Primer libro de crucigramas (1924), historia de la fundación
-- Butts, Alfred Mosher — Análisis de frecuencia de letras e invención del Scrabble (1933-1948)
-- Turoff, Allan — Invención de Boggle y acuerdo con Parker Brothers (1972)
-- Wardle, Josh — Historia de creación de Wordle, adquisición del New York Times (2022)`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'Volver al blog',
@@ -490,93 +466,86 @@ Lo que más me fascina: Wordle probó que los juegos de palabras no necesitan me
   },
   ru: {
     title: 'От древних плиток к цифровым сеткам: дикая история словесных игр',
-    subtitle: 'Украденные идеи, мания кроссвордов, изобретение папы из дома и пять букв, что сломали интернет.',
+    subtitle: 'Загадки на глиняных табличках, кроссвордная лихорадка, поднос с буквенными кубиками и одно слово из пяти букв в день.',
     category: 'История',
     readTime: '6 мин чтения',
     authorName: 'Ohad Fisher',
-    authorBio: 'Одержимый игрок в словесные игры, любитель истории бесполезных знаний и обладатель трёх разных изданий Эрудита.',
+    authorBio: 'Я делаю LexiClash, многопользовательскую игру в слова, и мне интересно, откуда взялись такие игры.',
     sections: [
       {
-        content: `На моём столе стоит копия римской восковой дощечки. Она лежит прямо рядом с монитором, под стикером с надписью «НЕ ЗАБЫТЬ ПООБЕДАТЬ». Купил я её потому, что узнал: римские школьники уже две тысячи лет назад тренировались в словесных играх вот на таких штучках. Показалось мне это самым крутым, что я когда-либо слышал.
+        content: `Игры в слова старше книгопечатания и старше бумаги. А ещё они время от времени превращаются в повальное увлечение. Головоломка из угла воскресной газеты становится книгой, которую покупают все, а игра, сделанная для двоих, попадает в миллионы телефонов.
 
-Мой партнёр думает, что мне нужна помощь. Наверное, он прав.
+Это короткая прогулка по их истории: шумерские загадки, латинский словесный квадрат, безработный архитектор в Нью-Йорке, поднос с кубиками и программист из Уэльса.
 
-Но вот в чём суть: история словесных игр — это, честное слово, одна из самых диких и неожиданных историй в человеческой культуре. Древнеегипетские загадки. Средневековые монахи с кучей свободного времени. Кровавая война из-за авторских прав, что разрушила дружбы. Газетный ажиотаж, за который люди теряли работу. И один валлийский программист, который совершенно случайно создал глобальный феномен во время карантина.
-
-Четыре тысячи лет словесные игры сводят людей с ума.`,
+Некоторые известные версии этих историй оказались легендами, поэтому источники указаны ссылками в тексте и собраны в конце.`,
       },
       {
-        title: 'Древние корни: когда слова были магией',
-        content: `Самые старые из известных нам словесных игр датируются примерно четырьмя тысячами лет назад. И играли в них не для удовольствия. В них верили как в магию.
+        title: 'Древние корни: загадки и словесные квадраты',
+        content: `Загадки — самая древняя игра со словами, которая дошла до нас в записи. [Самые ранние известны из Шумера](https://en.wikipedia.org/wiki/Riddle), а старейшую табличку относят примерно к 2000 году до н. э. В Вавилоне их переписывали в учебные тексты, так что это было ещё и домашнее задание.
 
-Древние египтяне были одержимы словесными играми. Папирус из Лейдена, датированный примерно 1200 годом до нашей эры, полон загадок и головоломок, которыми писцы проверяли друг друга. В египетской культуре знание «истинного имени» чего-либо давало тебе над ним власть. Мастерство в словах было буквально формой магии.
+От греков нам досталось слово «акростих»: так называют стихи, в которых первые буквы строк складываются в слово. У римлян были квадраты, которые одинаково читаются по горизонтали и по вертикали. Самый известный — SATOR AREPO TENET OPERA ROTAS. [Древнейшие его копии нашли в Помпеях](https://en.wikipedia.org/wiki/Sator_Square), ещё одну — на оштукатуренной стене в английском Сайренсестере.
 
-Греки придумали акростих — стихи, где первая буква каждой строки составляет слово или фразу. Римляне сходили с ума по словесным квадратам, квадратам, где одинаковые слова читаются и горизонтально, и вертикально. Самый известный — квадрат SATOR, вырезанный на стенах по всей Римской империи от Помпей до Манчестера. Учёные спорят о его значении уже много веков. Кто-то видит в нём закодированную христианскую молитву. Другие думают, что это просто древний римлянин развлекался, ничего не делая.
+О смысле надписи спорят до сих пор. Одни учёные видели в ней скрытую христианскую молитву, другие считают её римской головоломкой, которую христиане переняли позже. В Средние века квадрат служил оберегом, так что этим словам какое-то время и правда приписывали магию.
 
-Я люблю представлять себе этих римских солдат, вырезающих словесные головоломки в каменные стены, пока ждут приказа. Люди всегда нуждались в том, чтобы занять свой мозг. Мы не так сильно изменились.`,
+Загадки тоже никуда не делись. В [Эксетерской книге](https://en.wikipedia.org/wiki/Exeter_Book), английской рукописи конца X века, их почти сотня, и все в стихах.`,
       },
       {
-        title: 'Скрабл: история краж и везения',
-        content: `Альфред Мошер Баттс месяцами анализировал первые полосы New York Times, вручную подсчитывая частоту букв. Это был 1933 год. Великая депрессия убила строительную отрасль, а Баттс, безработный архитектор, искал, чем себя занять.
+        title: 'Скрабл: медленный старт, а потом бум',
+        content: `В начале 1930-х Альфред Мошер Баттс, безработный архитектор из Нью-Йорка, решил придумать настольную игру. Ему хотелось соединить удачу и мастерство, перестановку букв из анаграмм и пересекающиеся слова из кроссворда. Чтобы понять, сколько фишек нужно каждой букве, [он считал буквы на первой полосе New York Times](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts).
 
-Он создал «Лексико», потом переделал его в «Крисс-кроссворд» — по сути, Эрудит. Те же фишки, та же доска, та же система подсчёта очков. Никому это не нужно было. Parker Brothers отказали. Milton Bradley отказали. Все отказали.
+Игру он назвал Lexiko, позже Criss-Crosswords. Компании, к которым он обращался, ему отказали.
 
-Потом появился Джеймс Бруно. В 1948 году он купил права, упростил правила, переименовал игру в «Скрабл» (в России она известна как Эрудит) и начал её производить прямо в своей гостиной. Первые несколько лет продавалось плохо. Но в 1952 году президент Macy's сыграл в Скрабл на отпуске и влюбился в неё. Он заказал наборы для всех магазинов Macy's. Продажи взлетели. За два года Скрабл продавался миллионами копий.
+В 1948 году Джеймс Бруно, владелец одного из первых комплектов, [купил право на производство](https://en.wikipedia.org/wiki/Scrabble) и обязался платить Баттсу отчисления с каждой проданной игры. Он переставил часть призовых клеток, упростил правила и дал игре имя Scrabble. Комплекты его семья собирала в бывшей школе в Коннектикуте.
 
-Баттс, изобретатель, получал роялти. Бруно разбогател. И это закономерность, которую мы видим снова и снова: авторы редко присваивают стоимость, которую они создают. Между прочим, в России всегда была своя классика — игра «Балда», где игроки добавляют буквы к растущей сетке букв. Совсем другая механика, но такой же кайф от словесной магии.`,
+К 1952 году Бруно не справлялся со спросом и передал лицензию фирме Selchow and Righter, одной из тех, что раньше отказали. В 1954 году продали почти четыре миллиона комплектов. Кражи в этой истории нет: у Баттса была идея, Бруно наладил выпуск, и между ними был договор.
+
+По-русски игру знают и как «Эрудит». А рядом живёт классика на бумаге — «Балда», где игроки по одной добавляют буквы в квадратное поле и ищут новые слова.`,
       },
       {
-        title: 'Кроссворды: вирус двадцатых',
-        content: `Первый кроссворд опубликовался 21 декабря 1913 года в газете New York World. Его создал Артур Вин, журналист из Ливерпуля. Головоломка была ромбом. Вин называл её «Word-Cross».
+        title: 'Кроссвордная лихорадка двадцатых',
+        content: `21 декабря 1913 года газета New York World напечатала головоломку в форме ромба. Её автор Артур Уинн, журналист родом из Ливерпуля, назвал её Word-Cross. Вскоре слова в названии поменялись местами, и [эту головоломку часто называют первым кроссвордом](https://en.wikipedia.org/wiki/Crossword).
 
-Около десяти лет кроссворды были просто колонкой в газете. Потом, в 1924 году, два молодых издателя, Ричард Саймон и Линкольн Шустер, придумали идею. Тётя Саймона любила кроссворды, но не могла найти книгу с ними. Вот они и издали её. Первая книга совершенно новой издательской компании.
+Десять лет кроссворды оставались рубрикой воскресного номера. В 1924 году тётя Ричарда Саймона спросила, нет ли книги с кроссвордами. Такой не было, и Саймон с партнёром Максом Шустером её издали, приложив карандаш. С этого началось их издательство.
 
-То, что произошло дальше, было одним из первых вирусных явлений в истории американской прессы. Книга продалась 350 тысячами копий в первый год. Книги с кроссвордами стали самым горячим подарком в Америке. Газеты, которые не печатали кроссворды, теряли читателей. New York Times, которая потом стала синонимом кроссвордов, сначала отказывалась их печатать, называя их в редакционной статье 1924 года «примитивной формой умственной деятельности».
+[Книга вызвала настоящую лихорадку](https://www.americanheritage.com/1924-seventy-five-years-ago-0). По данным American Heritage, за год разошлось почти полмиллиона сборников. Пенсильванская железная дорога печатала кроссворды на обороте меню и держала словарь и тезаурус для застрявших пассажиров. Библиотекарей и профессоров засыпали вопросами о римских императорах и албанских реках.
 
-Работодатели жаловались, что сотрудники решают кроссворды вместо работы. Железная дорога Baltimore and Ohio положила словари на все свои поезда — пассажиры постоянно спорили из-за орфографии. Одна чикагская женщина подала в суд на мужа, потому что он был «кроссвордной наркоманом» и не разговаривал с ней.
+Нравилось это не всем. В редакционной статье New York Times 1924 года увлечение назвали «примитивной формой умственного упражнения». В 1942 году та же газета завела собственный воскресный кроссворд.
 
-Библиотеки сообщали о краже словарей. Не займах — краже. Люди вырывали страницы из справочников.
-
-Вот что делают со людьми словесные игры. Эпидемия кроссвордов в 1920-х выглядела точно так же, как феномен Wordle в 2022 году: глобальная одержимость, отвлечение на работе, общее переживание.`,
+Кто помнит зиму Wordle, узнает картину: маленькая головоломка, и вдруг все сравнивают результаты.`,
       },
       {
         title: 'Боггл и революция скорости',
-        content: `В 1972 году изобретатель игрушек Аллан Туроф создал кое-что, что кардинально изменило, как работают словесные игры. Его идея была гениально проста: а что если вместо очередёдности все будут играть одновременно? А что если испытание — это не только словарный запас, но и скорость?
+        content: `Аллан Туроф был промышленным дизайнером и со временем перешёл к игрушкам. В 1969 году он собрал прототип игры с сеткой букв под названием Find-A-Word. Компания Parker Brothers отказалась от неё, вернулась к идее в 1972-м и [выпустила игру под именем Boggle к праздникам 1973 года](https://en.wikipedia.org/wiki/Boggle).
 
-Он спроектировал сетку 4×4 с буквенными кубиками в закрывающемся подносе. Встряхиваешь, переворачиваешь, запускаешь таймер на три минуты, и все одновременно охотятся за словами. Когда таймер пищит, сравниваешь списки. Любое слово, найденное больше чем одним игроком, вычёркивается. Считаются только твои уникальные находки.
+Устроено всё просто. Шестнадцать кубиков с буквами лежат в закрытом подносе 4×4. Его встряхивают, кубики встают на места, переворачиваются песочные часы на три минуты, и все одновременно записывают слова. Потом списки читают вслух. Слово, которое нашли хотя бы двое, вычёркивают, и очки дают только ваши собственные находки.
 
-Это была революция. Скрабл и кроссворды — это были достоинство и терпение. Боггл был хаотичным, соревновательным, вязким. Это превратило словесные игры из одинокого интеллектуального упражнения в социальный опыт с настоящим напряжением. Parker Brothers подхватила игру, и она стала огромным хитом. К 1980-м годам это была одна из самых продаваемых словесных игр в мире.
+Ритм стал другим. В «Скрабле» ждёшь своей очереди и обдумываешь следующий ход. В «Боггле» никто не ждёт: подгоняют часы и скрип чужих карандашей.
 
-То, что мне нравится в Боггле: она была демократична. В Скраббле опытные игроки имели огромное преимущество. В Боггле двенадцатилетний парень с хорошим глазом для паттернов может обыграть профессора литературы. Скорость и распознавание паттернов имеют значение не меньше, чем размер словаря.
+Навык тоже немного другой. Большой словарный запас помогает, но важен и быстрый глаз, и двенадцатилетний ребёнок, который легко замечает сочетания букв, может доставить хлопот начитанному взрослому.
 
-Это ДНК, который LexiClash унаследовал: все играют одновременно на одной сетке, гонка против времени.`,
+Эту ДНК унаследовал и LexiClash: все играют одновременно на одной сетке, наперегонки со временем.`,
       },
       {
-        title: 'Wordle: молния в бутылке',
-        content: `В октябре 2021 года валлийский программист по имени Джош Вордл выпустил маленькую веб-игру, которую он создал для своей подруги во время карантина. Ей нравились словесные игры, и он хотел дать ей что-нибудь поиграть.
+        title: 'Wordle: от 90 игроков до миллионов',
+        content: `Джош Уордл, программист из Уэльса, в 2013 году сделал первую версию игры, где надо угадать слово из пяти букв, и отложил её. Во время пандемии они с партнёром увлеклись словесными головоломками New York Times, и он вернулся к проекту. Список слов к тому времени уже был отобран так, чтобы в нём остались знакомые.
 
-Он назвал её Wordle. Одна головоломка в день. Шесть попыток найти пятибуквенное слово. Никакого приложения, никакого аккаунта, никакой рекламы, никакой монетизации вообще. Просто чистая сетка на сайте.
+В октябре 2021 года игра открылась для всех под названием Wordle. Одна загадка в день, шесть попыток, без регистрации и без рекламы. [1 ноября в неё играли 90 человек, а 2 января — больше 300 тысяч](https://en.wikipedia.org/wiki/Wordle). Ещё через неделю счёт перевалил за два миллиона. В конце января 2022 года New York Times купила игру за семизначную сумму в долларах, ближе к нижней границе.
 
-К январю 2022 года у Wordle было 300 тысяч ежедневных игроков. К февралю — миллионы. New York Times купила её за семизначную сумму.
+Игры, где угадывают слово, существовали десятилетиями, так что дело не в правилах, а в том, что вокруг них. Всем в один день доставалось одно и то же слово, и было о чём поговорить. Цветные квадратики показывали, как прошла партия, и не выдавали ответ. После одной загадки игра заканчивалась до завтра.
 
-Что делало Wordle особенной, так это не геймплей. Игры «угадай слово» существовали уже десятки лет. Это была комбинация дизайнерских решений. Одна головоломка в день означала, что все решают одну и ту же. Общий опыт. Можно обсуждать, не спойлеря. Эти цветные квадратики, которые люди делились в соцсетях, были гением.
-
-Бесконечная игра не была предусмотрена — она уважала твоё время. Никакой ловушки дофамина, никакого манипулятивного «ещё один раунд».
-
-Никакой монетизации — ощущалась подлинностью. В мире хищнических free-to-play-игр Wordle казалась подарком.
-
-Джош Вордл, как Альфред Баттс до него, создал кое-что, что принесло радость миллионам. В отличие от Баттса, он хотя бы получил нормальный выкуп. Но закономерность сохранилась: игра трансцендировала своего создателя почти мгновенно.
-
-Что меня больше всего интересует в Wordle: она доказала, что словесным играм не нужна сложная механика, чтобы пленить людей. Привлекательность — в самом языке. Удовлетворение от сужения возможностей. Момент озарения, когда буквы встают на место. То же самое, что люди ищут четыре тысячи лет, с тех пор как египетские писцы проверяли друг друга загадками.`,
+Баттс годами ждал, пока кто-то возьмётся выпускать его игру. Уордл прошёл путь от 90 игроков до продажи за три месяца. Удовольствие при этом похожее: несколько букв, немного правил и тихий щелчок, когда слово встаёт на место.`,
       },
       {
         content: `Источники:
-- Папирус из Лейдена: древнеегипетские словесные головоломки (ок. 1200 г. до н.э.)
-- Вин, Артур — Первый кроссворд, New York World, 21 декабря 1913
-- Саймон и Шустер — Первая книга кроссвордов (1924), история основания
-- Баттс, Альфред Мошер — Анализ частоты букв и изобретение Скрабла (1933–1948)
-- Туроф, Аллан — Изобретение Боггла (1972)
-- Вордл, Джош — История создания Wordle, покупка New York Times (2022)`,
+- [Riddle](https://en.wikipedia.org/wiki/Riddle), Wikipedia
+- [Sator Square](https://en.wikipedia.org/wiki/Sator_Square), Wikipedia
+- [Exeter Book](https://en.wikipedia.org/wiki/Exeter_Book), Wikipedia
+- [Alfred Mosher Butts](https://en.wikipedia.org/wiki/Alfred_Mosher_Butts), Wikipedia
+- [Scrabble](https://en.wikipedia.org/wiki/Scrabble), Wikipedia
+- [Crossword](https://en.wikipedia.org/wiki/Crossword), Wikipedia
+- [1924: Seventy-five Years Ago](https://www.americanheritage.com/1924-seventy-five-years-ago-0), American Heritage
+- [Boggle](https://en.wikipedia.org/wiki/Boggle), Wikipedia
+- [Wordle](https://en.wikipedia.org/wiki/Wordle), Wikipedia`,
       },
     ],
     backToBlog: 'Вернуться в блог',

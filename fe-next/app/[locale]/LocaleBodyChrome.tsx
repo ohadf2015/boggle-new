@@ -36,9 +36,10 @@ interface LocaleBodyChromeProps {
   lang: Language;
   children: ReactNode;
   siteNav?: ReactNode;
+  trademarkNotice?: ReactNode;
 }
 
-export default function LocaleBodyChrome({ lang, children, siteNav }: LocaleBodyChromeProps) {
+export default function LocaleBodyChrome({ lang, children, siteNav, trademarkNotice }: LocaleBodyChromeProps) {
   const pathname = usePathname();
   const siteChrome = rendersSiteChrome(pathname);
   // Exclusive with SiteExtras: chrome routes already mount CookieConsent via
@@ -62,6 +63,7 @@ export default function LocaleBodyChrome({ lang, children, siteNav }: LocaleBody
             <ChunkErrorBoundary>{children}</ChunkErrorBoundary>
           </div>
         </main>
+        {trademarkNotice}
         {siteChrome && <SiteExtras lang={lang} />}
       </div>
     </>

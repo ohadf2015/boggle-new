@@ -15,6 +15,7 @@ import {
   TileGrid,
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { BrandIndependenceNote } from '@/components/seo/BrandIndependenceNote';
 import { enOnlyAlternates } from '@/lib/seo/enOnlyAlternates';
 
 export const dynamic = 'force-dynamic';
@@ -60,14 +61,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'Can I play Boggle 5x5 online for free?',
-    a: 'Yes. LexiClash is a free Boggle-style word game in the browser. Open Multiplayer, create a room, choose Board size 5×5 under Advanced settings and start the round. There is no download, no signup and no paywall on the board.',
+    a: 'You can play a Boggle-style 5×5 board free on LexiClash, an independent word game in the browser. Open Multiplayer, create a room, choose Board size 5×5 under Advanced settings and start the round. There is no download, no signup and no paywall on the board.',
   },
   {
     q: 'What board sizes can I play?',
     a: 'Multiplayer rooms offer three boards: 5×5 (labelled Easy), 6×6 (the default) and 7×7. The host picks one before the round; everyone in the room plays the same letters.',
   },
   {
-    q: 'How many people can play 5x5 Boggle together?',
+    q: 'How many people can play on one 5x5 board?',
     a: 'Up to 50 players can join one room. The host shares the room link, the 4-letter room code or the QR code, and each player joins from their own phone, tablet or computer. Everyone plays the same board at the same time.',
   },
   {
@@ -102,8 +103,9 @@ const faqJsonLd = JSON.stringify({
 const articleJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Play Boggle 5x5 Online Free (Big Board)',
-  description: EN_DESCRIPTION,
+  headline: 'Play a Boggle-Style 5x5 Board Online Free',
+  description:
+    'How to play LexiClash, a free Boggle-style word game, on a 5×5 board: room setup, scoring, strategy tips and how it differs from Big Boggle.',
   url: PAGE_URL,
   inLanguage: 'en',
   mainEntityOfPage: PAGE_URL,
@@ -164,13 +166,13 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
       <LandingHero
         title={
           <>
-            Play Boggle <Mark>5x5</Mark> Online Free, With Friends
+            Play a Boggle-Style <Mark>5x5</Mark> Board Online, Free With Friends
           </>
         }
         lead={
           <span data-speakable="true">
-            You can play 5x5 Boggle online free on LexiClash: create a multiplayer room, set the board to 5×5
-            and share the 4-letter code. Up to 50 players race the same 25 letters live, in the browser, with no
+            LexiClash is a free Boggle-style word game with a 5×5 board: create a multiplayer room, set the board to
+            5×5 and share the 4-letter code. Up to 50 players race the same 25 letters live, in the browser, with no
             download and no signup.
           </span>
         }
@@ -184,7 +186,9 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
         }
         art={LANDING_ART.solver('A LexiClash mascot studying a grid of letter tiles')}
         artTone="cyan"
-      />
+      >
+        <BrandIndependenceNote locale="en" />
+      </LandingHero>
 
       <Section title="What Is 5x5 Boggle?">
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
@@ -216,7 +220,7 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
         </div>
       </Section>
 
-      <Section title="How to Play Boggle 5x5 Online Free">
+      <Section title="How to Play on a 5x5 Board Online Free">
         <Steps items={STEPS.map(fromDesc)} />
       </Section>
 
@@ -261,8 +265,8 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
           variant="paper"
           items={(
             [
-              ['play-boggle-online-free', 'Play Boggle Online Free', 'Every mode, solo and multiplayer'],
-              ['boggle-word-shake-free', 'Boggle Word Shake', 'The classic 4×4 rules explained'],
+              ['play-boggle-online-free', 'Free Boggle-Style Game', 'Every mode, solo and multiplayer'],
+              ['boggle-word-shake-free', 'Word Shake', 'The classic 4×4 rules explained'],
               ['daily-word-wheel', 'Daily Word Wheel', 'One new puzzle every day'],
             ] as const
           ).map(([slug, title, body]) => ({ href: `/${locale}/${slug}`, title, body }))}
@@ -275,7 +279,7 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
         body="Create a room, set Board size to 5×5 and send the code to your friends. The first round starts as soon as you press Start."
         actions={
           <LandingButton href={`/${locale}/multiplayer`} variant="dark">
-            Play Boggle 5x5 Online
+            Play on a 5×5 Board
           </LandingButton>
         }
         art={LANDING_ART.trophy('')}

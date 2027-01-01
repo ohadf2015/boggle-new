@@ -100,8 +100,8 @@ export const contentByLocale: Record<string, GlossaryContent> = {
     ],
   },
   sv: {
-    title: 'LexiClash Ordlista: Speltermer A-O',
-    subtitle: 'Komplett referens for alla spelmekaniker, laaagen och terminologi i LexiClash.',
+    title: 'LexiClash Ordlista: Speltermer A-Ö',
+    subtitle: 'Komplett referens för alla spelmekaniker, lägen och terminologi i LexiClash.',
     terms: enTerms.map(t => ({ ...t })), // Use English terms as fallback for sv
   },
   ja: {
@@ -110,8 +110,8 @@ export const contentByLocale: Record<string, GlossaryContent> = {
     terms: enTerms.map(t => ({ ...t })),
   },
   es: {
-    title: 'Glosario de LexiClash: Terminos del Juego A-Z',
-    subtitle: 'Referencia completa de todas las mecanicas, modos y terminologia del juego LexiClash.',
+    title: 'Glosario de LexiClash: Términos del Juego A-Z',
+    subtitle: 'Referencia completa de todas las mecánicas, modos y terminología del juego LexiClash.',
     terms: enTerms.map(t => ({ ...t })),
   },
 };

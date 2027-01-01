@@ -24,20 +24,22 @@ export const contentByLocale: Record<string, LocaleContent> = {
     category: 'Versus',
     readTime: '10 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Owns three different editions of Scrabble and a Boggle set held together with duct tape. Has strong opinions about both.',
+    authorBio: 'Builds LexiClash, a word game played on a letter grid, and has strong opinions about both of these classics.',
     sections: [
       {
-        content: `Let me tell you about the argument that nearly ruined Thanksgiving 2019.
+        content: `Every family that plays word games has this argument sooner or later.
 
-My sister said Scrabble is the "real" word game and Boggle is "just a party trick." I said she only likes Scrabble because she memorized two-letter words from a cheat sheet. My dad told us both to shut up and play Monopoly. Nobody won that night.
+One side says Scrabble is the "real" word game and Boggle is "just a party trick." The other side says Scrabble only rewards people who memorize two-letter words from a list. Someone suggests Monopoly, and nobody wins that night.
 
-But the question stuck with me. Boggle vs Scrabble — it's the Coke vs Pepsi of word games, except both drinks are actually good and the argument is way more interesting. I've been playing both for over 20 years, and they're fundamentally different games. Not different in the way "chess" and "checkers" are different. More like "chess" and "speed chess played during an earthquake" different. That gap is the whole story.`,
+Boggle vs Scrabble is the Coke vs Pepsi of word games, except both drinks are good and the argument is more interesting. Underneath, they are fundamentally different games. One gives you all the time you need and asks you to plan. The other gives you three minutes and asks you to look. That gap is the whole story.
+
+Full disclosure: I build LexiClash, which is a grid game like Boggle, so weigh my opinions accordingly.`,
       },
       {
         title: 'The history: when both were invented',
-        content: `Scrabble came first. Alfred Mosher Butts invented it in 1933 during the Great Depression, because apparently when the economy collapses, you make word games. Originally called "Lexiko" (thank god they changed it), Scrabble got picked up by James Brunot in 1948 and slowly became the most famous board game on the planet. It's sold over 150 million copies. It's in 30 languages. There are international tournaments with prize money. People have cried at Scrabble tournaments. I respect that level of commitment.
+        content: `Scrabble came first. Alfred Mosher Butts, an architect, worked it out during the Great Depression, starting from an earlier game of his called "Lexiko" (thank god they changed it). James Brunot took it to market in 1948, and it slowly became one of the most famous board games on the planet, with [roughly 150 million sets sold and editions in more than 30 languages](https://en.wikipedia.org/wiki/Scrabble). There are international tournaments with prize money and players who study word lists for years. I respect that level of commitment.
 
-Boggle showed up later, in 1972, created by Allan Turoff and published by Parker Brothers. It was the rebellious younger sibling. No board. No tiles to place carefully. Just a tray of dice you shake like you're angry at the alphabet, a three-minute timer, and pure chaos. While Scrabble players were carefully calculating triple-word scores, Boggle players were scribbling words at light speed and arguing about whether "QI" counts.
+Boggle showed up in the early 1970s, invented by Allan Turoff and published by Parker Brothers. It was the rebellious younger sibling. No board, no tiles to place carefully, just a tray of dice you shake like you're angry at the alphabet and a three-minute timer. While Scrabble players calculate triple-word scores, Boggle players scribble words as fast as they can and argue about whether "QI" counts.
 
 Both games survived the digital revolution. Both spawned countless imitators. But they have totally different ideas about what a word game should be.`,
       },
@@ -51,7 +53,7 @@ Boggle is real-time chaos. Everyone stares at the same 16-letter grid simultaneo
 
 Scrabble rewards vocabulary depth and strategic positioning. Knowing obscure two-letter words (ZA, QI, XI, JO) is basically a superpower. Boggle rewards pattern recognition speed and spatial awareness. You need to see connections between adjacent letters faster than everyone else.
 
-These aren't just different strategies — they exercise completely different parts of your brain. If Scrabble is chess, Boggle is speed chess played during an earthquake.`,
+That makes them feel like different activities even though both are about words. If Scrabble is chess, Boggle is speed chess played during an earthquake.`,
       },
       {
         title: 'Why the social experience splits them apart',
@@ -61,63 +63,63 @@ Scrabble is best as a duel. You and one other person, locked in a slow-burning i
 
 Boggle is a party game wearing a word game's clothes. Six people around a table, everyone playing at once, nobody waiting. The timer runs out and someone screams "I HAD THAT ONE" when you read your list. The scoring system, where common words cancel out, means the real game is finding words nobody else spotted. It rewards creative weirdness. No downtime. Everyone is always engaged. Always panicking. Always having a good time, or at least an intense time.
 
-Scrabble turns can get awkward. That silence while someone stares at their tiles for four minutes? Painful. In Boggle, there's no downtime. Everyone is always engaged. Always panicking. Always having a good time, or at least an intense time.
+Scrabble turns can get awkward. That silence while someone stares at their tiles for four minutes is hard to fill. In Boggle the silence lasts three minutes, and everybody is busy.
 
 For game night with friends who don't play word games regularly? Boggle, every time. For a date night where you both think vocabulary is attractive? Scrabble. I will not elaborate.`,
       },
       {
-        title: 'What neuroscience actually says about both',
-        content: `Both games are legitimately good for cognitive health — the science on this is pretty clear. Word games in general strengthen verbal fluency, working memory, and processing speed. But they do it differently.
+        title: 'What research says about Scrabble players',
+        content: `There is real research on competitive Scrabble players. It says something interesting about how they read words, and much less about what a casual game does for anyone else.
 
-According to the AIMS Neuroscience systematic review (2021), word searching activates at least four major brain regions simultaneously: Broca's area handles phonological processing (sounding out letter combinations in your head), Wernicke's area deals with meaning (is this a real word?), the dorsolateral prefrontal cortex acts as the executive coordinator, and the basal ganglia jump in when things get complicated.
+[A study of competitive players](https://doi.org/10.3758/s13421-011-0137-5) found that experts lean less on a word's meaning and more on its form when they decide whether something is a word. Where they beat other people was in Scrabble skills such as anagramming.
 
-Scrabble engages strategic thinking, planning ahead, and deep vocabulary recall. A 2014 study from the University of Calgary found that competitive Scrabble players develop enhanced visual word recognition — they process letter combinations faster than non-players. The strategic element also exercises executive function and decision-making. You're not just looking for words; you're evaluating their position, defending against opponent moves, and balancing your rack for future turns.
+[A brain-imaging study](https://doi.org/10.1016/j.cortex.2015.03.015) compared 12 Scrabble experts with 12 non-experts. While recognizing words, the experts relied on regions linked to working memory and visual perception, and not on the ones usually associated with retrieving meaning.
 
-Boggle hits processing speed and rapid pattern recognition harder. The time pressure forces your brain into a different mode. You're not carefully deliberating; you're scanning, connecting, and deciding in milliseconds. This kind of rapid-fire word finding may be particularly beneficial for maintaining processing speed as you age, and it engages the visual-spatial networks in a way Scrabble doesn't need to.
+The skill also seems to stay where it was trained. In [a test that used symbols instead of letters](https://doi.org/10.3389/fnhum.2016.00564), Scrabble experts were no faster and no more accurate than the comparison group, despite years of practice.
 
-My take: play both. Scrabble for the deep, slow burn. Boggle for the fast, chaotic workout. Your brain will thank you for the variety.`,
+Those studies were about Scrabble, so they can't tell you anything about Boggle, and none of them shows that a word game protects your memory. What you can notice at the table is simpler. Scrabble asks you to plan, weigh a position and balance your rack. Boggle asks you to scan, connect and decide before the sand runs out. Pick the one that sounds like more fun tonight.`,
       },
       {
         title: 'The skill ceiling and why it matters',
-        content: `Scrabble has one of the highest skill ceilings of any board game, period. Top Scrabble players memorize the entire Official Scrabble Players Dictionary — all 180,000+ words. They study tile distribution probabilities. They know the optimal opening moves, the rack-balancing strategies, the endgame techniques. The gap between someone who plays on weekends and someone who memorized the entire dictionary is basically a different sport. It's not just that they know more words; they see the board in terms of probability and positioning in a way casual players can't.
+        content: `Scrabble has a very high skill ceiling. Top players memorize enormous tournament word lists, often without bothering to learn what the words mean. They study tile probabilities, opening moves, rack balancing and endgame technique. The gap between someone who plays on weekends and someone who has memorized the word list is basically a different sport, because the expert sees the board in terms of probability and positioning.
 
-Boggle's skill ceiling is real but different. You can definitely get better at pattern recognition. Experienced players develop systematic scanning techniques, working through the grid methodically instead of randomly. They develop muscle memory for common letter clusters and learn to spot multi-directional words faster. But the element of randomness in each shake means that even a weaker player can occasionally beat an expert if the grid falls right.
+Boggle's skill ceiling is real but different. You can get better at it by working through the grid methodically instead of randomly, learning common letter clusters, and checking every direction from a promising letter. But every shake is random, which means a weaker player can occasionally beat a stronger one if the grid falls right.
 
-This is actually why Boggle is better for casual play. The skill gap is narrower, which means more people can have fun. Scrabble against someone who's way better than you? Brutal. You're losing by 200 points and there's nothing you can do about it. Boggle against someone better? You might still find a word they missed. That possibility keeps everyone engaged and having fun, even the underdog.
+This is why I think Boggle is better for casual play. Scrabble against someone who's way better than you can be brutal, because you fall far behind and there's nothing left to do about it. Boggle against someone better still leaves you the chance of finding a word they missed, and that keeps the underdog interested.
 
-For competitive play, Scrabble's depth is unmatched. There's a reason it has a World Championship and Boggle doesn't. But for 90% of people who just want to enjoy a word game with friends? The accessibility matters more than the ceiling.`,
+For competitive play, Scrabble's depth is hard to match, and it has the clubs and world championships to show for it. For people who just want to enjoy a word game with friends, accessibility matters more than the ceiling.`,
       },
       {
         title: 'Digital versions: where it gets messy',
-        content: `Scrabble's official app has changed hands more times than I can count. It's currently run by Scopely, and the monetization is aggressive. Power-ups that basically play the game for you. Tile swaps that remove the core challenge. It feels like they're selling you shortcuts to a game that's only fun because it's hard.
+        content: `Scrabble's mobile license passed from Electronic Arts to Scopely, which launched Scrabble GO in 2020. Scopely's own page advertises [boosts called Hint, Upgrade, Word Spy and Vortex](https://www.scopely.com/en/games/scrabble-go). To my taste, that is selling shortcuts to a game that's only fun because it's hard.
 
-Words With Friends is basically Diet Scrabble with a different board layout and the same monetization problems. It's the biggest async word game out there, but "Word Radar" showing you the best move is genuinely offensive to me. That's not a feature. That's surrender.
+Words With Friends is close to Scrabble with a different board layout, and it sells help too: [power-ups such as Word Radar, Word Clue and Swap+ can be bought during a game](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). I don't want a hint about where my next word goes. Finding it is the game.
 
-Boggle's digital history is messier. Hasbro has released official versions that range from decent to abandoned. The real Boggle-style innovation happened in clones and spiritual successors. Ruzzle had a moment around 2013. Word Streak (formerly Boggle With Friends) existed and then kind of didn't.
+Boggle's digital history is messier. Ruzzle took the swipe-a-grid idea to phones and had a moment around 2013. Zynga's Scramble With Friends was later renamed Word Streak, and in 2017 Zynga released a licensed Boggle With Friends. There are plenty of other grid games that borrow the idea without the name.
 
-The honest truth: almost all digital word games are worse than the physical versions because they can't resist adding monetization that breaks the core experience. A few still believe in playing it straight, but they're rare.`,
+My biased view is that both games lose something when an app sells you a way around the hard part. Before you commit to one, check what it charges for.`,
       },
       {
         title: 'Cost and accessibility',
-        content: `Physical Scrabble: $20-30 for a standard set, and it'll last decades. You need exactly one other person who's willing to sit still for an hour. The barrier to entry is medium: you need to know enough words to form them on a board, and you need patience.
+        content: `What does it take to play Scrabble? The box costs a bit more than Boggle and lasts for decades. You need at least one other person who's willing to sit still for an hour. The barrier to entry is medium: you need to know enough words to form them on a board, and you need patience.
 
-Physical Boggle: $10-15, arguably the best bang-for-your-buck board game ever made. Works with any number of players (I've played with eight, it was chaos, I loved it). The barrier to entry is low: if you can spell three-letter words, you can play.
+What does it take to play Boggle? It's usually the cheaper box, and it works with as many people as can see the tray. Past six or so it gets chaotic, in a good way. The barrier to entry is low: if you can spell three-letter words, you can play.
 
-Digital Scrabble: Free to download, expensive to enjoy without ads and power-up nagging. The freemium model actively degrades the experience.
+Is digital Scrabble free? Scrabble GO is free to download, with ads and in-app purchases.
 
-Digital Boggle: Harder to find a good free version, but when you do, it tends to be a cleaner experience because the game is simpler to implement and harder to monetize with power-ups (though some of them do sell extra time, which is gross).
+Digital Boggle comes in many versions, official and not. Look at two things before you settle on one: how many ads it shows, and whether it sells extra time.
 
-Winner on pure accessibility: Boggle. Lower cost, lower skill barrier, more players, less time commitment. It's the word game that anyone can enjoy within 30 seconds of learning the rules.`,
+Winner on pure accessibility: Boggle. Lower cost, lower skill barrier, more players, less time. You can explain the rules in under a minute.`,
       },
       {
         title: 'Which one should you actually play?',
         content: `I'm not going to cop out and say "both." I mean, you should play both. But if you held my feet to the fire:
 
-Play Scrabble if you want depth. If you want a game you can study and improve at for years. If you enjoy the chess-like satisfaction of a perfectly placed seven-letter word across a triple-word score. If you have one reliable opponent who won't rage-quit when you play QUIXOTIC for 374 points.
+Play Scrabble if you want depth. If you want a game you can study and improve at for years. If you enjoy the chess-like satisfaction of a perfectly placed seven-letter word across a triple-word score. If you have one reliable opponent who won't rage-quit when you pull it off.
 
-Play Boggle if you want intensity. If you want a game that gets your heart rate up and your brain firing on all cylinders. If you're playing with a group. If you have 10 minutes, not an hour. If you want everyone at the table engaged simultaneously instead of watching one person think.
+Play Boggle if you want intensity. If you want a game that feels like a race. If you're playing with a group. If you have 10 minutes, not an hour. If you want everyone at the table busy at the same time instead of watching one person think.
 
-The real answer is that Boggle and Scrabble aren't competitors. They're complementary. One is a sprint, the other is a marathon. Both will make you better with words. Both will start arguments at family gatherings. Both are worth your time.`,
+The real answer is that Boggle and Scrabble aren't competitors. They're complementary. One is a sprint, the other is a marathon. Both will have you thinking about words, and both can start arguments at family gatherings. Both are worth your time.`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -130,38 +132,40 @@ The real answer is that Boggle and Scrabble aren't competitors. They're compleme
     category: 'השוואות',
     readTime: '12 דקות קריאה',
     authorName: 'נרד המילים',
-    authorBio: 'בעל שלוש מהדורות שונות של סקראבל ובוגל שמחזיק בדבק חם. יש לו דעות חזקות על שניהם.',
+    authorBio: 'בונה את LexiClash, משחק מילים על לוח אותיות, ויש לו דעות נחרצות על שתי הקלאסיקות האלה.',
     sections: [
       {
-        content: `תנו לי לספר לכם על הוויכוח שכמעט הרס את ארוחת שישי.
+        content: `כל משפחה שמשחקת משחקי מילים מגיעה לוויכוח הזה במוקדם או במאוחר.
 
-האחות שלי אמרה שסקראבל זה משחק המילים "האמיתי" ובוגל זה "סתם טריק למסיבות." אמרתי לה שהיא אוהבת סקראבל רק כי היא שיננה מילים בנות שתי אותיות מגוגל. אבא אמר לנו להפסיק ולשחק שש-בש. אף אחד לא ניצח באותו ערב.
+צד אחד אומר שסקראבל הוא משחק המילים "האמיתי" ובוגל הוא "סתם טריק למסיבות". הצד השני אומר שסקראבל מתגמל רק את מי ששינן רשימה של מילים בנות שתי אותיות. מישהו מציע שש-בש, ואף אחד לא מנצח באותו ערב.
 
-אבל השאלה נשארה. בוגל מול סקראבל. זה הקוקה-קולה מול פפסי של משחקי המילים, חוץ מזה ששני המשקאות באמת טובים והוויכוח הרבה יותר מעניין. אני משחק בשניהם כבר יותר מעשרים שנה, ויש לי מה להגיד.`,
+בוגל מול סקראבל זה הקוקה-קולה מול פפסי של משחקי המילים, רק ששני המשקאות טובים והוויכוח מעניין יותר. מתחת לפני השטח אלה שני משחקים שונים לגמרי: אחד נותן לכם את כל הזמן שבעולם ומבקש לתכנן, והשני נותן שלוש דקות ומבקש להסתכל.
+
+גילוי נאות: אני בונה את LexiClash, משחק על לוח אותיות בסגנון בוגל, אז קחו את הדעות שלי בהתאם.`,
       },
       {
         title: 'היסטוריה קצרה ודרמטית במקצת',
-        content: `סקראבל הגיע ראשון. אלפרד מושר באטס המציא אותו בזמן השפל הגדול, כי כנראה כשהכלכלה קורסת, ממציאים משחקי מילים. במקור נקרא "לקסיקו" (תודה לאל שהשם השתנה), סקראבל נמכר ביותר מ-150 מליון עותקים. יש טורנירים בינלאומיים עם פרסי כסף. אנשים בכו בטורנירי סקראבל. אני מכבד את רמת המחויבות הזו.
+        content: `סקראבל הגיע ראשון. האדריכל אלפרד מושר באטס פיתח אותו בתקופת השפל הגדול, מתוך משחק מוקדם יותר שלו בשם "לקסיקו" (תודה לאל שהשם השתנה). ב-1948 ג'יימס ברונוט הוציא אותו לשוק, ומאז [נמכרו בערך 150 מיליון ערכות, ויש לו מהדורות ביותר מ-30 שפות](https://en.wikipedia.org/wiki/Scrabble). יש טורנירים בינלאומיים עם פרסי כסף ושחקנים שלומדים רשימות מילים במשך שנים. אני מכבד את רמת המחויבות הזו.
 
-בוגל הופיע מאוחר יותר, ב-1972. הוא היה האח הצעיר המורד. בלי לוח. בלי אריחים לסדר בזהירות. רק מגש קוביות שמנערים כאילו כועסים על האלף-בית, טיימר של שלוש דקות, וכאוס טהור. בזמן שחקני סקראבל חישבו בזהירות ניקוד כפול-משולש, שחקני בוגל שרבטו מילים במהירות האור.
+בוגל הופיע בתחילת שנות השבעים, המצאה של אלן טורוף בהוצאת פרקר ברדרס. הוא היה האח הצעיר המורד: בלי לוח ובלי אריחים לסדר בזהירות, רק מגש קוביות שמנערים כאילו כועסים על האלף-בית וטיימר של שלוש דקות. בזמן ששחקני סקראבל מחשבים ניקוד על משבצות של מילה משולשת, שחקני בוגל משרבטים מילים הכי מהר שהם יכולים.
 
-שני המשחקים שרדו את המהפכה הדיגיטלית. שניהם הולידו חיקויים אינספור. אבל יש להם גישות שונות לחלוטין לשאלה מה בכלל משחק מילים צריך להיות.`,
+שני המשחקים שרדו את המהפכה הדיגיטלית. שניהם הולידו אינספור חיקויים. אבל יש להם גישות שונות לחלוטין לשאלה מה בכלל משחק מילים צריך להיות.`,
       },
       {
         title: 'המשחקיות: שחמט מול שחמט בזק',
-        content: `הנה ההבדל המרכזי וזה חשוב יותר מכל דבר אחר.
+        content: `הנה ההבדל המרכזי, והוא חשוב יותר מכל דבר אחר.
 
 סקראבל הוא אסטרטגיה מבוססת תורות. מקבלים שבע אותיות. בוהים בהן. מסדרים אותן מחדש על המעמד כמו שפותרים פאזל. שוקלים את מצב הלוח, את האותיות שנותרו, את המהלכים הצפויים של היריב. שמים מילה אחת. ואז מחכים. משחק סקראבל אחד לוקח 45 דקות עד שעה.
 
-בוגל הוא כאוס בזמן אמת. כולם בוהים באותו לוח של 16 אותיות בו-זמנית. יש לכם שלוש דקות. מצאו כל מילה שאתם יכולים. עכשיו. אין סדר תורות. אין המתנה. יש רק את הצליל של עטים שורטים ואת הפאניקה השקטה.
+בוגל הוא כאוס בזמן אמת. כולם בוהים באותו לוח של 16 אותיות בו-זמנית. יש לכם שלוש דקות. מצאו כל מילה שאתם יכולים. עכשיו. אין סדר תורות. אין המתנה. יש רק רחש של עטים על נייר ופאניקה שקטה.
 
-סקראבל מתגמל עומק אוצר מילים ומיקום אסטרטגי. בוגל מתגמל מהירות זיהוי דפוסים ומודעות מרחבית. אני אוהב את שניהם, אבל הם מפעילים חלקים שונים לחלוטין של המוח.`,
+סקראבל מתגמל עומק של אוצר מילים ומיקום אסטרטגי. בוגל מתגמל מהירות, זיהוי דפוסים והתמצאות בלוח. שניהם משחקי מילים, והם מרגישים כמו שתי פעילויות שונות.`,
       },
       {
         title: 'החוויה החברתית',
         content: `כאן המשחקים באמת מתפצלים.
 
-סקראבל הוא משחק לשניים עד ארבעה, אבל בכנות הוא הכי טוב כדו-קרב. אתה ועוד בן אדם אחד, נעולים בקרב אינטלקטואלי איטי. יש פיקות, אבל מתוחכמות. "אה, אתה שם מילה בלי ו'? אמיץ." אם מפסידים, יודעים בדיוק מי ניצח ואיך.
+סקראבל הוא משחק לשניים עד ארבעה, אבל בכנות, הוא במיטבו כדו-קרב. אתם ועוד בן אדם אחד, שקועים בקרב אינטלקטואלי איטי. יש עקיצות, אבל מתוחכמות. "אה, בזבזת ג'וקר על מילה של שתי אותיות? אמיץ." אם מפסידים, יודעים בדיוק מי ניצח ואיך.
 
 בוגל הוא משחק מסיבות שלובש תחפושת של משחק מילים. שישה אנשים סביב השולחן, כולם משחקים בו-זמנית, אף אחד לא מחכה, הטיימר נגמר ומישהו צורח "היה לי את זה!" כשקוראים את הרשימה. שיטת הניקוד, שבה מילים משותפות מתבטלות, אומרת שהמשחק האמיתי הוא למצוא מילים שאף אחד אחר לא מצא.
 
@@ -171,41 +175,39 @@ The real answer is that Boggle and Scrabble aren't competitors. They're compleme
         title: 'הגרסאות הדיגיטליות',
         content: `שני המשחקים עברו לדיגיטל, ופה הדברים מסתבכים.
 
-לסקראבל יש אפליקציה רשמית שעברה ידיים יותר פעמים ממה שאני יכול לספור. המונטיזציה אגרסיבית. שיפורים שבעצם משחקים במקומך. החלפות אותיות שמסירות את האתגר המרכזי. מרגיש שמוכרים לך קיצורי דרך למשחק שמהנה רק כי הוא קשה.
+הרישיון לסקראבל בנייד עבר מ-Electronic Arts ל-Scopely, שהשיקה את Scrabble GO ב-2020. בעמוד הרשמי היא מפרסמת [בוסטים בשם Hint, Upgrade, Word Spy ו-Vortex](https://www.scopely.com/en/games/scrabble-go). לטעמי זו מכירה של קיצורי דרך במשחק שכיף בו רק כי הוא קשה.
 
-Words With Friends זה בעצם סקראבל דיאט עם אותן בעיות מונטיזציה. "Word Radar" שמראה לך את המהלך הכי טוב? זה לא פיצ'ר. זה כניעה.
+Words With Friends דומה מאוד לסקראבל עם לוח אחר, וגם הוא מוכר עזרה: [אפשר לקנות באמצע משחק פאוור-אפים כמו Word Radar, Word Clue ו-Swap+](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). אני לא רוצה רמז איפה המילה הבאה שלי. למצוא אותה זה המשחק.
 
-ההיסטוריה הדיגיטלית של בוגל יותר מבולגנת. הגרסאות הרשמיות נעות בין סבירות לנטושות. החידוש האמיתי קרה בחיקויים. Ruzzle היה פופולרי ב-2013. Word Streak היה קיים ואז פשוט נעלם.
+ההיסטוריה הדיגיטלית של בוגל מבולגנת יותר. Ruzzle היה פופולרי סביב 2013. המשחק Scramble With Friends של Zynga קיבל אחר כך את השם Word Streak, וב-2017 היא הוציאה את Boggle With Friends ברישיון רשמי.
 
-חוויית הבוגל הדיגיטלית הטובה ביותר כרגע, וכן אני משוחד כי אני כותב לבלוג הזה, היא LexiClash. מולטיפלייר בזמן אמת, אתגרים יומיים, מצבי משחק מרובים. בלי שטויות של pay-to-win.`,
+יש גם את LexiClash, שאותו אני בונה: מולטיפלייר בזמן אמת, אתגרים יומיים, כמה מצבי משחק, ובלי pay-to-win.`,
       },
       {
-        title: 'מה יותר טוב למוח?',
-        content: `בדקתי את המחקר כי אני כזה סוג של בן אדם.
+        title: 'מה המחקר אומר על שחקני סקראבל',
+        content: `יש מחקר אמיתי על שחקני סקראבל תחרותיים. הוא מספר משהו מעניין על הדרך שבה הם קוראים מילים, והרבה פחות על מה שמשחק מזדמן עושה לכל השאר.
 
-שני המשחקים באמת טובים לבריאות קוגניטיבית. המדע די ברור: משחקי מילים מחזקים שטף מילולי, זיכרון עבודה, ומהירות עיבוד. אבל הם עושים את זה אחרת.
+[מחקר על שחקנים תחרותיים](https://doi.org/10.3758/s13421-011-0137-5) מצא שכשהם מחליטים אם משהו הוא מילה, מומחים נשענים פחות על המשמעות ויותר על הצורה שלה. היתרון שלהם היה במיומנויות של סקראבל, כמו פתרון אנגרמות. [מחקר דימות מוחי](https://doi.org/10.1016/j.cortex.2015.03.015) השווה 12 מומחי סקראבל ל-12 אנשים שאינם מומחים: בזמן זיהוי מילים המומחים נעזרו באזורים שקשורים לזיכרון עבודה ולתפיסה חזותית, ולא באלה שקשורים בדרך כלל לשליפת משמעות.
 
-סקראבל מפעיל חשיבה אסטרטגית, תכנון קדימה, ואחזור עמוק של אוצר מילים. מחקר מ-2014 מצא ששחקני סקראבל תחרותיים מפתחים זיהוי מילים חזותי משופר.
+נראה גם שהמיומנות נשארת במקום שבו התאמנו. [במבחן עם סמלים במקום אותיות](https://doi.org/10.3389/fnhum.2016.00564) המומחים לא היו מהירים יותר או מדויקים יותר מקבוצת ההשוואה, למרות שנים של אימון.
 
-בוגל פוגע חזק יותר במהירות עיבוד וזיהוי דפוסים מהיר. לחץ הזמן מכריח את המוח למצב אחר. אתה לא מתלבט בזהירות; אתה סורק, מחבר, ומחליט באלפיות שנייה.
-
-הדעה הלא-מדעית לחלוטין שלי: תשחקו בשניהם. סקראבל לאש האיטית. בוגל לאימון הכאוטי. המוח שלכם יודה לכם על המגוון.`,
+המחקרים האלה עסקו בסקראבל, אז אין בהם תשובה לגבי בוגל, ואף אחד מהם לא מראה שמשחק מילים שומר על הזיכרון. מה שמרגישים ליד השולחן פשוט יותר: סקראבל מבקש לתכנן, ובוגל מבקש לסרוק ולהחליט לפני שהחול נגמר. תבחרו את מה שנשמע לכם כיף יותר הערב.`,
       },
       {
         title: 'תקרת המיומנות',
-        content: `לסקראבל יש אחת מתקרות המיומנות הגבוהות ביותר בכל משחקי הלוח. שחקנים מובילים משננים את כל המילון. כל 180,000+ מילים. הם לומדים הסתברויות חלוקת אותיות. הפער בין שחקן מזדמן לשחקן תחרותי עצום.
+        content: `לסקראבל יש תקרת מיומנות גבוהה מאוד. שחקנים מובילים משננים רשימות ענק של מילים לטורנירים, והרבה פעמים בלי ללמוד מה המילים אומרות. הם לומדים גם הסתברויות של חלוקת אותיות. הפער בין שחקן מזדמן לשחקן תחרותי עצום.
 
 תקרת המיומנות של בוגל אמיתית אבל שונה. אפשר בהחלט להשתפר בזיהוי דפוסים. אבל האקראיות בכל ניעור אומרת ששחקן חלש יכול לפעמים לנצח מומחה אם הלוח נופל נכון.
 
-זו בעצם הסיבה שבוגל טוב יותר למשחק קז'ואלי. פער המיומנות צר יותר, מה שאומר שיותר אנשים יכולים ליהנות. סקראבל נגד מישהו שהרבה יותר טוב? אכזרי. בוגל נגד מישהו יותר טוב? עדיין אפשר למצוא מילה שהוא פספס.`,
+זו בעיניי הסיבה שבוגל טוב יותר למשחק קז'ואלי. סקראבל נגד מישהו טוב בהרבה יכול להיות אכזרי. בבוגל, גם נגד שחקן חזק, עדיין אפשר למצוא מילה שהוא פספס.`,
       },
       {
         title: 'עלות ונגישות',
-        content: `סקראבל פיזי: 80-120 שקל, ויחזיק עשרות שנים. צריכים בדיוק עוד בן אדם אחד שמוכן לשבת שעה. סף הכניסה בינוני.
+        content: `סקראבל פיזי עולה בדרך כלל קצת יותר מבוגל ומחזיק עשרות שנים. צריך לפחות עוד בן אדם אחד שמוכן לשבת שעה. סף הכניסה בינוני.
 
-בוגל פיזי: 40-60 שקל, אולי משחק הלוח הכי שווה ביחס למחיר. עובד עם כל מספר שחקנים. סף הכניסה נמוך: אם אתם יודעים לאיית מילים בנות שלוש אותיות, אתם יכולים לשחק.
+בוגל פיזי הוא בדרך כלל הקופסה הזולה מבין השתיים, ומתאים לכל מי שרואה את המגש. סף הכניסה נמוך: אם אתם יודעים לאיית מילים בנות שלוש אותיות, אתם יכולים לשחק.
 
-דיגיטלי? כמעט כל גרסה מונטיזציה אגרסיבית שפוגעת בחוויה. חוץ מ-LexiClash, שמסיבה כלשהי עדיין מאמינים בעקרונות.
+בגרסאות הדיגיטליות כדאי לבדוק שני דברים לפני שמתחייבים: כמה פרסומות יש, והאם מוכרים שם יתרון במשחק. LexiClash, שאני בונה, לא מוכר יתרון במשחקים חיים.
 
 מנצח בנגישות טהורה: בוגל. עלות נמוכה יותר, סף מיומנות נמוך יותר, יותר שחקנים, פחות זמן.`,
       },
@@ -215,7 +217,7 @@ Words With Friends זה בעצם סקראבל דיאט עם אותן בעיות 
 
 תשחקו סקראבל אם אתם רוצים עומק. משחק שאפשר ללמוד ולהשתפר בו שנים. אם נהנים מהסיפוק השחמטי של מילה בת שבע אותיות על משבצת ניקוד משולש.
 
-תשחקו בוגל אם אתם רוצים עוצמה. משחק שמעלה את הדופק ומפעיל את המוח על כל הצילינדרים. אם משחקים בקבוצה. אם יש לכם 10 דקות, לא שעה.
+תשחקו בוגל אם אתם רוצים עוצמה. משחק שמרגיש כמו מרוץ. אם משחקים בקבוצה. אם יש לכם 10 דקות, לא שעה.
 
 תשחקו ב-LexiClash אם אתם רוצים את שתי החוויות באריזה מודרנית. אתגרים יומיים, מולטיפלייר בזמן אמת, מצבי משחק מגוונים. בלי pay-to-win.
 
@@ -224,16 +226,16 @@ Words With Friends זה בעצם סקראבל דיאט עם אותן בעיות 
       {
         title: 'שאלות נפוצות',
         content: `האם בוגל קשה יותר מסקראבל?
-סוג אחר של קשה. סקראבל קשה יותר להשתלט עליו. בוגל קשה יותר לביצוע תחת לחץ. רוב האנשים מוצאים שבוגל קל יותר להתחיל אבל סקראבל מתגמל יותר לטווח ארוך.
+קשה אחרת. בסקראבל קשה יותר להגיע לשליטה מלאה, ובבוגל קשה יותר לתפקד תחת לחץ. קל יותר להתחיל עם בוגל, ולסקראבל יש יותר מה ללמוד לאורך שנים.
 
-האם לשחק בוגל או סקראבל באמת הופך אותך לחכם יותר?
-הם משפרים שטף מילולי, זיכרון עבודה, ומהירות עיבוד. האם זה הופך אותך ל"חכם יותר"? תלוי בהגדרה. הם בהחלט הופכים אותך לטוב יותר במשחקי מילים.
+האם בוגל או סקראבל באמת עושים אתכם חכמים יותר?
+אין לי הוכחה לזה. המחקרים על מומחי סקראבל מצאו יתרון במיומנויות של המשחק עצמו, כמו פתרון אנגרמות, ולא במבחן דומה עם סמלים. תשחקו כי זה כיף.
 
-מה המשחק הכי טוב אונליין בחינם?
-אני משוחד, אבל LexiClash מציע חווית בוגל וסקראבל חינמית עם מולטיפלייר בזמן אמת. בעברית.
+איפה אפשר לשחק אונליין בחינם?
+אני בונה את LexiClash, אז אני משוחד: זה משחק חינמי על לוח אותיות בסגנון בוגל, עם מולטיפלייר בזמן אמת, וגם בעברית.
 
 האם סקראבל טוב ללימוד שפה?
-מדהים. האלמנט האסטרטגי אומר שאתם לא רק מזהים מילים אלא חושבים על דפוסי אותיות. בוגל עוזר עם מהירות זיהוי. תשתמשו בשניהם.`,
+הוא יכול להיות תרגול נחמד למילים שכבר פגשתם, כי צריך לחשוב על איות ועל מבנה של מילים. אם אתם לומדים שפה, חפשו במילון כל מילה חדשה, כי המשחק לא יסביר לכם מה היא אומרת.`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -247,38 +249,40 @@ Words With Friends זה בעצם סקראבל דיאט עם אותן בעיות 
     category: 'Jämförelser',
     readTime: '12 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Äger tre olika Scrabble-upplagor och en Boggle som hålls ihop med silvertejp. Har starka åsikter om båda.',
+    authorBio: 'Bygger LexiClash, ett ordspel på ett bokstavsrutnät, och har starka åsikter om båda klassikerna.',
     sections: [
       {
-        content: `Låt mig berätta om bråket som nästan förstörde fredagsmyset 2019.
+        content: `Varje familj som spelar ordspel hamnar förr eller senare i det här bråket.
 
-Min syster sa att Scrabble är det "riktiga" ordspelet och Boggle är "bara ett partytrick." Jag sa att hon bara gillar Scrabble för att hon memorerat tvåbokstavsord från en fusklapp. Pappa sa åt oss att hålla käften och spela Yatzy istället. Ingen vann den kvällen.
+Ena sidan säger att Scrabble är det "riktiga" ordspelet och att Boggle "bara är ett partytrick". Andra sidan säger att Scrabble bara belönar den som pluggat in en lista med tvåbokstavsord. Någon föreslår Yatzy, och ingen vinner den kvällen.
 
-Men frågan dröjde sig kvar. Boggle mot Scrabble. Det är ordspelens Coca-Cola mot Pepsi, förutom att båda dryckerna faktiskt är bra och debatten är mycket intressantare. Jag har spelat båda i över 20 år, och jag har tankar. Många av dem.`,
+Boggle mot Scrabble är ordspelens Coca-Cola mot Pepsi, förutom att båda dryckerna är goda och debatten är roligare. I grunden är det två helt olika spel: det ena ger dig all tid du behöver och ber dig planera, det andra ger dig tre minuter och ber dig titta noga.
+
+För öppenhetens skull: jag bygger LexiClash, ett rutnätsspel i samma stil som Boggle, så väg in det när du läser mina åsikter.`,
       },
       {
         title: 'En kort, lagom dramatisk historia',
-        content: `Scrabble kom först. Alfred Mosher Butts uppfann det under den stora depressionen. Ursprungligen kallat "Lexiko" (tack gode gud att de bytte namn) har Scrabble sålts i över 150 miljoner exemplar. Det finns på 30 språk. Det finns internationella turneringar med prispengar. Folk har gråtit på Scrabble-turneringar. Jag respekterar den nivån av engagemang.
+        content: `Scrabble kom först. Arkitekten Alfred Mosher Butts tog fram det under den stora depressionen, med utgångspunkt i ett tidigare spel som han kallade "Lexiko" (tack gode gud att de bytte namn). James Brunot gav ut det 1948, och sedan dess har det [sålts i ungefär 150 miljoner exemplar och getts ut på över 30 språk](https://en.wikipedia.org/wiki/Scrabble). Det finns internationella turneringar med prispengar och spelare som studerar ordlistor i åratal. Jag respekterar den nivån av engagemang.
 
-Boggle dök upp senare, 1972. Det var det rebelliska yngre syskonet. Inget bräde. Inga brickor att placera försiktigt. Bara ett fat med tärningar som man skakar som om man är arg på alfabetet, en treminuters timer och rent kaos.
+Boggle dök upp i början av 1970-talet, uppfunnet av Allan Turoff och utgivet av Parker Brothers. Det var det rebelliska yngre syskonet. Inget bräde och inga brickor att placera försiktigt, bara en låda med tärningar som man skakar som om man är arg på alfabetet och en timer på tre minuter.
 
-Båda spelen överlevde den digitala revolutionen. Båda födde otaliga efterapare. Men de har helt olika syn på vad ett ordspel egentligen ska vara. I Sverige har vi en särskild plats för ordspel tack vare Alfapet, vår egen Scrabble-variant, så vi fostrar ordspelskulturen i dubbel dos.`,
+Båda spelen överlevde den digitala revolutionen, och båda har fått många efterapare. Men de har helt olika syn på vad ett ordspel ska vara. I Sverige är många dessutom uppvuxna med Alfapet, som bygger på samma idé som Scrabble.`,
       },
       {
         title: 'Spelmekanik: schack mot blixtschack',
-        content: `Här är kärnskillnaden, och den spelar roll mer än allt annat.
+        content: `Här är kärnskillnaden, och den betyder mer än allt annat.
 
-Scrabble är turbaserad strategi. Du får sju brickor. Du stirrar på dem. Du arrangerar om dem på ditt ställ som om du löser ett pussel. Du överväger brädets läge, kvarvarande brickor, motståndarens troliga drag. Du lägger ett ord. Sen väntar du. En Scrabble-match tar 45 minuter till en timme.
+Scrabble är turbaserad strategi. Du får sju brickor. Du stirrar på dem. Du flyttar runt dem på stället som om du löser ett pussel. Du väger in läget på brädet, brickorna som är kvar och motståndarens troliga drag. Du lägger ett ord. Sedan väntar du. En Scrabble-match tar 45 minuter till en timme.
 
-Boggle är kaos i realtid. Alla stirrar på samma 16-bokstavs-rutnät samtidigt. Du har tre minuter. Hitta varje ord du kan. Kör. Det finns ingen turordning. Det finns ingen väntan. Det finns bara ljudet av pennor som skriblar och den tysta paniken när sanden rinner ut.
+Boggle är kaos i realtid. Alla stirrar på samma 16-bokstavs-rutnät samtidigt. Du har tre minuter. Hitta varje ord du kan. Kör. Det finns ingen turordning. Det finns ingen väntan. Det finns bara ljudet av pennor som raspar och den tysta paniken när sanden rinner ut.
 
-Scrabble belönar ordförrådets djup och strategisk placering. Boggle belönar mönsterigenkänningens hastighet och rumslig medvetenhet. Jag älskar båda, men de tränar helt olika delar av hjärnan.`,
+Scrabble belönar ett djupt ordförråd och strategisk placering. Boggle belönar snabbhet, mönsterigenkänning och överblick. Båda är ordspel, men de känns som två olika aktiviteter.`,
       },
       {
         title: 'Den sociala upplevelsen',
         content: `Här skiljer sig spelen verkligen åt.
 
-Scrabble är ett spel för två till fyra, men ärligt talat är det bäst som en duell. Du och en annan person, låsta i en långsam intellektuell kamp. I Sverige blir Scrabble-kvällen ofta en fika-tillställning: kanelbullar, kaffe och två timmars ordstrid. Förlorar du så vet du exakt vem som slog dig och hur.
+Scrabble är ett spel för två till fyra, men jag tycker att det är bäst som duell. Du och en annan person, låsta i en långsam intellektuell kamp, gärna med kaffe och kanelbullar bredvid brädet. Förlorar du så vet du exakt vem som slog dig och hur.
 
 Boggle är ett partyspel förklätt som ordspel. Sex personer runt bordet, alla spelar samtidigt, ingen väntar, timern tar slut och någon skriker "DEN HADE JAG OCKSÅ!" när du läser din lista. Poängsystemet där gemensamma ord tar ut varandra betyder att det riktiga spelet är att hitta ord ingen annan såg.
 
@@ -288,69 +292,67 @@ För spelkväll med vänner som inte spelar ordspel regelbundet? Boggle, varje g
         title: 'Digitala versioner',
         content: `Båda spelen har blivit digitala, och här blir det komplicerat.
 
-Scrabbles officiella app har bytt ägare fler gånger än jag kan räkna. Monetariseringen är aggressiv. Power-ups som i princip spelar spelet åt dig. Det känns som att de säljer genvägar till ett spel som bara är roligt för att det är svårt.
+Mobillicensen för Scrabble gick från Electronic Arts till Scopely, som lanserade Scrabble GO 2020. På sin egen sida gör Scopely reklam för [boostar som heter Hint, Upgrade, Word Spy och Vortex](https://www.scopely.com/en/games/scrabble-go). För mig är det att sälja genvägar i ett spel som bara är roligt för att det är svårt.
 
-Words With Friends är i princip Diet-Scrabble med samma monetariseringsproblem. "Word Radar" som visar dig det bästa draget? Det är inte en funktion. Det är kapitulation.
+Words With Friends ligger nära Scrabble med en annan brädlayout, och även där säljs hjälp: [power-ups som Word Radar, Word Clue och Swap+ går att köpa mitt under ett parti](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). Jag vill inte ha en ledtråd om var mitt nästa ord ska ligga. Att hitta det är själva spelet.
 
-Boggles digitala historia är rörig. Hasbro har släppt officiella versioner som varierar från okej till övergivna. Den riktiga innovationen hände i kloner och andliga efterföljare.
+Boggles digitala historia är rörigare. Ruzzle var stort runt 2013. Zyngas Scramble With Friends bytte senare namn till Word Streak, och 2017 släppte Zynga Boggle With Friends på licens.
 
-Bästa digitala Boggle-upplevelsen just nu, och ja jag är partisk för jag skriver för den här bloggen, är LexiClash. Realtidsmultiplayer, dagliga utmaningar, flera spellägen. Inga pay-to-win-tramserier. Och det fungerar på svenska, vilket är mer än de flesta ordspel kan säga.`,
+Sedan finns LexiClash, som jag själv bygger: multiplayer i realtid, dagliga utmaningar och flera spellägen, på svenska och utan pay-to-win.`,
       },
       {
-        title: 'Vilket är bättre för hjärnan?',
-        content: `Jag tittade på forskningen för jag är den typen av person.
+        title: 'Vad forskningen säger om Scrabble-spelare',
+        content: `Det finns riktig forskning om tävlingsspelare i Scrabble. Den säger något intressant om hur de läser ord, och betydligt mindre om vad ett vanligt parti gör för oss andra.
 
-Båda spelen är legitimt bra för kognitiv hälsa. Vetenskapen är ganska tydlig: ordspel stärker verbal flyt, arbetsminne och bearbetningshastighet. Men de gör det på olika sätt.
+[En studie av tävlingsspelare](https://doi.org/10.3758/s13421-011-0137-5) fann att experter lutar sig mindre mot ordets betydelse och mer mot dess form när de avgör om något är ett ord. Försprånget gällde Scrabble-färdigheter, till exempel att lösa anagram. [En hjärnavbildningsstudie](https://doi.org/10.1016/j.cortex.2015.03.015) jämförde 12 Scrabble-experter med 12 personer som inte var experter: när de kände igen ord använde experterna områden som hör ihop med arbetsminne och visuell perception, inte dem som brukar kopplas till ordens betydelse.
 
-Scrabble engagerar strategiskt tänkande, planering framåt och djup ordförrådsåterhämtning. En studie från 2014 från University of Calgary fann att tävlings-Scrabble-spelare utvecklar förbättrad visuell ordigenkänning.
+Färdigheten verkar också stanna där den tränats. I [ett test med symboler i stället för bokstäver](https://doi.org/10.3389/fnhum.2016.00564) var experterna varken snabbare eller säkrare än jämförelsegruppen, trots åratal av övning.
 
-Boggle träffar bearbetningshastighet och snabb mönsterigenkänning hårdare. Tidspress tvingar hjärnan till ett annat läge. Du överväger inte försiktigt; du skannar, kopplar och beslutar på millisekunder.
-
-Min helt ovetenskapliga åsikt: spela båda. Scrabble för den djupa, långsamma branden. Boggle för den snabba, kaotiska träningen. Din hjärna kommer tacka dig för variationen.`,
+Studierna handlade om Scrabble, så de säger ingenting om Boggle, och ingen av dem visar att ett ordspel skyddar minnet. Det du märker vid bordet är enklare: Scrabble ber dig planera, Boggle ber dig leta och bestämma dig innan sanden rinner ut. Välj det som låter roligast i kväll.`,
       },
       {
         title: 'Skicklighetstaket',
-        content: `Scrabble har ett av de högsta skicklighetstaken av något brädspel. Toppspelare memorerar hela ordboken. Alla 180 000+ ord. Gapet mellan en casual-spelare och en tävlingsspelare är enormt.
+        content: `Scrabble har ett väldigt högt skicklighetstak. Toppspelare lär sig enorma ordlistor för tävling utantill, ofta utan att bry sig om vad orden betyder. Gapet mellan en hobbyspelare och en tävlingsspelare är enormt.
 
 Boggles skicklighetstak är verkligt men annorlunda. Man kan definitivt bli bättre på mönsterigenkänning. Men slumpmomentet i varje skakning betyder att även en svagare spelare ibland kan slå en expert.
 
-Det är faktiskt därför Boggle är bättre för casual-spel. Skicklighetsgapet är smalare, vilket betyder att fler kan ha roligt. Scrabble mot någon som är mycket bättre? Brutalt. Boggle mot någon bättre? Du kan fortfarande hitta ett ord de missade.`,
+Det är därför jag tycker att Boggle passar bättre för avslappnat spel. Scrabble mot någon som är mycket bättre kan bli brutalt. I Boggle kan du fortfarande hitta ett ord som den bättre spelaren missade.`,
       },
       {
         title: 'Kostnad och tillgänglighet',
-        content: `Fysiskt Scrabble (eller Alfapet i Sverige): 200-300 kr, och det håller i årtionden. Behöver exakt en till person som är villig att sitta still i en timme.
+        content: `Fysiskt Scrabble (eller Alfapet) kostar oftast lite mer än Boggle och håller i årtionden. Du behöver minst en person till som är villig att sitta still i en timme.
 
-Fysisk Boggle: 100-150 kr, möjligen det bästa brädspelet för pengarna. Funkar med valfritt antal spelare.
+Fysiskt Boggle brukar vara den billigare lådan av de två, och alla som ser tärningarna kan vara med.
 
-Digitalt? Nästan varje version har aggressiv monetarisering som förstör upplevelsen. Förutom LexiClash, som av någon anledning fortfarande tror på principer.
+För de digitala versionerna är det två saker att kolla innan du bestämmer dig: hur mycket reklam du får, och om det går att köpa fördelar. LexiClash, som jag bygger, säljer inga fördelar i livematcher.
 
-Vinnare på ren tillgänglighet: Boggle. Lägre kostnad, lägre skicklighetsbarriär, fler spelare, mindre tidsåtgång.`,
+Vinnare på ren tillgänglighet: Boggle. Lägre kostnad, lägre tröskel, fler spelare, mindre tidsåtgång.`,
       },
       {
         title: 'Så vilket ska du spela?',
-        content: `Jag tänker inte ducka och säga "båda." Alltså, du bör spela båda. Men om du tvingar mig:
+        content: `Jag tänker inte ducka och säga "båda". Alltså, du bör spela båda. Men om du tvingar mig:
 
-Spela Scrabble om du vill ha djup. Ett spel du kan studera och förbättras i åratal. Om du njuter av den schackliknande tillfredsställelsen av ett perfekt placerat sjubokstavsord.
+Spela Scrabble om du vill ha djup. Om du vill ha ett spel du kan studera och bli bättre på i åratal. Om du njuter av den schackliknande tillfredsställelsen av ett perfekt placerat sjubokstavsord.
 
-Spela Boggle om du vill ha intensitet. Ett spel som får pulsen att stiga och hjärnan att gå på alla cylindrar. Om du spelar med en grupp. Om du har 10 minuter, inte en timme.
+Spela Boggle om du vill ha intensitet. Om du vill ha ett spel som känns som ett lopp. Om ni är ett gäng. Om du har 10 minuter, inte en timme.
 
 Spela LexiClash om du vill ha båda upplevelserna i ett modernt paket. Dagliga utmaningar, realtidsmultiplayer, flera spellägen. Inget pay-to-win. Och på svenska.
 
-Det riktiga svaret: Boggle och Scrabble är inte konkurrenter. De kompletterar varandra. En är en sprint, den andra är ett maraton. Båda är värda din tid.`,
+Det riktiga svaret: Boggle och Scrabble är inte konkurrenter. De kompletterar varandra. Det ena är en sprint, det andra ett maraton. Båda är värda din tid.`,
       },
       {
         title: 'Vanliga frågor',
         content: `Är Boggle svårare än Scrabble?
-Olika sorts svårt. Scrabble är svårare att bemästra. Boggle är svårare att prestera under press. De flesta tycker Boggle är lättare att börja med men Scrabble mer givande på lång sikt.
+Svårt på olika sätt. Scrabble är svårare att bemästra, och Boggle är svårare att prestera i under press. Boggle är lättare att börja med, medan Scrabble ger mer att lära sig under många år.
 
 Kan Boggle eller Scrabble göra dig smartare?
-De förbättrar verbal flyt, arbetsminne och bearbetningshastighet. Om det gör dig "smartare" beror på din definition.
+Det har jag inget belägg för. Studierna av Scrabble-experter fann ett försprång i spelets egna färdigheter, som anagram, men inte i ett liknande test med symboler. Spela för att det är kul.
 
-Vad är det bästa gratis Boggle-spelet online?
-Jag är partisk, men LexiClash erbjuder en gratis Boggle-upplevelse med realtidsmultiplayer. På svenska.
+Var kan man spela gratis online?
+Jag bygger LexiClash, så jag är partisk: det är ett gratis rutnätsspel i Boggle-stil med multiplayer i realtid, även på svenska.
 
 Är Scrabble bra för språkinlärning?
-Otroligt bra. Det strategiska elementet betyder att du inte bara känner igen ord utan tänker på bokstavsmönster och ordbyggnad. Boggle hjälper med igenkänning. Använd båda för språkinlärning.`,
+Det kan vara trevlig övning på ord du redan har mött, eftersom du måste tänka på stavning och hur ord är uppbyggda. Slå upp nya ord i en ordbok, för spelet förklarar inte vad de betyder.`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -364,22 +366,24 @@ Otroligt bra. Det strategiska elementet betyder att du inte bara känner igen or
     category: '比較',
     readTime: '12分で読める',
     authorName: 'ワードオタク',
-    authorBio: 'スクラブルを3セット所有し、ガムテープで補修したボグルセットも持つ。両方について強い意見あり。',
+    authorBio: '文字グリッドのワードゲーム「LexiClash」を開発中。この二つの名作にはどちらも強い意見あり。',
     sections: [
       {
-        content: `2019年の忘年会を台無しにしかけた論争について話させてください。
+        content: `言葉ゲームを遊ぶ家族なら、いつかは必ずこの論争になります。
 
-姉が「スクラブルこそ"本物"の言葉ゲームで、ボグルは"ただのパーティー芸"」と言いました。私は「カンニングシートから2文字の単語を暗記したからスクラブルが好きなだけでしょ」と返しました。父は二人に黙れと言って、結局UNOをやりました。あの夜は誰も勝ちませんでした。
+一方は「スクラブルこそ"本物"の言葉ゲームで、ボグルは"ただのパーティー芸"」と言います。もう一方は「スクラブルは2文字の単語リストを暗記した人が勝つだけ」と言い返します。誰かがUNOを出してきて、その夜は誰も勝ちません。
 
-でもその疑問が頭に残りました。ボグル対スクラブル。言葉ゲーム界のコーラ対ペプシです。ただし、どちらの飲み物も実際においしくて、議論の方がずっと面白い。20年以上両方をプレイしてきた私には、言いたいことがたくさんあります。`,
+ボグル対スクラブルは、言葉ゲーム界のコーラ対ペプシです。ただし、どちらの飲み物もおいしくて、議論のほうがずっと面白い。中身はまったく違うゲームで、片方は好きなだけ時間をかけて計画するゲーム、もう片方は3分間でとにかく見つけるゲームです。
+
+先にお断りしておくと、私はボグルに近いグリッド型ゲーム「LexiClash」を作っています。その前提で読んでください。`,
       },
       {
         title: 'ちょっとドラマチックな歴史',
-        content: `スクラブルが先でした。アルフレッド・モシャー・バッツが大恐慌時代に発明しました。経済が崩壊すると言葉ゲームを作るものらしいです。元々「レキシコ」と呼ばれていた（名前を変えてくれてよかった）スクラブルは、1億5千万本以上を売り上げました。30言語に対応。賞金付きの国際トーナメントもあります。スクラブルの大会で泣いた人もいます。そのレベルのコミットメントは尊敬します。
+        content: `スクラブルが先でした。建築家のアルフレッド・モシャー・バッツが大恐慌の時代に、「レキシコ」という自作のゲームをもとに考案しました（名前を変えてくれてよかった）。1948年にジェームズ・ブルノーが商品化し、これまでに[約1億5千万セットが売れ、30以上の言語版があります](https://en.wikipedia.org/wiki/Scrabble)。賞金付きの国際大会もあり、何年も単語リストを勉強する選手もいます。その熱意は尊敬します。
 
-ボグルは1972年に登場しました。反抗的な弟分です。ボードなし。丁寧にタイルを並べることもなし。アルファベットに怒っているかのように振るダイストレイ、3分間のタイマー、そして純粋なカオスだけ。
+ボグルは1970年代の初めに登場しました。アラン・トゥロフが考案し、パーカー・ブラザーズが発売した、反抗的な弟分です。ボードも、丁寧に並べるタイルもありません。あるのは、アルファベットに怒っているかのように振るダイスのトレイと、3分間のタイマーだけです。
 
-日本ではしりとり文化があるので、「限られた時間で言葉を見つける」というボグルの感覚は意外と馴染みがあるかもしれません。スクラブルは漢字文化圏では少しハードルが高いですが、英語学習ツールとしては最強クラスです。
+しりとりに慣れている人なら、「限られた時間で言葉を見つける」というボグルの感覚は意外と馴染みやすいかもしれません。どちらのゲームも、英語の単語に触れるきっかけとしても楽しめます。
 
 両ゲームともデジタル革命を生き延びました。しかし、「言葉ゲームとは何か」という問いへの答えが、まるで違います。`,
       },
@@ -387,89 +391,87 @@ Otroligt bra. Det strategiska elementet betyder att du inte bara känner igen or
         title: 'ゲームプレイ：将棋 vs 早指し将棋',
         content: `核心的な違いはここで、これが何より重要です。
 
-スクラブルはターン制の戦略ゲーム。7つのタイルをもらい、じっと見つめ、パズルを解くように並べ替える。盤面の状態、残りのタイル、相手の次の手を考える。1つの単語を置く。そして待つ。1ゲーム45分から1時間。
+スクラブルはターン制の戦略ゲームです。7枚のタイルを受け取り、じっと見つめ、パズルを解くように並べ替えます。盤面の状態、残りのタイル、相手の次の手を考えて、単語を一つ置く。そして待ちます。1ゲームは45分から1時間ほどです。
 
-ボグルはリアルタイムカオス。全員が同じ16文字のグリッドを同時に見つめる。3分間。見つけられる単語を全部見つけろ。スタート。ターン順なし。待ち時間なし。ペンが走る音と、砂時計が落ちていく静かなパニックだけ。
+ボグルは、全員が同時に動くにぎやかなゲームです。同じ16文字のグリッドを一斉に見つめ、3分間で見つけられるだけの単語を探します。順番も待ち時間もありません。聞こえるのは鉛筆の走る音だけで、砂時計の砂が減るにつれて静かに焦りが広がります。
 
-スクラブルは語彙の深さと戦略的配置を報酬とする。ボグルはパターン認識の速さと空間認識力を報酬とする。どちらも本当に好きですが、脳の全く違う部分を使います。スクラブルが将棋なら、ボグルは地震の最中にやる早指し将棋です。`,
+スクラブルで報われるのは、語彙の深さと戦略的な配置です。ボグルで報われるのは、速さと、盤面からパターンを見つける力です。同じ言葉のゲームなのに、遊んでいる感覚はまるで違います。スクラブルが将棋なら、ボグルは地震の最中にやる早指し将棋です。`,
       },
       {
         title: 'ソーシャル体験',
         content: `ここで両ゲームは本当に分かれます。
 
-スクラブルは2〜4人用ですが、正直なところ1対1のデュエルが最高です。もう一人の人間と、ゆっくり燃える知的バトルに閉じこもる。負けたら、誰にどう負けたか正確にわかる。日本の囲碁や将棋の対局に通じるものがあります。
+スクラブルは2〜4人用ですが、1対1の勝負がいちばん面白いと思います。相手と二人で、じっくり知恵比べ。負けたときは、誰にどう負けたかがはっきり分かります。
 
-ボグルは言葉ゲームの皮をかぶったパーティーゲーム。6人がテーブルを囲み、全員同時にプレイ、誰も待たない、タイマーが終わって誰かが「それ私も書いた！」と叫ぶ。共通の単語が相殺されるスコアリングシステムは、本当のゲームは誰も見つけなかった単語を見つけることだと意味します。忘年会や新年会にぴったりです。
+ボグルは言葉ゲームの皮をかぶったパーティーゲームです。たとえば6人でテーブルを囲めば、全員が同時に遊び、誰も待ちません。タイマーが切れると誰かが「それ私も書いた！」と叫びます。同じ単語は打ち消し合うルールなので、ほかの誰も見つけていない単語を探すのが本当の勝負です。忘年会や新年会にも向いています。
 
 言葉ゲームを普段やらない友達との集まり？ボグル一択。語彙力が魅力的だと思う二人でのデート？スクラブル。`,
       },
       {
         title: 'デジタル版：良い点、悪い点、課金圧力',
-        content: `両ゲームともデジタル化されましたが、ここが複雑になります。
+        content: `どちらのゲームもデジタル化されましたが、ここから話がややこしくなります。
 
-スクラブルの公式アプリは何度もオーナーが変わりました。課金が攻撃的。基本的にゲームを代わりにプレイするパワーアップ。難しいからこそ楽しいゲームへのショートカットを売っている感じ。
+スクラブルのモバイル版ライセンスはElectronic ArtsからScopelyに移り、2020年に「Scrabble GO」が始まりました。Scopelyの公式ページには[Hint、Upgrade、Word Spy、Vortexというブースト](https://www.scopely.com/en/games/scrabble-go)が載っています。難しいからこそ楽しいゲームで近道を売るのは、個人的には好みではありません。
 
-Words With Friendsは基本的にダイエットスクラブルで、同じ課金問題。最善手を教えてくれる「Word Radar」？それは機能じゃない。降伏です。
+Words With Friendsは、スクラブルに近いゲームで、盤面の配置が違います。こちらも[Word Radar、Word Clue、Swap+などのパワーアップを対局中に購入できます](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/)。次の単語を置く場所のヒントは欲しくありません。それを見つけるのがゲームなので。
 
-ボグルのデジタル史はもっと混沌としています。公式版はまあまあから放棄まで様々。本当のイノベーションはクローンや精神的後継者で起きました。
+ボグルのデジタル史はもっと入り組んでいます。Ruzzleは2013年ごろに流行しました。Zyngaの「Scramble With Friends」はのちに「Word Streak」と改名され、2017年には正式ライセンスの「Boggle With Friends」が出ました。
 
-今の最高のデジタルボグル体験は、このブログを書いている立場なのでバイアスはありますが、LexiClashです。リアルタイムマルチプレイヤー、デイリーチャレンジ、複数のゲームモード。課金で有利になる仕組みなし。日本語完全対応。`,
+そして、私が作っているLexiClashがあります。リアルタイムのマルチプレイ、デイリーチャレンジ、複数のゲームモードがあり、課金で有利になる仕組みはなく、日本語でも遊べます。`,
       },
       {
-        title: '脳トレにはどちらが良い？',
-        content: `そういうタイプの人間なので、研究を調べました。
+        title: 'スクラブル選手の研究で分かっていること',
+        content: `競技スクラブルの選手については、きちんとした研究があります。選手が単語をどう読んでいるかについては興味深い結果ですが、普通に遊ぶ人への効果についてはあまり分かりません。
 
-両ゲームとも認知的健康に本当に良い。科学はかなり明確です：言葉ゲームは言語流暢性、ワーキングメモリ、処理速度を強化します。ただし、やり方が違います。
+[競技プレイヤーを調べた研究](https://doi.org/10.3758/s13421-011-0137-5)では、熟練者はある文字列が単語かどうかを判断するとき、意味よりも形に頼っていました。差が出たのは、アナグラムを解くといったスクラブル特有の技能です。[脳画像の研究](https://doi.org/10.1016/j.cortex.2015.03.015)では、熟練者12人とそうでない12人を比べました。単語を見分けるとき、熟練者は意味の検索に関わる領域ではなく、ワーキングメモリや視覚に関わる領域を使っていました。
 
-スクラブルは戦略的思考、先読み、深い語彙の想起を活性化。2014年のカルガリー大学の研究では、競技スクラブルプレイヤーが視覚的単語認識能力を向上させることが判明。
+その技能は、ほかにはあまり広がらないようです。[文字の代わりに記号を使ったテスト](https://doi.org/10.3389/fnhum.2016.00564)では、何年も練習を積んだ熟練者でも、比較グループより速くも正確でもありませんでした。
 
-ボグルは処理速度と高速パターン認識により強く作用。時間的プレッシャーが脳を別モードに切り替えます。慎重に検討するのではなく、スキャンし、接続し、ミリ秒で決断する。
-
-完全に非科学的な意見：両方やりましょう。スクラブルはじっくり深く。ボグルは速くカオティックに。脳がバラエティに感謝してくれます。日本語の脳トレにはしりとりや漢字パズルも加えると最強です。`,
+どれもスクラブルの研究なので、ボグルについては何も言えません。言葉ゲームが記憶力を守ると示した研究でもありません。テーブルで感じる違いはもっと単純です。スクラブルは計画するゲーム、ボグルは砂が落ちきる前に見つけて決めるゲーム。今夜楽しそうなほうを選んでください。`,
       },
       {
-        title: 'スキルの天井',
-        content: `スクラブルのスキル上限はボードゲーム界でもトップクラス。トッププレイヤーは辞書全体を暗記します。18万語以上。タイル分布の確率も研究する。カジュアルプレイヤーと競技プレイヤーの差は巨大です。
+        title: 'どこまで上達できるか',
+        content: `スクラブルの上達の余地はとても大きいです。トッププレイヤーは大会用の膨大な単語リストを、意味は気にせず覚えることも珍しくありません。タイルの確率も研究します。気軽に遊ぶ人と競技プレイヤーの差は巨大です。
 
-ボグルのスキル上限は実在しますが、性質が違います。パターン認識は確実に上達できる。しかし毎回のシャッフルのランダム要素により、弱いプレイヤーでもグリッド次第でエキスパートに勝てることがある。
+ボグルにも上達の余地はありますが、性質が違います。グリッドを順序立てて調べたり、よくある文字の並びを覚えたりすれば、確実にうまくなります。ただ、盤面は振るたびに変わるので、並びによっては弱い人が強い人に勝つこともあります。
 
-これがボグルがカジュアルプレイに向いている理由。スキルギャップが狭いから、より多くの人が楽しめる。はるかに上手い人とのスクラブル？残酷。上手い人とのボグル？彼らが見逃した単語を見つけられるかも。その可能性が全員を夢中にさせます。`,
+だから、気軽に遊ぶならボグルのほうが向いていると思います。はるかに上手い人とのスクラブルは、なかなか残酷です。ボグルなら、上手い人が見逃した単語を見つけられるかもしれません。`,
       },
       {
-        title: 'コストとアクセシビリティ',
-        content: `物理スクラブル：3,000〜5,000円で何十年も持つ。1時間座ってくれる人がもう一人必要。参入障壁は中程度。
+        title: '値段と始めやすさ',
+        content: `ボードゲーム版のスクラブルは、たいていボグルより少し高めですが、何十年も遊べます。1時間つき合ってくれる人が少なくとも一人必要です。始めやすさは中くらい。
 
-物理ボグル：1,500〜2,500円。コスパ最強のボードゲームかも。何人でもOK。参入障壁は低い：3文字の単語が綴れれば遊べる。
+ボグルの箱は、たいてい二つのうち安いほうです。トレイが見える人なら何人でも参加できます。3文字の単語がつづれれば遊べるので、ハードルは低めです。
 
-デジタル版？ほぼ全てが体験を壊す攻撃的課金。LexiClash以外は。なぜかまだ原則を信じている模様。
+デジタル版は、決める前に二つ確認しましょう。広告がどれくらい出るか、そして時間の延長のような有利になるものを売っているかどうか。私が作っているLexiClashは、ライブ対戦で有利になるアイテムを売っていません。
 
-純粋なアクセシビリティで勝者：ボグル。低コスト、低スキル障壁、多人数対応、短時間。ルールを30秒で理解して楽しめる言葉ゲーム。`,
+始めやすさだけで選ぶならボグルの勝ちです。値段が安く、必要な語彙も少なく、大人数で遊べて、時間もかかりません。`,
       },
       {
-        title: 'どちらをプレイすべき？',
-        content: `「両方」と逃げるつもりはありません。つまり、両方プレイすべきですが。追い詰められたら：
+        title: 'どちらを遊ぶべき？',
+        content: `「両方」と答えて逃げるつもりはありません。もちろん両方遊ぶのがいちばんですが、どうしても選べと言われたら、こう答えます。
 
-深さが欲しいならスクラブル。何年も学んで上達できるゲーム。トリプルワードスコアにまたがる完璧な7文字の単語の将棋的満足感を味わいたいなら。
+深さが欲しいならスクラブル。何年も研究して上達していけるゲームです。トリプルワードスコアに7文字の単語をぴたりと置く、将棋の妙手のような満足感を味わいたい人に向いています。
 
-強度が欲しいならボグル。心拍数を上げ、脳をフル回転させるゲーム。グループでプレイするとき。1時間ではなく10分の空き時間があるとき。
+勢いが欲しいならボグル。競走のように感じるゲームです。グループで遊ぶとき。空いている時間が1時間ではなく10分のとき。
 
-両方の体験をモダンパッケージで欲しいならLexiClash。デイリーチャレンジ、リアルタイムマルチプレイヤー、複数モード。Pay-to-winなし。日本語完全対応。
+グリッド型のゲームをブラウザで遊びたいなら、私が作っているLexiClashもあります。デイリーチャレンジやリアルタイムのマルチプレイなど複数のモードがあり、課金で勝てる仕組みはなく、日本語でも遊べます。
 
-本当の答え：ボグルとスクラブルは競合していない。補完し合っている。一方はスプリント、もう一方はマラソン。どちらもあなたの時間の価値がある。`,
+本当のところ、ボグルとスクラブルは競い合う相手ではなく、補い合う関係です。一方は短距離走、もう一方はマラソン。どちらも時間をかけて遊ぶ価値があります。`,
       },
       {
         title: 'よくある質問',
         content: `ボグルはスクラブルより難しい？
-違う種類の難しさ。スクラブルはマスターするのが難しい。ボグルはプレッシャー下でのパフォーマンスが難しい。ほとんどの人はボグルの方が始めやすいが、スクラブルの方が長期的にやりがいがあると感じる。
+難しさの種類が違います。極めるのが難しいのはスクラブル、プレッシャーの中で力を出すのが難しいのはボグルです。始めやすいのはボグルで、スクラブルは長く学び続けられます。
 
 ボグルやスクラブルで本当に頭が良くなる？
-言語流暢性、ワーキングメモリ、処理速度が向上します。それが「頭が良くなる」かどうかは定義次第。確実に言葉ゲームは上手くなります。
+そう言える根拠は持っていません。スクラブル熟練者の研究で差が出たのはアナグラムのようなゲーム自体の技能で、記号を使った似たテストでは差がありませんでした。楽しいから遊ぶ、で十分です。
 
-最高の無料オンラインボグルゲームは？
-バイアスありですが、LexiClashがリアルタイムマルチプレイヤー付きの無料ボグル体験を提供。日本語対応。
+無料でオンラインで遊べるのは？
+LexiClashを作っているのは私なので、ひいき目があります。リアルタイムのマルチプレイができる無料のボグル系ゲームで、日本語にも対応しています。
 
 スクラブルは英語学習に良い？
-素晴らしく良い。戦略的要素により、単語を認識するだけでなく、文字パターンや単語構造について考えるようになる。ボグルは認識速度に役立つ。言語学習には両方を。`,
+つづりや単語の成り立ちを考えるので、一度出会った単語のよい練習になります。ただ、ゲームは意味を教えてくれません。新しい単語は辞書で調べましょう。`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -478,119 +480,119 @@ Words With Friendsは基本的にダイエットスクラブルで、同じ課�
   },
 
   es: {
-    title: 'Boggle vs Scrabble: La Comparacion Honesta Que Nadie Pidio',
-    subtitle: 'Dos titanes de los juegos de palabras. Uno caotico, otro estrategico. Cual merece tu viernes por la noche?',
+    title: 'Boggle vs Scrabble: La Comparación Honesta Que Nadie Pidió',
+    subtitle: 'Dos titanes de los juegos de palabras. Uno caótico, otro estratégico. ¿Cuál merece tu viernes por la noche?',
     category: 'Comparativas',
     readTime: '12 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Tiene tres ediciones de Scrabble y un Boggle sostenido con cinta adhesiva. Tiene opiniones fuertes sobre ambos.',
+    authorBio: 'Desarrolla LexiClash, un juego de palabras sobre una cuadrícula de letras, y tiene opiniones firmes sobre estos dos clásicos.',
     sections: [
       {
-        content: `Dejenme contarles sobre la discusion que casi arruina la cena de Navidad de 2019.
+        content: `Toda familia que juega a juegos de palabras acaba teniendo esta discusión.
 
-Mi hermana dijo que Scrabble es el juego de palabras "de verdad" y Boggle es "solo un truco de fiesta." Yo le dije que solo le gusta Scrabble porque memorizo palabras de dos letras de una chuleta. Mi papa nos dijo que nos callaramos y jugaramos al domino. Nadie gano esa noche.
+Un bando dice que Scrabble es el juego de palabras "de verdad" y que Boggle es "solo un truco de fiesta". El otro dice que Scrabble solo premia a quien memoriza una lista de palabras de dos letras. Alguien propone jugar al dominó y esa noche no gana nadie.
 
-Pero la pregunta se quedo conmigo. Boggle vs Scrabble. Es el Coca-Cola vs Pepsi de los juegos de palabras, excepto que las dos bebidas son buenas y el debate es mucho mas interesante. Llevo jugando ambos mas de 20 anos, y tengo cosas que decir. Muchas.`,
+Boggle vs Scrabble es el Coca-Cola vs Pepsi de los juegos de palabras, salvo que aquí las dos bebidas son buenas y el debate es más interesante. En el fondo son dos juegos muy distintos: uno te da todo el tiempo que necesites y te pide planificar; el otro te da tres minutos y te pide mirar bien.
+
+Aviso de transparencia: yo desarrollo LexiClash, un juego de cuadrícula al estilo de Boggle, así que lee mis opiniones con eso en mente.`,
       },
       {
-        title: 'Una Historia Breve y Ligeramente Dramatica',
-        content: `Scrabble llego primero. Alfred Mosher Butts lo invento durante la Gran Depresion, porque aparentemente cuando la economia colapsa, uno inventa juegos de palabras. Originalmente llamado "Lexiko" (gracias a Dios cambiaron el nombre), Scrabble ha vendido mas de 150 millones de copias. Esta en 30 idiomas. Hay torneos internacionales con premios en efectivo. Gente ha llorado en torneos de Scrabble. Respeto ese nivel de compromiso.
+        title: 'Una historia breve y ligeramente dramática',
+        content: `Scrabble llegó primero. El arquitecto Alfred Mosher Butts lo creó durante la Gran Depresión a partir de un juego suyo anterior llamado "Lexiko" (gracias a Dios cambiaron el nombre). James Brunot lo sacó al mercado en 1948, y desde entonces [se han vendido unos 150 millones de juegos, con ediciones en más de 30 idiomas](https://en.wikipedia.org/wiki/Scrabble). Hay torneos internacionales con premios en efectivo y jugadores que estudian listas de palabras durante años. Respeto ese nivel de compromiso.
 
-Boggle aparecio despues, en 1972. Era el hermano menor rebelde. Sin tablero. Sin fichas para colocar cuidadosamente. Solo una bandeja de dados que agitas como si estuvieras enojado con el alfabeto, un temporizador de tres minutos y puro caos.
+Boggle apareció a principios de los años setenta, inventado por Allan Turoff y publicado por Parker Brothers. Era el hermano menor rebelde. Sin tablero y sin fichas que colocar con cuidado: solo una bandeja de dados que agitas como si estuvieras enojado con el alfabeto y un temporizador de tres minutos.
 
-En Latinoamerica y Espana, tenemos una relacion especial con los juegos de palabras gracias a nuestras tertulias y reuniones familiares. Scrabble siempre tuvo su lugar en las casas, pero Boggle es el que saca carcajadas en las fiestas. Ambos juegos sobrevivieron la revolucion digital, pero representan filosofias fundamentalmente diferentes.`,
+Los dos juegos sobrevivieron a la revolución digital y han tenido muchos imitadores, pero representan ideas muy diferentes de lo que debe ser un juego de palabras.`,
       },
       {
-        title: 'Mecanica de Juego: Ajedrez vs Ajedrez Relampago',
-        content: `Aqui esta la diferencia central y importa mas que todo lo demas.
+        title: 'Mecánica de juego: ajedrez vs ajedrez relámpago',
+        content: `Aquí está la diferencia central, y pesa más que todo lo demás.
 
-Scrabble es estrategia por turnos. Recibes siete fichas. Las miras fijamente. Las reorganizas en tu atril como si resolvieras un rompecabezas. Consideras el estado del tablero, las fichas restantes, los movimientos probables del oponente. Colocas una palabra. Luego esperas. Una partida de Scrabble toma 45 minutos a una hora.
+Scrabble es estrategia por turnos. Recibes siete fichas. Las miras fijamente. Las reorganizas en tu atril como si resolvieras un rompecabezas. Consideras el estado del tablero, las fichas restantes, los movimientos probables del oponente. Colocas una palabra. Luego esperas. Una partida de Scrabble dura entre 45 minutos y una hora.
 
-Boggle es caos en tiempo real. Todos miran la misma cuadricula de 16 letras simultaneamente. Tienes tres minutos. Encuentra cada palabra que puedas. Ya. No hay orden de turnos. No hay espera. Solo el sonido de lapices garabateando y el panico silencioso de ver la arena caer.
+Boggle es caos en tiempo real. Todos miran la misma cuadrícula de 16 letras a la vez. Tienes tres minutos. Encuentra todas las palabras que puedas. ¡Ya! No hay turnos. No hay espera. Solo el sonido de lápices garabateando y el pánico silencioso de ver la arena caer.
 
-Scrabble premia la profundidad del vocabulario y el posicionamiento estrategico. Boggle premia la velocidad de reconocimiento de patrones y la conciencia espacial. Amo los dos, pero ejercitan partes completamente diferentes del cerebro.`,
+Scrabble premia un vocabulario profundo y la buena colocación. Boggle premia la velocidad, el reconocimiento de patrones y la visión del tablero. Los dos son juegos de palabras y, aun así, se sienten como dos actividades distintas.`,
       },
       {
-        title: 'La Experiencia Social',
-        content: `Aqui los juegos realmente divergen.
+        title: 'La experiencia social',
+        content: `Aquí es donde los juegos se separan de verdad.
 
-Scrabble es un juego para dos a cuatro, pero honestamente es mejor como duelo. Tu y otra persona, encerrados en una batalla intelectual lenta. Hay trash talk, pero sofisticado. "Ah, pones QUIZ sin U? Valiente." Es intimo. Si pierdes, sabes exactamente quien te vencio y como.
+Scrabble es un juego para dos a cuatro, pero creo que es mejor como duelo. Tú y otra persona, encerrados en una batalla intelectual lenta. Hay pullas, pero sofisticadas. "Ah, ¿pones QUESO sin U? Qué valiente." Es íntimo. Si pierdes, sabes exactamente quién te venció y cómo.
 
-Boggle es un juego de fiesta disfrazado de juego de palabras. Seis personas alrededor de la mesa, todos jugando simultaneamente, nadie esperando, el temporizador se acaba y alguien grita "ESA LA TENIA YO!" cuando lees tu lista. En las reuniones familiares latinoamericanas, donde todos hablan al mismo tiempo de todas formas, Boggle se siente como en casa.
+Boggle es un juego de fiesta disfrazado de juego de palabras. Imagina a seis personas alrededor de la mesa: todas juegan a la vez, nadie espera, se acaba el tiempo y alguien grita "¡ESA LA TENÍA YO!" cuando lees tu lista. En una reunión familiar donde todos hablan al mismo tiempo, Boggle se siente como en casa.
 
-Para noche de juegos con amigos que no juegan juegos de palabras regularmente? Boggle, siempre. Para una cita donde ambos piensan que el vocabulario es atractivo? Scrabble.`,
+¿Para una noche de juegos con amigos que no suelen jugar con palabras? Boggle, siempre. ¿Para una cita en la que a los dos les parece atractivo el vocabulario? Scrabble.`,
       },
       {
-        title: 'Versiones Digitales: Lo Bueno, Lo Malo y Lo Monetizado',
-        content: `Ambos juegos se han digitalizado, y aqui las cosas se complican.
+        title: 'Versiones digitales: lo bueno, lo malo y lo monetizado',
+        content: `Ambos juegos se han digitalizado, y aquí las cosas se complican.
 
-La app oficial de Scrabble ha cambiado de manos mas veces de las que puedo contar. La monetizacion es agresiva. Power-ups que basicamente juegan por ti. Se siente como si vendieran atajos a un juego que solo es divertido porque es dificil.
+La licencia móvil de Scrabble pasó de Electronic Arts a Scopely, que lanzó Scrabble GO en 2020. En su propia página, Scopely anuncia [potenciadores llamados Hint, Upgrade, Word Spy y Vortex](https://www.scopely.com/en/games/scrabble-go). Para mi gusto, eso es vender atajos en un juego que solo es divertido porque es difícil.
 
-Words With Friends es basicamente Scrabble Light con los mismos problemas de monetizacion. "Word Radar" que te muestra la mejor jugada? Eso no es una funcion. Es rendirse.
+Words With Friends se parece mucho a Scrabble con otro tablero, y también vende ayuda: [puedes comprar power-ups como Word Radar, Word Clue y Swap+ en plena partida](https://zyngasupport.helpshift.com/hc/en/63-words-with-friends-2/faq/18322-purchasing-powerups/). No quiero una pista de dónde va mi próxima palabra. Encontrarla es el juego.
 
-La historia digital de Boggle es mas desordenada. Las versiones oficiales van de decentes a abandonadas. La verdadera innovacion ocurrio en clones y sucesores espirituales.
+La historia digital de Boggle es más desordenada. Ruzzle tuvo su momento hacia 2013. Scramble With Friends, de Zynga, pasó a llamarse Word Streak, y en 2017 la empresa lanzó Boggle With Friends con licencia oficial.
 
-La mejor experiencia digital de Boggle ahora mismo, y si, estoy sesgado porque escribo para este blog, es LexiClash. Multijugador en tiempo real, desafios diarios, multiples modos de juego. Sin basura de pay-to-win. Y funciona en espanol, que es mas de lo que la mayoria de juegos de palabras pueden decir.`,
+Y está LexiClash, que es el que yo desarrollo: multijugador en tiempo real, desafíos diarios y varios modos de juego, en español y sin pay-to-win.`,
       },
       {
-        title: 'Cual Es Mejor Para Tu Cerebro?',
-        content: `Investigue porque soy ese tipo de persona.
+        title: 'Qué dice la investigación sobre los jugadores de Scrabble',
+        content: `Hay investigación seria sobre los jugadores competitivos de Scrabble. Cuenta algo interesante sobre cómo leen las palabras, y bastante menos sobre lo que una partida casual hace por los demás.
 
-Ambos juegos son legitimamente buenos para la salud cognitiva. La ciencia es bastante clara: los juegos de palabras fortalecen la fluidez verbal, la memoria de trabajo y la velocidad de procesamiento. Pero lo hacen de manera diferente.
+[Un estudio con jugadores competitivos](https://doi.org/10.3758/s13421-011-0137-5) encontró que, al decidir si algo es una palabra, los expertos se apoyan menos en el significado y más en la forma. Su ventaja estaba en habilidades propias de Scrabble, como resolver anagramas. [Un estudio de imagen cerebral](https://doi.org/10.1016/j.cortex.2015.03.015) comparó a 12 expertos en Scrabble con 12 personas que no lo eran: al reconocer palabras, los expertos recurrían a regiones ligadas a la memoria de trabajo y la percepción visual, y no a las que suelen asociarse con recuperar el significado.
 
-Scrabble activa el pensamiento estrategico, la planificacion y la recuperacion profunda de vocabulario. Un estudio de 2014 de la Universidad de Calgary encontro que los jugadores competitivos de Scrabble desarrollan un reconocimiento visual de palabras mejorado.
+Además, la habilidad parece quedarse donde se entrenó. En [una prueba con símbolos en lugar de letras](https://doi.org/10.3389/fnhum.2016.00564), los expertos no fueron ni más rápidos ni más precisos que el grupo de comparación, a pesar de años de práctica.
 
-Boggle golpea mas fuerte en velocidad de procesamiento y reconocimiento rapido de patrones. La presion del tiempo fuerza al cerebro a un modo diferente. No deliberas cuidadosamente; escaneas, conectas y decides en milisegundos.
-
-Mi opinion completamente no cientifica: juega ambos. Scrabble para la quema lenta y profunda. Boggle para el entrenamiento rapido y caotico. Tu cerebro te agradecera la variedad.`,
+Esos estudios tratan de Scrabble, así que no dicen nada sobre Boggle, y ninguno demuestra que un juego de palabras proteja la memoria. Lo que notas en la mesa es más sencillo: Scrabble te pide planificar y Boggle te pide buscar y decidir antes de que caiga la arena. Elige el que te parezca más divertido esta noche.`,
       },
       {
-        title: 'El Techo de Habilidad',
-        content: `Scrabble tiene uno de los techos de habilidad mas altos de cualquier juego de mesa. Los mejores jugadores memorizan todo el diccionario. Las 180,000+ palabras. La brecha entre un jugador casual y uno competitivo es enorme.
+        title: 'El techo de habilidad',
+        content: `Scrabble tiene un techo de habilidad muy alto. Los mejores jugadores memorizan listas enormes de palabras para los torneos, a menudo sin preocuparse por lo que significan. La brecha entre un jugador casual y uno competitivo es enorme.
 
-El techo de habilidad de Boggle es real pero diferente. Definitivamente puedes mejorar en reconocimiento de patrones. Pero el elemento aleatorio en cada sacudida significa que incluso un jugador mas debil puede ocasionalmente vencer a un experto si la cuadricula cae bien.
+El techo de habilidad de Boggle es real pero diferente. Claro que puedes mejorar en reconocimiento de patrones. Pero el azar de cada sacudida hace que incluso un jugador más flojo pueda ganarle alguna vez a un experto si la cuadrícula le favorece.
 
-Esta es la razon por la que Boggle es mejor para juego casual. La brecha de habilidad es mas estrecha, lo que significa que mas personas pueden divertirse. Scrabble contra alguien mucho mejor? Brutal. Estas perdiendo por 200 puntos y no puedes hacer nada. Boggle contra alguien mejor? Todavia puedes encontrar una palabra que se les escapo.`,
+Por eso creo que Boggle es mejor para jugar sin presión. Scrabble contra alguien mucho mejor puede ser brutal: te quedas muy atrás y ya no hay nada que hacer. En Boggle todavía puedes encontrar una palabra que se le escapó al rival.`,
       },
       {
-        title: 'Costo y Accesibilidad',
-        content: `Scrabble fisico: $20-30 dolares (o el equivalente regional), y durara decadas. Necesitas exactamente otra persona dispuesta a sentarse una hora. La barrera de entrada es media.
+        title: 'Costo y accesibilidad',
+        content: `Scrabble físico suele costar un poco más que Boggle y dura décadas. Necesitas al menos otra persona dispuesta a sentarse una hora. La barrera de entrada es media.
 
-Boggle fisico: $10-15 dolares, posiblemente el mejor juego de mesa en relacion calidad-precio. Funciona con cualquier numero de jugadores. La barrera de entrada es baja: si puedes deletrear palabras de tres letras, puedes jugar.
+Boggle físico suele ser la caja más barata de las dos y pueden jugar todos los que alcancen a ver la bandeja. La barrera de entrada es baja: si puedes deletrear palabras de tres letras, puedes jugar.
 
-Digital? Casi todas las versiones tienen monetizacion agresiva que degrada la experiencia. Excepto LexiClash, que por alguna razon todavia cree en principios.
+En las versiones digitales conviene mirar dos cosas antes de elegir: cuántos anuncios ponen y si venden ventajas. LexiClash, que es el que yo desarrollo, no vende ventajas en las partidas en vivo.
 
-Ganador en accesibilidad pura: Boggle. Menor costo, menor barrera de habilidad, mas jugadores, menos compromiso de tiempo.`,
+Ganador en accesibilidad pura: Boggle. Cuesta menos, exige menos nivel, admite más jugadores y ocupa menos tiempo.`,
       },
       {
-        title: 'Entonces Cual Deberias Jugar?',
-        content: `No voy a esquivar la pregunta diciendo "ambos." O sea, deberias jugar ambos. Pero si me obligan:
+        title: 'Entonces, ¿cuál deberías jugar?',
+        content: `No voy a esquivar la pregunta diciendo "los dos". O sea, deberías jugar los dos. Pero si me obligan a elegir:
 
-Juega Scrabble si quieres profundidad. Un juego que puedes estudiar y mejorar durante anos. Si disfrutas la satisfaccion ajedrecistica de una palabra de siete letras perfectamente colocada en un triple.
+Juega Scrabble si quieres profundidad. Si quieres un juego que puedas estudiar y en el que puedas mejorar durante años. Si disfrutas la satisfacción ajedrecística de una palabra de siete letras perfectamente colocada en un triple.
 
-Juega Boggle si quieres intensidad. Un juego que sube tu ritmo cardiaco y pone tu cerebro a toda marcha. Si juegas en grupo. Si tienes 10 minutos, no una hora.
+Juega Boggle si quieres intensidad. Si quieres un juego que se sienta como una carrera. Si juegas en grupo. Si tienes 10 minutos, no una hora.
 
-Juega LexiClash si quieres ambas experiencias en un paquete moderno. Desafios diarios, multijugador en tiempo real, multiples modos. Sin pay-to-win. Y en espanol.
+Juega LexiClash si quieres ambas experiencias en un paquete moderno. Desafíos diarios, multijugador en tiempo real, múltiples modos. Sin pay-to-win. Y en español.
 
-La respuesta real: Boggle y Scrabble no son competidores. Son complementarios. Uno es un sprint, el otro un maraton. Ambos te haran mejor con las palabras. Ambos iniciaran discusiones en reuniones familiares. Ambos valen tu tiempo.`,
+La respuesta real: Boggle y Scrabble no son competidores. Se complementan. Uno es un sprint, el otro un maratón. Los dos pueden provocar discusiones en las reuniones familiares y los dos merecen tu tiempo.`,
       },
       {
-        title: 'Preguntas Frecuentes',
-        content: `Es Boggle mas dificil que Scrabble?
-Diferente tipo de dificil. Scrabble es mas dificil de dominar. Boggle es mas dificil de ejecutar bajo presion. La mayoria encuentra Boggle mas facil para empezar pero Scrabble mas gratificante a largo plazo.
+        title: 'Preguntas frecuentes',
+        content: `¿Es Boggle más difícil que Scrabble?
+Es otro tipo de dificultad. Scrabble es más difícil de dominar y Boggle es más difícil de jugar bien bajo presión. Empezar con Boggle es más fácil; Scrabble da más que aprender a lo largo de los años.
 
-Jugar Boggle o Scrabble realmente te hace mas inteligente?
-Mejoran la fluidez verbal, la memoria de trabajo y la velocidad de procesamiento. Si eso te hace "mas inteligente" depende de tu definicion.
+¿Jugar Boggle o Scrabble realmente te hace más inteligente?
+No tengo pruebas de eso. Los estudios con expertos en Scrabble encontraron ventaja en habilidades del propio juego, como los anagramas, pero no en una prueba parecida con símbolos. Juega porque es divertido.
 
-Cual es el mejor juego gratuito de Boggle online?
-Estoy sesgado, pero LexiClash ofrece una experiencia Boggle gratuita con multijugador en tiempo real. En espanol.
+¿Dónde se puede jugar gratis online?
+Yo desarrollo LexiClash, así que no soy imparcial: es un juego gratuito de cuadrícula al estilo de Boggle, con multijugador en tiempo real y en español.
 
-Es Scrabble bueno para aprender idiomas?
-Increiblemente bueno. El elemento estrategico significa que no solo reconoces palabras sino que piensas en patrones de letras y construccion de palabras. Boggle ayuda con la velocidad de reconocimiento. Usa ambos para aprender idiomas.`,
+¿Es Scrabble bueno para aprender idiomas?
+Puede ser una práctica agradable con palabras que ya has visto, porque te obliga a pensar en la ortografía y en cómo se construyen. Busca las palabras nuevas en un diccionario: el juego no te explica qué significan.`,
       },
     ],
-    backToBlog: 'Volver al Blog',
-    playDaily: 'Prueba el Desafio Diario',
-    startPracticing: 'Jugar Ahora',
+    backToBlog: 'Volver al blog',
+    playDaily: 'Prueba el desafío diario',
+    startPracticing: 'Jugar ahora',
   },
 };

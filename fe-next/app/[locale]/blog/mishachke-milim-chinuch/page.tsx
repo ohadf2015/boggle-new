@@ -16,11 +16,11 @@ const SLUG = 'mishachke-milim-chinuch';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  he: 'משחקי מילים בכיתה: מה קורה כשמורה לעברית מחליפה דף עבודה במשחק',
+  he: 'משחקי מילים בכיתת עברית: שלושה מודלים למורים',
 };
 
 const metaDescriptions: Record<string, string> = {
-  he: 'שלושה מודלים של משחקי מילים בכיתת עברית - דואלים, תחרות כיתה, וגשר בין הבית לבית הספר. מה שמורות בישראל ניסו ומה שעבד.',
+  he: 'שלושה מודלים של משחקי מילים בכיתת עברית: דואלים, תחרות כיתתית וגשר בין הבית לבית הספר. רעיונות לשיעור ומה כדאי לבדוק מראש.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

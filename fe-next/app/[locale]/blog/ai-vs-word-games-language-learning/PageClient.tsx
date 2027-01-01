@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { InlineBannerAd } from '@/components/ads';
 import { BlogPostLayout } from '@/components/blog/BlogPostLayout';
+import { BlogProse } from '@/components/blog/BlogProse';
 import { contentByLocale } from './content';
 
 export default function AiVsWordGamesPageClient(): React.ReactElement {
@@ -27,7 +28,7 @@ export default function AiVsWordGamesPageClient(): React.ReactElement {
       locale={locale}
       backLabel={content.backToBlog}
       category={content.category}
-      title={content.title}
+      title={content.heading ?? content.title}
       subtitle={content.subtitle}
       byline={content.authorName}
       readTime={content.readTime}
@@ -47,7 +48,7 @@ export default function AiVsWordGamesPageClient(): React.ReactElement {
         <div key={`section-${index}`} className="space-y-4">
           {section.title && <h2>{section.title}</h2>}
           {section.content.split('\n\n').map((paragraph, pIndex) => (
-            <p key={`section-${index}-p-${pIndex}`}>{paragraph}</p>
+            <p key={`section-${index}-p-${pIndex}`}><BlogProse text={paragraph} /></p>
           ))}
           {index === 3 && <InlineBannerAd webZone="content-page" className="my-6" />}
         </div>

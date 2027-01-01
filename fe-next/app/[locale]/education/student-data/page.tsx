@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { hreflangAlternates } from '@/lib/seo/hreflang';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { withBodyLocales } from '@/lib/seo/bodyLocales';
 import { educationBreadcrumbJsonLd, educationFaqJsonLd } from '@/lib/seo/educationLanding';
 import {
@@ -90,6 +91,7 @@ export default async function Page({ params }: PageProps) {
           }
         />
       </LandingPage>
+      <EducationFooter />
     </>
   );
 }

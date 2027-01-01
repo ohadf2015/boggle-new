@@ -20,117 +20,130 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'Why Every Teacher Should Have a Word Game in Their Toolkit',
-    subtitle: 'The vocabulary gap is real, the research is compelling, and your students are already gamers — so meet them where they are.',
+    subtitle: 'What the research on games and vocabulary supports, where it runs thin, and how to run a five-minute round that is part of the lesson.',
     category: 'Education',
     readTime: '9 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Former ESL tutor, obsessive word game player, and the person who once convinced a room of skeptical teachers that Boggle counts as assessment.',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `Marcus was a seventh grader in my ESL class, and he hated reading. Every worksheet made him slouch sideways in his chair. His vocabulary scores were bottom quartile. His parents were worried. His teacher was worried. I was worried too. This was the early 2000s, before "engagement" became the teaching buzzword, but I remember thinking: there has to be a different way to reach this kid.
+        content: `Put a letter grid in front of a class and say "five minutes, find as many words as you can." Then listen. Somebody will ask if QUAIL counts. Somebody else will insist that it's a bird, and a third student will want to know how it's spelled.
 
-One afternoon, I pulled out Boggle instead. "Five minutes," I said. "Find as many words as you can. Winner gets a candy bar."
+That's a vocabulary conversation, and nobody had to assign it.
 
-Marcus sat up so fast I thought the chair would tip. He found 23 words. More than any other student. More than me, honestly. And for the first time all semester, he asked a vocabulary question voluntarily: "Is QUAIL a word? Like the bird?"
+I make and play word games, so I'm biased, and I won't tell you that one round of Boggle changes anybody's life. What a round can do is get students handling words, arguing about them and being curious about them, which is hard to get out of a worksheet.
 
-Marcus is in college now, studying communications. I can't claim one Boggle game changed his life. What I can say: it cracked something open. A willingness to engage with words that worksheets never triggered. Since then, I've watched this pattern repeat with dozens of kids. And the neuroscience explains exactly why it works.`,
+The research is encouraging in places and thin in others. This article goes through what a few well-known studies actually found, including one famous number that deserves a big question mark. After that come the practical parts: how to run a round so that it teaches something, how to handle a class with very different levels, and what you can and can't learn from the scores.`,
       },
       {
-        title: 'The vocabulary gap is deeper than you think',
-        content: `By age three, children from high-income families hear about 30 million more words than children from low-income families. Hart and Risley (1995) documented this. The number has been debated, but the core holds: early vocabulary exposure varies wildly by socioeconomic status.
+        title: 'Vocabulary gaps, and a famous number to be careful with',
+        content: `You've probably heard that by age three, children from wealthier families have heard 30 million more words than children from poorer families. The figure comes from [Hart and Risley's study of 42 families](https://www.aft.org/ae/spring2003/hart_risley).
 
-By kindergarten, gaps are already chasm-wide. Biemiller (2003) found first graders' vocabularies ranged from 2,500 to over 8,000 words. This isn't a learning difference. It's a structural inequality that shapes reading, math, and science performance before kids hit second grade.
+It's contested, and you should know that before you put it on a slide. Researchers who [revisited the question in 2019](https://doi.org/10.1111/cdev.13072) reported that their results did not support Hart and Risley's claim. Forty-two families is a small group to stand for a whole society, and the number easily turns into a judgment about parents.
 
-The critical insight: vocabulary knowledge predicts academic success across every subject. A kid who doesn't know "hypothesis" struggles in science. A kid unfamiliar with "inequality" struggles in math. The National Reading Panel (2000) identified vocabulary as one of five essential literacy pillars. Yet most classrooms still teach it as "look up ten words, write sentences." Students pass Friday's quiz and forget by Monday.
+What a teacher can see without any statistic is that students arrive with different words. A student who doesn't know "hypothesis" has a harder time in science. A student who is unsure about "inequality" is stuck in math before the math begins.
 
-What actually works? Repeated exposure in varied contexts. Active engagement. Real use. And for kids especially, play.`,
+The [National Reading Panel](https://www.nichd.nih.gov/publications/pubs/nrp/findings) in the United States treated vocabulary as part of reading comprehension: you can't describe how a student understands a text without looking at the words the student knows.
+
+So it's worth giving words more time than "look up ten, write ten sentences." Students need to meet a word more than once, in more than one place, and have a reason to use it. Play is one way to arrange that.`,
       },
       {
-        title: 'Game-based learning works for vocabulary',
-        content: `The research is stronger than you'd expect. Acquah and Katz (2020) reviewed 30 studies on digital game-based language learning and found significant effects on vocabulary acquisition (effect size d = 0.67, moderate to large).
+        title: 'What the research on game-based learning says',
+        content: `Three reviews are useful here, and all three are more careful than the headlines.
 
-The really interesting finding: Hung et al. (2018) showed students learned vocabulary through word games retained 40% better at a four-week follow-up compared to traditional instruction. Not immediately. A month later.
+[Acquah and Katz](https://doi.org/10.1016/j.compedu.2019.103667) reviewed 26 articles about digital games and second-language learning in students aged 6 to 18. They concluded that games may benefit language acquisition, and also how students feel about learning. Note the "may."
 
-Why? Several mechanisms work together:
+[A 2018 review of 50 studies](https://doi.org/10.1016/j.compedu.2018.07.001) on digital games for language and literacy came to a similar place: using them is feasible, and the studies reported positive results in various areas.
 
-Incidental learning. You're trying to win, not to "study." Vocabulary acquisition happens as a side effect, sidestepping the anxiety explicit instruction triggers. Kids don't feel like they're learning.
+[A 2021 synthesis of 17 papers](https://doi.org/10.17507/tpls.1102.01) asked why games might help foreign-language learners with vocabulary. Among the themes it named were:
 
-Repeated exposure. One Boggle round exposes you to dozens of words, many seen multiple times while scanning the grid. Spaced repetition is one of the most reliable memory principles.
+Motivation. Students want to find the next word, so they keep looking.
 
-Active processing. You're constructing words, testing combinations, deciding which patterns are real. Cognitive scientists call this elaborative encoding. It creates stronger memory traces than passively reading definitions.
+Repetition. The same words and patterns come back, round after round.
 
-Emotional engagement. Winning feels good. Beating a friend feels good. Neuroimaging studies show emotional arousal during encoding strengthens memory formation. This isn't pop psychology. It's how the brain works.`,
+Interactivity. Students build words and test them instead of only reading a definition.
+
+Feedback. The game says at once whether a word counts.
+
+None of this says that every game teaches, or that a game beats a good teacher. The studies covered many kinds of games, and a letter grid is only one of them. Read them as a reason to try it with your own class and see what happens.`,
       },
       {
-        title: 'ESL students get even more from word games',
-        content: `Second-language learning is fundamentally a vocabulary problem. Nation (2006) found you need roughly 8,000-9,000 word families to understand 98% of general English. Most ELL students know far fewer.
+        title: 'Students who are learning English',
+        content: `For students learning English, vocabulary is a long road. [Paul Nation's 2006 estimate](https://doi.org/10.3138/cmlr.63.1.59) is that you need 8,000 to 9,000 word families to understand 98% of the words in written texts, and 6,000 to 7,000 for spoken English. No game gets anyone there alone. Reading, listening and talking do most of the work.
 
-Traditional ESL instruction uses flashcards, word lists, fill-in-the-blank exercises. It treats vocabulary as pure rote memorization. But knowing a word means spelling, pronunciation, meaning, collocations, connotations, and register. A flashcard gives one dimension.
+Knowing a word also has many sides: how it's spelled, how it sounds, what it means, which words it goes with, and when it would sound odd. A flashcard usually shows one or two of those.
 
-Word games hit multiple dimensions simultaneously. When an ELL student plays a timed word-search game, they see spelling, subvocalize pronunciation, access meanings to verify real words, encounter related terms. All under time pressure, which sharpens attention.
+A word game mostly works on spelling and on recalling words quickly. You add the rest by talking. After a round, ask a student to say the word aloud, use it in a sentence, or explain it to the person next to them.
 
-Aghlara and Tamjid (2011) found Iranian EFL learners using word games scored significantly higher on vocabulary tests and reported dramatically lower anxiety. For ELL students already wrestling with language anxiety, that's enormous. I watched it happen: students who froze during oral practice came alive during games. The pressure shifted from "perform correctly in front of everyone" to "find words faster than your classmates." Subtle shift. Big impact.`,
+There's a direct study, too. [Aghlara and Tamjid](https://doi.org/10.1016/j.sbspro.2011.11.275) compared Iranian children who learned English words with a digital game to children taught in the traditional way, and the game group had a significantly higher average vocabulary score. It's one study with one game, so I'd call it a good sign and leave it there.
+
+Be careful with the clock. Time pressure is fun for some students and miserable for others. Start without a timer, or let pairs play against the board instead of against each other, and add the competition later if the class asks for it.`,
       },
       {
         title: 'Making word games work in your classroom',
-        content: `The mistake teachers make: treating games as rewards instead of instruction. "Finish your worksheets, then Boggle" isn't game-based learning. It's bribery with extra steps.
+        content: `A common mistake is treating games as a reward. "Finish your worksheets, then Boggle" is bribery with extra steps, and the students who work slowly never get to play.
 
-What actually works:
+Here's another way to set it up:
 
-Start class with a 5-7 minute round. It activates vocabulary networks and provides a low-stakes entry point where every kid has an equal shot at winning. I'd run a three-minute Boggle warm-up each day using letters tied to that day's vocabulary theme. By day three, kids start arriving early wanting to play before class starts.
+Open the lesson with a 5-7 minute round. It gives latecomers a soft landing and gives everybody something to do. If you can, choose letters that hide a few words from the day's topic.
 
-Introduce new vocabulary through gameplay first. Let kids encounter words in play context, then discuss definitions afterward. Experience first, then formalize. This reverses the typical "learn the definition, then maybe encounter it in the world" pattern.
+Let students meet new words in the game first. They find them, guess what they mean, and then you discuss the definition together. It turns "learn the definition, then maybe see the word one day" the other way around.
 
-Let the game differentiate itself automatically. Struggling kids find three-letter words, advanced kids find six-letter words. Same activity, different challenge. No need for separate worksheets or tracking who gets which version.
+Let the game do the differentiation. Some students find three-letter words, others hunt for six-letter ones. Same board, different goal, and no separate worksheets to prepare.
 
-Pair stronger and weaker students strategically. Peer modeling happens naturally: "Oh, THERMAL is a word. It means relating to heat."
+Think about the pairs. A stronger and a less confident student can work well together, as long as both of them write words down: "Oh, THERMAL is a word. It means relating to heat."
 
-Spend five minutes post-game discussing interesting words. This consolidates incidental learning into explicit knowledge.`,
+Keep five minutes at the end. Ask who found a word nobody else had, and who saw one they didn't know. I'd cut the round short before I cut this part, because this is where the meanings come in.`,
       },
       {
-        title: 'The natural differentiation problem solved',
-        content: `Classroom ability ranges kill traditional vocabulary instruction. Everyone gets the same word list. Gifted students bored, struggling students frustrated.
+        title: 'One board, many levels',
+        content: `Every class has a range of levels, and a single word list fits only the middle of it. Some students are bored, others are lost.
 
-Word games solve this without extra prep. In Boggle or LexiClash, the game scales to the player. A student with limited vocabulary finds THE, CAT, RAN. An advanced student finds THEREIN, CATCHER, STRANGE. Both engaged, both challenged.
+A letter grid is more forgiving. In Boggle or LexiClash everyone looks at the same letters, and each player works with the words they know. One student finds THE, CAT and RAN. Another finds CATCHER and STRANGE. Both have something real to write down, and nobody had to be handed the "easy" version.
 
-Rosas et al. (2003) found game-based instruction especially helped students with attention difficulties. Time pressure and competition engage in ways worksheets cannot.
+That doesn't mean everybody will love it. In [a large study in Chile](https://doi.org/10.1016/S0360-1315%2802%2900099-4), 1,274 pupils from poor schools took part, and some of them played educational games for about 30 hours over three months. Their teachers reported better motivation. But the pupils who played did not learn more than the comparison group inside the same schools. Keep both halves of that result in mind: engagement is valuable, and it isn't the same as learning.
 
-I taught a student with dyslexia who struggled terribly with reading but consistently beat classmates at word games. The visual-spatial scanning required in a letter grid tapped her cognitive strengths rather than her weaknesses. Her confidence in that context gradually transferred to other language tasks. Games reveal abilities traditional assessment misses.
+For a student who reads slowly or gets tired by dense text, a grid can be welcome or it can be one more wall of letters. Ask, and adjust. Larger print, a smaller grid, no clock, a partner who writes, or points for the most interesting word and not for the longest list all change the game.
 
-This is crucial for inclusion. A kid who has failed every reading assessment might discover they have a real gift for pattern-finding and spatial reasoning through games. Word games can be the entry point to literacy for students who've only experienced language as a source of shame.`,
+It also helps to change what winning means. Try "the team with the most words nobody else found" one week and "the best sentence using a word from the board" the next. Different students will shine.`,
       },
       {
-        title: 'Word games are assessment',
-        content: `Administrators ask: "How do you grade this?"
+        title: 'What a round can tell you',
+        content: `"How do you grade this?" is a fair question. My answer: I wouldn't grade it. I'd use it to notice things.
 
-More easily than you think. One five-minute round gives you vocabulary breadth (how many words found), vocabulary depth (did they find only high-frequency words or rare ones), spelling patterns (immediate insight into errors), strategic thinking (do they scan systematically or randomly), and growth over time (track scores across sessions to see real vocabulary gains).
+One five-minute round gives you a few clues. How many words did the student write? Were they all very common, or did a rare one turn up? Which spelling mistakes keep coming back? Does the student search the board in some order, or jump around?
 
-Digital games like LexiClash log everything automatically. No grading required. The key insight: word games don't replace assessment. They are assessment, formative and continuous, capturing data traditional tests miss. A student who finds PHOTOSYNTHESIS in a grid knows that word differently than one who circles it on a multiple-choice test.`,
+A clue is not a measurement. The letters were different last week, the student may have been tired, and some people simply freeze when a clock is running. Look at several rounds before you decide anything, and compare a student with their own earlier rounds and not with the rest of the class.
+
+Digital games save you some paper. After a classroom game in LexiClash you can see the results and the words that were found, which makes it easier to choose what to talk about next. Paper lists have an advantage of their own: you see the words the student tried that were wrong, and those are often the most interesting ones.
+
+Whatever you use, keep your regular assessment. A game shows which words a student could spot and spell under those conditions. Whether the student understands the word and can use it in writing needs a separate look.`,
       },
       {
-        title: 'Physical vs. digital: two strategies, one goal',
-        content: `Physical games (Boggle, Scrabble tiles) offer tactile memory, natural social dynamics, and zero tech dependency. Digital games offer instant word validation, automatic difficulty scaling, data tracking, multilingual support, and accessibility features.
+        title: 'Paper or screen?',
+        content: `Physical games (Boggle, Scrabble tiles, a grid drawn on the board) need no devices, no accounts and no Wi-Fi. Students sit around a table, touch the letters and argue about the rules, which is half the fun.
 
-Use physical games for collaborative, social activities. Use digital games for individual practice and assessment. They complement each other perfectly.
+Digital games check words instantly, keep the score, and let everyone start at the same moment. They're handy for individual practice and for a class that is spread out.
 
-LexiClash specifically matters because it supports six languages: Hebrew, English, Swedish, Japanese, Spanish, and Russian. In diverse 2026 classrooms, ELL kids can build confidence playing in their home language, then switch to English for challenge. Same mechanic, transferable skills. Real-time multiplayer means peer modeling and natural differentiation happening simultaneously. The daily challenge creates a shared reference point where kids arrive already discussing the day's puzzle. The scoring rewards both breadth (many short words) and depth (fewer long words), so different learners feel successful.
+I'd use the table for group work and the screen for quick warm-ups. Mixing them is fine.
 
-Is one platform a complete vocabulary program? No. But alongside direct instruction, wide reading, and classroom discussion, word games fill a real gap: engaged, repeated, emotionally positive vocabulary encounters that kids actually want to do again and again.
+LexiClash, the game I work on, has boards in six languages: Hebrew, English, Swedish, Japanese, Spanish, and Russian. In a class where several languages are spoken at home, a student can play a round in the language they know best and then try one in English. It's also a nice moment to let that student be the expert for once. The daily challenge gives everyone the same puzzle on the same day, so there's something to compare when they walk in.
 
-The real test of any educational tool isn't whether it teaches. The real test: do they want to come back?
+Is any of this a complete vocabulary program? No. Put it next to direct teaching, plenty of reading, and conversation.
 
-Marcus did.`,
+If you want to try it tomorrow, here's the small version. Draw a 4x4 grid on the board. Give the class four minutes, in pairs. Collect the words, choose two that not everyone knows, and talk about them. Next week, do it again and see whether those two words come back.`,
       },
       {
         content: `Sources:
-- Hart, B. & Risley, T.R. — "Meaningful Differences in the Everyday Experience of Young American Children" (1995)
-- Biemiller, A. — "Vocabulary: Needed if more children are to read well" (Reading Psychology, 2003)
-- National Reading Panel — "Teaching Children to Read" (2000)
-- Acquah, E.O. & Katz, H.T. — "Digital game-based L2 learning outcomes for primary through high-school students" (Computers & Education, 2020)
-- Hung, H.T. et al. — "Effect of game-based learning on vocabulary acquisition" (British Journal of Educational Technology, 2018)
-- Nation, I.S.P. — "How large a vocabulary is needed for reading and listening?" (Canadian Modern Language Review, 2006)
-- Aghlara, L. & Tamjid, N.H. — "The effect of digital games on Iranian children's vocabulary retention" (Procedia, 2011)
-- Rosas, R. et al. — "Beyond Nintendo: Design and assessment of educational video games" (Computers & Education, 2003)`,
+- [Hart & Risley: The Early Catastrophe, the 30 Million Word Gap by Age 3, American Educator (2003)](https://www.aft.org/ae/spring2003/hart_risley)
+- [Sperry and colleagues: a re-examination of the 30 million word gap, Child Development (2019)](https://doi.org/10.1111/cdev.13072)
+- [National Reading Panel: findings, NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [Acquah & Katz: digital game-based second-language learning, 26 articles, Computers & Education (2020)](https://doi.org/10.1016/j.compedu.2019.103667)
+- [Hung and colleagues: review of 50 studies on digital games in language learning, Computers & Education (2018)](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [Rasti-Behbahani: why digital games can help vocabulary learning, Theory and Practice in Language Studies (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Nation: How Large a Vocabulary Is Needed for Reading and Listening?, Canadian Modern Language Review (2006)](https://doi.org/10.3138/cmlr.63.1.59)
+- [Aghlara & Tamjid: digital games and Iranian children's vocabulary, Procedia (2011)](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [Rosas and colleagues: Beyond Nintendo, Computers & Education (2003)](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'Back to Blog',
@@ -139,135 +152,130 @@ Marcus did.`,
   },
   he: {
     title: 'למה כל מורה צריך משחק מילים בארגז הכלים שלו',
-    subtitle: 'הפער באוצר המילים הוא אמיתי, המחקר משכנע, והתלמידים שלכם כבר גיימרים — אז תפגשו אותם במגרש שלהם.',
+    subtitle: 'מה המחקר על משחקים ואוצר מילים באמת תומך בו, איפה הוא דל, ואיך מריצים סיבוב של חמש דקות שהוא חלק מהשיעור.',
     category: 'חינוך',
     readTime: 'זמן קריאה: 12 דקות',
     authorName: 'Ohad Fisher',
-    authorBio: 'מורה לאנגלית כשפה שנייה לשעבר, שחקן משחקי מילים אובססיבי, והאדם שפעם שכנע חדר מלא מורות סקפטיות שבוגל נחשב כהערכה.',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `תנו לי לספר לכם על מרקוס. הוא היה תלמיד בכיתה ז' בשיעור האנגלית שלי כשהייתי מורה פרטי, והוא שנא קריאה. שנא. כל פעם שחילקתי דף עבודה, הוא שקע כל כך נמוך בכיסא שהוא היה כמעט אופקי. ציוני אוצר המילים שלו היו ברבעון התחתון. ההורים שלו היו מודאגים. המורה שלו הייתה מודאגת. אני הייתי מודאג.
+        content: `שימו רשת אותיות מול כיתה ותגידו: "חמש דקות, כמה שיותר מילים." ואז תקשיבו. מישהו ישאל אם "שליו" זו מילה. מישהי אחרת תתעקש שזו ציפור, ותלמיד שלישי ירצה לדעת איך כותבים את זה.
 
-ואז אחר צהריים אחד, באימפולס, הוצאתי סט בוגל במקום דף העבודה הרגיל. "חמש דקות," אמרתי. "מצאו כמה שיותר מילים. מי שמוצא הכי הרבה מקבל שוקולד."
+הרגע התחילה שיחה על אוצר מילים, ואף אחד לא נתן אותה כשיעורי בית.
 
-מרקוס התיישב כל כך מהר שחשבתי שהכיסא הולך להתהפך.
+אני בונה משחקי מילים ומשחק בהם, אז אני משוחד, ולא אספר לכם שסיבוב אחד משנה למישהו את החיים. מה שסיבוב כן יכול לעשות הוא לגרום לתלמידים לגעת במילים, להתווכח עליהן ולהסתקרן. מדף עבודה קשה לקבל את זה.
 
-הוא מצא 23 מילים בחמש דקות. יותר מכל תלמיד אחר. יותר ממני, בכנות. ולראשונה כל הסמסטר, הוא שאל אותי שאלת אוצר מילים מרצון: "האם QUAIL זו מילה? כמו הציפור?"
-
-זה היה לפני שמונה שנים. מרקוס בקולג' עכשיו, לומד תקשורת. הייתי רוצה לספר לכם שמשחק בוגל אחד שינה את חייו, אבל זה לא יהיה כנה. מה שאני יכול לספר לכם הוא שזה פתח משהו — נכונות לעסוק במילים שדפי עבודה מעולם לא הצליחו לעורר.`,
+המחקר מעודד במקומות מסוימים ודל באחרים. נעבור כאן על מה שכמה מחקרים ידועים מצאו בפועל, כולל מספר מפורסם אחד שמגיע לו סימן שאלה גדול, ומשם לחלק המעשי.`,
       },
       {
-        title: 'פער אוצר המילים: משבר שמסתתר לעין',
-        content: `לפני שנדבר על פתרונות, בואו נדבר על הבעיה. כי הפער באוצר המילים בחינוך הוא באמת מדאיג, והוא הולך ומחמיר.
+        title: 'פערים באוצר מילים, ומספר מפורסם שכדאי להיזהר איתו',
+        content: `כנראה שמעתם שעד גיל שלוש ילדים ממשפחות מבוססות שומעים 30 מיליון מילים יותר מילדים ממשפחות עניות. המספר מגיע מ[מחקר של הארט וריסלי על 42 משפחות](https://www.aft.org/ae/spring2003/hart_risley).
 
-עד גיל שלוש, ילדים ממשפחות בעלות הכנסה גבוהה נחשפים לכ-30 מיליון מילים יותר מילדים ממשפחות בעלות הכנסה נמוכה. זה הממצא המפורסם של "פער 30 מיליון המילים" ממחקר הארט וריסלי משנת 1995. בעוד שהמספר המדויק שנוי במחלוקת, הממצא המרכזי נשאר: חשיפה מוקדמת לאוצר מילים משתנה באופן דרמטי לפי מעמד סוציו-אקונומי.
+הוא שנוי במחלוקת, וכדאי לדעת את זה לפני ששמים אותו על שקף. חוקרים ש[בדקו את השאלה מחדש ב-2019](https://doi.org/10.1111/cdev.13072) דיווחו שהתוצאות שלהם לא תומכות בטענה. 42 משפחות הן קבוצה קטנה מכדי לייצג חברה שלמה, והמספר הזה הופך בקלות לשיפוט של הורים.
 
-עד שילדים נכנסים לבית הספר, הפערים כבר משמעותיים. מחקר של בימילר (2003) מצא שגודל אוצר המילים של תלמידי כיתה א' נע בין כ-2,500 מילים לעד 8,000 מילים. זה לא פער — זה תהום.
+מה שמורה רואה גם בלי סטטיסטיקה הוא שתלמידים מגיעים לכיתה עם מילים שונות. תלמיד שלא מכיר את המילה "השערה" יתקשה יותר במדעים. תלמיד שלא בטוח מה זה "אי-שוויון" נתקע במתמטיקה עוד לפני שהגיע למתמטיקה.
 
-וההדגשה: ידע באוצר מילים הוא אחד המנבאים החזקים ביותר להצלחה אקדמית בכל המקצועות, לא רק בשפה. תלמיד שלא מכיר את המילה "השערה" יתקשה במדע. תלמיד שלא מבין "אי-שוויון" יתקשה במתמטיקה. אוצר מילים הוא התשתית הבלתי נראית של למידה.`,
+[הפאנל הלאומי לקריאה](https://www.nichd.nih.gov/publications/pubs/nrp/findings) בארצות הברית התייחס לאוצר מילים כחלק מהבנת הנקרא: אי אפשר לתאר איך תלמיד מבין טקסט בלי להסתכל על המילים שהוא מכיר. לכן שווה לתת למילים יותר זמן מאשר "חפשו עשר מילים במילון וכתבו עשרה משפטים".`,
       },
       {
-        title: 'המחקר: למידה מבוססת משחקים באמת עובדת',
-        content: `נו, אני יודע. "למידה מבוססת משחקים" הפכה למילת באזז כל כך גדולה שהיא כמעט חסרת משמעות. כל סטארטאפ אדטק טוען שהמוצר שלו "מגיימיפיי" את הלמידה. רובם פשוט הוסיפו מערכת נקודות לדף עבודה.
+        title: 'מה אומר המחקר על למידה ממשחקים',
+        content: `"למידה מבוססת משחקים" הפכה לסיסמה שחוקה, שכמעט איבדה את המשמעות שלה. הרבה מוצרים פשוט מוסיפים ניקוד לדף עבודה. אז כדאי לבדוק מה כתוב במחקרים עצמם.
 
-אבל המחקר על משחקי מילים אמיתיים — לא דפי עבודה מגוימפיים, אלא משחקים אמיתיים שבהם מניפולציה לשונית היא המשחק עצמו — הוא חזק להפתיע.
+[אקווה וכץ](https://doi.org/10.1016/j.compedu.2019.103667) סקרו 26 מאמרים על משחקים דיגיטליים ולמידת שפה שנייה אצל תלמידים בני 6 עד 18. המסקנה שלהם: משחקים עשויים לתרום לרכישת השפה וגם ליחס שלהם ללמידה. שימו לב למילה "עשויים".
 
-מטא-אנליזה של אקווה וכץ (2020), שפורסמה ב-Computers & Education, סקרה 30 מחקרים על למידת שפה מבוססת משחקים דיגיטליים ומצאה השפעות חיוביות משמעותיות על רכישת אוצר מילים. גודל ההשפעה היה בינוני עד גדול (d = 0.67).
+[סקירה של 50 מחקרים מ-2018](https://doi.org/10.1016/j.compedu.2018.07.001) על משחקים דיגיטליים בלימוד שפה ואוריינות הגיעה למקום דומה: אפשר להשתמש בהם, והמחקרים דיווחו על תוצאות חיוביות בתחומים שונים.
 
-מחקר של הונג ושותפיו (2018) מצא שתלמידים שלמדו אוצר מילים דרך משחקי מילים הראו שימור טוב יותר ב-40% במעקב של ארבעה שבועות, בהשוואה לתלמידים שלמדו בהוראה מסורתית.
+ולמה זה עשוי לעבוד? [סיכום של 17 מאמרים מ-2021](https://doi.org/10.17507/tpls.1102.01) על לומדי שפה זרה מנה כמה גורמים: מוטיבציה (רוצים למצוא את המילה הבאה), חזרה (אותן מילים ואותם דפוסים חוזרים), אינטראקטיביות (בונים מילים ובודקים אותן) ומשוב (המשחק אומר מיד אם המילה תקפה).
 
-למה? החוקרים מצביעים על כמה מנגנונים: למידה אגבית: אתה לא מנסה "ללמוד" אוצר מילים, אתה מנסה לנצח. חשיפה חוזרת: סיבוב בודד עשוי לחשוף תלמיד לעשרות מילים. עיבוד פעיל: אתה בונה מילים באופן אקטיבי. ומעורבות רגשית: לנצח מרגיש טוב, ורגשות חיוביים מחזקים את גיבוש הזיכרון.`,
+שום דבר מזה לא אומר שכל משחק מלמד, או שמשחק עדיף על מורה טוב. המחקרים עסקו בהרבה סוגי משחקים, ורשת אותיות היא רק אחד מהם.`,
       },
       {
-        title: 'אנגלית כשפה שנייה: איפה משחקי מילים באמת זורחים',
-        content: `אם משחקי מילים יעילים לדוברי שפת אם, הם אפילו יותר חזקים ללומדי אנגלית כשפה שנייה.
+        title: 'תלמידים שלומדים אנגלית',
+        content: `למי שלומד אנגלית כשפה שנייה, אוצר מילים הוא דרך ארוכה. לפי [ההערכה של פול ניישן מ-2006](https://doi.org/10.3138/cmlr.63.1.59), כדי להבין 98% מהמילים בטקסט כתוב צריך להכיר 8,000 עד 9,000 משפחות מילים, ובאנגלית מדוברת 6,000 עד 7,000. אף משחק לא יביא לשם לבדו. את רוב העבודה עושות קריאה, האזנה ושיחה.
 
-למידת שפה שנייה היא ביסודה בעיית אוצר מילים. דקדוק חשוב, הגייה חשובה, אבל המחסום הגדול ביותר לשליטה בשפה הוא גודל אוצר המילים. מחקר של ניישן (2006) קבע שצריך לדעת כ-8,000-9,000 משפחות מילים כדי להבין 98% מאנגלית כתובה כללית. רוב תלמידי אנגלית כשפה שנייה יודעים הרבה פחות.
+גם להכיר מילה אחת זה הרבה דברים: איך כותבים אותה, איך היא נשמעת, מה היא אומרת, עם אילו מילים היא הולכת ומתי היא תישמע מוזר. כרטיסייה מראה בדרך כלל צד אחד או שניים.
 
-הוראת אוצר מילים מסורתית באנגלית כשפה שנייה מתועדת כמשעממת. כרטיסיות, רשימות מילים, תרגילי השלמת חסר — שיטות אלה מתייחסות ללמידת אוצר מילים כשינון. ובעוד ששינון מסוים הכרחי, הוא אינו מספיק לידע מילוני עמוק.
+משחק מילים עובד בעיקר על האיות ועל השליפה המהירה. את השאר מוסיפים בדיבור: אחרי הסיבוב בקשו מתלמיד לומר את המילה בקול, לשים אותה במשפט או להסביר אותה למי שיושב לידו.
 
-משחקי מילים מתמודדים עם מספר ממדים בו-זמנית. שקלו מה קורה כשתלמיד אנגלית כשפה שנייה משחק משחק חיפוש מילים מתוזמן: הם רואים את האיות, מצלילים את ההגיות בלב, ניגשים למשמעויות כדי לוודא שהמילים אמיתיות, ונתקלים במילים בקרבה למילים אחרות.
+יש גם מחקר ישיר בנושא. [אגלרה ותמג'יד](https://doi.org/10.1016/j.sbspro.2011.11.275) השוו בין ילדים באיראן שלמדו מילים באנגלית בעזרת משחק דיגיטלי לבין ילדים שלמדו בשיטה המסורתית. הציון הממוצע באוצר מילים היה גבוה באופן מובהק בקבוצת המשחק. זה מחקר אחד על משחק אחד, סימן טוב ולא יותר.
 
-מחקר של אגלרה ותמג'יד (2011) מצא שלומדי אנגלית כשפה זרה איראניים שהשתמשו במשחקי מילים הציגו ציונים גבוהים משמעותית ודיווחו על רמות חרדה נמוכות באופן דרמטי. עבור תלמידים שחווים חרדת שפה, הפחתת הלחץ היא בעצמה יתרון למידה.`,
+ותיזהרו עם השעון. לחץ זמן הוא כיף לחלק מהתלמידים וסיוט לאחרים. התחילו בלי טיימר, או תנו לזוגות לשחק נגד הלוח ולא זה נגד זה.`,
       },
       {
-        title: 'יישום בכיתה: מה באמת עובד',
-        content: `מספיק תיאוריה. בואו נדבר מעשה. איך באמת משתמשים במשחקי מילים בכיתה בלי שזה יהפוך לכאוס?
+        title: 'משחקי מילים בכיתה: איך עושים את זה',
+        content: `מספיק תיאוריה. איך מריצים סיבוב בלי שהשיעור יהפוך לכאוס?
 
-ראיתי הרבה מורים מנסים ונכשלים, והכישלונות כמעט תמיד נובעים מאותה טעות: להתייחס למשחק כפרס ולא כהוראה. "אם תסיימו את דפי העבודה, תוכלו לשחק בוגל" זו לא למידה מבוססת משחקים. זה שוחד עם צעדים נוספים.
+הטעות הנפוצה היא להתייחס למשחק כפרס. "אם תסיימו את דפי העבודה, תוכלו לשחק בוגל" זה שוחד בתחפושת, ומי שעובד לאט אף פעם לא מגיע לשחק.
 
-מה שעובד:
+הנה דרך אחרת:
 
-חימום מובנה, חמש עד שבע דקות: התחילו שיעור עם סיבוב מהיר של משחק מילים. זה מפעיל רשתות אוצר מילים, מערב תלמידים מיד, ומספק נקודת כניסה בלחץ נמוך.
+חימום של חמש עד שבע דקות. פתחו את השיעור בסיבוב קצר. מי שמאחר נכנס ברכות, ולכולם יש מה לעשות. אם אפשר, בחרו אותיות שמסתירות כמה מילים מנושא היום.
 
-שנית, הציגו אוצר מילים דרך משחקים. במקום להציג מילים חדשות ברשימה, הציגו אותן דרך משחק קודם. תנו לתלמידים להיתקל במילים בהקשר של משחק, ואז דונו בהגדרות אחר כך.
+מילים חדשות דרך המשחק. תנו לתלמידים למצוא אותן ולנחש מה הן אומרות, ורק אז דברו יחד על ההגדרה.
 
-שלישית, אתגרים מותאמים. כאן משחקי מילים באמת עולים על הוראה מסורתית. ברשת מתוזמנת, תלמידים מתקשים יכולים למצוא מילים בנות שלוש אותיות בעוד תלמידים מתקדמים מחפשים מילים בנות שש. כולם עושים את אותה פעילות ברמה שלהם.
+אתגר לפי רמה. באותו לוח תלמיד אחד מחפש מילים בנות שלוש אותיות ותלמיד אחר רודף אחרי מילים בנות שש. אותה פעילות, יעד שונה, בלי להכין דפים נפרדים.
 
-רביעית, משחק שיתופי. זווגו תלמיד חזק עם חלש. הם מחפשים יחד, והתלמיד החזק מדגמן ידע אוצר מילים באופן טבעי.
+עבודה בזוגות. תלמיד חזק ותלמיד בטוח פחות יכולים לעבוד יפה יחד, כל עוד שניהם כותבים מילים.
 
-ולבסוף, רפלקציה. אחרי המשחק, הקדישו חמש דקות לדיון במילים מעניינות. "מישהו מצא מילה שלא הכיר? מה היא? מה לדעתכם היא אומרת?"`,
+ולבסוף, שיחה. השאירו חמש דקות. "מישהו מצא מילה שלא הכיר? מה לדעתכם היא אומרת?" אם הזמן לוחץ, קצרו את המשחק ולא את השיחה, כי כאן נכנסת המשמעות.`,
       },
       {
-        title: 'הוראה מותאמת: לפגוש כל תלמיד',
-        content: `אחד האתגרים הגדולים ביותר בכל כיתה הוא מגוון רמות היכולת. בכיתה טיפוסית, יש תלמידים שקוראים שתי רמות מעל ושתי רמות מתחת לבני גילם. הוראת אוצר מילים מסורתית — כולם מקבלים אותה רשימה — נכשלת בשני הקצוות.
+        title: 'לוח אחד, הרבה רמות',
+        content: `בכל כיתה יש טווח של רמות, ורשימת מילים אחת מתאימה רק לאמצע. חלק משתעממים וחלק הולכים לאיבוד.
 
-משחקי מילים פותרים בעיה זו באלגנטיות.
+רשת אותיות סלחנית יותר. בבוגל או בלקסיקלאש כולם מסתכלים על אותן אותיות, וכל אחד עובד עם המילים שהוא מכיר. תלמיד אחד ימצא מילים קצרות ונפוצות, אחר ימצא ארוכות ונדירות. לשניהם יש מה לכתוב, ואף אחד לא קיבל את "הגרסה הקלה".
 
-במשחק כמו בוגל או לקסיקלאש, האתגר מתאים את עצמו אוטומטית לרמת השחקן. תלמיד עם אוצר מילים מוגבל ימצא מילים קצרות ונפוצות. תלמיד עם אוצר מילים מתקדם ימצא מילים ארוכות ונדירות. שני התלמידים מעורבים, שניהם מאותגרים, ואף אחד לא משועמם או מתוסכל.
+זה לא אומר שכולם ילמדו יותר. [במחקר גדול בצ'ילה](https://doi.org/10.1016/S0360-1315%2802%2900099-4) השתתפו 1,274 תלמידים מבתי ספר עניים, וחלקם שיחקו במשחקים לימודיים כ-30 שעות לאורך שלושה חודשים. המורים דיווחו על מוטיבציה טובה יותר. אבל התלמידים ששיחקו לא למדו יותר מקבוצת ההשוואה באותם בתי ספר. שווה לזכור את שני החצאים: מעורבות היא דבר טוב, והיא לא אותו דבר כמו למידה.
 
-חוקרי חינוך קוראים לזה הוראה "מותאמת טבעית". בואו נהיה כנים, זה נדיר בחינוך ולא דורש הכנה נוספת מהמורה.
+לתלמיד שקורא לאט או מתעייף מטקסט צפוף, הרשת יכולה להיות הפוגה או עוד קיר של אותיות. תשאלו אותו ותתאימו: אותיות גדולות, רשת קטנה, משחק בלי שעון, או שותף שכותב.
 
-לתלמידים עם לקויות למידה, משחקי מילים מציעים יתרונות נוספים. מחקר של רוזאס ושותפיו (2003) מצא שהוראה מבוססת משחקים הייתה יעילה במיוחד לתלמידים עם קשיי קשב.
-
-הייתה לי תלמידה עם דיסלקסיה שהתקשתה מאוד עם מטלות קריאה אבל עלתה באופן עקבי על חבריה לכיתה במשחקי מילים. הסריקה החזותית-מרחבית הנדרשת ברשת אותיות ניצלה את החוזקות הקוגניטיביות שלה. הביטחון שלה בהקשר הזה עבר בהדרגה למטלות שפה אחרות.`,
+אפשר גם לשנות את ההגדרה של ניצחון. שבוע אחד מנצחת הקבוצה עם הכי הרבה מילים שאף אחד אחר לא מצא, ובשבוע הבא המשפט הכי טוב עם מילה מהלוח. בכל פעם יזרחו תלמידים אחרים.`,
       },
       {
-        title: 'הערכה דרך משחק: כן, זה נחשב',
-        content: `כאן אני בדרך כלל מקבל התנגדות ממנהלים: "זה נחמד, אבל איך מעריכים את זה?"
+        title: 'מה סיבוב אחד יכול לספר לכם',
+        content: `"נחמד, אבל איך נותנים על זה ציון?" שאלה הוגנת. התשובה שלי: לא הייתי נותן ציון. הייתי משתמש בזה כדי לשים לב לדברים.
 
-שאלה הוגנת. והתשובה: יותר קל ממה שחושבים.
+סיבוב של חמש דקות נותן כמה רמזים:
 
-משחקי מילים מייצרים נתונים ניתנים לצפייה ומדידה. בסיבוב יחיד של חמש דקות, אפשר להעריך:
+כמה מילים התלמיד כתב?
 
-כמה מילים התלמיד מצא? זה מודד ישירות גודל אוצר מילים פרודוקטיבי.
+האם כולן נפוצות, או שהופיעה גם אחת נדירה?
 
-מה איכות המילים? האם מצאו רק מילים נפוצות, או שניגשו לאוצר מילים נדיר ומתוחכם יותר?
+אילו שגיאות כתיב חוזרות שוב ושוב?
 
-במשחקים שבהם תלמידים כותבים את המילים שלהם, מקבלים תובנה מיידית לגבי דפוסי איות.
+האם הוא סורק את הלוח בסדר כלשהו, או קופץ ממקום למקום?
 
-ואפשר לעקוב אחרי ציונים לאורך מספר מפגשים. צמיחה באוצר מילים הופכת נראית באופן שמבחנים סטנדרטיים, שנערכים פעמיים בשנה, לא יכולים לתפוס.
+רמז הוא לא מדידה. בשבוע שעבר היו אותיות אחרות, אולי התלמיד היה עייף, ויש אנשים שפשוט קופאים מול שעון. הסתכלו על כמה סיבובים לפני שאתם מסיקים משהו, והשוו תלמיד לעצמו ולא לכיתה.
 
-משחקי מילים דיגיטליים כמו לקסיקלאש מקלים על זה עוד יותר על ידי מעקב אוטומטי אחרי ציונים, מילים שנמצאו ורמות קושי.
+משחקים דיגיטליים חוסכים קצת נייר. אחרי משחק כיתתי בלקסיקלאש אפשר לראות את התוצאות ואת המילים שנמצאו, וקל יותר לבחור על מה לדבר. לנייר יש יתרון משלו: רואים גם את המילים השגויות שהתלמיד ניסה, ולפעמים הן המעניינות ביותר.
 
-התובנה המרכזית למנהלים היא זו: משחקי מילים לא מחליפים הערכה. הם הם ההערכה — הערכה מעצבת, רציפה, בלחץ נמוך שלוכדת נתונים שמבחנים מסורתיים מפספסים.`,
+ובכל מקרה, השאירו את ההערכה הרגילה שלכם. המשחק מראה אילו מילים התלמיד זיהה ואיית. אם הוא מבין אותן ויודע להשתמש בהן, צריך לבדוק בנפרד.`,
       },
       {
-        title: 'דיגיטלי מול אנלוגי: האם הפורמט משנה?',
-        content: `האם להשתמש במשחקי לוח פיזיים או באפליקציות דיגיטליות? התשובה הכנה: שניהם, וזה תלוי במטרות.
+        title: 'נייר או מסך?',
+        content: `משחקים פיזיים (אריחי סקרבל, בוגל, רשת שמציירים על הלוח) לא דורשים מכשירים, חשבונות או Wi-Fi. יושבים סביב שולחן, נוגעים באותיות ומתווכחים על החוקים, וזה חצי מהכיף.
 
-משחקי מילים פיזיים (אריחי סקרבל, סטי בוגל, חיפושי מילים מודפסים) מציעים יתרונות: הם מישושיים. לתלמידים צעירים במיוחד, טיפול פיזי באריחי אותיות יוצר אסוציאציות זיכרון חזקות יותר. הם חברתיים כברירת מחדל. הם לא דורשים טכנולוגיה.
+משחקים דיגיטליים בודקים מילים מיד, סופרים ניקוד ומאפשרים לכולם להתחיל באותו רגע.
 
-משחקי מילים דיגיטליים מציעים יתרונות אחרים: אימות מיידי, התאמת קושי אוטומטית, איסוף נתונים, תמיכה רב-לשונית ונגישות.
+אני הייתי משתמש בשולחן לעבודה בקבוצות ובמסך לחימום קצר ולתרגול אישי. אפשר לערבב.
 
-ההמלצה שלי: השתמשו במשחקים פיזיים לפעילויות חברתיות ושיתופיות ובמשחקים דיגיטליים לתרגול אישי והערכה. שני הפורמטים משלימים זה את זה יפה.
+בלקסיקלאש, המשחק שאני עובד עליו, יש לוחות בשש שפות: עברית, אנגלית, שוודית, יפנית, ספרדית ורוסית. בכיתה שבה מדברים כמה שפות בבית, תלמיד יכול לשחק סיבוב בשפה שהוא הכי חזק בה ואז לנסות באנגלית. זו גם הזדמנות לתת לו להיות המומחה פעם אחת.
 
-לקסיקלאש, למשל, תומך בעברית, אנגלית, שוודית, יפנית, ספרדית ורוסית. בכיתה מגוונת — שהיא רוב הכיתות ב-2026 — זה משנה. תלמיד יכול לשחק בשפת האם שלו לבניית ביטחון, ואז לעבור לאנגלית לאתגר.
+האם זו תוכנית שלמה ללימוד אוצר מילים? לא. זה משהו ששמים ליד הוראה ישירה, הרבה קריאה ושיחה.
 
-זה המבחן האמיתי של כל כלי חינוכי. לא "האם זה מלמד?" אלא "האם הם רוצים לחזור?"
-
-מרקוס רצה. וזה מה שאני חוזר אליו שוב ושוב.`,
+רוצים לנסות מחר? הנה הגרסה הקטנה. ציירו רשת 4x4 על הלוח, תנו ארבע דקות בזוגות, אספו את המילים, בחרו שתיים שלא כולם מכירים ודברו עליהן. בשבוע הבא חזרו על זה, ובדקו אם שתי המילים האלה חוזרות.`,
       },
       {
         content: `מקורות:
-- הארט, ב. וריסלי, ט.ר. — "הבדלים משמעותיים בחוויה היומיומית של ילדים אמריקאים צעירים" (1995)
-- בימילר, א. — "אוצר מילים: נחוץ אם יותר ילדים צריכים לקרוא היטב" (Reading Psychology, 2003)
-- הפאנל הלאומי לקריאה — "ללמד ילדים לקרוא" (2000)
-- אקווה, א.או. וכץ, ה.ט. — "תוצאות למידת שפה שנייה מבוססת משחקים דיגיטליים" (Computers & Education, 2020)
-- הונג ושותפיו — "השפעת למידה מבוססת משחקים על רכישת אוצר מילים" (British Journal of Educational Technology, 2018)
-- ניישן, א.ס.פ. — "כמה גדול אוצר המילים הנדרש לקריאה והאזנה?" (Canadian Modern Language Review, 2006)
-- אגלרה, ל. ותמג'יד, נ.ה. — "השפעת משחקים דיגיטליים על שימור אוצר מילים" (Procedia, 2011)
-- רוזאס ושותפיו — "מעבר לנינטנדו: עיצוב והערכה של משחקי וידאו חינוכיים" (Computers & Education, 2003)`,
+- [הארט וריסלי: פער 30 מיליון המילים עד גיל 3, American Educator (2003)](https://www.aft.org/ae/spring2003/hart_risley)
+- [ספרי ושותפיו: בחינה מחדש של פער 30 מיליון המילים, Child Development (2019)](https://doi.org/10.1111/cdev.13072)
+- [הפאנל הלאומי לקריאה: ממצאים, NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [אקווה וכץ: למידת שפה שנייה במשחקים דיגיטליים, Computers & Education (2020)](https://doi.org/10.1016/j.compedu.2019.103667)
+- [הונג ושותפיו: סקירה של 50 מחקרים, Computers & Education (2018)](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [רסטי-בהבהאני: משחקים דיגיטליים ואוצר מילים, Theory and Practice in Language Studies (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [ניישן: כמה מילים צריך כדי לקרוא ולהאזין, Canadian Modern Language Review (2006)](https://doi.org/10.3138/cmlr.63.1.59)
+- [אגלרה ותמג'יד: משחקים דיגיטליים ואוצר מילים של ילדים באיראן, Procedia (2011)](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [רוזאס ושותפיו: מעבר לנינטנדו, Computers & Education (2003)](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'חזרה לבלוג',
@@ -276,104 +284,106 @@ Marcus did.`,
   },
   sv: {
     title: 'Varför Varje Lärare Borde Ha ett Ordspel i sin Verktygslåda',
-    subtitle: 'Ordförrådsgapet är verkligt, forskningen är övertygande, och dina elever är redan spelare. Möt dem där de är.',
+    subtitle: 'Vad forskningen om spel och ordförråd ger stöd för, var den är tunn, och hur du kör en femminutersrunda som är en del av lektionen.',
     category: 'Utbildning',
     readTime: '12 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Före detta ESL-handledare, besatt ordspelare, och personen som en gång övertygade ett rum fullt av skeptiska lärare att Boggle räknas som bedömning.',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Låt mig berätta om Marcus. Han gick i sjuan i min ESL-klass när jag handledde, och han hatade läsning. Hatade det. Varje gång jag delade ut ett arbetsblad sjönk han så djupt ner i stolen att han nästan var horisontell. Hans ordförrådsresultat var i den lägsta kvartilen. Hans föräldrar var oroliga. Hans lärare var orolig. Jag var orolig.
+        content: `Sätt upp ett bokstavsrutnät framför en klass och säg: "Fem minuter, hitta så många ord ni kan." Lyssna sedan. Någon frågar om "vaktel" räknas. Någon annan förklarar att det är en fågel, och en tredje vill veta hur det stavas.
 
-Sedan en eftermiddag, på en ingivelse, tog jag fram ett Boggle-set istället för det vanliga arbetsbladet. "Fem minuter," sa jag. "Hitta så många ord ni kan. Den som hittar flest vinner en chokladkaka."
+Där har du ett samtal om ord, och ingen behövde få det i läxa.
 
-Marcus satte sig upp så snabbt att jag trodde stolen skulle välta.
+Jag bygger och spelar ordspel, så jag är partisk. Jag tänker inte påstå att en runda Boggle förändrar någons liv. Det en runda kan göra är att få elever att ta i ord, bråka om dem och bli nyfikna på dem. Det är svårt att få ut av ett arbetsblad.
 
-Han hittade 23 ord på fem minuter. Fler än någon annan elev. Fler än jag, ärligt talat. Och för första gången hela terminen ställde han en ordförrådsfråga frivilligt: "Är QUAIL ett ord? Som fågeln?"
-
-Det var åtta år sedan. Marcus studerar kommunikation på universitetet nu. Jag hade gärna sagt att ett Boggle-spel förändrade hans liv, men det vore oärligt. Vad jag kan säga är att det öppnade något, en vilja att engagera sig med ord som arbetsblad aldrig utlöste.`,
+Forskningen är uppmuntrande på vissa punkter och tunn på andra. Här går vi igenom vad några kända studier faktiskt visade, bland annat en berömd siffra som förtjänar ett stort frågetecken, och sedan hur du kan göra i klassrummet.`,
       },
       {
-        title: 'Ordförrådsgapet: En Kris Dold i Öppen Dager',
-        content: `Innan vi pratar lösningar, låt oss prata om problemet. Ordförrådsgapet i utbildningen är genuint alarmerande.
+        title: 'Skillnader i ordförråd, och en berömd siffra att vara försiktig med',
+        content: `Du har säkert hört att barn från välbeställda familjer vid tre års ålder har hört 30 miljoner fler ord än barn från fattiga familjer. Siffran kommer från [Hart och Risleys studie av 42 familjer](https://www.aft.org/ae/spring2003/hart_risley).
 
-Vid tre års ålder har barn från höginkomstfamiljer exponerats för ungefär 30 miljoner fler ord än barn från låginkomstfamiljer. Detta är det berömda "30 miljoner ords gap"-fyndet från Hart och Risleys studie 1995.
+Den är omstridd, och det är bra att veta innan du lägger den i en presentation. Forskare som [undersökte frågan på nytt 2019](https://doi.org/10.1111/cdev.13072) rapporterade att deras resultat inte stödde påståendet. Fyrtiotvå familjer är en liten grupp för att beskriva ett helt samhälle, och siffran blir lätt en dom över föräldrar.
 
-När barn börjar skolan är gapen redan betydande. En studie av Biemiller (2003) fann att förstaklassares ordförråd varierade från cirka 2 500 ord till över 8 000 ord. Det är inte ett gap. Det är en avgrund.
+Det en lärare ser utan statistik är att elever kommer med olika ord. Den som inte känner till "hypotes" får det svårare i naturkunskap.
 
-Och här är poängen: ordförrådskunskap är en av de starkaste prediktorerna för akademisk framgång i ALLA ämnen, inte bara språk. En elev som inte känner till ordet "hypotes" kommer att kämpa i naturvetenskap. Ordförråd är den osynliga infrastrukturen för lärande.`,
+Den amerikanska [National Reading Panel](https://www.nichd.nih.gov/publications/pubs/nrp/findings) behandlade ordförrådet som en del av läsförståelsen: det går inte att beskriva hur en elev förstår en text utan att titta på vilka ord eleven kan. Därför är ord värda mer tid än "slå upp tio, skriv tio meningar".`,
       },
       {
-        title: 'Forskningen: Spelbaserat Lärande Fungerar Faktiskt',
-        content: `Jag vet, jag vet. "Spelbaserat lärande" har blivit ett sådant modeord att det nästan är meningslöst. Men forskningen om faktiska ordspel, inte gamifierade arbetsblad utan äkta spel, är överraskande robust.
+        title: 'Vad forskningen säger om spel och lärande',
+        content: `"Spelbaserat lärande" har blivit ett sådant modeord att det nästan har tappat sin betydelse. Så låt oss titta på vad översikterna säger.
 
-En meta-analys av Acquah och Katz (2020) granskade 30 studier om digital spelbaserad språkinlärning och fann signifikanta positiva effekter på ordförrådsförvärv. Effektstorleken var medelstor till stor (d = 0.67).
+[Acquah och Katz](https://doi.org/10.1016/j.compedu.2019.103667) gick igenom 26 artiklar om digitala spel och andraspråksinlärning för elever mellan 6 och 18 år. Slutsatsen var att spel kan gynna språkinlärningen och även hur eleverna känner inför den. Lägg märke till ordet "kan".
 
-En studie av Hung et al. (2018) fann att elever som lärde sig ordförråd genom ordspel visade 40% bättre bibehållande vid en uppföljning efter fyra veckor. Inte 40% bättre omedelbart, utan 40% bättre en månad senare.
+[En översikt från 2018 av 50 studier](https://doi.org/10.1016/j.compedu.2018.07.001) kom till något liknande: digitala spel går att använda i språkundervisning, och studierna rapporterade positiva resultat på flera områden.
 
-Varför? Forskarna pekar på flera mekanismer: incidentell inlärning (du försöker vinna, inte studera), upprepad exponering, aktivt bearbetande och emotionellt engagemang. Att vinna känns bra, och positiva känslor under inlärning förstärker minneskonsolidering.`,
+Varför skulle det fungera? [En sammanställning av 17 artiklar](https://doi.org/10.17507/tpls.1102.01) om elever som lär sig främmande språk lyfter bland annat motivation, repetition, interaktivitet och återkoppling. I ett ordspel vill man hitta nästa ord, samma mönster kommer tillbaka, man prövar själv, och spelet svarar direkt.
+
+Inget av detta säger att alla spel lär ut något, eller att ett spel slår en bra lärare. Se det som ett skäl att prova med din egen klass.`,
       },
       {
-        title: 'ESL och EFL: Där Ordspel Verkligen Lyser',
-        content: `Om ordspel är effektiva för modersmålstalare är de ännu kraftfullare för andraspråksinlärare.
+        title: 'Elever som lär sig engelska',
+        content: `För den som lär sig engelska är ordförrådet en lång väg. Enligt [Paul Nations uppskattning från 2006](https://doi.org/10.3138/cmlr.63.1.59) behövs 8 000 till 9 000 ordfamiljer för att förstå 98 % av orden i skriven text, och 6 000 till 7 000 för talad engelska. Inget spel tar någon dit på egen hand. Läsning, lyssnande och samtal gör det mesta av jobbet.
 
-Att lära sig ett andraspråk är fundamentalt ett ordförrådsproblem. Forskning av Nation (2006) fastslog att man behöver kunna cirka 8 000-9 000 ordfamiljer för att förstå 98% av allmän skriven engelska. De flesta ESL-elever kan långt färre.
+Ett ordspel tränar främst stavning och att plocka fram ord snabbt. Resten lägger du till genom att prata: be en elev säga ordet högt, använda det i en mening eller förklara det för grannen.
 
-Ordspel adresserar flera dimensioner samtidigt. En ESL-elev som spelar ett tidsstyrt ordsökningsspel ser stavningen, underuttalar uttal, kontrollerar betydelser och stöter på ord nära andra ord, allt under tidspress.
+Det finns också en direkt studie. [Aghlara och Tamjid](https://doi.org/10.1016/j.sbspro.2011.11.275) jämförde iranska barn som lärde sig engelska ord med ett digitalt spel med barn som fick traditionell undervisning. Spelgruppen hade ett signifikant högre medelresultat på ordförråd. Det är en studie av ett spel, alltså ett gott tecken och inte mer.
 
-En studie av Aghlara och Tamjid (2011) fann att iranska EFL-inlärare som använde ordspel presterade signifikant bättre på ordförrådstest och rapporterade dramatiskt lägre ångestnivåer. För ESL-elever som ofta upplever betydande språkångest är denna stressminskning i sig en inlärningsfördel.`,
+Var försiktig med klockan. Tidspress är roligt för en del och plågsamt för andra. Börja utan timer, eller låt par spela mot brädet i stället för mot varandra.`,
       },
       {
-        title: 'Implementering i Klassrummet: Vad Som Faktiskt Fungerar',
-        content: `Nog med teori. Låt oss prata praktik. Hur använder man faktiskt ordspel i ett klassrum?
+        title: 'Så använder du ordspel i klassrummet',
+        content: `Nog med teori. Nu till det praktiska.
 
-Misslyckandena kommer nästan alltid från samma misstag: att behandla spelet som belöning istället för undervisning. "Om ni gör färdigt era arbetsblad får ni spela Boggle" är inte spelbaserat lärande. Det är mutor med extra steg.
+Ett vanligt misstag är att behandla spelet som belöning. "Om ni gör färdigt era arbetsblad får ni spela Boggle" är en muta i fin förpackning, och den som arbetar långsamt får aldrig spela.
 
-Här är vad som fungerar:
+Så här kan du göra i stället:
 
-Strukturerade uppvärmningar (5-7 minuter): Börja lektionen med en snabb spelrunda. Det aktiverar ordförrådsnätverk och engagerar elever omedelbart.
+Uppvärmning (5-7 minuter): Börja lektionen med en snabb runda. Alla har något att göra direkt. Välj gärna bokstäver som gömmer några ord från dagens ämne.
 
-Ordförrådsintroduktion genom spel: Istället för att presentera nya ord via en lista, introducera dem genom spel först. Låt elever stöta på orden i spelkontext, diskutera sedan definitioner efteråt.
+Nya ord genom spelet: Låt eleverna hitta orden och gissa vad de betyder. Prata om definitionen efteråt.
 
-Differentierade utmaningar: I ett tidsstyrt ordrutnät kan svagare elever hitta trebokstavsord medan avancerade elever jagar sexbokstavsord. Alla gör samma aktivitet på sin egen nivå.
+Olika mål på samma bräde: En elev letar trebokstavsord medan en annan jagar sexbokstavsord. Du slipper göra två versioner.
 
-Samarbetsspel: Para en starkare elev med en svagare. Den starkare modellerar ordförrådskunskap naturligt under spelet.
+Par: En starkare och en osäkrare elev kan arbeta bra ihop, så länge båda skriver ner ord.
 
-Reflektion efter spelet: Tillbringa fem minuter med att diskutera intressanta ord. "Hittade någon ett ord de inte kände till?"`,
+Samtal efteråt: Spara fem minuter. "Hittade någon ett ord de inte kände till?" Är tiden knapp, korta rundan och inte samtalet. Det är där betydelsen kommer in.`,
       },
       {
-        title: 'Differentierad Undervisning: Möt Varje Elev',
-        content: `En av de största utmaningarna i varje klassrum är spridningen av förmåganivåer. Ordspel löser detta problem elegant.
+        title: 'Ett bräde, många nivåer',
+        content: `I varje klass finns ett spann av nivåer, och en enda ordlista passar bara mitten.
 
-I ett spel som LexiClash anpassas utmaningen automatiskt till spelarens nivå. En elev med begränsat ordförråd hittar kortare, vanligare ord. En elev med avancerat ordförråd hittar längre, ovanligare ord. Båda är engagerade, båda utmanas, och ingen är uttråkad eller frustrerad.
+Ett bokstavsrutnät är mer förlåtande. I Boggle eller LexiClash ser alla samma bokstäver och var och en arbetar med de ord de kan. En elev hittar korta, vanliga ord, en annan hittar långa och ovanliga. Båda har något att skriva ner, och ingen fick "den lätta versionen".
 
-Detta kallas "naturligt differentierad" undervisning och kräver ingen extra förberedelse från läraren.
+Det betyder inte att alla lär sig mer. [I en stor studie i Chile](https://doi.org/10.1016/S0360-1315%2802%2900099-4) deltog 1 274 elever från fattiga skolor, och en del av dem spelade lärospel i ungefär 30 timmar under tre månader. Lärarna rapporterade bättre motivation, men eleverna som spelade lärde sig inte mer än jämförelsegruppen på samma skolor. Kom ihåg båda delarna: engagemang är värdefullt, men det är inte samma sak som lärande.
 
-För elever med inlärningssvårigheter erbjuder ordspel ytterligare fördelar. Forskning av Rosas et al. (2003) fann att spelbaserad undervisning var särskilt effektiv för elever med uppmärksamhetssvårigheter.
+För en elev som läser långsamt kan rutnätet vara en paus eller ännu en vägg av bokstäver. Fråga, och anpassa: större bokstäver, mindre rutnät, ingen klocka eller en kompis som skriver.
 
-Jag hade en elev med dyslexi som kämpade med läsuppgifter men konsekvent överträffade sina klasskamrater i ordspel. Den visuellt-spatiala skanningen som krävs i ett bokstavsrutnät spelade på hennes kognitiva styrkor. Hennes självförtroende överfördes gradvis till andra språkuppgifter.`,
+Du kan också ändra vad det innebär att vinna. En vecka vinner laget med flest ord som ingen annan hittade, nästa vecka den bästa meningen med ett ord från brädet.`,
       },
       {
-        title: 'Bedömning Genom Spel: Ja, Det Räknas',
-        content: `Ordspel genererar observerbar, mätbar data. I en enda femminutersrunda kan du bedöma: ordförrådsbredd, ordförrådsdjup, stavningsnoggrannhet, strategiskt tänkande och tillväxt över tid.
+        title: 'Vad en runda kan berätta',
+        content: `Ska man betygsätta det här? Jag skulle inte göra det. Jag skulle använda det för att lägga märke till saker. En femminutersrunda ger några ledtrådar: hur många ord eleven skrev, om något ovanligt dök upp, vilka stavfel som återkommer och om eleven söker i någon ordning.
 
-Digitala ordspel som LexiClash gör detta ännu enklare genom att automatiskt spåra poäng, hittade ord och svårighetsnivåer.
+En ledtråd är ingen mätning. Bokstäverna var andra förra veckan, och vissa låser sig när klockan går. Titta på flera rundor och jämför eleven med sig själv. Behåll dina vanliga bedömningar, för spelet visar vilka ord en elev kunde se och stava, inte om eleven förstår dem.
 
-Den viktigaste insikten för skolledare: ordspel ersätter inte bedömning. De ÄR bedömning: formativ, kontinuerlig bedömning med låga insatser som fångar data traditionella prov missar.
+Digitala spel sparar papper. Efter ett klassrumsspel i LexiClash kan du se resultaten och vilka ord som hittades, så det är lättare att välja vad ni ska prata om. Brädena finns på sex språk: svenska, engelska, hebreiska, japanska, spanska och ryska. En elev kan alltså spela en runda på sitt starkaste språk och sedan prova på engelska.
 
-Min rekommendation: använd fysiska spel för sociala aktiviteter och digitala spel för individuell övning och bedömning. De två formaten kompletterar varandra vackert.
+Min rekommendation: fysiska spel för grupparbete, digitala för korta uppvärmningar och egen övning.
 
-Det verkliga testet för varje utbildningsverktyg är inte "undervisar det?" utan "vill de komma tillbaka?" Marcus ville det. Och det är vad jag hela tiden återvänder till.`,
+Vill du prova i morgon? Rita ett 4x4-rutnät på tavlan, ge klassen fyra minuter i par, välj två ord som inte alla kan och prata om dem. Gör om det nästa vecka och se om de två orden dyker upp igen.`,
       },
       {
         content: `Källor:
-- Hart, B. & Risley, T.R. — "Meaningful Differences" (1995)
-- Biemiller, A. — "Vocabulary: Needed if more children are to read well" (2003)
-- Acquah, E.O. & Katz, H.T. — "Digital game-based L2 learning outcomes" (Computers & Education, 2020)
-- Hung, H.T. et al. — "Effect of game-based learning on vocabulary" (British Journal of Educational Technology, 2018)
-- Nation, I.S.P. — "How large a vocabulary is needed?" (Canadian Modern Language Review, 2006)
-- Aghlara, L. & Tamjid, N.H. — "Effect of digital games on vocabulary retention" (Procedia, 2011)
-- Rosas, R. et al. — "Beyond Nintendo" (Computers & Education, 2003)`,
+- [Hart och Risley: 30 miljoner ord vid tre års ålder, American Educator (2003)](https://www.aft.org/ae/spring2003/hart_risley)
+- [Sperry med flera: ny granskning av ordgapet, Child Development (2019)](https://doi.org/10.1111/cdev.13072)
+- [National Reading Panel: resultat, NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [Acquah och Katz: digitala spel och andraspråk, Computers & Education (2020)](https://doi.org/10.1016/j.compedu.2019.103667)
+- [Hung med flera: översikt av 50 studier, Computers & Education (2018)](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [Rasti-Behbahani: digitala spel och ordinlärning, Theory and Practice in Language Studies (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Nation: hur stort ordförråd som behövs, Canadian Modern Language Review (2006)](https://doi.org/10.3138/cmlr.63.1.59)
+- [Aghlara och Tamjid: digitala spel och ordförråd, Procedia (2011)](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [Rosas med flera: Beyond Nintendo, Computers & Education (2003)](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'Tillbaka till bloggen',
@@ -382,104 +392,106 @@ Det verkliga testet för varje utbildningsverktyg är inte "undervisar det?" uta
   },
   ja: {
     title: 'すべての教師がツールキットにワードゲームを持つべき理由',
-    subtitle: '語彙の格差は深刻、研究の裏付けもある、そして生徒たちはとっくにゲーマー ― なら、ゲームで迎えにいこう。',
+    subtitle: 'ゲームと語彙の研究で言えること、まだ言えないこと、そして5分のゲームを授業の一部にする方法。',
     category: '教育',
     readTime: '読了時間：12分',
     authorName: 'Ohad Fisher',
-    authorBio: '元ESLチューター、ワードゲームに取り憑かれたプレイヤー、かつて懐疑的な教師たちの部屋でボグルが評価として使えると説得した人間。',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `マーカスの話をさせてください。私がチューターをしていた頃のESLクラスの7年生で、彼は読書が大嫌いでした。大嫌い。ワークシートを配るたびに、椅子にほぼ水平になるまで沈み込みました。語彙テストのスコアは下位4分の1でした。両親は心配していました。担任も心配していました。私も心配していました。
+        content: `クラスの前に文字グリッドを出して、「5分間、できるだけ多くの単語を見つけてください」と言ってみてほしい。そして耳を澄ませる。誰かが「"うずら"って単語に入る？」と聞き、別の子が「鳥だよ」と答え、もう一人が「どう書くの？」と言い出す。
 
-ある午後、思いつきでいつものワークシートの代わりにボグルセットを出しました。「5分間」と私は言いました。「できるだけ多くの単語を見つけて。一番多く見つけた人にチョコレートバーをあげます。」
+もう語彙の会話が始まっている。宿題に出したわけでもないのに。
 
-マーカスは椅子が倒れるかと思うほど素早く座り直しました。
+私はワードゲームを作り、遊んでいる側なので、公平とは言えない。ボグル1回で誰かの人生が変わる、とも言わない。ただ、ゲームには、生徒が言葉に触れ、言葉について言い合い、興味を持つきっかけを作る力がある。プリントではなかなか難しいことだ。
 
-5分間で23の単語を見つけました。他のどの生徒よりも多く。正直、私よりも多かったです。そして、その学期で初めて自発的に語彙の質問をしてきました。「QUAILって単語？鳥のこと？」
-
-あれから8年。マーカスは今大学でコミュニケーション学を学んでいます。ボグル1回で人生が変わったと言いたいところですが、正直ではありません。言えるのは、何かが開いたということ。ワークシートでは決して引き出せなかった、言葉に向き合う意欲です。`,
+研究には、心強い部分もあれば、まだ頼りない部分もある。この記事では、よく知られた研究が実際に何を示したのかを見ていく。その中には、大きな疑問符をつけるべき有名な数字もある。そのあとで、教室での使い方に移ろう。`,
       },
       {
-        title: '語彙格差：目の前に隠れている危機',
-        content: `解決策の前に、問題について話しましょう。教育における語彙格差は本当に深刻で、悪化しています。
+        title: '語彙の差と、注意が必要な有名な数字',
+        content: `「3歳までに、裕福な家庭の子供は貧しい家庭の子供より3000万語多く言葉を聞いている」という話を聞いたことがあるかもしれない。元になったのは、[ハートとリスリーによる42家族の研究](https://www.aft.org/ae/spring2003/hart_risley)だ。
 
-3歳までに、高所得家庭の子供は低所得家庭の子供より約3000万語多く触れています。これはハートとリスリーの1995年の研究による有名な「3000万語格差」の発見です。
+この数字には異論がある。スライドに載せる前に知っておきたい点だ。[2019年にこの問題を調べ直した研究者たち](https://doi.org/10.1111/cdev.13072)は、自分たちの結果はこの主張を支持しなかったと報告した。42家族は社会全体を語るには小さな集団だし、この数字は親を責める材料にもなりがちだ。
 
-子供たちが入学する頃には、格差はすでに大きくなっています。ビーミラー（2003年）の研究によると、1年生の語彙サイズは約2,500語から8,000語以上まで幅がありました。これは格差ではなく、深い溝です。
+統計がなくても先生に見えるのは、生徒の持っている言葉が一人ひとり違うということだ。「仮説」という言葉を知らない生徒は理科で苦労する。「不等式」があやふやな生徒は、計算を始める前に止まってしまう。
 
-重要なのは、語彙知識は言語だけでなく、すべての教科における学業成績の最も強い予測因子の一つだということです。「仮説」という言葉を知らない生徒は理科で苦労します。「不等式」を理解しない生徒は数学で苦労します。語彙は学習の見えないインフラです。`,
+アメリカの[全米読解委員会（National Reading Panel）](https://www.nichd.nih.gov/publications/pubs/nrp/findings)は、語彙を読解の一部として扱った。生徒が文章をどう理解しているかは、知っている言葉を見ずには説明できない、という考え方だ。言葉には「10個調べて例文を書く」以上の時間をかける価値がある。`,
       },
       {
-        title: '研究：ゲームで学ぶのは本当に効くのか',
-        content: `わかってます。「ゲームベースの学習」はバズワードになりすぎて、もはや何も意味しない。でも、ワードゲームに限った研究は驚くほどしっかりしている。
+        title: '研究は何を言っているのか',
+        content: `「ゲームベースの学習」という言葉は使われすぎて、もはや意味がぼやけている。だから、研究をまとめた論文が何と書いているかを見てみよう。
 
-Acquah & Katz（2020年）のメタ分析は、デジタルゲームを使った語学学習の研究30本をレビューし、語彙習得に有意な効果を確認した。効果量は中〜大（d = 0.67）。
+[Acquah & Katzのレビュー](https://doi.org/10.1016/j.compedu.2019.103667)は、6〜18歳を対象に、デジタルゲームと第二言語学習に関する26本の論文を調べた。結論は、ゲームは言語の習得や学習への気持ちに良い影響を与える「可能性がある」というものだ。断定はしていない。
 
-Hungら（2018年）の研究では、ワードゲームで語彙を学んだ生徒は、4週間後のフォローアップで従来の授業組より40%定着率が高かった。直後ではなく、1ヶ月後に40%上。
+[50件の研究を集めた2018年のレビュー](https://doi.org/10.1016/j.compedu.2018.07.001)も近い結論で、デジタルゲームは言語や読み書きの学習に使うことができ、さまざまな面で良い結果が報告されている、としている。
 
-なぜか？研究者たちはいくつかの理由を挙げている：偶発的学習（「単語を覚えよう」ではなく「勝とう」としている）、繰り返し触れること、能動的な処理、そして感情の関与。勝つのは気持ちいいし、ポジティブな感情は記憶の定着を助ける。`,
+なぜ役立つ可能性があるのか。外国語学習者に関する[17本の論文をまとめた2021年の研究](https://doi.org/10.17507/tpls.1102.01)は、動機づけ、繰り返し、双方向性、フィードバックなどを挙げている。次の単語を見つけたくなる。同じパターンが何度も出てくる。自分で組み立てて試す。正しいかどうかがすぐわかる。
+
+どんなゲームでも学べるとか、ゲームが良い先生に勝るという話ではない。自分のクラスで試してみる理由、くらいに受け取ってほしい。`,
       },
       {
-        title: '英語学習者にこそ効く',
-        content: `ワードゲームがネイティブに効果的なら、英語を学んでいる子（ELL）にはもっと効く。
+        title: '英語を学んでいる生徒の場合',
+        content: `英語を学ぶ生徒にとって、語彙は長い道のりだ。[Nationの2006年の推計](https://doi.org/10.3138/cmlr.63.1.59)によると、文章に出てくる語の98%がわかるには8,000〜9,000のワードファミリー、話し言葉なら6,000〜7,000が必要になる。ゲームだけでそこへ行ける人はいない。読む、聞く、話すことが大部分を担う。
 
-外国語の習得は、突き詰めると語彙の問題だ。Nation（2006年）の研究によると、一般的な英語の文章を98%理解するには約8,000〜9,000の語族を知る必要がある。多くのELLの生徒はそこに遠く及ばない。
+ワードゲームが主に鍛えるのは、スペルと、単語を素早く思い出すことだ。残りは会話で補う。ラウンドのあとで、声に出して読む、文の中で使う、隣の人に意味を説明する、といった活動を足してみよう。
 
-ワードゲームは一度にいくつものことを鍛える。ELLの生徒が制限時間付きのワードサーチをプレイすると、スペルを目で見て、発音を頭の中で唱え、意味を確認し、関連語にも自然と触れる。
+直接調べた研究もある。[Aghlara & Tamjid](https://doi.org/10.1016/j.sbspro.2011.11.275)は、デジタルゲームで英単語を学んだイランの子供たちと、従来の方法で学んだ子供たちを比べた。語彙テストの平均点はゲームの組のほうが有意に高かった。一つのゲームについての一つの研究なので、良い兆し、くらいに受け止めるのがいい。
 
-Aghlara & Tamjid（2011年）の研究では、ワードゲームを使ったイランのEFL学習者は語彙テストのスコアが有意に高く、不安レベルも大幅に低かった。外国語に不安を感じる生徒にとって、このストレス軽減だけでも学習上の大きなアドバンテージだ。`,
+制限時間には気をつけたい。時間との勝負は、楽しい子もいれば、つらい子もいる。最初はタイマーなしで始めるか、ペアで協力してボードに挑む形にするといい。`,
       },
       {
-        title: '教室でどう使う？うまくいくやり方',
+        title: '教室でどう使う？',
         content: `理論はここまで。実践の話をしよう。
 
-失敗パターンはだいたい同じで、ゲームを「ご褒美」にしてしまうこと。「プリントが終わったらボグルやっていいよ」はゲーム学習ではない。おまけ付きのエサだ。
+よくある失敗は、ゲームを「ご褒美」にしてしまうこと。「プリントが終わったらボグルやっていいよ」は、手の込んだ「エサ」でしかない。しかも、作業の遅い子はいつまでも遊べない。
 
-うまくいくやり方：
+代わりに、こんなやり方がある。
 
-ウォームアップに使う（5-7分）：授業の最初にサクッと1ラウンド。語彙回路が一気にオンになるし、生徒の集中も早い。
+ウォームアップに使う（5〜7分）：授業の最初に短く1ラウンド。全員にすぐやることができる。その日のテーマの単語がいくつか隠れる文字を選べると、なおいい。
 
-ゲームで語彙を導入する：新出単語をリストで見せる前に、まずゲームの中で出会わせる。プレイ後に「さっき出てきたこの単語、意味わかる？」と振る。
+新しい言葉とゲームで出会う：まずゲームの中で見つけて、意味を予想してもらう。定義の話はそのあと。
 
-レベル別チャレンジ：制限時間付きのグリッドなら、苦手な子は3文字、得意な子は6文字を狙う。同じ活動を、それぞれのレベルでやれる。
+同じボードで別の目標：3文字の単語を探す子もいれば、6文字を狙う子もいる。プリントを何種類も作る必要はない。
 
-ペアプレイ：得意な子と苦手な子を組ませる。一緒に探す中で、語彙知識が自然に伝わる。
+ペアで遊ぶ：得意な子とそうでない子の組み合わせもうまくいく。ただし、二人とも単語を書くこと。
 
-プレイ後の振り返り：5分だけ、面白かった単語について話す時間を取る。`,
+終わったあとに話す：5分は残しておこう。「知らない単語を見つけた人はいる？」時間が足りないときは、会話ではなくゲームのほうを短くする。意味が入ってくるのは、この時間だからだ。`,
       },
       {
-        title: 'レベル差がある教室でこそ活きる',
-        content: `どの教室にもレベル差はある。ワードゲームはこの問題を自然に解決してくれる。
+        title: '一つのボード、いろいろなレベル',
+        content: `どの教室にもレベル差はある。単語リストが一つだけだと、合うのは真ん中の子だけだ。
 
-ボグルやレキシクラッシュのようなゲームでは、難易度が勝手にプレイヤーに合う。語彙の少ない子は短くて身近な単語を見つけ、語彙の多い子は長くて珍しい単語を見つける。全員が参加でき、全員がそれぞれのレベルで挑戦できる。退屈する子もいなければ、置いていかれる子もいない。
+文字グリッドはもう少し融通がきく。ボグルやLexiClashでは、全員が同じ文字を見て、それぞれが知っている言葉で取り組む。短くて身近な単語を見つける子も、長くて珍しい単語を見つける子もいる。「簡単なほうのプリント」を渡される子はいない。
 
-教育研究では「自然な個別最適化」と呼ばれていて、先生が追加の準備をしなくていいのが大きい。
+だからといって、全員がより多く学ぶわけではない。[チリの大規模な研究](https://doi.org/10.1016/S0360-1315%2802%2900099-4)では、貧しい地域の学校の生徒1,274人が参加し、その一部が3か月で約30時間、学習用ゲームを使った。先生たちは意欲が高まったと報告した。しかし学習の成果は、同じ学校の中で比較した生徒たちと差がなかった。両方とも覚えておきたい。夢中になることには価値があるが、学ぶことと同じではない。
 
-学習に困難を抱える子にとっても効果がある。Rosasら（2003年）の研究では、ゲームを使った授業が注意力に課題のある生徒に特に有効だった。
+ゆっくり読む生徒にとって、グリッドは息抜きにも、もう一つの文字の壁にもなる。本人に聞いて調整しよう。文字を大きくする、グリッドを小さくする、時間制限をなくす、書く係のパートナーをつける、などだ。
 
-読み書きに困難があるのにワードゲームではクラスメートを超える生徒がいた。文字グリッドを視覚的にスキャンする力が、その子の得意な認知スタイルに合っていたのだ。`,
+勝ち方を変えるのもいい。ある週は「他の誰も見つけなかった単語が多いチーム」、次の週は「ボードの単語を使ったいちばん良い文」。輝く子が変わる。`,
       },
       {
-        title: 'ゲームで評価する ― ちゃんと使える',
-        content: `ワードゲームは、見える形の学習データを生み出す。たった5分の1ラウンドで、語彙の幅、語彙の深さ、綴りの正確さ、戦略性、そして時系列での成長が見える。
+        title: '1ラウンドからわかること',
+        content: `成績をつけるべきか？私ならつけない。気づくために使う。5分のラウンドからは、いくつかの手がかりが得られる。何語書いたか、珍しい単語はあったか、同じ綴りの間違いが続いていないか、順序立てて探しているか。
 
-レキシクラッシュのようなデジタル版なら、スコアや発見した単語、難易度を自動で記録してくれる。
+手がかりは測定ではない。先週とは文字が違うし、時計が動くと固まってしまう人もいる。何回か見てから判断し、他の生徒ではなく本人の前回と比べよう。普段の評価もそのまま続けてほしい。ゲームでわかるのは見つけて綴れた単語であって、意味を理解しているかどうかは別に確かめる必要がある。
 
-管理職の方へ：ワードゲームはテストの代わりではない。それ自体が評価だ。形成的で、継続的で、プレッシャーが低く、ペーパーテストでは見えないデータを拾える。
+デジタル版は紙の節約になる。LexiClashのクラス用ゲームでは、終わったあとに結果と見つかった単語を見られるので、次に話す単語を選びやすい。ボードは日本語、英語、ヘブライ語、スウェーデン語、スペイン語、ロシア語の6言語。得意な言語で1ラウンド遊んでから、英語に挑戦することもできる。
 
-おすすめは、グループ活動にはアナログのゲームを、個人練習と評価にはデジタルを使うこと。
+おすすめは、グループ活動にはアナログ、短いウォームアップや個人練習にはデジタルだ。
 
-教育ツールの本当のテストは「教えられるか？」ではなく「また来たいと思うか？」。マーカスはまた来た。それが全てだと思う。`,
+明日試すなら、こんな小さな形で。黒板に4x4のグリッドを描き、ペアで4分間。出てきた単語から、全員は知らないものを二つ選んで話す。来週もう一度やって、その二つがまた出てくるか見てみよう。`,
       },
       {
         content: `出典：
-- Hart, B. & Risley, T.R. — "Meaningful Differences" (1995)
-- Biemiller, A. — "Vocabulary: Needed if more children are to read well" (2003)
-- Acquah, E.O. & Katz, H.T. — "Digital game-based L2 learning outcomes" (Computers & Education, 2020)
-- Hung, H.T. et al. — "Effect of game-based learning on vocabulary" (British Journal of Educational Technology, 2018)
-- Nation, I.S.P. — "How large a vocabulary is needed?" (2006)
-- Aghlara, L. & Tamjid, N.H. — "Effect of digital games on vocabulary retention" (Procedia, 2011)
-- Rosas, R. et al. — "Beyond Nintendo" (Computers & Education, 2003)`,
+- [Hart & Risley：3歳までの3000万語の差、American Educator（2003年）](https://www.aft.org/ae/spring2003/hart_risley)
+- [Sperryら：3000万語の差の再検討、Child Development（2019年）](https://doi.org/10.1111/cdev.13072)
+- [National Reading Panel：調査結果、NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [Acquah & Katz：デジタルゲームと第二言語学習、Computers & Education（2020年）](https://doi.org/10.1016/j.compedu.2019.103667)
+- [Hungら：50研究のレビュー、Computers & Education（2018年）](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [Rasti-Behbahani：デジタルゲームと語彙学習、Theory and Practice in Language Studies（2021年）](https://doi.org/10.17507/tpls.1102.01)
+- [Nation：読む・聞くために必要な語彙の量、Canadian Modern Language Review（2006年）](https://doi.org/10.3138/cmlr.63.1.59)
+- [Aghlara & Tamjid：デジタルゲームと子供の語彙、Procedia（2011年）](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [Rosasら：Beyond Nintendo、Computers & Education（2003年）](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'ブログに戻る',
@@ -488,96 +500,106 @@ Aghlara & Tamjid（2011年）の研究では、ワードゲームを使ったイ
   },
   es: {
     title: 'Por Qué Cada Profesor Debería Tener un Juego de Palabras en su Kit',
-    subtitle: 'La brecha de vocabulario es real, la investigación es convincente, y tus estudiantes ya son gamers — así que encuéntralos donde están.',
+    subtitle: 'Qué respalda la investigación sobre juegos y vocabulario, dónde se queda corta, y cómo hacer que una ronda de cinco minutos sea parte de la clase.',
     category: 'Educación',
     readTime: '12 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Ex tutor de ESL, jugador obsesivo de juegos de palabras, y la persona que una vez convenció a una sala de profesores escépticos de que Boggle cuenta como evaluación.',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Déjenme contarles sobre Marcus. Estaba en séptimo grado en mi clase de ESL cuando yo daba tutorías, y odiaba leer. Lo odiaba. Cada vez que repartía una hoja de trabajo, se hundía tanto en su silla que estaba prácticamente horizontal. Sus puntajes de vocabulario estaban en el cuartil inferior. Sus padres estaban preocupados. Su profesora estaba preocupada. Yo estaba preocupado.
+        content: `Pongan una cuadrícula de letras delante de la clase y digan: "Cinco minutos, encuentren todas las palabras que puedan." Después, escuchen. Alguien preguntará si "codorniz" cuenta. Otra persona explicará que es un ave, y una tercera querrá saber si termina en zeta.
 
-Entonces una tarde, por impulso, saqué un set de Boggle en lugar de la hoja de trabajo habitual. "Cinco minutos," dije. "Encuentren todas las palabras que puedan. Quien encuentre más gana una barra de chocolate."
+Eso ya es una conversación sobre vocabulario, y nadie tuvo que mandarla de tarea.
 
-Marcus se sentó derecho tan rápido que pensé que la silla se iba a volcar.
+Yo hago juegos de palabras y los juego, así que no soy imparcial. Tampoco voy a decirles que una ronda de Boggle le cambia la vida a nadie. Lo que sí puede hacer una ronda es que los estudiantes manejen palabras, discutan por ellas y sientan curiosidad. Eso cuesta conseguirlo con una hoja de trabajo.
 
-Encontró 23 palabras en cinco minutos. Más que cualquier otro estudiante. Más que yo, honestamente. Y por primera vez en todo el semestre, me hizo una pregunta de vocabulario voluntariamente: "¿QUAIL es una palabra? ¿Como el pájaro?"
-
-Eso fue hace ocho años. Marcus está en la universidad ahora, estudiando comunicaciones. Me encantaría decirles que un juego de Boggle cambió su vida, pero sería deshonesto. Lo que sí puedo decirles es que abrió algo — una disposición a interactuar con las palabras que las hojas de trabajo nunca lograron despertar.`,
+La investigación es alentadora en algunos puntos y escasa en otros. Aquí repasamos qué encontraron en realidad varios estudios conocidos, incluida una cifra famosa que merece un gran signo de interrogación, y luego pasamos a la práctica.`,
       },
       {
-        title: 'La Brecha de Vocabulario: Una Crisis Oculta a Plena Vista',
-        content: `Antes de hablar de soluciones, hablemos del problema. La brecha de vocabulario en la educación es genuinamente alarmante.
+        title: 'Diferencias de vocabulario, y una cifra famosa que pide cautela',
+        content: `Seguramente han oído que, a los tres años, los niños de familias acomodadas han escuchado 30 millones de palabras más que los de familias pobres. La cifra viene de [un estudio de Hart y Risley con 42 familias](https://www.aft.org/ae/spring2003/hart_risley).
 
-A los tres años, los niños de familias de altos ingresos han sido expuestos a aproximadamente 30 millones de palabras más que los niños de familias de bajos ingresos. Este es el famoso hallazgo de la "Brecha de 30 Millones de Palabras" del estudio de Hart y Risley de 1995.
+Está en disputa, y conviene saberlo antes de ponerla en una diapositiva. Los investigadores que [volvieron a estudiar la cuestión en 2019](https://doi.org/10.1111/cdev.13072) informaron que sus resultados no respaldaban esa afirmación. Cuarenta y dos familias son pocas para describir a toda una sociedad, y la cifra se convierte fácilmente en un juicio sobre los padres.
 
-Cuando los niños entran a la escuela, las brechas ya son significativas. Un estudio de Biemiller (2003) encontró que el vocabulario de los alumnos de primer grado variaba de unas 2,500 palabras a más de 8,000. Eso no es una brecha, es un abismo.
+Lo que un profesor ve sin necesidad de estadísticas es que los estudiantes llegan con palabras distintas. A quien no conoce la palabra "hipótesis" le cuesta más la clase de ciencias. Quien duda con "desigualdad" se atasca en matemáticas antes de empezar a calcular.
 
-Y ojo: el conocimiento de vocabulario es uno de los predictores más fuertes del éxito académico en TODAS las materias, no solo en lengua. Un estudiante que no conoce la palabra "hipótesis" tendrá dificultades en ciencias. El vocabulario es la infraestructura invisible del aprendizaje.`,
+En Estados Unidos, el [National Reading Panel](https://www.nichd.nih.gov/publications/pubs/nrp/findings) trató el vocabulario como parte de la comprensión lectora: no se puede describir cómo entiende un texto un estudiante sin mirar qué palabras conoce. Por eso las palabras merecen más tiempo que "busquen diez y escriban diez oraciones".`,
       },
       {
-        title: 'La Investigación: El Aprendizaje Basado en Juegos Realmente Funciona',
-        content: `Lo sé. "Aprendizaje basado en juegos" se ha convertido en una palabra de moda tan grande que es prácticamente sin sentido. Pero la investigación sobre juegos de palabras reales es sorprendentemente robusta.
+        title: 'Qué dice la investigación sobre aprender jugando',
+        content: `La etiqueta "aprendizaje basado en juegos" se ha usado tanto que casi ya no significa nada. Veamos entonces qué dicen las revisiones.
 
-Un meta-análisis de Acquah y Katz (2020) revisó 30 estudios y encontró efectos positivos significativos en la adquisición de vocabulario. El tamaño del efecto fue de moderado a grande (d = 0.67).
+[Acquah y Katz](https://doi.org/10.1016/j.compedu.2019.103667) revisaron 26 artículos sobre juegos digitales y aprendizaje de una segunda lengua en estudiantes de 6 a 18 años. Concluyeron que los juegos pueden beneficiar la adquisición del idioma y también la actitud de los estudiantes. Fíjense en el "pueden".
 
-Un estudio de Hung et al. (2018) encontró que los estudiantes que aprendieron vocabulario a través de juegos de palabras mostraron un 40% mejor retención en un seguimiento de cuatro semanas. No 40% mejor inmediatamente. 40% mejor un mes después.
+[Una revisión de 50 estudios de 2018](https://doi.org/10.1016/j.compedu.2018.07.001) llegó a algo parecido: es viable usar juegos digitales para trabajar la lengua y la lectoescritura, y los estudios informaron resultados positivos en varios aspectos.
 
-¿Por qué? Los investigadores señalan varios mecanismos: aprendizaje incidental (no intentas estudiar vocabulario, intentas ganar), exposición repetida, procesamiento activo y compromiso emocional. Ganar se siente bien, y las emociones positivas durante el aprendizaje mejoran la consolidación de la memoria.`,
+¿Por qué podría funcionar? [Una síntesis de 17 artículos](https://doi.org/10.17507/tpls.1102.01) sobre estudiantes de lenguas extranjeras menciona, entre otros factores, la motivación, la repetición, la interactividad y la retroalimentación. En un juego de palabras uno quiere encontrar la siguiente, los mismos patrones vuelven, hay que probar por cuenta propia y la respuesta llega enseguida.
+
+Nada de esto significa que todos los juegos enseñen, ni que un juego supere a un buen profesor. Tómenlo como una razón para probar con su propia clase.`,
       },
       {
-        title: 'ESL y EFL: Donde los Juegos de Palabras Realmente Brillan',
-        content: `Si los juegos de palabras son efectivos para hablantes nativos, son aún más poderosos para los estudiantes de inglés como lengua extranjera.
+        title: 'Estudiantes que aprenden inglés',
+        content: `Para quien aprende inglés, el vocabulario es un camino largo. Según [la estimación de Paul Nation de 2006](https://doi.org/10.3138/cmlr.63.1.59), hacen falta entre 8,000 y 9,000 familias de palabras para entender el 98% de las palabras de un texto escrito, y entre 6,000 y 7,000 para el inglés hablado. Ningún juego lleva a nadie hasta ahí por sí solo. Leer, escuchar y conversar hacen la mayor parte del trabajo.
 
-Aprender un segundo idioma es fundamentalmente un problema de vocabulario. La investigación de Nation (2006) estableció que necesitas conocer aproximadamente 8,000-9,000 familias de palabras para entender el 98% del inglés escrito general.
+Un juego de palabras entrena sobre todo la ortografía y la rapidez para recordar palabras. El resto se añade hablando: después de la ronda, pidan a un estudiante que diga la palabra en voz alta, la use en una oración o se la explique a quien tiene al lado.
 
-Los juegos de palabras abordan múltiples dimensiones simultáneamente. Cuando un estudiante de ESL juega un juego de búsqueda de palabras cronometrado: ven la ortografía, subvocalizan las pronunciaciones, acceden a los significados y encuentran palabras cerca de otras palabras.
+También hay un estudio directo. [Aghlara y Tamjid](https://doi.org/10.1016/j.sbspro.2011.11.275) compararon a niños iraníes que aprendieron palabras en inglés con un juego digital y a niños que siguieron la enseñanza tradicional. La puntuación media de vocabulario fue significativamente más alta en el grupo del juego. Es un solo estudio con un solo juego: una buena señal, y nada más.
 
-Un estudio de Aghlara y Tamjid (2011) encontró que los aprendices iraníes de EFL que usaron juegos de palabras obtuvieron puntuaciones significativamente más altas y reportaron niveles de ansiedad dramáticamente más bajos. Para los estudiantes de ESL que a menudo experimentan ansiedad lingüística significativa, esta reducción del estrés es en sí misma una ventaja de aprendizaje.`,
+Cuidado con el reloj. La presión del tiempo divierte a unos y angustia a otros. Empiecen sin cronómetro, o hagan que las parejas jueguen contra el tablero y no entre ellas.`,
       },
       {
-        title: 'Implementación en el Aula: Lo Que Realmente Funciona',
+        title: 'Cómo usar juegos de palabras en el aula',
         content: `Suficiente teoría. Hablemos de práctica.
 
-Los fracasos casi siempre vienen del mismo error: tratar el juego como recompensa en lugar de instrucción. "Si terminan sus hojas de trabajo, pueden jugar Boggle" no es aprendizaje basado en juegos. Es soborno con pasos extra.
+Un error frecuente es tratar el juego como recompensa. "Si terminan sus hojas de trabajo, pueden jugar Boggle" es un soborno disimulado, y quien trabaja despacio nunca llega a jugar.
 
-Lo que funciona:
+Otra forma de organizarlo:
 
-Empezar la clase con un calentamiento estructurado de 5-7 minutos. Una ronda rápida de juego de palabras activa las redes de vocabulario e involucra a los estudiantes inmediatamente. Introducir vocabulario nuevo a través del juego en lugar de presentar palabras en una lista: deja que los estudiantes las encuentren en contexto de juego y luego discutan definiciones. Usar desafíos diferenciados dentro de la misma cuadrícula cronometrada: los estudiantes con dificultades encuentran palabras de tres letras mientras los avanzados buscan palabras de seis, todos haciendo la misma actividad a su nivel. Emparejar un estudiante fuerte con uno débil para juego colaborativo, donde el fuerte modela naturalmente el conocimiento de vocabulario. Y siempre dedicar cinco minutos de reflexión post-juego a discutir palabras interesantes que surgieron.`,
+Empiecen la clase con una ronda de 5-7 minutos. Todos tienen algo que hacer desde el primer momento. Si pueden, elijan letras que escondan algunas palabras del tema del día.
+
+Dejen que las palabras nuevas aparezcan primero en el juego. Los estudiantes las encuentran, adivinan qué significan y después comentan juntos la definición.
+
+Usen el mismo tablero con metas distintas. Unos buscan palabras de tres letras y otros persiguen las de seis, sin preparar hojas aparte.
+
+Piensen bien las parejas. Un estudiante fuerte y uno menos seguro pueden trabajar bien juntos, siempre que los dos escriban palabras.
+
+Guarden cinco minutos para conversar. "¿Alguien encontró una palabra que no conocía?" Si falta tiempo, acorten la ronda y no la conversación, porque ahí es donde entran los significados.`,
       },
       {
-        title: 'Instrucción Diferenciada: Alcanzar a Cada Estudiante',
-        content: `Uno de los mayores desafíos en cualquier aula es el rango de niveles de habilidad. Los juegos de palabras resuelven este problema elegantemente.
+        title: 'Un tablero, muchos niveles',
+        content: `En cualquier aula hay niveles muy distintos, y una sola lista de palabras solo le sirve al grupo del medio.
 
-En un juego como LexiClash, el desafío se escala automáticamente al nivel del jugador. Un estudiante con vocabulario limitado encontrará palabras más cortas y comunes. Un estudiante con vocabulario avanzado encontrará palabras más largas y raras. Ambos están comprometidos, ambos son desafiados, y ninguno está aburrido o frustrado.
+Una cuadrícula de letras es más flexible. En Boggle o LexiClash todos miran las mismas letras y cada quien trabaja con las palabras que conoce. Un estudiante encontrará palabras cortas y comunes; otro, largas y raras. Los dos tienen algo que anotar, y a nadie le tocó "la versión fácil".
 
-Esto es lo que los investigadores educativos llaman instrucción "naturalmente diferenciada", y es increíblemente valiosa porque no requiere preparación adicional del profesor.
+Eso no quiere decir que todos aprendan más. En [un estudio grande en Chile](https://doi.org/10.1016/S0360-1315%2802%2900099-4), participaron 1274 alumnos de escuelas pobres, y una parte usó juegos educativos durante unas 30 horas a lo largo de tres meses. Los profesores notaron más motivación, pero los alumnos que jugaron no aprendieron más que el grupo de comparación de sus mismas escuelas. Vale la pena recordar las dos mitades: el entusiasmo es valioso, y no es lo mismo que aprender.
 
-Para estudiantes con dificultades de aprendizaje, los juegos de palabras ofrecen beneficios adicionales. La investigación de Rosas et al. (2003) encontró que la instrucción basada en juegos fue particularmente efectiva para estudiantes con dificultades de atención.
+Para un estudiante que lee despacio, la cuadrícula puede ser un respiro u otro muro de letras. Pregunten y adapten: letras más grandes, menos casillas, sin reloj o con un compañero que escriba.
 
-Tuve una estudiante con dislexia que luchaba terriblemente con las tareas de lectura pero superaba consistentemente a sus compañeros en juegos de palabras. El escaneo visual-espacial del tablero jugaba a favor de sus fortalezas cognitivas.`,
+También se puede cambiar lo que significa ganar. Una semana gana el equipo con más palabras que nadie más encontró; la siguiente, la mejor oración con una palabra del tablero.`,
       },
       {
-        title: 'Evaluación a Través del Juego: Sí, Cuenta',
-        content: `Los juegos de palabras generan datos observables y medibles. En una sola ronda de cinco minutos puedes evaluar: amplitud de vocabulario, profundidad de vocabulario, precisión ortográfica, pensamiento estratégico y crecimiento a lo largo del tiempo.
+        title: 'Qué puede contarles una ronda',
+        content: `¿Se califica esto? Yo no lo haría. Lo usaría para fijarme en cosas. Una ronda de cinco minutos da algunas pistas: cuántas palabras escribió el estudiante, si apareció alguna poco común, qué faltas de ortografía se repiten y si busca con algún orden.
 
-Los juegos de palabras digitales como LexiClash hacen esto aún más fácil al rastrear automáticamente puntajes, palabras encontradas y niveles de dificultad.
+Una pista no es una medición. La semana pasada las letras eran otras, y hay quien se bloquea cuando corre el reloj. Miren varias rondas y comparen al estudiante consigo mismo. Mantengan su evaluación habitual: el juego muestra qué palabras pudo ver y escribir, y queda por comprobar si las entiende.
 
-La perspectiva clave para los administradores: los juegos de palabras no reemplazan la evaluación. SON evaluación: formativa, continua, de bajo riesgo que captura datos que las pruebas tradicionales pasan por alto.
+Los juegos digitales ahorran papel. Después de una partida de clase en LexiClash se pueden ver los resultados y las palabras encontradas, así que es más fácil elegir de qué hablar. Hay tableros en seis idiomas: español, inglés, hebreo, sueco, japonés y ruso. Un estudiante puede jugar una ronda en su lengua más fuerte y luego probar en inglés.
 
-Mi recomendación: usa juegos físicos para actividades sociales y colaborativas, y juegos digitales para práctica individual y evaluación. LexiClash soporta hebreo, inglés, sueco, japonés, español y ruso. En un aula diversa, esto importa.
+Mi recomendación: juegos físicos para el trabajo en grupo, y digitales para calentamientos cortos y práctica individual.
 
-La prueba real de cualquier herramienta educativa no es "¿enseña?" sino "¿quieren volver?" Marcus quiso. Y eso es a lo que siempre regreso.`,
+¿Quieren probar mañana? Dibujen una cuadrícula de 4x4 en la pizarra, den cuatro minutos por parejas, elijan dos palabras que no todos conozcan y hablen de ellas. Repítanlo la semana siguiente y vean si esas dos palabras vuelven a aparecer.`,
       },
       {
         content: `Fuentes:
-- Hart, B. & Risley, T.R. — "Meaningful Differences" (1995)
-- Biemiller, A. — "Vocabulary: Needed if more children are to read well" (2003)
-- Acquah, E.O. & Katz, H.T. — "Digital game-based L2 learning outcomes" (Computers & Education, 2020)
-- Hung, H.T. et al. — "Effect of game-based learning on vocabulary" (British Journal of Educational Technology, 2018)
-- Nation, I.S.P. — "How large a vocabulary is needed?" (Canadian Modern Language Review, 2006)
-- Aghlara, L. & Tamjid, N.H. — "Effect of digital games on vocabulary retention" (Procedia, 2011)
-- Rosas, R. et al. — "Beyond Nintendo" (Computers & Education, 2003)`,
+- [Hart y Risley: la brecha de 30 millones de palabras a los 3 años, American Educator (2003)](https://www.aft.org/ae/spring2003/hart_risley)
+- [Sperry y colegas: nueva revisión de esa brecha, Child Development (2019)](https://doi.org/10.1111/cdev.13072)
+- [National Reading Panel: conclusiones, NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [Acquah y Katz: juegos digitales y segunda lengua, Computers & Education (2020)](https://doi.org/10.1016/j.compedu.2019.103667)
+- [Hung y colegas: revisión de 50 estudios, Computers & Education (2018)](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [Rasti-Behbahani: juegos digitales y vocabulario, Theory and Practice in Language Studies (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Nation: cuánto vocabulario hace falta para leer y escuchar, Canadian Modern Language Review (2006)](https://doi.org/10.3138/cmlr.63.1.59)
+- [Aghlara y Tamjid: juegos digitales y vocabulario infantil, Procedia (2011)](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [Rosas y colegas: Beyond Nintendo, Computers & Education (2003)](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'Volver al blog',
@@ -586,115 +608,120 @@ La prueba real de cualquier herramienta educativa no es "¿enseña?" sino "¿qui
   },
   ru: {
     title: 'Почему каждому учителю нужна словесная игра в своем арсенале',
-    subtitle: 'Словарный разрыв реален, исследования убедительны, и ваши ученики уже геймеры — давайте встретим их на их поле.',
+    subtitle: 'Что исследования об играх и словарном запасе действительно подтверждают, где данных мало и как сделать пятиминутный раунд частью урока.',
     category: 'Образование',
     readTime: 'Время чтения: 12 минут',
     authorName: 'Ohad Fisher',
-    authorBio: 'Бывший преподаватель английского как иностранного, одержимый игрок в словесные игры, и человек, который однажды убедил скептически настроенный кабинет учителей, что Boggle считается оценкой.',
+    authorBio: 'Основатель LexiClash. Пишет о словесных играх, словарном запасе и изучении языков.',
     sections: [
       {
-        content: `Позвольте мне рассказать вам о Маркусе. Он был семиклассником на моих занятиях английского, и он ненавидел чтение. Ненавидел. Каждый раз, когда я раздавал рабочий лист, он проваливался в стул так глубоко, что был почти горизонтален. Его баллы по словарному запасу были в нижнем квартиле. Его родители беспокоились. Его учитель беспокоился. Я беспокоился.
+        content: `Покажите классу сетку букв и скажите: «Пять минут, найдите как можно больше слов». А потом послушайте. Кто-нибудь спросит, считается ли слово «перепел». Другой объяснит, что это птица, а третий захочет узнать, как оно пишется.
 
-Потом однажды днём я вытащил набор Boggle вместо обычного листа. «Пять минут», — сказал я. «Найдите как можно больше слов. Кто найдёт больше всех, получит плитку шоколада».
+Вот вам и разговор о словах, и никто не задавал его на дом.
 
-Маркус сел так быстро, что я подумал, стул упадёт.
+Я делаю словесные игры и сам в них играю, так что я пристрастен. Я не стану уверять вас, что одна игра в Boggle меняет чью-то жизнь. Но раунд может сделать другое: ученики берутся за слова, спорят о них, начинают ими интересоваться. От рабочего листа такого добиться трудно.
 
-Он нашёл 23 слова за пять минут. Больше, чем любой другой ученик. Честно говоря, больше, чем я. И в первый раз за весь семестр он добровольно задал вопрос о словаре: «QUAIL — это слово? Как птица?»
-
-Это было восемь лет назад. Маркус сейчас учится в университете, изучает коммуникацию. Хотелось бы мне сказать, что одна игра в Boggle изменила его жизнь, но это было бы нечестно. Что я могу сказать: это что-то открыло — готовность взаимодействовать со словами, которую листы никогда не пробуждали.`,
+Исследования местами обнадёживают, а местами их просто мало. В этой статье разберём, что на самом деле показали несколько известных работ, включая одну знаменитую цифру, к которой нужен большой вопросительный знак. А потом перейдём к практике.`,
       },
       {
-        title: 'Словарный разрыв: кризис перед нашими глазами',
-        content: `Прежде чем говорить о решениях, поговорим о проблеме. Словарный разрыв в образовании действительно тревожный, и он растёт.
+        title: 'Разница в словарном запасе и знаменитая цифра, с которой нужна осторожность',
+        content: `Вы наверняка слышали, что к трём годам дети из обеспеченных семей слышат на 30 миллионов слов больше, чем дети из бедных. Эта цифра взята из [исследования Харт и Рисли, в котором участвовали 42 семьи](https://www.aft.org/ae/spring2003/hart_risley).
 
-К трём годам дети из семей с высоким доходом подвергаются воздействию примерно на 30 миллионов слов больше, чем дети из семей с низким доходом. Это знаменитое открытие «30 миллионов слов» из исследования Харта и Рисли 1995 года.
+Она спорная, и это полезно знать до того, как ставить её на слайд. Учёные, которые [заново изучили вопрос в 2019 году](https://doi.org/10.1111/cdev.13072), сообщили, что их результаты не подтверждают это утверждение. Сорок две семьи — слишком маленькая группа, чтобы судить о целом обществе, а сама цифра легко превращается в упрёк родителям.
 
-К тому времени, когда дети поступают в школу, разрывы уже значительны. Исследование Бимиллера (2003) обнаружило, что словарный запас первоклассников колебался от примерно 2500 до более 8000 слов. Это не разрыв — это пропасть.
+Что учитель видит и без статистики: ученики приходят с разным набором слов. Тому, кто не знает слова «гипотеза», труднее на естественных науках. Тот, кто не уверен, что такое «неравенство», застревает на математике ещё до вычислений.
 
-И вот что важно: знание словаря — один из самых мощных предикторов академического успеха по ВСЕМ предметам, не только по языку. Ученик, не знающий слова «гипотеза», будет испытывать трудности в естественных науках. Ученик, не понимающий «неравенство», будет испытывать трудности в математике. Словарный запас — это невидимая инфраструктура обучения.`,
+Американская [Национальная группа по чтению](https://www.nichd.nih.gov/publications/pubs/nrp/findings) рассматривала словарный запас как часть понимания прочитанного: нельзя описать, как ученик понимает текст, не посмотрев, какие слова он знает. Поэтому слова заслуживают больше времени, чем «найдите десять в словаре и напишите десять предложений».`,
       },
       {
-        title: 'Исследования: игровое обучение словарю действительно работает',
-        content: `Я знаю, я знаю. «Игровое обучение» стало таким модным словом, что почти потеряло смысл. Но исследования настоящих словесных игр — не гейфицированных рабочих листов, а настоящих игр, где манипулирование словами — это сама игра — удивительно убедительны.
+        title: 'Что исследования говорят об обучении через игру',
+        content: `«Игровое обучение» стало таким модным выражением, что почти потеряло смысл. Поэтому посмотрим, что написано в самих обзорах.
 
-Метаанализ Акуа и Катца (2020) рассмотрел 30 исследований цифрового игрового обучения языкам и обнаружил значительные положительные эффекты на усвоение словарного запаса. Размер эффекта был средним и большим (d = 0,67).
+[Аква и Кац](https://doi.org/10.1016/j.compedu.2019.103667) рассмотрели 26 статей о цифровых играх и изучении второго языка у учеников от 6 до 18 лет. Их вывод: игры могут помогать в освоении языка и улучшать отношение к учёбе. Обратите внимание на слово «могут».
 
-Исследование Хана и соавторов (2018) показало, что ученики, выучившие словарь через словесные игры, показали на 40% лучшее сохранение при повторном тестировании через четыре недели. Не на 40% лучше сразу. На 40% лучше спустя месяц.
+[Обзор 50 исследований 2018 года](https://doi.org/10.1016/j.compedu.2018.07.001) пришёл к похожему выводу: цифровые игры вполне можно использовать для изучения языка и развития грамотности, и в работах сообщалось о положительных результатах в разных областях.
 
-Почему? Исследователи указывают на несколько механизмов: непроизвольное обучение (вы пытаетесь выиграть, а не изучать), повторное воздействие, активная обработка информации и эмоциональное вовлечение. Победа — это приятно, и положительные эмоции укрепляют формирование памяти.`,
+Почему это может работать? [Обобщение 17 статей](https://doi.org/10.17507/tpls.1102.01) об изучающих иностранный язык называет среди прочего мотивацию, повторение, интерактивность и обратную связь. В словесной игре хочется найти следующее слово, одни и те же сочетания возвращаются, пробовать приходится самому, а ответ приходит сразу.
+
+Это не значит, что любая игра учит или что игра лучше хорошего учителя. Считайте это поводом попробовать со своим классом.`,
       },
       {
-        title: 'Изучающие английский язык: где словесные игры действительно блистают',
-        content: `Если словесные игры эффективны для носителей языка, они ещё более мощные для учеников, изучающих английский как иностранный.
+        title: 'Если ученики изучают английский',
+        content: `Для тех, кто учит английский, словарный запас — долгая дорога. По [оценке Пола Нейшна 2006 года](https://doi.org/10.3138/cmlr.63.1.59), чтобы понимать 98% слов в письменном тексте, нужно знать от 8 до 9 тысяч словарных семей, а для устной речи от 6 до 7 тысяч. Ни одна игра сама по себе туда не приведёт. Основную работу делают чтение, слушание и разговор.
 
-Изучение второго языка — это в основе своей проблема словарного запаса. Исследование Нейшна (2006) установило, что вам нужно знать примерно 8000–9000 словесных семей, чтобы понять 98% общего английского текста. Большинство учащихся ELL знают намного меньше.
+К тому же знать слово — значит знать многое: как оно пишется, как звучит, что означает, с какими словами сочетается и когда прозвучит странно. Карточка обычно показывает одну-две стороны.
 
-Традиционное обучение словарю в классах ELL — это скучно: карточки, списки слов, упражнения на заполнение пропусков. Оно рассматривает изучение словаря как чистое механическое запоминание. Но знание слова означает правописание, произношение, значение, сочетаемость, коннотации и регистр. Карточка даёт одно измерение.
+Словесная игра тренирует в основном правописание и умение быстро вспоминать слова. Остальное добавляет разговор. После раунда попросите ученика произнести слово вслух, составить с ним предложение или объяснить его соседу.
 
-Словесные игры задействуют несколько измерений одновременно. Когда ученик ELL играет в рассчитанную по времени игру поиска слов, он видит правописание, мысленно произносит, вспоминает значения, чтобы проверить, что слова настоящие, встречает связанные слова. Всё под временным давлением, которое обостряет внимание.
+Есть и прямое исследование. [Аглара и Тамджид](https://doi.org/10.1016/j.sbspro.2011.11.275) сравнили иранских детей, учивших английские слова с помощью цифровой игры, с детьми, которых учили традиционно. Средний балл по словарному запасу в игровой группе оказался значимо выше. Это одно исследование одной игры: добрый знак, не более того.
 
-Исследование Аглхары и Тамджида (2011) показало, что иранские изучающие английский как иностранный, использующие словесные игры, получили значительно более высокие баллы на тестах словарного запаса и сообщили о значительно более низких уровнях тревоги. Для учеников ELL, испытывающих языковую тревожность, это снижение стресса — огромное преимущество.`,
+Осторожнее с часами. Одним спешка в радость, другим в тягость. Начните без таймера или пусть пары играют против доски, а не друг против друга.`,
       },
       {
-        title: 'Использование словесных игр в классе: что действительно работает',
+        title: 'Как использовать словесные игры в классе',
         content: `Достаточно теории. Поговорим о практике.
 
-Ошибка, которую допускают учителя: относятся к игре как к награде, а не как к обучению. «Закончите рабочие листы, потом поиграете в Boggle» — это не игровое обучение. Это взятка со дополнительными шагами.
+Часто игру превращают в награду. «Закончите рабочие листы, потом поиграете в Boggle» — это просто взятка, и тот, кто работает медленно, до игры так и не добирается.
 
-Что действительно работает:
+Можно устроить всё иначе:
 
-Начните урок с 5–7-минутной разминки. Одно быстрое упражнение со словесной игрой активирует сети словарного запаса и вовлекает учеников сразу же. Я запускал трёхминутный раунд Boggle каждый день, используя буквы, связанные с темой дня. К третьему дню ученики приходили раньше, жаждя поиграть до начала урока.
+Начните урок с раунда на 5–7 минут. У всех сразу есть дело, а опоздавшие спокойно включаются. Если получится, подберите буквы так, чтобы в них пряталось несколько слов по теме дня.
 
-Введите новый словарный запас через игру в первую очередь. Позвольте ученикам встретиться со словами в контексте игры, затем обсудите определения после. Опыт прежде всего, потом формализуйте. Это переворачивает типичный паттерн «выучить определение, потом, может быть, встретить его в мире».
+Пусть новые слова сначала встретятся в игре. Ученики находят их, угадывают значение, и только потом вы вместе обсуждаете определение. Обычный порядок переворачивается.
 
-Дайте игре дифференцировать себя самой. Испытывающие трудности ученики находят трёхбуквенные слова, продвинутые ученики находят шеститочечные слова. То же самое занятие, разный уровень сложности. Без необходимости в отдельных листах.
+Используйте одну доску с разными целями. Кто-то ищет слова из трёх букв, кто-то охотится за шестибуквенными. Отдельные листы готовить не нужно.
 
-Стратегически объединяйте более сильных и более слабых учеников. Обучение через примеры происходит естественно: «О, THERMAL — это слово. Это значит связанный с теплом».
+Продумайте пары. Сильный и менее уверенный ученик могут хорошо работать вместе, если слова записывают оба: «О, THERMAL — это слово. Оно связано с теплом».
 
-Потратьте пять минут после игры на обсуждение интересных слов. Это закрепляет непроизвольное обучение в явное знание.`,
+Оставьте пять минут на разговор. Кто нашёл слово, которого нет ни у кого? Кто увидел незнакомое? Если времени мало, сократите раунд, а не обсуждение: именно здесь появляется значение.`,
       },
       {
-        title: 'Проблема естественной дифференциации: решена',
-        content: `Диапазон способностей в классе убивает традиционное обучение словарю. Все получают один и тот же список слов. Одарённые ученики скучают, испытывающие трудности ученики разочарованы.
+        title: 'Одна доска, много уровней',
+        content: `В любом классе уровни разные, а один общий список слов подходит только середине. Одним скучно, другие теряются.
 
-Словесные игры решают это без дополнительной подготовки. В Boggle или LexiClash игра масштабируется к уровню игрока. Ученик с ограниченным словарным запасом находит THE, CAT, RAN. Продвинутый ученик находит THEREIN, CATCHER, STRANGE. Оба заняты, оба в вызывающих ситуациях.
+Сетка букв гибче. В Boggle или LexiClash все смотрят на одни и те же буквы, и каждый работает с теми словами, которые знает. Один ученик находит THE, CAT, RAN, другой CATCHER и STRANGE. Обоим есть что записать, и никому не выдали «облегчённый вариант».
 
-Исследование Росаса и соавторов (2003) показало, что игровое обучение особенно помогало ученикам с трудностями концентрации внимания. Временное давление и конкуренция вовлекают способом, которым листы не могут.
+Это не значит, что все выучат больше. [В большом исследовании в Чили](https://doi.org/10.1016/S0360-1315%2802%2900099-4) участвовали 1274 ученика из бедных школ, и часть из них играла в обучающие игры около 30 часов за три месяца. Учителя отметили, что мотивация выросла. Но игравшие ученики не выучили больше, чем группа сравнения в тех же школах. Стоит помнить обе половины: увлечённость ценна, но это ещё не обучение.
 
-У меня был ученик с дислексией, который ужасно боролся с чтением, но постоянно превосходил одноклассников в словесных играх. Визуально-пространственное сканирование, требуемое в сетке букв, использовало её когнитивные сильные стороны, а не слабые. Её уверенность в этом контексте постепенно перенеслась на другие языковые задачи. Игры раскрывают способности, которые традиционная оценка упускает.
+Для ученика, который читает медленно, сетка может стать передышкой, а может оказаться ещё одной стеной из букв. Спросите его и подстройте игру: крупнее буквы, меньше клеток, без часов или с напарником, который записывает.
 
-Это критически важно для включения. Ученик, который потерпел неудачу на каждой оценке по чтению, может открыть для себя настоящий дар для поиска паттернов и пространственного мышления через игры. Словесные игры могут быть точкой входа в грамотность для учеников, которые испытали только язык как источник стыда.`,
+Можно поменять и само понятие победы. На одной неделе выигрывает команда, у которой больше слов, не найденных никем другим, на следующей лучшее предложение со словом с доски. Каждый раз блеснут разные ученики.`,
       },
       {
-        title: 'Словесные игры — это оценка',
-        content: `Администраторы обычно спрашивают: «Как вы это оцениваете?»
+        title: 'Что может рассказать один раунд',
+        content: `«А как это оценивать?» Справедливый вопрос. Я бы не ставил за это оценок. Я бы использовал раунд, чтобы кое-что заметить.
 
-Проще, чем вы думаете. Один раунд в пять минут даёт вам ширину словарного запаса (сколько слов найдено), глубину словарного запаса (нашли ли они только часто используемые слова или редкие), узоры правописания (мгновенное понимание ошибок), стратегическое мышление (сканируют ли они систематически или случайно) и рост со временем (отслеживают баллы по сеансам, чтобы увидеть реальный рост словарного запаса).
+Пять минут дают несколько подсказок: сколько слов записал ученик, попалось ли среди них редкое, какие ошибки повторяются, ищет ли он в каком-то порядке или прыгает по доске.
 
-Цифровые игры, подобные LexiClash, автоматически записывают всё. Оценивание не требуется. Ключевое понимание: словесные игры не заменяют оценку. Они ИЗ оценки, формирующей и непрерывной, захватывающей данные, которые традиционные тесты пропускают. Ученик, который находит PHOTOSYNTHESIS в сетке, знает это слово иначе, чем тот, кто обводит его в тесте с выбором ответа.`,
+Подсказка — не измерение. На прошлой неделе буквы были другими, ученик мог устать, а некоторые просто замирают, когда идут часы. Посмотрите несколько раундов и сравнивайте ученика с ним самим.
+
+Цифровые игры экономят бумагу. После классной игры в LexiClash видны результаты и найденные слова, поэтому легче выбрать, о чём поговорить. У бумаги своё преимущество: на ней остаются и неверные слова, а они порой самые интересные.
+
+Обычные проверки всё равно нужны. Игра показывает, какие слова ученик сумел увидеть и правильно написать. Понимает ли он их, надо выяснять отдельно.`,
       },
       {
-        title: 'Физические и цифровые: две стратегии, одна цель',
-        content: `Физические игры (Boggle, плитки Scrabble) предлагают тактильную память, естественную социальную динамику и отсутствие технологической зависимости. Цифровые игры предлагают мгновенную проверку слов, автоматическое масштабирование сложности, сбор данных, многоязычную поддержку и функции доступности.
+        title: 'Бумага или экран?',
+        content: `Настольным играм (Boggle, фишки Scrabble, сетка на доске) не нужны устройства, учётные записи и Wi-Fi. Ученики сидят за одним столом, трогают буквы и спорят о правилах, а это половина удовольствия. Цифровые игры сразу проверяют слова, считают очки и позволяют всем начать одновременно.
 
-Используйте физические игры для совместных социальных мероприятий. Используйте цифровые игры для индивидуальной практики и оценки. Они идеально дополняют друг друга.
+Я бы оставил стол для работы в группах, а экран для коротких разминок и самостоятельной практики. Их можно и смешивать.
 
-LexiClash имеет значение, потому что он поддерживает шесть языков: русский, английский, шведский, японский и испанский. В разнообразных классах 2026 года, в которых учат ELL, это имеет значение. Ученик может развивать уверенность, играя на своем родном языке, а затем переходить на английский для вызова. То же самое механика, переносимые навыки. Задача дня создаёт общую точку отсчёта, где ученики приходят и уже обсуждают головоломку дня. Система подсчёта очков вознаграждает как ширину (много коротких слов), так и глубину (меньше длинных слов), поэтому разные учащиеся чувствуют себя успешными.
+В LexiClash, игре, над которой я работаю, есть доски на шести языках: русском, английском, иврите, шведском, японском и испанском. Ученик может сыграть раунд на самом сильном своём языке, а потом попробовать на английском. Задача дня одна для всех, так что утром есть что обсудить.
 
-Это настоящий тест для любого образовательного инструмента не «учит ли это?», а «хотят ли они вернуться?»
+Полноценная ли это программа по словарному запасу? Нет. Это дополнение к объяснениям учителя, чтению и разговору.
 
-Маркус хотел.`,
+Хотите попробовать завтра? Нарисуйте на доске сетку 4x4, дайте парам четыре минуты, выберите два слова, которые знают не все, и поговорите о них. Через неделю повторите и посмотрите, вернутся ли эти два слова.`,
       },
       {
         content: `Источники:
-- Харт, Б. и Рисли, Т.Р. — «Значительные различия в повседневном опыте молодых американских детей» (1995)
-- Бимиллер, А. — «Словарный запас: необходим, если больше детей будут хорошо читать» (Reading Psychology, 2003)
-- Национальная группа по чтению — «Обучение детей чтению» (2000)
-- Акуа, Е.О. и Катц, Х.Т. — «Результаты обучения второму языку на основе цифровых игр» (Computers & Education, 2020)
-- Хан, Х.Т. и соавторы — «Влияние игрового обучения на усвоение словарного запаса» (British Journal of Educational Technology, 2018)
-- Нейшн, И.С.П. — «Каков необходимый размер словарного запаса для чтения и аудирования?» (Canadian Modern Language Review, 2006)
-- Аглхара, Л. и Тамджид, Н.Х. — «Влияние цифровых игр на сохранение словарного запаса у детей» (Procedia, 2011)
-- Росас, Р. и соавторы — «Далее за Nintendo: дизайн и оценка образовательных видеоигр» (Computers & Education, 2003)`,
+- [Харт и Рисли: разрыв в 30 миллионов слов к трём годам, American Educator (2003)](https://www.aft.org/ae/spring2003/hart_risley)
+- [Сперри и соавторы: повторная проверка этого разрыва, Child Development (2019)](https://doi.org/10.1111/cdev.13072)
+- [Национальная группа по чтению: выводы, NICHD](https://www.nichd.nih.gov/publications/pubs/nrp/findings)
+- [Аква и Кац: цифровые игры и второй язык, Computers & Education (2020)](https://doi.org/10.1016/j.compedu.2019.103667)
+- [Хун и соавторы: обзор 50 исследований, Computers & Education (2018)](https://doi.org/10.1016/j.compedu.2018.07.001)
+- [Расти-Бехбахани: цифровые игры и словарный запас, Theory and Practice in Language Studies (2021)](https://doi.org/10.17507/tpls.1102.01)
+- [Нейшн: какой словарный запас нужен для чтения и слушания, Canadian Modern Language Review (2006)](https://doi.org/10.3138/cmlr.63.1.59)
+- [Аглара и Тамджид: цифровые игры и словарный запас детей, Procedia (2011)](https://doi.org/10.1016/j.sbspro.2011.11.275)
+- [Росас и соавторы: Beyond Nintendo, Computers & Education (2003)](https://doi.org/10.1016/S0360-1315%2802%2900099-4)`,
       },
     ],
     backToBlog: 'Вернуться к блогу',

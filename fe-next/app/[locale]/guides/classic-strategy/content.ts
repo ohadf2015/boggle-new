@@ -1,5 +1,6 @@
 export type GuideContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -15,130 +16,131 @@ export type GuideContent = {
 };
 
 const scoringTable = [
-  { length: 3, points: 2 },
-  { length: 4, points: 3 },
-  { length: 5, points: 4 },
-  { length: 6, points: 5 },
-  { length: 7, points: 6 },
-  { length: 8, points: 7 },
+  { length: 3, points: 10 },
+  { length: 4, points: 20 },
+  { length: 5, points: 50 },
+  { length: 6, points: 100 },
+  { length: 7, points: 200 },
+  { length: 8, points: 500 },
 ];
 
 export const contentByLocale: Record<string, GuideContent> = {
   en: {
     title: 'How I Went from 30 Points to 200+ in Classic Mode (And How You Can Too)',
-    subtitle: 'Real strategies from someone who has embarrassingly logged 500+ hours staring at letter grids.',
+    heading: 'Classic Mode Strategy: How to Find More Words',
+    subtitle: 'How to scan the grid, when to take short words, and where the long ones tend to hide.',
     category: 'Strategy',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'I play Classic mode way too much. My friends have stopped inviting me to game nights because of it. Worth it.',
+    authorBio: 'I build LexiClash and play its grid modes.',
     quickTips: [
-      'Start from corners. Seriously. I ignored this advice for months and my scores suffered for it.',
-      'Train your eyes to spot UN-, RE-, PRE- and -ING, -TION, -ED. Once you see them, you cant unsee them.',
-      'Slam in short words first. Get that score ticking up. The long words will come.',
-      'Force yourself to just LOOK for 15 seconds before touching anything. It feels wrong. Do it anyway.',
-      'Vowel-consonant clusters are your bread and butter. A lonely Q in a corner? Skip it.',
-      'Diagonals! I probably missed 30% of my words for the first hundred hours because I forgot diagonals exist.',
-      'Last 30 seconds? Panic mode. Submit every 3-letter word your eyes land on. No shame.',
+      'Start from the corners. They have the fewest neighbours, so they are the easiest place to trace from.',
+      'Train your eyes to spot UN-, RE-, PRE- and -ING, -TION, -ED. Word parts are easier to see than whole words.',
+      'Take the short words first. It gets the score moving and teaches you where the letters are.',
+      'Look at the board for a few seconds before touching anything, 15 if the round is long enough.',
+      'Mixed groups of vowels and consonants hold most of the words. A lonely Q in a corner? Skip it.',
+      'Check the diagonals. They are the easiest connections to forget.',
+      'Last 30 seconds? Submit every 3-letter word your eyes land on.',
     ],
     scoringTable,
     sections: [
       {
         title: 'So You Want to Get Good at Classic',
-        content: `Here's the deal. Classic mode gives you a grid, a clock, and the vague hope that your brain will cooperate. You connect adjacent tiles to spell words. Horizontal, vertical, diagonal. Each tile gets used once per word, minimum 3 letters. Simple enough.
+        content: `Classic mode gives you a grid and a clock. You connect adjacent tiles to spell words: horizontal, vertical or diagonal. Each tile gets used once per word, minimum 3 letters. That is the whole rulebook.
 
-Scoring? Longer words = more points. A 3-letter word gets you 2 points, an 8-letter one gets 7. It's just word length minus one. You probably figured that out already. But knowing the scoring isn't what makes you good. I knew the scoring for months before I broke 100 points consistently.
+Longer words are worth more, and the steps get steep. A 3-letter word is 10 points, 4 letters is 20, 5 is 50, 6 is 100, 7 is 200, and anything from 8 letters up is 500.
 
-What actually matters is how you read the board. I used to just... stare at it and hope words would appear. Sometimes they did! Mostly they didn't. The difference between me at 30 points and me at 200+ was learning to scan systematically instead of randomly hoping for the best.`,
+So the jump from 30 points to 200 is smaller than it sounds. Three little words are 30. Add two 5-letter words and five 4-letter ones and you are past 200. You don't need a bigger vocabulary for that as much as a steady way of reading the board. Staring and hoping works now and then. Scanning in a fixed order works more often, and that is what the rest of this guide is about.`,
       },
       {
-        title: 'Corners First (Trust Me on This)',
-        content: `OK so this is the single biggest improvement I ever made to my game. Start with the corners.
+        title: 'Start with the Corners',
+        content: `If you change one thing about how you play, start with the corners.
 
-Why? Corner tiles only touch 3 other tiles. Center tiles touch 8. That means when you start from a corner, there are way fewer paths to get confused by. Your brain can actually trace the word without getting lost. I used to start dead center every game and wonder why I kept losing my place mid-word.
+A corner tile touches only 3 other tiles. A tile in the middle touches 8. Starting from a corner leaves far fewer paths to get confused by, so you can follow a word to its end without losing your place.
 
-After corners, hit the edges. Edge tiles connect to 5 neighbors. Not as easy as corners but way more manageable than the middle. A lot of people skip straight from corners to center. Don't. I've found some of my best words starting from edges, and in multiplayer your opponents are probably ignoring them too.
+After the corners, go along the edges. Edge tiles connect to 5 neighbours, which is still manageable. It is tempting to jump straight from the corners to the middle, but the edges are worth the stop, and in multiplayer they are easy for everyone else to skip too.
 
-Center tiles last. They're a mess of connections and possibilities, which sounds great until you're three letters deep and can't remember which direction you were going. By the time you get to center tiles, you've already internalized where everything is from your corner and edge passes. Makes a huge difference.
+Leave the middle for last. It has the most connections and therefore the most possible words, but also the most ways to forget which direction you were going. By the time you get there, the corner and edge passes have shown you where the letters are.
 
-This whole sweep takes me about 30-40 seconds now. Used to take over a minute when I was learning it.`,
+The full sweep feels slow the first few times. It speeds up with repetition, because the order never changes and you stop deciding where to look next.`,
       },
       {
-        title: 'The Prefix/Suffix Trick That Changed Everything',
-        content: `I learned this one from getting absolutely destroyed by someone in multiplayer who found 6-letter words like it was nothing. After the game I asked them what they were doing differently. Their answer: "I don't look for words. I look for word parts."
+        title: 'Use Prefixes and Suffixes',
+        content: `Strong players often describe it the same way: look for word parts before you look for words.
 
-That clicked for me. Instead of scanning for complete words, scan for beginnings: UN-, RE-, PRE-, OUT-, OVER-. The second you spot one of those combos on the board, start tracing forward. What can come after UN? UNDO, UNIT, UNDER. Your eyes learn to do this automatically after a while.
+Scan for beginnings such as UN-, RE-, PRE-, OUT- and OVER-. When you spot one on the board, trace forward from it. What can come after UN? UNDO, UNIT, UNDER. After a while your eyes check this without being asked.
 
-Same thing works backwards with suffixes: -ING, -ED, -ER, -TION, -LY, -NESS, -ABLE, -MENT. Spot an -ING cluster? Now trace backwards from it.
+The same works backwards with endings: -ING, -ED, -ER, -TION, -LY, -NESS, -ABLE, -MENT. See an -ING cluster? Trace back from it and ask which verbs could lead into it.
 
-The real galaxy-brain move is what I call bridge building. You see RE- on the left side of the board and -ING on the right. Can you connect them through the middle? This is how basically every 6+ letter word gets found. It felt impossible at first. Now I do it without thinking.
+Then there is bridge building. Say RE- sits on the left side of the board and -ING on the right. Can you connect them through the middle? Many words of six letters and more are built exactly like this, a familiar start and a familiar end with a few letters between them. At 100 points for six letters and 200 for seven, one bridge can be worth more than a handful of short words.
 
-Oh, and the letter S. Never forget S. Any word you already found might have an S sitting right next to its last letter. Free plurals. Free verb forms. I probably get 15-20% of my points just from adding S to words I already submitted.`,
+And keep an eye on S. A word you already found may have an S sitting right next to its last letter. That gives you a plural or a verb form for one extra tile, and the longer version often scores a step higher.`,
       },
       {
-        title: 'How I Actually Spend My Time (The 3 Phases)',
-        content: `I wasted so many games before I figured out pacing. I'd either blow all my time hunting for one big word, or I'd frantically submit tiny words the whole round and miss the good stuff. Turns out there's a rhythm to it.
+        title: 'Split the Round into 3 Phases',
+        content: `Pacing goes wrong in two ways. Either the whole round goes into hunting one big word, or it goes into tiny words and the good ones stay on the board. Splitting the clock into three parts helps with both.
 
-First 30% of the clock - just go. Submit everything. See THE? Submit. See ATE? Submit. Don't think about whether a 3-letter word is "worth it." It is. You're banking points and getting the lay of the land at the same time. My fingers are basically on autopilot during this phase.
+First 30% of the clock: take what you see. THE? Submit. ATE? Submit. Don't debate whether a 3-letter word is worth it. You are banking points and learning the layout at the same time.
 
-Middle 40% - now slow down. This is your hunting phase. Apply the prefix/suffix stuff. Look at clusters you haven't touched. Try weird diagonal paths. I find most of my 5+ letter words here. It's the part of the game that actually feels like a puzzle.
+Middle 40%: slow down. This is the hunting phase. Use the beginnings and endings, look at clusters you haven't touched, try odd diagonal paths. Words of five letters and more usually need this kind of time, and one of them is worth five short ones or more.
 
-Last 30% - speed up again. Go back to corners you only glanced at. Try starting from tiles you haven't used yet. Submit anything that looks like it might be a word. Wrong guesses barely cost you anything, but a word you didn't submit costs you everything.
+Last 30%: speed up again. Go back to corners you only glanced at. Start from tiles you haven't used. Submit whatever looks like a word. An occasional wrong guess barely costs you anything, while a word you never submitted scores nothing. Just don't mash random tiles, because a long run of invalid words does get penalised.
 
-One thing I still struggle with: getting stuck in the middle phase. If you haven't found anything new in 10 seconds, MOVE. Staring harder at the same six tiles won't make a word appear. I have to physically force my eyes to a different part of the board sometimes.`,
+The middle phase is where it is easiest to get stuck. If ten seconds pass without anything new, move your eyes to a different part of the board on purpose.`,
       },
       {
         title: 'Training Your Eyes to See Clusters',
-        content: `This is the part that takes real practice, and honestly I'm still getting better at it. The goal is to stop reading individual letters and start seeing chunks.
+        content: `This part takes practice. The goal is to stop reading single letters and start seeing chunks.
 
-When I see TH on a board now, my brain doesn't process "T... H..." It just goes "THE THEN THEM THIN THIS THAT." It's automatic. Same with IN, ER, AN, ON, ST, RE. These two-letter combos are so common in English that they should trigger an instant mental cascade of words. That takes time. Took me maybe 50 hours of play before it started feeling natural.
+Take TH. Instead of "T, H", train yourself to run through THE, THEN, THEM, THIN, THIS, THAT. The same goes for IN, ER, AN, ON, ST and RE. These pairs are so common in English that each one should bring a small list of words with it. It feels forced in the beginning and gets quicker the more rounds you play.
 
-Vowel clusters are gold. Two or three vowels next to each other? That's the core of a dozen words right there. A-I together? AID, AIR, AIM, RAIN, MAIN, PAIR. O-U together? OUT, OUR, POUR, TOUR, FOUR. I get excited when I see vowel islands now. My friends think that's weird.
+Vowel groups are useful too. A and I together: AID, AIR, AIM, RAIN, MAIN, PAIR. O and U together: OUT, OUR, POUR, TOUR, FOUR. When two or three vowels sit next to each other, check which consonants surround them before you move on.
 
-Consonant blends at the start of words: BL, BR, CL, CR, DR, FL, FR, GL, GR, PL, PR, SC, SH, SK, SL, SM, SN, SP, ST, SW, TR. When you spot one, trace forward. Something is almost always there.
+Consonant blends at the start of words: BL, BR, CL, CR, DR, FL, FR, GL, GR, PL, PR, SC, SH, SK, SL, SM, SN, SP, ST, SW, TR. When you spot one, trace forward. There is often something there.
 
-And then there are dead zones. QX next to each other. ZJ. VV. Sometimes a chunk of the board is just useless. Recognizing that FAST saves you from wasting 15 seconds trying to make "QXVZ" into a word. Not everything on the board wants to cooperate.`,
+Then there are dead zones. QX next to each other. ZJ. VV. Sometimes a chunk of the board is simply no use, and noticing that quickly saves you the time you would spend trying to turn "QXVZ" into a word.`,
       },
       {
         title: 'Submit First, Ask Questions Later',
-        content: `People argue about this all the time: should you submit a short word immediately or keep tracing to see if it becomes a longer word?
+        content: `Should you submit a short word right away, or keep tracing to see if it becomes a longer one?
 
-My answer: just submit. You see CAT? Tap it in. Then check if CATS or CATCH or CATER works. You've already locked in your 2 points. Now you're playing with house money.
+Submit it. You see CAT, so tap it in. Then check whether CATS, CATCH or CATER works. The short word is safe and you lose nothing by extending it, because the longer version counts as a separate word.
 
-The only time I hold off is if I'm in the first few seconds and I can clearly see a 6+ letter word forming. Going from CAT (2 pts) to CATCHER (6 pts) is a big enough jump to justify the risk. But that's rare. And I've definitely lost words by being greedy. More than once I've sat there trying to trace BEAUTIFUL and lost track, when I could've had BEAT, BEAU, and BUT already in the bank.
+The exception is a long word you can already see from start to finish. CAT is 10 points and CATCHER is 200, so if the whole path is clear, take the big one first. What costs points is half-seeing a long word, tracing it, losing it, and having three easy words unsubmitted when the clock runs out.
 
-In multiplayer this matters even more. Both players get credit for the same word, but speed affects tiebreakers. Don't sit on words. Get them in.
+In multiplayer, two players who find the same word both get credit for it. Somebody else finding it first is no reason to skip it.
 
-There is zero benefit to holding a word. Zero. The clock doesn't care about your plans.`,
+There is no benefit to holding a word back. The clock doesn't care about your plans.`,
       },
       {
-        title: 'Mistakes I Made (So You Don\'t Have To)',
-        content: `Tunnel vision. This is the big one. I once spent 20 seconds trying to make BEAUTIFUL work on a board where it was physically impossible. Twenty seconds! That's an eternity. If you've been staring at the same spot for 5 seconds, leave. The board has tons of words. Don't get married to one.
+        title: 'Common Mistakes and How to Avoid Them',
+        content: `Tunnel vision is the big one. Picture a board that almost spells BEAUTIFUL. You can lose twenty seconds to it before you notice that the F and the U don't touch. If you have been staring at the same spot for five seconds, leave.
 
-Skipping short words. I used to think 3-letter words were beneath me. "I'm looking for the big ones." Cool strategy, me. Except ten 3-letter words give you 20 points and two 6-letter words give you 10. Volume wins. I had to swallow my pride on this one.
+Skipping short words. Three-letter words look too small to bother with, but they keep the score moving and show you where the letters are. Ten of them are 100 points, the same as one 6-letter word. You want both kinds in a round.
 
-Ignoring diagonals. This one's embarrassing. For way too long I was basically only scanning horizontally and vertically. Turns out about 40% of findable words use at least one diagonal connection. I was leaving almost half the board on the table.
+Ignoring diagonals. Most of us read left to right and top to bottom, so diagonal links are easy to miss. If you only check rows and columns, you are ignoring half of the connections a middle tile has.
 
-Not reading the board first. Some boards are drowning in vowels and want you to find lots of short words. Others have weird consonant clusters that hide a few monsters. You can usually tell in the first 10 seconds what kind of board you're dealing with. Adjust accordingly. I used to play every board the same way.
+Not reading the board first. Some boards are full of vowels and give you lots of short words. Others have odd consonant clusters that hide a few long ones. A few seconds is usually enough to tell which kind you have, and you can play accordingly.
 
-Panicking at the end. When that timer hits 30 seconds, something in your brain just breaks. You freeze or start wildly tapping random tiles. Neither helps. Fall back to phase 3. Sweep areas you skipped. Submit fast. Stay calm. (I still panic sometimes. It's a work in progress.)`,
+Panicking at the end. With 30 seconds left it is easy to freeze or to start tapping at random. Neither helps. Go back to the last phase: sweep the areas you skipped, submit quickly, and stay calm.`,
       },
     ],
     faq: [
       {
         question: 'What is the best starting strategy for Classic mode in LexiClash?',
-        answer: 'Corners first, always. They have fewer connections so your brain can actually trace paths without getting lost. Then edges, then the messy center. And spend the first 15 seconds just looking at the board before you start tapping. It feels counterintuitive but it works.',
+        answer: 'Corners first. They have the fewest connections, so paths are easy to follow. Then the edges, then the middle. Spend the first few seconds just looking at the board before you start tapping.',
       },
       {
         question: 'How does scoring work in LexiClash Classic mode?',
-        answer: 'It is just word length minus one. So a 3-letter word gets you 2 points, 4 letters gets 3, and so on up. Longer words score more per word, but honestly you will get more total points by submitting a bunch of short words than agonizing over one long one.',
+        answer: 'Points depend on word length. 3 letters is 10 points, 4 is 20, 5 is 50, 6 is 100, 7 is 200, and 8 or more is 500. Finding words in quick succession adds a small combo bonus on top.',
       },
       {
         question: 'How can I find longer words on the grid?',
-        answer: 'Stop looking for whole words and start looking for word parts. Spot UN- or RE- on the board? Trace forward. See -ING or -TION? Trace backwards. Then try to bridge a prefix to a suffix through the middle tiles. Basically every 6+ letter word I find comes from this technique.',
+        answer: 'Look for word parts instead of whole words. Spot UN- or RE- on the board? Trace forward. See -ING or -TION? Trace backwards. Then try to bridge a beginning to an ending through the middle tiles. Many words of six letters and more are found this way.',
       },
       {
         question: 'Is it better to submit short words or look for long words?',
-        answer: 'Both, but short words first. Lock in those points. Ten 3-letter words (20 points) beat three 5-letter words (12 points) every time. The winning approach is a steady stream of short words with the occasional long one mixed in when you spot it.',
+        answer: 'Both, starting with the short ones. They are quick and they teach you the board. Then go hunting, because length pays: one 5-letter word (50 points) equals five 3-letter words, and one 7-letter word (200 points) equals twenty.',
       },
     ],
     ctaText: 'Go try this stuff right now',
@@ -147,119 +149,120 @@ Panicking at the end. When that timer hits 30 seconds, something in your brain j
   },
   he: {
     title: 'איך עליתי מ-30 נקודות ל-200+ במצב קלאסי (ואיך גם אתם יכולים)',
-    subtitle: 'אסטרטגיות אמיתיות ממישהו שהשקיע 500+ שעות מביכות בבהייה בלוחות אותיות.',
+    heading: 'אסטרטגיה למצב קלאסי: איך למצוא יותר מילים',
+    subtitle: 'איך לסרוק את הלוח, מתי לקחת מילים קצרות, ואיפה הארוכות נוטות להסתתר.',
     category: 'אסטרטגיה',
     readTime: '8 דקות קריאה',
     authorName: 'חנון המילים',
-    authorBio: 'אני משחק קלאסי יותר מדי. החברים שלי הפסיקו להזמין אותי לערבי משחקים בגלל זה. שווה את זה.',
+    authorBio: 'אני בונה את LexiClash ומשחק במצבי הלוח שלו.',
     quickTips: [
-      'התחילו מפינות. ברצינות. התעלמתי מהעצה הזו חודשים והניקוד שלי סבל.',
-      'אמנו את העיניים לזהות ה-, מ-, ל- וסיומות כמו -ים, -ות, -ה. ברגע שרואים את זה, אי אפשר להפסיק.',
-      'תדחפו מילים קצרות קודם. שהנקודות יתחילו לרוץ. המילים הארוכות יגיעו.',
-      'תכריחו את עצמכם פשוט להסתכל 15 שניות לפני שנוגעים במשהו. זה מרגיש לא נכון. תעשו את זה בכל זאת.',
-      'אשכולות תנועות-עיצורים הם הלחם והחמאה שלכם. ק בודדת בפינה? דלגו.',
-      'אלכסונים! כנראה פספסתי 30% מהמילים ב-100 השעות הראשונות כי שכחתי שאלכסונים קיימים.',
-      '30 שניות אחרונות? מצב פאניקה. תגישו כל מילה בת 3 אותיות שהעין נופלת עליה. בלי בושה.',
+      'התחילו מהפינות. יש להן הכי מעט שכנים, ולכן הכי קל להתחיל מהן מילה.',
+      'אמנו את העיניים לזהות מ-, ה-, ל- בהתחלה ו-ים, -ות, -ה בסוף. חלקי מילים קל יותר לראות ממילים שלמות.',
+      'קחו קודם את המילים הקצרות. הניקוד מתחיל לזוז ואתם לומדים איפה כל אות.',
+      'הסתכלו על הלוח כמה שניות לפני שנוגעים במשהו, ואפילו 15 אם הסיבוב ארוך מספיק.',
+      'רוב המילים נמצאות באזורים שבהם תנועות ועיצורים מעורבבים. ק בודדת בפינה? דלגו.',
+      'בדקו גם אלכסונים. אלה החיבורים שהכי קל לשכוח.',
+      '30 שניות אחרונות? הגישו כל מילה בת 3 אותיות שהעין נופלת עליה.',
     ],
     scoringTable,
     sections: [
       {
         title: 'אז רוצים להיות טובים בקלאסי',
-        content: `בואו נהיה כנים. מצב קלאסי נותן לכם לוח, שעון, ואת התקווה העמומה שהמוח שלכם ישתף פעולה. מחברים אריחים סמוכים כדי לאיית מילים. אופקי, אנכי, אלכסוני. כל אריח נמצא בשימוש פעם אחת למילה, מינימום 3 אותיות. פשוט ככה.
+        content: `מצב קלאסי נותן לכם לוח ושעון. מחברים אריחים סמוכים כדי לאיית מילים: לרוחב, לאורך או באלכסון. בכל אריח משתמשים פעם אחת למילה, והמינימום הוא 3 אותיות. אלה כל הכללים.
 
-ניקוד? מילים ארוכות = יותר נקודות. מילה בת 3 אותיות מקבלת 2 נקודות, בת 8 מקבלת 7. זה פשוט אורך מילה פחות אחד. בטח כבר הבנתם את זה. אבל לדעת את הניקוד זה לא מה שהופך אתכם לטובים. אני ידעתי את הניקוד חודשים לפני שהצלחתי לעבור 100 נקודות בעקביות.
+מילים ארוכות שוות יותר, והקפיצות גדלות מהר. מילה בת 3 אותיות שווה 10 נקודות, 4 אותיות שוות 20, 5 שוות 50, 6 שוות 100, 7 שוות 200, ומ-8 אותיות ומעלה מקבלים 500.
 
-מה שבאמת משנה הוא איך קוראים את הלוח. פעם הייתי פשוט... בוהה בו ומקווה שמילים יופיעו. לפעמים הן הופיעו! ברוב המקרים לא. ההבדל ביני עם 30 נקודות לביני עם 200+ היה ללמוד לסרוק שיטתית במקום לקוות לטוב.`,
+לכן הדרך מ-30 נקודות ל-200 קצרה יותר ממה שנדמה. שלוש מילים קטנות הן 30. הוסיפו שתי מילים בנות 5 אותיות וחמש בנות 4, ועברתם את ה-200. בשביל זה צריך פחות אוצר מילים ענק ויותר דרך קבועה לקרוא את הלוח. לבהות ולקוות עובד לפעמים. לסרוק בסדר קבוע עובד יותר, ועל זה המדריך.`,
       },
       {
-        title: 'פינות קודם (תסמכו עליי בזה)',
-        content: `אוקיי אז זה השיפור הכי גדול שעשיתי במשחק שלי. להתחיל מהפינות.
+        title: 'להתחיל מהפינות',
+        content: `אם משנים דבר אחד בצורת המשחק, כדאי להתחיל מהפינות.
 
-למה? אריחי פינה נוגעים רק ב-3 אריחים אחרים. אריחי מרכז נוגעים ב-8. זה אומר שכשמתחילים מפינה, יש הרבה פחות נתיבים שמבלבלים. המוח באמת יכול לעקוב אחרי המילה בלי ללכת לאיבוד. פעם הייתי מתחיל ממש מהמרכז בכל משחק ותוהה למה אני מאבד את עצמי באמצע מילה.
+אריח פינה נוגע רק ב-3 אריחים אחרים. אריח במרכז נוגע ב-8. כשמתחילים מפינה יש הרבה פחות נתיבים מבלבלים, וקל לעקוב אחרי מילה עד הסוף בלי לאבד את המקום.
 
-אחרי פינות, תתקפו את השוליים. אריחי שוליים מתחברים ל-5 שכנים. לא קל כמו פינות אבל הרבה יותר נוח מהמרכז. הרבה אנשים מדלגים מפינות ישר למרכז. אל תעשו את זה. מצאתי כמה מהמילים הכי טובות שלי דווקא בשוליים, ובמרובה משתתפים היריבים שלכם כנראה מתעלמים מהם.
+אחרי הפינות עוברים לשוליים. אריחי שוליים מתחברים ל-5 שכנים, וזה עדיין נוח. מפתה לקפוץ מהפינות ישר למרכז, אבל השוליים שווים עצירה, ובמשחק מרובה משתתפים קל גם לאחרים לדלג עליהם.
 
-אריחי מרכז בסוף. הם בלאגן של חיבורים ואפשרויות, שנשמע מעולה עד שאתם שלוש אותיות פנימה ולא זוכרים לאן הייתם הולכים. עד שמגיעים לאריחי מרכז, כבר הפנמתם איפה הכל נמצא מהסריקות הקודמות. זה עושה הבדל עצום.
+את המרכז משאירים לסוף. יש בו הכי הרבה חיבורים ולכן הכי הרבה מילים אפשריות, אבל גם הכי קל לשכוח בו לאן הייתם בדרך. עד שתגיעו אליו, הסריקות הקודמות כבר הראו לכם איפה האותיות.
 
-כל הסריקה הזאת לוקחת לי עכשיו 30-40 שניות. פעם לקח לי יותר מדקה כשלמדתי את זה.`,
+בפעמים הראשונות הסריקה המלאה מרגישה איטית. היא מתקצרת עם החזרות, כי הסדר תמיד אותו סדר ולא צריך להחליט כל פעם לאן להסתכל.`,
       },
       {
-        title: 'הטריק של תחיליות/סיומות ששינה לי את המשחק',
-        content: `את הטריק הזה למדתי אחרי שמישהו במרובה משתתפים פשוט מחק איתי את הרצפה ומצא מילים בנות 6 אותיות כאילו זה כלום. אחרי המשחק שאלתי אותו מה הוא עושה אחרת. התשובה שלו: "אני לא מחפש מילים. אני מחפש חלקי מילים."
+        title: 'להשתמש בתחיליות ובסיומות',
+        content: `שחקנים חזקים מתארים את זה לעתים קרובות באותה צורה: קודם מחפשים חלקי מילים, ורק אחר כך מילים.
 
-זה עשה לי קליק. במקום לסרוק מילים שלמות, סורקים התחלות: ה-, מ-, ל-, ב-. הרגע שמזהים שילוב כזה על הלוח, מתחילים לעקוב קדימה. מה יכול לבוא אחרי מ-? מכתב, מנוחה, מלכה. העיניים לומדות לעשות את זה אוטומטית אחרי כמה זמן.
+סרקו התחלות נפוצות: מ-, ה-, ל-, ת-. כשמזהים אחת כזאת על הלוח, ממשיכים ממנה קדימה. מה יכול לבוא אחרי מ? מכתב, מנוחה, מלכה. אחרי כמה זמן העיניים בודקות את זה לבד.
 
-אותו דבר עובד הפוך עם סיומות: -ים, -ות, -ה, -ת, -ן, -ית. רואים אשכול -ים? עכשיו עקבו אחורה ממנו.
+אותו דבר עובד הפוך עם סיומות: -ים, -ות, -ה, -ת, -ון, -ית. רואים -ים? לכו ממנה אחורה ובדקו איזה שם עצם מוביל אליה.
 
-המהלך של גאונים אמיתיים הוא מה שאני קורא בניית גשרים. רואים ה- בצד שמאל של הלוח ו-ים בצד ימין. אפשר לחבר אותם דרך האמצע? ככה בעצם כל מילה של 6+ אותיות נמצאת. זה הרגיש בלתי אפשרי בהתחלה. עכשיו אני עושה את זה בלי לחשוב.
+ואז מגיע בניית הגשרים. נניח שיש מ בצד אחד של הלוח ו-ים בצד השני. אפשר לחבר ביניהן דרך האמצע? מספרים, מכתבים. הרבה מילים בנות 6 אותיות ומעלה בנויות ככה: התחלה מוכרת, סוף מוכר וכמה אותיות באמצע. שש אותיות שוות 100 נקודות ושבע שוות 200, כך שגשר אחד יכול להיות שווה יותר מכמה מילים קצרות.
 
-אה, והאות י. לעולם אל תשכחו את י. היא מופיעה בתחיליות, סיומות ובאמצע כל דבר. אני בטח מקבל 15-20% מהנקודות שלי רק מזה שאני בונה מילים סביב י.`,
+ושימו לב לאות י. היא מופיעה בהתחלה, באמצע ובסיומות, ולכן כדאי לבדוק מה יש סביבה בכל סריקה.`,
       },
       {
-        title: 'איך אני באמת מבלה את הזמן שלי (3 השלבים)',
-        content: `בזבזתי כל כך הרבה משחקים לפני שהבנתי את הקצב. או שהייתי שורף את כל הזמן בציד מילה ארוכה אחת, או שהייתי מגיש בטירוף מילים זעירות כל הסיבוב ומפספס את הדברים הטובים. מסתבר שיש קצב לזה.
+        title: 'לחלק את הסיבוב לשלושה שלבים',
+        content: `הקצב משתבש בשתי דרכים. או שכל הסיבוב הולך על ציד של מילה ענקית אחת, או שהוא הולך על מילים זעירות והטובות נשארות על הלוח. חלוקה של השעון לשלושה חלקים עוזרת בשני המקרים.
 
-30% ראשונים של השעון - יאללה קדימה. תגישו הכל. רואים גם? תגישו. רואים על? תגישו. אל תחשבו אם מילה בת 3 אותיות "שווה את זה." היא שווה. אתם צוברים נקודות ולומדים את הלוח בו זמנית. האצבעות שלי על טייס אוטומטי בשלב הזה.
+30% ראשונים: לוקחים מה שרואים. בית? להגיש. שמש? להגיש. לא מתלבטים אם מילה בת 3 אותיות שווה את זה. אתם צוברים נקודות ולומדים את הלוח בו-זמנית.
 
-40% אמצעיים - עכשיו להאט. זה שלב הציד. מפעילים את כל העניין של תחיליות/סיומות. מסתכלים על אשכולות שלא נגעתם בהם. מנסים נתיבים אלכסוניים מוזרים. אני מוצא את רוב המילים של 5+ אותיות פה. זה החלק שמרגיש כמו פאזל אמיתי.
+40% אמצעיים: מאטים. זה שלב הציד. משתמשים בהתחלות ובסיומות, מסתכלים על אזורים שלא נגעתם בהם ומנסים אלכסונים מוזרים. מילים בנות 5 אותיות ומעלה בדרך כלל דורשות את הזמן הזה, ואחת כזאת שווה לפחות חמש קצרות.
 
-30% אחרונים - להאיץ שוב. לחזור לפינות שרק הצצתם עליהן. לנסות אריחי התחלה שלא השתמשתם בהם. להגיש כל דבר שנראה כמו מילה. ניחושים שגויים כמעט לא עולים לכם כלום, אבל מילה שלא הגשתם עולה לכם הכל.
+30% אחרונים: מאיצים שוב. חוזרים לפינות שרק הצצתם בהן, מתחילים מאריחים שלא השתמשתם בהם ומגישים כל מה שנראה כמו מילה. ניחוש שגוי פה ושם כמעט לא עולה כלום, ומילה שלא הוגשה שווה אפס. רק לא ללחוץ על אריחים סתם, כי רצף ארוך של מילים לא תקינות כן גורר קנס.
 
-משהו שאני עדיין מתקשה בו: להיתקע בשלב האמצעי. אם לא מצאתם משהו חדש 10 שניות, תזוזו. לבהות חזק יותר באותם שישה אריחים לא יגרום למילה להופיע. אני צריך פיזית להכריח את העיניים לחלק אחר של הלוח לפעמים.`,
+הכי קל להיתקע בשלב האמצעי. אם עברו עשר שניות בלי שום דבר חדש, העבירו את העיניים בכוונה לחלק אחר של הלוח.`,
       },
       {
         title: 'לאמן את העיניים לראות אשכולות',
-        content: `זה החלק שדורש תרגול אמיתי, ובכנות אני עדיין משתפר בו. המטרה היא להפסיק לקרוא אותיות בודדות ולהתחיל לראות גושים.
+        content: `החלק הזה דורש תרגול. המטרה היא להפסיק לקרוא אותיות בודדות ולהתחיל לראות גושים.
 
-כשאני רואה שׁ-ת על הלוח עכשיו, המוח שלי לא מעבד "שׁ... ת..." הוא פשוט הולך "שתיים שתייה שתול שתלן." זה אוטומטי. אותו דבר עם מ-ת, ב-ר, ה-ת, כ-ל. השילובים האלה כל כך נפוצים בעברית שהם צריכים להפעיל מפל מנטלי מיידי של מילים. זה לוקח זמן. לי לקח בערך 50 שעות משחק לפני שזה התחיל להרגיש טבעי.
+קחו ש ו-ת. במקום לקרוא "ש, ת", התרגלו לעבור על שתיים, שתייה, שתול, שתלן. אותו דבר עם ב-ר, מ-ת, כ-ל. הצירופים האלה נפוצים מאוד בעברית, וכדאי שכל אחד מהם יביא איתו רשימה קטנה של מילים. בהתחלה זה מרגיש מאולץ, ומשתפר ככל שמשחקים.
 
-איי תנועות זה זהב. שתיים-שלוש תנועות אחת ליד השנייה? זה הליבה של תריסר מילים. א-י ביחד? אישה, איש, אילן. ו-א ביחד? ואדי, ואלה. אני מתרגש כשאני רואה איי תנועות עכשיו. החברים שלי חושבים שזה מוזר.
+גם אותיות תנועה עוזרות. א ליד י: איש, אישה, אילן. ו ליד א: ואדי, מבוא, בואו. כששתיים או שלוש מהן יושבות זו ליד זו, בדקו אילו עיצורים נמצאים מסביב לפני שממשיכים.
 
-צירופי עיצורים בתחילת מילים: בר, גר, דר, כל, מש, נש, פר, שמ, תר. כשמזהים אחד כזה, עוקבים קדימה. כמעט תמיד יש שם משהו.
+צירופי עיצורים בתחילת מילים: בר, גר, דר, כל, מש, נש, פר, שמ, תר. כשמזהים אחד כזה, ממשיכים קדימה. לעתים קרובות יש שם משהו.
 
-ואז יש אזורים מתים. ק-צ אחד ליד השני. ז-ע-ק. לפעמים חלק מהלוח פשוט חסר תועלת. לזהות את זה מהר חוסך לכם 15 שניות של ניסיון ליצור מילה ממשהו שלא רוצה לשתף פעולה.`,
+ויש גם אזורים מתים: צ ליד ז, ט ליד ץ. לפעמים חלק מהלוח פשוט לא שימושי, ומי שמזהה את זה מהר חוסך את הזמן שהיה הולך על ניסיון להוציא ממנו מילה.`,
       },
       {
         title: 'תגישו קודם, תשאלו שאלות אחר כך',
-        content: `אנשים מתווכחים על זה כל הזמן: להגיש מילה קצרה מיד או להמשיך לעקוב ולראות אם היא הופכת למילה ארוכה יותר?
+        content: `להגיש מילה קצרה מיד, או להמשיך לעקוב ולראות אם היא הופכת לארוכה יותר?
 
-התשובה שלי: פשוט תגישו. רואים גם? תקלידו. אז תבדקו אם גמישה או גמלון עובד. כבר נעלתם 2 נקודות. עכשיו אתם משחקים עם כסף של הבית.
+להגיש. רואים שיר? הכניסו אותו. אחר כך בדקו אם יש שם גם שירה או שירים. המילה הקצרה כבר אצלכם, ולא מפסידים כלום כשמאריכים, כי הגרסה הארוכה נספרת כמילה נפרדת.
 
-הפעם היחידה שאני ממתין היא אם אני בשניות הראשונות ואני רואה בבירור מילה של 6+ אותיות נבנית. לקפוץ מגם (2 נק׳) לגמישות (6 נק׳) זה מספיק גדול כדי להצדיק את הסיכון. אבל זה נדיר. ובהחלט הפסדתי מילים בגלל חמדנות. יותר מפעם אחת ישבתי שם מנסה לעקוב אחרי מילה ארוכה ואיבדתי את עצמי, כשיכולתי כבר לקבל שלוש מילים קצרות בבנק.
+היוצא מן הכלל הוא מילה ארוכה שאתם כבר רואים מההתחלה ועד הסוף. ספר שווה 10 נקודות וספרייה שווה 100, אז אם כל הנתיב ברור, קחו קודם את הגדולה. מה שעולה נקודות הוא לראות חצי מילה, לעקוב אחריה, לאבד אותה, ולהישאר עם שלוש מילים קלות שלא הוגשו כשהזמן נגמר.
 
-במרובה משתתפים זה חשוב עוד יותר. שני שחקנים מקבלים קרדיט על אותה מילה, אבל מהירות משפיעה על שוברי שוויון. אל תשבו על מילים. תכניסו אותן.
+במרובה משתתפים, שני שחקנים שמצאו את אותה מילה מקבלים עליה נקודות. אם מישהו אחר הקדים אתכם, זאת לא סיבה לוותר עליה.
 
-אין שום תועלת בלהחזיק מילה. אפס. לשעון לא אכפת מהתוכניות שלכם.`,
+אין שום רווח בלהחזיק מילה. לשעון לא אכפת מהתוכניות שלכם.`,
       },
       {
-        title: 'טעויות שעשיתי (כדי שאתם לא תצטרכו)',
-        content: `ראיית מנהרה. זו הגדולה. פעם בזבזתי 20 שניות בניסיון לגרום למילה לעבוד על לוח שבו זה היה פיזית בלתי אפשרי. עשרים שניות! זה נצח. אם בהיתם באותה נקודה 5 שניות, עזבו. בלוח יש המון מילים. אל תתחתנו עם אחת.
+        title: 'טעויות נפוצות ואיך להימנע מהן',
+        content: `ראיית מנהרה היא הטעות הגדולה. דמיינו לוח שכמעט יש בו מילה בת שמונה אותיות. אפשר לשרוף עליה עשרים שניות לפני ששמים לב ששתי אותיות בכלל לא נוגעות זו בזו. אם אתם בוהים באותה נקודה חמש שניות, עזבו אותה.
 
-דילוג על מילים קצרות. פעם חשבתי שמילים בנות 3 אותיות מתחת לכבודי. "אני מחפש את הגדולות." אסטרטגיה מעולה, אני. חוץ מזה שעשר מילים בנות 3 אותיות נותנות 20 נקודות ושתי מילים בנות 6 אותיות נותנות 10. כמות מנצחת. נאלצתי לבלוע את הגאווה בעניין הזה.
+דילוג על מילים קצרות. מילים בנות 3 אותיות נראות קטנות מדי, אבל הן מזיזות את הניקוד ומראות לכם איפה האותיות. עשר כאלה הן 100 נקודות, כמו מילה אחת בת 6 אותיות. כדאי שיהיו בסיבוב משני הסוגים.
 
-התעלמות מאלכסונים. זה מביך. יותר מדי זמן סרקתי בעיקר אופקית ואנכית. מסתבר שבערך 40% מהמילים משתמשות בחיבור אלכסוני אחד לפחות. השארתי כמעט חצי מהלוח על השולחן.
+התעלמות מאלכסונים. אנחנו רגילים לקרוא שורות, ולכן קל לפספס חיבורים אלכסוניים. מי שבודק רק שורות ועמודות מתעלם מחצי מהחיבורים של אריח במרכז.
 
-לא לקרוא את הלוח קודם. יש לוחות שטובעים בתנועות ורוצים שתמצאו המון מילים קצרות. אחרים יש בהם אשכולות עיצורים מוזרים שמסתירים כמה מפלצות. בדרך כלל אפשר להבין ב-10 השניות הראשונות עם איזה סוג לוח מתמודדים. תתאימו בהתאם. פעם שיחקתי כל לוח אותו דבר.
+לא לקרוא את הלוח קודם. יש לוחות מלאים בתנועות שנותנים הרבה מילים קצרות, ויש כאלה עם צירופי עיצורים מוזרים שמסתירים כמה ארוכות. בדרך כלל כמה שניות מספיקות כדי להבין באיזה לוח מדובר ולהתאים את המשחק.
 
-פאניקה בסוף. כשהטיימר מגיע ל-30 שניות, משהו במוח פשוט נשבר. קופאים או מתחילים ללחוץ על אריחים אקראיים כמו משוגעים. שניהם לא עוזרים. תחזרו לשלב 3. תסרקו אזורים שדילגתם. תגישו מהר. תישארו רגועים. (אני עדיין נכנס לפאניקה לפעמים. זה עבודה בתהליך.)`,
+פאניקה בסוף. כשנשארות 30 שניות קל לקפוא או להתחיל ללחוץ סתם. שני הדברים לא עוזרים. חזרו לשלב האחרון: סרקו אזורים שדילגתם עליהם, הגישו מהר והישארו רגועים.`,
       },
     ],
     faq: [
       {
         question: 'מהי אסטרטגיית ההתחלה הטובה ביותר למצב קלאסי בלקסיקלאש?',
-        answer: 'פינות קודם, תמיד. יש להן פחות חיבורים אז המוח באמת יכול לעקוב אחרי נתיבים בלי ללכת לאיבוד. אז שוליים, אז המרכז המבולגן. ותקדישו 15 שניות ראשונות רק להסתכל על הלוח לפני שמתחילים ללחוץ. זה מרגיש הפוך מהאינטואיציה אבל עובד.',
+        answer: 'קודם הפינות. יש להן הכי מעט חיבורים ולכן קל לעקוב אחרי נתיבים. אחר כך השוליים, ובסוף המרכז. הקדישו את השניות הראשונות רק להסתכלות על הלוח לפני שמתחילים ללחוץ.',
       },
       {
         question: 'איך עובד הניקוד במצב קלאסי של לקסיקלאש?',
-        answer: 'זה פשוט אורך מילה פחות אחד. מילה בת 3 אותיות מקבלת 2 נקודות, בת 4 מקבלת 3, וככה הלאה. מילים ארוכות שוות יותר לכל מילה, אבל בכנות תקבלו יותר נקודות סה"כ מלהגיש המון מילים קצרות מאשר להתייסר על מילה ארוכה אחת.',
+        answer: 'הניקוד תלוי באורך המילה. 3 אותיות שוות 10 נקודות, 4 שוות 20, 5 שוות 50, 6 שוות 100, 7 שוות 200, ו-8 ומעלה שוות 500. מציאת מילים ברצף מהיר מוסיפה בונוס קומבו קטן.',
       },
       {
         question: 'איך אפשר למצוא מילים ארוכות יותר על הלוח?',
-        answer: 'תפסיקו לחפש מילים שלמות ותתחילו לחפש חלקי מילים. רואים ה- או מ- על הלוח? עקבו קדימה. רואים -ים או -ות? עקבו אחורה. אז תנסו לגשר בין תחילית לסיומת דרך אריחי האמצע. ככה בעצם כל מילה של 6+ אותיות שאני מוצא מגיעה.',
+        answer: 'חפשו חלקי מילים במקום מילים שלמות. רואים מ או ה בהתחלה? המשיכו קדימה. רואים -ים או -ות? לכו אחורה. אחר כך נסו לגשר בין התחלה לסוף דרך אריחי האמצע. הרבה מילים בנות 6 אותיות ומעלה נמצאות ככה.',
       },
       {
         question: 'עדיף להגיש מילים קצרות או לחפש מילים ארוכות?',
-        answer: 'שניהם, אבל קצרות קודם. תנעלו את הנקודות. עשר מילים בנות 3 אותיות (20 נקודות) מנצחות שלוש מילים בנות 5 אותיות (12 נקודות) כל יום. הנוסחה המנצחת היא זרם קבוע של מילים קצרות עם מילה ארוכה פה ושם כשהיא צצה.',
+        answer: 'גם וגם, ומתחילים בקצרות. הן מהירות ומלמדות אתכם את הלוח. אחר כך יוצאים לציד, כי האורך משתלם: מילה אחת בת 5 אותיות (50 נקודות) שווה כמו חמש מילים בנות 3, ומילה בת 7 אותיות (200 נקודות) כמו עשרים.',
       },
     ],
     ctaText: 'יאללה לנסות את זה עכשיו',
@@ -268,107 +271,108 @@ Panicking at the end. When that timer hits 30 seconds, something in your brain j
   },
   sv: {
     title: 'Hur Jag Gick Från 30 Poäng till 200+ i Klassiskt Läge (Och Hur Du Också Kan)',
-    subtitle: 'Riktiga strategier från någon som pinsamt nog loggat 500+ timmar stirrandes på bokstavsrutnät.',
+    heading: 'Strategi för klassiskt läge: så hittar du fler ord',
+    subtitle: 'Så skannar du rutnätet, tar de korta orden i rätt läge och hittar var de långa brukar gömma sig.',
     category: 'Strategi',
     readTime: '8 min läsning',
     authorName: 'Ordnörden',
-    authorBio: 'Jag spelar Klassiskt läge alldeles för mycket. Mina vänner har slutat bjuda mig på spelkvällar. Värt det.',
+    authorBio: 'Jag bygger LexiClash och spelar dess rutnätslägen.',
     quickTips: [
-      'Börja från hörnen. På riktigt. Jag ignorerade det här rådet i månader och mina poäng led av det.',
-      'Träna ögonen att hitta O-, FOR-, UT- och -ING, -NING, -AR. När du väl ser dem kan du inte sluta.',
-      'Skicka in korta ord först. Få poängen att ticka uppåt. De långa orden kommer.',
-      'Tvinga dig att bara TITTA i 15 sekunder innan du rör något. Det känns fel. Gör det ändå.',
-      'Vokal-konsonant-kluster är din bästa vän. Ett ensamt Q i ett hörn? Skippa det.',
-      'Diagonaler! Jag missade säkert 30% av mina ord de första hundra timmarna för att jag glömde att de finns.',
-      'Sista 30 sekunderna? Panik-läge. Skicka varje 3-bokstavsord dina ögon landar på. Ingen skam.',
+      'Börja i hörnen. De har minst antal grannar, så det är lättast att följa ett ord därifrån.',
+      'Träna ögonen att hitta FÖR-, UT-, O- och -ING, -NING, -AR. Orddelar är lättare att se än hela ord.',
+      'Ta de korta orden först. Då börjar poängen röra sig och du lär dig var bokstäverna ligger.',
+      'Titta på brädet några sekunder innan du rör något, gärna 15 om rundan är tillräckligt lång.',
+      'De flesta ord finns där vokaler och konsonanter är blandade. Ett ensamt Q i ett hörn? Hoppa över det.',
+      'Kolla diagonalerna. De är lättast att glömma.',
+      'Sista 30 sekunderna? Skicka varje trebokstavsord du får syn på.',
     ],
     scoringTable,
     sections: [
       {
-        title: 'Så Du Vill Bli Bra på Klassiskt Läge',
-        content: `Här är grejen. Klassiskt läge ger dig ett rutnät, en klocka och ett vagt hopp om att hjärnan ska samarbeta. Du kopplar ihop intilliggande plattor för att stava ord. Horisontellt, vertikalt, diagonalt. Varje platta används en gång per ord, minst 3 bokstäver. Enkelt nog.
+        title: 'Så du vill bli bra på klassiskt läge',
+        content: `Klassiskt läge ger dig ett rutnät och en klocka. Du kopplar ihop intilliggande brickor till ord: vågrätt, lodrätt eller diagonalt. Varje bricka används en gång per ord, och ordet måste ha minst 3 bokstäver. Det är hela regelboken.
 
-Poängsättning? Längre ord = mer poäng. Ett 3-bokstavsord ger 2 poäng, ett 8-bokstavsord ger 7. Det är bara ordlängd minus ett. Du fattade det förmodligen redan. Men att kunna poängsättningen är inte det som gör dig bra. Jag kunde poängsättningen i månader innan jag konsekvent slog 100 poäng.
+Längre ord är värda mer, och stegen blir snabbt större. Ett ord på 3 bokstäver ger 10 poäng, 4 bokstäver ger 20, 5 ger 50, 6 ger 100, 7 ger 200 och från 8 bokstäver får du 500.
 
-Det som faktiskt spelar roll är hur du läser brädet. Jag brukade bara... stirra på det och hoppas att ord skulle dyka upp. Ibland gjorde de det! Oftast inte. Skillnaden mellan mig på 30 poäng och mig på 200+ var att lära sig skanna systematiskt istället för att slumpmässigt hoppas på det bästa.`,
+Därför är vägen från 30 poäng till 200 kortare än den låter. Tre små ord är 30. Lägg till två ord på 5 bokstäver och fem på 4, så är du över 200. Det kräver mindre av ordförrådet än av ett stadigt sätt att läsa brädet. Att stirra och hoppas fungerar ibland. Att skanna i en fast ordning fungerar oftare, och det är vad resten av guiden handlar om.`,
       },
       {
-        title: 'Hörn Först (Lita På Mig Här)',
-        content: `OK så det här är den enskilt största förbättringen jag någonsin gjorde. Börja med hörnen.
+        title: 'Börja med hörnen',
+        content: `Om du bara ändrar en sak i ditt spel, börja med hörnen.
 
-Varför? Hornplattor rör bara 3 andra plattor. Centerplattor rör 8. Det betyder att när du börjar från ett hörn finns det mycket färre vägar att bli förvirrad av. Hjärnan kan faktiskt följa ordet utan att gå vilse. Jag brukade börja i mitten varje omgång och undra varför jag tappade bort mig mitt i ett ord.
+En hörnbricka rör bara 3 andra brickor. En bricka i mitten rör 8. Från ett hörn finns det alltså mycket färre vägar att blanda ihop, och du kan följa ett ord till slutet utan att tappa bort dig.
 
-Efter hörnen, ta kanterna. Kantplattor ansluter till 5 grannar. Inte lika lätt som hörn men mycket mer hanterbart än mitten. Många hoppar direkt från hörn till center. Gör inte det. Jag här hittat några av mina bästa ord med start från kanter, och i multiplayer ignorerar dina motståndare troligtvis dem också.
+Efter hörnen tar du kanterna. En kantbricka har 5 grannar, vilket fortfarande är hanterbart. Det är frestande att hoppa direkt till mitten, men kanterna är värda ett stopp, och i flerspelarläget är de lätta att missa för de andra också.
 
-Centerplattor sist. De är en röra av kopplingar och möjligheter, vilket låter bra tills du är tre bokstäver in och inte minns åt vilket håll du var på väg. När du väl kommer till center här du redan internaliserat var allt är från dina horn- och kantsvep. Gör enorm skillnad.
+Spara mitten till sist. Där finns flest kopplingar och därmed flest möjliga ord, men också flest sätt att glömma vart du var på väg. När du kommer dit har hörnen och kanterna redan visat dig var bokstäverna ligger.
 
-Hela den här svepningen tar mig ungefär 30-40 sekunder nu. Tog över en minut när jag lärde mig.`,
+Hela svepet känns långsamt de första gångerna. Det går fortare med upprepning, eftersom ordningen alltid är densamma och du slipper bestämma var du ska titta härnäst.`,
       },
       {
-        title: 'Prefix/Suffix-Tricket Som Ändrade Allt',
-        content: `Jag lärde mig det här från att bli totalt förstörd av någon i multiplayer som hittade 6-bokstavsord som om det var ingenting. Efter matchen frågade jag vad de gjorde annorlunda. Svaret: "Jag letar inte efter ord. Jag letar efter orddelar."
+        title: 'Använd förstavelser och ändelser',
+        content: `Starka spelare brukar beskriva det på samma sätt: leta efter orddelar innan du letar efter ord.
 
-Det klickade för mig. Istället för att skanna efter hela ord, skanna efter början: O-, FOR-, UT-, AV-, AN-. Sekunden du ser en sådan kombination på brädet, börja följa framåt. Vad kan komma efter FOR? FORD, FORM, FORT. Ögonen lär sig gora det automatiskt efter ett tag.
+Sök efter början på ord: FÖR-, UT-, AV-, AN-, O-. När du ser en på brädet följer du den framåt. Vad kan komma efter FÖR? FÖRA, FÖRST, FÖREMÅL. Efter ett tag kollar ögonen det av sig själva.
 
-Samma sak funkar baklänges med suffix: -ING, -NING, -AR, -ER, -EN, -ANDE, -TION, -SKAP. Ser du ett -ING-kluster? Följ nu baklänges från det.
+Samma sak fungerar baklänges med ändelser: -ING, -NING, -AR, -ER, -EN, -ANDE, -TION, -SKAP. Ser du -ING? Gå bakåt därifrån och fundera på vilka ord som kan leda dit.
 
-Det riktigt smarta draget är "brobyggande". Du ser FOR- på vänstra sidan av brädet och -ING på högra. Kan du koppla ihop dem genom mitten? Så hittas i princip varje 6+ bokstavsord. Det kändes omöjligt först. Nu gör jag det utan att tänka.
+Sedan kommer brobygget. Säg att FÖR- ligger till vänster på brädet och -ING till höger. Går det att koppla ihop dem genom mitten? FÖRENING är ett exempel. Många ord på sex bokstäver eller mer är byggda så: en bekant början, ett bekant slut och några bokstäver emellan. Sex bokstäver ger 100 poäng och sju ger 200, så en enda bro kan vara värd mer än en näve korta ord.
 
-Och bokstaven S. Glöm aldrig S. Alla ord du redan hittat kan ha ett S precis intill sin sista bokstav. Gratis pluraler. Gratis verbformer. Jag får förmodligen 15-20% av mina poäng bara genom att lägga till S på ord jag redan skickat.`,
+Håll också koll på S. Ett ord du redan har hittat kan ha ett S precis intill sin sista bokstav, och då får du kanske en genitiv eller en verbform för en bricka till.`,
       },
       {
-        title: 'Hur Jag Faktiskt Använder Min Tid (De 3 Faserna)',
-        content: `Jag slösade så många omgångar innan jag fattade tempot. Antingen brände jag all tid på att jaga ett enda stort ord, eller så skickade jag hektiskt in små ord hela rundan och missade det bra. Det visar sig att det finns en rytm.
+        title: 'Dela upp rundan i tre faser',
+        content: `Tempot går fel på två sätt. Antingen går hela rundan åt till att jaga ett enda stort ord, eller så går den åt till småord medan de bra ligger kvar. Dela klockan i tre delar, så undviker du båda.
 
-Första 30% av klockan - kör bara. Skicka allt. Ser du TRE? Skicka. Ser du AT? Skicka. Tänk inte på om ett 3-bokstavsord är "värt det." Det är det. Du bankar poäng och får en känsla för brädet samtidigt. Mina fingrar är i princip på autopilot under den här fasen.
+Första 30 %: ta det du ser. TRE? Skicka. ÄTA? Skicka. Fundera inte på om ett ord på 3 bokstäver är värt det. Du samlar poäng och lär dig brädet samtidigt.
 
-Mellersta 40% - sakta nu ner. Det här är din jaktfas. Tillämpa prefix/suffix-grejen. Titta på kluster du inte rort. Prova konstiga diagonalvägar. Jag hittar de flesta av mina 5+ bokstavsord här. Det är den delen av spelet som faktiskt känns som ett pussel.
+Mellersta 40 %: sakta ner. Det här är jaktfasen. Använd början och ändelser, titta på grupper du inte har rört, prova udda diagonaler. Ord på fem bokstäver eller mer brukar behöva den tiden, och ett sådant är värt minst fem korta.
 
-Sista 30% - öka farten igen. Gå tillbaka till hörn du bara glänste åt. Prova starta från plattor du inte använt. Skicka allt som ser ut som att det kanske är ett ord. Fel gissningar kostar dig knappt något, men ett ord du inte skickade kostar dig allt.
+Sista 30 %: öka farten igen. Gå tillbaka till hörn du bara skummade. Börja från brickor du inte har använt. Skicka det som ser ut som ett ord. En felgissning då och då kostar nästan ingenting, och ett ord du aldrig skickade ger noll. Tryck bara inte på måfå, för en lång rad ogiltiga ord ger faktiskt avdrag.
 
-En sak jag fortfarande kämpar med: att fastna i mellanfasen. Om du inte hittat något nytt på 10 sekunder, FLYTTA. Att stirra hårdare på samma sex plattor får inte ett ord att dyka upp. Jag måste ibland fysiskt tvinga ögonen till en annan del av brädet.`,
+Det är lättast att fastna i mittenfasen. Har tio sekunder gått utan något nytt, flytta blicken med flit till en annan del av brädet.`,
       },
       {
-        title: 'Att Träna Ögonen Att Se Kluster',
-        content: `Det här är delen som tar riktig övning, och ärligt talat blir jag fortfarande bättre på det. Målet är att sluta läsa enskilda bokstäver och börja se bitar.
+        title: 'Träna ögonen att se bokstavsgrupper',
+        content: `Den här delen kräver övning. Målet är att sluta läsa enstaka bokstäver och börja se block.
 
-När jag ser ST på ett bräde nu processar inte min hjärna "S... T..." Den går bara "STEN STOL STOR STARK STALL." Det är automatiskt. Samma med AN, ER, IN, OR, EN. De här två-bokstavskombinationerna är så vanliga på svenska att de borde trigga en direkt mental kaskad av ord. Det tar tid. Tog mig kanske 50 timmars spelande innan det började kännas naturligt.
+Ta ST. I stället för "S, T" tränar du på att dra upp STEN, STOL, STOR, STARK, STALL. Samma sak med AN, ER, IN, OR och EN. Kombinationerna är så vanliga på svenska att var och en borde ha en liten ordlista med sig. I början känns det krystat, men det går snabbare ju fler rundor du spelar.
 
-Vokalgrupper är guld. Två eller tre vokaler intill varandra? Det är karnan i ett dussin ord. A-I ihop? Tänk VAIT, AIR. O-R tillsammans? ORD, ORT, ORM. Jag blir exalterad när jag ser vokal-oar nu. Mina vänner tycker det är konstigt.
+Vokalgrupper är också användbara. A och U ihop: PAUS, AULA, AUKTION. I och O ihop: RADIO, VIOL, BIO. När två eller tre vokaler ligger bredvid varandra kollar du vilka konsonanter som finns runt dem innan du går vidare.
 
-Konsonantblandningar i början av ord: BL, BR, DR, FL, FR, GL, GR, KL, KR, PL, PR, SK, SL, SM, SN, SP, ST, SV, TR. När du ser en, följ framåt. Något finns nästan alltid där.
+Konsonantpar i början av ord: BL, BR, DR, FL, FR, GL, GR, KL, KR, PL, PR, SK, SL, SM, SN, SP, ST, SV, TR. När du ser ett följer du det framåt. Där finns ofta något.
 
-Och så finns det döda zoner. QX intill varandra. ZJ. VV. Ibland är en del av brädet bara oanvandbar. Att känna igen det SNABBT sparar dig från att slösa 15 sekunder på att försöka gora "QXVZ" till ett ord. Allt på brädet vill inte samarbeta.`,
+Och så finns det döda zoner. QX intill varandra. ZJ. VV. Ibland är en del av brädet helt enkelt oanvändbar, och om du ser det snabbt sparar du tiden du annars lägger på att göra ett ord av "QXVZ".`,
       },
       {
-        title: 'Misstag Jag Gjorde (Så Du Slipper)',
-        content: `Tunnelseende. Det här är det stora. Jag tillbringade en gång 20 sekunder med att försöka få UNDERBAR att funka på ett bräde där det var fysiskt omöjligt. Tjugo sekunder! Det är en evighet. Om du stirrat på samma ställe i 5 sekunder, lämna. Brådet här massor av ord. Gift dig inte med ett.
+        title: 'Vanliga misstag och hur du undviker dem',
+        content: `Tunnelseende är det stora felet. Tänk dig ett bräde som nästan stavar UNDERBAR. Där kan tjugo sekunder försvinna innan du märker att två av bokstäverna inte rör varandra. Har du stirrat på samma ställe i fem sekunder, gå vidare.
 
-Skippa korta ord. Jag brukade tycka att 3-bokstavsord var under min värdighet. "Jag letar efter de stora." Bra strategi, jag. Förutom att tio 3-bokstavsord ger 20 poäng och två 6-bokstavsord ger 10. Volym vinner. Jag fick svälja min stolthet där.
+Att hoppa över korta ord. Trebokstavsord ser för små ut, men de håller poängen i gång och visar var bokstäverna ligger. Tio sådana är 100 poäng, lika mycket som ett ord på 6 bokstäver. Du vill ha båda sorterna i en runda.
 
-Ignorera diagonaler. Den här är pinsam. Alldeles för länge skannade jag i princip bara horisontellt och vertikalt. Visar sig att ungefär 40% av alla ord använder minst en diagonal koppling. Jag lämnade nästan halva brädet på bordet.
+Att glömma diagonaler. Vi är vana att läsa rader, så diagonala kopplingar är lätta att missa. Den som bara kollar rader och kolumner bortser från hälften av kopplingarna runt en bricka i mitten.
 
-Att inte läsa brädet först. Visa bräden dränks i vokaler och vill att du hittar massor av korta ord. Andra här konstiga konsonantkluster som gömmer några mönster. Du kan oftast avgöra på 10 sekunder vilken typ av bräde du här. Anpassa dig. Jag brukade spela varje bräde på samma sätt.
+Att inte läsa brädet först. Vissa bräden är fulla av vokaler och ger många korta ord. Andra har märkliga konsonantgrupper som gömmer några långa. Några sekunder räcker oftast för att se vilken sort du har, och då kan du anpassa dig.
 
-Panik på slutet. När timern visar 30 sekunder går något sönder i hjärnan. Du fryser eller börjar vilt trycka på slumpmassiga plattor. Ingetdera hjälper. Fall tillbaka till fas 3. Svep områden du hoppat över. Skicka snabbt. Håll lugnet. (Jag får fortfarande panik ibland. Det är ett pågående arbete.)`,
+Panik på slutet. Med 30 sekunder kvar är det lätt att frysa till eller börja trycka på måfå. Inget av det hjälper. Gå tillbaka till sista fasen: svep över det du hoppade över, skicka snabbt och håll dig lugn.`,
       },
     ],
     faq: [
       {
-        question: 'Vad är den bästa startstrategin för Klassiskt läge i LexiClash?',
-        answer: 'Hörn först, alltid. De här färre kopplingar så hjärnan kan faktiskt följa vägar utan att gå vilse. Sen kanter, sen den roriga mitten. Och lägg 15 sekunder på att bara titta på brädet innan du börjar trycka. Det känns bakvänt men det funkar.',
+        question: 'Vilken är den bästa startstrategin för klassiskt läge i LexiClash?',
+        answer: 'Hörnen först. De har minst antal kopplingar, så vägarna är lätta att följa. Sedan kanterna och sist mitten. Använd de första sekunderna till att bara titta på brädet innan du börjar trycka.',
       },
       {
-        question: 'Hur fungerar poängsättningen i LexiClash Klassiskt läge?',
-        answer: 'Det är ordlängd minus ett, helt enkelt. Ett 3-bokstavsord ger 2 poäng, 4 bokstäver ger 3, och så vidare uppåt. Längre ord ger mer per ord, men ärligt talat får du mer totalt genom att skicka en massa korta ord än att pina dig över ett enda långt.',
+        question: 'Hur fungerar poängsättningen i klassiskt läge i LexiClash?',
+        answer: 'Poängen beror på ordets längd. 3 bokstäver ger 10 poäng, 4 ger 20, 5 ger 50, 6 ger 100, 7 ger 200 och 8 eller fler ger 500. Om du hittar ord tätt efter varandra tillkommer en liten kombobonus.',
       },
       {
-        question: 'Hur hittar jag längre ord på rutnatet?',
-        answer: 'Sluta leta efter hela ord och börja leta efter orddelar. Ser du O- eller FOR- på brädet? Följ framåt. Ser du -ING eller -NING? Följ baklänges. Sen försök bygga en bro från prefix till suffix genom mellanplattorna. I princip varje 6+ bokstavsord jag hittar kommer från den tekniken.',
+        question: 'Hur hittar jag längre ord på rutnätet?',
+        answer: 'Leta efter orddelar i stället för hela ord. Ser du FÖR- eller UT- på brädet? Följ framåt. Ser du -ING eller -NING? Gå bakåt. Försök sedan bygga en bro från början till slutet genom brickorna i mitten. Många ord på sex bokstäver eller mer hittas så.',
       },
       {
         question: 'Är det bättre att skicka korta ord eller leta efter långa ord?',
-        answer: 'Bada, men korta ord först. Läs in poängen. Tio 3-bokstavsord (20 poäng) slår tre 5-bokstavsord (12 poäng) varje gång. Vinnarstrategin är en stadig ström av korta ord med något långt inslanggt när du ser det.',
+        answer: 'Båda, men börja med de korta. De går fort och lär dig brädet. Gå sedan på jakt, för längden lönar sig: ett ord på 5 bokstäver (50 poäng) motsvarar fem ord på 3, och ett ord på 7 bokstäver (200 poäng) motsvarar tjugo.',
       },
     ],
     ctaText: 'Testa det här nu direkt',
@@ -377,107 +381,108 @@ Panik på slutet. När timern visar 30 sekunder går något sönder i hjärnan. 
   },
   ja: {
     title: '僕がクラシックモードで30点から200点超えになるまでにやったこと',
-    subtitle: '文字グリッドを500時間以上見つめてきた人間のリアルな攻略法。恥ずかしいけど本当の話です。',
+    heading: 'クラシックモード攻略：もっと単語を見つける方法',
+    subtitle: 'グリッドの見渡し方、短い単語を取るタイミング、長い単語が隠れやすい場所をまとめました。',
     category: '攻略',
     readTime: '8分で読める',
     authorName: 'ワードオタク',
-    authorBio: 'クラシックモードをやりすぎて友達にゲーム会に誘われなくなりました。後悔はしてません。',
+    authorBio: 'LexiClashを作っていて、グリッド系のモードもプレイしています。',
     quickTips: [
-      '角から始めよう。マジで。僕はこのアドバイスを何ヶ月も無視してスコアが伸び悩みました。',
-      'UN-、RE-、PRE-、-ING、-TION、-EDを見つける目を鍛えよう。一度見えるようになったら、もう戻れない。',
-      '短い単語をガンガン入力。まずスコアを動かす。長い単語はそのうち見つかります。',
-      '最初の15秒、何も触らずにボードを「見る」だけ。違和感あるけど、やってみて。',
-      '母音と子音のクラスターがすべて。角にポツンとある使いにくい文字？無視でOK。',
-      '対角線！最初の100時間くらい、対角線を忘れてて単語の30%くらい見逃してました。恥ずかしい。',
-      '残り30秒？パニックモード発動。目に入った3文字の単語を片っ端から送信。プライドは捨てよう。',
+      '角から始めましょう。隣のタイルがいちばん少ないので、単語をたどりやすい場所です。',
+      '英語のグリッドなら、UN-、RE-、PRE-や、-ING、-TION、-EDを探しましょう。単語全体よりパーツのほうが見つけやすいです。',
+      'まず短い単語から。スコアが動き始め、文字の位置も頭に入ります。',
+      '最初の数秒は何も触らずにボードを見ましょう。時間に余裕があれば15秒ほど。',
+      '単語は母音と子音が混ざった場所に多くあります。角にぽつんとある使いにくい文字は飛ばしてOK。',
+      '対角線も忘れずに。いちばん見落としやすいつながりです。',
+      '残り30秒になったら、目に入った3文字の単語をどんどん送信しましょう。',
     ],
     scoringTable,
     sections: [
       {
         title: 'クラシックモードで強くなりたいあなたへ',
-        content: `正直に言うと、クラシックモードってシンプルです。グリッドがあって、時計があって、あとは脳みそが協力してくれることを祈るだけ。隣接するタイルをつないで単語を作る。水平、垂直、対角線。各タイルは1つの単語につき1回だけ、最低3文字。ルールはこれだけ。
+        content: `クラシックモードにあるのは、グリッドと時計だけです。隣り合うタイルをつないで単語を作ります。横、縦、斜めのどれでもかまいません。1つの単語で同じタイルを使えるのは1回だけ。長さは、日本語のグリッドなら2文字以上、英語なら3文字以上です。ルールはこれで全部です。
 
-スコアリング？長い単語ほど高得点。3文字で2ポイント、8文字で7ポイント。要するに文字数マイナス1。たぶんもう分かってますよね。でも、スコアリングを知っていることと実際に強いことは全然別の話なんです。僕はスコアリングを理解してから安定して100点を超えるまで、何ヶ月もかかりました。
+長い単語ほど得点が高く、上がり方も急です。3文字は10点、4文字は20点、5文字は50点、6文字は100点、7文字は200点、8文字以上は500点。
 
-本当に差がつくのは「ボードの読み方」です。昔の僕はただグリッドをぼーっと眺めて、単語が浮かんでくるのを待ってました。たまに見つかることもあった！でもだいたい見つからない。30点の僕と200点超えの僕の違いは、ランダムに祈るのをやめて、体系的にスキャンすることを覚えたことでした。`,
+だから30点から200点までは、思うほど遠くありません。短い単語3つで30点。そこに5文字を2つと4文字を5つ足せば、200点を超えます。必要なのは膨大な語彙よりも、ボードを読む決まった手順です。眺めて待つだけでも、たまには見つかります。決まった順番で見ていくほうが、見つかる回数は増えます。このガイドではその順番を説明します。例は英語のグリッドで挙げています。`,
       },
       {
-        title: '角から始めろ（これだけは信じて）',
-        content: `これは僕のゲームを一番変えたたった1つのコツです。角から始める。
+        title: '角から始めよう',
+        content: `プレイを1つだけ変えるなら、角から始めることです。
 
-なぜか？角のタイルは3つのタイルとしかつながっていません。中央は8つ。つまり角から始めると、脳が混乱するパスが圧倒的に少ない。迷子にならずに単語をたどれます。僕は毎回ド真ん中からスタートしていて、なんで途中で迷うんだろうって思ってました。そりゃ迷うわ。
+角のタイルは、ほかの3つのタイルとしかつながっていません。中央のタイルは8つです。角から始めれば紛らわしい道がずっと少なく、途中で迷わずに単語の最後までたどれます。
 
-角の次は辺。辺のタイルは5つの隣接タイルとつながっています。角ほど楽じゃないけど、中央よりずっとマシ。角から一気に中央に飛ぶ人が多いけど、やめた方がいいです。辺から始まる良い単語、けっこう見つかるんですよ。マルチプレイヤーだと対戦相手もたぶん辺を無視してるし。
+角の次は辺です。辺のタイルの隣は5つで、まだ扱いやすい数です。角からいきなり中央に行きたくなりますが、辺にも寄っていく価値があります。マルチプレイヤーでは、ほかの人も見落としやすい場所です。
 
-中央は最後。接続が多すぎてカオスです。可能性は多いけど、3文字目で「あれ、どっちに進んでたっけ？」ってなります。角と辺のスキャンが終わってからなら、ボードの配置が頭に入ってるので中央もずっと読みやすくなります。
+中央は最後に回します。つながりが最も多いので作れる単語も多いのですが、「どっちに進んでいたっけ？」となりやすい場所でもあります。角と辺を見終えたころには、文字の配置がだいたい頭に入っています。
 
-このスキャン全体、今の僕だと30-40秒。覚えたての頃は1分以上かかってました。`,
+最初のうちは、ひと回りするのが遅く感じられます。順番がいつも同じなので、繰り返すうちに「次はどこを見よう」と迷わなくなり、速くなっていきます。`,
       },
       {
-        title: '接頭辞と接尾辞のコツ ― これで世界が変わった',
-        content: `このテクニックは、マルチプレイヤーで6文字の単語をスラスラ見つける人にボコボコにされた後に教えてもらいました。試合後に「何が違うの？」って聞いたら、「単語を探してない。単語のパーツを探してる」って。
+        title: '単語の始まりと終わりを使う',
+        content: `強い人のコツとしてよく聞くのが、「単語を探す前に、単語のパーツを探す」というものです。
 
-これが僕の中でカチッとハマりました。完成した単語じゃなくて、始まりのパーツを探す。UN-、RE-、PRE-、OUT-、OVER-。ボード上でこの組み合わせを見つけた瞬間、前方にたどる。UNの後に何が来る？UNDO、UNIT、UNDER。慣れると目が自動的にやってくれるようになります。
+まずは始まりのパーツ。英語なら UN-、RE-、PRE-、OUT-、OVER- です。ボードで見つけたら、そこから先へたどります。UNの後に何が来るか。UNDO、UNIT、UNDER。慣れてくると、目が勝手に確かめるようになります。
 
-逆方向も同じ。接尾辞：-ING、-ED、-ER、-TION、-LY、-NESS、-ABLE、-MENT。-INGのクラスターを発見？そこから逆方向にたどる。
+終わりのパーツは逆向きにたどります。-ING、-ED、-ER、-TION、-LY、-NESS、-ABLE、-MENT。-INGを見つけたら後ろへ戻り、どんな動詞がつながるかを考えます。
 
-本当の上級技は「ブリッジビルディング」。ボードの左にRE-があって、右に-INGがある。中央を通ってつなげられるか？6文字以上の単語はほぼこの方法で見つかります。最初は不可能に感じたけど、今は無意識でやってます。
+次が「橋をかける」方法です。たとえばボードの左にRE-、右に-INGがあるとします。中央を通ってつなげられるでしょうか。6文字以上の単語には、見慣れた始まりと終わりの間に数文字が入った形がたくさんあります。6文字は100点、7文字は200点なので、橋が1つかかれば短い単語いくつ分にもなります。
 
-あと、Sの文字。絶対忘れないで。見つけた単語の最後の文字の隣にSがあるかもしれない。タダで複数形ゲット。タダで動詞の活用ゲット。僕のポイントの15-20%はたぶんSを付け足すだけで稼いでます。`,
+Sにも注目しましょう。見つけた単語の最後の文字の隣にSがあれば、タイル1つで複数形や動詞の形が作れます。1文字長くなるぶん、得点も上がります。`,
       },
       {
-        title: '僕の時間の使い方（3つのフェーズ）',
-        content: `ペース配分を覚える前、本当にたくさんのゲームを無駄にしました。1つの大きな単語を探すのに全時間使っちゃったり、逆に小さい単語ばっかり入力して良い単語を全部逃したり。リズムがあるんです。
+        title: 'ラウンドを3つのフェーズに分ける',
+        content: `ペース配分の失敗は2種類あります。大きな単語を1つ追いかけて時間を使い切るか、小さな単語ばかり入力して良い単語を残してしまうか。時間を3つに分けると、どちらも防ぎやすくなります。
 
-最初の30% - とにかく行く。全部送信。THEが見えた？送信。ATが見えた？送信。3文字の単語が「意味あるの？」なんて考えない。意味ある。ポイントを貯めながら、同時にボードの地図を頭に作ってるんです。この段階、僕の指はほぼオートパイロット。
+最初の30%：見えたものを取ります。THEが見えたら送信、ATEが見えたら送信。3文字に価値があるかどうかは考えません。点を貯めながら、ボードの配置を覚えている時間です。
 
-中間の40% - ここでペースを落とす。狩りの時間です。接頭辞と接尾辞のテクニックを使う。まだ触ってないクラスターを見る。変な対角線のパスを試す。5文字以上の単語はだいたいここで見つかります。パズルっぽくて一番楽しい時間。
+中間の40%：ペースを落とします。ここは狩りの時間。始まりと終わりのパーツを使い、まだ触っていない場所を見て、変わった斜めの道も試します。5文字以上の単語はこのくらい時間をかけて見つかることが多く、1つで短い単語5つ分以上になります。
 
-最後の30% - また加速。最初に軽くしか見なかった角に戻る。まだ使ってないタイルから始めてみる。単語っぽいものはとりあえず送信。間違えてもペナルティはほぼゼロだけど、送信しなかった単語はポイントゼロ。
+最後の30%：もう一度ペースを上げます。軽くしか見ていない角に戻り、使っていないタイルから始め、単語らしいものは送信します。たまの間違いならほとんど損はなく、送信しなかった単語は0点です。ただし、でたらめな連打は禁物。無効な単語が続くと減点されます。
 
-今でも苦手なこと：中間フェーズにハマること。10秒間何も見つからなかったら、移動。同じ6つのタイルをもっと睨んでも単語は出てきません。物理的に目を別の場所に動かさないとダメなときもあります。`,
+ハマりやすいのは中間の時間です。10秒たっても新しい単語が見つからなければ、意識して目を別の場所に移しましょう。`,
       },
       {
         title: 'クラスターを「見る」目を鍛える',
-        content: `ここは本当に練習が必要で、正直まだ上達中です。目標は、1文字ずつ読むのをやめて、かたまりで見ること。
+        content: `ここは練習が必要です。1文字ずつ読むのをやめて、かたまりで見るのが目標です。
 
-今の僕がボードでTHを見たとき、脳は「T...H...」とは処理しません。「THE THEN THEM THIN THIS THAT」って一気に浮かぶ。自動です。IN、ER、AN、ON、ST、REも同じ。この2文字の組み合わせは英語で超頻出なので、見た瞬間に単語が連鎖的に思い浮かぶようになるべき。時間はかかります。僕は50時間くらいプレイしてやっと自然になってきました。
+たとえばTH。「T、H」と読む代わりに、THE、THEN、THEM、THIN、THIS、THATと続けて思い浮かべます。IN、ER、AN、ON、ST、REも同じです。英語では非常によく出る組み合わせなので、それぞれに小さな単語リストを持っておくと役立ちます。最初はぎこちなくても、回数を重ねるうちに速くなります。
 
-母音のクラスターは宝です。2-3個の母音が隣り合ってる？それだけで十数個の単語の核になる。A-Iが一緒？AID、AIR、AIM、RAIN、MAIN、PAIR。O-Uが一緒？OUT、OUR、POUR、TOUR、FOUR。母音の島を見つけるとテンション上がります。友達には変だと思われてますけど。
+母音の並びも手がかりです。AとIならAID、AIR、AIM、RAIN、MAIN、PAIR。OとUならOUT、OUR、POUR、TOUR、FOUR。母音が2つ3つ並んでいたら、まわりにどんな子音があるかを確かめてから次へ進みましょう。
 
-単語の頭に来る子音ブレンド：BL、BR、CL、CR、DR、FL、FR、GL、GR、PL、PR、SC、SH、SK、SL、SM、SN、SP、ST、SW、TR。見つけたら前にたどる。だいたい何かあります。
+単語の頭に来る子音の組み合わせ：BL、BR、CL、CR、DR、FL、FR、GL、GR、PL、PR、SC、SH、SK、SL、SM、SN、SP、ST、SW、TR。見つけたら先へたどります。何かあることが多いです。
 
-そしてデッドゾーン。QとXが隣り合ってる。ZとJ。VとV。ボードの一部はどうしようもないときがある。それを素早く見抜くことで、「QXVZ」から単語を作ろうとして15秒無駄にするのを防げます。`,
+そしてデッドゾーン。QとXが隣、ZとJ、VとV。ボードの一部がどうにも使えないことはあります。早く見切れば、「QXVZ」から単語を作ろうとする時間が浮きます。`,
       },
       {
-        title: '僕がやらかした失敗（あなたはやらないで）',
-        content: `トンネルビジョン。これが一番デカい。一度、物理的に不可能なボードでBEAUTIFULを作ろうとして20秒費やしたことがあります。20秒ですよ！永遠に等しい。5秒以上同じ場所を見てたら、離れる。ボードには大量の単語がある。1つの単語と結婚しない。
+        title: 'よくあるミスと避け方',
+        content: `視野が狭くなること。これがいちばん大きな失敗です。BEAUTIFULがもう少しで作れそうなボードを想像してください。FとUがつながっていないと気づくまでに、20秒くらいすぐ過ぎてしまいます。同じ場所を5秒見つめていたら、離れましょう。
 
-短い単語をバカにする。昔は3文字の単語なんて「僕の格じゃない」と思ってました。「大物を狙ってるんだ」って。カッコいい戦略ですね、過去の僕。でも3文字の単語10個で20ポイント、6文字の単語2個で10ポイント。数が勝つ。プライドを飲み込みました。
+短い単語を飛ばすこと。3文字の単語は小さく見えますが、スコアを動かし、文字の位置を教えてくれます。10個で100点、6文字の単語1つと同じです。1ラウンドの中に両方ほしいところです。
 
-対角線を無視する。これは恥ずかしい。ずっと水平と垂直だけスキャンしてました。実は見つかる単語の約40%が最低1つの対角線接続を使ってるんです。ボードのほぼ半分をテーブルの上に残してた。
+斜めを忘れること。文章は横や縦に読むものなので、斜めのつながりは見落としがちです。縦と横しか見ないと、中央のタイルが持つつながりの半分を無視していることになります。
 
-ボードを読まない。母音だらけで短い単語をたくさん探すべきボードもあれば、変な子音クラスターの中にモンスター級の単語が隠れてるボードもある。最初の10秒でだいたいどっちか分かります。昔の僕はどのボードも同じやり方でプレイしてました。
+ボードを先に読まないこと。母音が多くて短い単語がたくさん取れるボードもあれば、変わった子音の並びに長い単語が隠れているボードもあります。たいてい数秒でどちらのタイプか分かるので、それに合わせて進めましょう。
 
-最後のパニック。残り30秒になると脳が壊れる。フリーズするか、ランダムにタイルを連打し始める。どっちも無意味。フェーズ3に戻る。飛ばした場所をスキャン。高速で送信。落ち着く。（今でもたまにパニックになります。成長の途中です。）`,
+最後に慌てること。残り30秒になると、固まったり、でたらめにタップしたりしがちです。どちらも役に立ちません。最後の30%のやり方に戻り、飛ばした場所を見て、素早く送信し、落ち着いていきましょう。`,
       },
     ],
     faq: [
       {
         question: 'LexiClashのクラシックモードで一番いいスタート戦略は？',
-        answer: '角から。これは絶対です。角は接続が少ないから、脳がパスを追いやすい。そのあと辺、最後にカオスな中央。あと最初の15秒はボードを見るだけにする。直感に反するけど、効きます。',
+        answer: '角からです。つながりがいちばん少ないので、道をたどりやすいからです。次に辺、最後に中央。タップを始める前に、最初の数秒はボードを見るだけにしましょう。',
       },
       {
         question: 'LexiClashクラシックモードのスコアリングってどう計算されるの？',
-        answer: '文字数マイナス1、それだけです。3文字で2ポイント、4文字で3ポイント。長い単語の方が1語あたりの得点は高いけど、正直なところ、短い単語をたくさん送信する方が合計点は伸びることが多いです。',
+        answer: '得点は文字数で決まります。3文字は10点、4文字は20点、5文字は50点、6文字は100点、7文字は200点、8文字以上は500点です。続けて素早く見つけると、小さなコンボボーナスも付きます。',
       },
       {
         question: 'グリッドで長い単語を見つけるコツは？',
-        answer: '完成した単語を探すのをやめて、単語のパーツを探すこと。UN-やRE-を見つけたら前にたどる。-INGや-TIONを見つけたら後ろにたどる。そして接頭辞と接尾辞を中央のタイルでつなぐ。僕が見つける6文字以上の単語は、ほぼ全部このテクニックから生まれてます。',
+        answer: '単語全体ではなく、単語のパーツを探しましょう。英語のグリッドなら、UN-やRE-を見つけたら先へ、-INGや-TIONを見つけたら後ろへたどります。そのうえで、始まりと終わりを中央のタイルでつなげられるか試します。6文字以上の単語はこの方法でよく見つかります。',
       },
       {
         question: '短い単語と長い単語、どっちを優先すべき？',
-        answer: '両方だけど、短い方が先。まずポイントを確保する。3文字の単語10個（20ポイント）は5文字の単語3個（12ポイント）に毎回勝ちます。短い単語の安定した流れに、たまに長い単語を混ぜるのが勝利の方程式です。',
+        answer: '両方ですが、短いほうから始めましょう。すぐ取れて、ボードの配置も覚えられます。そのあと長い単語を探します。5文字の単語1つ（50点）は3文字の単語5つ分、7文字の単語1つ（200点）は20個分です。',
       },
     ],
     ctaText: 'さっそく試してみよう',
@@ -485,124 +490,125 @@ Panik på slutet. När timern visar 30 sekunder går något sönder i hjärnan. 
     backToGuides: 'ガイドに戻る',
   },
   es: {
-    title: 'Como pase de 30 puntos a 200+ en modo Clasico (y como tu tambien puedes)',
-    subtitle: 'Estrategias reales de alguien que lleva vergonzosamente mas de 500 horas mirando cuadriculas de letras.',
+    title: 'Cómo pasé de 30 puntos a 200+ en modo Clásico (y cómo tú también puedes)',
+    heading: 'Estrategia para el modo Clásico: cómo encontrar más palabras',
+    subtitle: 'Cómo recorrer la cuadrícula, cuándo tomar las palabras cortas y dónde suelen esconderse las largas.',
     category: 'Estrategia',
     readTime: '8 min de lectura',
     authorName: 'El Nerd de las Palabras',
-    authorBio: 'Juego modo Clasico demasiado. Mis amigos ya no me invitan a noches de juegos por eso. Lo vale.',
+    authorBio: 'Desarrollo LexiClash y juego a sus modos de cuadrícula.',
     quickTips: [
-      'Empieza por las esquinas. En serio. Yo ignore este consejo durante meses y mi puntaje lo pago caro.',
-      'Entrena tus ojos para ver DES-, RE-, PRE- y -CION, -ANDO, -MENTE. Una vez que los ves, no puedes dejar de verlos.',
-      'Mete palabras cortas primero. Que el marcador vaya subiendo. Las largas ya vendran.',
-      'Obligate a solo MIRAR el tablero 15 segundos antes de tocar nada. Se siente mal. Hazlo igual.',
-      'Los grupos vocal-consonante son tu pan de cada dia. Una Q sola en una esquina? Pasala de largo.',
-      'Diagonales! Yo perdi como el 30% de mis palabras las primeras cien horas porque se me olvidaba que existen.',
-      'Ultimos 30 segundos? Modo panico. Manda toda palabra de 3 letras que veas. Sin verguenza.',
+      'Empieza por las esquinas. Tienen menos vecinas, así que es donde resulta más fácil seguir una palabra.',
+      'Entrena la vista para encontrar DES-, RE-, PRE- y -CIÓN, -ANDO, -MENTE. Las partes se ven antes que las palabras enteras.',
+      'Toma primero las palabras cortas. El marcador se mueve y aprendes dónde está cada letra.',
+      'Mira el tablero unos segundos antes de tocar nada, unos 15 si la ronda es larga.',
+      'La mayoría de las palabras está donde se mezclan vocales y consonantes. ¿Una Q sola en una esquina? Pásala de largo.',
+      'Revisa las diagonales. Son las conexiones más fáciles de olvidar.',
+      '¿Últimos 30 segundos? Manda toda palabra de 3 letras que veas.',
     ],
     scoringTable,
     sections: [
       {
-        title: 'Asi que quieres ser bueno en modo Clasico',
-        content: `A ver, el asunto es asi. El modo Clasico te da una cuadricula, un reloj, y la vaga esperanza de que tu cerebro coopere. Conectas fichas adyacentes para formar palabras. Horizontal, vertical, diagonal. Cada ficha se usa una vez por palabra, minimo 3 letras. Bastante simple.
+        title: 'Así que quieres ser bueno en modo Clásico',
+        content: `El modo Clásico te da una cuadrícula y un reloj. Conectas fichas adyacentes para formar palabras: en horizontal, en vertical o en diagonal. Cada ficha se usa una vez por palabra, con un mínimo de 3 letras. Ese es todo el reglamento.
 
-La puntuacion? Palabras mas largas = mas puntos. Una de 3 letras te da 2 puntos, una de 8 te da 7. Es la longitud menos uno. Seguro ya lo habias deducido. Pero saber la puntuacion no es lo que te hace bueno. Yo sabia la puntuacion durante meses antes de superar los 100 puntos consistentemente.
+Las palabras largas valen más, y los saltos son grandes. Una de 3 letras son 10 puntos, una de 4 son 20, una de 5 son 50, una de 6 son 100, una de 7 son 200 y a partir de 8 letras son 500.
 
-Lo que de verdad importa es como lees el tablero. Yo antes simplemente... lo miraba fijamente esperando que las palabras aparecieran. A veces funcionaba! La mayoria no. La diferencia entre yo con 30 puntos y yo con 200+ fue aprender a escanear sistematicamente en vez de esperar que la suerte me salvara.`,
+Por eso pasar de 30 puntos a 200 está más cerca de lo que parece. Tres palabras pequeñas son 30. Suma dos de 5 letras y cinco de 4, y ya superas los 200. Para eso hace falta menos vocabulario que método para leer el tablero. Mirar y confiar en la suerte funciona de vez en cuando. Recorrerlo en un orden fijo funciona más a menudo, y de eso trata el resto de la guía.`,
       },
       {
-        title: 'Esquinas primero (conffia en mi)',
-        content: `OK, esta fue la mejora mas grande que hice en mi juego. Empieza por las esquinas.
+        title: 'Empieza por las esquinas',
+        content: `Si solo cambias una cosa en tu forma de jugar, empieza por las esquinas.
 
-Por que? Las fichas de esquina solo tocan 3 fichas. Las del centro tocan 8. Eso significa que cuando empiezas desde una esquina, hay muchos menos caminos para confundirte. Tu cerebro puede trazar la palabra sin perderse. Yo antes empezaba justo en el centro cada partida y me preguntaba por que perdia el hilo a mitad de palabra.
+Una ficha de esquina toca solo otras 3. Una del centro toca 8. Al salir de una esquina hay muchos menos caminos que te confundan, y puedes seguir la palabra hasta el final sin perderte.
 
-Despues de las esquinas, ve a los bordes. Las fichas de borde se conectan a 5 vecinos. No tan facil como las esquinas pero mucho mas manejable que el centro. Mucha gente salta directo de esquinas al centro. No lo hagas. Yo he encontrado algunas de mis mejores palabras empezando desde bordes, y en multijugador tus rivales probablemente los estan ignorando.
+Después de las esquinas, ve a los bordes. Las fichas de borde tienen 5 vecinas, que sigue siendo manejable. Dan ganas de saltar directo al centro, pero los bordes merecen una parada, y en multijugador a los demás también se les pasan fácilmente.
 
-Fichas del centro al final. Son un desastre de conexiones y posibilidades, lo cual suena genial hasta que llevas tres letras y no recuerdas en que direccion ibas. Para cuando llegas al centro, ya internalizaste donde esta todo despues de tus pasadas por esquinas y bordes. Cambia todo.
+Deja el centro para el final. Es donde hay más conexiones y, por tanto, más palabras posibles, pero también donde es más fácil olvidar en qué dirección ibas. Cuando llegues, las pasadas por esquinas y bordes ya te habrán enseñado dónde están las letras.
 
-Todo este barrido me toma unos 30-40 segundos ahora. Antes me tardaba mas de un minuto cuando lo estaba aprendiendo.`,
+Las primeras veces el recorrido completo se hace lento. Se acelera con la repetición, porque el orden es siempre el mismo y dejas de decidir dónde mirar.`,
       },
       {
-        title: 'El truco de prefijos/sufijos que me cambio la vida',
-        content: `Esto lo aprendi despues de que alguien me destruyera en multijugador encontrando palabras de 6 letras como si nada. Despues del juego le pregunte que hacia diferente. Su respuesta: "No busco palabras. Busco partes de palabras."
+        title: 'Usa prefijos y sufijos',
+        content: `Los buenos jugadores suelen describirlo igual: busca partes de palabras antes de buscar palabras.
 
-Ahi me cayo el veinte. En vez de buscar palabras completas, busca comienzos: DES-, RE-, PRE-, IN-, CON-. En el momento que ves una de esas combinaciones en el tablero, empieza a trazar hacia adelante. Que puede venir despues de DES? DESHACER, DESPERTAR, DESTINO. Tus ojos aprenden a hacer esto automaticamente con el tiempo.
+Busca comienzos como DES-, RE-, PRE-, IN- y CON-. Cuando veas uno en el tablero, traza hacia adelante. ¿Qué puede venir después de DES? DESHACER, DESPERTAR, DESCANSO. Con el tiempo los ojos lo comprueban solos.
 
-Lo mismo funciona al reves con sufijos: -CION, -ANDO, -MENTE, -ABLE, -ADO, -DAD. Ves un grupo -CION? Ahora traza hacia atras.
+Lo mismo funciona al revés con los finales: -CIÓN, -ANDO, -MENTE, -ABLE, -ADO, -DAD. ¿Ves -ANDO? Traza hacia atrás y piensa qué verbos podrían llegar hasta ahí.
 
-El movimiento galaxia-cerebro es lo que yo llamo construir puentes. Ves DES- en un lado del tablero y -CION en el otro. Puedes conectarlos por el medio? Asi es como se encuentran basicamente todas las palabras de 6+ letras. Al principio parecia imposible. Ahora lo hago sin pensar.
+Luego está construir puentes. Supón que tienes RE- en un lado del tablero y -ANDO en el otro. ¿Puedes unirlos por el medio? Muchas palabras de seis letras o más se construyen así: un comienzo conocido, un final conocido y unas pocas letras entre los dos. Seis letras son 100 puntos y siete son 200, así que un solo puente puede valer más que un puñado de palabras cortas.
 
-Ah, y la letra S. Nunca olvides la S. Cualquier palabra que ya encontraste podria tener una S sentada justo al lado de su ultima letra. Plurales gratis. Verbos gratis. Yo saco como el 15-20% de mis puntos solo de agregar S a palabras que ya mande.`,
+Y no pierdas de vista la S. Una palabra que ya encontraste puede tener una S justo al lado de su última letra. Con una ficha más tienes un plural o una forma verbal, y la versión larga suele puntuar un escalón más arriba.`,
       },
       {
-        title: 'Como realmente paso mi tiempo (las 3 fases)',
-        content: `Desperdicie tantas partidas antes de entender el ritmo. O gastaba todo mi tiempo cazando una palabra enorme, o mandaba palabras diminutas como loco toda la ronda y me perdia lo bueno. Resulta que hay un ritmo.
+        title: 'Divide la ronda en 3 fases',
+        content: `El ritmo falla de dos maneras. O se te va toda la ronda cazando una palabra enorme, o se te va en palabras diminutas y las buenas se quedan en el tablero. Dividir el reloj en tres partes ayuda con las dos.
 
-Primer 30% del reloj - simplemente ve. Manda todo. Ves SOL? Manda. Ves MAS? Manda. No pienses si una palabra de 3 letras "vale la pena." Vale. Estas acumulando puntos y reconociendo el terreno al mismo tiempo. Mis dedos van basicamente en piloto automatico durante esta fase.
+Primer 30 %: toma lo que veas. ¿SOL? Manda. ¿MÁS? Manda. No pienses si una palabra de 3 letras vale la pena. Estás sumando puntos y conociendo el tablero al mismo tiempo.
 
-40% del medio - ahora baja la velocidad. Esta es tu fase de caza. Aplica lo de prefijos/sufijos. Mira grupos que no hayas tocado. Prueba caminos diagonales raros. Aqui encuentro la mayoria de mis palabras de 5+ letras. Es la parte del juego que realmente se siente como un rompecabezas.
+40 % del medio: baja la velocidad. Esta es la fase de caza. Usa los comienzos y los finales, mira grupos que no hayas tocado, prueba diagonales raras. Las palabras de cinco letras o más suelen pedir ese tiempo, y una sola vale como mínimo lo que cinco cortas.
 
-Ultimo 30% - acelera de nuevo. Vuelve a esquinas que solo miraste de reojo. Prueba empezar desde fichas que no hayas usado. Manda cualquier cosa que parezca palabra. Los intentos fallidos casi no te cuestan, pero una palabra que no mandaste te cuesta todo.
+Último 30 %: acelera de nuevo. Vuelve a las esquinas que solo miraste de reojo. Empieza desde fichas que no hayas usado. Manda lo que parezca palabra. Un fallo de vez en cuando casi no cuesta nada, y una palabra que no mandaste vale cero. Eso sí, no toques fichas al azar: una racha larga de palabras inválidas tiene penalización.
 
-Algo con lo que todavia lucho: quedarme atascado en la fase del medio. Si no has encontrado nada nuevo en 10 segundos, MUEVETE. Mirar mas intensamente las mismas seis fichas no va a hacer que aparezca una palabra. A veces tengo que forzar fisicamente mis ojos a otra parte del tablero.`,
+Donde es más fácil atascarse es en la fase del medio. Si pasan diez segundos sin nada nuevo, lleva la vista a propósito a otra parte del tablero.`,
       },
       {
         title: 'Entrenar tus ojos para ver grupos',
-        content: `Esta es la parte que requiere practica real, y honestamente sigo mejorando. La meta es dejar de leer letras individuales y empezar a ver bloques.
+        content: `Esta parte requiere práctica. La meta es dejar de leer letras sueltas y empezar a ver bloques.
 
-Cuando veo AN en un tablero ahora, mi cerebro no procesa "A... N..." Simplemente va "ANTE ANDAR ANGEL ANCHO ANIMO." Es automatico. Igual con ER, EN, AR, ST, RE. Estas combinaciones de dos letras son tan comunes en espanol que deberian disparar una cascada mental instantanea de palabras. Eso toma tiempo. Me tomo como 50 horas de juego antes de que empezara a sentirse natural.
+Toma AN. En vez de leer "A, N", acostúmbrate a repasar ANTE, ANDAR, ÁNGEL, ANCHO, ÁNIMO. Igual con ER, EN, AR, ST y RE. Son combinaciones tan comunes en español que cada una debería traer consigo una pequeña lista de palabras. Al principio se siente forzado y se vuelve más rápido cuantas más rondas juegas.
 
-Las islas de vocales son oro. Dos o tres vocales juntas? Eso es el nucleo de una docena de palabras. A-E juntas? CAER, NACER, HACER, TRAER. I-O juntas? RIO, FRIO, SITIO, LIRIO. Me emociono cuando veo islas de vocales ahora. Mis amigos dicen que eso es raro.
+Los grupos de vocales también ayudan. A y E juntas: CAER, TRAER, MAESTRO. I y O juntas: RÍO, FRÍO, SITIO, LIRIO. Cuando haya dos o tres vocales seguidas, mira qué consonantes las rodean antes de seguir.
 
-Combinaciones de consonantes al inicio de palabras: BL, BR, CL, CR, DR, FL, FR, GL, GR, PL, PR, TR. Cuando encuentres una, traza hacia adelante. Casi siempre hay algo ahi.
+Combinaciones de consonantes al inicio de palabras: BL, BR, CL, CR, DR, FL, FR, GL, GR, PL, PR, TR. Cuando encuentres una, traza hacia adelante. Muchas veces hay algo ahí.
 
-Y luego estan las zonas muertas. QX juntas. ZJ. VV. A veces un pedazo del tablero simplemente no sirve. Reconocer eso RAPIDO te ahorra 15 segundos que habrias gastado intentando hacer que "QXVZ" sea una palabra. No todo en el tablero quiere cooperar.`,
+Y luego están las zonas muertas. QX juntas. ZJ. VV. A veces un trozo del tablero no sirve, y reconocerlo rápido te ahorra el tiempo que gastarías intentando que "QXVZ" sea una palabra.`,
       },
       {
-        title: 'Manda primero, pregunta despues',
-        content: `La gente discute esto todo el tiempo: deberia mandar una palabra corta inmediatamente o seguir trazando para ver si se convierte en una mas larga?
+        title: 'Manda primero, pregunta después',
+        content: `¿Conviene mandar una palabra corta enseguida o seguir trazando para ver si se convierte en una más larga?
 
-Mi respuesta: solo manda. Ves SOL? Metelo. Despues checa si SOLAR o SOLTAR funciona. Ya aseguraste tus 2 puntos. Ahora estas jugando con dinero de la casa.
+Mándala. ¿Ves SOL? Márcala. Después comprueba si funciona SOLAR o SOLTAR. La corta ya está asegurada y no pierdes nada al alargarla, porque la versión larga cuenta como otra palabra.
 
-La unica vez que me detengo es si estoy en los primeros segundos y claramente veo una palabra de 6+ letras formandose. Pasar de SOL (2 pts) a SOLEDAD (6 pts) es un salto lo suficientemente grande para justificar el riesgo. Pero eso es raro. Y definitivamente he perdido palabras por ser ambicioso. Mas de una vez me quede ahi tratando de trazar EXTRAORDINARIO y perdi el hilo, cuando podria haber tenido EXTRA, TREN y RIO ya en el banco.
+La excepción es una palabra larga que ya ves de principio a fin. SOL son 10 puntos y SOLEDAD son 200, así que si tienes claro todo el camino, toma primero la grande. Lo que cuesta puntos es ver media palabra larga, trazarla, perderla y quedarte con tres fáciles sin mandar cuando se acaba el tiempo.
 
-En multijugador esto importa aun mas. Ambos jugadores reciben credito por la misma palabra, pero la velocidad afecta desempates. No te sientes sobre las palabras. Mandalas.
+En multijugador, dos personas que encuentran la misma palabra reciben puntos por ella. Que alguien la haya visto antes no es motivo para saltártela.
 
-No hay ningun beneficio en guardar una palabra. Ninguno. Al reloj no le importan tus planes.`,
+No hay ningún beneficio en guardar una palabra. Al reloj no le importan tus planes.`,
       },
       {
-        title: 'Errores que yo cometi (para que tu no tengas que)',
-        content: `Vision de tunel. Este es el grande. Una vez pase 20 segundos intentando armar EXTRAORDINARIO en un tablero donde era fisicamente imposible. Veinte segundos! Eso es una eternidad. Si llevas 5 segundos mirando el mismo punto, vete. El tablero tiene toneladas de palabras. No te cases con una.
+        title: 'Errores comunes y cómo evitarlos',
+        content: `La visión de túnel es el error grande. Imagina un tablero que casi forma EXTRAORDINARIO. Se te pueden ir veinte segundos antes de notar que dos de las letras no se tocan. Si llevas cinco segundos mirando el mismo punto, déjalo.
 
-Ignorar palabras cortas. Yo antes pensaba que las de 3 letras estaban por debajo de mi. "Estoy buscando las grandes." Genial estrategia, yo del pasado. Excepto que diez palabras de 3 letras te dan 20 puntos y dos de 6 letras te dan 10. El volumen gana. Tuve que tragarme el orgullo con esa.
+Ignorar las palabras cortas. Las de 3 letras parecen poca cosa, pero mueven el marcador y te enseñan dónde están las letras. Diez de ellas son 100 puntos, lo mismo que una de 6 letras. En una ronda quieres de las dos clases.
 
-Olvidar las diagonales. Esta me da verguenza. Durante demasiado tiempo basicamente solo escaneaba horizontal y verticalmente. Resulta que como el 40% de las palabras encontrables usan al menos una conexion diagonal. Estaba dejando casi la mitad del tablero en la mesa.
+Olvidar las diagonales. Estamos acostumbrados a leer en filas, así que las conexiones diagonales se escapan con facilidad. Quien solo revisa filas y columnas ignora la mitad de las conexiones de una ficha del centro.
 
-No leer el tablero primero. Algunos tableros estan ahogados en vocales y quieren que encuentres muchas palabras cortas. Otros tienen grupos de consonantes raros que esconden unos cuantos monstruos. Generalmente puedes saber en los primeros 10 segundos que tipo de tablero tienes. Ajustate. Yo antes jugaba cada tablero igual.
+No leer el tablero primero. Algunos están llenos de vocales y dan muchas palabras cortas. Otros tienen grupos de consonantes raros que esconden unas pocas largas. Unos segundos suelen bastar para saber cuál te ha tocado y jugar en consecuencia.
 
-Entrar en panico al final. Cuando el reloj llega a 30 segundos, algo en tu cerebro se rompe. Te congelas o empiezas a tocar fichas al azar como loco. Ninguna ayuda. Vuelve a la fase 3. Barre areas que saltaste. Manda rapido. Manten la calma. (Yo todavia entro en panico a veces. Es un trabajo en progreso.)`,
+Entrar en pánico al final. Con 30 segundos por delante es fácil quedarse en blanco o tocar fichas al azar. Ninguna de las dos cosas ayuda. Vuelve a la última fase: recorre las zonas que te saltaste, manda rápido y mantén la calma.`,
       },
     ],
     faq: [
       {
-        question: 'Cual es la mejor estrategia inicial para el modo Clasico en LexiClash?',
-        answer: 'Esquinas primero, siempre. Tienen menos conexiones asi que tu cerebro puede trazar caminos sin perderse. Luego bordes, luego el caos del centro. Y dedica los primeros 15 segundos a solo mirar el tablero antes de empezar a tocar. Se siente contraproducente pero funciona.',
+        question: '¿Cuál es la mejor estrategia inicial para el modo Clásico en LexiClash?',
+        answer: 'Primero las esquinas. Tienen menos conexiones, así que los caminos son fáciles de seguir. Luego los bordes y al final el centro. Dedica los primeros segundos solo a mirar el tablero antes de empezar a tocar.',
       },
       {
-        question: 'Como funciona la puntuacion en el modo Clasico de LexiClash?',
-        answer: 'Es la longitud de la palabra menos uno. Una de 3 letras te da 2 puntos, una de 4 te da 3, y asi hasta arriba. Las palabras largas puntuan mas por palabra, pero honestamente vas a sacar mas puntos totales mandando un monton de cortas que agonizando por una larga.',
+        question: '¿Cómo funciona la puntuación en el modo Clásico de LexiClash?',
+        answer: 'Los puntos dependen de la longitud. Una palabra de 3 letras da 10 puntos, de 4 da 20, de 5 da 50, de 6 da 100, de 7 da 200 y de 8 o más da 500. Encontrar palabras seguidas y rápido suma un pequeño bono de combo.',
       },
       {
-        question: 'Como puedo encontrar palabras mas largas en la cuadricula?',
-        answer: 'Deja de buscar palabras completas y empieza a buscar partes de palabras. Ves DES- o RE- en el tablero? Traza hacia adelante. Ves -CION o -ANDO? Traza hacia atras. Luego intenta conectar un prefijo con un sufijo a traves de las fichas del medio. Basicamente asi encuentro todas mis palabras de 6+ letras.',
+        question: '¿Cómo puedo encontrar palabras más largas en la cuadrícula?',
+        answer: 'Busca partes de palabras en vez de palabras enteras. ¿Ves DES- o RE- en el tablero? Traza hacia adelante. ¿Ves -CIÓN o -ANDO? Traza hacia atrás. Luego intenta unir un comienzo con un final a través de las fichas del medio. Muchas palabras de seis letras o más salen así.',
       },
       {
-        question: 'Es mejor enviar palabras cortas o buscar palabras largas?',
-        answer: 'Las dos, pero cortas primero. Asegura esos puntos. Diez palabras de 3 letras (20 puntos) le ganan a tres de 5 letras (12 puntos) siempre. La estrategia ganadora es un flujo constante de palabras cortas con alguna larga mezclada cuando la veas.',
+        question: '¿Es mejor enviar palabras cortas o buscar palabras largas?',
+        answer: 'Las dos, empezando por las cortas. Son rápidas y te enseñan el tablero. Después sal de caza, porque la longitud se paga bien: una palabra de 5 letras (50 puntos) equivale a cinco de 3, y una de 7 letras (200 puntos) equivale a veinte.',
       },
     ],
     ctaText: 'Ve a probar esto ahora mismo',
     ctaLink: '/quick-play',
-    backToGuides: 'Volver a guias',
+    backToGuides: 'Volver a guías',
   },
 };

@@ -17,11 +17,11 @@ const SLUG = 'juegos-palabras-gratis';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  es: 'Juegos de Palabras Gratis 2026: Cómo Detectar las Trampas en 30 Segundos',
+  es: 'Juegos de palabras gratis: cómo detectar las trampas',
 };
 
 const metaDescriptions: Record<string, string> = {
-  es: 'Cinco señales de alerta para detectar juegos de palabras "gratis" que en realidad son trampas de pago. Guía honesta para hispanohablantes: acentos, eñe, multijugador real.',
+  es: 'Cinco señales de alerta para reconocer juegos de palabras "gratis" que acaban cobrando, y qué mirar antes de instalar: acentos, eñe y multijugador real.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

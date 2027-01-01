@@ -9,6 +9,7 @@ export const APP_SCREEN_PATHS = [
   '/daily',
   '/daily/archive',
   '/adventure',
+  '/adventure/achievements',
   '/word-tower',
   '/connections',
   '/leaderboard',
@@ -24,6 +25,7 @@ export const APP_SCREEN_PATHS = [
   '/friends',
   '/community/create',
   '/custom',
+  '/sitemap',
 ] as const;
 
 export const APP_SCREEN_ROBOTS: Metadata['robots'] = { index: false, follow: true };

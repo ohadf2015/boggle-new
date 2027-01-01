@@ -27,10 +27,10 @@ export default function AlternativasAScrabblePageClient(): React.ReactElement {
     { slug: 'free-word-games-online', title: 'Free Word Games Online: The Honest Guide', excerpt: '', readTime: '11 min read', category: 'Guide', image: '' },
     { slug: 'boggle-vs-words-with-friends', title: 'Boggle vs Words with Friends', excerpt: '', readTime: '8 min read', category: 'Versus', image: '' },
     { slug: 'multiplayer-word-games-social', title: 'Multiplayer Word Games and Social Play', excerpt: '', readTime: '8 min read', category: 'Social', image: '' },
-    { slug: 'daily-challenge-strategies', title: '7 Proven Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
-    { slug: '10-surprising-benefits-word-games', title: '10 Surprising Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
+    { slug: 'daily-challenge-strategies', title: 'Daily Challenge Strategies', excerpt: '', readTime: '7 min read', category: 'Strategy', image: '' },
+    { slug: '10-surprising-benefits-word-games', title: 'Benefits of Playing Word Games Daily', excerpt: '', readTime: '5 min read', category: 'Research', image: '' },
     { slug: 'improve-word-game-skills', title: 'How to Improve Your Word Game Skills', excerpt: '', readTime: '8 min read', category: 'Strategy', image: '' },
-    { slug: 'top-player-secrets', title: '7 Secrets Top Players Don\'t Want You to Know', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
+    { slug: 'top-player-secrets', title: 'What Top Word Game Players Do Differently', excerpt: '', readTime: '9 min read', category: 'Secrets', image: '' },
   ];
 
   return (
@@ -61,7 +61,7 @@ export default function AlternativasAScrabblePageClient(): React.ReactElement {
         </>
       }
     >
-      <BlogSections sections={content.sections} />
+      <BlogSections sections={content.sections} linkify />
     </BlogPostLayout>
   );
 }

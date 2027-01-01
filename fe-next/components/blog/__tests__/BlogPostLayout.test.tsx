@@ -8,6 +8,7 @@ const pathname = vi.hoisted(() => ({ current: '/' }));
 vi.mock('next/navigation', () => ({ usePathname: () => pathname.current }));
 
 import { BlogPostLayout, BlogSections } from '../BlogPostLayout';
+import { getBlogPost } from '@/lib/blog/manifest';
 
 const sections = [{ title: 'Sources', content: 'Plain first.\n\nSee [a study](https://example.org/x).' }];
 
@@ -69,13 +70,16 @@ describe('BlogPostLayout on a blog post', () => {
     );
     expect(screen.getByRole('link', { name: 'Ohad Fisher' }).getAttribute('href')).toBe('/en/about/ohad-fisher');
     const times = [...container.querySelectorAll('time')].map((t) => t.getAttribute('dateTime'));
-    expect(times).toEqual(['2026-03-28', '2026-05-19']);
+    expect(times).toEqual(['2026-03-28', '2027-01-01']);
     expect(container.textContent).toContain('legal.lastUpdated');
     pathname.current = '/';
   });
 
   it('omits the updated line when the post was never edited', () => {
     pathname.current = '/es/blog/alternativas-a-scrabble';
+    const post = getBlogPost('alternativas-a-scrabble')!;
+    const edited = post.dateModified;
+    post.dateModified = post.date;
     const { container } = render(
       <BlogPostLayout {...base} locale="es">
         <p>Body</p>
@@ -83,6 +87,7 @@ describe('BlogPostLayout on a blog post', () => {
     );
     expect([...container.querySelectorAll('time')].map((t) => t.getAttribute('dateTime'))).toEqual(['2026-05-11']);
     expect(container.textContent).not.toContain('legal.lastUpdated');
+    post.dateModified = edited;
     pathname.current = '/';
   });
 });

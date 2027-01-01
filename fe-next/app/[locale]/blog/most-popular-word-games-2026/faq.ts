@@ -11,7 +11,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
   en: [
     {
       question: 'What are the most popular online word games in 2026?',
-      answer: 'The most-played online word games in 2026 are Wordle and NYT Connections (both New York Times), followed by Spelling Bee, Strands, Words With Friends, the multi-grid Wordle variants Quordle and Octordle, and Netflix\'s Scattergories Daily. LexiClash is a free browser option combining real-time multiplayer with daily challenges in six languages.',
+      answer: 'There is no single ranking, because companies publish different numbers. Well-known ones in 2026 include Wordle and NYT Connections (both New York Times), Spelling Bee, Strands, Words With Friends, the multi-grid Wordle variants Quordle and Octordle, and Netflix\'s Scattergories Daily. LexiClash is a free browser option combining real-time multiplayer with daily challenges in six languages.',
     },
     {
       question: 'What is the best free word game in 2026?',
@@ -23,22 +23,22 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Why did word games become so popular?',
-      answer: 'Four forces drove the boom: the daily-habit loop (one puzzle a day builds a streak), guilt-free "brain-good" screen time, the share button turning every solve into free marketing, and word games finally going multilingual.',
+      answer: 'Four forces drove the boom: the daily-habit loop (one puzzle a day builds a streak), screen time few people feel bad about, the share button turning every solve into free marketing, and word games finally going multilingual.',
     },
     {
       question: 'Does Netflix have a word game?',
-      answer: 'Yes. In April 2026 Netflix added Scattergories Daily to its games hub — a 60-second daily word challenge themed around its own shows, with no ads or in-app purchases, included with a subscription.',
+      answer: 'Yes. In April 2026 Netflix added a daily version of Scattergories, with nods to its own shows. You can play it on Netflix\'s Tudum site and in the Netflix Puzzled app.',
     },
     {
       question: 'Is Connections more popular than Wordle?',
-      answer: 'Connections, launched in June 2023, has become the second-most-played game in the NYT Games lineup and has accumulated billions of plays. For many players it is now the first puzzle they open each day, though Wordle still leads overall.',
+      answer: 'No. Connections, launched in June 2023, is the second-most-played game at NYT Games. In 2024 it was played 3.3 billion times, against 5.3 billion for Wordle.',
     },
   ],
 
   he: [
     {
       question: 'מהם משחקי המילים הכי פופולריים אונליין ב-2026?',
-      answer: 'משחקי המילים הכי משוחקים אונליין ב-2026 הם Wordle ו-NYT Connections (שניהם של הניו יורק טיימס), אחריהם Spelling Bee, Strands, Words With Friends, גרסאות הרשת המרובה Quordle ו-Octordle, ו-Scattergories Daily של נטפליקס. LexiClash הוא אפשרות חינמית בדפדפן שמשלבת מולטיפלייר בזמן אמת עם אתגרים יומיים בשש שפות.',
+      answer: 'אין דירוג אחד, כי כל חברה מפרסמת מספרים אחרים. בין המוכרים ב-2026: Wordle ו-NYT Connections (שניהם של הניו יורק טיימס), Spelling Bee, Strands, Words With Friends, גרסאות הרשת המרובה Quordle ו-Octordle, ו-Scattergories Daily של נטפליקס. LexiClash הוא אפשרות חינמית בדפדפן שמשלבת מולטיפלייר בזמן אמת עם אתגרים יומיים בשש שפות.',
     },
     {
       question: 'מהו משחק המילים החינמי הכי טוב ב-2026?',
@@ -46,22 +46,22 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'למה משחקי מילים הפכו כל כך פופולריים?',
-      answer: 'ארבעה כוחות הניעו את הפריצה: לולאת ההרגל היומית (חידה אחת ביום בונה רצף), זמן מסך "טוב למוח" בלי אשמה, כפתור השיתוף שהופך כל פתרון לשיווק חינם, ומשחקי מילים שסוף-סוף הופכים רב-לשוניים.',
+      answer: 'ארבעה כוחות הניעו את הפריצה: לולאת ההרגל היומית (חידה אחת ביום בונה רצף), זמן מסך שמעטים מרגישים רע לגביו, כפתור השיתוף שהופך כל פתרון לשיווק חינם, ומשחקי מילים שסוף-סוף הופכים רב-לשוניים.',
     },
     {
       question: 'יש לנטפליקס משחק מילים?',
-      answer: 'כן. באפריל 2026 נטפליקס הוסיפה את Scattergories Daily למרכז המשחקים שלה — אתגר מילים יומי של 60 שניות בנושאי התוכניות שלה, בלי פרסומות או רכישות בתוך האפליקציה, כלול במנוי.',
+      answer: 'כן. באפריל 2026 נטפליקס הוסיפה גרסה יומית של Scattergories, עם רמיזות לסדרות שלה. אפשר לשחק בה באתר Tudum של נטפליקס ובאפליקציית Netflix Puzzled.',
     },
     {
       question: 'האם Connections פופולרי יותר מ-Wordle?',
-      answer: 'Connections, שיצא ביוני 2023, הפך למשחק השני הכי משוחק במערך NYT Games וצבר מיליארדי משחקים. להרבה שחקנים זו עכשיו החידה הראשונה שהם פותחים כל יום, אם כי Wordle עדיין מוביל באופן כללי.',
+      answer: 'לא. Connections, שיצא ביוני 2023, הוא המשחק השני הכי משוחק ב-NYT Games. ב-2024 שיחקו בו 3.3 מיליארד פעמים, לעומת 5.3 מיליארד ב-Wordle.',
     },
   ],
 
   sv: [
     {
       question: 'Vilka är de populäraste ordspelen online 2026?',
-      answer: 'De mest spelade ordspelen online 2026 är Wordle och NYT Connections (båda New York Times), följt av Spelling Bee, Strands, Words With Friends, fler-rutnätsvarianterna Quordle och Octordle samt Netflix Scattergories Daily. LexiClash är ett gratis webbläsaralternativ som kombinerar realtidsmultiplayer med dagliga utmaningar på sex språk.',
+      answer: 'Det finns ingen gemensam rankning, eftersom företagen publicerar olika siffror. Bland de mest kända 2026 finns Wordle och NYT Connections (båda New York Times), Spelling Bee, Strands, Words With Friends, fler-rutnätsvarianterna Quordle och Octordle samt Netflix Scattergories Daily. LexiClash är ett gratis webbläsaralternativ som kombinerar realtidsmultiplayer med dagliga utmaningar på sex språk.',
     },
     {
       question: 'Vilket är det bästa gratis ordspelet 2026?',
@@ -69,22 +69,22 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Varför blev ordspel så populära?',
-      answer: 'Fyra krafter drev uppgången: den dagliga vaneslingan (ett pussel om dagen bygger en svit), skuldfri "bra-för-hjärnan"-skärmtid, delningsknappen som gör varje lösning till gratis marknadsföring, och att ordspel äntligen blev flerspråkiga.',
+      answer: 'Fyra krafter drev uppgången: den dagliga vaneslingan (ett pussel om dagen bygger en svit), skärmtid som få har dåligt samvete för, delningsknappen som gör varje lösning till gratis marknadsföring, och att ordspel äntligen blev flerspråkiga.',
     },
     {
       question: 'Har Netflix ett ordspel?',
-      answer: 'Ja. I april 2026 lade Netflix till Scattergories Daily i sitt spelnav — en daglig 60-sekunders ordutmaning med teman från dess egna serier, utan annonser eller köp i appen, inkluderat i prenumerationen.',
+      answer: 'Ja. I april 2026 lade Netflix till en daglig version av Scattergories med blinkningar till sina egna serier. Den går att spela på Netflix sajt Tudum och i appen Netflix Puzzled.',
     },
     {
       question: 'Är Connections populärare än Wordle?',
-      answer: 'Connections, lanserat i juni 2023, har blivit det näst mest spelade spelet i NYT Games-utbudet och har samlat miljarder spelomgångar. För många spelare är det nu det första pusslet de öppnar varje dag, även om Wordle fortfarande leder totalt.',
+      answer: 'Nej. Connections, som lanserades i juni 2023, är det näst mest spelade spelet hos NYT Games. Under 2024 spelades det 3,3 miljarder gånger, mot 5,3 miljarder för Wordle.',
     },
   ],
 
   ja: [
     {
       question: '2026年に最も人気のオンラインワードゲームは何ですか?',
-      answer: '2026年に最も遊ばれているオンラインワードゲームはWordleとNYT Connections（どちらもニューヨーク・タイムズ）で、続いてSpelling Bee、Strands、Words With Friends、複数グリッド版のQuordleとOctordle、NetflixのScattergories Dailyです。LexiClashは、リアルタイムマルチプレイヤーと毎日のチャレンジを6言語で組み合わせた無料のブラウザ版の選択肢です。',
+      answer: '会社ごとに公表する数字が違うため、統一されたランキングはありません。2026年によく知られているのは、WordleとNYT Connections（どちらもニューヨーク・タイムズ）、Spelling Bee、Strands、Words With Friends、複数グリッド版のQuordleとOctordle、NetflixのScattergories Dailyです。LexiClashは、リアルタイムマルチプレイヤーと毎日のチャレンジを6言語で組み合わせた無料のブラウザ版の選択肢です。',
     },
     {
       question: '2026年で最高の無料ワードゲームは?',
@@ -92,22 +92,22 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'なぜワードゲームはこんなに人気になったのですか?',
-      answer: '4つの力がブームを牽引しました。毎日の習慣ループ（1日1パズルが連続記録を作る）、罪悪感のない「脳に良い」スクリーンタイム、あらゆる正解を無料マーケティングに変えるシェアボタン、そしてワードゲームがついに多言語化したこと。',
+      answer: '4つの力がブームを牽引しました。毎日の習慣ループ（1日1パズルが連続記録を作る）、後ろめたさの少ないスクリーンタイム、あらゆる正解を無料マーケティングに変えるシェアボタン、そしてワードゲームがついに多言語化したこと。',
     },
     {
       question: 'Netflixにワードゲームはありますか?',
-      answer: 'はい。2026年4月、Netflixはゲームハブに Scattergories Daily を追加しました — 自社番組をテーマにした毎日60秒のワードチャレンジで、広告やアプリ内課金はなく、購読に含まれます。',
+      answer: 'はい。2026年4月、Netflixは自社作品にちなんだネタを盛り込んだ、毎日遊べる新しいScattergoriesを追加しました。NetflixのTudumサイトとNetflix Puzzledアプリで遊べます。',
     },
     {
       question: 'ConnectionsはWordleより人気がありますか?',
-      answer: '2023年6月に登場したConnectionsは、NYT Gamesのラインナップで2番目に遊ばれるゲームになり、数十億回プレイされています。多くのプレイヤーにとって今や毎日最初に開くパズルですが、全体ではWordleが依然としてリードしています。',
+      answer: 'いいえ。2023年6月に登場したConnectionsは、NYT Gamesで2番目に遊ばれているゲームです。2024年のプレイ回数は33億回で、Wordleは53億回でした。',
     },
   ],
 
   es: [
     {
       question: '¿Cuáles son los juegos de palabras online más populares en 2026?',
-      answer: 'Los juegos de palabras online más jugados en 2026 son Wordle y NYT Connections (ambos de The New York Times), seguidos de Spelling Bee, Strands, Words With Friends, las variantes de múltiples cuadrículas Quordle y Octordle, y Scattergories Daily de Netflix. LexiClash es una opción gratuita en el navegador que combina multijugador en tiempo real con desafíos diarios en seis idiomas.',
+      answer: 'No hay una clasificación única, porque cada empresa publica cifras distintas. Entre los más conocidos en 2026 están Wordle y NYT Connections (ambos de The New York Times), Spelling Bee, Strands, Words With Friends, las variantes de múltiples cuadrículas Quordle y Octordle, y Scattergories Daily de Netflix. LexiClash es una opción gratuita en el navegador que combina multijugador en tiempo real con desafíos diarios en seis idiomas.',
     },
     {
       question: '¿Cuál es el mejor juego de palabras gratis en 2026?',
@@ -115,15 +115,15 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: '¿Por qué los juegos de palabras se volvieron tan populares?',
-      answer: 'Cuatro fuerzas impulsaron el boom: el bucle de hábito diario (un puzzle al día crea una racha), el tiempo de pantalla "bueno para el cerebro" sin culpa, el botón de compartir que convierte cada solución en marketing gratuito, y que los juegos de palabras por fin se volvieron multilingües.',
+      answer: 'Cuatro fuerzas impulsaron el boom: el bucle de hábito diario (un puzzle al día crea una racha), un tiempo de pantalla que poca gente lamenta, el botón de compartir que convierte cada solución en marketing gratuito, y que los juegos de palabras por fin se volvieron multilingües.',
     },
     {
       question: '¿Netflix tiene un juego de palabras?',
-      answer: 'Sí. En abril de 2026 Netflix añadió Scattergories Daily a su hub de juegos — un desafío de palabras diario de 60 segundos con temática de sus propias series, sin anuncios ni compras dentro de la app, incluido con la suscripción.',
+      answer: 'Sí. En abril de 2026 Netflix añadió una versión diaria de Scattergories, con guiños a sus propias series. Se puede jugar en Tudum, la web de Netflix, y en la app Netflix Puzzled.',
     },
     {
       question: '¿Connections es más popular que Wordle?',
-      answer: 'Connections, lanzado en junio de 2023, se ha convertido en el segundo juego más jugado de la línea de NYT Games y ha acumulado miles de millones de partidas. Para muchos jugadores es ahora el primer puzzle que abren cada día, aunque Wordle sigue liderando en general.',
+      answer: 'No. Connections, lanzado en junio de 2023, es el segundo juego más jugado de NYT Games. En 2024 se jugó 3.300 millones de veces, frente a los 5.300 millones de Wordle.',
     },
   ],
 };

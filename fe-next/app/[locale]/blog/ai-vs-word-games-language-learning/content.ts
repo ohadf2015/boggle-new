@@ -3,6 +3,7 @@
 
 export type LocaleContent = {
   title: string;
+  heading?: string;
   subtitle: string;
   category: string;
   readTime: string;
@@ -20,86 +21,85 @@ export type LocaleContent = {
 export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'AI Language Apps vs. Word Games: What Science (and Reddit) Actually Say',
-    subtitle: 'Duolingo has 500 million users. Word games have been around for 5,000 years. Turns out the ancient technology might be winning.',
+    heading: 'AI Language Apps vs. Word Games: What Each Is Good For',
+    subtitle: 'Language apps and word games train different skills. Here is what the research supports, where it runs out, and how to use the two together.',
     category: 'Language Learning',
     readTime: '9 min read',
     authorName: 'Ohad Fisher',
-    authorBio: 'Obsessive word game player, former ESL tutor, and the guy who once spent three months trying to learn Japanese exclusively through crossword puzzles. (Verdict: harder than expected, more effective than anticipated.)',
+    authorBio: 'Founder of LexiClash. Writes about word games, vocabulary and language learning.',
     sections: [
       {
-        content: `Here is a confession: I have a Duolingo streak of 847 days. I also have an embarrassing collection of word games going back to 2009. And after years of using both, I have developed a strong opinion about which one actually teaches you a language.
+        content: `People who want to learn a language on their phone usually end up choosing between two kinds of app. One is the structured course: Duolingo, Babbel and the newer AI tutors. The other is a game where you make words out of letters, in a language you are still learning.
 
-But let me not just tell you what I think. Let me show you what the research says, what 50,000 Reddit users have been screaming about for years, and why a 5,000-year-old technology might be quietly outperforming Silicon Valley's best attempt at language education.
+I build a word game, so I have an obvious favorite. That is a good reason to lean on the research instead of on my opinion, and to link to it so you can check.
 
-Spoiler: it's complicated. Both tools work. But they work differently, for different things, and combining them strategically is something almost nobody talks about.`,
+The short answer is that both help, in different ways. An app is good at explaining how a language works. A word game makes you find the words yourself. Used together they cover more ground than either does alone.`,
       },
       {
-        title: 'The Reddit signal everyone ignores',
-        content: `r/languagelearning has 2.1 million members. It is one of the most active communities on Reddit. And if you spend a week reading the top posts, a pattern emerges immediately.
+        title: 'What language forums can and cannot tell you',
+        content: `Read any language-learning forum for a while, r/languagelearning on Reddit included, and you will meet two kinds of post. In one, somebody has kept up with an app for ages and still freezes in a real conversation. In the other, somebody says things clicked once they began using the language with other people, in a game, a chat or a shared kitchen.
 
-The posts that get the most engagement are not about Duolingo. They are about the moment someone "broke through" — when the language stopped being a puzzle to decode and started being something they could feel.
+These are anecdotes. The people who write them chose to post, they remember the parts that felt important, and nobody checked what else they were doing that month. You can't use them to decide which method works better.
 
-A thread from June 2026 with 12,000 upvotes: "After two years of Duolingo, I could conjugate every verb. After three months of playing word games in French with friends, I could actually talk." The top comment: "Duolingo taught me grammar. Games taught me how words feel."
-
-This is not a one-off. Search r/languagelearning for "word games" and you get 8,400 results. Search for "Duolingo stopped working" and you get 11,200. The community has been running this experiment for years and arriving at similar conclusions.
-
-What exactly is happening here? The science explains it clearly.`,
+They do point at a question worth asking. Why can you know a rule, or recognize a word, and still not be able to produce it when you need it? Memory research has something to say about that.`,
       },
       {
-        title: 'The forgetting curve (and why apps mostly ignore it)',
-        content: `In 1885, Hermann Ebbinghaus spent months memorizing meaningless syllables and then testing his own recall at intervals. What he discovered is still the most important finding in memory science: without reinforcement, we forget 70% of new information within 24 hours.
+        title: 'The forgetting curve and spaced review',
+        content: `In 1885 Hermann Ebbinghaus published the results of memorizing nonsense syllables and testing himself later. In 2015 [researchers repeated the experiment](https://doi.org/10.1371/journal.pone.0120644) with one person and got a similar curve: forgetting is fast at first, then slows down. Nonsense syllables are harder to hold on to than real words, so don't read exact percentages into it.
 
-The solution is spaced repetition — returning to material at increasing intervals right before you would forget it. It is one of the most validated techniques in cognitive science.
+The usual answer is spaced repetition, which means coming back to material after a gap. [A review of 317 experiments](https://doi.org/10.1037/0033-2909.132.3.354) on spaced practice found that the best gap between reviews grows with how long you want to remember something.
 
-Here is where it gets interesting. Duolingo claims to use spaced repetition. Their own 2020 efficacy study (Vesselinov & Grego, published externally) found that 34 hours of Duolingo is equivalent to one college semester of Spanish. That sounds great. But read the methodology: the assessment measured explicit grammar and vocabulary recall from a list. Not spontaneous production. Not comprehension under pressure.
+Many apps, Duolingo included, do bring old words back for review. What they can't schedule is the word you met in a song or a book yesterday. That part is up to you.
 
-Word games test a completely different skill: active retrieval under time pressure with limited cues. When you are scanning a grid looking for words you know in a second language, you are not being prompted. You are generating. This maps directly to what researchers call "desirable difficulty" — the principle that harder retrieval creates stronger memories. Schmidt (1990) introduced the "noticing hypothesis": language acquisition requires active attention to form, not passive exposure. Timed word games force this.`,
+The second idea is retrieval. [In a study with foreign vocabulary](https://doi.org/10.1126/science.1152408), repeated testing greatly improved later recall, while going on studying a word after it was learned did not. Searching a letter grid for words in your second language is also a form of retrieval, since no list is there to help you. The study didn't test word games, so that last step is my reasoning.`,
       },
       {
         title: 'What AI language apps are genuinely good at',
-        content: `Let me be fair: AI language apps have gotten remarkable. The latest versions of Duolingo, Babbel, and especially tools built on large language models are genuinely impressive at several things.
+        content: `Language apps are good at several things that a word game can't do at all.
 
-Pronunciation feedback. A human tutor catches maybe 60% of your pronunciation errors. AI catches nearly all of them, consistently, without getting tired or polite. If your accent is the bottleneck, an AI tutor is hard to beat.
+Pronunciation practice. An app can listen to you say the same sentence twenty times and never get bored. Its feedback isn't perfect, but for getting over the fear of speaking out loud it is useful.
 
-Grammar scaffolding. Understanding verb aspect in Russian or particles in Japanese requires systematic explanation with varied examples. AI is infinitely patient. It will explain the genitive plural seventeen different ways until something clicks.
+Grammar. Verb aspect in Russian or particles in Japanese need a proper explanation and plenty of examples. An AI tutor will explain the same point again in different words for as long as you like. It can also be wrong with great confidence, so check anything that sounds odd.
 
-Conversation simulation. Modern AI language tutors (not Duolingo, but tools like Khanmigo or specialized GPT wrappers) can simulate real conversations with cultural context. They do not get embarrassed when you make mistakes.
+Conversation practice. You can rehearse ordering food or a job interview with a chatbot before you try it on a person, and nobody hears your mistakes.
 
-What AI language apps are consistently weak at: building the kind of implicit, fast-access vocabulary knowledge that fluency requires. Paul Nation's research at Victoria University of Wellington found that truly knowing a word means knowing its spelling, pronunciation, meaning, collocations, grammar behavior, and register. A flashcard or a Duolingo sentence can give you meaning. Games build the rest.`,
+There is research on results too. [A 2024 study of 48 people taking Duolingo's Spanish course](https://doi.org/10.64152/10125/73595) found improvement in reading, writing, listening, speaking, vocabulary and grammar after about 27 hours of study. It looked at one app over three months and says nothing about how it compares with games.
+
+Where apps feel weaker to me is speed. Knowing a word means more than knowing its translation. You also need its spelling, its sound, the words it usually goes with and the situations it fits. Tapping the right answer out of four gives you part of that. Producing the word yourself asks for more.`,
       },
       {
         title: 'The 8,000 word problem',
-        content: `Nation (2006) calculated that you need approximately 8,000 to 9,000 word families to understand 98% of general English. This is the threshold where fluency becomes possible — where you stop constantly hitting walls.
+        content: `How many words do you need? Paul Nation [estimated in 2006](https://doi.org/10.3138/cmlr.63.1.59) that understanding 98 percent of the words in written English takes about 8,000 to 9,000 word families, and about 6,000 to 7,000 for spoken English. A word family is a base word plus its relatives, such as "help," "helpful" and "helpless."
 
-The average Duolingo course teaches around 2,000 words after 200+ hours of engagement. That gap is enormous.
+No single course or game will take you that far. Most of those words come from reading, listening and talking, over years.
 
-Word games, particularly grid-based games played in a second language, operate differently. Instead of learning words explicitly, you encounter them in contexts that require you to produce them. Every game session exposes you to dozens of words you partially know, pushing them closer to automaticity. Automaticity — the ability to access a word without conscious effort — is what actually separates A2 learners from B2 learners.
+What a game can do is bring back words you half know. You see the letters, something feels familiar, and you have to decide whether the word exists and how it is spelled. Do that often enough and common words should start to come faster.
 
-A 2018 meta-analysis by Hung et al. across 30 studies on digital game-based language learning found a moderate-to-large effect on vocabulary retention (d = 0.67), with particularly strong effects on automaticity measures at four-week follow-up. The delayed retention advantage is the key finding. Games do not just help you learn words — they help you keep them.
-
-This is why the Reddit users who "broke through" were not doing more Duolingo. They were playing.`,
+Research on games and vocabulary is encouraging but general. [A scoping review of 50 studies](https://doi.org/10.1016/j.compedu.2018.07.001) on digital game-based language learning reported positive learning outcomes overall. [A review of 17 papers](https://doi.org/10.17507/tpls.1102.01) on games and foreign-language vocabulary points to motivation, repetition and feedback as some of the reasons games can help. Both cover many kinds of games, and neither is about letter grids in particular.`,
       },
       {
-        title: 'The practical protocol that actually works',
-        content: `After three months of trying to learn Japanese through word games (not recommended as a standalone strategy), here is what I have found works:
+        title: 'A practical way to combine the two',
+        content: `Here is a simple way to combine the two:
 
-Use AI apps for grammar and pronunciation structure. They are exceptional at systematic scaffolding, and trying to learn Japanese pitch accent from a word game is genuinely a bad idea.
+Use an app for grammar and pronunciation. Both need explanation and correction, and a word game gives you neither. Nobody should try to learn Japanese pitch accent from a letter grid.
 
-Use word games for vocabulary automaticity. Once you have the grammar scaffold, playing word games in your target language forces words into active memory in a way that flashcards simply cannot replicate. Even 15 minutes a day of timed word-finding in a second language measurably accelerates vocabulary consolidation.
+Use a word game for recall. Once you know some basic vocabulary, play in the language you are learning for ten or fifteen minutes. You will find the words you really know, and notice the ones you only recognize. LexiClash lets you play in several languages, which makes it handy for this.
 
-The multilingual mode in word games like LexiClash is underrated for this exact purpose. You are not studying. You are competing. The pressure is real. The words you find, you will remember.
+Join the two on purpose. Learn a handful of new words in the app, then play later the same day and watch for them. Afterward, write down two or three words you missed and look them up.
 
-Use the combination deliberately. After you study new vocabulary in an AI app, play a word game with that vocabulary active. The retrieval practice cements what the AI taught. Cognitive scientists call this "retrieval practice effect" — testing yourself is more effective than reviewing.`,
+Come back to those words after a few days, and again after a few weeks. A notebook is enough.
+
+Judge the routine by what you can do with it. If words come to you faster in conversation after a month, keep going. If they don't, change the mix.`,
       },
       {
-        title: 'Why this matters more than ever in 2026',
-        content: `AI has changed language education in ways that are still settling. The hypothesis that AI tutors will completely replace traditional language learning is getting more attention — and more skepticism.
+        title: 'Where AI tutors fit in 2026',
+        content: `AI tutors are improving quickly, and it is fair to ask whether anything else is still needed. For explanations, drills and patient practice, they are already very useful.
 
-A 2025 study from researchers at Utrecht University found that learners using AI conversation partners showed faster grammar acquisition but slower vocabulary depth compared to learners who played language games with human opponents. The human social element in competitive word games activates different cognitive circuits: theory of mind, emotional engagement, and intrinsic motivation mechanisms that AI interactions do not trigger.
+Language is still something people do with each other, though. A chatbot doesn't mind whether you come back tomorrow. A friend who just beat your score by three points will remind you about it, and that is a decent reason to learn a few more words.
 
-The bigger insight: language is social. It evolved to communicate between humans. Duolingo's AI owl is a good grammar coach. The person who just beat your score in a word game is a reason to care about vocabulary.
+Motivation matters because all of this takes a long time. The best method on paper does nothing if you drop it after two weeks. If a game is what makes you open the language again on a tired evening, it has done its job.
 
-This is why the most effective language learners in 2026 are not choosing between AI and games. They are using AI to build the structure and games to build the life. The question was never "which one?" It was always "in what order, and for what purpose?"`,
+So use the app to understand how the language works, and use games, books and people to keep it in use. You don't have to pick a winner.`,
       },
     ],
     backToBlog: '← Back to Blog',
@@ -108,140 +108,140 @@ This is why the most effective language learners in 2026 are not choosing betwee
   },
   he: {
     title: 'אפליקציות שפה מול משחקי מילים: מה אומר המחקר (ורדיט) באמת',
-    subtitle: 'לדואולינגו יש 500 מיליון משתמשים. משחקי מילים קיימים כבר 5,000 שנה. מסתבר שהטכנולוגיה הישנה מנצחת.',
+    heading: 'אפליקציות שפה מול משחקי מילים: במה כל אחד טוב',
+    subtitle: 'אפליקציות שפה ומשחקי מילים מאמנים דברים שונים. במה המחקר תומך, איפה הוא נגמר, ואיך משלבים בין השניים.',
     category: 'לימוד שפות',
     readTime: '9 דקות קריאה',
     authorName: 'אוהד פישר',
-    authorBio: 'שחקן משחקי מילים כפייתי, מורה ESL לשעבר, ומי שניסה פעם ללמוד יפנית אך ורק דרך תשבצים. (המסקנה: קשה מהצפוי, אפקטיבי מהמשוער.)',
+    authorBio: 'מייסד LexiClash. כותב על משחקי מילים, אוצר מילים ולימוד שפות.',
     sections: [
       {
-        content: `יש לי וידוי: רצף של 847 ימים בדואולינגו, ואוסף מביש של משחקי מילים מ-2009. אחרי שנים של שימוש בשניהם, יש לי דעה ברורה על מה שבאמת מלמד שפה.
+        content: `מי שרוצה ללמוד שפה בטלפון מתלבט בדרך כלל בין שני סוגי אפליקציות: קורס מסודר, כמו דואולינגו, באבל או מורה AI, או משחק שבו מרכיבים מילים מאותיות בשפה שעדיין לומדים.
 
-אבל לא רק הדעה שלי. הנה מה שהמחקר אומר, מה ש-50,000 משתמשי רדיט צועקים שנים, ולמה טכנולוגיה בת 5,000 שנה מנצחת בשקט את הניסיון הטוב ביותר של סיליקון ואלי.
+אני בונה משחק מילים, אז ברור מה אני מעדיף. לכן עדיף להישען על מחקרים ולא על הדעה שלי, ולקשר אליהם כדי שתוכלו לבדוק.
 
-ספוילר: זה מסובך. שתי הגישות עובדות — אבל בצורה שונה, למטרות שונות.`,
+בקצרה: שתי הדרכים עוזרות, כל אחת בדבר אחר. אפליקציה יודעת להסביר איך השפה עובדת. משחק מילים מכריח אתכם למצוא את המילים בעצמכם.`,
       },
       {
-        title: 'הסיגנל מרדיט שכולם מתעלמים ממנו',
-        content: `לקהילת r/languagelearning יש 2.1 מיליון חברים. והפוסטים שמקבלים הכי הרבה אינטראקציה אינם על דואולינגו — הם על הרגע שבו השפה "נפתחה" ואנשים הפסיקו לפענח ולהתחיל להרגיש.
+        title: 'מה אפשר ללמוד מפורומים ומה לא',
+        content: `בכל פורום של לומדי שפות, כולל r/languagelearning ברדיט, תפגשו שני סוגים של פוסטים. באחד, מישהו מתמיד באפליקציה כבר הרבה זמן ועדיין קופא בשיחה אמיתית. בשני, מישהו מספר שמשהו נפתח כשהתחיל להשתמש בשפה עם אנשים.
 
-פוסט מיוני 2026 עם 12,000 לייקים: "אחרי שנתיים בדואולינגו ידעתי לנקד כל פועל. אחרי שלושה חודשים של משחקי מילים בצרפתית עם חברים — יכולתי פשוט לדבר." התגובה המובילה: "דואולינגו לימד אותי דקדוק. משחקים לימדו אותי איך מילים מרגישות."
+אלה סיפורים אישיים. מי שכתב אותם בחר לכתוב, ואף אחד לא בדק מה עוד הוא עשה באותו חודש. אי אפשר להסיק מהם איזו שיטה טובה יותר.
 
-המחקר מסביר בדיוק מה קורה כאן.`,
+הם כן מעלים שאלה טובה: איך ייתכן שמכירים מילה ובכל זאת לא מצליחים לשלוף אותה כשצריך? על זה למחקרי הזיכרון יש מה לומר.`,
       },
       {
-        title: 'עקומת השכחה (ולמה אפליקציות בעיקר מתעלמות ממנה)',
-        content: `ב-1885, הרמן אבינגהאוס גילה שאנחנו שוכחים 70% ממידע חדש תוך 24 שעות. הפתרון הוא חזרה מרווחת — ה-spaced repetition — אחת הטכניקות המאומתות ביותר במדע הקוגניטיבי.
+        title: 'עקומת השכחה וחזרה מרווחת',
+        content: `ב-1885 פרסם הרמן אבינגהאוס את תוצאות הניסוי שבו שינן הברות חסרות משמעות ובחן את עצמו. ב-2015 [חוקרים חזרו על הניסוי](https://doi.org/10.1371/journal.pone.0120644) עם אדם אחד וקיבלו עקומה דומה: השכחה מהירה בהתחלה ואז מאטה. הברות כאלה קשות לזכירה יותר ממילים אמיתיות, ולכן לא כדאי להסיק מזה אחוזים מדויקים.
 
-דואולינגו טוענת להשתמש בחזרה מרווחת, ומחקר האפקטיביות שלהם (2020) מצא שקילות בין 34 שעות דואולינגו לסמסטר בקולג'. אבל הערכה זו מדדה שליפה מפורשת של דקדוק ומילים מרשימה — לא ייצור ספונטני תחת לחץ.
+הפתרון המקובל הוא חזרה מרווחת. [סקירה של 317 ניסויים](https://doi.org/10.1037/0033-2909.132.3.354) מצאה שהמרווח הטוב ביותר בין חזרות גדל ככל שרוצים לזכור לזמן ארוך יותר. אפליקציות רבות, ובהן דואולינגו, מחזירות מילים ישנות. הן רק לא יודעות איזו מילה פגשתם אתמול בשיר.
 
-משחקי מילים בודקים מיומנות שונה לחלוטין: שליפה פעילה תחת לחץ זמן, בלי רמזים. זה ממפה ישירות ל"קושי רצוי" — העיקרון שלפיו שליפה קשה יוצרת זיכרונות חזקים יותר.`,
+הרעיון השני הוא שליפה. [במחקר על מילים בשפה זרה](https://doi.org/10.1126/science.1152408) מבחנים חוזרים שיפרו מאוד את הזכירה, והמשך לימוד של מילה שכבר נלמדה לא. גם חיפוש מילים על לוח אותיות הוא סוג של שליפה. המחקר לא בדק משחקי מילים, כך שהחיבור הזה הוא שלי.`,
       },
       {
-        title: 'מה אפליקציות AI באמת טובות בו',
-        content: `משוב על הגייה: AI תופס כמעט כל שגיאת הגייה, בעקביות, ללא עייפות. אם ההגייה היא צוואר הבקבוק שלך — AI קשה להכות.
+        title: 'במה אפליקציות AI באמת טובות',
+        content: `הגייה: אפליקציה יכולה להקשיב לאותו משפט עשרים פעם בלי להשתעמם. המשוב לא מושלם, אבל הוא עוזר להתגבר על הפחד לדבר.
 
-פיגום דקדוקי: AI סבלני אינסופית. הוא יסביר את הזמן היחסי ביפנית בשבע עשרה דרכים שונות עד שמשהו "יקליק".
+דקדוק: מורה AI יסביר את אותה נקודה שוב ושוב במילים אחרות. הוא גם יכול לטעות בביטחון מלא, אז כדאי לבדוק דברים שנשמעים מוזר.
 
-סימולציית שיחה: כלי AI מודרניים מסוגלים לדמות שיחות אמיתיות עם הקשר תרבותי.
+שיחה: אפשר לתרגל הזמנה במסעדה או ראיון עבודה לפני שמנסים על אדם אמיתי.
 
-מה שאפליקציות AI חלשות בו: בניית הידע הלקסיקלי המהיר והמשתמע שדרוש לשטף. Paul Nation מאוניברסיטת ויקטוריה מצא שלדעת מילה באמת פירושו לדעת איות, הגייה, משמעות, קולוקציות, התנהגות דקדוקית ורמת פורמליות. כרטיס זיכרון או משפט בדואולינגו נותן משמעות. משחקים בונים את השאר.`,
+יש גם מחקר על תוצאות. [מחקר מ-2024 על 48 לומדים בקורס הספרדית של דואולינגו](https://doi.org/10.64152/10125/73595) מצא שיפור בקריאה, בכתיבה, בהאזנה, בדיבור, באוצר המילים ובדקדוק אחרי כ-27 שעות לימוד. הוא לא השווה בין האפליקציה לבין משחקים.
+
+לטעמי החולשה היא במהירות. להכיר מילה זה יותר מלדעת את התרגום: צריך גם את האיות, את הצליל ואת המילים שהיא באה איתן. בחירה בתשובה הנכונה מתוך ארבע נותנת רק חלק מזה.`,
       },
       {
         title: 'בעיית 8,000 המילים',
-        content: `Nation (2006) חישב שנדרשות כ-8,000-9,000 משפחות מילים להבין 98% מאנגלית כללית. קורס דואולינגו ממוצע מלמד בסביבות 2,000 מילים לאחר 200+ שעות. הפער עצום.
+        content: `כמה מילים צריך? פול ניישן [העריך ב-2006](https://doi.org/10.3138/cmlr.63.1.59) שכדי להבין 98 אחוז מהמילים בטקסט כתוב באנגלית דרושות בערך 8,000 עד 9,000 משפחות מילים, ובאנגלית מדוברת בערך 6,000 עד 7,000. אף קורס או משחק לא יביא אתכם לשם לבד. רוב המילים מגיעות מקריאה, מהאזנה ומשיחות, לאורך שנים.
 
-משחקי מילים פועלים אחרת: במקום ללמוד מילים בצורה מפורשת, אתה נתקל בהן בהקשרים הדורשים ממך לייצר אותן. כל סשן משחק חושף אותך לעשרות מילים שאתה מכיר חלקית, דוחף אותן לעבר אוטומטיות — היכולת לגשת למילה ללא מאמץ מודע.
+משחק יכול להחזיר אליכם מילים שאתם מכירים למחצה: רואים את האותיות, משהו נראה מוכר, וצריך להחליט אם המילה קיימת ואיך כותבים אותה.
 
-מטא-אנליזה של Hung et al. (2018) מצאה השפעה בינונית-גדולה על שמירת מילות אוצר בלמידה מבוססת משחק (d=0.67), עם יתרון גדול במיוחד בשמירה לאורך ארבעה שבועות.`,
+המחקר מעודד אבל כללי. [סקירה של 50 מחקרים](https://doi.org/10.1016/j.compedu.2018.07.001) על לימוד שפה במשחקים דיגיטליים דיווחה על תוצאות למידה חיוביות, ו[סקירה של 17 מאמרים](https://doi.org/10.17507/tpls.1102.01) על משחקים ואוצר מילים בשפה זרה מונה בין הסיבות מוטיבציה, חזרה ומשוב. מדובר בסוגים רבים של משחקים, ולא דווקא בלוח אותיות.`,
       },
       {
-        title: 'הפרוטוקול המעשי שעובד',
-        content: `השתמש באפליקציות AI לדקדוק ולהגייה. הן יוצאות דופן בפיגום שיטתי.
+        title: 'דרך מעשית לשלב בין השניים',
+        content: `השתמשו באפליקציה לדקדוק ולהגייה. שם צריך הסבר ותיקון, ומשחק מילים לא נותן אותם.
 
-השתמש במשחקי מילים לאוטומטיות של אוצר מילים. אפילו 15 דקות ביום של חיפוש מילים בשפת היעד תחת לחץ מאיצות מדידות את תוחלת המילים.
+השתמשו במשחק מילים לשליפה. שחקו עשר או חמש עשרה דקות בשפה שאתם לומדים, ותגלו אילו מילים אתם באמת יודעים ואילו רק נראות מוכרות. ב-LexiClash אפשר לשחק בכמה שפות, וזה נוח למטרה הזאת.
 
-המצב הרב-לשוני של משחקי מילים כמו LexiClash מוערך פחות מדי לצורך זה. אינך לומד — אתה מתחרה. הלחץ אמיתי. המילים שתמצא — תזכור.
-
-השתמש בשילוב בכוונה: אחרי שלמדת מילות אוצר חדשות באפליקציית AI, שחק משחק מילים. תרגול השליפה מגבש את מה שהAI לימד.`,
+חברו בין השניים: למדו כמה מילים חדשות באפליקציה, שחקו באותו יום וחפשו אותן. אחר כך רשמו שתיים או שלוש מילים שפספסתם, וחזרו אליהן אחרי כמה ימים ושוב אחרי כמה שבועות.`,
       },
       {
-        title: 'למה זה חשוב יותר מאי פעם ב-2026',
-        content: `מחקר מ-2025 מחוקרים באוניברסיטת אוטרכט מצא שלומדים עם שותפי שיחה AI הראו רכישת דקדוק מהירה יותר אבל עומק אוצר מילים איטי יותר בהשוואה ללומדים שיחקו משחקי שפה מול יריבים אנושיים. האלמנט החברתי האנושי מפעיל מעגלים קוגניטיביים שונים.
+        title: 'המקום של מורי AI ב-2026',
+        content: `מורי ה-AI משתפרים מהר, ולהסברים ולתרגול סבלני הם כבר שימושיים מאוד. אבל שפה היא עדיין דבר שאנשים עושים זה עם זה. לצ'אטבוט לא אכפת אם תחזרו מחר. חבר שניצח אתכם הרגע בשלוש נקודות ידאג להזכיר לכם.
 
-השפה חברתית. היא התפתחה לתקשורת בין בני אדם. ינשוף ה-AI של דואולינגו הוא מאמן דקדוק טוב. האדם שזה עתה ניצח את הניקוד שלך במשחק מילים הוא סיבה לאכפת לך מאוצר מילים.`,
+זה חשוב כי לימוד שפה לוקח הרבה זמן, והשיטה הטובה ביותר לא עוזרת אם נוטשים אותה אחרי שבועיים. לכן כדאי להיעזר באפליקציה כדי להבין איך השפה עובדת, ובמשחקים, בספרים ובאנשים כדי להמשיך להשתמש בה.`,
       },
     ],
     backToBlog: '← חזרה לבלוג',
-    tryDaily: 'נסה את האתגר היומי',
-    practice: 'תרגל אוצר מילים',
+    tryDaily: 'נסו את האתגר היומי',
+    practice: 'תרגלו אוצר מילים',
   },
   sv: {
     title: 'AI-språkappar vs. Ordspel: Vad Forskningen (och Reddit) Faktiskt Säger',
-    subtitle: 'Duolingo har 500 miljoner användare. Ordspel har funnits i 5 000 år. Det visar sig att den gamla tekniken kanske vinner.',
+    heading: 'AI-språkappar och ordspel: vad är de bra på?',
+    subtitle: 'Språkappar och ordspel tränar olika saker. Det här har stöd i forskningen, det här vet vi inte, och så kan du kombinera dem.',
     category: 'Språkinlärning',
     readTime: '9 min läsning',
     authorName: 'Ohad Fisher',
-    authorBio: 'Besatt ordspelsentusiast, tidigare ESL-lärare och personen som en gång tillbringade tre månader med att försöka lära sig japanska enbart via korsord. (Slutsats: svårare än förväntat, mer effektivt än förväntat.)',
+    authorBio: 'Grundare av LexiClash. Skriver om ordspel, ordförråd och språkinlärning.',
     sections: [
       {
-        content: `Här är en bekännelse: jag har en Duolingo-streak på 847 dagar. Jag har också en pinsam samling ordspel sedan 2009. Efter år av att ha använt båda har jag en stark åsikt om vilket som faktiskt lär dig ett språk.
+        content: `Den som vill lära sig ett språk i mobilen står ofta och väljer mellan två sorters appar. Den ena är en ordnad kurs: Duolingo, Babbel eller någon av de nyare AI-lärarna. Den andra är ett spel där du bildar ord av bokstäver på ett språk du fortfarande håller på att lära dig.
 
-Men låt mig inte bara berätta vad jag tycker. Låt mig visa vad forskningen säger, vad 50 000 Reddit-användare skrikit om i år och varför en 5 000 år gammal teknik kanske tyst slår Silicon Valleys bästa försök till språkutbildning.
+Jag bygger ett ordspel, så det är ingen hemlighet vad jag gillar. Därför är det bättre att luta sig mot forskningen än mot min åsikt, och att länka till den så att du kan kontrollera själv.
 
-Spoiler: det är komplicerat. Båda verktygen fungerar — men på olika sätt, för olika saker.`,
+Kort sagt hjälper båda, på olika sätt. Appen är bra på att förklara hur språket fungerar. Ordspelet tvingar dig att hitta orden själv.`,
       },
       {
-        title: 'Reddit-signalen som alla ignorerar',
-        content: `r/languagelearning har 2,1 miljoner medlemmar. Och om du tillbringar en vecka med att läsa toppinläggen framträder ett mönster omedelbart.
+        title: 'Vad språkforum kan och inte kan visa',
+        content: `I vilket språkforum som helst, r/languagelearning på Reddit inräknat, dyker två sorters inlägg upp. I det ena har någon hållit i gång en app länge och låser sig ändå i ett riktigt samtal. I det andra berättar någon att det lossnade när språket började användas med andra människor.
 
-Inläggen med störst engagemang handlar inte om Duolingo. De handlar om ögonblicket då någon "bröt igenom" — när språket slutade vara ett pussel att lösa och började bli något man kunde känna.
+Det är enskilda berättelser. De som skriver har valt att göra det, och ingen har kollat vad de annars gjorde den månaden. Det går inte att avgöra vilken metod som är bäst utifrån dem.
 
-En tråd från juni 2026 med 12 000 uppröstningar: "Efter två år med Duolingo kunde jag böja varje verb. Efter tre månader av ordspel på franska med vänner kunde jag faktiskt prata." Toppsvar: "Duolingo lärde mig grammatik. Spelen lärde mig hur ord känns."
-
-Vad händer egentligen? Forskningen förklarar det tydligt.`,
+Däremot väcker de en bra fråga. Hur kan man känna igen ett ord och ändå inte få fram det när det behövs? Där har minnesforskningen något att säga.`,
       },
       {
-        title: 'Glömskekurvan (och varför appar mestadels ignorerar den)',
-        content: `1885 upptäckte Hermann Ebbinghaus att vi glömmer 70% av ny information inom 24 timmar. Lösningen är spaced repetition — att återvända till material vid ökande intervaller precis innan man glömmer. Det är en av de mest validerade teknikerna inom kognitiv vetenskap.
+        title: 'Glömskekurvan och utspridd repetition',
+        content: `1885 publicerade Hermann Ebbinghaus resultaten av att ha memorerat meningslösa stavelser och testat sig själv. 2015 [upprepade forskare experimentet](https://doi.org/10.1371/journal.pone.0120644) med en person och fick en liknande kurva: man glömmer fort i början och sedan allt långsammare. Sådana stavelser är svårare att minnas än riktiga ord, så dra inga exakta procentsatser av det.
 
-Duolingo hävdar att de använder spaced repetition. Deras effektivitetsstudie 2020 fann att 34 timmar med Duolingo motsvarar en termins spanska på college. Men metodiken mätte explicit grammatik och ordförrådsåterkallelse från en lista — inte spontan produktion under press.
+Det vanliga svaret är utspridd repetition. [En genomgång av 317 experiment](https://doi.org/10.1037/0033-2909.132.3.354) fann att det bästa mellanrummet mellan repetitionerna växer ju längre du vill minnas något. Många appar, även Duolingo, tar upp gamla ord igen. De vet bara inte vilket ord du hörde i en låt i går.
 
-Ordspel testar en helt annan färdighet: aktiv återhämtning under tidspress utan ledtrådar. Det mappar direkt till "önskvärd svårighet" — principen att svårare återhämtning skapar starkare minnen.`,
+Den andra idén är att plocka fram ord ur minnet. [I en studie med ord på ett främmande språk](https://doi.org/10.1126/science.1152408) förbättrade upprepade test minnet kraftigt, medan fortsatt pluggande av redan inlärda ord inte gjorde det. Att leta ord i ett bokstavsrutnät är också ett sätt att plocka fram dem. Studien testade inte ordspel, så den kopplingen är min egen.`,
       },
       {
         title: 'Vad AI-språkappar faktiskt är bra på',
-        content: `Uttalsfeedback: AI fångar nästan alla uttalfel, konsekvent, utan att bli trött. Om ditt uttal är flaskhalsen är AI svårt att slå.
+        content: `Uttal: en app kan lyssna på samma mening tjugo gånger utan att tröttna. Återkopplingen är inte perfekt, men den hjälper dig att våga prata.
 
-Grammatikstruktur: AI är oändligt tålmodigt och förklarar japanska partiklar på sjutton olika sätt tills något klickar.
+Grammatik: en AI-lärare förklarar gärna samma sak igen med andra ord. Den kan också ha fel med stor självsäkerhet, så kontrollera sådant som låter konstigt.
 
-Konversationssimulering: Moderna AI-språkverktyg kan simulera verkliga samtal med kulturellt sammanhang.
+Samtal: du kan öva på att beställa mat eller gå på anställningsintervju innan du provar med en riktig människa.
 
-Vad AI-appar konsekvent är svaga på: att bygga den typ av implicit, snåbbtillgänglig ordkunskap som flyt kräver. Paul Nations forskning vid Victoria University fann att verkligen känna till ett ord innebär att veta stavning, uttal, betydelse, kollokationer, grammatikbeteende och register. En flashcard ger dig betydelse. Spel bygger resten.`,
+Det finns också forskning om resultat. [En studie från 2024 av 48 personer som läste Duolingos spanskkurs](https://doi.org/10.64152/10125/73595) fann förbättringar i läsning, skrivande, hörförståelse, tal, ordförråd och grammatik efter ungefär 27 timmars studier. Den jämförde inte appen med spel.
+
+Svagheten, tycker jag, är snabbheten. Att kunna ett ord är mer än att kunna översättningen. Du behöver stavningen, ljudet och orden det brukar stå ihop med. Att välja rätt svar av fyra ger bara en del av det.`,
       },
       {
         title: '8 000-ordsproblemet',
-        content: `Nation (2006) beräknade att man behöver ungefär 8 000–9 000 ordsfamiljer för att förstå 98% av allmän engelska. Den genomsnittliga Duolingo-kursen lär ut runt 2 000 ord efter 200+ timmar. Det glappet är enormt.
+        content: `Hur många ord behövs? Paul Nation [uppskattade 2006](https://doi.org/10.3138/cmlr.63.1.59) att det krävs ungefär 8 000 till 9 000 ordfamiljer för att förstå 98 procent av orden i skriven engelska, och ungefär 6 000 till 7 000 för talad. Ingen enskild kurs och inget enskilt spel tar dig hela vägen. De flesta orden kommer från läsning, lyssnande och samtal under många år.
 
-Ordspel fungerar annorlunda: istället för att lära sig ord explicit stöter man på dem i sammanhang som kräver produktion. Varje spelsession exponerar för dussintals halvkända ord och driver dem mot automaticitet — förmågan att komma åt ett ord utan medveten ansträngning.
+Ett spel kan däremot väcka ord du kan till hälften. Du ser bokstäverna, något känns bekant, och du måste avgöra om ordet finns och hur det stavas.
 
-En meta-analys av Hung et al. (2018) över 30 studier om digitalt spelbaserat språkinlärande fann en måttlig till stor effekt på ordförrådsbehållning (d = 0,67), med särskilt stark effekt vid uppföljning fyra veckor senare.`,
+Forskningen är uppmuntrande men allmän. [En översikt av 50 studier](https://doi.org/10.1016/j.compedu.2018.07.001) om språkinlärning med digitala spel rapporterade positiva resultat, och [en genomgång av 17 artiklar](https://doi.org/10.17507/tpls.1102.01) om spel och ordförråd i främmande språk nämner motivation, repetition och återkoppling bland förklaringarna. Det gällde många sorters spel, inte just bokstavsrutnät.`,
       },
       {
-        title: 'Det praktiska protokollet som faktiskt fungerar',
-        content: `Använd AI-appar för grammatik och uttal. De är exceptionella på systematisk strukturering.
+        title: 'Ett praktiskt sätt att kombinera dem',
+        content: `Använd appen till grammatik och uttal. Där behövs förklaringar och rättning, och det får du inte av ett ordspel.
 
-Använd ordspel för ordförrådets automaticitet. Bara 15 minuter om dagen med tidsbestämd ordletning på målspråket accelererar ordförrådsinlärningen mätbart.
+Använd ordspelet till att plocka fram ord. Spela tio eller femton minuter på språket du lär dig, så märker du vilka ord du verkligen kan och vilka du bara känner igen. I LexiClash kan du spela på flera språk, vilket passar bra för det här.
 
-Det flerspråkiga läget i ordspel som LexiClash är underskattat för just detta syfte. Du studerar inte — du tävlar. Trycket är verkligt. Orden du hittar minns du.
-
-Använd kombinationen medvetet: efter att du lärt dig nya ord i en AI-app, spela ett ordspel. Återhämtningsövningen cementerar vad AI lärde.`,
+Koppla ihop dem. Lär dig några nya ord i appen, spela senare samma dag och håll utkik efter dem. Skriv sedan upp två eller tre ord du missade, och gå tillbaka till dem efter några dagar och igen efter några veckor.`,
       },
       {
-        title: 'Varför detta spelar större roll än någonsin 2026',
-        content: `En studie från 2025 vid Utrechts universitet fann att inlärare med AI-samtalspartners visade snabbare grammatikinlärning men långsammare ordförrådsdjup jämfört med inlärare som spelade språkspel mot mänskliga motståndare. Det mänskliga sociala elementet aktiverar andra kognitiva kretsar.
+        title: 'AI-lärarnas plats 2026',
+        content: `AI-lärarna blir snabbt bättre, och för förklaringar och tålmodig övning är de redan mycket användbara. Men språk är fortfarande något människor gör tillsammans. En chattbot bryr sig inte om ifall du kommer tillbaka i morgon. En kompis som just slog dig med tre poäng kommer att påminna dig.
 
-Språk är socialt. Det uppstod för att kommunicera mellan människor. Duolingos AI-uggla är en bra grammatikcoach. Personen som just slog ditt poäng i ett ordspel är en anledning att bry sig om ordförråd.`,
+Det spelar roll eftersom språk tar lång tid att lära sig, och den bästa metoden hjälper inte om du lägger av efter två veckor. Använd appen för att förstå hur språket fungerar, och spel, böcker och människor för att hålla det i gång.`,
       },
     ],
     backToBlog: '← Tillbaka till bloggen',
@@ -250,68 +250,69 @@ Språk är socialt. Det uppstod för att kommunicera mellan människor. Duolingo
   },
   ja: {
     title: 'AI語学アプリ vs 単語ゲーム：科学とRedditが本当に語ること',
-    subtitle: 'Duolingoのユーザーは5億人。単語ゲームの歴史は5,000年。どうやら古い技術が勝っているらしい。',
+    heading: 'AI語学アプリと単語ゲーム：それぞれの得意分野',
+    subtitle: '語学アプリと単語ゲームでは、鍛えられる力が違います。研究で分かっていること、まだ分からないこと、そして二つの組み合わせ方をまとめました。',
     category: '語学学習',
     readTime: '9分で読める',
     authorName: 'オハド・フィッシャー',
-    authorBio: 'ワードゲーム狂、元ESL講師、そして3ヶ月間クロスワードだけで日本語を学ぼうとした人物。（結論：予想以上に難しく、予想以上に効果的だった。）',
+    authorBio: 'LexiClashの創設者。ワードゲーム、語彙、言語学習について書いています。',
     sections: [
       {
-        content: `告白があります。Duolingoのストリークが847日あります。そして2009年から集め続けた恥ずかしいほどのワードゲームコレクションもあります。両方を長年使ってきた結果、どちらが本当に言語を教えてくれるかについて、強い意見を持つようになりました。
+        content: `スマホで外国語を学ぼうとすると、たいてい二種類のアプリで迷います。一つはDuolingoやBabbel、新しいAI講師のような、順序立てて学べるコース。もう一つは、学習中の言語で文字から単語を作るゲームです。
 
-でも私の意見だけでなく、研究が何を言っているか、5万人のRedditユーザーが何年も叫んできたこと、そして5,000年前の技術がシリコンバレーの最善の試みに静かに勝っている可能性について見てみましょう。
+私は単語ゲームを作っている側なので、ひいきがあるのは明らかです。だからこそ自分の意見ではなく研究を頼りにし、確かめられるようにリンクを付けました。
 
-ネタバレ：複雑です。両方のツールは機能します——でも異なる方法で、異なる目的のために。`,
+先に結論を言うと、どちらも役に立ちますが、得意分野が違います。アプリは言語の仕組みを説明するのが上手です。単語ゲームでは、自分で単語を見つけなければなりません。`,
       },
       {
-        title: '誰もが無視するRedditのシグナル',
-        content: `r/languagelearningには210万人のメンバーがいます。最も多くのエンゲージメントを得る投稿はDuolingoについてではありません——言語が「開けた」瞬間、謎解きから感覚へと変わった瞬間についてです。
+        title: '語学フォーラムから分かること、分からないこと',
+        content: `Redditのr/languagelearningを含め、語学学習の掲示板をしばらく読んでいると、二種類の投稿に出会います。アプリを長く続けているのに、実際の会話では固まってしまうという人。そして、ほかの人とその言語を使い始めたら急に楽になったという人です。
 
-2026年6月の投稿（1万2,000アップボート）：「Duolingoで2年間、すべての動詞を活用できるようになった。フランス語のワードゲームを友人と3ヶ月やったら、実際に話せるようになった。」トップコメント：「Duolingoは文法を教えてくれた。ゲームは言葉の感覚を教えてくれた。」
+どちらも個人の体験談です。書いた人は自分から投稿した人たちで、その時期にほかに何をしていたかは誰も確かめていません。どの方法が優れているかを、ここから判断することはできません。
 
-これは一例ではありません。科学が正確に何が起きているか説明します。`,
+ただ、良い疑問は投げかけてくれます。見れば分かる単語が、必要なときに出てこないのはなぜでしょうか。これについては記憶の研究が参考になります。`,
       },
       {
-        title: '忘却曲線（そしてアプリがほぼ無視している理由）',
-        content: `1885年、ヘルマン・エビングハウスは新しい情報の70%を24時間以内に忘れることを発見しました。解決策は間隔反復——忘れる直前に素材に戻ること。認知科学で最も実証された技術の一つです。
+        title: '忘却曲線と間隔反復',
+        content: `1885年、ヘルマン・エビングハウスは無意味な音節を暗記して自分をテストした結果を発表しました。2015年には[研究者が一人の参加者で実験を再現し](https://doi.org/10.1371/journal.pone.0120644)、似た曲線を得ています。忘れるのは最初が速く、その後はゆるやかになります。無意味な音節は本物の単語より覚えにくいので、細かい割合まで当てはめるのは禁物です。
 
-Duolingoは間隔反復を使っていると主張します。2020年の有効性研究では、34時間のDuolingoがカレッジ1セメスターのスペイン語に相当するという結果が出ました。しかし評価手法はリストからの明示的な文法と語彙の想起を測定したもの——プレッシャー下での自然な産出ではありません。
+よく使われる対策が間隔反復です。[317件の実験をまとめたレビュー](https://doi.org/10.1037/0033-2909.132.3.354)によると、長く覚えていたいほど、最適な復習の間隔も長くなります。Duolingoをはじめ多くのアプリは古い単語をまた出してくれます。ただ、昨日あなたが歌で聞いた単語までは知りません。
 
-単語ゲームはまったく異なるスキルをテストします：ヒントなしの時間的プレッシャーの下での積極的な検索。これは「望ましい困難」——困難な検索がより強い記憶を生み出すという原則——に直接マッピングされます。`,
+もう一つは「思い出す」ことです。[外国語の単語を使った研究](https://doi.org/10.1126/science.1152408)では、繰り返しテストすると後の記憶が大きく伸び、覚えた単語を勉強し続けても伸びませんでした。文字盤から単語を探すのも、思い出す作業の一つです。この研究は単語ゲームを調べたものではないので、ここは私の推測です。`,
       },
       {
         title: 'AI語学アプリが本当に得意なこと',
-        content: `発音フィードバック：AIはほぼすべての発音ミスを一貫して捉えます。発音がボトルネックなら、AIに勝るものはありません。
+        content: `発音：アプリは同じ文を20回聞いても飽きません。判定は完璧ではありませんが、声に出すことへの怖さは減らせます。
 
-文法の足場：AIは無限に忍耐強く、日本語の助詞を17通りの方法で説明します。
+文法：AI講師は同じ点を言い方を変えて何度でも説明してくれます。自信満々に間違えることもあるので、変だと思ったら確かめましょう。
 
-会話シミュレーション：最新のAI語学ツールは文化的文脈を含む実際の会話をシミュレートできます。
+会話：レストランの注文や面接を、本番の前に練習できます。
 
-AIアプリが一貫して弱い点：流暢さに必要な暗黙的で素早くアクセスできる語彙知識の構築。ビクトリア大学のPaul Nationの研究では、単語を本当に知るということは綴り、発音、意味、連語、文法的振る舞い、レジスターを知ることだと分かっています。フラッシュカードは意味を教えます。ゲームは残りを構築します。`,
+成果を調べた研究もあります。[Duolingoのスペイン語コースで学ぶ48人を対象にした2024年の研究](https://doi.org/10.64152/10125/73595)では、約27時間の学習後、読む・書く・聞く・話す力と語彙、文法が伸びていました。一つのアプリを3か月間調べたもので、ゲームとの比較はしていません。
+
+弱いと感じるのは速さです。単語を知っているというのは、訳が分かるだけのことではありません。綴りや音、よく一緒に使われる言葉も知っている必要があります。四択で正解を選ぶだけでは、その一部しか身につきません。`,
       },
       {
         title: '8,000語問題',
-        content: `Nation（2006）は、一般的な英語の98%を理解するために約8,000〜9,000の語族が必要と計算しました。平均的なDuolingoコースは200時間以上で約2,000語を教えます。そのギャップは巨大です。
+        content: `単語はいくつ必要なのでしょうか。Paul Nationは[2006年の論文](https://doi.org/10.3138/cmlr.63.1.59)で、英語の書き言葉に出てくる単語の98%を理解するには約8,000〜9,000のワードファミリー（基本語とその派生語のまとまり）、話し言葉なら約6,000〜7,000が必要だと見積もりました。一つのコースやゲームだけでたどり着ける数ではありません。大半は、何年もかけて読み、聞き、話す中で身につきます。
 
-単語ゲームは異なる方法で機能します：単語を明示的に学ぶのではなく、それを産出することが求められる文脈でその単語に出会います。すべてのゲームセッションで、半分知っている数十の単語に触れ、自動化——意識的な努力なしに単語にアクセスする能力——へと押し進められます。
+ゲームにできるのは、うろ覚えの単語を呼び戻すことです。文字を見て、どこかで見た気がする。その単語が本当にあるのか、どう綴るのかを自分で決めることになります。
 
-Hung et al.（2018）の30の研究にわたるメタ分析では、デジタルゲームベース語学学習における語彙保持への中程度から大きな効果（d = 0.67）が見つかり、4週間後の追跡調査での効果が特に顕著でした。`,
+研究の結果は明るいものの、大まかです。デジタルゲームによる語学学習についての[50件の研究のレビュー](https://doi.org/10.1016/j.compedu.2018.07.001)は、全体として良い学習成果を報告しています。ゲームと外国語の語彙に関する[17本の論文のレビュー](https://doi.org/10.17507/tpls.1102.01)は、動機づけ、反復、フィードバックなどを理由に挙げています。対象はさまざまな種類のゲームで、文字盤のゲームに限った話ではありません。`,
       },
       {
-        title: '実際に機能する実践プロトコル',
-        content: `文法と発音にはAIアプリを使いましょう。体系的な足場作りにおいて卓越しています。
+        title: '二つを組み合わせる実践的な方法',
+        content: `文法と発音にはアプリを使いましょう。説明と訂正が必要な分野で、単語ゲームでは補えません。
 
-語彙の自動化には単語ゲームを使いましょう。目標言語での時間制限付き単語探しを毎日15分するだけで、語彙定着が測定可能なほど加速します。
+思い出す練習には単語ゲームを使いましょう。学習中の言語で10分か15分遊ぶと、本当に知っている単語と、見覚えがあるだけの単語の違いが分かります。LexiClashは複数の言語で遊べるので、この目的に向いています。
 
-LexiClashのような単語ゲームの多言語モードは、この目的のために過小評価されています。勉強しているのではなく、競争しています。プレッシャーは本物です。見つけた言葉は覚えています。
-
-組み合わせを意図的に使いましょう：AIアプリで新しい語彙を学んだ後、単語ゲームをプレイします。検索練習がAIが教えたことを定着させます。`,
+二つをつなげるのがコツです。アプリで新しい単語をいくつか覚え、同じ日のうちにゲームで探してみます。見逃した単語を二つか三つ書き留め、数日後、そして数週間後にもう一度見直しましょう。`,
       },
       {
-        title: '2026年にこれがこれまで以上に重要な理由',
-        content: `ユトレヒト大学の2025年の研究では、AIの会話パートナーを使用した学習者は、人間の相手と語学ゲームをした学習者と比べて、文法習得は速いが語彙の深さは遅いことが分かりました。人間の社会的要素は異なる認知回路を活性化させます。
+        title: '2026年のAI講師の役割',
+        content: `AI講師は急速に良くなっていて、説明や根気のいる練習にはすでにとても便利です。それでも、言葉は人と人の間で使うものです。あなたが明日戻ってこなくても、チャットボットは気にしません。3点差で勝った友達なら、きっとその話を持ち出してきます。
 
-言語は社会的なものです。人間間のコミュニケーションのために進化しました。DuolingoのAIフクロウは良い文法コーチです。ワードゲームであなたのスコアを超えた人は、語彙に気を配る理由となります。`,
+語学には長い時間がかかるので、この違いは大切です。どんなに良い方法でも、2週間でやめてしまえば役に立ちません。仕組みを理解するにはアプリを、使い続けるにはゲームや本や人を頼りにしてください。`,
       },
     ],
     backToBlog: '← ブログに戻る',
@@ -320,70 +321,69 @@ LexiClashのような単語ゲームの多言語モードは、この目的の�
   },
   es: {
     title: 'Apps de Idiomas con IA vs Juegos de Palabras: Lo que la Ciencia (y Reddit) Realmente Dicen',
-    subtitle: 'Duolingo tiene 500 millones de usuarios. Los juegos de palabras llevan 5.000 años. Resulta que la tecnología antigua quizás está ganando.',
+    heading: 'Apps de idiomas con IA y juegos de palabras: para qué sirve cada uno',
+    subtitle: 'Las apps de idiomas y los juegos de palabras entrenan cosas distintas. Qué respalda la investigación, hasta dónde llega y cómo combinar las dos cosas.',
     category: 'Aprendizaje de idiomas',
     readTime: '9 min de lectura',
     authorName: 'Ohad Fisher',
-    authorBio: 'Fanático compulsivo de juegos de palabras, ex tutor de ESL y la persona que una vez pasó tres meses intentando aprender japonés exclusivamente a través de crucigramas. (Veredicto: más difícil de lo esperado, más efectivo de lo anticipado.)',
+    authorBio: 'Fundador de LexiClash. Escribe sobre juegos de palabras, vocabulario y aprendizaje de idiomas.',
     sections: [
       {
-        content: `Aquí va una confesión: tengo una racha de 847 días en Duolingo. También tengo una colección bastante vergonzosa de juegos de palabras que se remonta a 2009. Y después de años usando ambos, tengo una opinión clara sobre cuál enseña idiomas de verdad.
+        content: `Quien quiere aprender un idioma con el móvil suele dudar entre dos tipos de app. Una es el curso ordenado: Duolingo, Babbel o los nuevos tutores con IA. La otra es un juego en el que formas palabras con letras, en un idioma que todavía estás aprendiendo.
 
-Pero no te diré solo lo que pienso. Te mostraré qué dice la investigación, qué han gritado 50.000 usuarios de Reddit durante años y por qué una tecnología de 5.000 años podría estar ganando silenciosamente al mejor intento de Silicon Valley en educación lingüística.
+Yo hago un juego de palabras, así que ya sabes de qué lado estoy. Por eso es mejor apoyarse en la investigación que en mi opinión, y enlazarla para que puedas comprobarla.
 
-Spoiler: es complicado. Las dos herramientas funcionan, pero de manera diferente y para cosas distintas.`,
+En resumen, las dos ayudan, cada una a su manera. La app explica bien cómo funciona el idioma. El juego te obliga a encontrar las palabras por tu cuenta.`,
       },
       {
-        title: 'La señal de Reddit que todos ignoran',
-        content: `r/languagelearning tiene 2,1 millones de miembros. Y si pasas una semana leyendo las publicaciones más votadas, un patrón emerge de inmediato.
+        title: 'Lo que los foros de idiomas pueden decirte y lo que no',
+        content: `En cualquier foro de idiomas, incluido r/languagelearning en Reddit, verás dos tipos de mensajes. En uno, alguien lleva mucho tiempo con una app y se sigue quedando en blanco en una conversación real. En el otro, alguien cuenta que todo empezó a encajar cuando usó el idioma con otras personas.
 
-Las publicaciones con mayor engagement no son sobre Duolingo. Son sobre el momento en que alguien "rompió la barrera" — cuando el idioma dejó de ser un rompecabezas para descifrar y empezó a ser algo que podían sentir.
+Son anécdotas. Quien las escribe decidió publicarlas, y nadie comprobó qué más hacía ese mes. No sirven para decidir qué método es mejor.
 
-Un hilo de junio de 2026 con 12.000 votos positivos: "Tras dos años de Duolingo podía conjugar todos los verbos. Tras tres meses jugando juegos de palabras en francés con amigos, podía hablar de verdad." El comentario más votado: "Duolingo me enseñó gramática. Los juegos me enseñaron cómo se sienten las palabras."
-
-Esto no es un caso aislado. La ciencia explica exactamente qué ocurre aquí.`,
+Sí plantean una buena pregunta. ¿Cómo puedes reconocer una palabra y no lograr decirla cuando la necesitas? Sobre eso, la investigación de la memoria tiene algo que aportar.`,
       },
       {
-        title: 'La curva del olvido (y por qué las apps la ignoran)',
-        content: `En 1885, Hermann Ebbinghaus descubrió que olvidamos el 70% de la información nueva en 24 horas. La solución es la repetición espaciada — volver al material en intervalos crecientes justo antes de olvidarlo. Es una de las técnicas más validadas en ciencia cognitiva.
+        title: 'La curva del olvido y el repaso espaciado',
+        content: `En 1885, Hermann Ebbinghaus publicó lo que ocurrió cuando memorizó sílabas sin sentido y se puso a prueba. En 2015, [unos investigadores repitieron el experimento](https://doi.org/10.1371/journal.pone.0120644) con una persona y obtuvieron una curva parecida: se olvida rápido al principio y luego más despacio. Esas sílabas cuestan más de recordar que las palabras reales, así que no conviene sacar porcentajes exactos.
 
-Duolingo dice usar repetición espaciada. Su estudio de eficacia de 2020 encontró que 34 horas de Duolingo equivalen a un semestre de español universitario. Pero la metodología midió el recuerdo explícito de gramática y vocabulario desde una lista, no la producción espontánea bajo presión.
+La respuesta habitual es la repetición espaciada. [Una revisión de 317 experimentos](https://doi.org/10.1037/0033-2909.132.3.354) encontró que el mejor intervalo entre repasos crece cuanto más tiempo quieres recordar algo. Muchas apps, también Duolingo, vuelven a mostrarte palabras antiguas. Lo que no saben es qué palabra oíste ayer en una canción.
 
-Los juegos de palabras ponen a prueba una habilidad completamente diferente: recuperación activa bajo presión temporal sin pistas. Esto se corresponde directamente con la "dificultad deseable" — el principio de que la recuperación más difícil crea recuerdos más sólidos.`,
+La segunda idea es recuperar las palabras de la memoria. [En un estudio con vocabulario extranjero](https://doi.org/10.1126/science.1152408), examinarse varias veces mejoró mucho el recuerdo posterior, y seguir estudiando palabras ya aprendidas no. Buscar palabras en una cuadrícula de letras también es una forma de recuperarlas. El estudio no analizó juegos de palabras, así que esa conexión la pongo yo.`,
       },
       {
         title: 'En qué son realmente buenas las apps de idiomas con IA',
-        content: `Retroalimentación de pronunciación: la IA capta casi todos los errores de pronunciación de forma consistente. Si la pronunciación es tu cuello de botella, la IA es difícil de superar.
+        content: `Pronunciación: una app puede escuchar la misma frase veinte veces sin aburrirse. Su corrección no es perfecta, pero ayuda a perder el miedo a hablar.
 
-Andamiaje gramatical: la IA es infinitamente paciente. Explicará las partículas del japonés de diecisiete maneras distintas hasta que algo encaje.
+Gramática: un tutor de IA te explica lo mismo con otras palabras tantas veces como quieras. También puede equivocarse con total seguridad, así que comprueba lo que te suene raro.
 
-Simulación de conversación: las herramientas modernas de IA para idiomas pueden simular conversaciones reales con contexto cultural.
+Conversación: puedes ensayar cómo pedir en un restaurante o una entrevista de trabajo antes de probar con una persona.
 
-En qué son consistentemente débiles las apps de IA: construir el tipo de conocimiento léxico rápido e implícito que requiere la fluidez. La investigación de Paul Nation en la Universidad Victoria encontró que realmente conocer una palabra implica saber su ortografía, pronunciación, significado, colocaciones, comportamiento gramatical y registro. Una tarjeta de memoria te da el significado. Los juegos construyen el resto.`,
+También hay investigación sobre resultados. [Un estudio de 2024 con 48 personas que seguían el curso de español de Duolingo](https://doi.org/10.64152/10125/73595) encontró mejoras en lectura, escritura, comprensión oral, habla, vocabulario y gramática tras unas 27 horas de estudio. No comparó la app con juegos.
+
+Donde las veo más flojas es en la rapidez. Conocer una palabra es más que saber su traducción: hacen falta la ortografía, el sonido y las palabras que suelen acompañarla. Elegir la respuesta correcta entre cuatro solo te da una parte.`,
       },
       {
         title: 'El problema de las 8.000 palabras',
-        content: `Nation (2006) calculó que se necesitan aproximadamente 8.000-9.000 familias de palabras para entender el 98% del inglés general. El curso promedio de Duolingo enseña unas 2.000 palabras tras 200+ horas. La brecha es enorme.
+        content: `¿Cuántas palabras hacen falta? Paul Nation [calculó en 2006](https://doi.org/10.3138/cmlr.63.1.59) que para entender el 98 % de las palabras del inglés escrito se necesitan unas 8.000 o 9.000 familias de palabras, y unas 6.000 o 7.000 para el hablado. Ningún curso ni juego te lleva hasta ahí por sí solo. La mayoría de esas palabras llegan leyendo, escuchando y hablando durante años.
 
-Los juegos de palabras funcionan de manera diferente: en lugar de aprender palabras explícitamente, las encuentras en contextos que te obligan a producirlas. Cada sesión de juego te expone a docenas de palabras que conoces a medias, empujándolas hacia la automaticidad — la capacidad de acceder a una palabra sin esfuerzo consciente.
+Lo que sí puede hacer un juego es devolverte palabras que conoces a medias. Ves las letras, algo te suena, y tienes que decidir si la palabra existe y cómo se escribe.
 
-Un metaanálisis de Hung et al. (2018) sobre 30 estudios de aprendizaje de idiomas basado en juegos digitales encontró un efecto moderado-grande en la retención de vocabulario (d = 0,67), con efectos especialmente fuertes en el seguimiento a cuatro semanas.`,
+La investigación es alentadora, pero general. [Una revisión de 50 estudios](https://doi.org/10.1016/j.compedu.2018.07.001) sobre aprendizaje de idiomas con juegos digitales informó de resultados positivos, y [una revisión de 17 artículos](https://doi.org/10.17507/tpls.1102.01) sobre juegos y vocabulario en lengua extranjera señala entre las razones la motivación, la repetición y la retroalimentación. Abarcan muchos tipos de juegos, no las cuadrículas de letras en particular.`,
       },
       {
-        title: 'El protocolo práctico que realmente funciona',
-        content: `Usa apps de IA para gramática y pronunciación. Son excepcionales en la estructuración sistemática.
+        title: 'Una forma práctica de combinar las dos cosas',
+        content: `Usa la app para la gramática y la pronunciación. Ahí hacen falta explicaciones y correcciones, y un juego de palabras no las da.
 
-Usa juegos de palabras para la automaticidad del vocabulario. Solo 15 minutos diarios de búsqueda de palabras cronometrada en el idioma meta acelera de forma medible la consolidación del vocabulario.
+Usa el juego para recordar. Juega diez o quince minutos en el idioma que estás aprendiendo y verás qué palabras sabes de verdad y cuáles solo te suenan. En LexiClash puedes jugar en varios idiomas, lo que viene bien para esto.
 
-El modo multilingüe en juegos de palabras como LexiClash está infravalorado exactamente para este propósito. No estás estudiando — estás compitiendo. La presión es real. Las palabras que encuentras, las recuerdas.
-
-Usa la combinación deliberadamente: después de aprender vocabulario nuevo en una app de IA, juega un juego de palabras. La práctica de recuperación consolida lo que la IA enseñó.`,
+Une las dos cosas. Aprende unas pocas palabras nuevas en la app, juega ese mismo día e intenta encontrarlas. Después apunta dos o tres que se te escaparon y vuelve a ellas al cabo de unos días, y otra vez a las pocas semanas.`,
       },
       {
-        title: 'Por qué esto importa más que nunca en 2026',
-        content: `Un estudio de 2025 de investigadores de la Universidad de Utrecht encontró que los estudiantes con compañeros de conversación de IA mostraron una adquisición gramatical más rápida pero una profundidad de vocabulario más lenta en comparación con los que jugaron juegos de idiomas con oponentes humanos. El elemento social humano activa diferentes circuitos cognitivos.
+        title: 'El lugar de los tutores de IA en 2026',
+        content: `Los tutores de IA mejoran deprisa, y para explicar y practicar con paciencia ya son muy útiles. Pero el idioma sigue siendo algo que las personas hacen juntas. A un chatbot le da igual si vuelves mañana. Un amigo que acaba de ganarte por tres puntos te lo va a recordar.
 
-El lenguaje es social. Evolucionó para comunicarse entre humanos. El búho de IA de Duolingo es un buen entrenador de gramática. La persona que acaba de superar tu puntuación en un juego de palabras es una razón para que te importe el vocabulario.`,
+Eso importa porque aprender un idioma lleva mucho tiempo, y el mejor método no sirve de nada si lo dejas a las dos semanas. Usa la app para entender cómo funciona el idioma, y los juegos, los libros y la gente para seguir usándolo.`,
       },
     ],
     backToBlog: '← Volver al blog',

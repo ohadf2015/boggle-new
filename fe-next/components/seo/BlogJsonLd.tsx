@@ -80,15 +80,13 @@ export function BlogPostingJsonLd({
             url: BLOG_AUTHOR.url,
             jobTitle: 'Founder & Editor-in-Chief, LexiClash',
             description:
-                'Founder of LexiClash. Word-game designer and cognitive-science enthusiast with 8+ years researching word games, linguistics, and brain health.',
+                'Founder and editor-in-chief of LexiClash. Writes about word games, vocabulary and language learning.',
             image: `${SITE_URL}/images/author-ohad.png`,
-            email: 'editor@lexiclash.live',
+            email: 'lexiclash.game@gmail.com',
             sameAs: [BLOG_AUTHOR.url, `${SITE_URL}/en/editorial-policy`],
             knowsAbout: [
                 'Word Games',
-                'Cognitive Science',
                 'Linguistics',
-                'Brain Training',
                 'Game Design',
                 'Multilingual Learning',
             ],

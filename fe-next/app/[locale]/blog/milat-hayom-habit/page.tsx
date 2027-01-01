@@ -16,11 +16,11 @@ const SLUG = 'milat-hayom-habit';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  he: 'מילת היום: איך משחק קטן של שלוש דקות הופך להרגל של שנה שלמה',
+  he: 'מילת היום: איך הופכים משחק קצר להרגל יומי',
 };
 
 const metaDescriptions: Record<string, string> = {
-  he: 'מה קורה במוח כשמשחקים מילה אחת ביום, ולמה הצורה הזו של משחק - מילת היום - דווקא בעברית עבדה רק החל מ-2024. מדריך מלא להרגל היומי.',
+  he: 'למה מילה אחת ביום קלה להתמדה, מה מיוחד במילת היום בעברית, ואיך להפוך משחק של כמה דקות להרגל.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
