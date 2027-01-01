@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../dictionary.js', () => ({ isValidWordLoaded: async () => true }));
-vi.mock('../../utils/rateLimiter.js', () => ({ checkRateLimit: () => true }));
+vi.mock('../../utils/rateLimiter.js', () => ({
+  checkRateLimit: () => true,
+  getIpFromSocket: (s: { data: { ip: string } }) => s.data.ip,
+}));
 vi.mock('../../utils/logger.js', () => ({ default: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() } }));
 
 import * as handler from '../wordcraftHandler';
@@ -12,13 +15,14 @@ const io = { sockets: { sockets }, to: () => ({ emit: vi.fn() }) } as never;
 const open: Array<ReturnType<typeof connect>> = [];
 let n = 0;
 
-function connect() {
+function connect(ip = `10.0.0.${n}`, verifiedUserId?: string) {
   const listeners: Record<string, (d?: unknown) => unknown> = {};
   const rooms = new Set<string>();
   const sent: Array<[string, { error?: string; you?: { seat: string } }]> = [];
   const socket = {
     id: `s${++n}`,
     rooms,
+    data: { ip, verifiedUserId },
     on: (e: string, fn: (d?: unknown) => unknown) => { listeners[e] = fn; },
     emit: (e: string, d: never) => { sent.push([e, d]); },
     join: (r: string) => { rooms.add(r); },
@@ -91,10 +95,47 @@ describe('1v1 match rooms', () => {
     expect(getMatchState('r')).toBeUndefined();
   });
 
-  it('stays under the cap by dropping abandoned matches', () => {
+  const abandon = (roomId: string, ip: string, account?: string) => {
+    const [x, y] = [connect(ip, account), connect(ip, account)];
+    x.join(roomId, 'X'); y.join(roomId, 'Y');
+    x.close(); y.close();
+  };
+
+  it('keeps a briefly dropped match while one source abandons many', () => {
+    const [a, b] = [connect('1.1.1.1'), connect('1.1.1.2')];
+    a.join('real', 'Ada'); b.join('real', 'Bo');
+    const board = getMatchState('real');
+    a.close(); b.close();
+    for (let i = 0; i < handler.MAX_MATCHES + 50; i++) abandon(`m-${i}`, '9.9.9.9');
+    expect(handler.wordcraftRoomCount()).toBe(1 + handler.MAX_ABANDONED_PER_ADDRESS);
+    const back = connect('1.1.1.1');
+    back.join('real', 'Ada');
+    expect(getMatchState('real')).toBe(board);
+  });
+
+  it('counts by account where there is one', () => {
+    for (let i = 0; i < 20; i++) abandon(`m-${i}`, `7.7.7.${i}`, 'acc-1');
+    expect(handler.wordcraftRoomCount()).toBe(handler.MAX_ABANDONED_PER_ACCOUNT);
+    expect(getMatchState('m-19')).toBeDefined();
+  });
+
+  it('at the cap lets the longest-abandoned match go, not the oldest one', () => {
+    const [a, b] = [connect('1.1.1.1'), connect('1.1.1.2')];
+    a.join('first', 'Ada'); b.join('first', 'Bo');
+    for (let i = 1; i < handler.MAX_MATCHES; i++) abandon(`m-${i}`, `net-${i % 100}`);
+    a.close(); b.close();
+    expect(handler.wordcraftRoomCount()).toBe(handler.MAX_MATCHES);
+    connect('3.3.3.3').join('new', 'Cy');
+    expect(getMatchState('first')).toBeDefined();
+    expect(getMatchState('m-1')).toBeUndefined();
+  });
+
+  it('frees a match at once when its last player moves to another room', () => {
     const [a, b] = [connect(), connect()];
-    for (let i = 0; i < handler.MAX_MATCHES + 50; i++) { a.join(`m-${i}`, 'Ada'); b.join(`m-${i}`, 'Bo'); }
-    expect(handler.wordcraftRoomCount()).toBeLessThanOrEqual(handler.MAX_MATCHES);
+    a.join('r', 'Ada'); b.join('r', 'Bo');
+    a.join('r2', 'Ada'); b.join('r2', 'Bo');
+    expect(getMatchState('r')).toBeUndefined();
+    expect(handler.wordcraftRoomCount()).toBe(1);
   });
 
   it('refuses an oversized room id and shortens an oversized name', () => {

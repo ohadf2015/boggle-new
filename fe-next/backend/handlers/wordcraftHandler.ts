@@ -7,7 +7,7 @@
 import type { Server, Socket } from 'socket.io';
 import { z } from 'zod';
 import logger from '../utils/logger.js';
-import { checkRateLimit } from '../utils/rateLimiter.js';
+import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
 import { validatePayload } from '../utils/socketValidation.js';
 import { broadcastToRoom } from '../utils/socketHelpers.js';
 import {
@@ -41,6 +41,9 @@ const wordcraftRoom = (roomId: string) => `wordcraft:${roomId}`;
 export const ABANDONED_MATCH_MS = 5 * 60_000;
 /** Matches held at once. At the cap the longest-abandoned one makes way. */
 export const MAX_MATCHES = 2000;
+/** Abandoned matches one account, and one address (a school shares one), may keep waiting. */
+export const MAX_ABANDONED_PER_ACCOUNT = 5;
+export const MAX_ABANDONED_PER_ADDRESS = 40;
 
 // Payload schemas
 const submitMoveSchema = z.object({
@@ -69,7 +72,10 @@ interface RoomSeats {
   player2Username?: string;
   started: boolean;
   cleanup?: NodeJS.Timeout;
+  /** Who left last, while `cleanup` runs. */
+  leftBy?: Leaver;
 }
+interface Leaver { account?: string; address: string }
 const roomSeats = new Map<string, RoomSeats>();
 
 export const wordcraftRoomCount = (): number => roomSeats.size;
@@ -92,7 +98,13 @@ function hasSpaceForRoom(): boolean {
   return false;
 }
 
-function releaseSeat(roomId: string, socketId: string): void {
+function trimAbandoned(mine: (by: Leaver) => boolean, limit: number): void {
+  const held = [...roomSeats].filter(([, seats]) => seats.cleanup && seats.leftBy && mine(seats.leftBy));
+  for (const [roomId] of held.slice(0, Math.max(0, held.length - limit))) dropRoom(roomId);
+}
+
+/** `leftBy` is given for a lost connection, which may come back; leaving on purpose does not wait. */
+function releaseSeat(roomId: string, socketId: string, leftBy?: Leaver): void {
   const seats = roomSeats.get(roomId);
   if (!seats) return;
   if (seats.player1SocketId === socketId) seats.player1SocketId = undefined;
@@ -100,13 +112,19 @@ function releaseSeat(roomId: string, socketId: string): void {
   if (seats.player1SocketId || seats.player2SocketId) return;
 
   // Nobody has played yet, or the game is over: there is no board to come back to.
-  if (!seats.started || getMatchState(roomId)?.gameStatus === 'finished') {
+  if (!leftBy || !seats.started || getMatchState(roomId)?.gameStatus === 'finished') {
     dropRoom(roomId);
     return;
   }
   clearTimeout(seats.cleanup);
   seats.cleanup = setTimeout(() => dropRoom(roomId), ABANDONED_MATCH_MS);
   seats.cleanup.unref?.();
+  seats.leftBy = leftBy;
+  // Back to the end, so the map lists abandoned matches longest-waiting first.
+  roomSeats.delete(roomId);
+  roomSeats.set(roomId, seats);
+  if (leftBy.account) trimAbandoned((by) => by.account === leftBy.account, MAX_ABANDONED_PER_ACCOUNT);
+  trimAbandoned((by) => by.address === leftBy.address, MAX_ABANDONED_PER_ADDRESS);
 }
 
 /**
@@ -362,7 +380,10 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
 
     // Release the seat, keep a started match for a while: a player who refreshed
     // must land back on the same board.
-    releaseSeat(currentRoomId, socketId);
+    releaseSeat(currentRoomId, socketId, {
+      account: socket.data?.verifiedUserId as string | undefined,
+      address: getIpFromSocket(socket),
+    });
     logger.info('WORDCRAFT', `Socket ${socketId} left room ${currentRoomId} — seat released`);
   });
 }
