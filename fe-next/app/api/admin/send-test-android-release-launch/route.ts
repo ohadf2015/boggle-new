@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendTestAndroidReleaseLaunch } from '@/lib/androidReleaseLaunchEmail';
+import { verifyAdminAuth } from '@/lib/auth/adminAuth';
 import { isEmailServiceConfigured } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
 import logger from '@/backend/utils/logger';
@@ -15,6 +16,9 @@ export const maxDuration = 60;
  */
 export async function POST(request: NextRequest) {
   const t0 = Date.now();
+  const auth = await verifyAdminAuth(request);
+  if (!auth.success) return auth.response!;
+
   if (!isEmailServiceConfigured()) {
     return NextResponse.json(
       {
@@ -26,16 +30,6 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    // Auth already done by Express adminAuth middleware — context forwarded via
-    // x-admin-* headers (see backend/routes/admin/middleware.ts).
-    const adminUserId = request.headers.get('x-admin-user-id');
-    if (!adminUserId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-    const adminEmail = request.headers.get('x-admin-email') || '';
-    const adminUsername = request.headers.get('x-admin-username') || '';
-    const adminDisplayName = request.headers.get('x-admin-display-name') || '';
-
     let body: { email?: string; recipientName?: string; language?: string } = {};
     try {
       body = await request.json();
@@ -43,13 +37,13 @@ export async function POST(request: NextRequest) {
       // empty body allowed
     }
 
-    const targetEmail = body.email || adminEmail;
+    const targetEmail = body.email || auth.user?.email;
     if (!targetEmail) {
       return NextResponse.json({ error: 'No email address provided' }, { status: 400 });
     }
 
     const recipientName =
-      body.recipientName || adminDisplayName || adminUsername || 'Test User';
+      body.recipientName || auth.user?.username || 'Test User';
 
     const language = ALLOWED_LANGUAGES.includes(body.language ?? '')
       ? (body.language as string)

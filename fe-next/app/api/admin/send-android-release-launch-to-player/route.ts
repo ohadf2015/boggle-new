@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendAndroidReleaseLaunchToPlayer } from '@/lib/androidReleaseLaunchEmail';
+import { verifyAdminAuth } from '@/lib/auth/adminAuth';
 import { isEmailServiceConfigured } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
 
@@ -11,17 +12,14 @@ export const maxDuration = 60;
  * Body: { playerIdentifier: string }
  */
 export async function POST(request: NextRequest) {
+  const auth = await verifyAdminAuth(request);
+  if (!auth.success) return auth.response!;
+
   if (!isEmailServiceConfigured()) {
     return NextResponse.json({ error: 'Email service not configured' }, { status: 503 });
   }
 
   try {
-    // Auth already done by Express adminAuth middleware (header forwarding).
-    const adminUserId = request.headers.get('x-admin-user-id');
-    if (!adminUserId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const body = await request.json();
     const { playerIdentifier } = body as { playerIdentifier?: string };
 

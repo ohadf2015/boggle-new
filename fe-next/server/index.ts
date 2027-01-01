@@ -23,6 +23,7 @@ import { parse as parseUrl } from 'url';
 
 // Server modules
 import { configureMiddleware } from './middleware';
+import { ADMIN_CONTEXT_HEADERS, requireCanonicalPath } from './canonicalPath';
 import { createSocketServer, setupConnectionMonitoring, setupCleanupTimers } from './socketSetup';
 import { configureHealthRoutes } from './healthRoutes';
 import { handleLocaleRedirect } from './localeRedirect';
@@ -112,6 +113,8 @@ async function start(): Promise<void> {
   app.get('/health/live', (_req: Request, res: Response): void => {
     res.json({ status: 'alive', timestamp: new Date().toISOString() });
   });
+
+  app.use(requireCanonicalPath);
 
   // Configure middleware
   configureMiddleware(app, { corsOrigin: CORS_ORIGIN, isDev: dev });
@@ -204,6 +207,7 @@ async function start(): Promise<void> {
       // locale page emit the root canonical (see lib/seo/hreflang.ts). Strip it
       // here; handleLocaleRedirect re-adds it only on a genuine `/` rewrite.
       delete req.headers[ROOT_SERVED_HEADER];
+      for (const name of ADMIN_CONTEXT_HEADERS) delete req.headers[name];
 
       // Handle root path locale redirect
       if (pathname === '/') {

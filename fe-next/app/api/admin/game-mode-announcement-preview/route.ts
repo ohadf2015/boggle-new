@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { verifyAdminAuth } from '@/lib/auth/adminAuth';
 import {
   generateGameModeAnnouncementHtml,
   type GameModeKey,
@@ -12,6 +13,9 @@ const ALLOWED_LANGUAGES = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
  * Returns rendered HTML preview of the game-mode announcement email.
  */
 export async function GET(request: NextRequest) {
+  const auth = await verifyAdminAuth(request);
+  if (!auth.success) return auth.response!;
+
   const languageParam = request.nextUrl.searchParams.get('language') || 'en';
   const modeParam = request.nextUrl.searchParams.get('mode') || 'blast';
 
