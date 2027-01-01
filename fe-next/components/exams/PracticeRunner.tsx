@@ -16,7 +16,7 @@ export function PracticeRunner({ onLeave }: { onLeave: () => void }) {
   const [only, setOnly] = useState<QuestionType | undefined>();
   const [load, setLoad] = useState<Load>({ view: null, loading: true, error: null });
   const shown = useRef<string[]>([]);
-  const tally = useRef({ answered: 0, correct: 0 });
+  const answered = useRef(0);
   const ticket = useRef(0);
 
   const next = useCallback(async (type: QuestionType | undefined) => {
@@ -34,7 +34,7 @@ export function PracticeRunner({ onLeave }: { onLeave: () => void }) {
   useEffect(() => { void next(undefined); }, [next]);
 
   const leave = () => {
-    if (tally.current.answered > 0) trackGrowthEvent('exam_practice_completed', { exam: 'amirnet', ...tally.current });
+    if (answered.current > 0) trackGrowthEvent('exam_practice_completed', { exam: 'amirnet', answered: answered.current });
     onLeave();
   };
   const choose = (type: QuestionType | undefined) => { setOnly(type); void next(type); };
@@ -53,13 +53,13 @@ export function PracticeRunner({ onLeave }: { onLeave: () => void }) {
       {!load.loading && load.error === null && !load.view && <Panel><p className="font-bold">{t('examTrainer.practiceEmpty')}</p></Panel>}
       {load.view && (
         <PracticeSet key={load.view.items[0]?.id} view={load.view} onNext={() => next(only)}
-          onMarked={(ok) => { tally.current = { answered: tally.current.answered + 1, correct: tally.current.correct + (ok ? 1 : 0) }; }} />
+          onMarked={() => { answered.current += 1; }} />
       )}
     </div>
   );
 }
 
-function PracticeSet({ view, onNext, onMarked }: { view: PracticeView; onNext: () => void; onMarked: (correct: boolean) => void }) {
+function PracticeSet({ view, onNext, onMarked }: { view: PracticeView; onNext: () => void; onMarked: () => void }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -75,7 +75,7 @@ function PracticeSet({ view, onNext, onMarked }: { view: PracticeView; onNext: (
     try {
       const answer = await examApi.practiceAnswer(item.id, item.options[chosen]);
       setVerdict(answer);
-      onMarked(answer.correct);
+      onMarked();
     } catch (e) {
       setError(e);
     } finally {

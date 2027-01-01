@@ -51,6 +51,19 @@ describe('exam trainer', () => {
     expect(screen.getByText('examTrainer.startSection')).toBeTruthy();
   });
 
+  it('can still hand in after the connection drops as time runs out', async () => {
+    vi.useFakeTimers();
+    fetchMock.mockRejectedValueOnce(new TypeError('offline'));
+    render(<ExamRunner initial={open} onDone={vi.fn()} onLeave={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText('cat'));
+    await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
+    expect(screen.getByRole('alert').textContent).toContain('examTrainer.errors.offline');
+    fetchMock.mockResolvedValue(reply({ ...open, opened: false, section: { ...open.section!, index: 1, items: [] } }));
+    await act(async () => { fireEvent.click(screen.getByText('examTrainer.nextSection')); });
+    expect(sent().map((s) => s.body.answers)).toEqual([{ q1: 0 }, { q1: 0 }]);
+    expect(screen.getByText('examTrainer.startSection')).toBeTruthy();
+  });
+
   it('keeps the marks over a reload', () => {
     const first = render(<ExamRunner initial={open} onDone={vi.fn()} onLeave={vi.fn()} />);
     fireEvent.click(screen.getByLabelText('sky'));

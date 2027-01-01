@@ -78,8 +78,8 @@ function OpenSection({ view, busy, onSubmit }: { view: ExamView; busy: boolean; 
   const [answers, setAnswers] = useState<Answers>(() => readDraft(view));
   const [left, setLeft] = useState(section.secondsLeft);
   const sent = useRef(false);
-  const latest = useRef({ answers, onSubmit });
-  useEffect(() => { latest.current = { answers, onSubmit }; });
+  const latest = useRef({ answers, onSubmit, busy });
+  useEffect(() => { latest.current = { answers, onSubmit, busy }; });
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -88,8 +88,8 @@ function OpenSection({ view, busy, onSubmit }: { view: ExamView; busy: boolean; 
       const now = Math.max(0, Math.ceil((end - Date.now()) / 1000));
       setLeft(now);
       if (now === 0 && !sent.current) {
-        sent.current = true;
-        latest.current.onSubmit(latest.current.answers);
+        sent.current = true; // once by itself; after a failed send the button stays usable
+        if (!latest.current.busy) latest.current.onSubmit(latest.current.answers);
       }
     }, 500);
     return () => clearInterval(timer);
@@ -115,7 +115,7 @@ function OpenSection({ view, busy, onSubmit }: { view: ExamView; busy: boolean; 
             <Panel key={item.id}><Question item={item} number={i + 1} chosen={answers[item.id] ?? null} onChoose={(index) => choose(item.id, index)} /></Panel>
           ))}
           <div className="flex flex-wrap items-center gap-3">
-            <Button disabled={busy || left === 0} onClick={() => onSubmit(answers)}>{t(section.index + 1 === section.total ? 'examTrainer.finishExam' : 'examTrainer.nextSection')}</Button>
+            <Button disabled={busy} onClick={() => onSubmit(answers)}>{t(section.index + 1 === section.total ? 'examTrainer.finishExam' : 'examTrainer.nextSection')}</Button>
             {open > 0 && <p className="font-bold text-neo-cream">{t('examTrainer.unanswered', { n: open })}</p>}
           </div>
         </div>

@@ -50,7 +50,7 @@ export function ExamTrainer() {
   const start = (kind: ExamKind) => openExam(() => examApi.start(kind));
   const home = () => setScreen({ at: 'home' });
   const done = useCallback((view: ExamView) => {
-    trackGrowthEvent('exam_completed', { exam: 'amirnet', kind: view.kind, correct: view.result?.correct, total: view.result?.total });
+    trackGrowthEvent('exam_completed', { exam: 'amirnet', kind: view.kind });
     setScreen({ at: 'result', view });
     window.scrollTo({ top: 0 });
   }, []);
