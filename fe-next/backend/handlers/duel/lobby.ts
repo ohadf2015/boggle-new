@@ -16,6 +16,7 @@ import { z } from 'zod';
 import type { DuelSocket } from './types';
 import { getPendingDuelsForStudent, type DuelRow } from '@/lib/supabase/education/duels';
 import { getSupabaseAdmin } from '@/lib/admin/server';
+import { resolveAllInClassroom } from '@/backend/modules/supabase/classroomMembership';
 import logger from '@/backend/utils/logger';
 import { checkRateLimit } from '../../utils/rateLimiter';
 
@@ -139,6 +140,8 @@ function removeFromAllLobbies(userId: string): string[] {
   return affectedClassrooms;
 }
 
+const LOOKUP_RETRY_MS = [300, 1000];
+
 // ==========================================
 // Handler Registration
 // ==========================================
@@ -153,7 +156,6 @@ export function registerLobbyHandlers(
   socket: DuelSocket
 ): void {
   const userId = socket.data.userId;
-  const displayName = socket.data.displayName;
 
   // ==========================================
   // duel:join-lobby - Join classroom lobby
@@ -175,12 +177,28 @@ export function registerLobbyHandlers(
 
       const { classroomId } = validation.data;
 
+      let member = await resolveAllInClassroom([userId], classroomId);
+      for (const wait of LOOKUP_RETRY_MS) {
+        if (member !== 'unavailable' || socket.disconnected) break;
+        await new Promise((resolve) => setTimeout(resolve, wait));
+        member = await resolveAllInClassroom([userId], classroomId);
+      }
+      if (member !== 'yes') {
+        socket.emit('duel:error', member === 'no'
+          ? { message: 'You are not a member of this classroom' }
+          : { message: 'Database not available', code: 'LOBBY_UNAVAILABLE' });
+        return;
+      }
+      await socket.data.nameReady;
+      // They may have closed the tab while we looked.
+      if (socket.disconnected) return;
+
       // Join Socket.IO room
       const roomName = `duel:lobby:${classroomId}`;
       await socket.join(roomName);
 
       // Add to in-memory lobby tracking
-      addToLobby(classroomId, userId, displayName, socket.id);
+      addToLobby(classroomId, userId, socket.data.displayName, socket.id);
 
       logger.info('DUEL', `User ${userId} joined lobby: ${classroomId}`);
 

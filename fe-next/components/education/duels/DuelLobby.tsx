@@ -83,10 +83,12 @@ export default function DuelLobby({
     onChallengeReceived,
     onTauntReceived,
     onDuelStarted,
+    onError,
   } = useDuelSocket();
 
   // State
   const [opponents, setOpponents] = useState<OpponentInfo[]>([]);
+  const [lobbyFailed, setLobbyFailed] = useState(false);
 
   /**
    * The server's roster is every socket in the classroom room — this student's
@@ -177,10 +179,23 @@ export default function DuelLobby({
         }
       }
       setOpponents(data.availableOpponents);
+      setLobbyFailed(false);
     });
 
     return cleanup;
   }, [onLobbyUpdate]);
+
+  useEffect(() => {
+    if (!onError) return;
+    return onError((data) => {
+      if (data?.code === 'LOBBY_UNAVAILABLE') setLobbyFailed(true);
+    });
+  }, [onError]);
+
+  const handleRetryLobby = useCallback(() => {
+    setLobbyFailed(false);
+    joinLobby(classroomId);
+  }, [joinLobby, classroomId]);
 
   // Listen for challenge received events
   useEffect(() => {
@@ -361,7 +376,25 @@ export default function DuelLobby({
           {t('availableOpponents')}
         </h3>
 
-        {visibleOpponents.length === 0 ? (
+        {lobbyFailed ? (
+          <div className="text-center py-6" role="alert">
+            <p className="text-edu-ink mb-3">{t('wordQuest.loadErrorBody')}</p>
+            <button
+              type="button"
+              onClick={handleRetryLobby}
+              className={cn(
+                'px-4 py-2 font-black rounded-neo',
+                'bg-neo-pink text-neo-black',
+                'border-[3px] border-neo-black shadow-hard-sm',
+                'hover:-translate-y-0.5 hover:shadow-hard active:translate-y-0.5 active:shadow-hard-pressed',
+                'transition duration-100',
+                'focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan'
+              )}
+            >
+              {t('wordQuest.retry')}
+            </button>
+          </div>
+        ) : visibleOpponents.length === 0 ? (
           <div className="text-center py-6">
             <Users className="w-10 h-10 mx-auto mb-3 text-edu-ink" />
             <p className="text-edu-ink mb-3">{t('education.duels.noClassmatesOnline')}</p>

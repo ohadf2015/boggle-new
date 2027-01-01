@@ -63,6 +63,7 @@ describe('Chat Handler', () => {
     eventHandlers = {};
     mockSocket = {
       id: 'socket-123',
+      rooms: new Set(),
       on: vi.fn((event, handler) => {
         eventHandlers[event] = handler;
       }),
@@ -114,6 +115,26 @@ describe('Chat Handler', () => {
           isHost: false
         })
       );
+    });
+
+    it('uses the room the player sits in, whatever code is sent', async () => {
+      const own = { hostSocketId: 'host-socket', users: {} };
+      const other = { hostSocketId: 'other-host', users: {} };
+      getGame.mockImplementation((code) => (code === 'ABCDEF' ? own : other));
+
+      await eventHandlers.chatMessage({ message: 'Hello', gameCode: 'ZZZZZZ' });
+
+      expect(other.chatHistory).toBeUndefined();
+      expect(own.chatHistory).toHaveLength(1);
+      expect(broadcastToRoom).toHaveBeenCalledWith(mockIo, 'game:ABCDEF', 'chatMessage', expect.anything());
+    });
+
+    it('sends nothing without a seat', async () => {
+      getGameBySocketId.mockReturnValue(null);
+
+      await eventHandlers.chatMessage({ message: 'Hello', gameCode: 'ABCDEF' });
+
+      expect(broadcastToRoom).not.toHaveBeenCalled();
     });
 
     it('should store message in game chat history', async () => {
@@ -254,6 +275,25 @@ describe('Chat Handler', () => {
       expect(mockSocket.emit).toHaveBeenCalledWith('chatHistory', {
         messages: chatHistory
       });
+    });
+
+    it('returns no messages of a room the player is not in', () => {
+      getGame.mockReturnValue({ hostSocketId: 'h', chatHistory: [{ username: 'A', message: 'Hi', timestamp: 1 }] });
+
+      eventHandlers.requestChatHistory({ gameCode: 'ZZZZZZ' });
+
+      expect(mockSocket.emit).toHaveBeenCalledWith('chatHistory', { messages: [] });
+    });
+
+    it('returns the messages to a spectator in the room', () => {
+      const chatHistory = [{ username: 'A', message: 'Hi', timestamp: 1 }];
+      getGame.mockReturnValue({ hostSocketId: 'h', chatHistory });
+      getGameBySocketId.mockReturnValue(null);
+      mockSocket.rooms.add('game:ABCDEF');
+
+      eventHandlers.requestChatHistory({ gameCode: 'ABCDEF' });
+
+      expect(mockSocket.emit).toHaveBeenCalledWith('chatHistory', { messages: chatHistory });
     });
 
     it('should return empty array if no chat history', () => {

@@ -35,6 +35,7 @@ import {
 import { generateRandomTable } from '@/backend/utils/gameUtils';
 import { generateRichBoard } from '@/backend/utils/boardSelection';
 import { getSupabase } from '@/backend/modules/supabase/client';
+import { resolveAllInClassroom } from '@/backend/modules/supabase/classroomMembership';
 import { startRealtimeDuel } from './realtime';
 import { emitToUser } from './userSockets';
 import {
@@ -51,7 +52,7 @@ import { checkRateLimit } from '../../utils/rateLimiter';
 type Supabase = ReturnType<typeof getSupabase>;
 
 interface RematchContext {
-  classroomId: string | null;
+  classroomId: string;
   boardState: string[][];
 }
 
@@ -66,6 +67,9 @@ async function loadRematchContext(
   payload: RematchDuelPayload,
   userId: string
 ): Promise<RematchContext | null> {
+  const classroomId = await findSharedClassroom(supabase, payload, userId);
+  if (!classroomId) return null;
+
   const { data: lesson } = await supabase
     .from('vocabulary_lessons')
     .select('language')
@@ -74,6 +78,22 @@ async function loadRematchContext(
 
   if (!lesson) return null;
 
+  const boardState = generateRichBoard(
+    () => generateRandomTable(4, 4, lesson.language),
+    lesson.language,
+    4,
+    4
+  );
+
+  return { classroomId, boardState };
+}
+
+/** The class both players duelled in, or null when they do not both belong to it. */
+async function findSharedClassroom(
+  supabase: NonNullable<Supabase>,
+  payload: RematchDuelPayload,
+  userId: string
+): Promise<string | null> {
   // The duel they just finished is the most reliable source of the classroom.
   let classroomId: string | null = null;
 
@@ -101,15 +121,7 @@ async function loadRematchContext(
   }
 
   if (!classroomId) return null;
-
-  const boardState = generateRichBoard(
-    () => generateRandomTable(4, 4, lesson.language),
-    lesson.language,
-    4,
-    4
-  );
-
-  return { classroomId, boardState };
+  return (await resolveAllInClassroom([userId, payload.opponentId], classroomId)) === 'yes' ? classroomId : null;
 }
 
 function expiresAtIso(): string {
@@ -162,6 +174,7 @@ async function sendRematchInvite(
     return;
   }
 
+  await socket.data.nameReady;
   emitToUser(namespace, payload.opponentId, 'duel:challenge-received', {
     duelId: duel.id,
     challengerName: socket.data.displayName,
@@ -170,12 +183,10 @@ async function sendRematchInvite(
     isRematch: true,
   });
 
-  if (context.classroomId) {
-    namespace.to(`duel:lobby:${context.classroomId}`).emit('duel:lobby-update', {
-      action: 'challenge-created',
-      duelId: duel.id,
-    });
-  }
+  namespace.to(`duel:lobby:${context.classroomId}`).emit('duel:lobby-update', {
+    action: 'challenge-created',
+    duelId: duel.id,
+  });
 
   socket.emit('duel:rematch-invited', {
     duelId: duel.id,
@@ -288,6 +299,16 @@ export function registerRematchHandlers(namespace: Namespace, socket: DuelSocket
         });
         return;
       }
+
+      const supabase = getSupabase();
+      if (!supabase || !(await findSharedClassroom(supabase, payload, userId))) {
+        cancelRematch(key, userId);
+        socket.emit('duel:error', { message: 'Rematch unavailable' });
+        return;
+      }
+      await socket.data.nameReady;
+      // The other player may have tapped, or this one withdrawn, while we looked.
+      if (peekRematchPact(key)?.requesterId !== userId) return;
 
       const reached = emitToUser(namespace, payload.opponentId, 'duel:rematch-offered', {
         fromUserId: userId,

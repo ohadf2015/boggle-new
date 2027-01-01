@@ -70,8 +70,8 @@ function registerChatHandlers(io: Server, socket: Socket): void {
       return;
     }
 
-    const { message, gameCode: providedGameCode } = validation.data as ChatMessageData;
-    const gameCode = providedGameCode || getGameBySocketId(socket.id);
+    const { message } = validation.data as ChatMessageData;
+    const gameCode = getGameBySocketId(socket.id);
     const username = getUsernameBySocketId(socket.id);
 
     if (!gameCode || !message || !username) {
@@ -116,8 +116,10 @@ function registerChatHandlers(io: Server, socket: Socket): void {
     if (!checkRateLimit(socket.id)) return;
     if (isSocketMigrating(socket)) return;
 
-    const gameCode = data?.gameCode || getGameBySocketId(socket.id);
-    if (!gameCode) {
+    const ownCode = getGameBySocketId(socket.id);
+    const gameCode = data?.gameCode || ownCode;
+    // A spectator has no seat but is in the room's channel.
+    if (!gameCode || (gameCode !== ownCode && !socket.rooms.has(getGameRoom(gameCode)))) {
       socket.emit('chatHistory', { messages: [] });
       return;
     }

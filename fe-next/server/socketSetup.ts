@@ -128,9 +128,7 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
   // Now verifies Supabase JWT like the main namespace, then sets verified userId.
   duelNamespace.use(async (socket, next) => {
     const auth = socket.handshake.auth || {};
-    const query = socket.handshake.query || {};
     const token = (auth.token || '') as string;
-    const displayName = (auth.displayName || query.displayName || 'Anonymous') as string;
 
     if (!token) {
       // No JWT — reject for duel namespace (duels require authenticated users)
@@ -148,7 +146,6 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
     // Use verified userId — never trust client-supplied userId
     socket.data.userId = user.userId;
     socket.data.verifiedUserId = user.userId;
-    socket.data.displayName = displayName;
     socket.data.classroomIds = [];
     next();
   });

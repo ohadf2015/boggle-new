@@ -331,7 +331,7 @@ export function useDuelSocket(options?: UseDuelSocketOptions): UseDuelSocketRetu
     [registerListener]
   );
   const onError = useCallback(
-    (cb: (data: { message: string }) => void) => registerListener('duel:error', cb),
+    (cb: (data: { message: string; code?: string }) => void) => registerListener('duel:error', cb),
     [registerListener]
   );
   const onDuelStarted = useCallback(

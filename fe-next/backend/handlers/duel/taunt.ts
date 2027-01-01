@@ -39,7 +39,7 @@ export function clearDuelTauntCooldown(socketId: string): void {
 }
 
 export function registerTauntHandlers(_namespace: Namespace, socket: DuelSocket): void {
-  socket.on('duel:taunt', (data: unknown) => {
+  socket.on('duel:taunt', async (data: unknown) => {
     try {
       const validation = tauntSchema.safeParse(data);
       if (!validation.success) {
@@ -59,6 +59,7 @@ export function registerTauntHandlers(_namespace: Namespace, socket: DuelSocket)
 
       const { duelId, stickerId } = validation.data;
 
+      await socket.data.nameReady;
       socket.to(`duel:${duelId}`).emit('duel:taunt-received', {
         duelId,
         fromId: socket.data.userId,

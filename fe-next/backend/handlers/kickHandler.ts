@@ -29,6 +29,7 @@ import { cleanupPlayerData } from '../utils/playerCleanup.js';
 import gameStartCoordinator from '../utils/gameStartCoordinator.js';
 import { startGameTimer } from '../services/gameLifecycle/gameTimer.js';
 import { removePlayerFromClassroomGame } from '../modules/classroomGameManager.js';
+import { rememberKick } from '../modules/kickList.js';
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import logger from '../utils/logger.js';
 import { notifyRivalLeft } from '../modules/rivalSocket.js';
@@ -74,13 +75,13 @@ function executeKick(
   // Clean up player data and remove
   notifyRivalLeft(gameCode, game, targetUsername);
   cleanupPlayerData(game, targetUsername);
-  const targetAuthUserId = game.users[targetUsername]?.authUserId ?? null;
+  const target = game.users[targetUsername];
+  const targetAuthUserId = target?.authUserId ?? null;
   removeUserFromGame(gameCode, targetUsername);
 
   // An AFK kick is housekeeping, not a ban: a backgrounded phone must be able to rejoin.
   if (reason === 'host') {
-    if (!game.kickedPlayers) game.kickedPlayers = new Set<string>();
-    game.kickedPlayers.add(targetUsername);
+    rememberKick(game, { username: targetUsername, authUserId: targetAuthUserId, guestTokenHash: target?.guestTokenHash });
   }
 
   // A host kick un-joins the student. The classroom roster outlives socket

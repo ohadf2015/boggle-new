@@ -13,6 +13,9 @@ import type { DuelSocket } from '../types';
 import { registerRematchHandlers } from '../rematch';
 import { clearRematchPacts } from '@/backend/modules/duelRematchPacts';
 
+const { mockMembers } = vi.hoisted(() => ({ mockMembers: vi.fn(async (): Promise<string> => 'yes') }));
+vi.mock('@/backend/modules/supabase/classroomMembership', () => ({ resolveAllInClassroom: mockMembers }));
+
 vi.mock('@/backend/utils/logger', () => ({
   default: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
@@ -250,6 +253,35 @@ describe('duel:rematch — the two-tap handshake', () => {
 
     expect(inserted).toHaveLength(0);
     expect(emitsOf(a, 'duel:rematch-pending').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('asks nobody when the two are not in one class', async () => {
+    const a = makeSocket('a-podium', A);
+    const b = makeSocket('b-podium', B);
+    register([a, b]);
+    mockMembers.mockResolvedValueOnce('no');
+
+    await tap(a, { opponentId: B, lessonId: LESSON, duelId: OLD_DUEL });
+
+    expect((b.emit as unknown as Mock)).not.toHaveBeenCalled();
+    expect(emitsOf(a, 'duel:error')).toHaveLength(1);
+    // The offer is gone too: a tap by B starts a new one instead of matching it.
+    await tap(b, { opponentId: A, lessonId: LESSON, duelId: OLD_DUEL });
+    expect(inserted).toHaveLength(0);
+  });
+
+  it('makes one duel when both tap at the same moment', async () => {
+    const a = makeSocket('a-podium', A);
+    const b = makeSocket('b-podium', B);
+    register([a, b]);
+
+    await Promise.all([
+      tap(a, { opponentId: B, lessonId: LESSON, duelId: OLD_DUEL }),
+      tap(b, { opponentId: A, lessonId: LESSON, duelId: OLD_DUEL }),
+    ]);
+
+    expect(inserted).toHaveLength(1);
+    expect(emitsOf(b, 'duel:rematch-offered')).toHaveLength(0);
   });
 
   it('lets a student withdraw the offer so the other side stops being asked', async () => {

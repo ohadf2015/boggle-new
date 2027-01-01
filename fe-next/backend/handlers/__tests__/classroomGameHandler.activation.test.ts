@@ -15,7 +15,7 @@ vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({
   resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
 }));
 vi.mock('../../modules/classroomGameManager');
-vi.mock('../../modules/gameStateManager', () => ({ bindSocketToGame: vi.fn(), unbindSocketFromGame: vi.fn() }));
+vi.mock('../../modules/gameStateManager', () => ({ getGame: vi.fn(() => null), bindSocketToGame: vi.fn(), unbindSocketFromGame: vi.fn() }));
 vi.mock('../../modules/supabase/teacherActivation', () => ({
   markTeacherRoomOpened: vi.fn(async () => undefined),
   markTeacherLiveStarted: vi.fn(async () => undefined),

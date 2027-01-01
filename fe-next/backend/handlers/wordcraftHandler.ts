@@ -7,9 +7,9 @@
 import type { Server, Socket } from 'socket.io';
 import { z } from 'zod';
 import logger from '../utils/logger.js';
-import { checkRateLimit } from '../utils/rateLimiter.js';
+import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
 import { validatePayload } from '../utils/socketValidation.js';
-import { broadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
+import { broadcastToRoom } from '../utils/socketHelpers.js';
 import {
   initializeWordCraftMatch,
   startWordCraftClock,
@@ -27,7 +27,23 @@ import type {
   WordCraftStatePayload,
   WordCraftTurn,
 } from '@/shared/types/wordcraft';
-import type { PlacedTile, RackTile } from '@/lib/word-craft/types';
+
+// The id is the `?mp=` value of an invite link, not a room code.
+const joinRoomSchema = z.object({
+  roomId: z.string().min(1).max(64),
+  username: z.string().transform((name) => Array.from(name).slice(0, 40).join('')),
+});
+
+/** Its own channel: a 1v1 match is not a game room and must not hear one. */
+const wordcraftRoom = (roomId: string) => `wordcraft:${roomId}`;
+
+/** How long a started match waits for somebody to come back once both players are gone. */
+export const ABANDONED_MATCH_MS = 5 * 60_000;
+/** Matches held at once. At the cap the longest-abandoned one makes way. */
+export const MAX_MATCHES = 2000;
+/** Abandoned matches one account, and one address (a school shares one), may keep waiting. */
+export const MAX_ABANDONED_PER_ACCOUNT = 5;
+export const MAX_ABANDONED_PER_ADDRESS = 40;
 
 // Payload schemas
 const submitMoveSchema = z.object({
@@ -49,16 +65,67 @@ type SubmitMovePayload = z.infer<typeof submitMoveSchema>;
 // Usernames are recorded alongside the sockets so a player who drops and comes
 // back is put in the SAME seat. Without that, if both players vanished the first
 // to rejoin would take seat 1 — and seat 1's rack is a different player's tiles.
-const roomSeats = new Map<
-  string,
-  {
-    player1SocketId?: string;
-    player2SocketId?: string;
-    player1Username?: string;
-    player2Username?: string;
-    started: boolean;
+interface RoomSeats {
+  player1SocketId?: string;
+  player2SocketId?: string;
+  player1Username?: string;
+  player2Username?: string;
+  started: boolean;
+  cleanup?: NodeJS.Timeout;
+  /** Who left last, while `cleanup` runs. */
+  leftBy?: Leaver;
+}
+interface Leaver { account?: string; address: string }
+const roomSeats = new Map<string, RoomSeats>();
+
+export const wordcraftRoomCount = (): number => roomSeats.size;
+
+function dropRoom(roomId: string): void {
+  clearTimeout(roomSeats.get(roomId)?.cleanup);
+  roomSeats.delete(roomId);
+  endWordCraftMatch(roomId);
+}
+
+/** False when the server already holds as many matches as it will and every one is being played. */
+function hasSpaceForRoom(): boolean {
+  if (roomSeats.size < MAX_MATCHES) return true;
+  for (const [roomId, seats] of roomSeats) {
+    if (seats.cleanup) {
+      dropRoom(roomId);
+      return true;
+    }
   }
->();
+  return false;
+}
+
+function trimAbandoned(mine: (by: Leaver) => boolean, limit: number): void {
+  const held = [...roomSeats].filter(([, seats]) => seats.cleanup && seats.leftBy && mine(seats.leftBy));
+  for (const [roomId] of held.slice(0, Math.max(0, held.length - limit))) dropRoom(roomId);
+}
+
+/** `leftBy` is given for a lost connection, which may come back; leaving on purpose does not wait. */
+function releaseSeat(roomId: string, socketId: string, leftBy?: Leaver): void {
+  const seats = roomSeats.get(roomId);
+  if (!seats) return;
+  if (seats.player1SocketId === socketId) seats.player1SocketId = undefined;
+  if (seats.player2SocketId === socketId) seats.player2SocketId = undefined;
+  if (seats.player1SocketId || seats.player2SocketId) return;
+
+  // Nobody has played yet, or the game is over: there is no board to come back to.
+  if (!leftBy || !seats.started || getMatchState(roomId)?.gameStatus === 'finished') {
+    dropRoom(roomId);
+    return;
+  }
+  clearTimeout(seats.cleanup);
+  seats.cleanup = setTimeout(() => dropRoom(roomId), ABANDONED_MATCH_MS);
+  seats.cleanup.unref?.();
+  seats.leftBy = leftBy;
+  // Back to the end, so the map lists abandoned matches longest-waiting first.
+  roomSeats.delete(roomId);
+  roomSeats.set(roomId, seats);
+  if (leftBy.account) trimAbandoned((by) => by.account === leftBy.account, MAX_ABANDONED_PER_ACCOUNT);
+  trimAbandoned((by) => by.address === leftBy.address, MAX_ABANDONED_PER_ADDRESS);
+}
 
 /**
  * Build the payload for ONE viewer: their own tiles, the opponent as a count.
@@ -108,20 +175,36 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
       return;
     }
 
-    const validation = validatePayload(z.object({ roomId: z.string(), username: z.string() }), data);
+    const validation = validatePayload(joinRoomSchema, data);
     if (!validation.success) {
       socket.emit('wordcraftError', { error: 'INVALID_PAYLOAD', message: validation.error });
       return;
     }
 
     const { roomId, username } = validation.data as { roomId: string; username: string };
-    currentRoomId = roomId;
 
-    socket.join(getGameRoom(roomId));
+    if (currentRoomId === roomId && currentPlayer) {
+      const current = getMatchState(roomId);
+      if (current) {
+        socket.emit('wordcraftState', stateFor(currentPlayer, current, roomId));
+        return;
+      }
+    }
+    if (currentRoomId) {
+      socket.leave(wordcraftRoom(currentRoomId));
+      releaseSeat(currentRoomId, socketId);
+      currentRoomId = null;
+      currentPlayer = null;
+    }
 
     // Assign seat (player1 or player2) based on who joined first
     let seats = roomSeats.get(roomId);
     if (!seats) {
+      if (!hasSpaceForRoom()) {
+        logger.warn('WORDCRAFT', `Refused a new match: ${roomSeats.size} already open`);
+        socket.emit('wordcraftError', { error: 'MATCH_CREATION_FAILED' });
+        return;
+      }
       seats = { started: false };
       roomSeats.set(roomId, seats);
     }
@@ -155,6 +238,10 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
       socket.emit('wordcraftError', { error: 'ROOM_FULL' });
       return;
     }
+    currentRoomId = roomId;
+    clearTimeout(seats.cleanup);
+    seats.cleanup = undefined;
+    socket.join(wordcraftRoom(roomId));
 
     // Create match if it doesn't exist (first player joins)
     let state = getMatchState(roomId);
@@ -178,6 +265,9 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
         logger.info('WORDCRAFT', `Created new match in room ${roomId}`);
       } catch (err) {
         logger.error('WORDCRAFT', `Failed to create match: ${err}`);
+        releaseSeat(roomId, socketId);
+        currentRoomId = null;
+        currentPlayer = null;
         socket.emit('wordcraftError', { error: 'MATCH_CREATION_FAILED' });
         return;
       }
@@ -194,8 +284,7 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
     // Send current state to the joining player
     // Only send your own rack for security (opponent can't see your tiles)
     if (state) {
-      const yourRack = currentPlayer === 'player1' ? state.player1.rack : state.player2.rack;
-      socket.emit('wordcraftState', stateFor(currentPlayer, state, currentRoomId ?? roomId));
+      socket.emit('wordcraftState', stateFor(currentPlayer, state, roomId));
     }
   });
 
@@ -230,7 +319,7 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
         const state = getMatchState(currentRoomId);
         if (state) {
           // Broadcast move acceptance to room
-          broadcastToRoom(io, getGameRoom(currentRoomId), 'wordcraftMoveAccepted', {
+          broadcastToRoom(io, wordcraftRoom(currentRoomId), 'wordcraftMoveAccepted', {
             placements,
             score: result.score,
             scoredWords: result.scoredWords,
@@ -268,7 +357,7 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
       if (result.valid) {
         const state = getMatchState(currentRoomId);
         if (state) {
-          broadcastToRoom(io, getGameRoom(currentRoomId), 'wordcraftPassAccepted', {
+          broadcastToRoom(io, wordcraftRoom(currentRoomId), 'wordcraftPassAccepted', {
             newTurn: state.turn,
             consecutivePasses: state.consecutivePasses,
             gameStatus: state.gameStatus,
@@ -289,15 +378,12 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
   socket.on('disconnect', () => {
     if (!currentRoomId) return;
 
-    // Release the seat, keep the match. Seats used to be held forever, so a
-    // player who refreshed was told ROOM_FULL and locked out of their own game.
-    // The match state itself survives on purpose — rejoining must land back on
-    // the same board.
-    const seats = roomSeats.get(currentRoomId);
-    if (seats) {
-      if (seats.player1SocketId === socketId) seats.player1SocketId = undefined;
-      if (seats.player2SocketId === socketId) seats.player2SocketId = undefined;
-    }
+    // Release the seat, keep a started match for a while: a player who refreshed
+    // must land back on the same board.
+    releaseSeat(currentRoomId, socketId, {
+      account: socket.data?.verifiedUserId as string | undefined,
+      address: getIpFromSocket(socket),
+    });
     logger.info('WORDCRAFT', `Socket ${socketId} left room ${currentRoomId} — seat released`);
   });
 }

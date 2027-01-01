@@ -55,6 +55,7 @@ import {
 } from './playerReconnectHandler';
 import { recordClassroomRosterEntry } from '../modules/classroomRoster';
 import { isLockedOut } from '../modules/classroomLobbyLock.js';
+import { isKicked } from '../modules/kickList.js';
 import { isGameStarting, waitForGameStart } from './gameStartMutex.js';
 import { resolveJoinIdentity } from './playerJoinIdentity.js';
 import { registerPlayerRoomExitHandlers } from './playerRoomExitHandlers.js';
@@ -176,7 +177,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     const { practiceSeat } = identity;
 
     // Block kicked players from re-joining
-    if (game.kickedPlayers?.has(username)) {
+    if (isKicked(game, { username, authUserId: verifiedUserId, guestTokenHash })) {
       emitError(socket, ErrorCodes.PLAYER_KICKED, { message: 'You have been kicked from this room' });
       return;
     }

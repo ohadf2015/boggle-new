@@ -36,6 +36,7 @@ import type { DuelSocket } from './types';
 import { registerLifecycleHandlers } from './lifecycle';
 import { registerRematchHandlers } from './rematch';
 import { registerLobbyHandlers } from './lobby';
+import { loadDuelName } from './displayName';
 import { registerGameplayHandlers } from './gameplay';
 import { registerRealtimeHandlers } from './realtime';
 import { registerTauntHandlers } from './taunt';
@@ -58,6 +59,8 @@ import logger from '@/backend/utils/logger';
  */
 export function registerDuelHandlers(namespace: Namespace, socket: DuelSocket): void {
   logger.info('DUEL', `Socket connected: ${socket.id} (user: ${socket.data.userId})`);
+
+  loadDuelName(socket);
 
   // Register lifecycle handlers (create, accept, decline, cancel)
   registerLifecycleHandlers(namespace, socket);

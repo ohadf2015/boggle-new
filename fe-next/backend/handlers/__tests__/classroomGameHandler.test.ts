@@ -11,7 +11,7 @@ import * as classroomMembership from '../../modules/supabase/classroomMembership
 
 // Mock the modules
 vi.mock('../../modules/classroomGameManager');
-vi.mock('../../modules/gameStateManager', () => ({
+vi.mock('../../modules/gameStateManager', () => ({ getGame: vi.fn(() => null),
   bindSocketToGame: vi.fn(),
   unbindSocketFromGame: vi.fn(),
   getGameUsers: vi.fn(() => []),

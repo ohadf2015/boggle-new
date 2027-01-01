@@ -2,9 +2,11 @@
 
 import type { Server, Socket } from 'socket.io';
 import { getGame, getGameBySocketId, getUsernameBySocketId, recordPeerValidationVote } from '../modules/gameStateManager.js';
-import { recordVote, updatePendingCache } from '../modules/communityWordManager.js';
+import { collectNonDictionaryWords, recordVote, updatePendingCache } from '../modules/communityWordManager.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import logger from '../utils/logger.js';
+import type { GameState } from '../modules/gameState/types.js';
+import type { Game } from '../modules/communityWordTypes';
 import { validatePayload, submitWordVoteSchema, submitPeerValidationVoteSchema } from '../utils/socketValidation.js';
 import { handleWordBecameValid, handlePeerRejection, type PeerValidationResult } from './wordValidationHandler';
 
@@ -19,6 +21,13 @@ interface SubmitPeerValidationVotePayload {
   word: string;
   isValid: boolean;
   gameCode?: string;
+}
+
+/** A vote counts for a word this player was asked about, or one somebody else played in their room. */
+function mayVoteOn(socket: Socket, game: GameState, username: string, word: string): boolean {
+  const same = (other: string) => other.toLowerCase() === word.toLowerCase();
+  if ((socket.data?.feedbackWords as string[] | undefined)?.some(same)) return true;
+  return collectNonDictionaryWords(game as unknown as Game).some((w) => w.submittedBy !== username && same(w.word));
 }
 
 export function registerWordVoteHandlers(io: Server, socket: Socket): void {
@@ -37,8 +46,8 @@ export function registerWordVoteHandlers(io: Server, socket: Socket): void {
     }
 
     try {
-      const { word, voteType, gameCode: providedGameCode } = validation.data as SubmitWordVotePayload;
-      const gameCode = providedGameCode || getGameBySocketId(socket.id);
+      const { word, voteType } = validation.data as SubmitWordVotePayload;
+      const gameCode = getGameBySocketId(socket.id);
       const username = getUsernameBySocketId(socket.id);
 
       if (!gameCode) {
@@ -53,6 +62,11 @@ export function registerWordVoteHandlers(io: Server, socket: Socket): void {
       }
       if (!username) {
         socket.emit('voteRecorded', { word, success: false, error: 'Player not found' });
+        return;
+      }
+
+      if (!mayVoteOn(socket, game, username, word)) {
+        socket.emit('voteRecorded', { word, success: false, error: 'Word not in this game' });
         return;
       }
 
@@ -110,8 +124,8 @@ export function registerWordVoteHandlers(io: Server, socket: Socket): void {
     }
 
     try {
-      const { word, isValid, gameCode: providedGameCode } = validation.data as SubmitPeerValidationVotePayload;
-      const gameCode = providedGameCode || getGameBySocketId(socket.id);
+      const { word, isValid } = validation.data as SubmitPeerValidationVotePayload;
+      const gameCode = getGameBySocketId(socket.id);
       const username = getUsernameBySocketId(socket.id);
 
       if (!gameCode) {
