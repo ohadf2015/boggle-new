@@ -12,8 +12,10 @@ describe('exam trainer tables', () => {
 
   it('locks every table it makes', () => {
     expect(tables).toHaveLength(8);
-    for (const t of tables) expect(locked).toContain(`'${t}'`);
-    expect(locked).toMatch(/ENABLE ROW LEVEL SECURITY/);
+    for (const t of tables) {
+      expect(locked).toContain(`'${t}'`);
+      expect(sql).toContain(`ALTER TABLE public.${t} ENABLE ROW LEVEL SECURITY;`);
+    }
     expect(locked).toMatch(/REVOKE ALL ON public\.%I FROM PUBLIC, anon, authenticated/);
   });
 

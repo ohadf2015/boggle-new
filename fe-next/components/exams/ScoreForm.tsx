@@ -8,7 +8,7 @@ import { trackGrowthEvent } from '@/utils/growthTracking';
 import { examApi } from './api';
 import { ErrorNote, Heading, Panel } from './ui';
 
-const field = 'min-h-11 w-full max-w-52 rounded-neo border-3 border-neo-black bg-neo-white px-3 text-base text-neo-black';
+const field = 'min-h-11 w-full max-w-52 rounded-neo border-3 border-neo-black bg-neo-white px-3 text-base text-neo-black [color-scheme:light]';
 
 export function ScoreForm({ scores, onChanged }: { scores: Overview['scores']; onChanged: () => void }) {
   const { t } = useLanguage();
@@ -55,7 +55,7 @@ export function ScoreForm({ scores, onChanged }: { scores: Overview['scores']; o
         <label htmlFor={`${id}-score`} className="font-bold">{t('examTrainer.report.score')}</label>
         <input id={`${id}-score`} type="number" inputMode="numeric" required min={50} max={150} step={1} value={score} onChange={(e) => setScore(e.target.value)} className={field} dir="ltr" />
         <label className="flex min-h-11 items-start gap-3">
-          <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-5 shrink-0 accent-neo-black" />
+          <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-5 shrink-0 accent-neo-black [color-scheme:light]" />
           <span className="max-w-prose">{t('examTrainer.report.consent')}</span>
         </label>
         {error !== null && <ErrorNote error={error} />}

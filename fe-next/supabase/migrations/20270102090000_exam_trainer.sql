@@ -150,13 +150,21 @@ CREATE TABLE IF NOT EXISTS public.exam_passes (
 );
 CREATE INDEX IF NOT EXISTS exam_passes_player_idx ON public.exam_passes (player_id, expires_at DESC);
 
+ALTER TABLE public.exam_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_models ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_predictions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_answers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_review_state ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_official_scores ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_passes ENABLE ROW LEVEL SECURITY;
+
 DO $$
 DECLARE
   v_table text;
 BEGIN
   FOREACH v_table IN ARRAY ARRAY['exam_items', 'exam_models', 'exam_sessions', 'exam_predictions', 'exam_answers',
                                  'exam_review_state', 'exam_official_scores', 'exam_passes'] LOOP
-    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', v_table);
     EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', v_table);
     EXECUTE format('GRANT ALL ON public.%I TO service_role', v_table);
   END LOOP;

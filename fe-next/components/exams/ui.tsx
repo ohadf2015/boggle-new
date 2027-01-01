@@ -70,7 +70,7 @@ export function Question({ item, number, chosen, onChoose, correctIndex, explana
             'has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-neo-purple',
             !marked && 'cursor-pointer has-[:checked]:bg-neo-cyan', right && 'bg-neo-lime', wrong && 'bg-neo-pink',
           )}>
-            <input type="radio" name={`q-${item.id}`} className="mt-1 size-5 shrink-0 accent-neo-black" checked={chosen === i}
+            <input type="radio" name={`q-${item.id}`} className="mt-1 size-5 shrink-0 accent-neo-black [color-scheme:light]" checked={chosen === i}
               disabled={marked || !onChoose} onChange={() => onChoose?.(i)} />
             <span className="min-w-0 flex-1">{option}</span>
             {(right || wrong) && <span lang={undefined} className="text-sm font-black">{t(right ? 'examTrainer.markRight' : 'examTrainer.markWrong')}</span>}
