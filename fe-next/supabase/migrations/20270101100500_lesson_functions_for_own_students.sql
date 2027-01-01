@@ -1,5 +1,7 @@
 -- Lesson mastery and lesson access answer only for the caller and for students of a
 -- class the caller teaches. Server calls are unchanged.
+SET LOCAL lock_timeout = '2s';
+
 CREATE OR REPLACE FUNCTION public.can_read_student(p_student_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -85,12 +87,12 @@ SECURITY DEFINER
 STABLE
 SET search_path = public
 AS $$
-    SELECT public.can_read_student(p_user_id) AND EXISTS (
+    SELECT EXISTS (
         SELECT 1 FROM lesson_assignments la
         JOIN classroom_memberships cm ON cm.classroom_id = la.classroom_id
         WHERE la.lesson_id = p_lesson_id
         AND cm.student_id = p_user_id
-    );
+    ) AND public.can_read_student(p_user_id);
 $$;
 
 -- A list leaves the library after three reports from registered accounts older than a day.
