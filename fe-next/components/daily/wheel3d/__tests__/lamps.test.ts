@@ -17,8 +17,11 @@ describe('rim lamps', () => {
     expect(lampLevel(0, LAMPS * 9)).toBe(3);
   });
   it('runs clockwise, and the other way for right-to-left words', () => {
-    expect(lampAngle(0, 'ltr')).toBe(0);
-    expect(lampAngle(10, 'ltr')).toBe(90);
-    expect(lampAngle(10, 'rtl')).toBe(-90);
+    expect(lampAngle(10, 'ltr') - lampAngle(0, 'ltr')).toBe(90);
+    expect(lampAngle(10, 'rtl') - lampAngle(0, 'rtl')).toBe(-90);
+  });
+  it('starts beside the top letter, which would hide the first words\' lamps', () => {
+    expect(lampAngle(0, 'ltr')).toBe(18);
+    expect(lampAngle(0, 'rtl')).toBe(-18);
   });
 });

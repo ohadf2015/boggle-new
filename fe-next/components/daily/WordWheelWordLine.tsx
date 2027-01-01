@@ -115,7 +115,7 @@ export default function WordWheelWordLine({
             className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 flex items-center whitespace-nowrap pointer-events-none z-30"
             initial={reducedMotion ? { opacity: 0 } : { scale: 0.4, y: 14 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { scale: 0.7, y: -16, opacity: 0 }}
+            exit={is3d ? { opacity: 0, transition: { duration: 0.08 } } : reducedMotion ? { opacity: 0 } : { scale: 0.7, y: -16, opacity: 0 }}
             transition={reducedMotion ? { duration: 0.15 } : POP}
           >
             {accepted && is3d ? (

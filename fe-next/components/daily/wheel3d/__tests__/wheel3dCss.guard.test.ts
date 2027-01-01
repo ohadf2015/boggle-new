@@ -25,4 +25,10 @@ describe('3D Word Wheel cost and manners', () => {
     expect(sizes.length).toBeGreaterThanOrEqual(3);
     for (const s of sizes) expect(s, s).toContain('100cqb');
   });
+
+  it('holds a fresh lamp at its own size until the word lands on it', () => {
+    const pop = css.split('\n').find((line) => line.includes('animation: lampPop'));
+    expect(pop).toBeTruthy();
+    expect(pop).not.toMatch(/backwards|both/);
+  });
 });
