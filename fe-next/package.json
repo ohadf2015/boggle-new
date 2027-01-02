@@ -198,7 +198,7 @@
     "remotion": "^4.0.414",
     "resend": "^6.6.0",
     "sass": "^1.94.2",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "simplex-noise": "^4.0.3",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
