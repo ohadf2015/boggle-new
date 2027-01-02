@@ -9,7 +9,9 @@ export type Result<T> = { data: T[]; error: { message: string } | null };
 export type Where =
   | { op: 'eq' | 'neq' | 'gte'; column: string; value: string | number | boolean }
   | { op: 'notNull'; column: string }
-  | { op: 'contains'; column: string; value: Record<string, unknown> };
+  | { op: 'contains'; column: string; value: Record<string, unknown> }
+  | { op: 'in'; column: string; value: readonly string[] }
+  | { op: 'notLike'; column: string; value: string };
 
 /** A narrow builder type: the full PostgREST generics hit TS2589 here. */
 interface Query {
@@ -31,6 +33,8 @@ function applyWhere(q: Query, where: readonly Where[]): Query {
   for (const w of where) {
     if (w.op === 'notNull') out = out.not(w.column, 'is', null);
     else if (w.op === 'contains') out = out.contains(w.column, w.value);
+    else if (w.op === 'in') out = out.in(w.column, w.value);
+    else if (w.op === 'notLike') out = out.not(w.column, 'like', w.value);
     else out = out[w.op](w.column, w.value);
   }
   return out;

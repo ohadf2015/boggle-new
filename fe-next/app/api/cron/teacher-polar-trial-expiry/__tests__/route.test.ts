@@ -80,6 +80,9 @@ const sentEvent = (bucket: string) => ({
   payload: { bucket },
 });
 
+/** The webhook's own row, which every teacher whose trial ran has. */
+const trialRan = { user_id: 'u1', event_type: 'subscription.created', payload: { trial: true } };
+
 describe('/api/cron/teacher-polar-trial-expiry', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -88,7 +91,7 @@ describe('/api/cron/teacher-polar-trial-expiry', () => {
     h.inserts = [];
     h.tables = {
       subscriptions: { data: [sub()], error: null },
-      subscription_events: { data: [sentEvent('t-0'), sentEvent('t+3')], error: null },
+      subscription_events: { data: [trialRan, sentEvent('t-0'), sentEvent('t+3')], error: null },
       teacher_access_requests: {
         data: [{ user_id: 'u1', email: 'ada@school.edu', full_name: 'Ada', locale: 'en' }],
         error: null,
@@ -119,7 +122,7 @@ describe('/api/cron/teacher-polar-trial-expiry', () => {
   });
 
   it('does not resend t+14 on the next run', async () => {
-    h.tables.subscription_events = { data: [sentEvent('t-0'), sentEvent('t+3'), sentEvent('t+14')], error: null };
+    h.tables.subscription_events = { data: [trialRan, sentEvent('t-0'), sentEvent('t+3'), sentEvent('t+14')], error: null };
     const body = await (await POST(makeRequest())).json();
     expect(body.sent).toBe(0);
     expect(h.sendEmailSpy).not.toHaveBeenCalled();
@@ -127,7 +130,7 @@ describe('/api/cron/teacher-polar-trial-expiry', () => {
 
   it('sends t+30 after t+14 went out', async () => {
     h.tables.subscriptions = { data: [sub({ current_period_end: daysAgo(31) })], error: null };
-    h.tables.subscription_events = { data: [sentEvent('t-0'), sentEvent('t+3'), sentEvent('t+14')], error: null };
+    h.tables.subscription_events = { data: [trialRan, sentEvent('t-0'), sentEvent('t+3'), sentEvent('t+14')], error: null };
     await POST(makeRequest());
     expect(h.sendEmailSpy.mock.calls[0][0].subject).toBe('Your classes are still waiting');
     expect(h.inserts[0].values.payload).toEqual({ bucket: 't+30' });
