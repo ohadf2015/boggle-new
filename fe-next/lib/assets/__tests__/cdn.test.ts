@@ -1,4 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { getAssetUrl } from '../cdn';
 
 // getAssetUrl reads process.env.NEXT_PUBLIC_ASSET_CDN_BASE at call time.
@@ -40,5 +42,15 @@ describe('getAssetUrl', () => {
     expect(getAssetUrl('')).toBe('');
     expect(getAssetUrl('data:audio/mp3;base64,AAAA')).toBe('data:audio/mp3;base64,AAAA');
     expect(getAssetUrl('blob:abc')).toBe('blob:abc');
+  });
+  it('serves holiday music from the app, where those files are deployed', () => {
+    vi.stubEnv(ENV, 'https://cdn.example.co/static');
+    for (const holiday of ['christmas', 'hanukkah']) {
+      const path = `/audio/holidays/${holiday}.mp3`;
+      expect(existsSync(resolve(__dirname, '../../../public', path.slice(1)))).toBe(true);
+      expect(getAssetUrl(path)).toBe(path);
+    }
+    expect(getAssetUrl('audio/holidays/christmas.mp3')).toBe('audio/holidays/christmas.mp3');
+    expect(getAssetUrl('/music/in_lobby.mp3')).toBe('https://cdn.example.co/static/music/in_lobby.mp3');
   });
 });
