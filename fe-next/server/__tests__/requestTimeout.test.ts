@@ -18,6 +18,7 @@ function statusAfterTimeout(path: string): number | null {
     },
     json: vi.fn(),
     on: vi.fn(),
+    setMaxListeners: vi.fn(),
   } as unknown as Response;
   const req = { path } as unknown as Request;
   const next: NextFunction = vi.fn();
@@ -58,15 +59,15 @@ describe('requestTimeout', () => {
     expect(statusAfterTimeout('/api/email/send-reengagement')).toBeNull();
   });
 
-  it('adds no close listener, and stays silent once the client has hung up', () => {
+  it('drops its timer when the client hangs up, and leaves room for the listeners a response carries', () => {
     vi.useFakeTimers();
     const req = Object.assign(new http.IncomingMessage(null as never), { path: '/api/game/state' });
-    const res = Object.assign(new http.ServerResponse(req), { status: vi.fn().mockReturnThis(), json: vi.fn() });
+    const res = new http.ServerResponse(req);
     requestTimeout()(req as unknown as Request, res as unknown as Response, vi.fn());
-    expect(res.listenerCount('close')).toBe(0);
+    expect(vi.getTimerCount()).toBe(1);
+    expect(res.getMaxListeners()).toBe(20);
 
-    res.destroy();
-    vi.advanceTimersByTime(60_000);
-    expect(res.status).not.toHaveBeenCalled();
+    res.emit('close');
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
