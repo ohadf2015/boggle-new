@@ -42,6 +42,7 @@ function makeDb() {
   chain.insert = vi.fn(() => ({ select: () => ({ single: () => Promise.resolve({ data: { id: 'row-1' }, error: null }) }) }));
   chain.limit = vi.fn().mockResolvedValue({ data: [], error: null });
   chain.single = vi.fn().mockResolvedValue({ data: { sum: 1000 }, error: null });
+  chain.range = vi.fn().mockResolvedValue({ data: [{ score_pct: 100 }], count: 1, error: null });
   const rpc = vi.fn((name: string) => {
     if (name === 'quick_play_percentile_today') return Promise.resolve({ data: 50, error: null });
     return Promise.resolve({ data: null, error: null });

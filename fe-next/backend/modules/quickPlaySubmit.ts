@@ -46,6 +46,7 @@ export interface QuickSubmitOutcome {
   luck: RoundLuck | null;
 }
 
+const POINTS_PAGE_SIZE = 1000;
 const QUICK_XP_BASE = 20;
 const QUICK_XP_PCT_FACTOR = 0.8; // 100% round = 100 XP total
 const COINS_FLAT = 25;
@@ -183,12 +184,29 @@ async function readStandings(db: SupabaseLike, userId: string, mode: QuickMode, 
   if (pctError) logger.warn('QUICK_PLAY', `percentile RPC failed: ${pctError.message}`);
   const percentileToday = Number(pctData ?? 0);
 
-  // Quick Rank points: lifetime sum of score_pct (rank ladder computed client-side)
-  const { data: sumRow } = await db.from('quick_play_results')
-    .select('sum:score_pct.sum()')
-    .eq('user_id', userId)
-    .single();
-  const totalPoints = Math.round(Number((sumRow as { sum: number | null } | null)?.sum ?? 0));
+  // Quick Rank points: lifetime sum of score_pct (rank ladder computed client-side).
+  // PostgREST aggregate functions are disabled on this database, so add up the rows here.
+  let points = 0;
+  let offset = 0;
+  let total: number | null = null;
+  for (;;) {
+    const { data, error, count } = await db.from('quick_play_results')
+      .select('score_pct', offset === 0 ? { count: 'exact' } : undefined)
+      .eq('user_id', userId)
+      .order('id', { ascending: true })
+      .range(offset, offset + POINTS_PAGE_SIZE - 1);
+    if (error) {
+      logger.warn('QUICK_PLAY', `rank points read failed: ${error.message}`);
+      points = 0;
+      break;
+    }
+    if (offset === 0 && typeof count === 'number') total = count;
+    const rows = (data ?? []) as { score_pct: number | string | null }[];
+    for (const row of rows) points += Number(row.score_pct ?? 0);
+    offset += rows.length;
+    if (rows.length === 0 || (total !== null && offset >= total)) break;
+  }
+  const totalPoints = Math.round(points);
 
   const { data: historyRows } = await db.from('quick_play_results')
     .select('score_pct')

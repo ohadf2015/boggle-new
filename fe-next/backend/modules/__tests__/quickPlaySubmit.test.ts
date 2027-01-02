@@ -47,6 +47,7 @@ function makeDb(rowId = 'row-1', counts: Array<{ count: number | null; error: { 
   }));
   chain.limit = vi.fn().mockResolvedValue({ data: historyRows, error: null });
   chain.single = vi.fn().mockResolvedValue({ data: { sum: 468 }, error: null });
+  chain.range = vi.fn().mockResolvedValue({ data: [{ score_pct: 400 }, { score_pct: 68 }], count: 2, error: null });
   chain.maybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
   const rpc = vi.fn((name: string) => {
     if (name === 'quick_play_percentile_today') return Promise.resolve({ data: 73, error: null });
@@ -376,5 +377,30 @@ describe('processQuickSubmit — level-ups', () => {
     const { db } = levelDb(5, 5);
     const out = await processQuickSubmit(db, baseInput);
     expect(out.levelUp).toBeNull();
+  });
+});
+
+describe('processQuickSubmit — Quick Rank points', () => {
+  it('adds up every saved round without asking the database for an aggregate', async () => {
+    const { db, chain } = makeDb();
+    const first = Array.from({ length: 1000 }, () => ({ score_pct: 1 }));
+    chain.range
+      .mockResolvedValueOnce({ data: first, count: 1002, error: null })
+      .mockResolvedValueOnce({ data: [{ score_pct: '30' }, { score_pct: 20 }], count: null, error: null });
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out.totalPoints).toBe(1050);
+    expect(chain.range).toHaveBeenNthCalledWith(1, 0, 999);
+    expect(chain.range).toHaveBeenNthCalledWith(2, 1000, 1999);
+    expect(chain.select.mock.calls.some((call: unknown[]) => String(call[0]).includes('.sum()'))).toBe(false);
+  });
+
+  it('does not report a partial rank total when a later page fails', async () => {
+    const { db, chain } = makeDb();
+    chain.range
+      .mockResolvedValueOnce({ data: [{ score_pct: 50 }], count: 2, error: null })
+      .mockResolvedValueOnce({ data: null, count: null, error: { message: 'down' } });
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out.totalPoints).toBe(0);
+    expect(out.scorePct).toBe(68);
   });
 });
