@@ -1,3 +1,4 @@
+import http from 'http';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { Request, Response, NextFunction } from 'express';
 import { requestTimeout } from '../middleware';
@@ -17,6 +18,7 @@ function statusAfterTimeout(path: string): number | null {
     },
     json: vi.fn(),
     on: vi.fn(),
+    setMaxListeners: vi.fn(),
   } as unknown as Response;
   const req = { path } as unknown as Request;
   const next: NextFunction = vi.fn();
@@ -55,5 +57,17 @@ describe('requestTimeout', () => {
 
   it('never times out the re-engagement email cron', () => {
     expect(statusAfterTimeout('/api/email/send-reengagement')).toBeNull();
+  });
+
+  it('drops its timer when the client hangs up, and leaves room for the listeners a response carries', () => {
+    vi.useFakeTimers();
+    const req = Object.assign(new http.IncomingMessage(null as never), { path: '/api/game/state' });
+    const res = new http.ServerResponse(req);
+    requestTimeout()(req as unknown as Request, res as unknown as Response, vi.fn());
+    expect(vi.getTimerCount()).toBe(1);
+    expect(res.getMaxListeners()).toBe(20);
+
+    res.emit('close');
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

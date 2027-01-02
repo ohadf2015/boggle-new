@@ -425,6 +425,8 @@ export function requestTimeout(): RequestHandler {
       }
     }, timeout);
 
+    // API responses carry eleven close listeners by design, one over Node's default.
+    res.setMaxListeners(20);
     res.on('finish', () => clearTimeout(timer));
     res.on('close', () => clearTimeout(timer));
 
