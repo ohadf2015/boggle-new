@@ -152,7 +152,7 @@ jobs:
                If nothing clears that bar, change nothing.
             4. Fixing: `git switch -c <branch>` where branch is radar/<rec id>, or radar/h-${{ github.run_id }} for a
                hunted issue. Make the smallest change that fixes the root cause, add or update a test when there is
-               logic, make sure `cd fe-next && npx tsx scripts/build-i18n-assets.ts --skip-brotli && npx tsc --noEmit && npm run lint` passes, then commit with a conventional message.
+               logic, make sure `cd fe-next && npx tsx scripts/build-i18n-assets.ts --skip-brotli && npm run typecheck && npm run lint` passes, then commit with a conventional message.
                Do NOT push and do NOT open a PR; the workflow does both after mechanical checks. Never touch auth,
                payments, middleware, .github/, .env*, package manifests/lockfiles, Docker/vercel/railway config,
                db/ or migrations; the workflow rejects such commits.
@@ -228,7 +228,10 @@ jobs:
           path: ${{ runner.temp }}/radar
       - run: git apply --index "$RUNNER_TEMP/radar/fix.patch"
       - run: corepack enable && cd fe-next && npm ci --no-audit
-      - run: cd fe-next && npx tsx scripts/build-i18n-assets.ts --skip-brotli && npx tsc --noEmit && npm run lint
+      # The same type check CI runs. tsc 5 needs more than Node's default 4 GB here and died before it could judge a fix.
+      - run: cd fe-next && npx tsx scripts/build-i18n-assets.ts --skip-brotli && npm run typecheck && npm run lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
 
   publish:
     needs: [agent, check]
@@ -328,6 +331,12 @@ jobs:
                 || echo "::warning::Could not dispatch $(basename "$wf"); the caller needs permissions actions: write"
             done
           fi
-          [ -z "$ID" ] || curl -sS --fail-with-body -H "Authorization: Bearer $GROWTH_RADAR_TOKEN" -H 'content-type: application/json' "$RADAR/api/mcp" \
-            -d "$(jq -n --argjson id "$ID" --arg url "$url" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"update_recommendation",arguments:{id:$id,action:"in_review",prUrl:$url}}}')" \
-            | jq -e '.result.isError != true' > /dev/null
+          # The pull request is open by now, so a refusal is a warning with the reason, not a failed run.
+          if [ -n "$ID" ]; then
+            reply=$(curl -sS --fail-with-body --max-time 30 -H "Authorization: Bearer $GROWTH_RADAR_TOKEN" -H 'content-type: application/json' -H 'x-growth-radar-agent: GitHub Actions' "$RADAR/api/mcp" \
+              -d "$(jq -n --argjson id "$ID" --arg url "$url" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"update_recommendation",arguments:{id:$id,action:"in_review",prUrl:$url}}}')") || true
+            if ! jq -e '.result and .result.isError != true' > /dev/null 2>&1 <<< "$reply"; then
+              why=$(jq -r '.result.content[0].text // .error.message // ""' 2> /dev/null <<< "$reply" | tr '\n' ' ' | cut -c1-300) || true
+              echo "::warning::Growth Radar did not link this pull request to row $ID: ${why:-no readable answer}"
+            fi
+          fi
