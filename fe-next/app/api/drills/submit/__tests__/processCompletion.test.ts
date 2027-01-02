@@ -151,7 +151,7 @@ describe('processBrainDrillCompletion', () => {
       { drillType: 'lightning-round', level: 1 } as unknown,
       'user-1',
       '',
-      { supabase: supabase as unknown as never, source: 'live' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' },
     );
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -167,13 +167,36 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-1',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.body.idempotent).toBe(true);
       expect(result.body.xpAwarded).toBe(0);
     }
+    expect(supabase.rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+  });
+
+  it('answers like a repeat and pays nothing when the same game was saved a moment ago', async () => {
+    const supabase = makeMockSupabase();
+    supabase.spies.sessionInsert.mockReturnValueOnce({
+      select: () => ({ single: async () => ({ data: null, error: { code: '23505', message: 'duplicate key' } }) }),
+    });
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-uuid-1',
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
+    expect(result).toMatchObject({ ok: true, body: { idempotent: true, xpAwarded: 0 } });
+    expect(supabase.rpc).not.toHaveBeenCalled();
+    expect(supabase.spies.progressInsert).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the request id when the game has none', undefined, 'sub-uuid-1'],
+    ["the game's own id", { submissionId: 'game-1' }, 'game-1'],
+  ])('saves the game under %s', async (_name, extraData, expected) => {
+    const supabase = makeMockSupabase();
+    await processBrainDrillCompletion({ ...validBody, extraData }, 'user-1', 'sub-uuid-1',
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' });
+    expect(supabase.spies.sessionInsert.mock.calls[0][0].extra_data.submissionId).toBe(expected);
   });
 
   it('upserts daily history with integer scores instead of insert', async () => {
@@ -182,7 +205,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-history',
-      { supabase: supabase as unknown as never, source: 'live' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' },
     );
     expect(result.ok).toBe(true);
     expect(supabase.spies.historyUpsert).toHaveBeenCalledTimes(1);
@@ -200,7 +223,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-2',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -214,29 +237,45 @@ describe('processBrainDrillCompletion', () => {
   it('given the drill XP crosses a player level, when completed, then levelUp carries old and new player level', async () => {
     const supabase = makeMockSupabase();
     supabase.rpc.mockResolvedValue({ data: [{ xp_granted: 30, new_total_xp: 280, new_level: 2 }], error: null });
-    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-lvl', { supabase: supabase as unknown as never, source: 'live' });
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-lvl', { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
     expect(result.ok && result.body.levelUp).toEqual({ oldLevel: 1, newLevel: 2 });
     expect(result.ok && result.body.xpAwarded).toBe(30);
+  });
+
+  it('grants XP with the service client, never with the player session', async () => {
+    const session = makeMockSupabase();
+    const admin = { rpc: vi.fn().mockResolvedValue({ data: [{ xp_granted: 48, new_total_xp: 90, new_level: 1 }], error: null }) };
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-svc', { supabase: session, admin, source: 'live' });
+    expect(session.rpc).not.toHaveBeenCalled();
+    expect(admin.rpc).toHaveBeenCalledWith('increment_player_xp', { p_player_id: 'user-1', p_xp_amount: 48 });
+    expect(result.ok && result.body.xpAwarded).toBe(48);
+  });
+
+  it('still saves the drill, with no XP, when the service client is missing', async () => {
+    const session = makeMockSupabase();
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-none', { supabase: session, admin: null, source: 'live' });
+    expect(session.spies.sessionInsert).toHaveBeenCalled();
+    expect(result.ok && result.body.xpAwarded).toBe(0);
   });
 
   it('given the daily-quest XP crosses a level, when completed, then levelUp spans drill and quest XP', async () => {
     const supabase = makeMockSupabase();
     supabase.rpc.mockResolvedValue({ data: [{ xp_granted: 30, new_total_xp: 280, new_level: 2 }], error: null });
     completeDailyQuestsForResult.mockResolvedValueOnce({ xpEarned: 100, levelUp: { oldLevel: 2, newLevel: 3 } });
-    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-quest', { supabase: supabase as unknown as never, source: 'live' });
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-quest', { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
     expect(result.ok && result.body.levelUp).toEqual({ oldLevel: 1, newLevel: 3 });
   });
 
   it('given a replayed submission, then the daily quests are not credited again', async () => {
     const supabase = makeMockSupabase({ existingIdempotent: { id: 'sess-prior', score: 400, level: 1 } });
-    await processBrainDrillCompletion(validBody, 'user-1', 'sub-replay', { supabase: supabase as unknown as never, source: 'live' });
+    await processBrainDrillCompletion(validBody, 'user-1', 'sub-replay', { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
     expect(completeDailyQuestsForResult).not.toHaveBeenCalled();
   });
 
   it('given drill XP that stays inside the player level, when completed, then levelUp is null', async () => {
     const supabase = makeMockSupabase();
     supabase.rpc.mockResolvedValue({ data: [{ xp_granted: 30, new_total_xp: 100, new_level: 1 }], error: null });
-    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-nolvl', { supabase: supabase as unknown as never, source: 'live' });
+    const result = await processBrainDrillCompletion(validBody, 'user-1', 'sub-nolvl', { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'live' });
     expect(result.ok && result.body.levelUp).toBeNull();
   });
 
@@ -246,7 +285,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-3',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -265,7 +304,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-4',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -284,7 +323,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-5',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -302,7 +341,7 @@ describe('processBrainDrillCompletion', () => {
       validBody,
       'user-1',
       'sub-uuid-6',
-      { supabase: supabase as unknown as never, source: 'offline-sync' },
+      { supabase: supabase as unknown as never, admin: supabase as unknown as never, source: 'offline-sync' },
     );
     expect(result.ok).toBe(true);
     if (result.ok) {

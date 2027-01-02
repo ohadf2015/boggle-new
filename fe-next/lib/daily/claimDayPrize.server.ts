@@ -147,16 +147,18 @@ async function claim(request: NextRequest, kind: DayPrizeKind): Promise<NextResp
   // One chest a day: the day-clear box, or the bigger perfect-day box when all
   // four were done before opening. Once either is open, the other stays shut.
   const other = DAY_PRIZE_CONFIG[kind === 'clear' ? 'perfect' : 'clear']
-  const { data: otherRows, error: otherError } = await supabase
-    .from(other.claimTable)
-    .select('claim_date')
-    .eq('player_id', user.id)
-    .eq('claim_date', today)
-    .limit(1)
-  if (otherError) throw new Error(`${other.claimTable}: ${otherError.message}`)
-  if ((otherRows?.length ?? 0) > 0) {
-    return NextResponse.json({ error: "Today's chest is already open" }, { status: 409 })
+  const otherIsOpen = async () => {
+    const { data, error } = await supabase
+      .from(other.claimTable)
+      .select('claim_date')
+      .eq('player_id', user.id)
+      .eq('claim_date', today)
+      .limit(1)
+    if (error) throw new Error(`${other.claimTable}: ${error.message}`)
+    return (data?.length ?? 0) > 0
   }
+  const alreadyOpen = () => NextResponse.json({ error: "Today's chest is already open" }, { status: 409 })
+  if (await otherIsOpen()) return alreadyOpen()
 
   const prize = (await isEducationAccount(supabase, user.id)) ? eduDayPrize(kind) : rollDayPrize(user.id, today, kind)
   // Every random box also holds one avatar part (lib/avatar/chestDrops). The
@@ -178,15 +180,20 @@ async function claim(request: NextRequest, kind: DayPrizeKind): Promise<NextResp
     return NextResponse.json({ error: 'Failed to save claim' }, { status: 500 })
   }
 
+  const closeAgain = async () => {
+    const { error } = await supabase.from(config.claimTable).delete().eq('player_id', user.id).eq('claim_date', today)
+    if (error) logger.error(`Daily ${kind} prize claim: rollback failed:`, error.message)
+  }
+  // Both boxes opened at the same moment pass the check above, so look again once this one is saved.
+  if (await otherIsOpen().catch(() => false)) {
+    await closeAgain()
+    return alreadyOpen()
+  }
+
   const awarded = await awardCoinsServer(user.id, prize.coins, config.reason, { date: today, tier: prize.fixed ? 'fixed' : prize.tier })
   if (!awarded.success) {
     // Reopen the day so a retry can pay; otherwise the row blocks it with no coins given.
-    const { error: rollbackError } = await supabase
-      .from(config.claimTable)
-      .delete()
-      .eq('player_id', user.id)
-      .eq('claim_date', today)
-    if (rollbackError) logger.error(`Daily ${kind} prize claim: rollback failed:`, rollbackError.message)
+    await closeAgain()
     return NextResponse.json({ error: 'Failed to award coins' }, { status: 502 })
   }
 

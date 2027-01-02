@@ -194,6 +194,7 @@ export async function POST(request: NextRequest) {
         db, userId: user.id, score: result.score, wordCount: result.valid.length,
         longestWord: result.valid.reduce<string | null>((best, w) => (!best || w.length > best.length ? w : best), null),
         nodeKind, world: payload.w, level: payload.l, worldCleared, elapsedMs: result.elapsedMs,
+        coinKey: payload.run ? `${payload.run.seed}:${payload.run.node}` : String(payload.t),
       })
       : emptyEcosystem();
 

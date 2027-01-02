@@ -61,8 +61,10 @@ vi.mock('@/lib/apiRateLimit', () => ({
 // the service-role client — RLS hides a classroom lesson from the student's
 // own session. See app/api/education/practice/lessons/route.ts.
 const mockAdmin = vi.fn();
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
 vi.mock('@/utils/supabase/admin', () => ({
-  createAdminClient: () => mockAdmin(),
+  createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; },
 }));
 
 vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
@@ -117,6 +119,7 @@ describe('PATCH /api/education/practice', () => {
     mockFrom = vi.fn(() => ({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       update: vi.fn().mockReturnThis(),
       single: vi.fn(),
     }));
@@ -133,8 +136,9 @@ describe('PATCH /api/education/practice', () => {
     mockSupabase = {
       auth: mockAuth,
       from: mockFrom,
-      rpc: mockRpc,
     };
+    serviceRpc = (...args: any[]) => mockRpc(...args);
+    mockAdmin.mockReturnValue({ from: mockFrom });
 
     // Mock createClient to return our mock
 
@@ -188,6 +192,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => {
             isWrite = true;
             xpUpdateMock();
@@ -256,6 +261,7 @@ describe('PATCH /api/education/practice', () => {
         const builder = {
           select: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn().mockReturnThis(),
           single: callCount === 1 ? ownershipCheckMock : sessionUpdateMock,
         };
@@ -297,6 +303,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => { isWrite = true; return builder; }),
           single: vi.fn(async () => (isWrite
             ? { data: { id: ids.sessionId, completed_at: '2026-02-14T12:00:00Z' }, error: null }
@@ -416,6 +423,7 @@ describe('PATCH /api/education/practice', () => {
         const builder: Record<string, Mock> = {
           select: vi.fn(() => builder),
           eq: vi.fn(() => builder),
+          is: vi.fn().mockReturnThis(),
           update: vi.fn(() => {
             isWrite = true;
             xpUpdateMock();

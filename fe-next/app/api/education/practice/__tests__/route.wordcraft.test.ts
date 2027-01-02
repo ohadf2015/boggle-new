@@ -46,8 +46,10 @@ vi.mock('@/lib/apiRateLimit', () => ({
 const mockAdmin = vi.fn();
 const questBeta = vi.hoisted(() => ({ admin: true }));
 vi.mock('@/lib/education/questBetaAccess', () => ({ isQuestBetaUser: async () => questBeta.admin }));
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
 vi.mock('@/utils/supabase/admin', () => ({
-  createAdminClient: () => mockAdmin(),
+  createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; },
 }));
 
 const mockFind = vi.fn();
@@ -164,6 +166,7 @@ describe('PATCH /api/education/practice — Word Craft completion', () => {
             single: vi.fn().mockResolvedValue({ data: existing, error: null }),
           }) }) }),
           update: (updateSpy = vi.fn().mockReturnValue({ eq: vi.fn().mockReturnValue({
+            is: vi.fn().mockReturnThis(),
             select: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: { ...existing, completed_at: 'now' }, error: null }) }),
           }) })),
         };
@@ -177,8 +180,8 @@ describe('PATCH /api/education/practice — Word Craft completion', () => {
     (createClient as any).mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: USER } }, error: null }) },
       from,
-      rpc: (rpcSpy = vi.fn().mockResolvedValue({ data: null, error: null })),
     });
+    serviceRpc = rpcSpy = vi.fn().mockResolvedValue({ data: null, error: null });
     // The gate re-reads the lesson's own words (service role) — never the client's claim.
     (mockAdmin as any).mockReturnValue({
       from: vi.fn(() => ({

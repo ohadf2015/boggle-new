@@ -8,6 +8,8 @@ import { awardCoinsServer } from '../services/economy/awardCoins';
 import { updateRivalScore } from './ghostRivalManager';
 import { savePlayerWord } from './supabase/words';
 import logger from '../utils/logger';
+import { grantDailyXp } from '@/lib/economy/dailyXp';
+import { claimOnce, releaseClaim } from '@/lib/server/claimOnce';
 import { rollRoundLuck, type RoundLuck } from '@/shared/utils/roundLuck';
 
 type SupabaseLike = {
@@ -57,9 +59,14 @@ export function quickPlayCoinsFor(scorePct: number): number {
   return Math.min(COINS_CAP, COINS_FLAT + Math.round(scorePct));
 }
 
+/** Postgres: the same round was saved by another request a moment ago. */
+const UNIQUE_VIOLATION = '23505';
+
 export async function processQuickSubmit(
   db: SupabaseLike,
-  input: QuickSubmitInput
+  input: QuickSubmitInput,
+  /** Service role: XP is granted by the server, never by the player's own session. */
+  admin: SupabaseLike | null,
 ): Promise<QuickSubmitOutcome> {
   const { userId, mode, language, seed, score, challengeId, words } = input;
 
@@ -73,11 +80,15 @@ export async function processQuickSubmit(
   const target = round.parScore > 0 ? round.parScore : round.perfectScore;
   const scorePct = Math.min(100, Math.round((score / target) * 100));
 
-  if (!(await roundEarnsReward(db, userId, mode, seed))) {
+  const withoutReward = async (): Promise<QuickSubmitOutcome> => {
     if (challengeId) await acceptChallenge(db, challengeId, userId, score, scorePct);
     const stats = await readStandings(db, userId, mode, scorePct);
     return { scorePct, coins: 0, xp: 0, newTotalXp: null, levelUp: null, luck: null, ...stats };
-  }
+  };
+  if (!(await roundEarnsReward(db, userId, mode, seed))) return withoutReward();
+  // Rounds sent at the same moment all pass the check above; one of them gets the claim. Without Redis the check alone decides.
+  const pause = `quick-play:${userId}`;
+  if ((await claimOnce(pause, MIN_GAP_BETWEEN_REWARDS_MS / 1000)) === 'taken') return withoutReward();
 
   const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
@@ -87,6 +98,8 @@ export async function processQuickSubmit(
     perfect_score: round.perfectScore,
     score_pct: scorePct,
   }).select('id').single();
+  if (insertError) await releaseClaim(pause);
+  if (insertError?.code === UNIQUE_VIOLATION) return withoutReward();
   if (insertError) throw new Error(`quick_play_results insert failed: ${insertError.message}`);
 
   // Save words to player's collection (best-effort, non-blocking)
@@ -116,15 +129,10 @@ export async function processQuickSubmit(
 
   const xpRequested = Math.round(QUICK_XP_BASE + scorePct * QUICK_XP_PCT_FACTOR);
   const levelBefore = await readLevel(db, userId);
-  const { data: xpRows, error: xpError } = await db.rpc('increment_player_xp', {
-    p_player_id: userId,
-    p_xp_amount: xpRequested,
-  });
-  if (xpError) logger.error('QUICK_PLAY', `XP grant failed for ${userId}: ${xpError.message}`);
-  const xpRow = Array.isArray(xpRows) ? xpRows[0] : null;
-  const xp = xpRow ? Number(xpRow.xp_granted ?? 0) : 0;
-  const newTotalXp = xpRow && xpRow.new_total_xp != null ? Number(xpRow.new_total_xp) : null;
-  const newLevel = typeof xpRow?.new_level === 'number' ? xpRow.new_level : null;
+  const grant = await grantDailyXp(admin, userId, xpRequested);
+  const xp = grant?.xpEarned ?? 0;
+  const newTotalXp = grant?.newTotalXp ?? null;
+  const newLevel = grant?.newLevel ?? null;
   const levelUp = levelBefore !== null && newLevel !== null && newLevel > levelBefore
     ? { oldLevel: levelBefore, newLevel }
     : null;

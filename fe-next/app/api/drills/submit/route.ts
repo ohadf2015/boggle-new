@@ -9,6 +9,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
+import { createAdminClient } from '@/utils/supabase/admin';
 import { captureApiError } from '@/utils/sentry';
 import { processBrainDrillCompletion, type DrillSubmitBody } from './processCompletion';
 
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
       body,
       user.id,
       submissionId,
-      { supabase, source: 'live' },
+      { supabase, admin: createAdminClient(), source: 'live' },
     );
 
     if (!result.ok) {

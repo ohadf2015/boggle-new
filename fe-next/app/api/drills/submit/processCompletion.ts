@@ -8,6 +8,7 @@
  * Behavior-preserving against route.ts as of 2026-05-11.
  */
 
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
 import { DRILL_DOMAINS, type DrillType, type CognitiveDomain } from '@/shared/types/cognitive';
@@ -21,7 +22,8 @@ import { computeDrillProgressUpdate } from '@/shared/utils/drillLeveling';
 import { validateDrillSubmission } from '@/shared/utils/drillSubmissionValidation';
 import { computeDrillImprovement, type DrillImprovement } from '@/shared/utils/drillImprovement';
 import { upsertDailyBrainScoreHistory } from '@/lib/brain/dailyHistoryWrite';
-import { levelChangeFromRow, levelUpOf, mergeLevelUps } from '@/backend/modules/xpGrant';
+import { levelUpOf, mergeLevelUps } from '@/backend/modules/xpGrant';
+import { grantDailyXp } from '@/lib/economy/dailyXp';
 import { creditDailyQuests } from '@/lib/daily/questSeams';
 import { emptyQuestResult } from '@/shared/dailyQuestPool';
 import {
@@ -35,6 +37,8 @@ export type SupabaseLike = any;
 
 export interface ProcessDrillContext {
   supabase: SupabaseLike;
+  /** Service role: XP is granted by the server, never by the player's own session. */
+  admin: SupabaseClient | null;
   source: 'live' | 'offline-sync';
 }
 
@@ -96,7 +100,7 @@ export async function processBrainDrillCompletion(
   submissionId: string,
   ctx: ProcessDrillContext,
 ): Promise<DrillProcessResult> {
-  const { supabase } = ctx;
+  const { supabase, admin } = ctx;
   const { drillType, level, score, durationSeconds, wordsFound, domainScoreEarned, extraData } = body ?? {};
 
   if (
@@ -118,30 +122,24 @@ export async function processBrainDrillCompletion(
     return { ok: false, status: 400, error: validation.error };
   }
 
-  if (submissionId) {
-    const fiveMinAgoIso = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-    const { data: existing } = await supabase
-      .from('drill_sessions')
-      .select('id, score, level, duration_seconds, words_found, domain_score_earned, created_at')
-      .eq('user_id', userId)
-      .eq('drill_type', drillType)
-      .gte('created_at', fiveMinAgoIso)
-      .filter('extra_data->>submissionId', 'eq', submissionId)
-      .maybeSingle();
+  // The id the game was saved under wins over the one the request carries: offline sync sends its own.
+  const gameId = extraData?.submissionId ? String(extraData.submissionId) : submissionId;
+  const savedGame = (since: string) => supabase
+    .from('drill_sessions')
+    .select('id, score, level, duration_seconds, words_found, domain_score_earned, created_at')
+    .eq('user_id', userId)
+    .eq('drill_type', drillType)
+    .gte('created_at', since)
+    .filter('extra_data->>submissionId', 'eq', gameId)
+    .maybeSingle();
+  const alreadySent = (data: Record<string, unknown>): DrillProcessResult => ({
+    ok: true,
+    body: { success: true, idempotent: true, data, xpAwarded: 0, levelUp: null, levelPromoted: false },
+  });
 
-    if (existing) {
-      return {
-        ok: true,
-        body: {
-          success: true,
-          idempotent: true,
-          data: existing,
-          xpAwarded: 0,
-          levelUp: null,
-          levelPromoted: false,
-        },
-      };
-    }
+  if (gameId) {
+    const { data: existing } = await savedGame(new Date(Date.now() - 5 * 60 * 1000).toISOString());
+    if (existing) return alreadySent(existing);
   }
 
   // Newest-first recent runs: adaptive-staircase input. Read BEFORE the insert
@@ -181,6 +179,7 @@ export async function processBrainDrillCompletion(
   const storedExtra = checkRequested
     ? { ...extraData, benchmark: checkAccepted, ...(checkAccepted ? {} : { benchmarkRejected: true }) }
     : extraData || null;
+  const storedRow = gameId ? { ...storedExtra, submissionId: gameId } : storedExtra;
 
   const { data: sessionData, error: sessionError } = await supabase
     .from('drill_sessions')
@@ -192,11 +191,16 @@ export async function processBrainDrillCompletion(
       duration_seconds: durationSeconds,
       words_found: wordsFound,
       domain_score_earned: domainScoreEarned || null,
-      extra_data: storedExtra,
+      extra_data: storedRow,
     })
     .select()
     .single();
 
+  // 23505: another request saved the same game a moment ago.
+  if (sessionError?.code === '23505' && gameId) {
+    const { data: existing } = await savedGame(new Date(0).toISOString());
+    return alreadySent(existing ?? {});
+  }
   if (sessionError) {
     console.error('Error saving drill session:', sessionError);
     captureApiError(new Error(sessionError.message), '/api/drills/submit', {
@@ -405,19 +409,9 @@ export async function processBrainDrillCompletion(
   let levelUp: DrillCompletionResponseBody['levelUp'] = null;
 
   if (xpToAward > 0) {
-    const { data: xpData, error: xpError } = await supabase.rpc('increment_player_xp', {
-      p_player_id: userId,
-      p_xp_amount: xpToAward,
-    });
-
-    if (xpError) {
-      console.error('Error awarding drill XP:', xpError);
-    } else if (xpData && xpData.length > 0) {
-      xpAwarded = xpData[0].xp_granted ?? xpToAward;
-      levelUp = levelUpOf(levelChangeFromRow(xpData[0]));
-    } else {
-      xpAwarded = xpToAward;
-    }
+    const grant = await grantDailyXp(admin, userId, xpToAward);
+    xpAwarded = grant?.xpEarned ?? 0;
+    levelUp = levelUpOf(grant);
   }
 
   getPostHogServer()?.capture({

@@ -17,7 +17,20 @@ vi.mock('../supabase/words', () => ({
   savePlayerWord: vi.fn().mockResolvedValue({ data: null, error: null, isNewWord: true }),
 }));
 
-import { processQuickSubmit, quickPlayCoinsFor } from '../quickPlaySubmit';
+const claims = vi.hoisted(() => ({ kept: new Map<string, string>(), up: false }));
+vi.mock('@/backend/redis/connection', () => ({
+  getSharedRedisClient: () => (claims.up ? {
+    set: async (key: string) => (claims.kept.has(key) ? null : (claims.kept.set(key, '1'), 'OK')),
+    del: async (key: string) => (claims.kept.delete(key) ? 1 : 0),
+    get: async () => null,
+    incrby: async (_key: string, by: number) => by,
+    expire: async () => 1,
+  } : null),
+}));
+
+import { processQuickSubmit as submitRound, quickPlayCoinsFor } from '../quickPlaySubmit';
+
+const processQuickSubmit = (db: never, input: Parameters<typeof submitRound>[1]) => submitRound(db, input, db);
 import logger from '../../utils/logger';
 import { savePlayerWord } from '../supabase/words';
 import { awardCoinsServer } from '../../services/economy/awardCoins';
@@ -47,7 +60,11 @@ const baseInput = {
   score: 680, wordsFound: 9, durationMs: 60000,
 };
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+  vi.clearAllMocks();
+  claims.kept.clear();
+  claims.up = false;
+});
 
 describe('processQuickSubmit', () => {
   it('rejects score above recomputed perfect', async () => {
@@ -122,6 +139,14 @@ describe('processQuickSubmit', () => {
     await processQuickSubmit(db, baseInput);
     expect(rpc).toHaveBeenCalledWith('increment_player_xp',
       expect.objectContaining({ p_player_id: 'u1', p_xp_amount: expect.any(Number) }));
+  });
+
+  it('grants XP with the service client, never with the player session', async () => {
+    const session = makeDb();
+    const service = makeDb();
+    await submitRound(session.db, baseInput, service.db);
+    expect(session.rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+    expect(service.rpc).toHaveBeenCalledWith('increment_player_xp', expect.objectContaining({ p_player_id: 'u1' }));
   });
 
   it('reports the XP the RPC granted after caps, and the new total', async () => {
@@ -209,12 +234,58 @@ describe('processQuickSubmit — one reward per round', () => {
     expect(out.scorePct).toBe(68);
   });
 
+  it('a round another request saved a moment ago pays nothing and answers like a repeat', async () => {
+    const { db, rpc, chain } = makeDb();
+    chain.insert.mockReturnValueOnce({
+      select: () => ({ single: async () => ({ data: null, error: { code: '23505', message: 'duplicate key' } }) }),
+    });
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out).toMatchObject({ coins: 0, xp: 0, luck: null, scorePct: 68, percentileToday: 73 });
+    expect(vi.mocked(awardCoinsServer)).not.toHaveBeenCalled();
+    expect(savePlayerWord).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+  });
+
   it('a result within 20 seconds of the last one pays nothing', async () => {
     const { db, chain } = makeDb('row-1', [{ count: 0, error: null }, { count: 1, error: null }]);
     const out = await processQuickSubmit(db, baseInput);
     expect(out.coins).toBe(0);
     expect(chain.insert).not.toHaveBeenCalled();
     expect(chain.gt).toHaveBeenCalledWith('created_at', expect.any(String));
+  });
+
+  const tenBoards = (db: never) =>
+    Promise.all(Array.from({ length: 10 }, (_, i) => processQuickSubmit(db, { ...baseInput, seed: `s${i}` })));
+
+  it('pays one of ten different boards sent at the same moment', async () => {
+    claims.up = true;
+    const { db, chain } = makeDb();
+    const rounds = await tenBoards(db);
+    expect(rounds.filter((r) => r.coins > 0)).toHaveLength(1);
+    expect(vi.mocked(awardCoinsServer)).toHaveBeenCalledTimes(1);
+    expect(chain.insert).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves the decision to the saved rounds while Redis is away', async () => {
+    const { db } = makeDb();
+    expect((await tenBoards(db)).filter((r) => r.coins > 0)).toHaveLength(10);
+    const after = makeDb('row-1', [{ count: 0, error: null }, { count: 1, error: null }]);
+    expect((await processQuickSubmit(after.db, baseInput)).coins).toBe(0);
+  });
+
+  it('a repeated board does not use up the pause', async () => {
+    claims.up = true;
+    const repeat = makeDb('row-1', [{ count: 1, error: null }, { count: 0, error: null }]);
+    await processQuickSubmit(repeat.db, baseInput);
+    expect((await processQuickSubmit(makeDb().db, { ...baseInput, seed: 'next' })).coins).toBeGreaterThan(0);
+  });
+
+  it.each(['23505', '57014'])('a round that could not be saved (%s) does not block the next one', async (code) => {
+    claims.up = true;
+    const failing = makeDb();
+    failing.chain.insert.mockReturnValueOnce({ select: () => ({ single: async () => ({ data: null, error: { code, message: 'x' } }) }) });
+    await processQuickSubmit(failing.db, baseInput).catch(() => undefined);
+    expect((await processQuickSubmit(makeDb().db, { ...baseInput, seed: 'next' })).coins).toBeGreaterThan(0);
   });
 
   it('a failed check still pays the round', async () => {

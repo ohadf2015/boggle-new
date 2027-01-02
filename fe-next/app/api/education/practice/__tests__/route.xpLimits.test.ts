@@ -58,8 +58,10 @@ vi.mock('@/lib/apiRateLimit', () => ({
 // the service-role client — RLS hides a classroom lesson from the student's
 // own session. See app/api/education/practice/lessons/route.ts.
 const mockAdmin = vi.fn();
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
 vi.mock('@/utils/supabase/admin', () => ({
-  createAdminClient: () => mockAdmin(),
+  createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; },
 }));
 
 import { NextRequest } from 'next/server';
@@ -96,7 +98,6 @@ function studentClient(practiceType = 'flashcard') {
   const existing = { id: SESSION, student_id: STUDENT, lesson_id: LESSON, practice_type: practiceType, completed_at: null };
   (createClient as unknown as Mock).mockResolvedValue({
     auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: STUDENT } }, error: null }) },
-    rpc,
     from(table: string) {
       if (table === 'student_lesson_progress') {
         return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), single: vi.fn().mockResolvedValue({ data: { current_streak: 0 }, error: null }) };
@@ -115,6 +116,7 @@ function studentClient(practiceType = 'flashcard') {
       return builder;
     },
   });
+  serviceRpc = rpc;
   return { writes, rpc };
 }
 

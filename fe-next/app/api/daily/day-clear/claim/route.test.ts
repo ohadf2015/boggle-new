@@ -37,6 +37,8 @@ interface Opts {
   admin?: boolean
   /** Today's bigger box was already opened. */
   perfectOpened?: boolean
+  /** The bigger box is saved between the first look and this claim. */
+  perfectOpensMeanwhile?: boolean
 }
 
 function setup(o: Opts = {}) {
@@ -53,7 +55,10 @@ function setup(o: Opts = {}) {
     classroom_memberships: o.edu === 'student' ? [{ classroom_id: 'class-1' }] : [],
     daily_all_clear_claims: o.perfectOpened ? [{ claim_date: '2026-11-03', coins: 60, xp: 100 }] : [],
   }
-  const insert = vi.fn().mockResolvedValue({ error: o.insertError ?? null })
+  const insert = vi.fn(async () => {
+    if (o.perfectOpensMeanwhile) extraRows.daily_all_clear_claims = [{ claim_date: '2026-11-03', coins: 60, xp: 100 }]
+    return { error: o.insertError ?? null }
+  })
   const delChain: any = { eq: vi.fn(() => delChain), then: (ok: any) => Promise.resolve({ error: null }).then(ok) }
   const del = vi.fn(() => delChain)
   const rpc = vi.fn().mockResolvedValue({ error: null })
@@ -89,6 +94,14 @@ describe('POST /api/daily/day-clear/claim', () => {
     const res = await POST(req())
     expect(res.status).toBe(400)
     expect(insert).not.toHaveBeenCalled()
+    expect(awardCoinsServer).not.toHaveBeenCalled()
+  })
+
+  it('pays nothing and closes again when the bigger box opened at the same moment', async () => {
+    const { insert, del } = setup({ perfectOpensMeanwhile: true })
+    expect((await POST(req())).status).toBe(409)
+    expect(insert).toHaveBeenCalledTimes(1)
+    expect(del).toHaveBeenCalledTimes(1)
     expect(awardCoinsServer).not.toHaveBeenCalled()
   })
 

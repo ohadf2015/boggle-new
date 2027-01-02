@@ -8,6 +8,7 @@ import { sendTelegramMessage, sendTelegramPhoto, escapeTelegramMarkdownV2, isTel
 import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { awardCoinsServer } from '@/backend/services/economy/awardCoins';
 import { getSupabaseAdmin } from '@/lib/admin/server';
+import { claimOnce } from '@/lib/server/claimOnce';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
 import { describeContext, parsePromptContext, PROMPTED_MIN_CHARS, REPORT_MIN_CHARS, type PromptContext } from '@/lib/feedback/promptContext';
@@ -283,6 +284,10 @@ export async function POST(request: NextRequest) {
 
     // Grant reward if qualified (best-effort, never block the response)
     let levelUp: ReturnType<typeof levelUpOf> = null;
+    // Reports sent at the same moment all see "not rewarded yet"; one of them gets the claim.
+    if (dbStored && shouldReward && fields.userId) {
+      shouldReward = (await claimOnce(`bug-report:${fields.userId}:${new Date().toISOString().slice(0, 10)}`, 2 * 24 * 60 * 60)) !== 'taken';
+    }
     if (dbStored && shouldReward && fields.userId) {
       try {
         if (supabase) levelUp = levelUpOf(await grantPlayerXp(supabase, fields.userId, BUG_REPORT_XP));

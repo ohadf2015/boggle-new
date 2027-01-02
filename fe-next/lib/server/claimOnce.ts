@@ -17,3 +17,8 @@ export async function claimOnce(key: string, ttlSec = 60 * 60 * 24 * 120): Promi
     return 'unavailable';
   }
 }
+
+/** Gives a claim back when nothing was paid for it. Left alone, it runs out by itself. */
+export async function releaseClaim(key: string): Promise<void> {
+  await getSharedRedisClient()?.del(`once:${key}`).catch(() => undefined);
+}

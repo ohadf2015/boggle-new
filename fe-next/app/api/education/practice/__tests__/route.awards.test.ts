@@ -35,7 +35,9 @@ vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
 const mockAdmin = vi.fn();
 const questBeta = vi.hoisted(() => ({ admin: true }));
 vi.mock('@/lib/education/questBetaAccess', () => ({ isQuestBetaUser: async () => questBeta.admin }));
-vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => mockAdmin() }));
+// XP is granted by the service client only; the student's session has no rpc.
+let serviceRpc: (...args: any[]) => any = async () => ({ data: null, error: null });
+vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => { const admin = mockAdmin(); return admin && { ...admin, rpc: serviceRpc }; } }));
 
 import { NextRequest } from 'next/server';
 import { PATCH } from '../route';
@@ -90,7 +92,6 @@ function studentClient({ xpError = false, sessionError = false, practiceType = '
   const writes: Array<Record<string, unknown>> = [];
   (createClient as unknown as Mock).mockResolvedValue({
     auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: STUDENT } }, error: null }) },
-    rpc,
     from(table: string) {
       if (table === 'student_lesson_progress') {
         return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), single: vi.fn().mockResolvedValue({ data: progress, error: null }) };
@@ -111,6 +112,7 @@ function studentClient({ xpError = false, sessionError = false, practiceType = '
       return b;
     },
   });
+  serviceRpc = rpc;
   return { rpc };
 }
 

@@ -112,6 +112,7 @@ function setupSupabase(wordCountTarget: number) {
         })),
         update: vi.fn((patch: Record<string, unknown>) => ({
           eq: vi.fn(() => ({
+            is: vi.fn().mockReturnThis(),
             select: vi.fn(() => ({
               single: vi.fn().mockResolvedValue({
                 data: { ...existingSession, ...patch },
