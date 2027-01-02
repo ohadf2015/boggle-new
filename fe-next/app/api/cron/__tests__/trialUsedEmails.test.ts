@@ -31,6 +31,7 @@ vi.mock('@/utils/logger', () => ({ default: { log: vi.fn(), error: vi.fn(), debu
 import { POST as day2 } from '../teacher-day2-value/route';
 import { POST as digest } from '../teacher-weekly-digest/route';
 import { POST as expiry } from '../teacher-polar-trial-expiry/route';
+import { teacherPolarTrialExpiry } from '@/lib/email/templates/teacherPolarTrialExpiry';
 import { polarTrialUsed } from '@/lib/education/pro/polarTrialUsed';
 
 const HOUR = 3_600_000;
@@ -99,9 +100,8 @@ describe('teacher emails use the same trial rule as the plan page', () => {
 
   it('Given plans that ended yesterday, Then only a teacher whose trial began gets the trial-expiry email', async () => {
     endPlans(NAMES);
-    expect(await run(expiry, ({ subject }) => subject)).toEqual({
-      used: 'Your Teacher Pro trial ends today', recorded: 'Your Teacher Pro trial ends today',
-    });
+    const { subject: first } = teacherPolarTrialExpiry({ full_name: '', locale: 'en', bucket: 't-0', trialExpiresAt: ago(24) });
+    expect(await run(expiry, ({ subject }) => subject)).toEqual({ used: first, recorded: first });
   });
 
   it('Given an expiry email that was sent by mistake before, Then it is not proof of a trial and no follow-up goes out', async () => {
