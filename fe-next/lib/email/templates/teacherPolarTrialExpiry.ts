@@ -73,10 +73,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `Hi ${n},`,
     buckets: {
       't-0': {
-        subject: () => 'Your Teacher Pro trial ends today',
-        preheader: 'Last day of the trial. Here is what happens next.',
-        headline: 'Last day of your trial',
-        lead: (date) => `Your Teacher Pro trial ends today, ${date}.`,
+        subject: () => 'Your Teacher Pro trial has ended',
+        preheader: 'The trial is over. Here is what happens next.',
+        headline: 'Your trial has ended',
+        lead: (date) => `Your Teacher Pro trial ended on ${date}.`,
         cta: 'Keep Teacher Pro',
       },
       't+3': {
@@ -120,10 +120,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `שלום ${n},`,
     buckets: {
       't-0': {
-        subject: () => 'תקופת הניסיון של Teacher Pro מסתיימת היום',
-        preheader: 'היום האחרון של הניסיון. ככה זה ממשיך.',
-        headline: 'היום האחרון של הניסיון',
-        lead: (date) => `תקופת הניסיון של Teacher Pro מסתיימת היום, ${date}.`,
+        subject: () => 'תקופת הניסיון של Teacher Pro הסתיימה',
+        preheader: 'הניסיון הסתיים. ככה זה ממשיך.',
+        headline: 'תקופת הניסיון שלך הסתיימה',
+        lead: (date) => `תקופת הניסיון של Teacher Pro הסתיימה ב-${date}.`,
         cta: 'להמשיך עם Teacher Pro',
       },
       't+3': {
@@ -167,10 +167,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `Hej ${n},`,
     buckets: {
       't-0': {
-        subject: () => 'Din provperiod med Teacher Pro tar slut i dag',
-        preheader: 'Sista dagen av provperioden. Så här fortsätter det.',
-        headline: 'Sista dagen av din provperiod',
-        lead: (date) => `Din provperiod med Teacher Pro tar slut i dag, ${date}.`,
+        subject: () => 'Din provperiod med Teacher Pro har tagit slut',
+        preheader: 'Provperioden är slut. Så här fortsätter det.',
+        headline: 'Din provperiod är slut',
+        lead: (date) => `Din provperiod med Teacher Pro tog slut den ${date}.`,
         cta: 'Behåll Teacher Pro',
       },
       't+3': {
@@ -214,10 +214,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `${n} 様`,
     buckets: {
       't-0': {
-        subject: () => 'Teacher Pro の無料体験は本日で終了します',
-        preheader: '無料体験の最終日です。このあとの流れをご案内します。',
-        headline: '無料体験は本日が最終日です',
-        lead: (date) => `Teacher Pro の無料体験は本日 ${date} で終了します。`,
+        subject: () => 'Teacher Pro の無料体験が終了しました',
+        preheader: '無料体験が終了しました。このあとの流れをご案内します。',
+        headline: '無料体験が終了しました',
+        lead: (date) => `Teacher Pro の無料体験は ${date} に終了しました。`,
         cta: 'Teacher Pro を続ける',
       },
       't+3': {
@@ -258,10 +258,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `Hola, ${n}:`,
     buckets: {
       't-0': {
-        subject: () => 'Tu prueba de Teacher Pro termina hoy',
-        preheader: 'Es el último día de la prueba. Te cuento qué pasa ahora.',
-        headline: 'Último día de tu prueba',
-        lead: (date) => `Tu prueba de Teacher Pro termina hoy, ${date}.`,
+        subject: () => 'Tu prueba de Teacher Pro ha terminado',
+        preheader: 'La prueba ha terminado. Te cuento qué pasa ahora.',
+        headline: 'Tu prueba ha terminado',
+        lead: (date) => `Tu prueba de Teacher Pro terminó el ${date}.`,
         cta: 'Seguir con Teacher Pro',
       },
       't+3': {
@@ -305,10 +305,10 @@ const COPY: Record<TeacherLocale, Copy> = {
     greeting: (n) => `Здравствуйте, ${n}!`,
     buckets: {
       't-0': {
-        subject: () => 'Пробный период Teacher Pro заканчивается сегодня',
-        preheader: 'Сегодня последний день пробного периода. Рассказываю, что будет дальше.',
-        headline: 'Последний день пробного периода',
-        lead: (date) => `Ваш пробный период Teacher Pro заканчивается сегодня, ${date}.`,
+        subject: () => 'Пробный период Teacher Pro закончился',
+        preheader: 'Пробный период закончился. Рассказываю, что будет дальше.',
+        headline: 'Ваш пробный период закончился',
+        lead: (date) => `Пробный период Teacher Pro закончился ${date}.`,
         cta: 'Оставить Teacher Pro',
       },
       't+3': {

@@ -23,7 +23,7 @@ import { withCronLock } from '@/backend/redis/locking';
 /**
  * POST /api/cron/teacher-polar-trial-expiry
  *
- * Daily: Polar Teacher Pro t-0 (ends today), t+3, and t+14 / t+30 win-back
+ * Daily: Polar Teacher Pro t-0 (just ended), t+3, and t+14 / t+30 win-back
  * emails, linking at /teacher/upgrade. Unsubscribed teachers are skipped. Distinct from teacher-polar-trial-day10 (4–1 days left)
  * and teacher-trial-reminders (access-trial clock).
  *
