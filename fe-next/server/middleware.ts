@@ -404,6 +404,9 @@ export function requestTimeout(): RequestHandler {
   const isDev = process.env.NODE_ENV !== 'production';
 
   return (req: Request, res: Response, next: NextFunction): void => {
+    // API responses carry eleven close listeners by design, one over Node's default.
+    res.setMaxListeners(20);
+
     // Skip timeout for routes with custom timeout handling
     const hasCustomTimeout = ROUTES_WITH_CUSTOM_TIMEOUT.some(route =>
       req.path.startsWith(route)
@@ -425,8 +428,6 @@ export function requestTimeout(): RequestHandler {
       }
     }, timeout);
 
-    // API responses carry eleven close listeners by design, one over Node's default.
-    res.setMaxListeners(20);
     res.on('finish', () => clearTimeout(timer));
     res.on('close', () => clearTimeout(timer));
 
