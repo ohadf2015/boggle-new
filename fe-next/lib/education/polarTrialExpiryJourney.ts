@@ -3,7 +3,7 @@
  *
  * Distinct from `trialReminders.ts` (access-trial t-3/t-0/t+3) and from
  * `polarTrialDayBefore.ts` (live trial, the day before the charge). This clock is the Polar
- * card trial at/after the instant it ends: t-0 (ends today / just
+ * card trial at/after the instant it ends: t-0 (just
  * lapsed), t+3, and the t+14 / t+30 "your classes are still here" win-back. It never returns a bucket while days remain.
  *
  * Pure so the schedule is testable without a DB or an email provider.
@@ -50,8 +50,7 @@ export function polarTrialExpiryUpgradeUrl(locale: string, bucket: PolarTrialExp
 /**
  * The one Polar expiry email to send now, or null.
  *
- * Threshold-based: a missed cron day still sends the latest due bucket, never
- * a now-false "ends today" after t+3 is the honest message.
+ * Threshold-based: a missed cron day still sends only the latest due bucket.
  */
 export function pickPolarTrialExpiryJourney(args: PolarTrialExpirySignals): PolarTrialExpiryBucket | null {
   if ((args.source || 'polar') === 'admin_grant') return null;

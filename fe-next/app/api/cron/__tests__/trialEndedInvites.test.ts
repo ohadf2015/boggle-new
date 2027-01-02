@@ -70,7 +70,7 @@ async function runDaily(first: number, last: number) {
 }
 
 const JOURNEY = [
-  'day 0: Your Teacher Pro trial ends today',
+  'day 0: Your Teacher Pro trial has ended',
   'day 3: Want your Teacher Pro reports back?',
   'day 14: Your classes are still here',
   'day 30: Your classes are still waiting',

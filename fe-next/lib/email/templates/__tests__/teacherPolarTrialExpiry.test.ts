@@ -11,7 +11,7 @@ describe('teacherPolarTrialExpiry', () => {
       bucket: 't-0',
       trialExpiresAt: '2026-10-15T00:00:00.000Z',
     });
-    expect(subject.toLowerCase()).toContain('today');
+    expect(subject).toBe('Your Teacher Pro trial has ended');
     expect(html).toContain(escapeHtml(polarTrialExpiryUpgradeUrl('en', 't-0')));
     expect(html).toContain('Maya');
     expect(html).toContain('$9');
@@ -110,6 +110,28 @@ describe('teacherPolarTrialExpiry', () => {
   });
 });
 
+describe('the first email, which always arrives after the trial ended', () => {
+  // The job never sends it before the stored end, and it can arrive a day later.
+  it.each([
+    ['en', 'Your Teacher Pro trial has ended', 'ended on', /today|last day|ends/i],
+    ['he', 'תקופת הניסיון של Teacher Pro הסתיימה', 'הסתיימה ב-', /היום האחרון|מסתיימת/],
+    ['sv', 'Din provperiod med Teacher Pro har tagit slut', 'tog slut den', /i dag|sista dagen/i],
+    ['ja', 'Teacher Pro の無料体験が終了しました', 'に終了しました', /本日|最終日/],
+    ['es', 'Tu prueba de Teacher Pro ha terminado', 'terminó el', /hoy|último día/i],
+    ['ru', 'Пробный период Teacher Pro закончился', 'закончился', /сегодня|последний день/i],
+  ] as const)('%s says the trial ended, never that it ends today', (locale, subjectLine, ended, running) => {
+    const { subject, html } = teacherPolarTrialExpiry({ full_name: 'Maya', locale, bucket: 't-0', trialExpiresAt: '2026-10-15T12:00:00.000Z' });
+    const date = new Date('2026-10-15T12:00:00.000Z').toLocaleDateString(
+      { en: 'en-US', he: 'he-IL', sv: 'sv-SE', ja: 'ja-JP', es: 'es-ES', ru: 'ru-RU' }[locale],
+      { year: 'numeric', month: 'long', day: 'numeric' },
+    );
+    expect(subject).toBe(subjectLine);
+    expect(html).toContain(ended);
+    expect(html).toContain(date);
+    expect(`${subject} ${html.replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')}`).not.toMatch(running);
+  });
+});
+
 describe('teacherPolarTrialExpiry neo layout', () => {
   const buckets = ['t-0', 't+3', 't+14', 't+30'] as const;
   it.each(['en', 'he'] as const)('%s renders every bucket on the neo layout without em-dashes', (locale) => {
@@ -125,7 +147,7 @@ describe('teacherPolarTrialExpiry neo layout', () => {
     }
   });
 
-  it('the last-day email shows the hourglass', () => {
+  it('the first email shows the hourglass', () => {
     const { html } = teacherPolarTrialExpiry({ full_name: 'Maya', locale: 'en', bucket: 't-0', trialExpiresAt: '2026-10-15T00:00:00.000Z' });
     expect(html).toContain('/email/art/hourglass.png');
   });
