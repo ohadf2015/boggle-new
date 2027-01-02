@@ -20,6 +20,9 @@ export function getAssetUrl(path: string): string {
   if (!base || !path) return path;
   // Already an absolute / non-origin URL — leave it (idempotent, safe to wrap twice).
   if (/^(https?:|data:|blob:)/.test(path)) return path;
+  // The build uploads only music, sounds, videos and showcase3d to the CDN.
+  // Holiday tracks stay in the app image, which already serves these files.
+  if (/^\/?audio\/holidays\//.test(path)) return path;
   const cleanBase = base.replace(/\/+$/, '');
   const cleanPath = path.replace(/^\/+/, '');
   return `${cleanBase}/${cleanPath}`;
