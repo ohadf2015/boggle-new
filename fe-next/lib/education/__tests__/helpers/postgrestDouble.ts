@@ -47,9 +47,18 @@ export function postgrestDouble(tables: Record<string, TableSeed>) {
       in: (c: string, vs: unknown[]) => { filters.push((r) => vs.includes(r[c])); return q; },
       gte: (c: string, v: unknown) => { filters.push((r) => r[c] != null && String(r[c]) >= String(v)); return q; },
       lt: (c: string, v: unknown) => { filters.push((r) => r[c] != null && String(r[c]) < String(v)); return q; },
-      not: (c: string, _op: string, _v: unknown) => { filters.push((r) => r[c] != null); return q; },
+      not: (c: string, op: string, v: unknown) => {
+        if (op === 'like') {
+          const prefix = String(v).replace(/%$/, '');
+          filters.push((r) => r[c] != null && !String(r[c]).startsWith(prefix));
+        } else filters.push((r) => r[c] != null);
+        return q;
+      },
       is: (c: string, v: unknown) => { filters.push((r) => (r[c] ?? null) === v); return q; },
-      contains: () => q,
+      contains: (c: string, part: Row) => {
+        filters.push((r) => Object.entries(part).every(([k, v]) => (r[c] as Row | null | undefined)?.[k] === v));
+        return q;
+      },
       order: (c: string) => { orderCols.push(c); return q; },
       range: (a: number, b: number) => { win = [a, b]; return q; },
       limit: (n: number) => { win = [0, n - 1]; return q; },

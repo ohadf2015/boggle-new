@@ -1,6 +1,7 @@
 // Every read throws: a digest built on a missing subscription read pitches Pro to a paying teacher.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { fetchInChunks, fetchPaged, type Result } from './pro/fetchAll';
+import { fetchTrialBeganRows } from './pro/polarTrialUsed';
 import { isMachineRequest } from './teacherFunnel';
 import { polarTrialDaysLeft } from './polarTrial';
 import { proUserIdsFrom } from './proGrant';
@@ -78,9 +79,7 @@ export async function loadWeeklyDigestInputs(sb: Db, now: number): Promise<Weekl
     fetchInChunks<{ user_id: string; tier: string; status: string; current_period_end: string | null }>(
       sb, 'subscriptions', 'id, user_id, tier, status, source, current_period_end, provider_event_at', 'user_id', teacherIds,
     ),
-    fetchInChunks<{ user_id: string }>(sb, 'subscription_events', 'id, user_id', 'user_id', teacherIds, [
-      { op: 'contains', column: 'payload', value: { trial: true } },
-    ]),
+    fetchTrialBeganRows(sb, teacherIds),
   ]);
 
   // The teacher's own preview seat and a rehearsal phone are not students.

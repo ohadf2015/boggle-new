@@ -219,8 +219,3 @@ export function isTrialConvertedEvent(eventType: string): boolean {
     || eventType === 'subscription.active'
     || eventType.startsWith('order.');
 }
-
-/** True when a stored Polar webhook marks that this teacher already started a Polar trial. */
-export function eventMarksPolarTrial(payload: unknown): boolean {
-  return !!payload && typeof payload === 'object' && (payload as { trial?: unknown }).trial === true;
-}

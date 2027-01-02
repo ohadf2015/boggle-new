@@ -8,7 +8,6 @@ import {
   DAY2_KIND,
   DAY2_MAX_HOURS,
   DAY2_PERIOD,
-  eventMarksPolarTrial,
   isTrialConvertedEvent,
   planDay2ValueEmails,
   type Day2Classroom,
@@ -16,6 +15,7 @@ import {
   type Day2Session,
   type Day2Teacher,
 } from '@/lib/education/day2ValueEmail';
+import { showsTrialBegan } from '@/lib/education/pro/polarTrialUsed';
 import { claimSend, loadLedger, releaseSend, writeHeartbeat } from '@/lib/education/lifecycleLedger';
 import { proUserIdsFrom, type SubscriptionRowLike } from '@/lib/education/proGrant';
 import { fetchInChunks, fetchPaged } from '@/lib/education/pro/fetchAll';
@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
         testUserIds: new Set(profiles.data.filter((row) => row.is_test_account).map((row) => row.id)),
         pastDueUserIds: new Set(subs.data.filter((row) => row.status === 'past_due').map((row) => row.user_id)),
         trialUsedUserIds: new Set([
-          ...events.data.filter((row) => eventMarksPolarTrial(row.payload)).map((row) => row.user_id),
+          ...events.data.filter((row) => showsTrialBegan(row)).map((row) => row.user_id),
           ...subs.data.filter((row) => row.status === 'trialing' && row.tier === 'pro').map((row) => row.user_id),
         ]),
         liveAccessTrialUserIds: new Set(

@@ -11,6 +11,7 @@ import {
   pickPolarTrialExpiryJourney,
   type PolarTrialExpiryBucket,
 } from '@/lib/education/polarTrialExpiryJourney';
+import { showsTrialBegan } from '@/lib/education/pro/polarTrialUsed';
 import { fetchTeacherActivityRows, summarizeTeacherWeek } from '@/lib/education/teacherWeekStats';
 import type { TeacherLocale } from '@/lib/education/types';
 import {
@@ -58,14 +59,6 @@ const LOCALES: TeacherLocale[] = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
 
 function asLocale(raw: string | null | undefined): TeacherLocale {
   return LOCALES.includes(raw as TeacherLocale) ? (raw as TeacherLocale) : 'en';
-}
-
-function trialUsedFromEvents(events: EventRow[]): boolean {
-  return events.some((e) => {
-    if (e.event_type === 'polar_trial_day10_sent' || e.event_type === EXPIRY_EVENT) return true;
-    if (e.payload?.trial === true) return true;
-    return e.event_type.includes('trial');
-  });
 }
 
 const KNOWN_BUCKETS = new Set<string>(POLAR_TRIAL_EXPIRY_BUCKETS);
@@ -165,7 +158,7 @@ export async function POST(request: NextRequest) {
           status: sub.status,
           source: sub.source,
           currentPeriodEnd: sub.current_period_end,
-          trialUsed: trialUsedFromEvents(events),
+          trialUsed: events.some(showsTrialBegan),
           alreadySent: bucketsAlreadySent(events),
           nowMs: now,
         });

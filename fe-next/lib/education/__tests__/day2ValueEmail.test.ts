@@ -6,7 +6,6 @@ import {
   day2CheckoutOffer,
   day2ReportUrl,
   day2UpgradeUrl,
-  eventMarksPolarTrial,
   isTrialConvertedEvent,
   planDay2ValueEmails,
   type Day2Classroom,
@@ -138,15 +137,6 @@ describe('day2CheckoutOffer', () => {
     expect(day2CheckoutOffer({ isPro: true })).toBe('none');
     expect(day2CheckoutOffer({ isLiveAccessTrial: true, trialUsed: false })).toBe('none');
     expect(day2CheckoutOffer({ isPastDue: true, trialUsed: true })).toBe('none');
-  });
-});
-
-describe('eventMarksPolarTrial', () => {
-  it('reads the stored Polar trial marker and does not invent one', () => {
-    expect(eventMarksPolarTrial({ trial: true })).toBe(true);
-    expect(eventMarksPolarTrial({ trial: false })).toBe(false);
-    expect(eventMarksPolarTrial({})).toBe(false);
-    expect(eventMarksPolarTrial(null)).toBe(false);
   });
 });
 
