@@ -5185,6 +5185,8 @@ const en = {
     "deleteAccountConfirmButton": "Permanently delete account",
     "deleteAccountDeleting": "Deleting...",
     "deleteAccountError": "Couldn't delete your account. Try again.",
+    "deleteAccountPlanNotEnded": "Your account was not deleted. We couldn't confirm that your paid plan has ended, so we stopped. Try again in a few minutes.",
+    "deleteAccountPlanEnded": "Your paid plan has ended and won't renew, but we couldn't delete your account. Try again.",
     "teacherDeleteImpactTitle": "Your classroom goes with this account",
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} and their reports will be permanently deleted.",
     "teacherDeleteNoun": {
@@ -5203,7 +5205,7 @@ const en = {
     "teacherDeleteStopEmailsFallbackLink": "Or unsubscribe from the email page",
     "teacherDeleteKeepFree": "Keep your account, pay nothing",
     "teacherDeleteKeepFreeHint": "Nothing renews, so nothing is charged. Your classes stay saved.",
-    "teacherDeleteProActiveNote": "Pro renews automatically — manage or cancel it in your billing portal first.",
+    "teacherDeleteProActiveNote": "Your Pro plan renews automatically. If you delete your account, it ends right away.",
     "teacherDeleteProActiveLink": "Open billing portal",
     "teacherDeleteOneClass": {
       "oneClass": "Delete your class instead",

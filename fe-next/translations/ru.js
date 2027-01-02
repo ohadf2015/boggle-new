@@ -17343,6 +17343,8 @@ const ru = {
     "deleteAccountConfirmButton": "Навсегда удалить аккаунт",
     "deleteAccountDeleting": "Удаление...",
     "deleteAccountError": "Не удалось удалить аккаунт. Попробуйте ещё раз.",
+    "deleteAccountPlanNotEnded": "Аккаунт не удалён. Мы не смогли убедиться, что ваша платная подписка завершена, и остановились. Попробуйте ещё раз через несколько минут.",
+    "deleteAccountPlanEnded": "Платная подписка завершена и не продлится, но удалить аккаунт не удалось. Попробуйте ещё раз.",
     "teacherDeleteImpactTitle": "Ваш класс удалится вместе с аккаунтом",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} и их отчёты будут удалены навсегда.",
@@ -17362,7 +17364,7 @@ const ru = {
     "teacherDeleteStopEmailsFallbackLink": "Или отпишитесь на странице почты",
     "teacherDeleteKeepFree": "Оставьте аккаунт, платить не нужно",
     "teacherDeleteKeepFreeHint": "Ничего не продлевается, поэтому ничего не спишется. Классы останутся сохранены.",
-    "teacherDeleteProActiveNote": "Pro продлевается автоматически — сначала управляйте или отмените его в платёжном портале.",
+    "teacherDeleteProActiveNote": "Подписка Pro продлевается автоматически. Если удалить аккаунт, она закончится сразу.",
     "teacherDeleteProActiveLink": "Открыть платёжный портал",
     "teacherDeleteOneClass": {
       "oneClass": "Удалить ваш класс вместо этого",

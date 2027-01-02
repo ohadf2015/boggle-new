@@ -123,6 +123,29 @@ export function refundRevokeFailedNotice(p: { email?: string | null; subscriptio
   };
 }
 
+/** No address in these two: the person asked to be deleted. */
+export function planNotEndedNotice(p: { userId: string }): AdminNotice {
+  return {
+    kind: 'pro_plan_end_failed',
+    severity: 'high',
+    title: 'Account deletion is waiting: the plan could not be ended in Polar',
+    body: join([`user ${p.userId}`, 'nothing was deleted', 'check Polar and the access token, then the customer can delete again']),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:plan-end-failed:${p.userId}`,
+  };
+}
+
+export function planWithoutAccountNotice(p: { subscriptionId: string }): AdminNotice {
+  return {
+    kind: 'pro_plan_without_account',
+    severity: 'high',
+    title: 'Polar reports a live plan or payment for a deleted account',
+    body: join([p.subscriptionId, 'end it in Polar and refund a charge made after the deletion']),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:no-account:${p.subscriptionId}`,
+  };
+}
+
 export function retentionRequestNotice(p: {
   offer: 'pause' | 'discount';
   status: string;

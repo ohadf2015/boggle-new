@@ -402,3 +402,10 @@ export async function deleteUserWithRetry(
 
   return { ok: false, alreadyDeleted: false, attempts: maxAttempts, error: lastError };
 }
+
+/** The translated text for a deletion that stopped because of a paid plan, or null. */
+export function deletePlanMessage(code: unknown, t: (key: string) => string): string | null {
+  if (code === 'plan_not_ended') return t('settings.deleteAccountPlanNotEnded');
+  if (code === 'plan_ended_account_kept') return t('settings.deleteAccountPlanEnded');
+  return null;
+}

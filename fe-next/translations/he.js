@@ -5588,6 +5588,8 @@ const he = {
     "deleteAccountConfirmButton": "מחיקת חשבון לצמיתות",
     "deleteAccountDeleting": "מוחק...",
     "deleteAccountError": "מחיקת החשבון נכשלה. נסו שוב.",
+    "deleteAccountPlanNotEnded": "החשבון לא נמחק. לא הצלחנו לוודא שהמינוי בתשלום הסתיים, ולכן עצרנו. נסו שוב בעוד כמה דקות.",
+    "deleteAccountPlanEnded": "המינוי בתשלום הסתיים ולא יתחדש, אבל מחיקת החשבון נכשלה. נסו שוב.",
     "teacherDeleteImpactTitle": "הכיתה שלך נמחקת יחד עם החשבון",
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} והדוחות שלהם יימחקו לצמיתות.",
     "teacherDeleteNoun": {
@@ -5606,7 +5608,7 @@ const he = {
     "teacherDeleteStopEmailsFallbackLink": "או דרך דף ביטול המנוי",
     "teacherDeleteKeepFree": "להשאיר את החשבון בלי לשלם",
     "teacherDeleteKeepFreeHint": "שום דבר לא מתחדש, ולכן אין חיוב. הכיתות נשארות שמורות.",
-    "teacherDeleteProActiveNote": "Pro מתחדש אוטומטית — נהלו או בטלו קודם בפורטל החיוב.",
+    "teacherDeleteProActiveNote": "מינוי ה-Pro מתחדש אוטומטית. אם תמחקו את החשבון, הוא יסתיים מיד.",
     "teacherDeleteProActiveLink": "פתיחת פורטל החיוב",
     "teacherDeleteOneClass": {
       "oneClass": "למחוק את הכיתה במקום",

@@ -5570,6 +5570,8 @@ const ja = {
     "deleteAccountConfirmButton": "アカウントを完全に削除",
     "deleteAccountDeleting": "削除中...",
     "deleteAccountError": "アカウントの削除に失敗しました。もう一度お試しください。",
+    "deleteAccountPlanNotEnded": "アカウントは削除されていません。有料プランの終了を確認できなかったため、処理を中止しました。数分後にもう一度お試しください。",
+    "deleteAccountPlanEnded": "有料プランは終了し、今後更新されませんが、アカウントを削除できませんでした。もう一度お試しください。",
     "teacherDeleteImpactTitle": "このアカウントを削除するとクラスも失われます",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}、{students} {studentNoun}、{rounds} {roundNoun}とそのレポートは完全に削除されます。",
@@ -5589,7 +5591,7 @@ const ja = {
     "teacherDeleteStopEmailsFallbackLink": "またはメールページから解除",
     "teacherDeleteKeepFree": "アカウントを残しても料金はかかりません",
     "teacherDeleteKeepFreeHint": "更新がないため、請求もありません。クラスは保存されたままです。",
-    "teacherDeleteProActiveNote": "Proは自動更新されます — 先に請求ポータルで管理または解約してください。",
+    "teacherDeleteProActiveNote": "Proプランは自動更新されます。アカウントを削除すると、プランはすぐに終了します。",
     "teacherDeleteProActiveLink": "請求ポータルを開く",
     "teacherDeleteOneClass": {
       "oneClass": "代わりにクラスを削除",

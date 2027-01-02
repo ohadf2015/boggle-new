@@ -9,7 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { signOut } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import { useDeleteImpact } from '@/lib/account/useDeleteImpact';
-import { EMPTY_DELETE_IMPACT, type TeacherDeleteReason } from '@/lib/account/deleteAccountImpact';
+import { deletePlanMessage, EMPTY_DELETE_IMPACT, type TeacherDeleteReason } from '@/lib/account/deleteAccountImpact';
 import { trackTeacherDeleteConfirmed } from '@/lib/education/teacherDeleteTelemetry';
 import TeacherDeleteInterstitial from './TeacherDeleteInterstitial';
 import DeleteReasonPicker from './DeleteReasonPicker';
@@ -52,7 +52,7 @@ export default function DeleteAccountSection({ isDarkMode }: DeleteAccountSectio
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || t('settings.deleteAccountError'));
+        setError(deletePlanMessage(data.code, t) || data.error || t('settings.deleteAccountError'));
         setIsDeleting(false);
         return;
       }
