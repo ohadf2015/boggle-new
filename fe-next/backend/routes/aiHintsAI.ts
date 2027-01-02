@@ -8,6 +8,7 @@ import { z } from 'zod';
 import logger from '../utils/logger';
 import { LANGUAGE_CONFIG, type HintGenerationResponse } from './aiHintsShared';
 import type { GenAIModel, GenAIContentResult } from '@/lib/ai-service/client';
+import { GOOGLE_AI_ON } from '@/lib/ai-service/googleAiSwitch';
 
 interface GoogleCredentials {
   project_id: string;
@@ -52,7 +53,7 @@ function parseGoogleCredentials(): GoogleCredentials | null {
 
 let geminiModel: GenAIModel | null = null;
 
-const credentials = parseGoogleCredentials();
+const credentials = GOOGLE_AI_ON ? parseGoogleCredentials() : null;
 if (credentials) {
   try {
     const modelName = process.env.VERTEX_AI_MODEL || 'gemini-1.5-flash-002';

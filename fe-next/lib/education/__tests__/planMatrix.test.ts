@@ -1,10 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PLAN_MATRIX_ROWS } from '../planMatrix';
 import { FREE_TIER_LIMITS, PRO_LIMITS } from '../freeTierLimits';
 import { getTierConfig } from '../tierConfig';
 import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
 // @ts-expect-error — translations are untyped .js bundles
 import { en } from '../../../translations/en';
+
+// The AI tools as they are when Google billing is on.
+vi.mock('@/lib/ai-service/googleAiSwitch', () => ({ GOOGLE_AI_ON: true }));
 
 /**
  * The plan matrix is the FOURTH surface in this app describing the same two tiers — after
