@@ -17,6 +17,7 @@ import { resolveSharedCheckoutTrial, isAtCapCheckoutPlacement } from '@/lib/educ
 import { entrySourceTag } from '@/lib/education/pro/upgradeEntry';
 import { liveProviderSubscription } from '@/lib/education/pro/liveProviderSubscription';
 import { getYearProductId } from '@/lib/education/pro/yearWebhook';
+import { polarTrialUsed } from '@/lib/education/pro/polarTrialUsed';
 import {
   resolveCheckoutAnalyticsIdentity,
   withAnalyticsIdentity,
@@ -89,14 +90,7 @@ async function polarTrialBlocked(userId: string): Promise<boolean> {
       .eq('user_id', userId)
       .maybeSingle();
     if (sub && resolveProEntitlement(sub, Date.now()).hasPro) return true;
-    const { data: events, error } = await admin
-      .from('subscription_events')
-      .select('id')
-      .eq('user_id', userId)
-      .contains('payload', { trial: true })
-      .limit(1);
-    if (error) return false;
-    return Array.isArray(events) && events.length > 0;
+    return await polarTrialUsed(userId);
   } catch (err) {
     logger.warn('Polar trial eligibility lookup failed:', err);
     return false;

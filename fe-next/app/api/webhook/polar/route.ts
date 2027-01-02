@@ -171,6 +171,13 @@ function trialMarker(data: WebhookPayload): { trial: boolean; trial_end: string 
   return { trial: trialing || metaTrial || trialEnd !== null, trial_end: trialEnd }
 }
 
+/** A trial checkout carries the trial marker from the moment it is opened; the trial begins with a finished checkout or a live subscription. */
+function trialBegan(eventType: string, payload: WebhookPayload): boolean {
+  if (eventType.startsWith('checkout.')) return isCheckoutSuccess(eventType, payload)
+  const status = payload?.data?.status
+  return status !== 'incomplete' && status !== 'incomplete_expired'
+}
+
 export async function POST(request: NextRequest) {
   let payload: WebhookPayload = null
   try {
@@ -321,7 +328,7 @@ export async function POST(request: NextRequest) {
       userId,
       eventType,
       subscriptionId: String(payload?.data?.id ?? ''),
-      payload: { event_type: eventType, user_id: userId, trial: marker.trial, trial_end: marker.trial_end, ...(payload?.data?.cancel_at_period_end === true ? { cancel_at_period_end: true } : {}), ...polarRevenueProps(payload?.data), ...polarCancelRecord(payload?.data) },
+      payload: { event_type: eventType, user_id: userId, trial: marker.trial && trialBegan(eventType, payload), trial_end: marker.trial_end, ...(payload?.data?.cancel_at_period_end === true ? { cancel_at_period_end: true } : {}), ...polarRevenueProps(payload?.data), ...polarCancelRecord(payload?.data) },
     })
 
     return NextResponse.json({ received: true })

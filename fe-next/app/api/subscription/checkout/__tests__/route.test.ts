@@ -19,7 +19,8 @@ vi.mock('@/utils/supabase/admin', () => ({
       select: () => ({
         eq: () => ({
           maybeSingle: () => maybeSingle(),
-          contains: () => ({ limit: () => limitEvents() }),
+          contains: () => ({ not: () => ({ limit: () => limitEvents() }) }),
+          in: () => ({ limit: async () => ({ data: [], error: null }) }),
         }),
       }),
     }),
