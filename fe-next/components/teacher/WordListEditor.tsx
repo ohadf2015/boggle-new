@@ -3,6 +3,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWordIntegration } from '@/hooks/useWordIntegration';
+import { GOOGLE_AI_ON } from '@/lib/ai-service/googleAiSwitch';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -285,7 +286,7 @@ export default function WordListEditor({
               {confirmClear ? t('teacher.lesson.clearAllConfirm', { count: words.length }) : t('teacher.lesson.clearAll')}
             </Button>
           )}
-          {showAiFill && incompleteWords.length > 0 && (
+          {GOOGLE_AI_ON && showAiFill && incompleteWords.length > 0 && (
             <Button
               type="button"
               size="sm"

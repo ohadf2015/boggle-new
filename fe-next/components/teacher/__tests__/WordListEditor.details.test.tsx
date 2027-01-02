@@ -7,6 +7,13 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import WordListEditor from '../WordListEditor';
 import type { VocabularyWord } from '@/lib/supabase/education';
 
+const googleAi = vi.hoisted(() => ({ on: true }));
+vi.mock('@/lib/ai-service/googleAiSwitch', () => ({
+  get GOOGLE_AI_ON() {
+    return googleAi.on;
+  },
+}));
+
 vi.mock('@/hooks/useWordIntegration', () => ({
   useWordIntegration: () => ({
     checkWordIntegration: vi.fn((word: string) => ({ word, canIntegrate: true })),
@@ -116,6 +123,16 @@ describe('WordListEditor word details', () => {
       ];
       renderEditor({ words: complete });
       expect(screen.queryByRole('button', { name: 'teacher.wordDetails.aiFill' })).not.toBeInTheDocument();
+    });
+
+    it('is hidden while Google AI is off, even with incomplete words', () => {
+      googleAi.on = false;
+      try {
+        renderEditor();
+        expect(screen.queryByRole('button', { name: 'teacher.wordDetails.aiFill' })).not.toBeInTheDocument();
+      } finally {
+        googleAi.on = true;
+      }
     });
 
     it('calls the enrich API with the incomplete words and only fills empty fields', async () => {

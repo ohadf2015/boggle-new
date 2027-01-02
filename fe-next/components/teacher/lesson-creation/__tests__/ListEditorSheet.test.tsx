@@ -12,6 +12,12 @@ vi.mock('@/components/teacher/WordListEditor', () => ({
   default: ({ words }: { words: { word: string }[] }) => <div data-testid="word-details-editor">{words.length}</div>,
 }));
 
+const googleAi = vi.hoisted(() => ({ on: true }));
+vi.mock('@/lib/ai-service/googleAiSwitch', () => ({
+  get GOOGLE_AI_ON() {
+    return googleAi.on;
+  },
+}));
 vi.mock('../AiListGenerator', () => ({
   default: ({ onEntries, gradeBand }: { onEntries: (e: { word: string; definition?: string }[]) => void; gradeBand: string | null }) => (
     <button data-testid="ai-list-fake" data-grade={gradeBand ?? ''} onClick={() => onEntries([{ word: 'nebula', definition: 'a cloud in space' }, { word: 'osmosis' }])} />
@@ -58,6 +64,17 @@ describe('ListEditorSheet', () => {
     fireEvent.paste(box(), { clipboardData: { getData: () => 'osmosis' } });
     fireEvent.click(screen.getByTestId('ai-list-fake'));
     expect(chips().map((c) => c.textContent)).toEqual([expect.stringContaining('osmosis'), expect.stringContaining('nebula')]);
+  });
+
+  it('Given Google AI is off, When the editor opens, Then the AI list tool is not offered', () => {
+    googleAi.on = false;
+    try {
+      setup();
+      expect(screen.queryByTestId('ai-list-fake')).not.toBeInTheDocument();
+      expect(box()).toBeInTheDocument();
+    } finally {
+      googleAi.on = true;
+    }
   });
 
   it('commits a word as soon as a separator is typed and keeps the unfinished fragment', () => {

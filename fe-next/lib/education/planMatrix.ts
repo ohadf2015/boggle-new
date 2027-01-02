@@ -1,9 +1,10 @@
+import { GOOGLE_AI_ON } from '@/lib/ai-service/googleAiSwitch';
 import { FREE_TIER_LIMITS, PRO_LIMITS } from './freeTierLimits';
 
 /**
  * The Free-vs-Pro comparison matrix, as data.
  *
- * Imports `freeTierLimits.ts` and NOTHING else on purpose. The matrix and `tierConfig.ts`
+ * Takes its limits from `freeTierLimits.ts` and nowhere else on purpose (the AI switch only hides a row). The matrix and `tierConfig.ts`
  * (where `TIER_CONFIGS` lives) are held in agreement by `__tests__/planMatrix.test.ts`.
  *
  * Why a fourth description of the same two tiers exists at all: the upgrade page's two cards
@@ -44,7 +45,7 @@ export const PLAN_MATRIX_ROWS: readonly PlanMatrixRow[] = [
   { key: 'studentsPerClass', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerRoster },
   { key: 'assignmentsPerClass', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { key: 'liveClassGamesPerMonth', free: FREE_TIER_LIMITS.liveClassGamesPerMonth, pro: PRO_LIMITS.liveClassGamesPerMonth },
-  { key: 'aiListsPerMonth', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth },
+  ...(GOOGLE_AI_ON ? [{ key: 'aiListsPerMonth', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth }] : []),
   { key: 'certificates', free: FREE_TIER_LIMITS.certificates, pro: PRO_LIMITS.certificates },
   { key: 'customLists', free: true, pro: true },
   { key: 'noAds', free: true, pro: true },
@@ -53,4 +54,4 @@ export const PLAN_MATRIX_ROWS: readonly PlanMatrixRow[] = [
   { key: 'analytics', free: false, pro: true },
   { key: 'mastery', free: false, pro: true },
   { key: 'missedPractice', free: false, pro: true },
-] as const;
+];

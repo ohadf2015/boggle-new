@@ -41,6 +41,7 @@ import {
   generateBulkWords,
 } from './generation';
 import { judgeDailyWord, type DailyWordVerdict } from './dailyWordJudge';
+import { GOOGLE_AI_ON } from './googleAiSwitch';
 
 import logger from '@/backend/utils/logger';
 
@@ -378,6 +379,7 @@ class GameAIService {
   // ===========================================================================
 
   async isConfigured(): Promise<boolean> {
+    if (!GOOGLE_AI_ON) return false;
     try {
       await this.initialize();
       return true;

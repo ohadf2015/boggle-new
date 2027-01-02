@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   ENFORCED_PRO_FEATURES,
   PLAN_TABLE_ROWS,
@@ -13,6 +13,9 @@ import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { catalogueModes } from '@/components/education/ClassroomModeCatalogueData';
 import { locales } from '@/lib/i18n';
 import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
+
+// The AI tools as they are when Google billing is on.
+vi.mock('@/lib/ai-service/googleAiSwitch', () => ({ GOOGLE_AI_ON: true }));
 
 describe('proFeatures: the one Pro truth', () => {
   it('lists exactly the features ProGate refuses', () => {

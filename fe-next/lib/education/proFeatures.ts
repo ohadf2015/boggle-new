@@ -1,3 +1,4 @@
+import { GOOGLE_AI_ON } from '@/lib/ai-service/googleAiSwitch';
 import { FREE_TIER_LIMITS, PRO_LIMITS, TEACHER_PRO_PRICE_USD } from './freeTierLimits';
 import { TEACHER_PRO_TRIAL_DAYS } from './pro/trialDays';
 import { SCHOOL_PRICING } from './pro/schoolPricing';
@@ -39,7 +40,7 @@ export const PLAN_TABLE_ROWS: readonly PlanTableRow[] = [
   { id: 'students', labelKey: 'teacher.subscription.matrix.studentsPerClass', fallback: 'Students on each class roster', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerRoster },
   { id: 'assignments', labelKey: 'eduPro.table.assignments', fallbackKey: 'teacher.dashboard.assignments', fallback: 'Assignments per class', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { id: 'liveGames', labelKey: 'teacher.subscription.matrix.liveClassGamesPerMonth', fallback: 'Live class games each month', free: FREE_TIER_LIMITS.liveClassGamesPerMonth, pro: PRO_LIMITS.liveClassGamesPerMonth },
-  { id: 'aiLists', labelKey: 'teacher.subscription.matrix.aiListsPerMonth', fallback: 'AI word lists each month', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth },
+  ...(GOOGLE_AI_ON ? [{ id: 'aiLists', labelKey: 'teacher.subscription.matrix.aiListsPerMonth', fallback: 'AI word lists each month', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth }] : []),
   { id: 'certificates', labelKey: 'teacher.subscription.matrix.certificates', fallback: 'Award certificates after each class game', free: FREE_TIER_LIMITS.certificates, pro: PRO_LIMITS.certificates },
   { id: 'modes', labelKey: 'eduPro.table.modes', fallbackKey: 'landing.home.gameModes', fallback: 'Live game modes', free: CLASSROOM_MODE_COUNT, pro: CLASSROOM_MODE_COUNT },
   { id: 'customLists', labelKey: 'teacher.subscription.matrix.customLists', fallback: 'Your own word lists', free: true, pro: true },
