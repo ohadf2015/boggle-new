@@ -3,6 +3,7 @@ type Row = Record<string, unknown>;
 export type TableSeed = { data: Row[] | null; error: { message: string } | null };
 
 const PK: Record<string, string[]> = {
+  subscriptions: ['user_id'],
   teacher_lifecycle_sends: ['user_id', 'kind', 'period_key'],
   cron_heartbeats: ['job'],
 };
@@ -44,6 +45,7 @@ export function postgrestDouble(tables: Record<string, TableSeed>) {
       select: () => q,
       eq: (c: string, v: unknown) => { filters.push((r) => r[c] === v); return q; },
       neq: (c: string, v: unknown) => { filters.push((r) => r[c] !== v); return q; },
+      like: (c: string, v: string) => { filters.push((r) => String(r[c] ?? '').startsWith(v.replace(/%$/, ''))); return q; },
       in: (c: string, vs: unknown[]) => { filters.push((r) => vs.includes(r[c])); return q; },
       gte: (c: string, v: unknown) => { filters.push((r) => r[c] != null && String(r[c]) >= String(v)); return q; },
       lt: (c: string, v: unknown) => { filters.push((r) => r[c] != null && String(r[c]) < String(v)); return q; },

@@ -191,6 +191,20 @@ export function classifyPolarTrialCancel(
   return 'lapsed';
 }
 
+/**
+ * When a trial ended that no paid period followed: its last day, or earlier when it was
+ * stopped on the spot. Null for a plan that was paid and for one that had no trial.
+ */
+export function polarTrialEndedAt(sub: {
+  trial_end?: string | null;
+  current_period_end?: string | null;
+  ended_at?: string | null;
+}): string | null {
+  const trialEnd = instantMs(sub.trial_end);
+  if (trialEnd === null || (instantMs(sub.current_period_end) ?? trialEnd) > trialEnd) return null;
+  return new Date(Math.min(trialEnd, instantMs(sub.ended_at) ?? trialEnd)).toISOString();
+}
+
 type TrialTitleT = (key: string, params?: Record<string, string | number>) => string;
 
 export function polarTrialDaysTitle(t: TrialTitleT, daysLeft: number | null): string {

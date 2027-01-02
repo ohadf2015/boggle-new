@@ -22,7 +22,7 @@ import { withPolarMetadataIdentity } from '@/lib/education/checkoutAnalyticsIden
 import type { EduServerEvent } from '@/backend/utils/educationTelemetry'
 import { buildProCheckoutSucceededEvent, buildProTrialSucceededEvent, buildTrialActivatedEvent, buildTrialStartEvent, buildTeacherTrialStartedEvent, buildCheckoutCompleteEvent, buildPaidEvent, buildTeacherTrialConvertedEvent, buildTrialExpiredEvent, buildTrialCanceledEvent, buildTrialStartedEvent, buildTeacherProUpgradedEvent, buildSubscriptionPastDueEvent, buildPaymentRecoveredEvent, captureProFunnelServerEvent } from '@/lib/education/proFunnelServer'
 import { buildTeacherFunnelStepEvent } from '@/lib/education/teacherFunnelStepServer'
-import { classifyPolarTrialCancel, isPolarTrialLapse, polarTrialDaysLeft } from '@/lib/education/polarTrial'
+import { classifyPolarTrialCancel, isPolarTrialLapse, polarTrialDaysLeft, polarTrialEndedAt } from '@/lib/education/polarTrial'
 import {
   recordTeacherTrialFunnelStep,
   TEACHER_TRIAL_STARTED_EVENT,
@@ -685,6 +685,8 @@ async function handleSubscriptionRevoked(payload: WebhookPayload, userId?: strin
     tier: 'free',
     status: 'canceled',
     providerSubscriptionId: String(data.id ?? ''),
+    // The emails after a trial count their days from this date; without it none goes out.
+    currentPeriodEnd: polarTrialEndedAt(data),
     cancelAtPeriodEnd: false,
     eventAt: getEventAt(payload),
     onlyForStoredSubscription: true,
