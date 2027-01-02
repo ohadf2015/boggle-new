@@ -43,7 +43,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
       {
         content: `Five years ago, "word game" meant the crossword your grandparent does in pen. Now millions of people open one every day, and the games they open are deceptively simple.
 
-I build word games for a living, so the question I care about is why *these* games took off. Here's a field guide to the word games people talk about in 2026, with the origin story behind each one. It isn't a ranking by player numbers, because most companies don't publish comparable ones.`,
+I build a word game myself, so the question I care about is why *these* games took off. Here's a field guide to the word games people talk about in 2026, with the origin story behind each one. It isn't a ranking by player numbers, because most companies don't publish comparable ones.`,
         image: { src: '/images/blog/most-popular-word-games-2026.jpg', alt: 'Neo-brutalist illustration of word game letter tiles exploding upward like a rocket' },
       },
       {
@@ -140,7 +140,7 @@ Grandma was right all along. The pen was just optional.`,
       {
         content: `לפני חמש שנים "משחק מילים" היה בעצם התשבץ שסבתא פותרת בעט. היום מיליוני אנשים פותחים משחק כזה כל יום.
 
-אני בונה משחקי מילים למחייתי, אז השאלה שמעניינת אותי היא למה דווקא המשחקים האלה המריאו. הנה מדריך למשחקי המילים שמדברים עליהם ב-2026, עם סיפור המקור של כל אחד. זה לא דירוג לפי מספר שחקנים, כי רוב החברות לא מפרסמות נתונים שאפשר להשוות.`,
+אני בונה משחק מילים בעצמי, אז השאלה שמעניינת אותי היא למה דווקא המשחקים האלה המריאו. הנה מדריך למשחקי המילים שמדברים עליהם ב-2026, עם סיפור המקור של כל אחד. זה לא דירוג לפי מספר שחקנים, כי רוב החברות לא מפרסמות נתונים שאפשר להשוות.`,
         image: { src: HERO, alt: 'איור נאו-ברוטליסטי של אריחי אותיות מתפוצצים כלפי מעלה כמו טיל' },
       },
       {
@@ -256,7 +256,7 @@ Words With Friends, היום תחת Take-Two Interactive, [עבר 200 מיליו
       {
         content: `För fem år sedan betydde "ordspel" i princip korsordet som din mormor löser med penna. I dag öppnar miljontals människor ett varje dag.
 
-Jag bygger ordspel för mitt levebröd, så frågan som intresserar mig är varför just de här spelen tog fart. Här är en guide till ordspelen folk pratar om 2026, med ursprungshistorien bakom varje. Det är ingen rankning efter antal spelare, eftersom de flesta företag inte publicerar siffror som går att jämföra.`,
+Jag bygger själv ett ordspel, så frågan som intresserar mig är varför just de här spelen tog fart. Här är en guide till ordspelen folk pratar om 2026, med ursprungshistorien bakom varje. Det är ingen rankning efter antal spelare, eftersom de flesta företag inte publicerar siffror som går att jämföra.`,
         image: { src: HERO, alt: 'Neo-brutalistisk illustration av bokstavsbrickor som exploderar uppåt som en raket' },
       },
       {
@@ -372,7 +372,7 @@ Mormor hade rätt hela tiden. Pennan var bara valfri.`,
       {
         content: `5年前、「ワードゲーム」といえば、おじいちゃんがペンで解くクロスワードのことでした。今では何百万もの人が毎日何かしらのワードゲームを開いています。
 
-仕事でワードゲームを作っているので、気になるのは「なぜこれらのゲームが広まったのか」です。2026年に話題のワードゲームを、それぞれの誕生秘話とともに紹介します。プレイヤー数のランキングではありません。比較できる数字を公開している会社は少ないからです。`,
+自分でもワードゲームを作っているので、気になるのは「なぜこれらのゲームが広まったのか」です。2026年に話題のワードゲームを、それぞれの誕生秘話とともに紹介します。プレイヤー数のランキングではありません。比較できる数字を公開している会社は少ないからです。`,
         image: { src: HERO, alt: 'ロケットのように上に爆発する文字タイルのネオブルータリズム風イラスト' },
       },
       {
@@ -488,7 +488,7 @@ LexiClashで目指しているのはそれです。マルチプレイヤーの�
       {
         content: `Hace cinco años, "juego de palabras" significaba básicamente el crucigrama que tu abuela hace con bolígrafo. Hoy millones de personas abren uno cada día.
 
-Me gano la vida haciendo juegos de palabras, así que la pregunta que me interesa es por qué despegaron justo estos. Esta es una guía de los juegos de palabras de los que se habla en 2026, con la historia de origen de cada uno. No es una clasificación por número de jugadores, porque la mayoría de las empresas no publica cifras comparables.`,
+Yo también hago un juego de palabras, así que la pregunta que me interesa es por qué despegaron justo estos. Esta es una guía de los juegos de palabras de los que se habla en 2026, con la historia de origen de cada uno. No es una clasificación por número de jugadores, porque la mayoría de las empresas no publica cifras comparables.`,
         image: { src: HERO, alt: 'Ilustración neobrutalista de fichas de letras explotando hacia arriba como un cohete' },
       },
       {

@@ -104,3 +104,17 @@ it('publishes only an address that receives mail (the domain has no mail server)
   const files = ['components/blog/AuthorBioCard.tsx', 'components/seo/BlogJsonLd.tsx', 'app/[locale]/editorial-policy/page.tsx', 'app/[locale]/about/ohad-fisher/page.tsx'];
   for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/@lexiclash\.live/);
 });
+
+it('gives the founder no personal history or credential they have not confirmed', () => {
+  const files = [
+    'app/[locale]/about/ohad-fisher/page.tsx',
+    'app/[locale]/about/content.ts',
+    'app/[locale]/blog/most-popular-word-games-2026/content.ts',
+    'components/seo/BlogJsonLd.tsx',
+    'components/blog/AuthorBioCard.tsx',
+    ...LOCALES.map((l) => `translations/${l}.js`),
+  ];
+  const invented =
+    /last eight\s+years|competitive Boggle player|cognitive-science reading|'Linguistics'|for a living|למחייתי|levebröd|仕事でワードゲーム|gano la vida|Fisher, grew up|פישר, גדל|Fisher, växte upp|Fisher, creció|ゲームを楽しみながら育ち/;
+  for (const f of files) expect(readFileSync(f, 'utf8').match(invented)?.[0], f).toBeUndefined();
+});

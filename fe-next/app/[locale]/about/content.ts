@@ -50,7 +50,7 @@ export const contentByLocale: Record<string, AboutContent> = {
     },
     story: {
       title: 'Our Story',
-      content: 'LexiClash was born in 2024 in Israel from a simple but powerful idea: what if word games could be as thrilling and competitive as esports, while also helping people learn new languages? Our founder, Ohad Fisher, grew up playing word games with family and friends in multiple languages. He noticed that while there were many word games available, none truly combined real-time competitive gameplay with meaningful language learning across different scripts and writing directions.',
+      content: 'LexiClash was born in 2024 in Israel from a simple but powerful idea: what if word games could be as thrilling and competitive as esports, while also helping people learn new languages? Ohad Fisher started it to bring real-time competitive play and language learning together in one game, across different scripts and writing directions.',
       content2: 'Starting from a small prototype, Ohad built LexiClash from the ground up with multilingual support at its core — including full right-to-left (RTL) support for Hebrew. Within the first year, LexiClash grew to support six languages (Hebrew, English, Swedish, Japanese, Spanish, and Russian), introduced multiple original game modes, and reached players in over 30 countries.',
     },
     mission: {

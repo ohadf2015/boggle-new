@@ -10018,7 +10018,7 @@ const sv = {
       },
       "story": {
         "title": "Vår historia",
-        "content": "LexiClash föddes 2024 i Israel ur en enkel men kraftfull idé: tänk om ordspel kunde vara lika spännande och tävlingsinriktade som e-sport, samtidigt som de hjälper människor att lära sig nya språk? Vår grundare, Ohad Fisher, växte upp med att spela ordspel med familj och vänner på flera språk. Han märkte att även om det fanns många ordspel tillgängliga, kombinerade inget verkligen realtids tävlingsspel med meningsfullt språklärande över olika skriftsystem och skrivriktningar.",
+        "content": "LexiClash föddes 2024 i Israel ur en enkel men kraftfull idé: tänk om ordspel kunde vara lika spännande och tävlingsinriktade som e-sport, samtidigt som de hjälper människor att lära sig nya språk? Ohad Fisher startade spelet för att förena tävling i realtid med språkinlärning, över olika skriftsystem och skrivriktningar.",
         "content2": "Med utgångspunkt i en liten prototyp byggde teamet LexiClash från grunden med flerspråkigt stöd i kärnan — inklusive fullt höger-till-vänster (RTL) stöd för hebreiska. Under det första året växte LexiClash till att stödja sex språk (hebreiska, engelska, svenska, japanska och spanska), introducerade flera originella spellägen och byggde en växande gemenskap av spelare från över 30 länder som tävlar dagligen i ordstrider."
       },
       "mission": {

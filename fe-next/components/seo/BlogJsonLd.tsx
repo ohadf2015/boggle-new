@@ -86,9 +86,9 @@ export function BlogPostingJsonLd({
             sameAs: [BLOG_AUTHOR.url, `${SITE_URL}/en/editorial-policy`],
             knowsAbout: [
                 'Word Games',
-                'Linguistics',
+                'Vocabulary',
+                'Language Learning',
                 'Game Design',
-                'Multilingual Learning',
             ],
             worksFor: { '@type': 'Organization', '@id': BLOG_PUBLISHER['@id'], name: BLOG_PUBLISHER.name, url: SITE_URL },
         },

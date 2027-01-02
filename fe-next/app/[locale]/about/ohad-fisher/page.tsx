@@ -41,12 +41,7 @@ const BLOG_POSTS = [
     { slug: 'ordspel-familjer', title: 'Ordspel för Familjer: Hur Vi Hittade Något Att Göra Tillsammans Som Faktiskt Funkar' },
 ];
 
-const EXPERTISE = [
-    'Linguistics',
-    'Game Design',
-    'Multilingual Learning',
-    'Word Game Strategy',
-];
+const TOPICS = ['Word Games', 'Vocabulary', 'Language Learning', 'Game Design'];
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { locale } = await params;
@@ -100,7 +95,7 @@ export default async function OhadFisherPage({ params }: PageProps) {
             `${SITE_URL}/about/ohad-fisher`,
             `${SITE_URL}/editorial-policy`,
         ],
-        knowsAbout: ['Word Games', 'Linguistics', 'Game Design', 'Multilingual Learning'],
+        knowsAbout: TOPICS,
         worksFor: {
             '@type': 'Organization',
             name: 'LexiClash',
@@ -158,15 +153,12 @@ export default async function OhadFisherPage({ params }: PageProps) {
                         <h2 className="mb-4">About Ohad</h2>
                         <div className="space-y-4">
                             <p>
-                                I&apos;m Ohad Fisher, the founder and editor-in-chief of LexiClash. I&apos;ve spent the last eight
-                                years building, playing, and studying word games — first as an obsessive competitive Boggle player,
-                                then as a developer who wanted a faster, smarter, friendlier version of the games I loved. That
-                                obsession turned into LexiClash: a multiplayer word game built around what we actually know about
-                                how the brain learns language.
+                                I&apos;m Ohad Fisher, the founder and editor-in-chief of LexiClash. I build and run the game, which
+                                started in 2024 as a small personal project and is still independent.
                             </p>
                             <p>
-                                My background is in software engineering and cognitive-science reading. I&apos;m not a neuroscientist,
-                                and I don&apos;t pretend to be one. When an article reports what a study found, it should link the study so
+                                I&apos;m not a neuroscientist, and I don&apos;t pretend to be one. When an article reports what a
+                                study found, it should link the study so
                                 you can check it yourself. How we work is described in the{' '}
                                 <Link href={`/${locale}/editorial-policy`}>
                                     LexiClash Editorial Policy
@@ -174,9 +166,7 @@ export default async function OhadFisherPage({ params }: PageProps) {
                                 .
                             </p>
                             <p>
-                                I write about the science, strategy, and psychology behind word games so players can get more out of
-                                their time with them — whether that&apos;s a casual daily puzzle or a serious run at a tournament
-                                leaderboard. You can reach me at{' '}
+                                I write about word games, vocabulary and language learning. You can reach me at{' '}
                                 <a href="mailto:lexiclash.game@gmail.com">
                                     lexiclash.game@gmail.com
                                 </a>
@@ -204,9 +194,9 @@ export default async function OhadFisherPage({ params }: PageProps) {
                     </section>
                     </Prose>
 
-                    <Section title="Areas of Expertise">
+                    <Section title="Topics I Write About">
                         <div className="flex flex-wrap gap-3">
-                            {EXPERTISE.map((area) => (
+                            {TOPICS.map((area) => (
                                 <span
                                     key={area}
                                     className="rounded-full border-3 border-neo-black bg-neo-lime px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-sm"

@@ -8533,7 +8533,7 @@ const es = {
       },
       "story": {
         "title": "Nuestra Historia",
-        "content": "LexiClash nació en 2024 en Israel a partir de una idea simple pero poderosa: ¿y si los juegos de palabras pudieran ser tan emocionantes y competitivos como los esports, y al mismo tiempo ayudar a las personas a aprender nuevos idiomas? Nuestro fundador, Ohad Fisher, creció jugando juegos de palabras con familia y amigos en múltiples idiomas. Notó que aunque había muchos juegos de palabras disponibles, ninguno combinaba verdaderamente el juego competitivo en tiempo real con un aprendizaje de idiomas significativo a través de diferentes sistemas de escritura y direcciones de texto.",
+        "content": "LexiClash nació en 2024 en Israel a partir de una idea simple pero poderosa: ¿y si los juegos de palabras pudieran ser tan emocionantes y competitivos como los esports, y al mismo tiempo ayudar a las personas a aprender nuevos idiomas? Ohad Fisher lo creó para unir en un mismo juego la competición en tiempo real y el aprendizaje de idiomas, con distintos sistemas de escritura y direcciones de texto.",
         "content2": "Partiendo de un pequeño prototipo, el equipo construyó LexiClash desde cero con soporte multilingüe en su núcleo — incluyendo soporte completo de derecha a izquierda (RTL) para hebreo. En el primer año, LexiClash creció para admitir seis idiomas (hebreo, inglés, sueco, japonés y español), introdujo múltiples modos de juego originales y construyó una comunidad creciente de jugadores de más de 30 países que compiten diariamente en batallas de palabras."
       },
       "mission": {
