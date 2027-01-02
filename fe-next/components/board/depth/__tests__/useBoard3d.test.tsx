@@ -8,6 +8,7 @@ vi.mock('@/lib/perf/runtimeTier', async (orig) => ({ ...(await orig<object>()), 
 vi.mock('@/contexts/AccessibilityContext', () => ({ useShouldReduceMotion: () => h.reduced }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: h.track }));
 
+import { roomGroup } from '@/lib/analytics/roomGroup';
 import { useBoard3d } from '../useBoard3d';
 
 const run = (p: Partial<Parameters<typeof useBoard3d>[0]> = {}) =>
@@ -28,7 +29,7 @@ describe('useBoard3d', () => {
     rerender({ gameCode: 'ROOM1', eligible: true, live: true });
     rerender({ gameCode: 'ROOM1', eligible: true, live: true });
     expect(h.track).toHaveBeenCalledTimes(1);
-    expect(h.track).toHaveBeenCalledWith('classic_board_round', { gameCode: 'ROOM1', arm: '3d', shown: '3d', why: 'arm', slow: false });
+    expect(h.track).toHaveBeenCalledWith('classic_board_round', { gameCode: 'ROOM1', group: roomGroup('ROOM1'), arm: '3d', shown: '3d', why: 'arm', slow: false });
   });
 
   it('never swaps the board in the middle of a round', () => {

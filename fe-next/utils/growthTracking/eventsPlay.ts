@@ -2,7 +2,7 @@ export type PlayGrowthEvent =
   // Cross-promo CTA tracking (e.g. Word Hunt → Word Wheel, Daily → Multiplayer)
   | 'cross_promo_click'
   | 'shopli_link_click'
-  // Live Classic round while the 3D board is compared ({ gameCode, arm: 3d|flat, shown, why, slow }), once per round per player.
+  // Live Classic round while the 3D board is compared ({ gameCode, group, arm: 3d|flat, shown, why, slow }), once per round per player.
   | 'classic_board_round'
   // Daily Word Wheel round while the 3D wheel is compared ({ puzzleDate, arm, shown, why, slow }), once per round.
   | 'word_wheel_board_round'

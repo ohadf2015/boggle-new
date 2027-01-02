@@ -19,6 +19,7 @@ import { useMpExit } from '@/hooks/useMpExit';
 import { useLobbyAdGate } from '@/hooks/useLobbyAdGate';
 import { getGuestStatsSummary } from '@/utils/guestManager';
 import { trackGameEnd } from '@/utils/growthTracking';
+import { mpRoundKey } from '@/lib/analytics/roomGroup';
 import { useGameMode, useGameModeConfirmed, useHostSelectedGameMode, useGameActions } from '@/hooks/gameState/store';
 import { playedGameMode } from '@/lib/education/roundEndResultsRoute';
 import { standingsWithoutHost } from '@/lib/education/roundEndPodium';
@@ -171,9 +172,7 @@ export function useMpResultsController(props: MpResultsProps) {
 
     const score = currentPlayerData.score ?? 0;
     const wordCount = currentPlayerData.wordsFoundCount ?? currentPlayerValidWords?.length ?? 0;
-    const roundId = gameSessionId
-      ? `mp:${gameSessionId}`
-      : `mp:${gameCode}:${seriesRoundNumber ?? 0}`;
+    const roundId = mpRoundKey({ gameSessionId, gameCode, round: seriesRoundNumber });
     trackGameEnd(resolvedGameMode, score, wordCount, true, gameDuration, {
       gameCode,
       role: isHost ? 'host' : 'player',

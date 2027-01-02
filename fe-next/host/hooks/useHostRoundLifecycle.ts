@@ -21,6 +21,7 @@ import { useNavigationGuard } from '@/hooks/useNavigationGuard';
 import { useCrazyGamesLifecycle } from '@/hooks/useCrazyGamesLifecycle';
 import { useGameStartTelemetry } from '@/hooks/useGameStartTelemetry';
 import { useGameEndTelemetry } from '@/hooks/useGameEndTelemetry';
+import { mpRoundKey } from '@/lib/analytics/roomGroup';
 import type { GameStartData } from '../hostViewTypes';
 import { useHostPendingGameStart } from './useHostPendingGameStart';
 import { DEFAULT_MP_MODE } from '@/lib/multiplayer/mpModes';
@@ -117,9 +118,7 @@ export function useHostRoundLifecycle({
       botCount: botPlayerCount,
       // Align with Results-path roundId so HostView + MpResultsScreen cannot
       // double-emit the same round (t_d96d8d58). Prefer the live session id.
-      roundId: gameSessionId
-        ? `mp:${gameSessionId}`
-        : (gameCode ? `mp:${gameCode}:${tournament.tournamentData?.currentRound ?? 0}` : undefined),
+      roundId: mpRoundKey({ gameSessionId, gameCode, round: tournament.tournamentData?.currentRound }),
       gameSessionId: gameSessionId || undefined,
     },
   });
