@@ -70,4 +70,11 @@ describe('requestTimeout', () => {
     res.emit('close');
     expect(vi.getTimerCount()).toBe(0);
   });
+
+  it('leaves the same room on a route that owns its timeout', () => {
+    const req = Object.assign(new http.IncomingMessage(null as never), { path: '/api/analytics/guest-session' });
+    const res = new http.ServerResponse(req);
+    requestTimeout()(req as unknown as Request, res as unknown as Response, vi.fn());
+    expect(res.getMaxListeners()).toBe(20);
+  });
 });
