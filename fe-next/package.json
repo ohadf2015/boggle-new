@@ -130,7 +130,7 @@
     "@remotion/google-fonts": "4.0.414",
     "@remotion/player": "^4.0.414",
     "@remotion/transitions": "4.0.414",
-    "@sentry/nextjs": "^10.32.1",
+    "@sentry/nextjs": "^10.78.3",
     "@socket.io/redis-adapter": "^8.3.0",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.86.0",
