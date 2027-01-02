@@ -28,7 +28,8 @@ vi.mock('@/utils/supabase/admin', () => ({
         chain.gte = async () => (realRounds === null ? { count: null, error: { message: 'boom' } } : { count: realRounds, error: null });
         return chain;
       }
-      return { select: () => ({ eq: () => ({ contains: () => ({ limit: async () => ({ data: [], error: null }) }) }) }) };
+      const none = { limit: async () => ({ data: [], error: null }) };
+      return { select: () => ({ eq: () => ({ contains: () => ({ not: () => none }), in: () => none }) }) };
     },
   }),
 }));

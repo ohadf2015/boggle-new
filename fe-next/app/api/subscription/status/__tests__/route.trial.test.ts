@@ -32,8 +32,9 @@ vi.mock('@/utils/supabase/admin', () => ({
             const p = Promise.resolve({ data: eventRows, error: eventLookupError });
             return Object.assign(p, {
               contains: () => ({
-                limit: async () => ({ data: trialRows, error: null }),
+                not: () => ({ limit: async () => ({ data: trialRows, error: null }) }),
               }),
+              in: () => ({ limit: async () => ({ data: [], error: null }) }),
             });
           },
         }),

@@ -15,6 +15,7 @@ import { isYearGrantReason } from '@/lib/education/pro/yearPlan';
 import logger from '@/utils/logger';
 import { isNativeAppUserAgent } from '@/lib/native/nativeHandoff';
 import { canUseBillingPortal } from '@/lib/education/billingPortal';
+import { polarTrialUsed } from '@/lib/education/pro/polarTrialUsed';
 import { recordTeacherTrialFunnelStep, TEACHER_TRIAL_ACTIVE_EVENT } from '@/lib/education/teacherTrialFunnel';
 
 const PENDING_CHECKOUT_LOOKUP_TIMEOUT_MS = 800;
@@ -107,29 +108,6 @@ async function resolvePendingCheckout(userId: string): Promise<typeof NO_PENDING
 }
 
 /**
- * True once any webhook for this teacher was marked as a Polar trial.
- * No trial column — the event payload is the record that blocks a second trial.
- * A lookup failure is "not used": the live `trialing` row still hides the CTA.
- */
-async function hasPolarTrialEvent(userId: string): Promise<boolean> {
-  try {
-    const admin = createAdminClient();
-    if (!admin) return false;
-    const { data, error } = await admin
-      .from('subscription_events')
-      .select('id')
-      .eq('user_id', userId)
-      .contains('payload', { trial: true })
-      .limit(1);
-    if (error) return false;
-    return Array.isArray(data) && data.length > 0;
-  } catch (err) {
-    logger.warn('Polar trial marker lookup failed:', err);
-    return false;
-  }
-}
-
-/**
  * GET /api/subscription/status
  * Get the current subscription status and portal URL for the authenticated teacher
  *
@@ -205,7 +183,7 @@ export async function GET(request: NextRequest) {
       return g ? { id: g.id, expires_at: g.expires_at, days: g.days, note: g.note, welcomed: !!g.welcomed_at, paid_year: isYearGrantReason(g.reason) } : null;
     })();
 
-    const trialUsedP = onPolarTrial ? Promise.resolve(true) : hasPolarTrialEvent(user.id);
+    const trialUsedP = onPolarTrial ? Promise.resolve(true) : polarTrialUsed(user.id);
     const recordActiveP = onPolarTrial ? recordTrialActive(user.id) : Promise.resolve();
 
     // The access trial and the class-game lookup chain (the second only matters once the
