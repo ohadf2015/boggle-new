@@ -420,13 +420,13 @@ export function requestTimeout(): RequestHandler {
 
     // Apply Express timeout for routes without custom timeout handling
     const timer = setTimeout(() => {
-      if (!res.headersSent) {
+      if (!res.headersSent && !res.destroyed) {
         res.status(408).json({ error: 'Request timeout' });
       }
     }, timeout);
 
+    // No 'close' listener: API responses already carry Node's limit of ten, one more logs a warning each.
     res.on('finish', () => clearTimeout(timer));
-    res.on('close', () => clearTimeout(timer));
 
     next();
   };
