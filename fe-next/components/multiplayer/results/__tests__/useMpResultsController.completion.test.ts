@@ -165,4 +165,21 @@ describe('useMpResultsController — MP completion emit (t_d96d8d58)', () => {
       isWinner: true,
     });
   });
+
+  it('keeps the room code out of roundId when the server gave the round no session', async () => {
+    renderHook(() =>
+      useMpResultsController({
+        finalScores: [{ username: 'alice', score: 42, wordsFoundCount: 5 } as never],
+        gameCode: 'ABCD',
+        username: 'alice',
+        socket: null,
+        isHost: false,
+        gameDuration: 90,
+        seriesRoundNumber: 2,
+      }),
+    );
+    await waitFor(() => expect(trackGameEnd).toHaveBeenCalledTimes(1));
+    const { roundId } = trackGameEnd.mock.calls[0][5] as { roundId: string };
+    expect(roundId).toMatch(/^mp:[0-9a-f]{3}:2$/);
+  });
 });
