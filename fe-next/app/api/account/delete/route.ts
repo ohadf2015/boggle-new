@@ -9,6 +9,9 @@ import {
   normalizeDeleteReason,
   type DeleteImpactSummary,
 } from '@/lib/account/deleteAccountImpact';
+import { endPlansBeforeDelete } from '@/lib/account/endPlansBeforeDelete';
+import { notifyAdmins } from '@/lib/admin/adminNotifications';
+import { planNotEndedNotice } from '@/lib/admin/adminEvents';
 import {
   buildAccountDeletedEvent,
   loadAccountDeletedFacts,
@@ -25,6 +28,10 @@ import {
  * `teacher_access_requests` afterwards. Anything holding the address as text
  * has to be cleared explicitly, here, before the auth row (and with it the
  * only copy of the email) goes away.
+ *
+ * A paid plan lives at Polar, which no cascade reaches either: it is ended
+ * first, and while Polar does not confirm that, nothing is deleted (503,
+ * code plan_not_ended). See lib/account/endPlansBeforeDelete.
  *
  * Teacher retention (t_b5825a0a): the only activated classroom teacher deleted
  * her account 6 minutes after the day-2 value email with no class-impact
@@ -117,14 +124,34 @@ export async function DELETE(request: NextRequest) {
     //    the only record of what this account's classrooms looked like.
     const impact = await loadDeleteImpact(admin, user.id);
 
-    // 4. Clean up push tokens explicitly (may not have CASCADE FK)
+    // 4. End paid plans at Polar before anything of ours goes.
+    let endedPlans = 0;
+    try {
+      endedPlans = await endPlansBeforeDelete(admin, user.id);
+    } catch (err) {
+      captureApiError(
+        err instanceof Error ? err : new Error('Could not end the plan at Polar'),
+        '/api/account/delete',
+        { method: 'DELETE', userId: user.id, statusCode: 503 }
+      );
+      await notifyAdmins(planNotEndedNotice({ userId: user.id }));
+      return NextResponse.json(
+        {
+          error: 'Your account was not deleted: we could not confirm that your paid plan has ended. Try again in a few minutes.',
+          code: 'plan_not_ended',
+        },
+        { status: 503 }
+      );
+    }
+
+    // 5. Clean up push tokens explicitly (may not have CASCADE FK)
     await admin
       .from('user_push_tokens')
       .delete()
       .eq('user_id', user.id)
       .then(() => {});
 
-    // 5. Clear rows keyed by the email STRING — no FK, so no cascade. Must run
+    // 6. Clear rows keyed by the email STRING — no FK, so no cascade. Must run
     //    BEFORE deleteUser, which is what destroys our copy of the address.
     //    Signup lowercases the address while the request row keeps whatever the
     //    teacher typed, so match lowercased on both sides.
@@ -144,7 +171,7 @@ export async function DELETE(request: NextRequest) {
       }
     }
 
-    // 6. Snapshot + growth event BEFORE deleteUser. A 504/5xx used to erase
+    // 7. Snapshot + growth event BEFORE deleteUser. A 504/5xx used to erase
     //    the only record that a teacher left — teacher_delete_failed only
     //    fires for classroom owners, and the old growth:account_deleted ran
     //    after a successful delete. Capture once, here, so it is recorded
@@ -185,7 +212,7 @@ export async function DELETE(request: NextRequest) {
       // Fire-and-forget — telemetry failure must never block or fail the deletion.
     }
 
-    // 7. Delete the auth user — cascades to profiles and all FK'd tables.
+    // 8. Delete the auth user — cascades to profiles and all FK'd tables.
     //    Retried once on timeout/5xx; user-not-found or confirmed gone means
     //    a previous attempt already completed and is treated as success.
     const outcome = await deleteUserWithRetry(admin, user.id);
@@ -217,7 +244,10 @@ export async function DELETE(request: NextRequest) {
         { method: 'DELETE', userId: user.id, statusCode: 500 }
       );
       return NextResponse.json(
-        { error: 'Failed to delete account' },
+        {
+          error: 'Failed to delete account',
+          ...(endedPlans > 0 ? { code: 'plan_ended_account_kept' } : {}),
+        },
         { status: 500 }
       );
     }

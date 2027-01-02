@@ -35,6 +35,7 @@ import { shouldSkipQaMoneyCapture, teacherIsQa } from '@/lib/education/qaMoneyCa
 import { notifyAdmins } from '@/lib/admin/adminNotifications'
 import { proNotice, refundNotice, refundRevokeFailedNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
 import { cleanAttribution } from '@/utils/eventContext'
+import { handleEventWithoutAccount, isMissingAccountError } from '@/lib/account/planWithoutAccount'
 import { handleYearEvent, isYearProduct } from '@/lib/education/pro/yearWebhook'
 
 // Polar payloads are large; we only read a handful of fields.
@@ -171,6 +172,7 @@ function trialMarker(data: WebhookPayload): { trial: boolean; trial_end: string 
 }
 
 export async function POST(request: NextRequest) {
+  let payload: WebhookPayload = null
   try {
     if (!process.env.POLAR_WEBHOOK_SECRET) {
       console.error('[Polar] POLAR_WEBHOOK_SECRET is not configured')
@@ -191,7 +193,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
     }
 
-    const payload: WebhookPayload = JSON.parse(rawBody)
+    payload = JSON.parse(rawBody)
     const eventType = String(payload?.type ?? '')
     const userId = getUserId(payload)
     if (await teacherIsQa(userId, payload)) {
@@ -324,6 +326,12 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ received: true })
   } catch (error) {
+    if (isMissingAccountError(error)) {
+      const eventType = String(payload?.type ?? '')
+      const { subscriptionId } = await handleEventWithoutAccount(eventType, payload?.data ?? {})
+      await logSubscriptionEvent({ userId: null, eventType, subscriptionId, payload: { event_type: eventType, account_deleted: true } })
+      return NextResponse.json({ received: true, ignored: 'account_deleted' })
+    }
     console.error('[Polar] Webhook error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
@@ -721,15 +729,20 @@ async function handleOrderRefunded(payload: WebhookPayload, userId?: string) {
   let revoked = false
   if (full && subscriptionId) {
     if (userId) {
-      await upsertSubscription({
-        userId,
-        tier: 'free',
-        status: 'canceled',
-        providerSubscriptionId: subscriptionId,
-        cancelAtPeriodEnd: false,
-        eventAt: getEventAt(payload),
-        onlyForStoredSubscription: true,
-      })
+      try {
+        await upsertSubscription({
+          userId,
+          tier: 'free',
+          status: 'canceled',
+          providerSubscriptionId: subscriptionId,
+          cancelAtPeriodEnd: false,
+          eventAt: getEventAt(payload),
+          onlyForStoredSubscription: true,
+        })
+      } catch (err) {
+        // A deleted account has no row to downgrade, but its plan must still end below.
+        if (!isMissingAccountError(err)) throw err
+      }
     }
     try {
       await getPolarClient().revokeSubscription(subscriptionId)

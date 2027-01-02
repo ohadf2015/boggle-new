@@ -21,6 +21,12 @@ const h = vi.hoisted(() => ({
   sendTelegram: vi.fn(async () => true),
   sendEmail: vi.fn(async () => ({ ok: true })),
   processDunning: vi.fn(async () => ({ processed: 0, items: [] })),
+  /** Answers for auth.admin.getUserById; null = no service role, as elsewhere in this file. */
+  getUserById: null as null | ((id: string) => Promise<unknown>),
+}));
+
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => (h.getUserById ? { auth: { admin: { getUserById: h.getUserById } } } : null),
 }));
 
 vi.mock('@/lib/education/dunning', () => ({
@@ -91,6 +97,7 @@ describe('/api/cron/teacher-pro-churn-watch', () => {
     h.listError = null;
     h.redisRaw = null;
     h.telegramOk = true;
+    h.getUserById = null;
     h.sendTelegram.mockResolvedValue(true);
     h.sendEmail.mockResolvedValue({ ok: true });
   });
@@ -200,5 +207,46 @@ describe('/api/cron/teacher-pro-churn-watch', () => {
     const second = await POST({ headers, nextUrl: { searchParams: new URLSearchParams() } } as any);
     expect(second.status).toBe(200);
     expect(h.sendTelegram).not.toHaveBeenCalled();
+  });
+
+  describe('a live plan whose account no longer exists', () => {
+    const UID = '11111111-1111-4111-8111-111111111111';
+    const run = async () => (await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }))).json();
+    beforeEach(() => {
+      // A weekday without the idle-payer check.
+      vi.useFakeTimers({ now: new Date('2027-01-06T09:00:00Z'), toFake: ['Date'] });
+      h.listLive = [
+        { ...liveSub, id: 'sub_0', customer: { external_id: 'made by hand' } },
+        { ...liveSub, metadata: { user_id: UID } },
+      ];
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('is reported every day until it is ended', async () => {
+      h.getUserById = async (id) => {
+        if (id !== UID) throw new Error('expected a uuid');
+        return { data: { user: null }, error: { status: 404, message: 'User not found' } };
+      };
+      expect((await run()).reasons).toEqual([expect.stringMatching(/sub_1.*no longer exists/)]);
+      h.redisRaw = h.redisSet.mock.calls.at(-1)?.[1];
+      expect((await run()).shouldNotify).toBe(true);
+      expect(h.sendTelegram).toHaveBeenCalledTimes(2);
+    });
+
+    it('is not reported while the account exists, or when the lookup fails', async () => {
+      h.getUserById = async (id) => ({ data: { user: { id } }, error: null });
+      expect((await run()).shouldNotify).toBe(false);
+      h.getUserById = async () => ({ data: { user: null }, error: { status: 500, message: 'down' } });
+      expect((await run()).shouldNotify).toBe(false);
+      h.getUserById = async () => { throw new Error('down'); };
+      expect((await run()).shouldNotify).toBe(false);
+    });
+
+    it('is not reported once the plan has ended', async () => {
+      h.listLive = [];
+      h.listInactive = [{ ...liveSub, status: 'canceled', metadata: { user_id: UID } }];
+      h.getUserById = async () => ({ data: { user: null }, error: { status: 404, message: 'User not found' } });
+      expect((await run()).reasons.join()).not.toMatch(/no longer exists/);
+    });
   });
 });

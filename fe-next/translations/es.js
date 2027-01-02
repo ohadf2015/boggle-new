@@ -5558,6 +5558,8 @@ const es = {
     "deleteAccountConfirmButton": "Eliminar cuenta permanentemente",
     "deleteAccountDeleting": "Eliminando...",
     "deleteAccountError": "No se pudo eliminar la cuenta. Inténtalo de nuevo.",
+    "deleteAccountPlanNotEnded": "Tu cuenta no se ha eliminado. No pudimos confirmar que tu plan de pago haya terminado, así que nos detuvimos. Inténtalo de nuevo en unos minutos.",
+    "deleteAccountPlanEnded": "Tu plan de pago ha terminado y no se renovará, pero no pudimos eliminar tu cuenta. Inténtalo de nuevo.",
     "teacherDeleteImpactTitle": "Tu clase se elimina con esta cuenta",
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} y sus reportes se eliminarán permanentemente.",
     "teacherDeleteNoun": {
@@ -5576,7 +5578,7 @@ const es = {
     "teacherDeleteStopEmailsFallbackLink": "O cancela desde la página de correo",
     "teacherDeleteKeepFree": "Conserva tu cuenta sin pagar",
     "teacherDeleteKeepFreeHint": "Nada se renueva, así que no se cobra nada. Tus clases quedan guardadas.",
-    "teacherDeleteProActiveNote": "Pro se renueva automáticamente — gestiona o cancela tu suscripción primero en el portal de facturación.",
+    "teacherDeleteProActiveNote": "Tu plan Pro se renueva automáticamente. Si eliminas tu cuenta, termina de inmediato.",
     "teacherDeleteProActiveLink": "Abrir portal de facturación",
     "teacherDeleteOneClass": {
       "oneClass": "Eliminar tu clase en su lugar",

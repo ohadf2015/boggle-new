@@ -125,6 +125,25 @@ describe('DeleteAccountSection', () => {
     expect(signOut).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['plan_not_ended', 'settings.deleteAccountPlanNotEnded'],
+    ['plan_ended_account_kept', 'settings.deleteAccountPlanEnded'],
+  ])('explains %s in the reader\'s language', async (code, key) => {
+    (global.fetch as Mock).mockResolvedValue({
+      ok: false,
+      json: () => Promise.resolve({ error: 'English text', code }),
+    });
+
+    render(<DeleteAccountSection isDarkMode={false} />);
+    fireEvent.click(screen.getByText('settings.deleteAccountButton'));
+    fireEvent.change(screen.getByPlaceholderText('DELETE'), { target: { value: 'DELETE' } });
+    fireEvent.click(screen.getByText('settings.deleteAccountConfirmButton'));
+
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(key));
+    expect(screen.queryByText('English text')).not.toBeInTheDocument();
+    expect(signOut).not.toHaveBeenCalled();
+  });
+
   it('shows generic error on fetch failure', async () => {
     (global.fetch as Mock).mockRejectedValue(new Error('Network error'));
 

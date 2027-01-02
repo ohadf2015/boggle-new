@@ -284,14 +284,21 @@ export class PolarClient {
    */
   async listSubscriptions(opts: {
     productId?: string
+    /** Our user id on the Polar customer. */
+    externalCustomerId?: string
+    /** Our user id in the metadata Polar copied from the checkout. */
+    metadataUserId?: string
     active?: boolean
     limit?: number
+    signal?: AbortSignal
   } = {}): Promise<{ items: Array<Record<string, unknown>> }> {
     const q = new URLSearchParams()
     if (opts.productId) q.set('product_id', opts.productId)
+    if (opts.externalCustomerId) q.set('external_customer_id', opts.externalCustomerId)
+    if (opts.metadataUserId) q.set('metadata[user_id]', opts.metadataUserId)
     if (opts.active !== undefined) q.set('active', String(opts.active))
     q.set('limit', String(opts.limit ?? 100))
-    return this.request(`/v1/subscriptions/?${q.toString()}`)
+    return this.request(`/v1/subscriptions/?${q.toString()}`, { signal: opts.signal })
   }
 
   /**

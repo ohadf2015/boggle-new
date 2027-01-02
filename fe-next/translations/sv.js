@@ -5931,6 +5931,8 @@ const sv = {
     "deleteAccountConfirmButton": "Radera konto permanent",
     "deleteAccountDeleting": "Raderar...",
     "deleteAccountError": "Kunde inte radera kontot. Försök igen.",
+    "deleteAccountPlanNotEnded": "Kontot raderades inte. Vi kunde inte bekräfta att ditt betalda abonnemang har avslutats, så vi stannade där. Försök igen om några minuter.",
+    "deleteAccountPlanEnded": "Ditt betalda abonnemang är avslutat och förnyas inte, men vi kunde inte radera kontot. Försök igen.",
     "teacherDeleteImpactTitle": "Ditt klassrum försvinner med kontot",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} och deras rapporter raderas permanent.",
@@ -5950,7 +5952,7 @@ const sv = {
     "teacherDeleteStopEmailsFallbackLink": "Eller avsluta via mejlsidan",
     "teacherDeleteKeepFree": "Behåll kontot utan att betala",
     "teacherDeleteKeepFreeHint": "Inget förnyas, så inget debiteras. Dina klasser är sparade.",
-    "teacherDeleteProActiveNote": "Pro förnyas automatiskt — hantera eller avsluta det först i faktureringsportalen.",
+    "teacherDeleteProActiveNote": "Ditt Pro-abonnemang förnyas automatiskt. Om du raderar kontot avslutas det direkt.",
     "teacherDeleteProActiveLink": "Öppna faktureringsportalen",
     "teacherDeleteOneClass": {
       "oneClass": "Radera din klass i stället",

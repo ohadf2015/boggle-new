@@ -12,6 +12,7 @@ import {
   type PolarSubscriptionLike,
   type TeacherProSubSnapshot,
 } from '@/lib/education/teacherProChurnWatch';
+import { findPlansWithoutAccount } from '@/lib/account/planWithoutAccount';
 import { processDunningForPastDueSubs } from '@/lib/education/dunning';
 import { escapeTelegramMarkdownV2, sendTelegramMessage } from '@/lib/telegram';
 import { withCronLock } from '@/backend/redis/locking';
@@ -55,7 +56,7 @@ async function saveSnapshots(curr: TeacherProSubSnapshot[]): Promise<void> {
   }
 }
 
-async function listTeacherProSubs(): Promise<TeacherProSubSnapshot[]> {
+async function listTeacherProSubs(): Promise<{ curr: TeacherProSubSnapshot[]; rows: Array<Record<string, unknown>> }> {
   const client = getPolarClient();
   const productId = getProProductId();
   const [live, inactive] = await Promise.all([
@@ -63,11 +64,25 @@ async function listTeacherProSubs(): Promise<TeacherProSubSnapshot[]> {
     client.listSubscriptions({ productId, active: false, limit: 100 }),
   ]);
   const byId = new Map<string, TeacherProSubSnapshot>();
-  for (const row of [...(live.items ?? []), ...(inactive.items ?? [])]) {
+  const rows = [...(live.items ?? []), ...(inactive.items ?? [])];
+  for (const row of rows) {
     const snap = snapshotFromPolar(row as PolarSubscriptionLike);
     if (snap) byId.set(snap.id, snap);
   }
-  return [...byId.values()];
+  return { curr: [...byId.values()], rows };
+}
+
+/** Repeats every day until the plan is ended. Fail open, like the lookup below. */
+async function deletedAccountReasons(rows: Array<Record<string, unknown>>): Promise<string[]> {
+  try {
+    const admin = createAdminClient();
+    if (!admin) return [];
+    const ids = await findPlansWithoutAccount(rows, admin);
+    return ids.map((id) => `subscription ${id} is live but its account no longer exists: end it in Polar`);
+  } catch (err) {
+    logger.warn('[TeacherPro Churn] account lookup failed; skipping the deleted-account check', err);
+    return [];
+  }
 }
 
 // Fail open: a lookup error must not mask the billing alerts.
@@ -122,10 +137,15 @@ export async function POST(request: NextRequest) {
 
   try {
     const locked = await withCronLock('teacher-pro-churn-watch', 60_000, async () => {
-      const curr = await listTeacherProSubs();
+      const { curr, rows } = await listTeacherProSubs();
       const prev = await loadLastSnapshots();
       const transition = detectChurnTransitions(prev, curr);
       const dunning = await processDunningForPastDueSubs(curr, { dry });
+      const orphaned = await deletedAccountReasons(rows);
+      if (orphaned.length > 0) {
+        transition.reasons.push(...orphaned);
+        transition.shouldNotify = true;
+      }
       // Mondays only: a weekly nudge while a payer idles, no extra Redis state.
       if (new Date().getUTCDay() === 1) {
         const emails = curr.map((c) => c.email?.trim().toLowerCase()).filter((e): e is string => !!e);
